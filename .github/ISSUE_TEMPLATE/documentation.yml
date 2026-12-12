@@ -1,0 +1,26 @@
+name: Documentation improvement
+description: Report missing or incorrect documentation
+title: '[Documentation improvement] '
+body:
+- type: markdown
+  attributes:
+    value: Do not include secrets, private data or security vulnerabilities. Use the
+      private reporting route in SECURITY.md for vulnerabilities.
+- type: textarea
+  id: field_1
+  attributes:
+    label: Document path or section
+  validations:
+    required: true
+- type: textarea
+  id: field_2
+  attributes:
+    label: Problem
+  validations:
+    required: true
+- type: textarea
+  id: field_3
+  attributes:
+    label: Suggested correction
+  validations:
+    required: false
