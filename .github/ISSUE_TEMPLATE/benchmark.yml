@@ -1,0 +1,38 @@
+name: Performance and benchmark report
+description: Submit reproducible performance observations
+title: '[Performance and benchmark report] '
+body:
+- type: markdown
+  attributes:
+    value: Do not include secrets, private data or security vulnerabilities. Use the
+      private reporting route in SECURITY.md for vulnerabilities.
+- type: textarea
+  id: field_1
+  attributes:
+    label: Framework and baseline revisions
+  validations:
+    required: true
+- type: textarea
+  id: field_2
+  attributes:
+    label: Environment and model configuration
+  validations:
+    required: true
+- type: textarea
+  id: field_3
+  attributes:
+    label: Dataset and methodology
+  validations:
+    required: true
+- type: textarea
+  id: field_4
+  attributes:
+    label: Metrics and results
+  validations:
+    required: true
+- type: textarea
+  id: field_5
+  attributes:
+    label: Reproduction steps and limitations
+  validations:
+    required: false
