@@ -1,0 +1,104 @@
+# Changelog
+
+All notable changes to AreXoN AI Framework will be documented in this file.
+
+The format follows the principles of Keep a Changelog. The project intends to use Semantic Versioning (SemVer) for published software releases.
+
+## [Unreleased]
+
+### Added
+
+- Initial project overview and proposed architecture.
+- Development roadmap and planned capability inventory.
+- Security policy, contribution guidelines and community code of conduct prepared for the repository.
+- Changelog structure and release documentation conventions.
+
+### Changed
+
+- No software changes recorded yet.
+
+### Fixed
+
+- No verified software fixes recorded yet.
+
+### Security
+
+- Security requirements documented. Runtime security controls are not yet qualified.
+
+### Known limitations
+
+- The framework is in the research and planning phase.
+- No installable software release or verified runtime integration is announced here.
+- Planned capabilities are not evidence of implementation.
+- Repository publication and test results must be verified before release entries are finalized.
+
+## Release conventions
+
+Use `MAJOR.MINOR.PATCH` for versioned releases:
+
+- MAJOR: incompatible public interface changes.
+- MINOR: backward-compatible functionality.
+- PATCH: backward-compatible fixes.
+- Pre-release identifiers: `alpha`, `beta` and `rc`, with numbered iterations where appropriate.
+
+Version numbers and release dates must reflect actual published releases. Do not assign a stable version to unqualified software.
+
+## Change categories
+
+| Category | Meaning |
+| --- | --- |
+| Added | New functionality or documentation |
+| Changed | Changes to existing behavior or interfaces |
+| Deprecated | Functionality scheduled for removal |
+| Removed | Functionality that has been removed |
+| Fixed | Verified corrections |
+| Security | Security-related changes |
+
+## Release entry template
+
+Use the following structure for future releases. Remove empty categories when publishing.
+
+```markdown
+## [VERSION] - YYYY-MM-DD
+
+### Added
+- Description of the new capability.
+
+### Changed
+- Description of the behavioral or interface change.
+
+### Deprecated
+- Affected interface and migration guidance.
+
+### Removed
+- Removed capability and replacement, if available.
+
+### Fixed
+- Verified correction and relevant issue reference.
+
+### Security
+- Security improvement or coordinated disclosure reference.
+
+### Compatibility and migration
+- Supported platforms, adapters and migration steps.
+
+### Verification
+- Test scope, results, evidence references and known limitations.
+```
+
+## Release documentation requirements
+
+- Record user-visible changes in the Unreleased section as they are accepted.
+- Link relevant issues, pull requests and commits where available.
+- Describe breaking changes and migration requirements explicitly.
+- Distinguish implemented, tested and qualified capabilities from planned work.
+- Record test scope, skipped tests and unresolved blockers accurately.
+- Do not publish fabricated benchmarks or unsupported compatibility claims.
+- Do not include credentials, private project information or undisclosed vulnerability details.
+- Move accepted changes into a dated version section only when the corresponding release is published.
+- Keep the newest release first and preserve historical entries.
+- Correct historical errors transparently rather than silently rewriting release history.
+
+## Release history
+
+No versioned software release has been recorded yet.
