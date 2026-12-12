@@ -1,0 +1,38 @@
+name: Integration request
+description: Propose an AI environment or tool integration
+title: '[Integration request] '
+body:
+- type: markdown
+  attributes:
+    value: Do not include secrets, private data or security vulnerabilities. Use the
+      private reporting route in SECURITY.md for vulnerabilities.
+- type: textarea
+  id: field_1
+  attributes:
+    label: Tool and version
+  validations:
+    required: true
+- type: textarea
+  id: field_2
+  attributes:
+    label: Use case
+  validations:
+    required: true
+- type: textarea
+  id: field_3
+  attributes:
+    label: Required capabilities
+  validations:
+    required: true
+- type: textarea
+  id: field_4
+  attributes:
+    label: Permission and security considerations
+  validations:
+    required: true
+- type: textarea
+  id: field_5
+  attributes:
+    label: Acceptance criteria
+  validations:
+    required: false
