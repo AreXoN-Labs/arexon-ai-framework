@@ -151,3 +151,239 @@ AreXoN AI Framework
     ├── Tests
     ├── Benchmarks
     └── Metrics
+```
+
+This architecture is conceptual and will evolve through research, technical design and implementation.
+
+---
+
+## AI Integrations
+
+The framework is intended to support multiple AI development environments through independent adapters.
+
+| Environment | Development Priority |
+|---|---|
+| OpenAI Codex | Primary target |
+| Claude Code | Planned |
+| Gemini CLI | Planned |
+| Cursor | Under consideration |
+| GitHub Copilot | Under consideration |
+| OpenCode | Under consideration |
+| Local AI Models | Under consideration |
+
+Compatibility will be documented only after successful technical qualification.
+
+## Target Platforms
+
+| Operating System | Status |
+|---|---|
+| macOS | Primary development target |
+| Windows | Planned |
+| Linux | Planned |
+
+---
+
+## Installation
+
+Installation packages are not yet available.
+
+The project aims to provide documented, reproducible and secure installation methods for supported platforms.
+
+Planned distribution methods include:
+
+- Automated installers
+- Git-based installation
+- Platform-specific packages
+- Isolated development environments
+- Versioned releases
+- Safe update and rollback mechanisms
+
+Official installation instructions will be published after the first qualified development release.
+
+## Usage
+
+The planned user experience includes:
+
+- Project initialization
+- Environment diagnostics
+- Skill management
+- Agent configuration
+- Workflow execution
+- Instruction verification
+- Checkpoint management
+- Automated testing
+- Evidence collection
+- Security validation
+
+Working examples and command references will be added alongside implemented features.
+
+---
+
+## Security
+
+Security is a core engineering requirement.
+
+The project aims to implement:
+
+- Least-privilege access
+- Explicit permission boundaries
+- Secret protection
+- Controlled automated execution
+- Dependency validation
+- Configuration isolation
+- Secure update mechanisms
+- Audit trails
+- Deployment safeguards
+- Recovery and rollback procedures
+
+Security claims will require documented implementation and verification.
+
+## Testing and Benchmarks
+
+The project will use reproducible testing and evaluation procedures.
+
+Planned evaluation metrics include:
+
+- Task completion accuracy
+- Instruction compliance
+- Context completeness
+- Token consumption
+- Execution time
+- Regression frequency
+- Recovery effectiveness
+- Verification accuracy
+- Security control effectiveness
+- Installation reliability
+
+Comparisons with other frameworks will be based on documented methodologies and reproducible evidence.
+
+No performance superiority is claimed at the current development stage.
+
+---
+
+## Documentation
+
+The documentation will grow alongside the implementation.
+
+Planned documentation includes:
+
+- Installation Guide
+- Quick Start
+- User Guide
+- Architecture Reference
+- Configuration Reference
+- Skills Reference
+- Agents Reference
+- Hooks Reference
+- Workflow Reference
+- Integration Guide
+- Developer Guide
+- API Reference
+- Security Guide
+- Benchmark Methodology
+- Troubleshooting
+- Migration Guide
+- Frequently Asked Questions
+
+English will be the primary documentation language, with Polish documentation planned where practical.
+
+---
+
+## Roadmap
+
+### Phase 1: Research and Foundation
+
+- [ ] Existing framework research
+- [ ] Feature inventory
+- [ ] Compatibility analysis
+- [ ] Architecture specification
+- [ ] Security model
+- [ ] Development standards
+
+### Phase 2: Core Development
+
+- [ ] Core Engine
+- [ ] Skill Manager
+- [ ] Agent Manager
+- [ ] Hook Engine
+- [ ] Workflow Engine
+
+### Phase 3: Intelligence and Knowledge
+
+- [ ] Smart Reader
+- [ ] Context Engine
+- [ ] Memory Engine
+- [ ] Agent Orchestrator
+
+### Phase 4: Reliability and Security
+
+- [ ] Evidence Engine
+- [ ] Verification Engine
+- [ ] Quality Gates
+- [ ] Recovery Engine
+- [ ] Security Engine
+
+### Phase 5: Integration and Management
+
+- [ ] OpenAI Codex integration
+- [ ] Project Manager
+- [ ] System Doctor
+- [ ] Update Manager
+- [ ] Cross-platform installers
+- [ ] Management Dashboard
+
+### Phase 6: Evaluation and Release
+
+- [ ] Independent security review
+- [ ] Regression qualification
+- [ ] Reproducible benchmarks
+- [ ] Complete user documentation
+- [ ] Public development release
+- [ ] First stable release
+
+---
+
+## Engineering Principles
+
+- Evidence before claims
+- Security by design
+- Quality before quantity
+- Modular and maintainable architecture
+- Transparent development
+- Reproducible results
+- Comprehensive documentation
+- Responsible AI automation
+- Backward compatibility where practical
+- Continuous improvement
+
+## Contributing
+
+Community feedback, technical discussions and constructive contributions are welcome.
+
+Formal contribution guidelines, development standards and issue templates will be introduced as the project progresses.
+
+## License
+
+This project is licensed under the MIT License.
+
+Third-party components remain subject to their respective licenses and attribution requirements.
+
+## Acknowledgements
+
+AreXoN AI Framework recognizes the contributions of the wider open-source AI and software development community.
+
+External projects and dependencies will be documented and credited wherever applicable.
+
+---
+
+<div align="center">
+
+## AreXoN Labs
+
+**Build · Automate · Verify · Improve**
+
+Building reliable and accessible open-source AI technologies.
+
+[GitHub Profile](https://github.com/AreXoN-Labs)
+
+</div>
