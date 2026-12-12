@@ -1,0 +1,32 @@
+name: Feature request
+description: Propose a new capability
+title: '[Feature request] '
+body:
+- type: markdown
+  attributes:
+    value: Do not include secrets, private data or security vulnerabilities. Use the
+      private reporting route in SECURITY.md for vulnerabilities.
+- type: textarea
+  id: field_1
+  attributes:
+    label: Problem and use case
+  validations:
+    required: true
+- type: textarea
+  id: field_2
+  attributes:
+    label: Proposed solution
+  validations:
+    required: true
+- type: textarea
+  id: field_3
+  attributes:
+    label: Alternatives considered
+  validations:
+    required: true
+- type: textarea
+  id: field_4
+  attributes:
+    label: Acceptance criteria
+  validations:
+    required: false
