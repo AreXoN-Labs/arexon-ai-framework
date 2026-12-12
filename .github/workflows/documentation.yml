@@ -1,0 +1,31 @@
+name: documentation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run checks
+        run: |
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import re
+          for name in ['README.md','SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','ROADMAP.md','CHANGELOG.md','LICENSE']:
+              p=Path(name)
+              assert p.is_file() and p.read_text(encoding='utf-8').strip(), name
+          for p in Path('.').rglob('*.md'):
+              text=p.read_text(encoding='utf-8')
+              assert '\x00' not in text, str(p)
+          assert Path('banner.png').is_file(), 'Missing banner'
+          print('Required documentation and banner present')
+          PYCODE
