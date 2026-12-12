@@ -1,0 +1,33 @@
+name: repository-validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install PyYAML==6.0.2
+      - name: Run checks
+        run: |
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import json, tomllib, yaml
+          for p in Path('.').rglob('*'):
+              if not p.is_file() or '.git' in p.parts: continue
+              if p.suffix == '.json': json.loads(p.read_text(encoding='utf-8'))
+              if p.suffix == '.toml': tomllib.loads(p.read_text(encoding='utf-8'))
+              if p.suffix in ('.yaml','.yml'): yaml.safe_load(p.read_text(encoding='utf-8'))
+          for name in ['bug_report','feature_request','documentation','integration','benchmark','config']:
+              assert Path(f'.github/ISSUE_TEMPLATE/{name}.yml').is_file(), name
+          assert Path('.github/pull_request_template.md').is_file()
+          print('Repository structure and configuration syntax validated')
+          PYCODE
