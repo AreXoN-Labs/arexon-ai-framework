@@ -8,6 +8,9 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- Stage 02 layered ecosystem research: 41 logical projects / 43 pinned repositories, 457 selected source files, 50 deduplicated capability concepts and 115 source mappings; explicit PARTIAL qualification, security/license boundaries and deferred execution.
+- Stage 01 accepted-revision merge and post-merge CI closure, with all ECC limitations retained.
+
 - ECC v2.2.3 research audit pinned to `c05b2d6614f62f6db0047669aa4eefb223d478f9`: complete tracked-file accounting, component/functional ledgers, architecture/security/license/verification analysis and explicit completeness limits.
 - Original reproducible audit metadata tools; no ECC implementation code imported.
 - Stage 00 acceptance/merge addendum and owner declaration of the project banner's ChatGPT origin, distinguished from independent technical verification.

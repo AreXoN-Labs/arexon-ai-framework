@@ -55,7 +55,7 @@ adaptations or treat host-installed components as public upstream functionality.
 Exit: independent review reconciles the ledger with the complete pinned upstream
 inventory; every unexecuted behavior and provenance uncertainty is explicit.
 
-## Stage 02 — Competitive AI Framework Research
+## Stage 02 — Comprehensive Competitive AI Ecosystem Research
 
 Select alternatives using documented criteria: functional overlap, activity,
 openness, extensibility, security model and reproducibility. Research multiple

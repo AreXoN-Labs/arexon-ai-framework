@@ -17,8 +17,8 @@ areas remain below as an unimplemented backlog, rather than approved modules.
 | Stage | Name | State | Acceptance outcome |
 | --- | --- | --- | --- |
 | 00 | Project Foundation & Qualification | Accepted / merged PR #2 — broader qualification remains PARTIAL | Audited repository, governance, safe GitHub qualification and independent review |
-| 01 | Comprehensive ECC Audit | PARTIAL — pinned static audit prepared for owner review | Complete pinned feature/license/evidence ledger |
-| 02 | Competitive AI Framework Research | NOT_RUN | Reviewed alternatives with source and license evidence |
+| 01 | Comprehensive ECC Audit | Accepted / merged PR #3 — qualification remains PARTIAL | Complete pinned feature/license/evidence ledger |
+| 02 | Comprehensive Competitive AI Ecosystem Research | PARTIAL — source baseline prepared for owner acceptance | 41 scoped project assessments, source/license evidence and deduplicated capability catalog; runtime and completeness limits retained |
 | 03 | Functional Comparison Matrix | NOT_RUN | KEEP/IMPROVE/REPLACE/REMOVE/ADD decisions and benchmark protocol |
 | 04 | Architecture Design | NOT_RUN | Independently reviewed architecture approved by the owner |
 | 05 | Technical Specification | NOT_RUN | Testable interfaces and implementation scope accepted |
@@ -27,7 +27,7 @@ areas remain below as an unimplemented backlog, rather than approved modules.
 See the [Stage 00 report](docs/reports/stage-00.md),
 [checkpoint](docs/reports/stage-00-checkpoint.md) and
 [detailed Stages 01–06 plan](docs/planning/stages-01-06.md).
-Stage 01 was explicitly authorized after Stage 00 acceptance. Its [audit baseline](docs/research/ecc-v2.2.3/README.md) is pinned to ECC v2.2.3; Stage 02 awaits owner review and a subsequent instruction.
+Stage 01 [acceptance closure](docs/reports/stage-01-acceptance.md) preserves the ECC v2.2.3 audit limits. Stage 02 was explicitly authorized; its [research baseline](docs/research/ecosystem-2026-12/README.md) remains PARTIAL. Stage 03 awaits owner acceptance and authorization.
 Core modules require completed audits, approved architecture and specification.
 
 ## Stage 00 acceptance checklist

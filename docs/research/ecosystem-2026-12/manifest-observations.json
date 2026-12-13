@@ -1,0 +1,3023 @@
+[
+  {
+    "source_id": "opencode",
+    "path": "package.json",
+    "evidence_id": "E-opencode-003",
+    "observed": {
+      "name": "opencode",
+      "version": "2.5.1",
+      "license": "MIT",
+      "packageManager": "bun@1.4.4",
+      "dependencies": {
+        "@opencode/plugin": "workspace:*",
+        "@opencode/script": "workspace:*",
+        "typescript": "catalog:"
+      },
+      "devDependencies": {
+        "@anomaly/tear": "catalog:",
+        "@ast-grep/cli": "0.44.0",
+        "@hona/strobe": "catalog:",
+        "@opencode/client": "workspace:*",
+        "@oxlint/plugins": "1.93.0",
+        "@tsconfig/bun": "catalog:",
+        "@types/bun": "catalog:",
+        "@types/mime-types": "3.0.1",
+        "@types/react": "19.2.17",
+        "@typescript/native": "catalog:",
+        "glob": "13.0.5",
+        "husky": "9.1.7",
+        "oxlint": "1.93.0",
+        "prettier": "3.6.2",
+        "semver": "^7.6.0",
+        "turbo": "2.10.2"
+      }
+    }
+  },
+  {
+    "source_id": "opencode",
+    "path": "packages/cli/package.json",
+    "evidence_id": "E-opencode-016",
+    "observed": {
+      "name": "@opencode/cli",
+      "version": "2.5.1",
+      "license": "MIT",
+      "dependencies": {
+        "@agentclientprotocol/sdk": "1.6.0",
+        "@clack/core": "1.0.0-alpha.1",
+        "@clack/prompts": "1.0.0-alpha.1",
+        "@effect/platform-node": "catalog:",
+        "@opencode/client": "workspace:*",
+        "@opencode/plugin": "workspace:*",
+        "@opencode/pty": "0.6.1",
+        "@opencode/schema": "workspace:*",
+        "@opencode/server": "workspace:*",
+        "@opencode/tui": "workspace:*",
+        "@opencode/util": "workspace:*",
+        "@opentui/core": "catalog:",
+        "@opentui/solid": "catalog:",
+        "@opentunnel/client": "0.6.2",
+        "@parcel/watcher": "2.5.1",
+        "@silvia-odwyer/photon-node": "0.3.4",
+        "diff": "catalog:",
+        "effect": "catalog:",
+        "immer": "11.1.4",
+        "jsonc-parser": "3.3.1",
+        "picocolors": "1.1.1",
+        "solid-js": "catalog:",
+        "web-tree-sitter": "0.25.10",
+        "ws": "8.21.0"
+      },
+      "devDependencies": {
+        "@opencode/script": "workspace:*",
+        "@opencode/protocol": "workspace:*",
+        "@tsconfig/bun": "catalog:",
+        "@types/bun": "catalog:",
+        "@typescript/native": "catalog:",
+        "@lydell/node-pty-darwin-arm64": "1.2.0-beta.12",
+        "@lydell/node-pty-darwin-x64": "1.2.0-beta.12",
+        "@lydell/node-pty-linux-arm64": "1.2.0-beta.12",
+        "@lydell/node-pty-linux-x64": "1.2.0-beta.12",
+        "@lydell/node-pty-win32-arm64": "1.2.0-beta.12",
+        "@lydell/node-pty-win32-x64": "1.2.0-beta.12",
+        "@ff-labs/fff-bin-darwin-arm64": "0.10.5",
+        "@ff-labs/fff-bin-linux-arm64-gnu": "0.10.5",
+        "@ff-labs/fff-bin-linux-x64-gnu": "0.10.5",
+        "@ff-labs/fff-bin-win32-arm64": "0.10.5",
+        "@ff-labs/fff-bin-win32-x64": "0.10.5",
+        "@yuuang/ffi-rs-darwin-arm64": "1.3.2",
+        "@yuuang/ffi-rs-linux-arm64-gnu": "1.3.2",
+        "@yuuang/ffi-rs-linux-x64-gnu": "1.3.2",
+        "@yuuang/ffi-rs-win32-arm64-msvc": "1.3.2",
+        "@yuuang/ffi-rs-win32-x64-msvc": "1.3.2",
+        "@parcel/watcher-darwin-arm64": "2.5.1",
+        "@parcel/watcher-linux-arm64-glibc": "2.5.1",
+        "@parcel/watcher-linux-x64-glibc": "2.5.1",
+        "@parcel/watcher-win32-arm64": "2.5.1",
+        "@parcel/watcher-win32-x64": "2.5.1",
+        "solid-refresh": "0.6.3",
+        "vite": "catalog:",
+        "vite-plugin-solid": "catalog:"
+      }
+    }
+  },
+  {
+    "source_id": "aider",
+    "path": "pyproject.toml",
+    "evidence_id": "E-aider-003",
+    "observed": {
+      "name": "aider-chat",
+      "dynamic": [
+        "dependencies",
+        "optional-dependencies",
+        "version"
+      ],
+      "requires-python": ">=3.10,<3.15"
+    }
+  },
+  {
+    "source_id": "cline",
+    "path": "package.json",
+    "evidence_id": "E-cline-003",
+    "observed": {
+      "name": "@cline/packages",
+      "engines": {
+        "bun": "1.4.2",
+        "node": ">=22"
+      },
+      "packageManager": "bun@1.4.2",
+      "peerDependencies": {
+        "nanoid": "^5.1.7",
+        "typescript": "^5.9.3"
+      },
+      "devDependencies": {
+        "@biomejs/biome": "2.4.5",
+        "@types/bun": "^1.4.2",
+        "@types/node": "^25.3.5",
+        "husky": "^9.1.7",
+        "lint-staged": "^16.3.2",
+        "vitest": "^4.0.18"
+      }
+    }
+  },
+  {
+    "source_id": "cline",
+    "path": "sdk/packages/core/package.json",
+    "evidence_id": "E-cline-004",
+    "observed": {
+      "name": "@cline/core",
+      "version": "0.2.2",
+      "license": "Apache-2.0",
+      "engines": {
+        "node": ">=22"
+      },
+      "dependencies": {
+        "@cline/agents": "workspace:*",
+        "@cline/shared": "workspace:*",
+        "@cline/llms": "workspace:*",
+        "@modelcontextprotocol/sdk": "^1.29.0",
+        "@opentelemetry/api": "^1.9.0",
+        "@opentelemetry/api-logs": "^0.214.0",
+        "@opentelemetry/exporter-logs-otlp-http": "^0.214.0",
+        "@opentelemetry/exporter-metrics-otlp-http": "^0.214.0",
+        "@opentelemetry/exporter-trace-otlp-http": "^0.214.0",
+        "@opentelemetry/resources": "^2.6.1",
+        "@opentelemetry/sdk-logs": "^0.214.0",
+        "@opentelemetry/sdk-metrics": "^2.6.1",
+        "@opentelemetry/sdk-trace-base": "^2.6.1",
+        "@opentelemetry/sdk-trace-node": "^2.6.1",
+        "@opentelemetry/semantic-conventions": "^1.40.0",
+        "http-proxy-agent": "^7.0.2",
+        "https-proxy-agent": "^7.0.6",
+        "jiti": "^2.7.0",
+        "node-machine-id": "^1.1.12",
+        "nanoid": "^5.1.7",
+        "ollama": "^0.6.4",
+        "proxy-from-env": "^2.1.0",
+        "simple-git": "3.36.0",
+        "ws": "^8.20.0",
+        "yaml": "^2.8.2",
+        "zod": "^4.3.6"
+      },
+      "peerDependencies": {
+        "posthog-node": "^5.8.0"
+      },
+      "devDependencies": {
+        "@types/proxy-from-env": "^1.0.4",
+        "@types/ws": "^8.18.1",
+        "posthog-node": "^5.8.0",
+        "skills": "1.7.2"
+      }
+    }
+  },
+  {
+    "source_id": "openhands",
+    "path": "package.json",
+    "evidence_id": "E-openhands-003",
+    "observed": {
+      "name": "@openhands/agent-canvas",
+      "version": "1.54.0",
+      "license": "MIT",
+      "engines": {
+        "node": ">=24"
+      },
+      "packageManager": "npm@11.12.1",
+      "dependencies": {
+        "@heroui/react": "3.2.8",
+        "@heroui/styles": "3.2.8",
+        "@microlink/react-json-view": "1.31.53",
+        "@monaco-editor/react": "4.7.0",
+        "@openhands/extensions": "0.46.0",
+        "@openhands/typescript-client": "1.69.0",
+        "@react-router/node": "8.5.3",
+        "@tailwindcss/vite": "4.3.5",
+        "@tanstack/react-query": "5.108.4",
+        "@tanstack/react-virtual": "3.14.32",
+        "@types/shell-quote": "1.7.5",
+        "@uidotdev/usehooks": "2.4.1",
+        "@xterm/addon-fit": "0.11.0",
+        "@xterm/xterm": "6.0.0",
+        "axios": "1.22.0",
+        "class-variance-authority": "0.7.1",
+        "clsx": "2.1.1",
+        "downshift": "9.5.0",
+        "driver.js": "1.14.0",
+        "framer-motion": "15.0.1",
+        "httpxy": "0.5.6",
+        "i18next": "27.2.11",
+        "i18next-browser-languagedetector": "8.3.1",
+        "i18next-http-backend": "4.1.2",
+        "isbot": "5.2.5",
+        "lucide-react": "1.87.0",
+        "mdast-util-from-markdown": "2.1.0",
+        "mermaid": "12.4.1",
+        "monaco-editor": "0.58.0",
+        "posthog-js": "1.457.10",
+        "react": "19.3.1",
+        "react-aria": "3.53.1",
+        "react-aria-components": "1.22.1",
+        "react-dom": "19.3.1",
+        "react-hot-toast": "2.6.1",
+        "react-i18next": "18.0.3",
+        "react-icons": "5.7.0",
+        "react-markdown": "10.1.0",
+        "react-router": "8.5.3",
+        "react-syntax-highlighter": "16.1.2",
+        "rehype-raw": "7.0.0",
+        "rehype-sanitize": "6.0.0",
+        "remark-breaks": "4.0.0",
+        "remark-gfm": "4.0.1",
+        "shell-quote": "1.12.0",
+        "sirv": "3.0.2",
+        "sirv-cli": "3.0.1",
+        "tailwind-merge": "3.7.3",
+        "tailwind-scrollbar": "4.0.2",
+        "tw-animate-css": "1.4.0",
+        "unist-util-visit": "5.2.0",
+        "uuid": "14.0.3",
+        "vite": "8.4.1",
+        "winston": "3.19.0",
+        "winston-daily-rotate-file": "5.0.0",
+        "ws": "8.23.1",
+        "zustand": "5.1.0"
+      },
+      "peerDependencies": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "react-router": "8.5.3"
+      },
+      "devDependencies": {
+        "@eslint/eslintrc": "3.3.7",
+        "@eslint/js": "10.0.1",
+        "@playwright/test": "1.65.2",
+        "@react-router/dev": "8.5.3",
+        "@shadcn/lint": "0.2.5",
+        "@stryker-mutator/core": "10.1.1",
+        "@stryker-mutator/vitest-runner": "10.1.1",
+        "@tailwindcss/node": "4.3.5",
+        "@tailwindcss/typography": "0.5.20",
+        "@testing-library/dom": "10.4.2",
+        "@testing-library/jest-dom": "8.0.0",
+        "@testing-library/react": "16.3.3",
+        "@testing-library/user-event": "14.6.14",
+        "@types/mdast": "4.0.4",
+        "@types/node": "26.6.11",
+        "@types/react": "19.3.3",
+        "@types/react-dom": "19.3.0",
+        "@types/react-syntax-highlighter": "15.5.13",
+        "@types/ws": "8.18.2",
+        "@vercel/react-router": "1.3.7",
+        "@vitest/coverage-v8": "5.1.2",
+        "cross-env": "10.1.0",
+        "electron": "45.6.1",
+        "electron-builder": "26.18.0",
+        "eslint": "10.16.0",
+        "eslint-config-prettier": "10.1.9",
+        "eslint-parser-oxc": "0.1.1",
+        "eslint-import-resolver-typescript": "4.4.6",
+        "eslint-plugin-i18next": "6.1.5",
+        "eslint-plugin-import-x": "4.19.0",
+        "eslint-plugin-jsx-a11y": "6.10.2",
+        "eslint-plugin-prettier": "5.5.7",
+        "eslint-plugin-react": "7.37.5",
+        "eslint-plugin-react-hooks": "7.1.1",
+        "globals": "17.15.0",
+        "husky": "9.1.7",
+        "jsdom": "31.0.1",
+        "lint-staged": "17.6.3",
+        "msw": "3.0.8",
+        "oxlint": "1.93.0",
+        "oxlint-plugin-query": "0.3.0",
+        "oxlint-tsgolint": "7.0.2007",
+        "png2icons": "2.0.1",
+        "postcss-prefix-selector": "2.2.1",
+        "prettier": "3.10.2",
+        "tailwindcss": "4.3.5",
+        "typescript": "7.0.2",
+        "vite-plugin-svgr": "5.2.0",
+        "vitest": "5.1.2"
+      }
+    }
+  },
+  {
+    "source_id": "langgraph",
+    "path": "libs/langgraph/pyproject.toml",
+    "evidence_id": "E-langgraph-003",
+    "observed": {
+      "name": "langgraph",
+      "version": "1.3.3",
+      "requires-python": ">=3.11",
+      "license": "MIT",
+      "dependencies": [
+        "langchain-core>=1.4.7,<2",
+        "langgraph-checkpoint>=4.3.0,<5.0.0",
+        "langgraph-sdk>=0.4.16,<0.5.0",
+        "langgraph-prebuilt>=1.1.3,<1.2.0",
+        "xxhash>=3.5.0",
+        "pydantic>=2.7.4"
+      ]
+    }
+  },
+  {
+    "source_id": "microsoft-agent-framework",
+    "path": "python/packages/core/pyproject.toml",
+    "evidence_id": "E-microsoft-agent-framework-003",
+    "observed": {
+      "name": "agent-framework-core",
+      "version": "1.27.0",
+      "requires-python": ">=3.11",
+      "dependencies": [
+        "msgspec>=0.20.0,<0.23",
+        "typing-extensions>=4.16.0,<5",
+        "pydantic>=2,<3",
+        "python-dotenv>=1,<2",
+        "opentelemetry-api>=1.39.0,<2",
+        "pyyaml>=6.0,<7.0",
+        "regex>=2024.11.6"
+      ],
+      "optional-dependencies": {
+        "all": [
+          "mcp>=2.2.0,<3",
+          "tenacity>=9.1.4,<10",
+          "agent-framework-a2a>=1.0.0b261112,<2",
+          "agent-framework-ag-ui>=1.8.2,<2",
+          "agent-framework-anthropic>=1.0.0b261112,<2",
+          "agent-framework-azure-ai-search>=1.0.0b261208,<2",
+          "agent-framework-azure-contentunderstanding>=1.0.0b261208,<2",
+          "agent-framework-azure-cosmos>=1.0.0b261112,<2",
+          "agent-framework-azurefunctions>=1.0.0b260922,<2",
+          "agent-framework-bedrock>=1.0.0b261112,<2",
+          "agent-framework-chatkit>=1.0.0b261106,<2",
+          "agent-framework-claude>=1.0.0b261112,<2",
+          "agent-framework-copilotstudio>=1.0.0b261106,<2",
+          "agent-framework-declarative>=2.0.0,<3",
+          "agent-framework-devui>=1.0.0b261208,<2",
+          "agent-framework-durabletask>=1.0.0b260922,<2",
+          "agent-framework-foundry>=2.0.0,<3",
+          "agent-framework-foundry-hosting>=1.0.0b261208,<2",
+          "agent-framework-foundry-local>=1.0.0b261106,<2; python_version >= '3.11' and python_version < '3.15' and ((sys_platform == 'darwin' and platform_machine == 'arm64') or (sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')) or (sys_platform == 'win32' and (platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'x86_64' or platform_machine == 'aarch64')))",
+          "agent-framework-gemini>=1.0.0b261112,<2",
+          "agent-framework-github-copilot>=2.2.1,<3",
+          "agent-framework-hyperlight>=1.0.0b261208,<2; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and platform_machine == 'AMD64')",
+          "agent-framework-mem0>=1.0.0b261112,<2",
+          "agent-framework-mistral>=1.0.0b261112,<2",
+          "agent-framework-monty>=1.0.0b261208,<2",
+          "agent-framework-ollama>=1.0.0b261112,<2",
+          "agent-framework-openai>=1.18.2,<2",
+          "agent-framework-orchestrations>=1.4.2,<2",
+          "agent-framework-purview>=1.0.0b261112,<2",
+          "agent-framework-redis>=1.0.0b261208,<2",
+          "agent-framework-tools>=1.0.0b261208,<2"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "pydantic-ai",
+    "path": "pyproject.toml",
+    "evidence_id": "E-pydantic-ai-003",
+    "observed": {
+      "name": "pydantic-ai",
+      "dynamic": [
+        "version",
+        "dependencies",
+        "optional-dependencies"
+      ],
+      "requires-python": ">=3.11",
+      "license": "MIT"
+    }
+  },
+  {
+    "source_id": "pydantic-ai",
+    "path": "pydantic_ai_slim/pyproject.toml",
+    "evidence_id": "E-pydantic-ai-004",
+    "observed": {
+      "name": "pydantic-ai-slim",
+      "dynamic": [
+        "version",
+        "dependencies",
+        "optional-dependencies"
+      ],
+      "requires-python": ">=3.11",
+      "license": "MIT"
+    }
+  },
+  {
+    "source_id": "openai-agents",
+    "path": "pyproject.toml",
+    "evidence_id": "E-openai-agents-003",
+    "observed": {
+      "name": "openai-agents",
+      "version": "0.27.0",
+      "requires-python": ">=3.10",
+      "license": "MIT",
+      "dependencies": [
+        "openai>=3.0.0,<4",
+        "pydantic>=2.12.2, <3",
+        "griffelib>=2, <3",
+        "typing-extensions>=4.12.2, <5",
+        "requests>=2.0, <3",
+        "websockets>=15.0, <18",
+        "mcp>=1.30.0, <3, !=2.0.*, !=2.1.*; python_version >= '3.10'",
+        "certifi>=2026.10.19",
+        "httpx2>=2.12.0",
+        "pyjwt>=2.15.0",
+        "python-multipart>=0.0.31",
+        "starlette>=1.3.1",
+        "urllib3>=2.8.0"
+      ],
+      "optional-dependencies": {
+        "voice": [
+          "numpy>=2.2.0, <3; python_version>='3.10'",
+          "websockets>=15.0, <18"
+        ],
+        "viz": [
+          "graphviz>=0.17"
+        ],
+        "litellm": [
+          "litellm>=1.83.0",
+          "aiohttp>=3.14.3,<4",
+          "filelock>=3.20.3"
+        ],
+        "any-llm": [
+          "any-llm-sdk>=1.11.0, <2; python_version >= '3.11'",
+          "pygments>=2.20.0; python_version >= '3.11'"
+        ],
+        "realtime": [
+          "websockets>=15.0, <18"
+        ],
+        "sqlalchemy": [
+          "SQLAlchemy[asyncio]>=2.0",
+          "asyncpg>=0.29.0"
+        ],
+        "encrypt": [
+          "cryptography>=45.0,<51"
+        ],
+        "redis": [
+          "redis>=7"
+        ],
+        "dapr": [
+          "dapr>=1.16.0",
+          "grpcio>=1.60.0",
+          "aiohttp>=3.14.3,<4",
+          "protobuf>=5.29.6,!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*"
+        ],
+        "mongodb": [
+          "pymongo>=4.18.3"
+        ],
+        "docker": [
+          "docker>=6.1"
+        ],
+        "blaxel": [
+          "blaxel>=0.2.50",
+          "aiohttp>=3.14.3,<4"
+        ],
+        "daytona": [
+          "daytona>=0.226.1,<1",
+          "aiohttp>=3.14.3,<4",
+          "protobuf>=5.29.6,!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*"
+        ],
+        "cloudflare": [
+          "aiohttp>=3.14.3,<4"
+        ],
+        "e2b": [
+          "e2b==2.31.0",
+          "e2b-code-interpreter==2.8.1",
+          "h2>=4.4.1",
+          "protobuf>=5.29.6,!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*",
+          "pygments>=2.20.0"
+        ],
+        "modal": [
+          "modal==1.4.3",
+          "aiohttp>=3.14.3,<4",
+          "cbor2>=5.9.0",
+          "h2>=4.4.1",
+          "protobuf>=5.29.6,!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*",
+          "pygments>=2.20.0"
+        ],
+        "vercel": [
+          "vercel-sandbox>=0.7.0,<0.9",
+          "cbor2>=5.9.0"
+        ],
+        "s3": [
+          "boto3>=1.34"
+        ],
+        "temporal": [
+          "temporalio==1.34.0",
+          "textual>=8.2.3,<8.3",
+          "protobuf>=5.29.6,!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*",
+          "pygments>=2.20.0"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "roo-code",
+    "path": "package.json",
+    "evidence_id": "E-roo-code-003",
+    "observed": {
+      "name": "roo-code",
+      "engines": {
+        "node": "20.19.2"
+      },
+      "packageManager": "pnpm@10.8.1",
+      "devDependencies": {
+        "@changesets/cli": "^2.27.10",
+        "@dotenvx/dotenvx": "^1.34.0",
+        "@roo-code/config-typescript": "workspace:^",
+        "@types/glob": "^9.0.0",
+        "@types/node": "^24.1.0",
+        "@vscode/vsce": "3.3.2",
+        "esbuild": "^0.25.0",
+        "eslint": "^9.27.0",
+        "glob": "^11.1.0",
+        "husky": "^9.1.7",
+        "knip": "^5.44.4",
+        "lint-staged": "^16.0.0",
+        "mkdirp": "^3.0.1",
+        "only-allow": "^1.2.1",
+        "ovsx": "0.10.4",
+        "prettier": "^3.4.2",
+        "rimraf": "^6.0.1",
+        "tsx": "^4.19.3",
+        "turbo": "^2.5.6",
+        "typescript": "5.8.3"
+      }
+    }
+  },
+  {
+    "source_id": "continue",
+    "path": "package.json",
+    "evidence_id": "E-continue-003",
+    "observed": {
+      "name": "continue",
+      "dependencies": {
+        "@ai-sdk/deepseek": "^2.0.20"
+      },
+      "devDependencies": {
+        "@typescript-eslint/parser": "^8.40.0",
+        "concurrently": "^9.1.2",
+        "eslint": "^8",
+        "eslint-plugin-import": "^2.29.1",
+        "husky": "^9.1.7",
+        "lint-staged": "^15.5.2",
+        "prettier": "^3.3.3",
+        "prettier-plugin-tailwindcss": "^0.6.8",
+        "typescript": "^5.6.3"
+      }
+    }
+  },
+  {
+    "source_id": "crewai",
+    "path": "pyproject.toml",
+    "evidence_id": "E-crewai-003",
+    "observed": {}
+  },
+  {
+    "source_id": "crewai",
+    "path": "lib/crewai/pyproject.toml",
+    "evidence_id": "E-crewai-004",
+    "observed": {
+      "name": "crewai",
+      "dynamic": [
+        "version"
+      ],
+      "requires-python": ">=3.10, <3.14",
+      "dependencies": [
+        "crewai-core==1.15.52",
+        "crewai-cli==1.15.52",
+        "pydantic>=2.11.9,<2.13",
+        "openai>=2.30.0,<3",
+        "instructor>=1.3.3,<1.16",
+        "pdfplumber~=0.11.4",
+        "regex~=2026.1.15",
+        "opentelemetry-api>=1.45.2,<2",
+        "opentelemetry-sdk>=1.45.2,<2",
+        "opentelemetry-exporter-otlp-proto-http>=1.45.2,<2",
+        "qdrant-client~=1.14.3",
+        "tokenizers>=0.21,<1",
+        "openpyxl~=3.1.5",
+        "python-dotenv>=1.2.2,<2",
+        "pyjwt>=2.15.0,<3",
+        "oauthlib>=4.0.0,<5",
+        "click>=8.1.7,<9",
+        "appdirs~=1.4.4",
+        "jsonref~=1.1.0",
+        "json-repair~=0.60.1",
+        "cel-python>=0.5.0,<0.6",
+        "tomli-w~=1.1.0",
+        "tomli~=2.0.2",
+        "json5~=0.10.0",
+        "portalocker~=2.7.0",
+        "pydantic-settings>=2.14.2,<3",
+        "httpx~=0.28.1",
+        "mcp>=1.30.0,<2",
+        "aiosqlite~=0.21.0",
+        "pyyaml~=6.0",
+        "aiofiles~=24.1.0",
+        "lancedb>=0.33.0,<1.0.0"
+      ],
+      "optional-dependencies": {
+        "tools": [
+          "crewai-tools==1.15.52"
+        ],
+        "embeddings": [
+          "tiktoken>=0.8.0,<0.13"
+        ],
+        "pandas": [
+          "pandas~=2.2.3"
+        ],
+        "openpyxl": [
+          "openpyxl~=3.1.5"
+        ],
+        "mem0": [
+          "mem0ai>=2.0.0,<3"
+        ],
+        "docling": [
+          "docling~=2.132.0",
+          "docling-core[chunking]>=2.98.0,<3"
+        ],
+        "chromadb": [
+          "chromadb~=1.5.9"
+        ],
+        "qdrant": [
+          "qdrant-client[fastembed]~=1.14.3"
+        ],
+        "aws": [
+          "boto3~=1.43.46",
+          "aiobotocore~=3.8.0"
+        ],
+        "watson": [
+          "ibm-watsonx-ai~=1.3.39"
+        ],
+        "voyageai": [
+          "voyageai~=0.3.5"
+        ],
+        "litellm": [
+          "litellm>=1.105.3,<1.105.4"
+        ],
+        "bedrock": [
+          "boto3~=1.43.46",
+          "aiobotocore~=3.8.0"
+        ],
+        "google-genai": [
+          "google-genai~=1.65.0"
+        ],
+        "azure-ai-inference": [
+          "azure-ai-inference~=1.0.0b9",
+          "azure-identity>=1.17.0,<2"
+        ],
+        "anthropic": [
+          "anthropic~=0.73.0"
+        ],
+        "a2a": [
+          "a2a-sdk~=0.3.10",
+          "httpx-auth~=0.23.1",
+          "httpx-sse~=0.4.0",
+          "aiocache[redis,memcached]~=0.12.3"
+        ],
+        "file-processing": [
+          "crewai-files==1.15.52"
+        ],
+        "spreadsheets": [
+          "crewai-files[spreadsheets]==1.15.52",
+          "crewai-tools==1.15.52"
+        ],
+        "pdf": [
+          "weasyprint~=70.0",
+          "markdown-it-py>=3.0.0,<5"
+        ],
+        "qdrant-edge": [
+          "qdrant-edge-py>=0.6.0"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "autogen",
+    "path": "python/packages/autogen-core/pyproject.toml",
+    "evidence_id": "E-autogen-004",
+    "observed": {
+      "name": "autogen-core",
+      "version": "0.7.5",
+      "requires-python": ">=3.10",
+      "license": {
+        "file": "LICENSE-CODE"
+      },
+      "dependencies": [
+        "pillow>=11.0.0",
+        "typing-extensions>=4.0.0",
+        "pydantic<3.0.0,>=2.10.0",
+        "protobuf~=5.29.3",
+        "opentelemetry-api>=1.34.1",
+        "jsonref~=1.1.0"
+      ]
+    }
+  },
+  {
+    "source_id": "semantic-kernel",
+    "path": "python/pyproject.toml",
+    "evidence_id": "E-semantic-kernel-003",
+    "observed": {
+      "name": "semantic-kernel",
+      "dynamic": [
+        "version"
+      ],
+      "requires-python": ">=3.11",
+      "license": {
+        "file": "LICENSE"
+      },
+      "dependencies": [
+        "azure-ai-projects >= 1.0,< 2.0",
+        "azure-ai-agents >= 1.2.0b3",
+        "aiohttp ~= 3.8",
+        "cloudevents >=1,<3",
+        "pydantic >=2.0,!=2.10.0,!=2.10.1,!=2.10.2,!=2.10.3,<2.14",
+        "pydantic-settings ~= 2.0",
+        "defusedxml ~= 0.7",
+        "azure-identity >= 1.13",
+        "numpy >= 1.25.0; python_version < '3.12'",
+        "numpy >= 1.26.0; python_version >= '3.12'",
+        "openai >= 2.0.0",
+        "openapi_core >= 0.18,<0.20",
+        "websockets >= 13, < 18",
+        "aiortc>=1.9.0",
+        "opentelemetry-api ~= 1.24",
+        "opentelemetry-sdk ~= 1.24",
+        "prance >= 23.6.21,< 26.7.20",
+        "pybars4 ~= 0.9",
+        "jinja2 ~= 3.1",
+        "nest-asyncio2 >= 1.7.4,< 2",
+        "scipy>=1.15.1",
+        "websockets >= 13, < 18",
+        "aiortc>=1.9.0",
+        "typing-extensions>=4.13",
+        "mcp>=1.26.0,<2.0"
+      ],
+      "optional-dependencies": {
+        "anthropic": [
+          "anthropic ~= 0.32"
+        ],
+        "autogen": [
+          "autogen-agentchat >= 0.2, <0.4; python_version < '3.14' and (sys_platform != 'win32' or python_version < '3.13')"
+        ],
+        "aws": [
+          "boto3>=1.36.4,<1.44.0"
+        ],
+        "azure": [
+          "azure-ai-inference >= 1.0.0b6",
+          "azure-core-tracing-opentelemetry >= 1.0.0b11",
+          "azure-search-documents >= 11.6.0b4, < 13.0.0",
+          "azure-cosmos ~= 4.7"
+        ],
+        "chroma": [
+          "chromadb >= 0.5,< 1.6"
+        ],
+        "copilotstudio": [
+          "microsoft-agents-copilotstudio-client >= 0.3.1",
+          "microsoft-agents-activity >= 0.3.1"
+        ],
+        "faiss": [
+          "faiss-cpu>=1.10.0"
+        ],
+        "google": [
+          "google-cloud-aiplatform>=1.114,<1.134",
+          "google-genai >= 1.51,< 3.1"
+        ],
+        "hugging_face": [
+          "transformers[torch] >= 5.5.0,< 6.0",
+          "sentence-transformers >= 2.2,< 6.0",
+          "torch==2.13.0"
+        ],
+        "mcp": [
+          "mcp>=1.8,<2.0"
+        ],
+        "milvus": [
+          "pymilvus >= 2.3,< 3.1",
+          "milvus >= 2.3,<2.3.8; platform_system != 'Windows'"
+        ],
+        "mistralai": [
+          "mistralai >= 1.2,< 2.0"
+        ],
+        "mongo": [
+          "pymongo >= 4.8.0, < 4.17",
+          "motor >= 3.3.2,< 3.8.0"
+        ],
+        "notebooks": [
+          "ipykernel >= 6.29,< 8.0"
+        ],
+        "ollama": [
+          "ollama ~= 0.4"
+        ],
+        "onnx": [
+          "onnxruntime>=1.26.0",
+          "onnxruntime-genai==0.18.0"
+        ],
+        "oracledb": [
+          "oracledb >= 3.4.1"
+        ],
+        "pandas": [
+          "pandas >= 2.2,< 4.0"
+        ],
+        "pinecone": [
+          "pinecone[asyncio, grpc] ~= 7.0; sys_platform == 'darwin' or sys_platform == 'linux'",
+          "pinecone[asyncio, grpc] ~= 7.3; sys_platform == 'win32'"
+        ],
+        "postgres": [
+          "psycopg[binary,pool] ~= 3.2"
+        ],
+        "qdrant": [
+          "qdrant-client ~= 1.10"
+        ],
+        "redis": [
+          "redis[hiredis] >= 6,< 9",
+          "types-redis ~= 4.6.0.20240425",
+          "redisvl ~= 0.4"
+        ],
+        "realtime": [
+          "websockets >= 13, < 18",
+          "aiortc>=1.9.0"
+        ],
+        "sql": [
+          "pyodbc >= 5.2"
+        ],
+        "usearch": [
+          "usearch >= 2.16,< 2.25",
+          "pyarrow>=12.0,<26.0"
+        ],
+        "weaviate": [
+          "weaviate-client>=4.17.0,<5.0"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "mem0",
+    "path": "pyproject.toml",
+    "evidence_id": "E-mem0-003",
+    "observed": {
+      "name": "mem0ai",
+      "version": "2.2.1",
+      "requires-python": ">=3.10,<4.0",
+      "license": "Apache-2.0",
+      "dependencies": [
+        "qdrant-client>=1.12.0",
+        "pydantic>=2.7.3",
+        "openai>=1.90.0",
+        "httpx>=0.28.0",
+        "posthog>=7.14.0",
+        "pytz>=2024.1",
+        "sqlalchemy>=2.0.31",
+        "protobuf>=5.29.6,<7.0.0"
+      ],
+      "optional-dependencies": {
+        "nlp": [
+          "spacy>=3.7.0"
+        ],
+        "vector-stores": [
+          "vecs>=0.4.0",
+          "chromadb>=0.4.24",
+          "cassandra-driver>=3.29.0",
+          "weaviate-client>=4.15.4,<5.0.0",
+          "pinecone<=7.3.0",
+          "pinecone-text>=0.10.0",
+          "faiss-cpu>=1.7.4",
+          "upstash-vector>=0.6.0",
+          "azure-search-documents>=11.4.0b8",
+          "psycopg>=3.2.8",
+          "psycopg-pool>=3.2.6,<4.0.0",
+          "pymongo>=4.13.2",
+          "pymochow>=2.2.9",
+          "pymysql>=1.1.0",
+          "dbutils>=3.0.3",
+          "valkey>=6.0.0",
+          "databricks-sdk>=0.63.0",
+          "azure-identity>=1.24.0",
+          "redis>=5.0.0,<6.0.0",
+          "redisvl>=0.1.0,<1.0.0",
+          "elasticsearch>=8.0.0,<9.0.0",
+          "pymilvus>=2.4.0,<2.6.0",
+          "langchain-aws>=0.2.23,<0.3.0",
+          "oracledb>=2.2.0"
+        ],
+        "llms": [
+          "groq>=0.3.0",
+          "together>=0.2.10",
+          "litellm>=1.83.7,<1.98.0",
+          "openai>=1.90.0",
+          "ollama>=0.3.0",
+          "vertexai>=0.1.0",
+          "google-generativeai>=0.3.0",
+          "google-genai>=1.0.0"
+        ],
+        "extras": [
+          "boto3>=1.34.0",
+          "langchain>=0.3.30,<1.0.0",
+          "langchain-community>=0.3.27,<1.0.0",
+          "langchain-core>=0.3.85,<1.0.0",
+          "sentence-transformers>=5.2.0",
+          "transformers>=5.3.0",
+          "elasticsearch>=8.0.0,<9.0.0",
+          "opensearch-py>=2.0.0",
+          "fastembed>=0.3.1"
+        ],
+        "test": [
+          "pytest>=8.2.2",
+          "pytest-mock>=3.14.0",
+          "pytest-asyncio>=0.23.7"
+        ],
+        "dev": [
+          "ruff==0.16.0",
+          "isort>=5.13.2",
+          "pre-commit>=3.5.0"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "dspy",
+    "path": "pyproject.toml",
+    "evidence_id": "E-dspy-003",
+    "observed": {
+      "name": "dspy",
+      "version": "3.5.0",
+      "requires-python": ">=3.10, <3.16",
+      "license": {
+        "file": "LICENSE"
+      },
+      "dependencies": [
+        "regex>=2023.10.3",
+        "orjson>=3.9.0",
+        "tqdm>=4.66.1",
+        "requests>=2.31.0",
+        "certifi>=2026.10.19",
+        "pydantic>=2.11.0",
+        "pyyaml>=6.0.1",
+        "jsonschema>=4.0.0",
+        "diskcache>=5.6.0",
+        "json-repair>=0.54.2",
+        "anyio",
+        "cachetools>=5.5.0",
+        "cloudpickle>=3.1.2",
+        "gepa>=0.1.4,<0.2.0; python_version < '3.15'"
+      ],
+      "optional-dependencies": {
+        "openai": [
+          "openai>=1.66.2"
+        ],
+        "anthropic": [
+          "anthropic>=0.18.0,<1.0.0"
+        ],
+        "weaviate": [
+          "weaviate-client>=4.5.4,<4.22.0"
+        ],
+        "mcp": [
+          "mcp; python_version >= '3.10'"
+        ],
+        "deno": [
+          "deno>=2.4.5,<3.0.0"
+        ],
+        "langchain": [
+          "langchain_core>=0.3.0"
+        ],
+        "optuna": [
+          "optuna>=3.4.0"
+        ],
+        "numpy": [
+          "numpy>=1.26.0"
+        ],
+        "litellm": [
+          "litellm>=1.65.8,!=1.106.0,!=1.106.1,!=1.106.2,!=1.106.3,!=1.106.4,!=1.106.5,!=1.106.6,!=1.106.7,!=1.108.0,!=1.108.1,!=1.108.2,!=1.108.3",
+          "tenacity>=8.2.3"
+        ],
+        "dev": [
+          "pytest>=6.2.5",
+          "pytest-mock>=3.12.0",
+          "pytest-asyncio>=0.26.0",
+          "pytest-xdist>=3.5.0",
+          "ruff>=0.3.0",
+          "ty==0.0.89",
+          "pre-commit>=3.7.0",
+          "virtualenv>=21.14.12",
+          "pillow>=10.1.0",
+          "datamodel_code_generator>=0.26.3",
+          "build>=1.0.3",
+          "numpy>=1.26.0",
+          "openai>=1.66.2",
+          "gepa>=0.1.4,<0.2.0"
+        ],
+        "test_extras": [
+          "mcp>=1.2.0; python_version >= '3.10'",
+          "datasets>=2.14.6",
+          "pandas>=2.1.1",
+          "optuna>=3.4.0",
+          "langchain_core>=0.3.0",
+          "numpy>=1.26.0"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "gemini-cli",
+    "path": "package.json",
+    "evidence_id": "E-gemini-cli-003",
+    "observed": {
+      "name": "@google/gemini-cli",
+      "version": "0.75.0-nightly.20261208.g47337ee16",
+      "engines": {
+        "node": ">=20.0.0"
+      },
+      "dependencies": {
+        "ink": "npm:@jrichman/ink@6.6.9",
+        "latest-version": "9.0.0",
+        "node-fetch-native": "1.6.7",
+        "proper-lockfile": "4.1.2",
+        "punycode": "2.3.1",
+        "simple-git": "4.0.2"
+      },
+      "optionalDependencies": {
+        "@github/keytar": "7.10.6",
+        "@lydell/node-pty": "1.1.0",
+        "@lydell/node-pty-darwin-arm64": "1.1.0",
+        "@lydell/node-pty-darwin-x64": "1.1.0",
+        "@lydell/node-pty-linux-x64": "1.1.0",
+        "@lydell/node-pty-win32-arm64": "1.1.0",
+        "@lydell/node-pty-win32-x64": "1.1.0",
+        "node-pty": "1.0.0"
+      },
+      "devDependencies": {
+        "@agentclientprotocol/sdk": "0.16.1",
+        "@modelcontextprotocol/sdk": "1.32.2",
+        "read-package-up": "11.0.0",
+        "@octokit/rest": "22.0.0",
+        "@types/express": "5.0.3",
+        "@types/marked": "5.0.2",
+        "@types/mime-types": "3.0.1",
+        "@types/minimatch": "5.1.2",
+        "@types/mock-fs": "4.13.4",
+        "@types/prompts": "2.4.9",
+        "@types/proper-lockfile": "4.1.4",
+        "@types/react": "19.2.0",
+        "@types/react-dom": "19.2.0",
+        "@types/shell-quote": "1.7.5",
+        "@types/ws": "8.18.1",
+        "@vitest/coverage-v8": "3.2.4",
+        "@vitest/eslint-plugin": "1.3.4",
+        "asciichart": "1.5.25",
+        "cross-env": "7.0.3",
+        "depcheck": "1.4.7",
+        "domexception": "4.0.0",
+        "esbuild": "0.25.0",
+        "esbuild-plugin-wasm": "1.1.0",
+        "eslint": "9.24.0",
+        "eslint-config-prettier": "10.1.2",
+        "eslint-plugin-headers": "1.3.3",
+        "eslint-plugin-import": "2.32.0",
+        "eslint-plugin-react": "7.37.5",
+        "eslint-plugin-react-hooks": "5.2.0",
+        "express": "5.1.0",
+        "glob": "14.0.6",
+        "globals": "16.0.0",
+        "google-artifactregistry-auth": "3.4.0",
+        "husky": "9.1.7",
+        "json": "11.0.0",
+        "lint-staged": "16.1.6",
+        "memfs": "4.42.0",
+        "mnemonist": "0.40.3",
+        "mock-fs": "5.5.0",
+        "msw": "2.10.4",
+        "npm-run-all": "4.1.5",
+        "prettier": "3.5.3",
+        "react-devtools-core": "6.1.2",
+        "react-dom": "19.2.4",
+        "semver": "7.7.2",
+        "strip-ansi": "7.1.2",
+        "ts-prune": "0.10.3",
+        "tsx": "4.20.3",
+        "typescript": "5.8.3",
+        "typescript-eslint": "8.30.1",
+        "vitest": "3.2.4",
+        "yargs": "17.7.2"
+      }
+    }
+  },
+  {
+    "source_id": "gemini-cli",
+    "path": "packages/core/package.json",
+    "evidence_id": "E-gemini-cli-004",
+    "observed": {
+      "name": "@google/gemini-cli-core",
+      "version": "0.75.0-nightly.20261208.g47337ee16",
+      "license": "Apache-2.0",
+      "engines": {
+        "node": ">=20"
+      },
+      "dependencies": {
+        "@a2a-js/sdk": "0.3.11",
+        "@bufbuild/protobuf": "2.11.0",
+        "@google-cloud/logging": "11.2.1",
+        "@google-cloud/opentelemetry-cloud-monitoring-exporter": "0.21.0",
+        "@google-cloud/opentelemetry-cloud-trace-exporter": "3.0.0",
+        "@google/genai": "1.30.0",
+        "@grpc/grpc-js": "1.14.6",
+        "@iarna/toml": "2.2.5",
+        "@modelcontextprotocol/sdk": "1.32.2",
+        "@opentelemetry/api": "1.9.0",
+        "@opentelemetry/api-logs": "0.222.0",
+        "@opentelemetry/core": "2.11.0",
+        "@opentelemetry/exporter-logs-otlp-grpc": "0.222.0",
+        "@opentelemetry/exporter-logs-otlp-http": "0.222.0",
+        "@opentelemetry/exporter-metrics-otlp-grpc": "0.222.0",
+        "@opentelemetry/exporter-metrics-otlp-http": "0.222.0",
+        "@opentelemetry/exporter-trace-otlp-grpc": "0.222.0",
+        "@opentelemetry/exporter-trace-otlp-http": "0.222.0",
+        "@opentelemetry/instrumentation-http": "0.222.0",
+        "@opentelemetry/otlp-exporter-base": "0.222.0",
+        "@opentelemetry/resources": "2.11.0",
+        "@opentelemetry/sdk-logs": "0.222.0",
+        "@opentelemetry/sdk-metrics": "2.11.0",
+        "@opentelemetry/sdk-node": "0.222.0",
+        "@opentelemetry/sdk-trace-base": "2.11.0",
+        "@opentelemetry/sdk-trace-node": "2.11.0",
+        "@opentelemetry/semantic-conventions": "1.39.0",
+        "@types/html-to-text": "9.0.4",
+        "@xterm/headless": "5.5.0",
+        "ajv": "8.20.0",
+        "ajv-formats": "3.0.1",
+        "chokidar": "5.0.0",
+        "command-exists": "1.2.9",
+        "diff": "8.0.3",
+        "dotenv": "17.2.4",
+        "dotenv-expand": "12.0.3",
+        "execa": "9.6.1",
+        "fast-levenshtein": "2.0.6",
+        "fdir": "6.4.6",
+        "fzf": "0.5.2",
+        "glob": "14.0.6",
+        "google-auth-library": "10.9.0",
+        "html-to-text": "9.0.5",
+        "http-proxy-agent": "7.0.2",
+        "https-proxy-agent": "7.0.6",
+        "ignore": "7.0.0",
+        "ipaddr.js": "1.9.1",
+        "isbinaryfile": "5.0.7",
+        "js-yaml": "4.3.2",
+        "json-stable-stringify": "1.3.0",
+        "marked": "15.0.12",
+        "mime": "4.0.7",
+        "mnemonist": "0.40.3",
+        "open": "10.1.2",
+        "picomatch": "4.0.7",
+        "proper-lockfile": "4.1.2",
+        "puppeteer-core": "24.0.0",
+        "re2js": "2.9.0",
+        "read-package-up": "11.0.0",
+        "shell-quote": "1.12.0",
+        "simple-git": "4.0.2",
+        "strip-ansi": "7.1.0",
+        "strip-json-comments": "3.1.1",
+        "systeminformation": "5.33.18",
+        "tree-sitter-bash": "0.25.0",
+        "undici": "7.30.1",
+        "uuid": "13.0.2",
+        "web-tree-sitter": "0.25.10",
+        "zod": "3.25.76",
+        "zod-to-json-schema": "3.25.1"
+      },
+      "optionalDependencies": {
+        "@github/keytar": "7.10.6",
+        "@lydell/node-pty": "1.1.0",
+        "@lydell/node-pty-darwin-arm64": "1.1.0",
+        "@lydell/node-pty-darwin-x64": "1.1.0",
+        "@lydell/node-pty-linux-x64": "1.1.0",
+        "@lydell/node-pty-win32-arm64": "1.1.0",
+        "@lydell/node-pty-win32-x64": "1.1.0",
+        "node-pty": "1.0.0"
+      },
+      "devDependencies": {
+        "@google/gemini-cli-test-utils": "file:../test-utils",
+        "@types/fast-levenshtein": "0.0.4",
+        "@types/js-yaml": "4.0.9",
+        "@types/json-stable-stringify": "1.1.0",
+        "@types/picomatch": "4.0.1",
+        "chrome-devtools-mcp": "0.19.0",
+        "msw": "2.3.4",
+        "typescript": "5.8.3",
+        "vitest": "3.2.4"
+      }
+    }
+  },
+  {
+    "source_id": "copilot",
+    "path": "nodejs/package.json",
+    "evidence_id": "E-copilot-003",
+    "observed": {
+      "name": "@microsoft/copilot-sdk",
+      "version": "0.0.0-dev",
+      "license": "MIT",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "dependencies": {
+        "koffi": "3.3.8",
+        "lossless-json": "4.3.3",
+        "vscode-jsonrpc": "10.0.0",
+        "zod": "4.6.7"
+      }
+    }
+  },
+  {
+    "source_id": "agent-skills-standard",
+    "path": "package.json",
+    "evidence_id": "E-agent-skills-standard-003",
+    "observed": {
+      "name": "agentskills"
+    }
+  },
+  {
+    "source_id": "agent-skills-standard",
+    "path": "skills-ref/pyproject.toml",
+    "evidence_id": "E-agent-skills-standard-005",
+    "observed": {
+      "name": "skills-ref",
+      "version": "0.1.0",
+      "requires-python": ">=3.11",
+      "license": "Apache-2.0",
+      "dependencies": [
+        "click>=8.0",
+        "strictyaml>=1.7.3"
+      ]
+    }
+  },
+  {
+    "source_id": "mcp-spec",
+    "path": "package.json",
+    "evidence_id": "E-mcp-spec-003",
+    "observed": {
+      "name": "@modelcontextprotocol/specification",
+      "version": "0.1.0",
+      "license": "SEE LICENSE IN LICENSE",
+      "engines": {
+        "node": ">=24"
+      },
+      "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "ajv": "^8.20.0",
+        "ajv-formats": "^3.0.1",
+        "cheerio": "^1.2.0",
+        "eslint": "^10.15.0",
+        "eslint-config-prettier": "^10.1.8",
+        "glob": "^14.0.6",
+        "mint": "4.3.96",
+        "prettier": "^3.10.1",
+        "remark-mdx": "^3.1.1",
+        "remark-parse": "^11.0.0",
+        "tsx": "^4.23.15",
+        "typedoc": "^0.28.20",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.74.0",
+        "typescript-json-schema": "0.68.0",
+        "unified": "^11.0.5"
+      }
+    }
+  },
+  {
+    "source_id": "mcp-python-sdk",
+    "path": "pyproject.toml",
+    "evidence_id": "E-mcp-python-sdk-003",
+    "observed": {
+      "name": "mcp",
+      "dynamic": [
+        "version",
+        "dependencies"
+      ],
+      "requires-python": ">=3.11",
+      "license": {
+        "text": "MIT"
+      },
+      "optional-dependencies": {
+        "rich": [
+          "rich>=13.9.4"
+        ],
+        "cli": [
+          "typer>=0.16.0",
+          "python-dotenv>=1.0.0"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "mcp-registry",
+    "path": "go.mod",
+    "evidence_id": "E-mcp-registry-003",
+    "observed": {
+      "module": "github.com/modelcontextprotocol/registry",
+      "go_version": "1.26.10",
+      "requirements": [
+        {
+          "module": "cloud.google.com/go/auth",
+          "version": "v0.24.5",
+          "indirect": false
+        },
+        {
+          "module": "cloud.google.com/go/kms",
+          "version": "v1.37.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/Azure/azure-sdk-for-go/sdk/azidentity",
+          "version": "v1.15.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys",
+          "version": "v1.6.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/caarlos0/env/v11",
+          "version": "v11.4.2",
+          "indirect": false
+        },
+        {
+          "module": "github.com/coreos/go-oidc/v3",
+          "version": "v3.22.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/danielgtaylor/huma/v2",
+          "version": "v2.41.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/golang-jwt/jwt/v5",
+          "version": "v5.4.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/google/go-containerregistry",
+          "version": "v0.22.1",
+          "indirect": false
+        },
+        {
+          "module": "github.com/jackc/pgx/v5",
+          "version": "v5.13.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/prometheus/client_golang",
+          "version": "v1.25.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/rs/cors",
+          "version": "v1.11.1",
+          "indirect": false
+        },
+        {
+          "module": "github.com/santhosh-tekuri/jsonschema/v5",
+          "version": "v5.3.1",
+          "indirect": false
+        },
+        {
+          "module": "github.com/stretchr/testify",
+          "version": "v1.12.1",
+          "indirect": false
+        },
+        {
+          "module": "go.opentelemetry.io/contrib/instrumentation/runtime",
+          "version": "v0.73.0",
+          "indirect": false
+        },
+        {
+          "module": "go.opentelemetry.io/otel",
+          "version": "v1.48.0",
+          "indirect": false
+        },
+        {
+          "module": "go.opentelemetry.io/otel/exporters/prometheus",
+          "version": "v0.70.0",
+          "indirect": false
+        },
+        {
+          "module": "go.opentelemetry.io/otel/metric",
+          "version": "v1.48.0",
+          "indirect": false
+        },
+        {
+          "module": "go.opentelemetry.io/otel/sdk",
+          "version": "v1.48.0",
+          "indirect": false
+        },
+        {
+          "module": "go.opentelemetry.io/otel/sdk/metric",
+          "version": "v1.48.0",
+          "indirect": false
+        },
+        {
+          "module": "golang.org/x/mod",
+          "version": "v0.43.0",
+          "indirect": false
+        },
+        {
+          "module": "golang.org/x/text",
+          "version": "v0.44.0",
+          "indirect": false
+        },
+        {
+          "module": "golang.org/x/time",
+          "version": "v0.16.0",
+          "indirect": false
+        },
+        {
+          "module": "gopkg.in/yaml.v3",
+          "version": "v3.0.1",
+          "indirect": false
+        },
+        {
+          "module": "cloud.google.com/go",
+          "version": "v0.123.0",
+          "indirect": true
+        },
+        {
+          "module": "cloud.google.com/go/auth/oauth2adapt",
+          "version": "v0.3.1",
+          "indirect": true
+        },
+        {
+          "module": "cloud.google.com/go/compute/metadata",
+          "version": "v0.10.0",
+          "indirect": true
+        },
+        {
+          "module": "cloud.google.com/go/iam",
+          "version": "v1.14.0",
+          "indirect": true
+        },
+        {
+          "module": "cloud.google.com/go/longrunning",
+          "version": "v1.5.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/Azure/azure-sdk-for-go/sdk/azcore",
+          "version": "v1.24.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/Azure/azure-sdk-for-go/sdk/internal",
+          "version": "v1.13.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal",
+          "version": "v1.2.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/AzureAD/microsoft-authentication-library-for-go",
+          "version": "v1.10.1",
+          "indirect": true
+        },
+        {
+          "module": "github.com/beorn7/perks",
+          "version": "v1.0.1",
+          "indirect": true
+        },
+        {
+          "module": "github.com/cespare/xxhash/v2",
+          "version": "v2.3.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/docker/cli",
+          "version": "v29.7.2+incompatible",
+          "indirect": true
+        },
+        {
+          "module": "github.com/docker/docker-credential-helpers",
+          "version": "v0.9.3",
+          "indirect": true
+        },
+        {
+          "module": "github.com/felixge/httpsnoop",
+          "version": "v1.1.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/go-jose/go-jose/v4",
+          "version": "v4.1.8",
+          "indirect": true
+        },
+        {
+          "module": "github.com/go-logr/logr",
+          "version": "v1.4.4",
+          "indirect": true
+        },
+        {
+          "module": "github.com/go-logr/stdr",
+          "version": "v1.2.2",
+          "indirect": true
+        },
+        {
+          "module": "github.com/google/s2a-go",
+          "version": "v0.1.11",
+          "indirect": true
+        },
+        {
+          "module": "github.com/google/uuid",
+          "version": "v1.6.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/googleapis/enterprise-certificate-proxy",
+          "version": "v0.3.25",
+          "indirect": true
+        },
+        {
+          "module": "github.com/googleapis/gax-go/v2",
+          "version": "v2.27.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/jackc/pgpassfile",
+          "version": "v1.0.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/jackc/pgservicefile",
+          "version": "v0.0.0-20240606120523-5a60cdf6a761",
+          "indirect": true
+        },
+        {
+          "module": "github.com/jackc/puddle/v2",
+          "version": "v2.2.3",
+          "indirect": true
+        },
+        {
+          "module": "github.com/klauspost/compress",
+          "version": "v1.20.4",
+          "indirect": true
+        },
+        {
+          "module": "github.com/kr/text",
+          "version": "v0.2.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/kylelemons/godebug",
+          "version": "v1.1.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/munnerz/goautoneg",
+          "version": "v0.0.0-20191010083416-a7dc8b61c822",
+          "indirect": true
+        },
+        {
+          "module": "github.com/opencontainers/go-digest",
+          "version": "v1.0.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/opencontainers/image-spec",
+          "version": "v1.1.1",
+          "indirect": true
+        },
+        {
+          "module": "github.com/pandatix/go-abnf",
+          "version": "v0.5.5",
+          "indirect": true
+        },
+        {
+          "module": "github.com/pkg/browser",
+          "version": "v0.0.0-20240102092130-5ac0b6a4141c",
+          "indirect": true
+        },
+        {
+          "module": "github.com/prometheus/client_model",
+          "version": "v0.6.3",
+          "indirect": true
+        },
+        {
+          "module": "github.com/prometheus/common",
+          "version": "v0.74.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/prometheus/otlptranslator",
+          "version": "v1.0.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/prometheus/procfs",
+          "version": "v0.23.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/sirupsen/logrus",
+          "version": "v1.9.4",
+          "indirect": true
+        },
+        {
+          "module": "go.opentelemetry.io/auto/sdk",
+          "version": "v1.2.2",
+          "indirect": true
+        },
+        {
+          "module": "go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc",
+          "version": "v0.72.0",
+          "indirect": true
+        },
+        {
+          "module": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+          "version": "v0.72.0",
+          "indirect": true
+        },
+        {
+          "module": "go.opentelemetry.io/otel/log",
+          "version": "v1.48.0",
+          "indirect": true
+        },
+        {
+          "module": "go.opentelemetry.io/otel/metric/x",
+          "version": "v0.70.0",
+          "indirect": true
+        },
+        {
+          "module": "go.opentelemetry.io/otel/trace",
+          "version": "v1.48.0",
+          "indirect": true
+        },
+        {
+          "module": "go.yaml.in/yaml/v3",
+          "version": "v3.0.6",
+          "indirect": true
+        },
+        {
+          "module": "golang.org/x/crypto",
+          "version": "v0.60.0",
+          "indirect": true
+        },
+        {
+          "module": "golang.org/x/net",
+          "version": "v0.64.0",
+          "indirect": true
+        },
+        {
+          "module": "golang.org/x/oauth2",
+          "version": "v0.38.0",
+          "indirect": true
+        },
+        {
+          "module": "golang.org/x/sync",
+          "version": "v0.25.0",
+          "indirect": true
+        },
+        {
+          "module": "golang.org/x/sys",
+          "version": "v0.50.0",
+          "indirect": true
+        },
+        {
+          "module": "google.golang.org/api",
+          "version": "v0.317.0",
+          "indirect": true
+        },
+        {
+          "module": "google.golang.org/genproto",
+          "version": "v0.0.0-20261012220534-4341edf3f941",
+          "indirect": true
+        },
+        {
+          "module": "google.golang.org/genproto/googleapis/api",
+          "version": "v0.0.0-20261012220534-4341edf3f941",
+          "indirect": true
+        },
+        {
+          "module": "google.golang.org/genproto/googleapis/rpc",
+          "version": "v0.0.0-20261118221215-c8830f628b3f",
+          "indirect": true
+        },
+        {
+          "module": "google.golang.org/grpc",
+          "version": "v1.85.0",
+          "indirect": true
+        },
+        {
+          "module": "google.golang.org/protobuf",
+          "version": "v1.36.12",
+          "indirect": true
+        },
+        {
+          "module": "gotest.tools/v3",
+          "version": "v3.5.2",
+          "indirect": true
+        }
+      ],
+      "qualification": "Declared module requirements only; no resolution/installation"
+    }
+  },
+  {
+    "source_id": "llmlingua",
+    "path": "pyproject.toml",
+    "evidence_id": "E-llmlingua-003",
+    "observed": {}
+  },
+  {
+    "source_id": "llmlingua",
+    "path": "setup.py",
+    "evidence_id": "E-llmlingua-005",
+    "observed": {
+      "qualification": "See pinned source; not automatically interpreted"
+    }
+  },
+  {
+    "source_id": "langfuse",
+    "path": "package.json",
+    "evidence_id": "E-langfuse-003",
+    "observed": {
+      "name": "langfuse",
+      "version": "4.98.0",
+      "license": "MIT",
+      "engines": {
+        "node": "26",
+        "pnpm": "12.23.0"
+      },
+      "devDependencies": {
+        "@release-it/bumper": "^7.0.6",
+        "dotenv-cli": "^7.4.4",
+        "eslint-scope": "^9.1.2",
+        "espree": "^11.2.0",
+        "globals": "^16.5.0",
+        "husky": "^9.1.7",
+        "knip": "^6.22.0",
+        "oxfmt": "^0.78.0",
+        "oxlint": "^1.90.0",
+        "oxlint-tsgolint": "^7.0.2005",
+        "release-it": "^20.2.0",
+        "ts7": "npm:typescript@^7.0.2",
+        "turbo": "2.11.9"
+      }
+    }
+  },
+  {
+    "source_id": "langfuse",
+    "path": "packages/shared/package.json",
+    "evidence_id": "E-langfuse-013",
+    "observed": {
+      "name": "@langfuse/shared",
+      "version": "1.0.0",
+      "license": "MIT",
+      "engines": {
+        "node": "26"
+      },
+      "dependencies": {
+        "@ag-ui/client": "catalog:",
+        "@ag-ui/core": "catalog:",
+        "@ai-sdk/amazon-bedrock": "^5.0.139",
+        "@ai-sdk/anthropic": "^4.0.102",
+        "@ai-sdk/azure": "^4.0.123",
+        "@ai-sdk/google": "^4.0.118",
+        "@ai-sdk/google-vertex": "^5.0.138",
+        "@ai-sdk/openai": "^4.0.115",
+        "@ai-sdk/openai-compatible": "^3.0.90",
+        "@ai-sdk/typesafe-ai": "^3.0.38",
+        "@aws-crypto/sha256-js": "5.2.0",
+        "@aws-sdk/client-cloudwatch": "catalog:",
+        "@aws-sdk/client-lambda": "catalog:",
+        "@aws-sdk/client-s3": "catalog:",
+        "@aws-sdk/client-sesv2": "catalog:",
+        "@aws-sdk/credential-providers": "catalog:",
+        "@aws-sdk/lib-storage": "catalog:",
+        "@aws-sdk/s3-request-presigner": "catalog:",
+        "@azure/identity": "^4.14.1",
+        "@azure/storage-blob": "^12.26.0",
+        "@clickhouse/client": "1.23.1",
+        "@google-cloud/storage": "^8.4.0",
+        "@opentelemetry/api": ">=1.0.0 <1.10.0",
+        "@opentelemetry/otlp-transformer": "^0.222.0",
+        "@opentelemetry/resources": "^2.11.0",
+        "@opentelemetry/sdk-trace-base": "^2.11.0",
+        "@prisma/client": "^6.19.3",
+        "@react-email/components": "^0.5.1",
+        "@react-email/render": "^1.2.1",
+        "@slack/oauth": "3.0.5",
+        "@slack/web-api": "^7.15.0",
+        "@smithy/node-http-handler": "4.14.2",
+        "@smithy/signature-v4": "5.6.4",
+        "@types/bcryptjs": "^2.4.6",
+        "ai": "^7.0.170",
+        "ajv": "^8.18.0",
+        "ajv-formats": "^3.0.1",
+        "bcryptjs": "^2.4.3",
+        "bullmq": "^5.76.3",
+        "date-fns": "^3.6.0",
+        "dd-trace": "5.131.1",
+        "decimal.js": "^10.4.3",
+        "exponential-backoff": "^3.1.2",
+        "google-auth-library": "^11.3.3",
+        "ioredis": "catalog:",
+        "ipaddr.js": "^2.2.0",
+        "jsonpath-plus": "11.0.1",
+        "kysely": "0.29.9",
+        "lodash": "^4.18.1",
+        "lossless-json": "^4.1.1",
+        "lru-cache": "^11.2.7",
+        "nodemailer": "^10.4.1",
+        "oci-common": "^2.140.0",
+        "oci-objectstorage": "^2.140.0",
+        "safe-regex2": "^5.0.0",
+        "slackify-markdown": "^5.0.0",
+        "undici": "^7.30.5",
+        "uuid": "^14.0.2",
+        "winston": "^3.15.0",
+        "zod": "^4.6.6"
+      },
+      "peerDependencies": {
+        "@types/react": "~19.3.0",
+        "react": "~19.3.1"
+      },
+      "devDependencies": {
+        "@opentelemetry/context-async-hooks": "^2.11.0",
+        "@repo/oxlint-config": "workspace:*",
+        "@repo/typescript-config": "workspace:*",
+        "@types/lodash": "^4.17.24",
+        "@types/node": "^26.6.11",
+        "@types/nodemailer": "^8.0.1",
+        "@types/react": "19.3.0",
+        "dotenv-cli": "^7.4.4",
+        "next-auth": "^4.24.14",
+        "prisma": "^6.19.3",
+        "tsx": "^4.20.5",
+        "typescript": "catalog:",
+        "vitest": "^4.1.12"
+      }
+    }
+  },
+  {
+    "source_id": "qmd",
+    "path": "package.json",
+    "evidence_id": "E-qmd-003",
+    "observed": {
+      "name": "@tobilu/qmd",
+      "version": "2.9.0",
+      "license": "MIT",
+      "engines": {
+        "node": ">=22.0.0"
+      },
+      "dependencies": {
+        "@modelcontextprotocol/server": "2.4.0",
+        "better-sqlite3": "13.2.0",
+        "fast-glob": "3.3.3",
+        "node-llama-cpp": "3.22.3",
+        "picomatch": "4.0.7",
+        "sqlite-vec": "0.1.9",
+        "tree-sitter-go": "0.25.0",
+        "tree-sitter-python": "0.25.0",
+        "tree-sitter-rust": "0.24.0",
+        "tree-sitter-typescript": "0.23.2",
+        "web-tree-sitter": "0.27.2",
+        "yaml": "2.9.1",
+        "zod": "4.6.7"
+      },
+      "optionalDependencies": {
+        "sqlite-vec-darwin-arm64": "0.1.9",
+        "sqlite-vec-darwin-x64": "0.1.9",
+        "sqlite-vec-linux-arm64": "0.1.9",
+        "sqlite-vec-linux-x64": "0.1.9",
+        "sqlite-vec-windows-x64": "0.1.9"
+      },
+      "peerDependencies": {
+        "typescript": "^5.9.3"
+      },
+      "devDependencies": {
+        "@oxlint/plugins": "1.94.0",
+        "@types/better-sqlite3": "9.6.0",
+        "@types/bun": "1.4.4",
+        "oxlint": "1.94.0",
+        "tsx": "4.23.15",
+        "vitest": "3.2.7"
+      }
+    }
+  },
+  {
+    "source_id": "llamaindex",
+    "path": "pyproject.toml",
+    "evidence_id": "E-llamaindex-003",
+    "observed": {
+      "name": "llama-index",
+      "version": "0.14.26",
+      "requires-python": ">=3.11,<4.0",
+      "license": "MIT",
+      "dependencies": [
+        "llama-index-core>=0.14.26,<0.15.0",
+        "llama-index-embeddings-openai>=0.6.0,<0.9",
+        "llama-index-llms-openai>=0.7.0,<0.10",
+        "nltk>=3.9.3"
+      ]
+    }
+  },
+  {
+    "source_id": "llamaindex",
+    "path": "llama-index-core/pyproject.toml",
+    "evidence_id": "E-llamaindex-004",
+    "observed": {
+      "name": "llama-index-core",
+      "version": "0.14.27",
+      "requires-python": ">=3.11,<4.0",
+      "license": "MIT",
+      "dependencies": [
+        "SQLAlchemy[asyncio]>=1.4.49",
+        "dataclasses-json",
+        "deprecated>=1.2.9.3",
+        "fsspec>=2023.5.0",
+        "httpx",
+        "nest-asyncio>=1.5.8,<2",
+        "nltk>=3.9.3",
+        "numpy",
+        "tenacity>=8.2.0,!=8.4.0,<10.0.0",
+        "tiktoken>=0.7.0",
+        "typing-extensions>=4.5.0",
+        "typing-inspect>=0.8.0",
+        "requests>=2.31.0",
+        "aiohttp>=3.8.6,<4",
+        "networkx>=3.0",
+        "dirtyjson>=1.0.8,<2",
+        "tqdm>=4.66.1,<5",
+        "pillow>=9.0.0",
+        "PyYAML>=6.0.1",
+        "wrapt",
+        "pydantic>=2.8.0",
+        "filetype>=1.2.0,<2",
+        "eval-type-backport>=0.2.0,<0.3 ; python_version < '3.10'",
+        "banks>=2.3.0,<3",
+        "aiosqlite",
+        "llama-index-workflows>=2.14.0,<3",
+        "setuptools>=80.9.0",
+        "platformdirs",
+        "tinytag>=2.2.0"
+      ]
+    }
+  },
+  {
+    "source_id": "swe-bench",
+    "path": "pyproject.toml",
+    "evidence_id": "E-swe-bench-003",
+    "observed": {
+      "name": "swebench",
+      "dynamic": [
+        "version"
+      ],
+      "requires-python": ">=3.10",
+      "license": {
+        "file": "LICENSE"
+      },
+      "dependencies": [
+        "beautifulsoup4",
+        "chardet",
+        "datasets",
+        "docker",
+        "ghapi<2",
+        "GitPython",
+        "huggingface_hub>=1.20",
+        "modal",
+        "pre-commit",
+        "python-dotenv",
+        "PyYAML",
+        "requests",
+        "rich",
+        "typer",
+        "tenacity",
+        "tqdm",
+        "unidiff"
+      ],
+      "optional-dependencies": {
+        "datasets": [
+          "protobuf",
+          "sentencepiece",
+          "tiktoken",
+          "transformers",
+          "openai",
+          "anthropic",
+          "litellm>=1.85.0,<2.0",
+          "jedi"
+        ],
+        "inference": [
+          "torch>=2.0.0",
+          "anthropic",
+          "litellm>=1.85.0,<2.0",
+          "jedi",
+          "openai",
+          "peft",
+          "protobuf",
+          "sentencepiece",
+          "tiktoken",
+          "transformers",
+          "triton",
+          "flash_attn>=2.0.0",
+          "requests"
+        ],
+        "test": [
+          "pytest",
+          "pytest-cov"
+        ],
+        "docs": [
+          "mkdocs",
+          "mkdocs-material",
+          "mkdocs-glightbox",
+          "mkdocstrings",
+          "mkdocstrings-python",
+          "mike",
+          "pymdown-extensions",
+          "mkdocs-include-markdown-plugin"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "promptfoo",
+    "path": "package.json",
+    "evidence_id": "E-promptfoo-003",
+    "observed": {
+      "name": "promptfoo",
+      "version": "0.128.0",
+      "license": "MIT",
+      "engines": {
+        "node": "^22.22.2 || ^24.15.0 || >=26"
+      },
+      "dependencies": {
+        "@anthropic-ai/sdk": "1.15.0",
+        "@apidevtools/json-schema-ref-parser": "^16.1.0",
+        "@hono/node-server": "2.1.11",
+        "@inquirer/checkbox": "^5.3.1",
+        "@inquirer/confirm": "^6.4.1",
+        "@inquirer/core": "^12.1.1",
+        "@inquirer/editor": "^5.5.0",
+        "@inquirer/input": "^5.2.1",
+        "@inquirer/search": "^4.4.1",
+        "@inquirer/select": "^5.3.1",
+        "@libsql/client": "^0.18.0",
+        "@opentelemetry/api": "^1.10.0",
+        "@opentelemetry/context-async-hooks": "^3.0.0",
+        "@opentelemetry/core": "3.1.2",
+        "@opentelemetry/exporter-trace-otlp-http": "^0.302.0",
+        "@opentelemetry/resources": "^3.0.0",
+        "@opentelemetry/sdk-trace": "^3.0.0",
+        "@opentelemetry/semantic-conventions": "^1.40.0",
+        "acorn": "^8.19.0",
+        "ai": "^6.0.286",
+        "ajv": "^8.18.0",
+        "ajv-formats": "^3.0.1",
+        "async": "^3.2.6",
+        "binary-extensions": "^3.2.0",
+        "cache-manager": ">=7.2.8 <7.2.10",
+        "chalk": "^6.0.0",
+        "chokidar": "6.0.0",
+        "cli-progress": "^3.12.0",
+        "cli-table3": "^0.6.5",
+        "commander": "^15.0.0",
+        "compression": "^1.8.2",
+        "cors": "^2.8.6",
+        "cross-spawn": "^8.0.0",
+        "csv-parse": "^7.0.3",
+        "csv-stringify": "^6.9.0",
+        "dedent": "^1.7.2",
+        "drizzle-orm": "^0.45.3",
+        "express": "^5.3.0",
+        "exsolve": "^1.2.0",
+        "fast-deep-equal": "^3.1.3",
+        "fast-xml-parser": "^5.12.1",
+        "fastest-levenshtein": "^1.0.16",
+        "glob": "14.0.7",
+        "http-z": "^8.1.1",
+        "js-rouge": "^3.2.1",
+        "js-yaml": "5.5.0",
+        "json5": "^2.2.3",
+        "keyv": "^6.1.0",
+        "keyv-file": "^5.3.3",
+        "lru-cache": "^11.5.3",
+        "minimatch": "^11.0.10",
+        "nunjucks": "^3.2.4",
+        "openai": "^7.65.0",
+        "opener": "^1.5.2",
+        "ora": "^10.0.0",
+        "parse5": "^8.1.1",
+        "posthog-node": "~5.24.10",
+        "protobufjs": "^8.8.1",
+        "proxy-agent": "^8.0.3",
+        "proxy-from-env": "^2.1.0",
+        "python-shell": "^5.0.0",
+        "rfdc": "^1.4.1",
+        "saxes": "^6.0.0",
+        "semver": "^7.7.4",
+        "signal-exit": "4.1.0",
+        "socket.io": "^4.8.4",
+        "socket.io-client": "^4.8.4",
+        "text-extensions": "^3.1.0",
+        "tsx": "^4.23.11",
+        "undici": ">=7.30.2 <8",
+        "winston": "^3.19.0",
+        "ws": "^8.23.1",
+        "zod": "^4.6.7"
+      },
+      "optionalDependencies": {
+        "@aws/bedrock-token-generator": "^1.1.0",
+        "@aws-sdk/client-bedrock-agent-runtime": "^3.1045.0",
+        "@aws-sdk/client-bedrock-runtime": "^3.1045.0",
+        "@aws-sdk/client-s3": "^3.1003.0",
+        "@aws-sdk/client-sagemaker-runtime": "^3.1045.0",
+        "@aws-sdk/credential-provider-sso": "^3.972.16",
+        "@azure-rest/core-client": "^2.9.0",
+        "@azure/identity": "^4.14.1",
+        "@azure/msal-node": "^7.1.0",
+        "@azure/storage-blob": "^12.31.0",
+        "@fal-ai/client": "~1.11.0",
+        "@modelcontextprotocol/sdk": "^1.32.2",
+        "@modelcontextprotocol/server-filesystem": "2.4.1",
+        "@smithy/node-http-handler": "^4.4.14",
+        "google-auth-library": "^11.3.4",
+        "hono": "^4.13.23",
+        "natural": "^8.2.6",
+        "node-sql-parser": "^5.4.0",
+        "pdf-parse": "^2.4.5",
+        "read-excel-file": "^9.3.19",
+        "sharp": "^0.35.5"
+      },
+      "peerDependencies": {
+        "@anthropic-ai/claude-agent-sdk": "*",
+        "@huggingface/transformers": "*",
+        "@ibm-cloud/watsonx-ai": "*",
+        "@langfuse/client": "*",
+        "@openai/agents": "*",
+        "@openai/codex-sdk": "*",
+        "@openai/codex-security": ">=0.2.0 <0.12.0",
+        "@opencode-ai/sdk": "*",
+        "@slack/web-api": "*",
+        "ibm-cloud-sdk-core": "*",
+        "jks-js": "^1.1.5",
+        "playwright": "*",
+        "playwright-extra": "*",
+        "puppeteer-extra-plugin-stealth": "*"
+      },
+      "devDependencies": {
+        "@anthropic-ai/claude-agent-sdk": "0.3.333",
+        "@asteasolutions/zod-to-openapi": "^9.1.0",
+        "@aws-sdk/client-bedrock-agent-runtime": "^3.1045.0",
+        "@aws-sdk/client-bedrock-runtime": "^3.1045.0",
+        "@aws-sdk/client-s3": "^3.1003.0",
+        "@aws-sdk/client-sagemaker-runtime": "^3.1045.0",
+        "@aws-sdk/credential-provider-sso": "^3.972.16",
+        "@aws/bedrock-token-generator": "^1.1.0",
+        "@biomejs/biome": "2.6.9",
+        "@fal-ai/client": "~1.11.0",
+        "@ibm-cloud/watsonx-ai": "^1.7.17",
+        "@langfuse/client": "^6.1.0",
+        "@openai/agents": "^0.23.0",
+        "@openai/codex-sdk": "^0.172.0",
+        "@openai/codex-security": "^0.11.0",
+        "@opencode-ai/sdk": "^1.19.6",
+        "@slack/web-api": "^8.5.0",
+        "@smithy/types": "^4.13.0",
+        "@types/async": "^3.2.25",
+        "@types/cli-progress": "^3.11.6",
+        "@types/compression": "^1.8.1",
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.6",
+        "@types/jsdom": "^30.0.0",
+        "@types/node": "^26.6.11",
+        "@types/nunjucks": "^3.2.6",
+        "@types/opener": "^1.4.3",
+        "@types/proxy-from-env": "^1.0.4",
+        "@types/semver": "^7.7.1",
+        "@types/source-map-support": "^0.5.10",
+        "@types/supertest": "^7.0.0",
+        "@types/ws": "^8.18.1",
+        "@vitest/coverage-v8": "^5.1.2",
+        "block-no-verify": "1.4.6",
+        "concurrently": "^10.0.0",
+        "drizzle-kit": "^0.31.11",
+        "express-rate-limit": "^8.2.2",
+        "husky": "^9.1.7",
+        "ibm-cloud-sdk-core": "5.6.2",
+        "knip": "~6.27.0",
+        "node-sql-parser": "^5.4.0",
+        "oxc-parser": "^0.161.0",
+        "pdf-parse": "^2.4.5",
+        "playwright": "^1.63.0",
+        "playwright-extra": "^4.3.6",
+        "prettier": "^3.9.10",
+        "puppeteer-extra-plugin-stealth": "^2.11.2",
+        "read-excel-file": "^9.3.19",
+        "source-map-support": "^0.5.21",
+        "supertest": "^7.3.0",
+        "tsdown": "0.23.8",
+        "typescript": "^7.0.0",
+        "vitest": "^5.1.2",
+        "yaml": "^2.9.0"
+      }
+    }
+  },
+  {
+    "source_id": "smolagents",
+    "path": "pyproject.toml",
+    "evidence_id": "E-smolagents-003",
+    "observed": {
+      "name": "smolagents",
+      "version": "1.27.0.dev0",
+      "requires-python": ">=3.10",
+      "dependencies": [
+        "huggingface-hub>=0.31.2",
+        "requests>=2.32.3",
+        "rich>=13.9.4",
+        "jinja2>=3.1.4",
+        "pillow>=10.0.1",
+        "python-dotenv"
+      ],
+      "optional-dependencies": {
+        "bedrock": [
+          "boto3>=1.36.18"
+        ],
+        "blaxel": [
+          "blaxel>=0.2.19",
+          "websocket-client"
+        ],
+        "torch": [
+          "torch",
+          "torchvision",
+          "numpy>=1.21.2"
+        ],
+        "audio": [
+          "soundfile",
+          "smolagents[torch]"
+        ],
+        "docker": [
+          "docker>=7.1.0",
+          "websocket-client"
+        ],
+        "e2b": [
+          "e2b-code-interpreter>=1.0.3",
+          "python-dotenv>=1.0.1"
+        ],
+        "gradio": [
+          "gradio>=5.14.0"
+        ],
+        "litellm": [
+          "litellm>=1.60.2"
+        ],
+        "mcp": [
+          "mcpadapt>=0.1.13",
+          "mcp<2"
+        ],
+        "mlx-lm": [
+          "mlx-lm"
+        ],
+        "modal": [
+          "modal>=1.1.3",
+          "websocket-client"
+        ],
+        "openai": [
+          "openai>=1.58.1"
+        ],
+        "telemetry": [
+          "arize-phoenix",
+          "opentelemetry-sdk",
+          "opentelemetry-exporter-otlp",
+          "openinference-instrumentation-smolagents>=0.1.15"
+        ],
+        "toolkit": [
+          "ddgs>=9.0.0",
+          "markdownify>=0.14.1"
+        ],
+        "transformers": [
+          "accelerate",
+          "transformers>=4.0.0,!=5.13.0",
+          "smolagents[torch]"
+        ],
+        "vision": [
+          "helium",
+          "selenium"
+        ],
+        "vllm": [
+          "vllm>=0.10.2",
+          "torch"
+        ],
+        "all": [
+          "smolagents[audio,blaxel,docker,e2b,gradio,litellm,mcp,mlx-lm,modal,openai,telemetry,toolkit,transformers,vision,bedrock]"
+        ],
+        "quality": [
+          "ruff>=0.9.0"
+        ],
+        "test": [
+          "ipython>=8.31.0",
+          "pandas>=2.2.3",
+          "pytest>=8.1.0",
+          "pytest-datadir",
+          "pytest-timeout",
+          "python-dotenv>=1.0.1",
+          "smolagents[all]",
+          "rank-bm25",
+          "Wikipedia-API>=0.8.1",
+          "mlx[cpu]"
+        ],
+        "dev": [
+          "smolagents[quality,test]",
+          "sqlalchemy"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "deepagents",
+    "path": "libs/deepagents/pyproject.toml",
+    "evidence_id": "E-deepagents-003",
+    "observed": {
+      "name": "deepagents",
+      "version": "0.7.49",
+      "requires-python": ">=3.11,<4.0",
+      "license": {
+        "text": "MIT"
+      },
+      "dependencies": [
+        "langchain>=1.6.0,<2.0.0",
+        "langchain-core>=1.9.4,<2.0.0",
+        "langchain-anthropic>=1.9.1,<2.0.0",
+        "langchain-google-genai>=4.4.3,<5.0.0",
+        "langgraph>=1.3.3,<2.0.0",
+        "langsmith>=0.16.12",
+        "packaging>=23.2",
+        "wcmatch>=11.0"
+      ],
+      "optional-dependencies": {
+        "aws": [
+          "langchain-aws>=1.10.3,<2.0.0"
+        ],
+        "quickjs": [
+          "langchain-quickjs>=0.4.2"
+        ],
+        "video": [
+          "av>=18.0.0",
+          "pillow>=12.3.0"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "phoenix",
+    "path": "pyproject.toml",
+    "evidence_id": "E-phoenix-003",
+    "observed": {
+      "name": "arize-phoenix",
+      "dynamic": [
+        "version"
+      ],
+      "requires-python": ">=3.11, <3.16",
+      "license": {
+        "text": "Elastic-2.0"
+      },
+      "dependencies": [
+        "numpy",
+        "pandas>=1.0",
+        "jinja2",
+        "jsonpath-ng>=1.16.0",
+        "jsonschema",
+        "pystache",
+        "PyYAML",
+        "starlette>=0.37.0",
+        "uvicorn",
+        "psutil",
+        "strawberry-graphql==0.341.2",
+        "graphql-core>=3.3.1,<3.4",
+        "pyarrow",
+        "typing-extensions>=4.6",
+        "wrapt>=2.5.1,<3",
+        "grpcio",
+        "grpc-interceptor",
+        "tqdm",
+        "httpx2[http2]",
+        "certifi>=2026.10.19",
+        "opentelemetry-sdk>=1.45.0",
+        "opentelemetry-proto>=1.45.0",
+        "opentelemetry-exporter-otlp>=1.45.0",
+        "openinference-semantic-conventions>=0.1.46",
+        "openinference-instrumentation>=0.1.60",
+        "openinference-instrumentation-openai>=0.1.41",
+        "sqlglot==30.21.0",
+        "sqlalchemy[asyncio]>=2.1.1, <3",
+        "alembic>=1.3.0, <2",
+        "aiosqlite>=0.22.1",
+        "aioitertools",
+        "arize-phoenix-sqlean>=0.2.1",
+        "cachetools",
+        "python-multipart",
+        "arize-phoenix-evals>=4.0.0",
+        "arize-phoenix-otel>=0.17.3",
+        "fastapi>=0.142.0",
+        "fastmcp-slim[client,server]>=4.2.6,<5",
+        "pydantic-monty==1.5.0",
+        "pydantic>=2.12.0",
+        "pydantic-ai-slim[anthropic,bedrock,mcp,openai,ui]>=2.71.0,<3",
+        "google-genai>=3.2.0,<4",
+        "anthropic>=1,<2",
+        "bashkit>=0.10.0,!=0.14.2",
+        "authlib>=1.8.0",
+        "joserfc",
+        "arize-phoenix-client>=5.0.0",
+        "email-validator",
+        "python-dateutil",
+        "prometheus_client",
+        "orjson",
+        "jmespath",
+        "ldap3",
+        "snowballstemmer>=3.1"
+      ],
+      "optional-dependencies": {
+        "evals": [],
+        "experimental": [],
+        "wasm": [
+          "wasmtime>=15.0"
+        ],
+        "e2b": [
+          "e2b-code-interpreter>=0.0.12"
+        ],
+        "daytona": [
+          "daytona-sdk>=0.140.0"
+        ],
+        "vercel": [
+          "vercel>=0.5.8,<0.8",
+          "websockets>=14.0"
+        ],
+        "modal": [
+          "modal>=1.2.0"
+        ],
+        "pg": [
+          "asyncpg"
+        ],
+        "aws": [
+          "aioboto3",
+          "aiobotocore>=3.2.0",
+          "types-aiobotocore-bedrock-runtime>=3.6.0"
+        ],
+        "azure": [
+          "azure-identity>=1.18.0",
+          "aiohttp"
+        ],
+        "container": [
+          "typesafe-sdk>=0.7.5",
+          "anthropic>=1,<2",
+          "google-genai>=3.2.0",
+          "prometheus-client",
+          "openai>=3.31.0,<4",
+          "azure-identity>=1.18.0",
+          "aiohttp",
+          "py-grpc-prometheus",
+          "strawberry-graphql[opentelemetry]==0.341.2",
+          "uvloop; platform_system != 'Windows'",
+          "aioboto3",
+          "aiobotocore>=3.2.0",
+          "types-aiobotocore-bedrock-runtime>=3.6.0",
+          "wasmtime>=15.0",
+          "e2b-code-interpreter>=0.0.12",
+          "daytona-sdk>=0.140.0",
+          "vercel>=0.5.8,<0.8",
+          "websockets>=14.0",
+          "modal>=1.2.0"
+        ]
+      }
+    }
+  },
+  {
+    "source_id": "letta-runtime",
+    "path": "package.json",
+    "evidence_id": "E-letta-runtime-001",
+    "observed": {
+      "name": "@letta-ai/letta-code",
+      "version": "0.34.99",
+      "license": "Apache-2.0",
+      "engines": {
+        "bun": ">=1.3.2",
+        "node": "^22.23.4 || ^24.22.1 || ^26.12.1"
+      },
+      "packageManager": "bun@1.3.14",
+      "dependencies": {
+        "@cursor/sdk": "1.1.0",
+        "@earendil-works/pi-ai": "^1.6.0",
+        "@letta-ai/letta-agent-sdk": "0.8.91",
+        "@letta-ai/letta-client": "^1.10.2",
+        "@letta-ai/trajectory": "0.2.0",
+        "@modelcontextprotocol/client": "2.4.0",
+        "@modelcontextprotocol/sdk": "1.32.2",
+        "@pierre/diffs": "1.2.2",
+        "@scarf/scarf": "^1.4.0",
+        "@shikijs/langs": "4.0.2",
+        "ajv": "8.20.0",
+        "cron-parser": "^5.6.1",
+        "cross-spawn": "^7.0.6",
+        "glob": "^14.0.6",
+        "ink": "5.2.1",
+        "ink-link": "^4.1.0",
+        "minimatch": "^11.0.8",
+        "node-pty": "^1.1.0",
+        "open": "^10.2.0",
+        "react": "18.3.1",
+        "sharp": "^0.35.5",
+        "shiki": "^4.0.2",
+        "strip-ansi": "^7.2.0",
+        "ws": "^8.19.0",
+        "zod": "4.6.7"
+      },
+      "optionalDependencies": {
+        "@vscode/ripgrep": "^1.17.0"
+      },
+      "devDependencies": {
+        "@modelcontextprotocol/server-everything": "^2026.7.4",
+        "@slack/bolt": "^4.7.0",
+        "@types/bun": "^1.3.7",
+        "@types/cross-spawn": "^6.0.6",
+        "@types/diff": "^8.0.0",
+        "@types/picomatch": "^4.0.2",
+        "@types/react": "^19.2.9",
+        "@types/ws": "^8.18.1",
+        "diff": "^8.0.2",
+        "grammy": "^1.42.0",
+        "husky": "9.1.7",
+        "ink-spinner": "^5.0.0",
+        "ink-text-input": "^5.0.0",
+        "lint-staged": "16.2.4",
+        "madge": "^8.0.0",
+        "openai": "^6.48.0",
+        "picomatch": "^2.3.1",
+        "typescript": "^5.0.0"
+      }
+    }
+  },
+  {
+    "source_id": "openhands-sdk",
+    "path": "pyproject.toml",
+    "evidence_id": "E-openhands-sdk-003",
+    "observed": {}
+  },
+  {
+    "source_id": "ollama",
+    "path": "go.mod",
+    "evidence_id": "E-ollama-003",
+    "observed": {
+      "module": "github.com/ollama/ollama",
+      "go_version": "1.26.11",
+      "requirements": [
+        {
+          "module": "github.com/TheTitanrain/w32",
+          "version": "v0.0.0-20180517000239-4f5cfb03fabf",
+          "indirect": false
+        },
+        {
+          "module": "github.com/containerd/console",
+          "version": "v1.0.3",
+          "indirect": false
+        },
+        {
+          "module": "github.com/gin-gonic/gin",
+          "version": "v1.12.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/google/go-cmp",
+          "version": "v0.7.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/google/uuid",
+          "version": "v1.6.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/ledongthuc/pdf",
+          "version": "v0.0.0-20261020125853-5e46805f718e",
+          "indirect": false
+        },
+        {
+          "module": "github.com/mattn/go-sqlite3",
+          "version": "v1.14.52",
+          "indirect": false
+        },
+        {
+          "module": "github.com/olekukonko/tablewriter",
+          "version": "v0.0.5",
+          "indirect": false
+        },
+        {
+          "module": "github.com/spf13/cobra",
+          "version": "v1.7.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/stretchr/testify",
+          "version": "v1.12.1",
+          "indirect": false
+        },
+        {
+          "module": "github.com/x448/float16",
+          "version": "v0.8.4",
+          "indirect": false
+        },
+        {
+          "module": "golang.org/x/sync",
+          "version": "v0.25.0",
+          "indirect": false
+        },
+        {
+          "module": "golang.org/x/sys",
+          "version": "v0.50.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/agnivade/levenshtein",
+          "version": "v1.1.1",
+          "indirect": false
+        },
+        {
+          "module": "github.com/charmbracelet/bubbletea",
+          "version": "v1.3.10",
+          "indirect": false
+        },
+        {
+          "module": "github.com/charmbracelet/lipgloss",
+          "version": "v1.1.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/charmbracelet/x/ansi",
+          "version": "v0.10.1",
+          "indirect": false
+        },
+        {
+          "module": "github.com/d4l3k/go-bfloat16",
+          "version": "v0.0.0-20211005043715-690c3bdd05f1",
+          "indirect": false
+        },
+        {
+          "module": "github.com/emirpasic/gods/v2",
+          "version": "v2.0.0-alpha",
+          "indirect": false
+        },
+        {
+          "module": "github.com/klauspost/compress",
+          "version": "v1.20.3",
+          "indirect": false
+        },
+        {
+          "module": "github.com/mattn/go-runewidth",
+          "version": "v0.0.16",
+          "indirect": false
+        },
+        {
+          "module": "github.com/pelletier/go-toml/v2",
+          "version": "v2.4.3",
+          "indirect": false
+        },
+        {
+          "module": "github.com/pkg/browser",
+          "version": "v0.0.0-20240102092130-5ac0b6a4141c",
+          "indirect": false
+        },
+        {
+          "module": "github.com/tkrajina/typescriptify-golang-structs",
+          "version": "v0.2.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/tree-sitter/go-tree-sitter",
+          "version": "v0.25.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/tree-sitter/tree-sitter-cpp",
+          "version": "v0.23.4",
+          "indirect": false
+        },
+        {
+          "module": "github.com/wk8/go-ordered-map/v2",
+          "version": "v2.1.8",
+          "indirect": false
+        },
+        {
+          "module": "golang.org/x/image",
+          "version": "v0.47.0",
+          "indirect": false
+        },
+        {
+          "module": "golang.org/x/mod",
+          "version": "v0.42.0",
+          "indirect": false
+        },
+        {
+          "module": "github.com/aymanbagabas/go-osc52/v2",
+          "version": "v2.0.1",
+          "indirect": true
+        },
+        {
+          "module": "github.com/bahlo/generic-list-go",
+          "version": "v0.2.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/buger/jsonparser",
+          "version": "v1.1.2",
+          "indirect": true
+        },
+        {
+          "module": "github.com/bytedance/gopkg",
+          "version": "v0.1.4",
+          "indirect": true
+        },
+        {
+          "module": "github.com/bytedance/sonic/loader",
+          "version": "v0.5.3",
+          "indirect": true
+        },
+        {
+          "module": "github.com/charmbracelet/colorprofile",
+          "version": "v0.2.3-0.20250311203215-f60798e515dc",
+          "indirect": true
+        },
+        {
+          "module": "github.com/charmbracelet/x/cellbuf",
+          "version": "v0.0.13-0.20250311204145-2c3ea96c31dd",
+          "indirect": true
+        },
+        {
+          "module": "github.com/charmbracelet/x/term",
+          "version": "v0.2.1",
+          "indirect": true
+        },
+        {
+          "module": "github.com/cloudwego/base64x",
+          "version": "v0.1.7",
+          "indirect": true
+        },
+        {
+          "module": "github.com/erikgeiser/coninput",
+          "version": "v0.0.0-20211004153227-1c3628e74d0f",
+          "indirect": true
+        },
+        {
+          "module": "github.com/goccy/go-yaml",
+          "version": "v1.19.2",
+          "indirect": true
+        },
+        {
+          "module": "github.com/lucasb-eyer/go-colorful",
+          "version": "v1.2.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/mailru/easyjson",
+          "version": "v0.7.7",
+          "indirect": true
+        },
+        {
+          "module": "github.com/mattn/go-localereader",
+          "version": "v0.0.2-0.20220822084737-6bae6c923850",
+          "indirect": true
+        },
+        {
+          "module": "github.com/mattn/go-pointer",
+          "version": "v0.0.1",
+          "indirect": true
+        },
+        {
+          "module": "github.com/muesli/ansi",
+          "version": "v0.0.0-20230316100256-276c6243b2f6",
+          "indirect": true
+        },
+        {
+          "module": "github.com/muesli/cancelreader",
+          "version": "v0.2.2",
+          "indirect": true
+        },
+        {
+          "module": "github.com/muesli/termenv",
+          "version": "v0.16.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/quic-go/qpack",
+          "version": "v0.6.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/quic-go/quic-go",
+          "version": "v0.64.1",
+          "indirect": true
+        },
+        {
+          "module": "github.com/rivo/uniseg",
+          "version": "v0.4.7",
+          "indirect": true
+        },
+        {
+          "module": "github.com/tkrajina/go-reflector",
+          "version": "v0.5.5",
+          "indirect": true
+        },
+        {
+          "module": "github.com/xo/terminfo",
+          "version": "v0.0.0-20220910002029-abceb7e1c41e",
+          "indirect": true
+        },
+        {
+          "module": "go.mongodb.org/mongo-driver/v2",
+          "version": "v2.9.2",
+          "indirect": true
+        },
+        {
+          "module": "go.yaml.in/yaml/v3",
+          "version": "v3.0.5",
+          "indirect": true
+        },
+        {
+          "module": "github.com/bytedance/sonic",
+          "version": "v1.15.4",
+          "indirect": true
+        },
+        {
+          "module": "github.com/gabriel-vasile/mimetype",
+          "version": "v1.4.16",
+          "indirect": true
+        },
+        {
+          "module": "github.com/gin-contrib/cors",
+          "version": "v1.7.9",
+          "indirect": false
+        },
+        {
+          "module": "github.com/gin-contrib/sse",
+          "version": "v1.1.2",
+          "indirect": true
+        },
+        {
+          "module": "github.com/go-playground/locales",
+          "version": "v0.14.2",
+          "indirect": true
+        },
+        {
+          "module": "github.com/go-playground/universal-translator",
+          "version": "v0.18.2",
+          "indirect": true
+        },
+        {
+          "module": "github.com/go-playground/validator/v10",
+          "version": "v10.30.5",
+          "indirect": true
+        },
+        {
+          "module": "github.com/goccy/go-json",
+          "version": "v0.11.2",
+          "indirect": true
+        },
+        {
+          "module": "github.com/inconshreveable/mousetrap",
+          "version": "v1.1.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/json-iterator/go",
+          "version": "v1.1.12",
+          "indirect": true
+        },
+        {
+          "module": "github.com/klauspost/cpuid/v2",
+          "version": "v2.4.1",
+          "indirect": true
+        },
+        {
+          "module": "github.com/leodido/go-urn",
+          "version": "v1.5.0",
+          "indirect": true
+        },
+        {
+          "module": "github.com/mattn/go-isatty",
+          "version": "v0.0.24",
+          "indirect": true
+        },
+        {
+          "module": "github.com/modern-go/concurrent",
+          "version": "v0.0.0-20180306012644-bacd9c7ef1dd",
+          "indirect": true
+        },
+        {
+          "module": "github.com/modern-go/reflect2",
+          "version": "v1.0.2",
+          "indirect": true
+        },
+        {
+          "module": "github.com/spf13/pflag",
+          "version": "v1.0.5",
+          "indirect": true
+        },
+        {
+          "module": "github.com/twitchyliquid64/golang-asm",
+          "version": "v0.15.1",
+          "indirect": true
+        },
+        {
+          "module": "github.com/ugorji/go/codec",
+          "version": "v1.3.2",
+          "indirect": true
+        },
+        {
+          "module": "golang.org/x/arch",
+          "version": "v0.32.0",
+          "indirect": true
+        },
+        {
+          "module": "golang.org/x/crypto",
+          "version": "v0.59.0",
+          "indirect": false
+        },
+        {
+          "module": "golang.org/x/exp",
+          "version": "v0.0.0-20250218142911-aa4b98e5adaa",
+          "indirect": true
+        },
+        {
+          "module": "golang.org/x/net",
+          "version": "v0.63.0",
+          "indirect": true
+        },
+        {
+          "module": "golang.org/x/term",
+          "version": "v0.48.0",
+          "indirect": false
+        },
+        {
+          "module": "golang.org/x/text",
+          "version": "v0.44.0",
+          "indirect": false
+        },
+        {
+          "module": "google.golang.org/protobuf",
+          "version": "v1.36.12",
+          "indirect": true
+        },
+        {
+          "module": "gopkg.in/yaml.v3",
+          "version": "v3.0.1",
+          "indirect": false
+        }
+      ],
+      "qualification": "Declared module requirements only; no resolution/installation"
+    }
+  },
+  {
+    "source_id": "bubblewrap",
+    "path": "meson.build",
+    "evidence_id": "E-bubblewrap-004",
+    "observed": {
+      "qualification": "See pinned source; not automatically interpreted"
+    }
+  },
+  {
+    "source_id": "codex",
+    "path": "codex-rs/Cargo.toml",
+    "evidence_id": "E-codex-004",
+    "observed": {
+      "qualification": "See pinned source; not automatically interpreted"
+    }
+  },
+  {
+    "source_id": "acp",
+    "path": "package.json",
+    "evidence_id": "E-acp-003",
+    "observed": {
+      "name": "@agentclientprotocol/schema",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "devDependencies": {
+        "ajv": "^8.20.0",
+        "ajv-formats": "^3.0.1",
+        "mint": "^4.3.134",
+        "prettier": "^3.10.2"
+      }
+    }
+  }
+]

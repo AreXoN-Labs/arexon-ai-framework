@@ -1,0 +1,21 @@
+{
+  "status": "PARTIAL",
+  "logical_projects": 41,
+  "repositories": 43,
+  "tiers": {
+    "A": 9,
+    "B": 29,
+    "C": 3
+  },
+  "selected_files": 457,
+  "selected_source_bytes": 12964133,
+  "enumerated_blob_paths": 186363,
+  "unique_capability_concepts": 50,
+  "capability_mappings": 115,
+  "license_locations": 896,
+  "manifest_observations": 45,
+  "external_runtime_tests": "NOT_RUN",
+  "tree_truncations": 0,
+  "blob_integrity": "PASS",
+  "scope": "Selected static source research; no complete ecosystem or runtime qualification"
+}

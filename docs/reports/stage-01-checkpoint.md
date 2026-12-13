@@ -1,5 +1,10 @@
 # Stage 01 checkpoint
 
+> Acceptance update: the owner accepted the confirmed scope and authorized PR #3.
+> It was merged without changing the accepted head; see [closure](stage-01-acceptance.md).
+> Historical pending-work/stop statements below describe the pre-acceptance snapshot.
+> Stage 01 qualification remains PARTIAL; Stage 02 was subsequently authorized.
+
 Observed UTC: 2026-12-13T00:58:53.491262+00:00. Branch: `research/stage-01-ecc-audit`.
 Base main: `460dfc1b64d53ccd971277f80c7ff9a15907cad6` (Stage 00 PR #2 merged;
 three post-merge CI workflows passed; local main synced clean before branching).
