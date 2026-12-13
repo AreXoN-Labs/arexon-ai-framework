@@ -1,5 +1,10 @@
 # Stage 00 checkpoint
 
+Historical snapshot: the owner later accepted this proposal and PR #2 was merged.
+See the [acceptance addendum](stage-00-acceptance.md) for closure and the remaining
+PARTIAL/NOT_RUN limits; earlier pending-gate text below is preserved as history.
+
+
 Project: AreXoN AI Framework. Observation: 2026-12-13T00:13:44.233300+00:00.
 State: PARTIAL — verified foundation proposal awaiting owner acceptance; broader qualification limits are explicit in the report.
 

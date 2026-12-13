@@ -1,6 +1,6 @@
 # Stages 01–06: research and design plan
 
-Status: planned, not started. Stage 00 owner acceptance is the entry gate.
+Status: Stage 00 accepted; Stage 01 has a pinned research baseline under owner review. Stages 02–06 have not started.
 This document defines deliverables, not completed audits or approved architecture.
 
 ## Shared research contract
