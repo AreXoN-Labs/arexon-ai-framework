@@ -82,6 +82,12 @@ def main():
     sys.stderr.write(bp02_process.stderr.decode('utf-8',errors='replace'))
     if bp02_process.returncode:raise ValueError('BP02 product tests failed')
     bp02_tests=json.loads(bp02_output.read_bytes())
+    bp03_output=work/'bp03-tests.json'
+    bp03_process=subprocess.run([sys.executable,'-I','-S',str(REPO/'tools/test_bp02.py'),'--suite','BP03','--wheel',str(wheel),
+                                '--temp-root',str(work/'bp03-tests'),'--output',str(bp03_output)],env=env,capture_output=True,timeout=240)
+    sys.stderr.write(bp03_process.stderr.decode('utf-8',errors='replace'))
+    if bp03_process.returncode:raise ValueError('BP03 product tests failed')
+    bp03_tests=json.loads(bp03_output.read_bytes())
     target=work/'measured-install';receipt=lifecycle.install(wheel,target,built['sha256'])
     argv=receipt['qualified_entrypoint']+['--format','json','doctor','runtime']
     samples=[measure(argv,env) for _ in range(7)]
@@ -114,7 +120,11 @@ def main():
                     source_path_backend='POSIX anchored no-follow descriptors; Windows source reads UNAVAILABLE',
                     source_git_backend='Local bounded loose sha1/sha256 objects only; packed/worktree/remote backends unqualified')
     (artifacts/'bp02-result.json').write_text(json.dumps(combined,indent=2)+'\n')
-    print(json.dumps({k:result[k] for k in ('status','package_version','python','os','architecture','wheel_bytes','median_startup_ns')},indent=2))
+    bp03=dict(combined)
+    bp03.update(scope='BP03 actual metadata/hierarchy plus available BP01/BP02 regression; no native/parity/BP08 qualification',bp03_tests=bp03_tests,
+                status='PARTIAL' if combined['status']=='PARTIAL' or bp03_tests['status']=='PARTIAL' else 'PASS')
+    (artifacts/'bp03-result.json').write_text(json.dumps(bp03,indent=2)+'\n')
+    print(json.dumps({k:bp03[k] for k in ('status','package_version','python','os','architecture','wheel_bytes','median_startup_ns')},indent=2))
 
 
 if __name__=='__main__':main()

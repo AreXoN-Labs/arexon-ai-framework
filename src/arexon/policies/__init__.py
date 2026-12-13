@@ -13,7 +13,7 @@ ACTIONS = frozenset(('runtime.inspect','project.resolve','source.read','source.r
                      'state.read','state.write','state.create','evidence.attach','evidence.evaluate',
                      'review.attest','config.trust','export.prepare','publication.send','install.apply','execution.launch'))
 # Later action names are recognized but their execution is not provided by BP02.
-EXECUTABLE = frozenset(('project.resolve','source.read'))
+EXECUTABLE = frozenset(('project.resolve','source.read','metadata.read'))
 
 
 class PolicyError(ContractError):

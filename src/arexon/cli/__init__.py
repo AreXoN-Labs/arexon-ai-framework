@@ -2,12 +2,14 @@
 import sys
 from arexon import __version__
 from arexon.contracts import envelope, encode
+from arexon.contracts.validation import ContractError
 
 HELP = '''AreXoN AI Framework BP01
 Usage: arexon [--format human|json|jsonl] [--profile PROFILE] COMMAND
        arexon --version
        arexon --help
 Commands: doctor runtime, status runtime, update inspect
+Metadata: skills/agents list --input -; skills/agents show --id ID --input -
 Profiles: ECO, BALANCED, QUALITY, DEEP AUDIT (same mandatory BP01 checks)
 Later project, reader, skill, agent, token and update-apply commands are unsupported.
 Use the installed absolute interpreter -I -S bootstrap vector; no global alias is installed.
@@ -43,6 +45,9 @@ def result_for(args, observation):
         return envelope(name, runtime=observation), text
     if args == ['update','inspect']:
         return envelope('update.inspect', runtime=observation), f'Installed version: {__version__}. Offline inspection only; automatic updates are unsupported.'
+    if len(args)>=2 and args[0] in ('skills','agents') and args[1] in ('list','show'):
+        from arexon.cli.metadata import inspect
+        return inspect(args,sys.stdin.buffer)
     if args and (args[0] in FUTURE or args[0] in ('doctor','status','update') and len(args) == 2 and args[1] in ('project','task','adapter','plan','apply')):
         return envelope('cli.dispatch', 'UNSUPPORTED', message='This operation belongs to a later package.', remedy='Use --help for BP01 commands.'), None
     return envelope('cli.parse', 'INVALID_INPUT', message='Invalid command or arguments.', remedy='Use --help; global options precede the command.'), None
@@ -57,6 +62,8 @@ def main(arguments=None):
         from arexon.installation import observe_runtime
         observation = observe_runtime()
         value, human = result_for(args, observation)
+    except ContractError as error:
+        value,human=envelope('metadata.inspect',error.code,message='Metadata inspection rejected in the stated scope.',remedy='Use explicit --input - with strict inert metadata; project paths and activation remain unavailable.'),None
     except ValueError:
         value, human = envelope('cli.parse', 'INVALID_INPUT', message='Invalid command or arguments.', remedy='Use --help; do not repeat incompatible flags.'), None
     except KeyboardInterrupt:
