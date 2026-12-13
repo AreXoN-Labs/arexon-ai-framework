@@ -31,6 +31,18 @@ def main():
         skipped=[reason for _,reason in r.skipped if not reason.startswith('N/A:')]
         not_applicable=[reason for _,reason in r.skipped if reason.startswith('N/A:')]
         result=dict(tests=r.testsRun,passed=r.testsRun-len(r.failures)-len(r.errors)-len(skipped)-len(not_applicable),failures=len(r.failures),errors=len(r.errors),not_applicable=not_applicable,skipped=skipped,status='FAIL' if not r.wasSuccessful() else 'PARTIAL' if skipped else 'PASS',source='Actual installed and bootstrap-admitted '+args.suite+' package; synthetic owned fixtures')
+        if args.suite=='BP04':
+            try:
+                import sqlite3
+                import _sqlite3
+                with sqlite3.connect(':memory:',autocommit=True) as con:
+                    result['sqlite_observation']={'availability':'AVAILABLE','version':sqlite3.sqlite_version,
+                        'source_id':con.execute('SELECT sqlite_source_id()').fetchone()[0],
+                        'compile_options':[row[0] for row in con.execute('PRAGMA compile_options')],
+                        'python_extension_sha256':'sha256:'+hashlib.sha256(Path(_sqlite3.__file__).read_bytes()).hexdigest(),
+                        'native_library_admission':'PARTIAL; identity observation is not independent vendor or loader authentication'}
+            except ImportError:
+                result['sqlite_observation']={'availability':'UNAVAILABLE','version':None,'source_id':None,'compile_options':None,'python_extension_sha256':None,'native_library_admission':'BLOCKED'}
         args.output.write_text(json.dumps(result,indent=2)+'\n')
     finally:
         removed=lifecycle.uninstall(target)

@@ -354,6 +354,8 @@ class InstalledCLI(unittest.TestCase):
         scope=plan(self.project,self.root,self.target,actor=ACTOR,policy_digest=POLICY,config_digest=CONFIG,build=self.build,must_be_absent=False)
         decision=example('DecisionRecord');request=dict(project=self.project,decision=decision,expected_revision=0,expected_generation=4,fence=1,operation_id='op-'+'d'*32,idempotency_key='decision',edges=[[task['record_id'],1,'REQUIRES']])
         argv=[sys.executable,'-I','-S',str(REPO/'tools/project.py'),'--app',str(Path(os.environ['AREXON_TEST_BOOTSTRAP']).parent),'--root',str(self.root),'--state-dir',str(self.target),'--admit-owned-namespace','--','--format','json','task','decision','--expected-plan',identity(scope),'--input','-']
+        malformed=dict(request,decision=[]);before=(self.target/'state.sqlite3').read_bytes()
+        rejected=subprocess.run(argv,input=json.dumps(malformed).encode(),capture_output=True,timeout=30);self.assertEqual(rejected.returncode,2);self.assertEqual((self.target/'state.sqlite3').read_bytes(),before)
         result=subprocess.run(argv,input=json.dumps(request).encode(),capture_output=True,timeout=30);self.assertEqual(result.returncode,0,result.stdout+result.stderr);self.assertEqual(json.loads(result.stdout)['state_observation']['generation'],5);self.assertEqual(self.store.get(self.read,decision['record_id']),decision)
 
     def test_cancel_after_commit_reports_unknown_effect(self):

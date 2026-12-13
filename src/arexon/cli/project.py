@@ -45,6 +45,8 @@ class ProjectHost:
         if group=='task':
             if type(data) is not dict or set(data)!={'project','decision','edges','expected_generation','expected_revision','fence','operation_id','idempotency_key'}:raise ContractError()
             project=data['project']
+            validate_record(data['decision'])
+            if data['decision']['record_type']!='DecisionRecord':raise ContractError()
         else:project=data
         validate_record(project)
         if project['record_type']!='Project':raise ContractError()
