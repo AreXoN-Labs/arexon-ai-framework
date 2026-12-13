@@ -149,6 +149,11 @@ def is_link(path):
     return path.is_symlink() or bool(getattr(info, 'st_file_attributes', 0) & 0x400)
 
 
+class RuntimeDriftError(ValueError):
+    def __init__(self, fields):
+        self.fields=fields  # Names from our fixed runtime record, never input values.
+
+
 def admitted_load(root):
     import importlib.util
     import importlib.machinery
@@ -165,8 +170,10 @@ def admitted_load(root):
     admission = read_control(admission_file)
     if set(admission) != {'format_version','runtime','payload','wheel_digest'} or admission['format_version'] != '1.0':
         raise ValueError('Unknown admission format')
-    if json.dumps(fingerprint(),sort_keys=True,separators=(',',':'),allow_nan=False) != json.dumps(admission['runtime'],sort_keys=True,separators=(',',':'),allow_nan=False):
-        raise ValueError('Runtime changed')
+    current=fingerprint()
+    if json.dumps(current,sort_keys=True,separators=(',',':'),allow_nan=False) != json.dumps(admission['runtime'],sort_keys=True,separators=(',',':'),allow_nan=False):
+        fields=tuple(k for k in current if type(admission['runtime']) is not dict or admission['runtime'].get(k)!=current[k])
+        raise RuntimeDriftError(fields)
     payload = admission['payload']
     if not isinstance(payload, dict) or not payload or len(payload) > 128:
         raise ValueError('Invalid payload')
@@ -192,7 +199,7 @@ def admitted_load(root):
     return main
 
 
-def startup_error(outcome='DENIED'):
+def startup_error(outcome='DENIED', category='startup.validation', fields=()):
     """Produce a bounded contract without importing an unadmitted application."""
     import datetime
     import uuid
@@ -200,7 +207,7 @@ def startup_error(outcome='DENIED'):
              'project_id':None,'revision':1,'created_at':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%fZ'),
              'operation':'bootstrap.admit','outcome':outcome,'check_status':'BLOCKED','scope':'Owned installation startup only',
              'exit_code':3 if outcome=='DENIED' else 130,'record_refs':[],
-             'diagnostics':[{'code':outcome,'scope':'bootstrap','message':'Startup was cancelled.' if outcome=='CANCELLED' else 'An unchanged admitted isolated installation is required.',
+             'diagnostics':[{'code':outcome,'scope':category,'message':'Startup was cancelled.' if outcome=='CANCELLED' else 'An unchanged admitted isolated installation is required.' + (' Changed runtime fields: '+','.join(fields) if fields else ''),
                              'remedy':'Retry only the intended operation.' if outcome=='CANCELLED' else 'Use the reviewed installer and its exact -I -S entrypoint.','status':'BLOCKED'}],
              'page':None,'data_digest':None,'records':[],'next_cursor':None,'runtime_observation':None}
     data = {k:value[k] for k in ('records','page','next_cursor','runtime_observation')}
@@ -217,8 +224,14 @@ def bootstrap():
         main = admitted_load(Path(__file__).absolute().parent)
     except KeyboardInterrupt:
         return startup_error('CANCELLED')
-    except (OSError,ValueError,TypeError,KeyError,ImportError,RuntimeError,RecursionError):
-        return startup_error()
+    except RuntimeDriftError as error:
+        return startup_error(category='startup.runtime',fields=error.fields)
+    except (OSError,ValueError,TypeError,KeyError,ImportError,RuntimeError,RecursionError) as error:
+        known={'Use isolated no-site startup':'startup.flags','Unknown importer':'startup.importers',
+               'Unknown loader environment':'startup.loader','Package changed':'startup.payload',
+               'Unexpected installation content':'startup.payload','Unknown admission format':'startup.admission'}
+        category='startup.io' if isinstance(error,OSError) else known.get(str(error),'startup.validation') if type(error) is ValueError else 'startup.validation'
+        return startup_error(category=category)
     return main()
 
 

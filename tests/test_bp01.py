@@ -74,7 +74,7 @@ class InstalledTests(unittest.TestCase):
         return call([self.boot,*args],**kw)
 
     def decoded(self,result,code=0):
-        self.assertEqual(result.returncode,code,result.stderr.decode())
+        self.assertEqual(result.returncode,code,(result.stdout+result.stderr).decode(errors='replace'))
         self.assertEqual(result.stderr,b'')
         data=json.loads(result.stdout)
         self.oracle.check(data,self.schema,self.schema,{self.schema['$id']:self.schema})
@@ -102,7 +102,7 @@ class InstalledTests(unittest.TestCase):
 
     def test_installed_version(self):
         result=self.cli('--version');self.assertEqual(result.returncode,0)
-        self.assertEqual(result.stdout,b'AreXoN AI Framework 0.1.0a1\n')
+        self.assertEqual(result.stdout.decode().splitlines(),['AreXoN AI Framework 0.1.0a1'])
         data=self.decoded(self.cli('--format','json','--version'))
         self.assertEqual(data['runtime_observation']['application_version'],'0.1.0a1')
 
@@ -140,7 +140,8 @@ class InstalledTests(unittest.TestCase):
 
     def test_future_features_explicitly_unsupported(self):
         for args in [('init',),('read','plan'),('agents','run'),('tokens','show'),('update','apply'),('doctor','project')]:
-            self.assertEqual(self.decoded(self.cli('--format','json',*args),4)['outcome'],'UNSUPPORTED')
+            with self.subTest(command=args):
+                self.assertEqual(self.decoded(self.cli('--format','json',*args),4)['outcome'],'UNSUPPORTED')
 
     def test_profiles_keep_mandatory_startup(self):
         for profile in ('ECO','BALANCED','QUALITY','DEEP AUDIT'):
