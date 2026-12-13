@@ -102,9 +102,9 @@ class InstalledTests(unittest.TestCase):
 
     def test_installed_version(self):
         result=self.cli('--version');self.assertEqual(result.returncode,0)
-        self.assertEqual(result.stdout.decode().splitlines(),['AreXoN AI Framework 0.1.0a1'])
+        self.assertEqual(result.stdout.decode().splitlines(),['AreXoN AI Framework 0.1.0a2'])
         data=self.decoded(self.cli('--format','json','--version'))
-        self.assertEqual(data['runtime_observation']['application_version'],'0.1.0a1')
+        self.assertEqual(data['runtime_observation']['application_version'],'0.1.0a2')
 
     def test_runtime_diagnostics_and_status(self):
         import platform
