@@ -1,5 +1,7 @@
 # Stage 03 checkpoint
 
+Historical proposal/checkpoint. [Stage 03 acceptance closure](stage-03-acceptance.md) supersedes pending merge/authorization statements below; research qualification and limitations remain unchanged.
+
 Observed 2026-12-13 UTC. Authorized: close accepted Stage 02 PR #4 and publish an
 independently reviewed Stage 03 requirements/research PR. Stage 04, final
 architecture and framework implementation remain outside authorization.

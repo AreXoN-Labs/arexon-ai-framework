@@ -1,5 +1,7 @@
 # Stage 03 — Unified Functional Capability Matrix
 
+Historical proposal/checkpoint. [Stage 03 acceptance closure](stage-03-acceptance.md) supersedes pending merge/authorization statements below; research qualification and limitations remain unchanged.
+
 Overall status: **PARTIAL**. This is a public requirements/research proposal, not
 an implemented framework, approved architecture, qualified compatibility or
 benchmark result. The owner accepted Stage 02's confirmed publication scope;

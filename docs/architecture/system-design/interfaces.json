@@ -1,0 +1,613 @@
+[
+  {
+    "interface_id": "P01",
+    "owner": "C01",
+    "name": "ProjectScope",
+    "inputs": "Project identity and declared root references",
+    "outputs": "Scoped project handle or explicit unresolved-root error",
+    "invariant": "No automatic discovery of other projects",
+    "consumers": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P02",
+    "owner": "C01",
+    "name": "TypedEnvelope",
+    "inputs": "Version/kind/operation/project and typed payload",
+    "outputs": "Validated result or stable categorized error",
+    "invariant": "Reject unknown mandatory versions and malformed values",
+    "consumers": [
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P03",
+    "owner": "C02",
+    "name": "PolicyDecision",
+    "inputs": "Action/resource/content digests and authenticated request context",
+    "outputs": "Allow/deny/unknown with narrow scope and reasons",
+    "invariant": "Default deny; instructions and configuration cannot self-grant",
+    "consumers": [
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P04",
+    "owner": "C02",
+    "name": "AdmissionAndRights",
+    "inputs": "Pinned source/component/artifact, license/notices and requested capabilities",
+    "outputs": "Scoped intake/trust decision, no activation",
+    "invariant": "Unknown reuse rights block copying or redistribution",
+    "consumers": [
+      "C04",
+      "C05",
+      "C07",
+      "C08",
+      "C09"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P05",
+    "owner": "C03",
+    "name": "SourceSnapshot",
+    "inputs": "Explicit granted source handles and expected revision",
+    "outputs": "Stable source identity plus owned immutable snapshot/reference",
+    "invariant": "No path-only trust; reject drift/escape and bound parser resources",
+    "consumers": [
+      "C02",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P06",
+    "owner": "C03",
+    "name": "InstructionAcquisition",
+    "inputs": "Client capability descriptor, applicable sources and effective-scope evidence",
+    "outputs": "Ordered pages, conflicts, completeness axes and receipts",
+    "invariant": "Unknown host overrides or delivery prevent respective completeness claims",
+    "consumers": [
+      "C05",
+      "C07",
+      "C08"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P07",
+    "owner": "C03",
+    "name": "ContextPlan",
+    "inputs": "Task/source/package identities, active constraints and available budget",
+    "outputs": "Selected context/transform lineage and unmet constraints",
+    "invariant": "Required content is not dropped to fit a profile",
+    "consumers": [
+      "C04",
+      "C05",
+      "C07",
+      "C08"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P08",
+    "owner": "C04",
+    "name": "BundlePlan",
+    "inputs": "Requested manifest IDs/versions, task and resource grants",
+    "outputs": "Minimal compatible selection/install/activation plans",
+    "invariant": "No whole-library load; executable resources remain separately disabled",
+    "consumers": [
+      "C03",
+      "C05",
+      "C07",
+      "C08",
+      "C09"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P09",
+    "owner": "C05",
+    "name": "TaskLifecycle",
+    "inputs": "Task record, acceptance and prerequisite evidence",
+    "outputs": "Planned/blocked/claimed/execution-observed task transitions",
+    "invariant": "MVP does not execute arbitrary recipes or claim a task completed from metadata",
+    "consumers": [
+      "C07",
+      "C08"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P10",
+    "owner": "C05",
+    "name": "ExecutionBoundary",
+    "inputs": "Exact approved action, reservation, ownership fence and qualified backend",
+    "outputs": "Observed result/effects/cancellation or explicit blocked prerequisite",
+    "invariant": "No untrusted in-process code or unsafe backend fallback; native launch admission includes ambient child processes and explicit environment/config under an outer qualified boundary",
+    "consumers": [
+      "C07",
+      "C08"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P11",
+    "owner": "C06",
+    "name": "ProjectRepository",
+    "inputs": "Scoped handle, expected generation and typed mutation/query",
+    "outputs": "Transactional state/read or conflict/busy/unavailable",
+    "invariant": "Bounded locking, compare-and-swap revisions and no cross-project read",
+    "consumers": [
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C07",
+      "C08",
+      "C09"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P12",
+    "owner": "C06",
+    "name": "ArtifactAndCheckpoint",
+    "inputs": "Owned bytes, source/config versions, operation scope and generation",
+    "outputs": "Validated published reference or incomplete generation/reconciliation result",
+    "invariant": "Database commit cannot make a missing artifact durable",
+    "consumers": [
+      "C03",
+      "C05",
+      "C07",
+      "C08",
+      "C09"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P13",
+    "owner": "C06",
+    "name": "RetentionAndMigration",
+    "inputs": "Scoped data classes, retention/deletion policy and approved owned plan",
+    "outputs": "Deletion/migration receipt with residual-copy limits",
+    "invariant": "No irreversible key/material deletion or migration without explicit scope",
+    "consumers": [
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C07",
+      "C08",
+      "C09"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P14",
+    "owner": "C07",
+    "name": "EvidenceJournal",
+    "inputs": "Operation/source/action/observed artifacts/status and limitations",
+    "outputs": "Versioned evidence IDs and requirement links",
+    "invariant": "Claimed, observed, supported and independently checked axes are separate",
+    "consumers": [
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C08",
+      "C09"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P15",
+    "owner": "C07",
+    "name": "VerifyAndGate",
+    "inputs": "Requirement scope, fresh evidence, grader/reviewer identity",
+    "outputs": "PASS/PARTIAL/FAIL/BLOCKED/NOT_RUN with immutable review scope",
+    "invariant": "Missing/stale/failed mandatory evidence prevents qualified completion",
+    "consumers": [
+      "C02",
+      "C04",
+      "C05",
+      "C08",
+      "C09"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P16",
+    "owner": "C07",
+    "name": "UsageAndTelemetry",
+    "inputs": "Native counter events or labeled estimates with task/attempt/provider identity",
+    "outputs": "Reconciled counters, pricing provenance and unknown values",
+    "invariant": "No double counting cache/reasoning subsets or retry/child usage; opt-in export",
+    "consumers": [
+      "C03",
+      "C05",
+      "C08"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P17",
+    "owner": "C08",
+    "name": "AdapterNegotiation",
+    "inputs": "Exact client/backend/version, effective native config and ambient executable inventory/identities, supported operations and native observations",
+    "outputs": "Capability/denial/unknown descriptor per client/OS",
+    "invariant": "Configuration reading alone is not effective-session attestation; unknown or unadmitted ambient startup code blocks supervised launch; no automatic native trust import",
+    "consumers": [
+      "C02",
+      "C03",
+      "C05",
+      "C07",
+      "C09"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P18",
+    "owner": "C08",
+    "name": "ClientTransport",
+    "inputs": "Granted inert context or supervised typed client request",
+    "outputs": "Transport receipt/client observations with coverage and usage provenance",
+    "invariant": "No client-wide enforcement from an AreXoN local gate",
+    "consumers": [
+      "C03",
+      "C05",
+      "C07"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P19",
+    "owner": "C09",
+    "name": "InstallAndUpdatePlan",
+    "inputs": "Artifact/source identity, ownership and desired version",
+    "outputs": "Read-only plan or guarded owned lifecycle receipt",
+    "invariant": "No mutable-branch fetch/apply, no implicit runtime installation or activation",
+    "consumers": [
+      "C02",
+      "C04",
+      "C08"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P20",
+    "owner": "C09",
+    "name": "Doctor",
+    "inputs": "Explicit project/runtime capability scope",
+    "outputs": "Read-only diagnostics and bounded repair proposal",
+    "invariant": "Inspection never repairs, creates globals or contacts services by default",
+    "consumers": [
+      "C02",
+      "C05",
+      "C07",
+      "C08"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P21",
+    "owner": "C02",
+    "name": "CredentialBoundary",
+    "inputs": "Protocol-scoped synthetic identity/audience/expiry and secret reference",
+    "outputs": "Separate authentication result with rotation/revocation/redaction scope",
+    "invariant": "MCP authentication does not become an A2A/notification dependency",
+    "consumers": [
+      "C05",
+      "C08"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  },
+  {
+    "interface_id": "P22",
+    "owner": "C07",
+    "name": "BenchmarkExperiment",
+    "inputs": "Approved pinned protocol, admitted arms/tasks/budgets and graders",
+    "outputs": "All-attempt sanitized results and uncertainty or blocked cells",
+    "invariant": "No execution during Stage04; native/model equivalence and rights required",
+    "consumers": [
+      "C05",
+      "C08"
+    ],
+    "version_policy": "Versioned contract envelope; incompatible semantics require new major and explicit negotiation",
+    "errors": [
+      "INVALID_INPUT",
+      "DENIED",
+      "UNSUPPORTED",
+      "DRIFT",
+      "CONFLICT",
+      "UNAVAILABLE",
+      "INCOMPLETE",
+      "FAILED"
+    ],
+    "qualification": "PARTIAL",
+    "execution": "NOT_RUN"
+  }
+]
