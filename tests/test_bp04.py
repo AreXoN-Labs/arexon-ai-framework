@@ -299,6 +299,91 @@ class StateBehavior(unittest.TestCase):
         with TrustedOperation(project=project,root=self.root,actor=self.op.actor,grants=keys,host_ceiling=keys,policy_digest=self.op.policy_digest,config_digest=self.op.config_digest) as op:
             self.assertCode('INCOMPLETE',lambda:restore(op,self.backup,changed,target,scope,op.authorize(*keys[0]),op.authorize(*keys[1]),op.authorize(*keys[2]),build=self.build));self.assertFalse(target.exists())
 
+    def test_create_rechecks_mode_after_writer_lock_before_DDL(self):
+        from unittest.mock import patch
+        import subprocess,sys
+        import arexon.state as state
+        target=self.parent/'mode-switch-create';scope=plan(self.project,self.root,target,actor=self.op.actor,policy_digest=self.op.policy_digest,config_digest=self.op.config_digest,build=self.build)
+        key=('state.create',self.project['project_id'],identity(scope));switched=[];dml=[];original=state._connect
+        code="import sqlite3,sys;c=sqlite3.connect(sys.argv[1],autocommit=True);assert c.execute('PRAGMA journal_mode=WAL').fetchone()==('wal',);c.close()"
+        def connect(path,mode):
+            con=original(path,mode)
+            if Path(path).parent!=target:return con
+            con.set_trace_callback(lambda sql:dml.append(sql) if sql.lstrip().upper().startswith(('CREATE ','INSERT ','UPDATE ','DELETE ')) else None)
+            class BeforeBegin:
+                def __getattr__(self,name):return getattr(con,name)
+                def execute(self,sql,*args):
+                    if sql=='BEGIN IMMEDIATE' and not switched:
+                        child=subprocess.run([sys.executable,'-I','-S','-c',code,str(path)],capture_output=True,timeout=10);switched.append(child.returncode)
+                    return con.execute(sql,*args)
+            return BeforeBegin()
+        with TrustedOperation(project=self.project,root=self.root,actor=self.op.actor,grants=[key],host_ceiling=[key],policy_digest=self.op.policy_digest,config_digest=self.op.config_digest) as op:
+            with patch.object(state,'_connect',connect):
+                with self.assertRaises(ContractError) as caught:ProjectStore.create(op,target,scope,op.authorize(*key),build=self.build)
+        self.assertEqual(switched,[0]);self.assertEqual(dml,[],'Own DDL ran after foreign WAL transition')
+        self.assertEqual(caught.exception.code,'UNSUPPORTED')
+
+    def test_create_backup_verify_restore_validate_held_snapshots(self):
+        from unittest.mock import patch
+        import subprocess,sys
+        import arexon.state as state
+        original=state._validate_db;seen=[]
+        code="import sqlite3,sys;c=sqlite3.connect(sys.argv[1],timeout=0.1,autocommit=True)\ntry:r=c.execute('PRAGMA journal_mode=WAL').fetchone();sys.exit(0 if r==('wal',) else 7)\nexcept sqlite3.OperationalError as e:sys.exit(5 if e.sqlite_errorcode&255==sqlite3.SQLITE_BUSY else 7)\nfinally:c.close()"
+        def validate(con,*args):
+            self.assertTrue(con.in_transaction,'Schema validation has no transaction')
+            result=original(con,*args)
+            path=con.execute('PRAGMA database_list').fetchone()[2]
+            child=subprocess.run([sys.executable,'-I','-S','-c',code,path],capture_output=True,timeout=10)
+            self.assertEqual(child.returncode,5,'Validation released its snapshot')
+            seen.append(Path(path).parent.name)
+            return result
+        cap=self.op.authorize('state.create','backup-'+identity(str(self.backup))[7:],self.sd)
+        project=dict(self.project,origin_instance_id='snapshot-restore');target=self.parent/'snapshot-restore'
+        scope=plan(project,self.root,target,actor=self.op.actor,policy_digest=self.op.policy_digest,config_digest=self.op.config_digest,build=self.build)
+        with patch.object(state,'_validate_db',validate):
+            manifest=self.store.backup(self.read,self.backup,cap);self.check_backup(manifest)
+            rd=restore_intent(scope,self.backup,manifest);keys=[('state.create',project['project_id'],identity(scope)),('state.read','backup-'+identity(str(self.backup))[7:],rd),('state.write','restore-'+project['project_id'],rd)]
+            with TrustedOperation(project=project,root=self.root,actor=self.op.actor,grants=keys,host_ceiling=keys,policy_digest=self.op.policy_digest,config_digest=self.op.config_digest) as op:
+                with restore(op,self.backup,manifest,target,scope,op.authorize(*keys[0]),op.authorize(*keys[1]),op.authorize(*keys[2]),build=self.build):pass
+        self.assertIn('backup',seen);self.assertIn('snapshot-restore',seen);self.assertIn('state',seen)
+
+    def test_validated_transaction_blocks_external_journal_switch(self):
+        from unittest.mock import patch
+        import subprocess,sys
+        import arexon.state as state
+        original=state._validate_db;observed=[]
+        code="import sqlite3,sys;c=sqlite3.connect(sys.argv[1],timeout=0.1,autocommit=True)\ntry:r=c.execute('PRAGMA journal_mode=WAL').fetchone();sys.exit(0 if r==('wal',) else 7)\nexcept sqlite3.OperationalError as e:sys.exit(5 if e.sqlite_errorcode&255==sqlite3.SQLITE_BUSY else 7)\nfinally:c.close()"
+        def validate(con,*args):
+            value=original(con,*args)
+            child=subprocess.run([sys.executable,'-I','-S','-c',code,str(self.target/'state.sqlite3')],capture_output=True,timeout=10)
+            observed.append(child.returncode)
+            self.assertEqual(child.returncode,5,'Journal mode changed after validation; snapshot not held')
+            return value
+        with patch.object(state,'_validate_db',validate):
+            for write in (False,True):
+                with self.store._connection(write):pass
+        self.assertEqual(observed,[5,5])
+
+    def test_owned_connection_denies_journal_policy_changes(self):
+        import arexon.state as state
+        con=state._connect(self.target/'state.sqlite3','rw')
+        try:
+            for mode in ('WAL','OFF','MEMORY','TRUNCATE','PERSIST'):
+                with self.assertRaises(sqlite3.DatabaseError) as caught:con.execute('PRAGMA journal_mode='+mode)
+                self.assertEqual(caught.exception.sqlite_errorcode,sqlite3.SQLITE_AUTH)
+            with self.assertRaises(sqlite3.DatabaseError):con.execute('PRAGMA wal_checkpoint')
+            self.assertEqual(con.execute('PRAGMA journal_mode').fetchone(),('delete',))
+        finally:con.close()
+
+    def test_external_idle_WAL_change_is_refused_before_product_read(self):
+        import subprocess,sys
+        code="import sqlite3,sys;c=sqlite3.connect(sys.argv[1],autocommit=True);assert c.execute('PRAGMA journal_mode=WAL').fetchone()==('wal',);c.close()"
+        child=subprocess.run([sys.executable,'-I','-S','-c',code,str(self.target/'state.sqlite3')],capture_output=True,timeout=10)
+        self.assertEqual(child.returncode,0)
+        path=self.target/'state.sqlite3';before=path.read_bytes()
+        self.assertCode('UNSUPPORTED',lambda:self.store.inspect(self.read))
+        self.assertEqual(path.read_bytes(),before)
+
     def test_backup_hash_refuses_a_live_target_connection(self):
         from unittest.mock import patch
         import arexon.state as state

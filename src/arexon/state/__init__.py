@@ -160,7 +160,13 @@ def _configure(connection, writable=False):
     if writable:connection.execute('PRAGMA synchronous=FULL')
     if connection.execute('PRAGMA foreign_keys').fetchone()!=(1,) or connection.execute('PRAGMA trusted_schema').fetchone()!=(0,):_fail('UNAVAILABLE')
     if writable and connection.execute('PRAGMA synchronous').fetchone()!=(2,):_fail('UNAVAILABLE')
-    connection.set_authorizer(lambda action,*args:sqlite.SQLITE_DENY if action in (sqlite.SQLITE_ATTACH,sqlite.SQLITE_DETACH) or action==sqlite.SQLITE_FUNCTION and args[1]=='load_extension' else sqlite.SQLITE_OK)
+    def authorize(action,arg1,arg2,*unused):
+        if action in (sqlite.SQLITE_ATTACH,sqlite.SQLITE_DETACH) or action==sqlite.SQLITE_FUNCTION and arg2=='load_extension':return sqlite.SQLITE_DENY
+        if action==sqlite.SQLITE_PRAGMA:
+            name=(arg1 or '').lower()
+            if name=='wal_checkpoint' or name=='journal_mode' and arg2 is not None and arg2.lower()!='delete':return sqlite.SQLITE_DENY
+        return sqlite.SQLITE_OK
+    connection.set_authorizer(authorize)
 
 
 def _connect(path, mode):
@@ -200,7 +206,9 @@ def _connect(path, mode):
             if opened:opened[0].close()
             else:_release_inode(key)
             raise
-        try:_configure(con,mode!='ro')
+        try:
+            _configure(con,mode!='ro')
+            if con.execute('PRAGMA journal_mode').fetchone()!=('delete',):_fail('UNSUPPORTED')
         except BaseException:con.close();raise
         return con
     except (sqlite.Error,OSError):_fail('UNAVAILABLE')
@@ -215,7 +223,8 @@ def _error(error):
 
 
 def _validate_db(con, project, binding):
-    """Read-only validation before any writer opens or persistent PRAGMA executes."""
+    """Validate the actual held snapshot before own DML or an accepted result."""
+    if not con.in_transaction:_fail('INCOMPLETE')
     if con.execute('PRAGMA application_id').fetchone()!=(APPLICATION_ID,):_fail()
     if con.execute('PRAGMA user_version').fetchone()!=(1,):_fail('UNSUPPORTED')
     if con.execute('PRAGMA journal_mode').fetchone()!=('delete',):_fail('UNSUPPORTED')
@@ -310,6 +319,7 @@ class ProjectStore:
                 self.writing=True
                 con.execute('BEGIN IMMEDIATE')
                 try:
+                    if con.execute('PRAGMA journal_mode').fetchone()!=('delete',):_fail('UNSUPPORTED')
                     # No executescript: it can implicitly commit a pending transaction.
                     for statement in re.sub(r'--[^\n]*','',_schema().decode()).split(';'):
                         if statement.strip():con.execute(statement)
@@ -325,7 +335,9 @@ class ProjectStore:
                 except BaseException:
                     if con.in_transaction:con.execute('ROLLBACK')
                     raise
+                con.execute('BEGIN')
                 _validate_db(con,operation.project,scope['root_binding'])
+                con.execute('COMMIT')
             finally:con.close();self.writing=False
             return self
         except BaseException:
@@ -387,14 +399,13 @@ class ProjectStore:
     @contextmanager
     def _connection(self,write,read_cap=None,write_grant=None):
         self.build.check();self._files()
-        con=_connect(self.path/'state.sqlite3','ro')
-        try:_validate_db(con,self.op.project,self.scope['root_binding'])
-        finally:con.close()
         con=_connect(self.path/'state.sqlite3','rw' if write else 'ro')
         try:
-            if write:
-                self.writing=True
-                con.execute('BEGIN IMMEDIATE')
+            if write:self.writing=True
+            con.execute('BEGIN IMMEDIATE' if write else 'BEGIN')
+            # The first metadata read pins the read transaction. Keep this same
+            # snapshot/lock from validation through the accepted operation.
+            _validate_db(con,self.op.project,self.scope['root_binding'])
             yield con
             if write:
                 self._files();self.op.check_current()
@@ -403,6 +414,7 @@ class ProjectStore:
                 con.execute('COMMIT')
             elif read_cap is not None:self._require(read_cap,'state.read')
             else:self.op.check_current()
+            if not write:con.execute('COMMIT')
         except _sqlite().Error as error:
             if con.in_transaction:con.execute('ROLLBACK')
             _error(error)
@@ -503,7 +515,10 @@ class ProjectStore:
                     def progress(*args):
                         self._require(cap,'state.read')
                         if time.monotonic()>deadline:_fail('CONFLICT')
-                    source.backup(dest,pages=64,progress=progress,sleep=0.01);_validate_db(dest,self.op.project,self.scope['root_binding'])
+                    source.backup(dest,pages=64,progress=progress,sleep=0.01)
+                    dest.execute('BEGIN')
+                    _validate_db(dest,self.op.project,self.scope['root_binding'])
+                    dest.execute('COMMIT')
                 self.op.require(target_cap,'state.create','backup-'+identity(str(target))[7:],self.scope_digest)
                 with _SQLITE_FILES:
                     if _LIVE_INODES.get(_identity(os.stat(target/'state.sqlite3',follow_symlinks=False))):_fail('CONFLICT')
@@ -566,6 +581,7 @@ def verify_backup(operation,target,manifest,capability,*,build):
     _backup_bytes(target,manifest,operation.project['project_id'])
     con=_connect(target/'state.sqlite3','ro')
     try:
+        con.execute('BEGIN')
         _validate_db(con,operation.project,identity({'root':operation._root,'identity':list(operation._root_identity)}))
         if con.execute('SELECT count(*) FROM artifact_objects').fetchone()[0] or con.execute('SELECT count(*) FROM artifact_leases').fetchone()[0]:_fail('INCOMPLETE')
     finally:con.close()
@@ -593,6 +609,7 @@ def restore(operation,backup,manifest,target,scope,create_cap,backup_cap,restore
     _backup_bytes(backup,manifest,operation.project['project_id'])
     source=_connect(backup/'state.sqlite3','ro')
     try:
+        source.execute('BEGIN')
         old=source.execute('SELECT project_id,instance_id,root_binding_digest FROM projects').fetchone()
         if old is None or old[0]!=operation.project['project_id'] or old[1]==operation.project['origin_instance_id']:_fail()
         previous=dict(operation.project,origin_instance_id=old[1])
@@ -613,6 +630,7 @@ def restore(operation,backup,manifest,target,scope,create_cap,backup_cap,restore
                 _backup_bytes(backup,manifest,operation.project['project_id'])
                 dest.execute('BEGIN IMMEDIATE')
                 try:
+                    if dest.execute('PRAGMA journal_mode').fetchone()!=('delete',):_fail('UNSUPPORTED')
                     dest.execute('UPDATE projects SET instance_id=?,fence=fence+1',(operation.project['origin_instance_id'],))
                     dest.execute("UPDATE eligibility SET status='UNVERIFIED',checked_epoch=?",(store.epoch,))
                     dest.execute("UPDATE generations SET state='INVALID'")
@@ -624,7 +642,9 @@ def restore(operation,backup,manifest,target,scope,create_cap,backup_cap,restore
                 except BaseException:
                     if dest.in_transaction:dest.execute('ROLLBACK')
                     raise
+                dest.execute('BEGIN')
                 _validate_db(dest,operation.project,scope['root_binding'])
+                dest.execute('COMMIT')
             finally:dest.close()
             return store
         except BaseException:store.close();raise
