@@ -8,6 +8,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- BP04 candidate0.1.0a4: admitted POSIX project SQLite v1 with the nine accepted STRICT tables, immutable CAS/generation/fence and exact revision edges, scoped operation/audit journal and unverified rights decisions.
+- Read-only init planning, explicit operator apply/project diagnostics/decision intake, additive project output3.0; runtime2.0 and24frozen record/22port schemas preserved.
+- Metadata-only backup, exact-manifest verification and isolated restore with fresh instance/epoch, bounded busy/conflicts, negative/crash/revocation tests and full available BP01–BP03 lifecycle regression.
+- BP03 accepted PR10 merge/postmerge CI and verified16-asset Pre-release0.1.0a3; prior platform/native/licensing limitations preserved. No PyPI, global installation or BP05 implementation.
+
 - BP03 candidate0.1.0a3: actual synthetic hierarchy/discovery, bounded safe inventory, original inert bundle/dependency/rights metadata planning and stdin skills/agents list/show; no new runtime dependency.
 - Full available BP01/BP02 regression and actual installed BP03 tests, race/long-chain/resource-owner regressions; unchanged runtime output2.0 and existing typed metadata output1.0.
 - BP02 exact acceptance/normal PR9 merge and verified15-asset Pre-release0.1.0a2; inherited qualifications retained.

@@ -1,0 +1,22 @@
+# BP04 continuity checkpoint
+
+Authorized scope: close accepted BP03 PR10 and archive0.1.0a3, then implement BP04
+only. BP03 merged normally at bcb362febeeb7ce22f70d8ca3a9fda78ba63292c; required and
+product CI succeeded, main was clean/synchronized,16release assets re-downloaded and
+verified. Accepted source and release are recorded in bp03-acceptance.md.
+
+Current topic: feat/bp04-project-state-journal-rights; candidate0.1.0a4/PARTIAL.
+Final head, CI, independent review and resource snapshot are supplied in the PR;
+this document cannot contain its own final SHA. Machine-specific evidence remains
+ignored/private. Preserve unrelated preexisting files/checkpoints. No global, private
+project, ECC/Codex or PyPI change. No BP05 until owner acceptance.
+
+Implementation, exact tests and unresolved scope: bp04.md, bp04-acceptance-matrix.csv,
+bp04-local-result.json, bp04-resource-comparison.json and foundation-limitations.json.
+Resume from live Git/PR state, compare evidence identities, retain required skips and
+native/platform/rights limits. No background application service is introduced.
+
+Local frozen package source checkpoint:9c372148e03ee1037e7420fb593d9d2e4ccc1dfd.
+Actual final local42BP04cases=41PASS+1N/A, prior suites29/29/22+2N/A; clean
+lifecycle. Four-way24-sample comparison completed and all four installed apps removed.
+Build/witness/native provenance remains PARTIAL; metrics are not a model benchmark.

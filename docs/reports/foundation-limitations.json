@@ -136,6 +136,24 @@
       ],
       "blocks": "NATIVE_DISCOVERY_AND_EXTENSION_ACTIVATION",
       "blocks_independent_posix_implementation": false
+    },
+    {
+      "id": "FND-L09",
+      "status": "PARTIAL",
+      "scope": "BP04 metadata-only POSIX SQLite state and explicit external operator boundary; not a safe custom VFS or full retained-object recovery",
+      "evidence": "../development/bp04.md",
+      "impact_on_next_packages": "BP05 may use admitted POSIX metadata state. Windows state, retained-object backups/hot-journal repair and native integration remain separately blocked.",
+      "security_impact": "Host must protect native libraries and owned local namespace/ancestors against hostile same-user writers. Historical rights/PASS never grant current authority.",
+      "removal_condition": "Qualify each actual native runtime/VFS/filesystem, exact object inventory backup/restore, crash recovery and current rights mechanism before claiming support.",
+      "planned_acceptance": "Separate dependent BP05-BP08 gates; required before corresponding Stable support claim.",
+      "required_tests": [
+        "Actual supported filesystem/native library admission and hostile swap boundary",
+        "Full retained-object manifests and corruption/missing-object backup/restore negatives",
+        "Hot-journal recovery, power-loss qualification where claimed",
+        "Current rights/revocation and source/config freshness end-to-end"
+      ],
+      "blocks": "UNQUALIFIED_NATIVE_STATE_AND_RETAINED_OBJECT_RECOVERY",
+      "blocks_independent_posix_implementation": false
     }
   ]
 }

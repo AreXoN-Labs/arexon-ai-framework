@@ -1,9 +1,9 @@
-# BP03 candidate installation (0.1.0a3)
+# BP04 candidate installation (0.1.0a4)
 
-BP03 retains an actual pure-Python wheel and runtime-only CLI. It does not initialize
-projects or install client integrations. Nothing is installed globally. The Python
-package version is PEP 440 `0.1.0a3` (the SemVer prerelease equivalent is
-`0.1.0-alpha.3`); this is not a stable release or a PyPI publication.
+BP04 retains the pure-Python wheel/runtime CLI and adds explicitly admitted POSIX
+project metadata state. It does not install client integrations. Nothing is installed globally. The Python
+package version is PEP 440 `0.1.0a4` (the SemVer prerelease equivalent is
+`0.1.0-alpha.4`); this is not a stable release or a PyPI publication.
 
 ## Prerequisites and trust
 
@@ -71,11 +71,15 @@ update operation. No model invocation, credential access, hooks or background se
 
 The accepted previous BP01 0.1.0a1 has a permanent [Pre-release](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.1).
 Use its own accepted source checkout and instructions, rather than the current
-0.1.0a3 installer (exact versions and payloads intentionally differ). Do not combine
-an older wheel with a newer lifecycle tool. BP03 candidate archives remain in its
+0.1.0a4 installer (exact versions and payloads intentionally differ). Do not combine
+an older wheel with a newer lifecycle tool. BP04 candidate archives remain in its
 PR CI until owner acceptance; no global installation or PyPI release occurs.
 
-
-BP02 0.1.0a2 is also preserved in [its accepted Pre-release](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.2).
-Use that exact source/install tool for its wheel. BP03 remains a PR candidate until
-owner acceptance; no alpha3 release or PyPI upload is implied by these instructions.
+BP02 and BP03 are also preserved in their accepted
+[alpha2](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.2)
+and [alpha3](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.3)
+Pre-releases. Use each exact accepted source/install tool for its wheel.
+Project commands additionally require an explicitly admitted SQLite build >=3.51.3
+and protected local POSIX state namespace; see [project state](project-state.md).
+SQLite is optional for runtime-only commands; missing/unsupported project prerequisites
+remain explicit. Application uninstall preserves separate project state and backups.

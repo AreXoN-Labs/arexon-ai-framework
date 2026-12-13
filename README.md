@@ -206,8 +206,8 @@ Compatibility will be documented only after successful technical qualification.
 
 ## Installation
 
-An original pure-Python wheel and sanitized result are provided by the successful
-BP04 PR Actions artifacts (30-day retention), with accepted BP01–BP03 preserved in their
+Successful BP04 PR Actions runs publish the original pure-Python wheel and
+sanitized results (30-day retention), with accepted BP01–BP03 preserved in their
 Pre-release above; building from reviewed source is also
 supported. There are **zero third-party Python runtime dependencies**. Use admitted
 CPython 3.12.16+, 3.13.18+ or 3.14.11+ within those branches; the recommended candidate
@@ -233,8 +233,8 @@ arexon update inspect
 
 [Usage and exit codes](docs/user-guide/usage.md) describe actual behavior. Diagnostics
 report the running OS/architecture/Python; JSON uses the closed BP01 envelope 2.0.
-`skills/agents list|show` additionally inspect explicit stdin metadata. `init`,
-reader pages, activation/run, workflows/token/client operations remain UNSUPPORTED.
+`skills/agents list|show` additionally inspect explicit stdin metadata. Reader
+pages, activation/run, workflows/token/client operations remain UNSUPPORTED.
 BP04 state operations require the [reviewed operator host](docs/user-guide/project-state.md);
 the ordinary bootstrap denies project access. Runtime-only commands never initialize
 SQLite or start a background process.
