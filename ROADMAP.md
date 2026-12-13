@@ -158,3 +158,5 @@ and macOS/Windows3.50.4 are below the accepted3.51.3 floor.41required BP04 tests
 per cell are skipped, never passed. Local admitted macOS3.54.0 is a separate
 positive fixture; see [platform evidence](docs/reports/bp04-platforms.json).
 Do not delay independent local-core work or weaken native release admission.
+
+Product progress: [87-capability register](docs/reports/capability-progress.md), with separate implementation and functional qualification status. BP04 SQLite compatibility and integrity review remain open; no qualification promotion.

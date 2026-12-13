@@ -1,0 +1,71 @@
+# Product capability progress
+
+**PARTIAL — BP04 in progress; zero capabilities fully qualified.**
+
+The denominator is the87 planned product capabilities from the approved
+[catalog](../research/unified-capabilities/capability-catalog.csv). Original
+IDs are retained: UCF-087 is the one approved REMOVE entry; UCF-088 remains
+included. Tests, contracts, components, aliases and submechanisms add no rows.
+
+The [CSV register](capability-progress.csv) is manually maintained; the
+[JSON register](capability-progress.json) and these tables are derived by
+`python3 -B tools/check_capability_progress.py --write`.
+
+## Implementation status
+
+- NOT_STARTED: no product implementation work attributed to this capability.
+- IN_PROGRESS: attributed implementation is under active development/review.
+- IMPLEMENTED: all specified behavior coded; mandatory qualification pending.
+- VERIFIED: all original acceptance criteria met in explicitly qualified scope, with independent review.
+- PARTIAL: a bounded implemented subset exists; original scope remains incomplete.
+- BLOCKED: no further attributed implementation can proceed because of a named prerequisite.
+
+A blocked platform does not automatically make the whole capability BLOCKED.
+Package acceptance does not close a UCF: the approved BP08 integration gate
+and the original criteria remain applicable. BP01 closes no UCF. There is
+no fabricated aggregate percentage of completion.
+
+| Phase | Total | NOT_STARTED | IN_PROGRESS | IMPLEMENTED | VERIFIED | PARTIAL | BLOCKED |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Overall | 87 | 78 (89.66%) | 3 (3.45%) | 0 (0.00%) | 0 (0.00%) | 6 (6.90%) | 0 (0.00%) |
+| Foundation | 9 | 0 (0.00%) | 3 (33.33%) | 0 (0.00%) | 0 (0.00%) | 6 (66.67%) | 0 (0.00%) |
+| MVP | 8 | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 32 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Beta | 24 | 24 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| RC | 2 | 2 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Future | 11 | 11 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+
+## Functional qualification (separate axis)
+
+PASS requires full original criteria in declared scope; positive subset tests
+and green CI jobs do not qualify an entire capability. NOT_RUN means the
+capability was not functionally qualified; it is not a failure or a pass.
+BP04 currently remains BLOCKED for acceptance while SQLite policy and
+the new integrity finding are resolved; local positive subset evidence is
+retained. Percentages use each phase denominator and independent rounding.
+
+| Phase | Total | NOT_RUN | PARTIAL | BLOCKED | FAIL | PASS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Overall | 87 | 78 (89.66%) | 6 (6.90%) | 3 (3.45%) | 0 (0.00%) | 0 (0.00%) |
+| Foundation | 9 | 0 (0.00%) | 6 (66.67%) | 3 (33.33%) | 0 (0.00%) | 0 (0.00%) |
+| MVP | 8 | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 32 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Beta | 24 | 24 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| RC | 2 | 2 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Future | 11 | 11 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+
+## Update and evidence rules
+
+Update all87 rows after every implementation package, preserving original
+IDs, phase assignments, evidence and unresolved scope. Record only actual
+changes; a new test or mechanism cannot create a capability. Evidence paths
+point to package reports and original acceptance locators. The validator
+checks identity/counts/enums/derived tables, not truth of semantic claims.
+Any promotion to IMPLEMENTED or VERIFIED needs explicit full-criteria
+evidence and independent review, plus an exact source/artifact/platform
+scope. Qualification PASS additionally requires an acceptance record.
+
+[BP04 report](bp04.md) · [limitations](foundation-limitations.json) ·
+[workflow](../development/workflow.md)

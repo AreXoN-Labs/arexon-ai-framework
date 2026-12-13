@@ -154,3 +154,5 @@ Use the following structure for future releases. Remove empty categories when pu
 [0.1.0-alpha.1 / Python 0.1.0a1](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.1), 2026-12-13: accepted BP01 development Pre-release, PARTIAL. No stable release or PyPI publication.
 
 [0.1.0-alpha.2 / Python0.1.0a2](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.2),2026-12-13: accepted BP02 development Pre-release, PARTIAL;15 assets re-downloaded and verified.
+
+Product progress: [87-capability register](docs/reports/capability-progress.md), with separate implementation and functional qualification status. BP04 SQLite compatibility and integrity review remain open; no qualification promotion.

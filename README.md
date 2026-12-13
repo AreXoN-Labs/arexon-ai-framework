@@ -383,3 +383,5 @@ Building reliable and accessible open-source AI technologies.
 [GitHub Profile](https://github.com/AreXoN-Labs)
 
 </div>
+
+Product progress: [87-capability register](docs/reports/capability-progress.md), with separate implementation and functional qualification status. BP04 SQLite compatibility and integrity review remain open; no qualification promotion.

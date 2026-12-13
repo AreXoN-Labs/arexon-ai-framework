@@ -25,3 +25,14 @@ First public head9fd8426eadf6c4b7f5c4404b786213670e544b41: required3checks and
 5productjobs SUCCESS, but hosted state tests BLOCKED by native SQLite below3.51.3.
 Public bp04-platforms.json/FND-L10 preserve exact denominators and original CI run.
 This registration is documentation-only; final head/CI must be read from PR11.
+
+## Reopened acceptance hold
+
+Owner requires SQLite3.46.1/3.50.4 compatibility analysis and an exact87-capability
+progress register. Keep the approved3.51.3 production floor until an explicit
+reviewed policy decision. New C06 raw-file-close invariant failed against the old
+wheel; no actual corruption or lock loss was observed on local Apple VFS. The
+managed-connection fix passed installed local44cases (43PASS,1Windows N/A), with
+full prior regression, pending independent review and public CI. Research-only
+SQL probes do not admit an older build or bypass production checks. BP05 remains
+NOT_STARTED. No global installation or system-library change.

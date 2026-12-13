@@ -1,0 +1,1815 @@
+{
+  "format_version": "1.0",
+  "package_checkpoint": "BP04_IN_PROGRESS",
+  "product_denominator": 87,
+  "source_catalog_sha256": "a0acae302e14be6fbc5f18995a7d239b8f0818d843d0ae66958520618292077c",
+  "excluded_source_ids": {
+    "UCF-087": "Approved REMOVE; upstream-exclusive commercial branding distribution is outside the planned product."
+  },
+  "rounding": "Two decimal places, half up; sums may differ from 100.00 by rounding.",
+  "scope": "Product capability progress only. Structural validation does not qualify behavior; no weighted completion score.",
+  "summary": {
+    "Overall": {
+      "total": 87,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 78,
+          "percent": "89.66"
+        },
+        "IN_PROGRESS": {
+          "count": 3,
+          "percent": "3.45"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 6,
+          "percent": "6.90"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 78,
+          "percent": "89.66"
+        },
+        "PARTIAL": {
+          "count": 6,
+          "percent": "6.90"
+        },
+        "BLOCKED": {
+          "count": 3,
+          "percent": "3.45"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Foundation": {
+      "total": 9,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IN_PROGRESS": {
+          "count": 3,
+          "percent": "33.33"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 6,
+          "percent": "66.67"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 6,
+          "percent": "66.67"
+        },
+        "BLOCKED": {
+          "count": 3,
+          "percent": "33.33"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "MVP": {
+      "total": 8,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 8,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 8,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Alpha": {
+      "total": 32,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 32,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 32,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Beta": {
+      "total": 24,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 24,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 24,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "RC": {
+      "total": 2,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 2,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 2,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Stable": {
+      "total": 1,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 1,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 1,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Future": {
+      "total": 11,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 11,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 11,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "capability_id": "UCF-001",
+      "name": "Portable task command interface",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/0/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-002",
+      "name": "IDE workspace integration",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/1/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-003",
+      "name": "Optional graphical agent control",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/2/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-004",
+      "name": "Provider-neutral model routing",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/3/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-005",
+      "name": "Local inference endpoint integration",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/4/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-006",
+      "name": "Typed tool contracts",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "PARTIAL",
+      "implementation_scope": "Strict record validation and bounded result envelopes",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "BP02",
+      "evidence_paths": "docs/reports/bp02.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/5/acceptance_criteria",
+      "limitations": "Native tool/provider breadth and integrated acceptance remain unqualified.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-007",
+      "name": "Reversible artifact change sets",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/6/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-008",
+      "name": "Structural source context maps",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/7/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-009",
+      "name": "Project knowledge retrieval",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/8/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-010",
+      "name": "Instruction discovery",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "PARTIAL",
+      "implementation_scope": "Deterministic discovery in declared synthetic adapter fixtures",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "BP03",
+      "evidence_paths": "docs/reports/bp03.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/9/acceptance_criteria",
+      "limitations": "No native effective-override completeness attestation.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-011",
+      "name": "Portable skill bundle manifests",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "PARTIAL",
+      "implementation_scope": "Portable metadata intake; executable resources disabled",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "BP03",
+      "evidence_paths": "docs/reports/bp03.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/10/acceptance_criteria",
+      "limitations": "No skill activation, agent launch or general SPDX/license clearance.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-012",
+      "name": "Skill metadata validation",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/11/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-013",
+      "name": "On-demand bundle installation",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/12/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-014",
+      "name": "Reusable task workflow recipes",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/13/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-015",
+      "name": "MCP client connectivity",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/14/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-016",
+      "name": "MCP server exports",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/15/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-017",
+      "name": "Tool registry discovery and publisher identity",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/16/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-018",
+      "name": "Scoped credential lifecycle and authentication integration",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/17/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-019",
+      "name": "Permission policy evaluation",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "PARTIAL",
+      "implementation_scope": "Explicit scoped capabilities, host ceiling and default-deny evaluation",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "BP02",
+      "evidence_paths": "docs/reports/bp02.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/18/acceptance_criteria",
+      "limitations": "No native client authority attestation; Windows safe backend unavailable.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-020",
+      "name": "Sensitive-action human approval",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/19/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-021",
+      "name": "OS execution confinement",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/20/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-022",
+      "name": "Stateful graph workflow execution",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/21/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-023",
+      "name": "Agent delegation with task ownership",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/22/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-024",
+      "name": "Checkpoint representations and scope",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/23/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-025",
+      "name": "Conversation history persistence",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/24/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-026",
+      "name": "Semantic memory operations",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/25/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-027",
+      "name": "Versioned memory synchronization",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/26/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-028",
+      "name": "Conversation compaction",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/27/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-029",
+      "name": "Learned prompt compression",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/28/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-030",
+      "name": "Context, request and spend budgets",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/29/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-031",
+      "name": "Usage cost attribution",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/30/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-032",
+      "name": "Execution tracing and exporters",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/31/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-033",
+      "name": "Automated case evaluation",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/32/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-034",
+      "name": "Software patch benchmark adapter",
+      "phase": "RC",
+      "source_milestone": "Release Candidate",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/33/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-035",
+      "name": "Prompt/program optimization",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/34/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-036",
+      "name": "Offline model and tool test doubles",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/35/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-037",
+      "name": "Extension and lifecycle hook contracts",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/36/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-038",
+      "name": "Cross-platform distribution",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/37/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-039",
+      "name": "Structured model outputs",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/38/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-040",
+      "name": "Execution cancellation",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/39/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-041",
+      "name": "Agent-to-agent interoperability",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/40/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-042",
+      "name": "Client-to-agent interoperability",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/41/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-043",
+      "name": "Evidence-bound completion gates",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/42/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-044",
+      "name": "Digest-scoped configuration trust",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/43/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-045",
+      "name": "Sanitized evaluation and report export",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/44/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-046",
+      "name": "Application resource access control",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/45/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-047",
+      "name": "External durable workflow integration",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/46/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-048",
+      "name": "Delegated context filtering",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/47/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-049",
+      "name": "Grounding and source-quality evaluation",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/48/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-050",
+      "name": "Specialist package quality evaluation",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/49/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-051",
+      "name": "Instruction hierarchy resolution",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "PARTIAL",
+      "implementation_scope": "Declared hierarchy resolution and exact source ordering",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "BP03",
+      "evidence_paths": "docs/reports/bp03.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/50/acceptance_criteria",
+      "limitations": "Model delivery/application and native effective precedence not qualified.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-052",
+      "name": "Smart Reader complete-delivery qualification",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/51/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-053",
+      "name": "Immutable source and document snapshots",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "PARTIAL",
+      "implementation_scope": "POSIX no-follow snapshots with exact source and Git loose-object identity",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "BP02",
+      "evidence_paths": "docs/reports/bp02.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/52/acceptance_criteria",
+      "limitations": "Windows safe backend and packed/worktree Git qualification remain blocked.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-054",
+      "name": "Knowledge and context provenance",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/53/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-055",
+      "name": "Stale context and evidence invalidation",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/54/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-056",
+      "name": "Measured versus estimated token telemetry",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/55/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-057",
+      "name": "Atomic durable checkpoint publication",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/56/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-058",
+      "name": "Safe resume and side-effect reconciliation",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/57/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-059",
+      "name": "Operation evidence journal",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Atomic state records, operation/idempotency and audit observations",
+      "qualification_status": "BLOCKED",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "BP04",
+      "evidence_paths": "docs/reports/bp04.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/58/acceptance_criteria",
+      "limitations": "Descriptor-lifetime fix under review; hosted positive tests blocked; full evidence lifecycle future.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-060",
+      "name": "Independent verification and review workflow",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/59/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-061",
+      "name": "Critical hook failure contracts",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/60/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-062",
+      "name": "Supervised scheduling and background work",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/61/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-063",
+      "name": "Read-only project and environment diagnostics",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/62/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-064",
+      "name": "Guided repair with guarded rollback",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/63/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-065",
+      "name": "Ownership-aware install, uninstall and migration",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/64/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-066",
+      "name": "Verified update planning and rollback",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/65/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-067",
+      "name": "Dependency, license and rights intake",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Historical rights decision/evidence intake with zero imported grants",
+      "qualification_status": "BLOCKED",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "BP04",
+      "evidence_paths": "docs/reports/bp04.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/66/acceptance_criteria",
+      "limitations": "No full current-rights evaluator or dependency supply-chain clearance.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-068",
+      "name": "Privacy and publication checks",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/67/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-069",
+      "name": "Project-scoped workspace and state management",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Private POSIX project SQLite state, isolated metadata backup/restore",
+      "qualification_status": "BLOCKED",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "BP04",
+      "evidence_paths": "docs/reports/bp04.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/68/acceptance_criteria",
+      "limitations": "Windows backend unavailable; SQLite admission decision and full native OS qualification open.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-070",
+      "name": "Task planning, work items and decision records",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/69/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-071",
+      "name": "Bounded loops, concurrency and backpressure",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/70/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-072",
+      "name": "Terminal multiplexer integration",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/71/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-073",
+      "name": "Git worktree collaboration integration",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/72/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-074",
+      "name": "Notification and message connectors",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/73/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-075",
+      "name": "Opt-in observation and learned procedure capture",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/74/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-076",
+      "name": "Retention, deletion and derived-data invalidation",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/75/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-077",
+      "name": "Knowledge graph relationships",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/76/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-078",
+      "name": "Remote compute and specialized control-plane brokerage",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/77/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-079",
+      "name": "Browser and desktop interaction adapters",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/78/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-080",
+      "name": "Multilingual user documentation and discovery metadata",
+      "phase": "Stable",
+      "source_milestone": "Stable 1.0",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/79/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-081",
+      "name": "Cross-client capability negotiation and conformance",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/80/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-082",
+      "name": "Instruction deduplication and conflict analysis",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/81/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-083",
+      "name": "Dependency-compatible package selection",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/82/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-084",
+      "name": "Non-destructive state import and migration",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/83/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-085",
+      "name": "Execution truth and evidence verification",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/84/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-086",
+      "name": "Controlled benchmark experiment orchestration",
+      "phase": "RC",
+      "source_milestone": "Release Candidate",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/85/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    },
+    {
+      "capability_id": "UCF-088",
+      "name": "Curated host and task profiles",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/87/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": ""
+    }
+  ]
+}
