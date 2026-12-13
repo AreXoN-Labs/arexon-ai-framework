@@ -1,6 +1,6 @@
 # BP04 SQLite compatibility decision
 
-**PARTIAL — proposed qualification-policy change, owner acceptance required.**
+**PARTIAL — research authorized by the owner; no older product build admitted.**
 Production admission is unchanged: SQLite>=3.51.3 plus exact source/options and
 capability checks. This document proposes a bounded way to qualify older native
 builds, not an exception that declares them safe. No system library is replaced.
@@ -122,10 +122,12 @@ override or manual replacement of system libraries is proposed. Bundled runtime
 rights and vendor notices must be resolved before distribution; no bundle is
 qualified or redistributed by this investigation.
 
-## Concrete proposed decision for the owner
+## Owner decision and retained qualification gates
 
-Approve qualification-policy amendment **SQ-COMPAT-01**, subject to these invariant
-gates, rather than a blanket lowering of the version floor:
+The owner accepted **SQ-COMPAT-01 for research, necessary qualification mechanisms
+and tests only**. Product admission remains unchanged until positive qualification
+and a separate final decision. The following proposed profile gates are research
+criteria, not active product exceptions:
 
 1. Keep the existing default>=3.51.3 path and fail closed for unknown builds. Add
 an explicit reviewed compatibility-profile path for exact source/options/native
@@ -164,6 +166,6 @@ with the evidence; do not lower the floor just to turn CI green.
 | BP07 | Publication scan and honest unavailable-token handling remain independently testable | Persisted counters/budgets/audit events need CAS/idempotency and qualified state; all retries/children remain accounted for |
 | BP08 | Existing offline install/use/uninstall and exact support table can be prepared | Every supported platform/build must pass required positives and regressions with no mandatory skips; native/build rights and optional runtime bundle gates remain. Unknown cells are unqualified, not portable-by-assertion |
 
-Profile qualification can proceed alongside independent later work only after the
-owner's BP04 acceptance. No BP05 implementation has started. No final model benchmark,
+Research qualification proceeds inside BP04 under the explicit owner decision.
+BP05 remains stopped until separate BP04 acceptance. No BP05 implementation has started. No final model benchmark,
 token-savings claim, Stable1.0 qualification or ECC parity is implied.

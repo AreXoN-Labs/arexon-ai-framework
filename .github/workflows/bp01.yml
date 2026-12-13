@@ -35,7 +35,12 @@ jobs:
       - name: Verify actual interpreter, build and test installed BP04 and BP01-BP03 regressions
         shell: bash
         run: python -I -S tools/ci.py --work-dir .local/bp01-ci
+      - name: Research exact SQLite native helpers without product admission
+        if: matrix.python == '3.14.11'
+        shell: bash
+        run: python -I -S tools/qualify_sqlite.py --wheel .local/bp01-ci/artifacts/*.whl --work-parent .local/sqlite-native-research --output .local/bp01-ci/artifacts/sqlite-qualification-result.json
       - name: Upload original product and sanitized results
+        if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: bp04-${{ matrix.os }}-${{ matrix.python }}

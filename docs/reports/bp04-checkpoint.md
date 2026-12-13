@@ -48,3 +48,21 @@ and the SQ-COMPAT-01 proposal preserve evidence and outstanding acceptance.
 Productrun49158276426/source63fba63 finished5SUCCESS jobs; exact current report
 bp04-integrity-platforms.json retains46mandatoryBP04skips percell and historical
 macOS/Windows limitations. All26appfiles matchGit andwheel RECORDverified.
+
+## SQ-COMPAT-01 owner research decision
+
+Owner authorizes exact-build research/mechanisms/tests only; no older product
+admission, floor change, bundle deployment, merge or BP05. Native-helper research
+uses the actual installed wheel and private C06 connection helper on owned data;
+public SQLiteBuild denial remains tested. A journal-switch RED reproduced two
+failures on the prior wheel; corrected same-connection snapshot path, journal
+authorizer and all validation snapshots passed installed52cases (51PASS,1Windows N/A)
+with prior29/29/22+2N/A regression. Local forced termination is host BLOCKED and
+reported separately; bounded child self-exit is not a SIGKILL pass. Native provider
+pins,3OS observations,patch review,Foundation stabilization and4-axis87register
+remain in progress. Production floor3.51.3 unchanged.
+
+The create pre-DDL race was also reproduced:17ownDDL/DML statements occurred
+after a foreign WAL transition before refusal (no corruption/committed-change claim).
+Create now checks DELETE under BEGIN IMMEDIATE before firstDDL. The installed
+run23 passes52BP04cases=51PASS+1Windows N/A and all prior regressions.
