@@ -1,0 +1,307 @@
+{
+  "status": "PASS",
+  "scope": "Foundation CLI runtime inspection only; not the final model/ECC comparative benchmark",
+  "python": "3.14.11",
+  "os": "Darwin",
+  "architecture": "arm64",
+  "orders": [
+    [
+      "BP01",
+      "BP02",
+      "BP03"
+    ],
+    [
+      "BP01",
+      "BP03",
+      "BP02"
+    ],
+    [
+      "BP02",
+      "BP01",
+      "BP03"
+    ],
+    [
+      "BP02",
+      "BP03",
+      "BP01"
+    ],
+    [
+      "BP03",
+      "BP01",
+      "BP02"
+    ],
+    [
+      "BP03",
+      "BP02",
+      "BP01"
+    ]
+  ],
+  "baseline_results": {
+    "BP01": {
+      "version": "0.1.0a1",
+      "source_commit": "29e1fe72237ebd8e66c601f133ec668d964beea9",
+      "wheel_sha256": "sha256:7cfe5e4e65e86e71150e02ba26c3970aa75113949d955f3388beb2c478aa2f5f",
+      "wheel_bytes": 18260,
+      "samples": [
+        {
+          "elapsed_ns": 274678042,
+          "cpu_user_ns": 179872000,
+          "cpu_system_ns": 86050000,
+          "peak_rss_bytes": 22921216,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 270377333,
+          "cpu_user_ns": 179077000,
+          "cpu_system_ns": 84926000,
+          "peak_rss_bytes": 22937600,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 268666834,
+          "cpu_user_ns": 177288000,
+          "cpu_system_ns": 83311000,
+          "peak_rss_bytes": 22855680,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 267884583,
+          "cpu_user_ns": 178594000,
+          "cpu_system_ns": 83101000,
+          "peak_rss_bytes": 22773760,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 271048625,
+          "cpu_user_ns": 179332000,
+          "cpu_system_ns": 85199000,
+          "peak_rss_bytes": 23019520,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 267586958,
+          "cpu_user_ns": 178012000,
+          "cpu_system_ns": 84071000,
+          "peak_rss_bytes": 22921216,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        }
+      ],
+      "runtime_dependencies": 0,
+      "median_wall_ns": 269522083,
+      "median_cpu_ns": 263043000,
+      "peak_rss_range_bytes": [
+        22773760,
+        23019520
+      ]
+    },
+    "BP02": {
+      "version": "0.1.0a2",
+      "source_commit": "81ee263855db052298e4dd32ea591dd58183d93d",
+      "wheel_sha256": "sha256:a0e9e0baa9c2122bde4b98848d66ea4e94e75af0ef8800719715808fd39afe17",
+      "wheel_bytes": 41327,
+      "samples": [
+        {
+          "elapsed_ns": 267067916,
+          "cpu_user_ns": 178902000,
+          "cpu_system_ns": 83697000,
+          "peak_rss_bytes": 22986752,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 270532083,
+          "cpu_user_ns": 179292999,
+          "cpu_system_ns": 84925000,
+          "peak_rss_bytes": 22904832,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 270655792,
+          "cpu_user_ns": 179106000,
+          "cpu_system_ns": 83095000,
+          "peak_rss_bytes": 22822912,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 272428667,
+          "cpu_user_ns": 179258000,
+          "cpu_system_ns": 85203000,
+          "peak_rss_bytes": 22986752,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 271586416,
+          "cpu_user_ns": 181086000,
+          "cpu_system_ns": 85800000,
+          "peak_rss_bytes": 22986752,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 270585667,
+          "cpu_user_ns": 179390000,
+          "cpu_system_ns": 83914000,
+          "peak_rss_bytes": 22904832,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        }
+      ],
+      "runtime_dependencies": 0,
+      "median_wall_ns": 270620729,
+      "median_cpu_ns": 263760999,
+      "peak_rss_range_bytes": [
+        22822912,
+        22986752
+      ]
+    },
+    "BP03": {
+      "version": "0.1.0a3",
+      "source_commit": "df8f1a5521d8fea4f0ed86085b2cd905401288a1",
+      "wheel_sha256": "sha256:5b76bec2de68565b25c35c1984c333c5f86a1aae8cb950c940a533c2ca24f60a",
+      "wheel_bytes": 49220,
+      "samples": [
+        {
+          "elapsed_ns": 270285958,
+          "cpu_user_ns": 180553000,
+          "cpu_system_ns": 82095000,
+          "peak_rss_bytes": 23920640,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 270571542,
+          "cpu_user_ns": 181822999,
+          "cpu_system_ns": 83879000,
+          "peak_rss_bytes": 24035328,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 272902875,
+          "cpu_user_ns": 179676000,
+          "cpu_system_ns": 83518000,
+          "peak_rss_bytes": 23855104,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 273177291,
+          "cpu_user_ns": 180611000,
+          "cpu_system_ns": 83872000,
+          "peak_rss_bytes": 24002560,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 271793875,
+          "cpu_user_ns": 181368000,
+          "cpu_system_ns": 82701000,
+          "peak_rss_bytes": 23855104,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        },
+        {
+          "elapsed_ns": 269486458,
+          "cpu_user_ns": 180777000,
+          "cpu_system_ns": 84206000,
+          "peak_rss_bytes": 24068096,
+          "returncode": 0,
+          "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+          "stdout_bytes": 1437,
+          "stderr_bytes": 0,
+          "filesystem_input_ops": 0,
+          "filesystem_output_ops": 0
+        }
+      ],
+      "runtime_dependencies": 0,
+      "median_wall_ns": 271182708,
+      "median_cpu_ns": 264276000,
+      "peak_rss_range_bytes": [
+        23855104,
+        24068096
+      ]
+    }
+  },
+  "controls": "Same exact interpreter/OS/sandbox; one unmeasured warmup per artifact, then six balanced orders; each sample a fresh CLI process. OS cache and external scheduler/load remain uncontrolled; no cold-cache or superiority claim.",
+  "disk_counter_scope": "wait4 ru_inblock/ru_oublock filesystem block operations, not all logical file reads or bytes. Cached reads may contribute zero. Unsupported counters null.",
+  "background_processes": "No app background service or child process; separate actual runtime audit regression enforces no subprocess/network/writes.",
+  "token_usage": null,
+  "token_savings": "NOT_RUN; no provider/model invoked"
+}
