@@ -19,15 +19,15 @@ areas remain below as an unimplemented backlog, rather than approved modules.
 | 00 | Project Foundation & Qualification | Accepted / merged PR #2 — broader qualification remains PARTIAL | Audited repository, governance, safe GitHub qualification and independent review |
 | 01 | Comprehensive ECC Audit | Accepted / merged PR #3 — qualification remains PARTIAL | Complete pinned feature/license/evidence ledger |
 | 02 | Comprehensive Competitive AI Ecosystem Research | Accepted / merged PR #4 — qualification remains PARTIAL | 41 scoped project assessments, source/license evidence and deduplicated capability catalog; runtime and completeness limits retained |
-| 03 | Unified Functional Capability Matrix | PARTIAL — research proposal for owner acceptance | Full source accounting; KEEP/IMPROVE/REPLACE/REMOVE/ADD/INTEGRATE/DEFER/RESEARCH decisions, requirements and future benchmark protocol |
-| 04 | Architecture Design | NOT_RUN | Independently reviewed architecture approved by the owner |
+| 03 | Unified Functional Capability Matrix | Accepted / merged PR #5 — qualification remains PARTIAL | Full source accounting; KEEP/IMPROVE/REPLACE/REMOVE/ADD/INTEGRATE/DEFER/RESEARCH decisions, requirements and future benchmark protocol |
+| 04 | System Architecture Design | PARTIAL / PROPOSED — owner acceptance pending | Nine logical owners, 22 conceptual ports, 18 ADRs and complete accepted requirement allocations; no runtime qualification |
 | 05 | Technical Specification | NOT_RUN | Testable interfaces and implementation scope accepted |
 | 06 | Implementation Foundation | NOT_RUN | Minimal approved executable foundation with qualification evidence |
 
 See the [Stage 00 report](docs/reports/stage-00.md),
 [checkpoint](docs/reports/stage-00-checkpoint.md) and
 [detailed Stages 01–06 plan](docs/planning/stages-01-06.md).
-Stage 01 [acceptance closure](docs/reports/stage-01-acceptance.md) preserves the ECC v2.2.3 audit limits. Stage 02 [acceptance closure](docs/reports/stage-02-acceptance.md) preserves its PARTIAL research baseline. Stage 03 was explicitly authorized; its [unified matrix](docs/research/unified-capabilities/README.md) is a PARTIAL proposal for acceptance. Stage 04 remains NOT_RUN and requires subsequent owner authorization.
+Stage 01 [acceptance closure](docs/reports/stage-01-acceptance.md) preserves the ECC v2.2.3 audit limits. Stage 02 [acceptance closure](docs/reports/stage-02-acceptance.md) preserves its PARTIAL research baseline. Stage 03 [acceptance closure](docs/reports/stage-03-acceptance.md) preserves PARTIAL qualification. Stage 04 was explicitly authorized; its [architecture proposal](docs/architecture/system-design/README.md) remains PARTIAL and awaits owner acceptance. Stage 05 remains NOT_RUN and requires a subsequent owner instruction.
 Core modules require completed audits, approved architecture and specification.
 
 ## Stage 00 acceptance checklist
@@ -72,6 +72,10 @@ framework capability. Security and verification apply from the first stage.
 ## Stage 03 priority proposal
 
 The [priority matrix](docs/research/unified-capabilities/implementation-priorities.md) proposes 9 Foundation contracts and 8 MVP behaviors, followed by 32 Alpha, 24 Beta, 2 Release Candidate, 1 Stable-localization and 12 Future entries (including the excluded branding behavior). These are requirement cohorts, not modules or release commitments. Stable 1.0 also requires all cumulative qualification gates. No delivery dates are assigned.
+
+## Stage 04 design proposal
+
+The [architecture](docs/architecture/system-design/README.md) assigns all 87 candidate behaviors and the branding exclusion, 28 innovation views, 21 package families and 334 prerequisites. It proposes a local modular monolith with Python/SQLite/JSON/TOML, independently qualified adapters and unchanged security/instruction gates across efficiency profiles. The initial 9 Foundation / 8 MVP contracts remain an offline vertical slice; beginner bundles, arbitrary execution and native support need later admission/tests. Technology/artifact qualification and owner architecture approval remain open.
 
 ## Release planning
 

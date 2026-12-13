@@ -1,0 +1,22 @@
+{
+  "overall": "PARTIAL",
+  "accepted_base": "d895ffa49f9241dfe69c4b35665703df87e4f204",
+  "input_files": 179,
+  "input_bytes": 44594881,
+  "catalog_entries": 88,
+  "target_candidates": 87,
+  "excluded_entries": 1,
+  "components": 9,
+  "interfaces": 22,
+  "requirement_dependencies": 334,
+  "innovation_lenses": 28,
+  "package_families": 21,
+  "compatibility_cells": 69,
+  "foundation_contracts": 9,
+  "mvp_contracts": 8,
+  "architecture_adrs": 18,
+  "architecture_approved": "NOT_RUN",
+  "production_implementation": "NOT_RUN",
+  "runtime_qualification": "NOT_RUN",
+  "benchmarks": "NOT_RUN"
+}

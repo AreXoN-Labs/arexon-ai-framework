@@ -1,0 +1,15 @@
+{
+  "observed_utc": "2026-12-13T10:57:17.365800+00:00",
+  "status": "PASS",
+  "scope": "Original architecture-data validator: structural/source/accounting and status-preservation mutation tests; no production/runtime tests",
+  "accepted_revision": "d895ffa49f9241dfe69c4b35665703df87e4f204",
+  "test_cases": 21,
+  "positive_cases": 1,
+  "negative_cases": 20,
+  "failures": 0,
+  "errors": 0,
+  "validator_sha256": "0ce8f927f1f056f94f39e3bb8f270d7bcd2ed0aeeb26f93d74a47a9cf678d60e",
+  "test_sha256": "c6531f9e2f46ebccbe71fbd9ff6c7928327b7bb4953630cc9e9096eaedbf1099",
+  "semantic_design": "PARTIAL",
+  "production_runtime": "NOT_RUN"
+}

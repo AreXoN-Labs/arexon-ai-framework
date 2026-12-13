@@ -1,6 +1,6 @@
 # Stages 01–06: research and design plan
 
-Status: Stages 00–02 accepted and merged with qualification limits retained. Stage 03 is a PARTIAL research proposal for owner acceptance. Stages 04–06 remain NOT_RUN.
+Status: Stages 00–03 accepted and merged with qualification limits retained. Stage 04 is a PARTIAL architecture proposal for owner acceptance. Stages 05–06 remain NOT_RUN.
 This document defines deliverables, not completed audits or approved architecture.
 
 ## Shared research contract
@@ -91,7 +91,9 @@ execution after implementation.
 
 Exit: independent completeness review; owner accepts prioritized requirements.
 
-## Stage 04 — Architecture Design
+## Stage 04 — System Architecture Design
+
+The [current proposal](../architecture/system-design/README.md) contains complete allocations, technology alternatives, component/port/data/security contracts and 18 proposed ADRs. It retains all source limits and the owner acceptance gate; no production implementation or Stage 05 specification has begun.
 
 Design module boundaries and adapter contracts from accepted requirements.
 Evaluate language/packaging choices, instruction precedence, component discovery,

@@ -1,0 +1,31 @@
+area_id,area,owner_component,shared_responsibility,design,qualification,execution
+AREA-01,Universal Core,C01,"Versioned value objects, typed error/result envelopes, project identity/root references and abstract ports.",component-architecture.md,PARTIAL,NOT_RUN
+AREA-02,CLI,C08,"CLI composition root, optional client/model/protocol connectors, future GUI and negotiated capability descriptors.",compatibility-architecture.md,PARTIAL,NOT_RUN
+AREA-03,Skill Management,C04,"Skill/agent/recipe metadata, dependency planning, demand-driven selection, conflicts and curated profiles.",extension-architecture.md,PARTIAL,NOT_RUN
+AREA-04,Agent Management,C04,"Skill/agent/recipe metadata, dependency planning, demand-driven selection, conflicts and curated profiles.",extension-architecture.md,PARTIAL,NOT_RUN
+AREA-05,Agent Orchestration,C05,"Task/decision state transitions; future bounded workflows, delegated ownership, tools, hooks, cancellation and OS backend requests.",component-architecture.md,PARTIAL,NOT_RUN
+AREA-06,Hook Management,C05,"Task/decision state transitions; future bounded workflows, delegated ownership, tools, hooks, cancellation and OS backend requests.",component-architecture.md,PARTIAL,NOT_RUN
+AREA-07,Workflow Engine,C05,"Task/decision state transitions; future bounded workflows, delegated ownership, tools, hooks, cancellation and OS backend requests.",component-architecture.md,PARTIAL,NOT_RUN
+AREA-08,Smart Reader,C03,"Discovery/hierarchy, immutable snapshots, Smart Reader, active constraints, selective retrieval, context budgets and transformation provenance.",context-token-efficiency.md,PARTIAL,NOT_RUN
+AREA-09,Instruction Discovery,C03,"Discovery/hierarchy, immutable snapshots, Smart Reader, active constraints, selective retrieval, context budgets and transformation provenance.",context-token-efficiency.md,PARTIAL,NOT_RUN
+AREA-10,Context Management,C03,"Discovery/hierarchy, immutable snapshots, Smart Reader, active constraints, selective retrieval, context budgets and transformation provenance.",context-token-efficiency.md,PARTIAL,NOT_RUN
+AREA-11,Memory Management,C06,"Project SQLite repositories, owned artifact storage, checkpoint publication/reconciliation, future history/memory, retention and migrations.",memory-recovery.md,PARTIAL,NOT_RUN
+AREA-12,Knowledge Provenance,C03,"Discovery/hierarchy, immutable snapshots, Smart Reader, active constraints, selective retrieval, context budgets and transformation provenance.",context-token-efficiency.md,PARTIAL,NOT_RUN
+AREA-13,Evidence Engine,C07,"Operation journal, requirements/evidence links, independent verification/review, completion gates, measurements and future evaluation/benchmark/export.",evidence-verification.md,PARTIAL,NOT_RUN
+AREA-14,Verification Engine,C07,"Operation journal, requirements/evidence links, independent verification/review, completion gates, measurements and future evaluation/benchmark/export.",evidence-verification.md,PARTIAL,NOT_RUN
+AREA-15,Quality Gates,C07,"Operation journal, requirements/evidence links, independent verification/review, completion gates, measurements and future evaluation/benchmark/export.",evidence-verification.md,PARTIAL,NOT_RUN
+AREA-16,Recovery Engine,C06,"Project SQLite repositories, owned artifact storage, checkpoint publication/reconciliation, future history/memory, retention and migrations.",memory-recovery.md,PARTIAL,NOT_RUN
+AREA-17,Security Policy,C02,"Resource/action grants, digest-bound trust/approval, rights intake, scoped credentials, publication admission.",security-architecture.md,PARTIAL,NOT_RUN
+AREA-18,Permission Management,C02,"Resource/action grants, digest-bound trust/approval, rights intake, scoped credentials, publication admission.",security-architecture.md,PARTIAL,NOT_RUN
+AREA-19,OS Isolation,C05,"Task/decision state transitions; future bounded workflows, delegated ownership, tools, hooks, cancellation and OS backend requests.",component-architecture.md,PARTIAL,NOT_RUN
+AREA-20,Project Management,C01,"Versioned value objects, typed error/result envelopes, project identity/root references and abstract ports.",component-architecture.md,PARTIAL,NOT_RUN
+AREA-21,Token Monitoring,C07,"Operation journal, requirements/evidence links, independent verification/review, completion gates, measurements and future evaluation/benchmark/export.",evidence-verification.md,PARTIAL,NOT_RUN
+AREA-22,Cost Monitoring,C07,"Operation journal, requirements/evidence links, independent verification/review, completion gates, measurements and future evaluation/benchmark/export.",evidence-verification.md,PARTIAL,NOT_RUN
+AREA-23,Observability,C07,"Operation journal, requirements/evidence links, independent verification/review, completion gates, measurements and future evaluation/benchmark/export.",evidence-verification.md,PARTIAL,NOT_RUN
+AREA-24,Benchmark Engine,C07,"Operation journal, requirements/evidence links, independent verification/review, completion gates, measurements and future evaluation/benchmark/export.",evidence-verification.md,PARTIAL,NOT_RUN
+AREA-25,Extension Management,C04,"Skill/agent/recipe metadata, dependency planning, demand-driven selection, conflicts and curated profiles.",extension-architecture.md,PARTIAL,NOT_RUN
+AREA-26,Compatibility Adapters,C08,"CLI composition root, optional client/model/protocol connectors, future GUI and negotiated capability descriptors.",compatibility-architecture.md,PARTIAL,NOT_RUN
+AREA-27,Update Management,C09,"Per-user app delivery, ownership receipts, read-only doctor and future guarded install/update/uninstall/repair.",installation-architecture.md,PARTIAL,NOT_RUN
+AREA-28,System Doctor,C09,"Per-user app delivery, ownership receipts, read-only doctor and future guarded install/update/uninstall/repair.",installation-architecture.md,PARTIAL,NOT_RUN
+AREA-29,Installation System,C09,"Per-user app delivery, ownership receipts, read-only doctor and future guarded install/update/uninstall/repair.",installation-architecture.md,PARTIAL,NOT_RUN
+AREA-30,Dashboard,C08,"CLI composition root, optional client/model/protocol connectors, future GUI and negotiated capability descriptors.",compatibility-architecture.md,PARTIAL,NOT_RUN

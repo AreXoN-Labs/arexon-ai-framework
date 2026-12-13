@@ -1,0 +1,19 @@
+section,requirement_group,design_locator,status,qualification,runtime
+1,Purpose and product constraints,system-architecture.md,PROPOSED,PARTIAL,NOT_RUN
+2,Full accepted inputs and allocation,requirements-traceability.md,PROPOSED,PARTIAL,NOT_RUN
+3,Component boundaries and interfaces,component-architecture.md,PROPOSED,PARTIAL,NOT_RUN
+4,Technology comparison,technology-selection.md,PROPOSED,PARTIAL,NOT_RUN
+5,Token efficiency and four profiles,context-token-efficiency.md,PROPOSED,PARTIAL,NOT_RUN
+6,Smart Reader completeness and conflicts,context-token-efficiency.md,PROPOSED,PARTIAL,NOT_RUN
+7,Evidence and independent verification,evidence-verification.md,PROPOSED,PARTIAL,NOT_RUN
+8,Persistent state and recovery,memory-recovery.md,PROPOSED,PARTIAL,NOT_RUN
+9,Security and trust model,security-architecture.md,PROPOSED,PARTIAL,NOT_RUN
+10,Skill/agent/extension lifecycle,extension-architecture.md,PROPOSED,PARTIAL,NOT_RUN
+11,Common core and independent client adapters,compatibility-architecture.md,PROPOSED,PARTIAL,NOT_RUN
+12,User experience,user-experience.md,PROPOSED,PARTIAL,NOT_RUN
+13,Nine Foundation/eight MVP contracts,foundation-mvp.md,PROPOSED,PARTIAL,NOT_RUN
+14,Consequential ADRs,adrs/README.md,PROPOSED,PARTIAL,NOT_RUN
+15,Public architecture documentation,README.md,PROPOSED,PARTIAL,NOT_RUN
+16,Independent architecture review,review.md,PROPOSED,PARTIAL,NOT_RUN
+17,GitHub publication and checks,verification.md,PROPOSED,PARTIAL,NOT_RUN
+18,Final report and owner gate,../../reports/stage-04.md,PROPOSED,PARTIAL,NOT_RUN

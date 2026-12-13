@@ -8,6 +8,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- Stage 04 system architecture proposal: nine logical owners, 22 conceptual ports, 18 proposed ADRs, full accepted requirement/innovation/package/prerequisite allocation and minimal 9 Foundation / 8 MVP design.
+- Technology comparison, data/security/threat/context-token/evidence/recovery/extension/compatibility/install/UX/testing/benchmark architecture, original research validators and explicit qualification limits; no production modules.
+- Stage 03 accepted-revision merge closure and three post-merge CI results; all inherited PARTIAL/BLOCKED/NOT_RUN retained.
+
 - Stage 03 unified capability research: 128 immutable input files / 10,865 source records fully accounted for, 88 catalog entries (87 candidates and one exclusion), typed source mappings and eight provisional decisions.
 - ECC parity/competitive matrices, on-demand specialist package proposal, compatibility/priority/dependency/license registers, 28 innovation lenses and future controlled benchmark protocol; no runtime or architecture approval.
 - Original portable source-reader/validator and positive/negative research-contract regression checks; inherited PARTIAL/BLOCKED/NOT_RUN remain unchanged.

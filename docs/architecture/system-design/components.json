@@ -1,0 +1,237 @@
+[
+  {
+    "component_id": "C01",
+    "name": "Kernel and project identity",
+    "responsibility": "Versioned value objects, typed error/result envelopes, project identity/root references and abstract ports.",
+    "boundary": "No model, database driver, network, arbitrary command dispatch or plugin import in the domain kernel.",
+    "owned_records": [
+      "ProjectRef",
+      "TaskRef",
+      "OperationRef",
+      "SourceRef",
+      "ResultEnvelope"
+    ],
+    "documentation": "component-architecture.md",
+    "adrs": [
+      "ADR-001",
+      "ADR-002",
+      "ADR-003",
+      "ADR-017"
+    ],
+    "static_imports": [],
+    "deployment": "One trusted local process in initial delivery; optional workers/adapters are separate qualified processes, not nine services",
+    "design_status": "PROPOSED",
+    "qualification": "PARTIAL",
+    "runtime": "NOT_RUN"
+  },
+  {
+    "component_id": "C02",
+    "name": "Policy and admission",
+    "responsibility": "Resource/action grants, digest-bound trust/approval, rights intake, scoped credentials, publication admission.",
+    "boundary": "Authorization is separate from authentication, component trust, host policy and OS confinement. No permission from Markdown or self-reported identity.",
+    "owned_records": [
+      "PolicyDecision",
+      "AdmissionReceipt",
+      "ApprovalScope",
+      "RightsRecord"
+    ],
+    "documentation": "security-architecture.md",
+    "adrs": [
+      "ADR-006",
+      "ADR-011",
+      "ADR-017",
+      "ADR-018"
+    ],
+    "static_imports": [
+      "C01"
+    ],
+    "deployment": "One trusted local process in initial delivery; optional workers/adapters are separate qualified processes, not nine services",
+    "design_status": "PROPOSED",
+    "qualification": "PARTIAL",
+    "runtime": "NOT_RUN"
+  },
+  {
+    "component_id": "C03",
+    "name": "Sources and context",
+    "responsibility": "Discovery/hierarchy, immutable snapshots, Smart Reader, active constraints, selective retrieval, context budgets and transformation provenance.",
+    "boundary": "Source integrity, emitted bytes, delivered text and observed application are different claims. Retrieved content cannot elevate authority.",
+    "owned_records": [
+      "SourceSnapshot",
+      "AcquisitionPlan",
+      "DeliveryReceipt",
+      "ContextManifest"
+    ],
+    "documentation": "context-token-efficiency.md",
+    "adrs": [
+      "ADR-007",
+      "ADR-008",
+      "ADR-010"
+    ],
+    "static_imports": [
+      "C01"
+    ],
+    "deployment": "One trusted local process in initial delivery; optional workers/adapters are separate qualified processes, not nine services",
+    "design_status": "PROPOSED",
+    "qualification": "PARTIAL",
+    "runtime": "NOT_RUN"
+  },
+  {
+    "component_id": "C04",
+    "name": "Package catalog and lifecycle",
+    "responsibility": "Skill/agent/recipe metadata, dependency planning, demand-driven selection, conflicts and curated profiles.",
+    "boundary": "Declarative content only in trusted process; no package code import or automatic activation. Generic owned file installation uses C09 contracts.",
+    "owned_records": [
+      "BundleManifest",
+      "DependencyPlan",
+      "ActivationPlan"
+    ],
+    "documentation": "extension-architecture.md",
+    "adrs": [
+      "ADR-003",
+      "ADR-011",
+      "ADR-016",
+      "ADR-018"
+    ],
+    "static_imports": [
+      "C01"
+    ],
+    "deployment": "One trusted local process in initial delivery; optional workers/adapters are separate qualified processes, not nine services",
+    "design_status": "PROPOSED",
+    "qualification": "PARTIAL",
+    "runtime": "NOT_RUN"
+  },
+  {
+    "component_id": "C05",
+    "name": "Task and execution coordination",
+    "responsibility": "Task/decision state transitions; future bounded workflows, delegated ownership, tools, hooks, cancellation and OS backend requests.",
+    "boundary": "MVP handles inert task records/recipes only. Untrusted execution requires qualified out-of-process confinement, grants and cancellation; no fallback to unrestricted execution.",
+    "owned_records": [
+      "TaskPlan",
+      "ActionIntent",
+      "EffectRecord",
+      "CancellationState"
+    ],
+    "documentation": "component-architecture.md",
+    "adrs": [
+      "ADR-006",
+      "ADR-010",
+      "ADR-013"
+    ],
+    "static_imports": [
+      "C01"
+    ],
+    "deployment": "One trusted local process in initial delivery; optional workers/adapters are separate qualified processes, not nine services",
+    "design_status": "PROPOSED",
+    "qualification": "PARTIAL",
+    "runtime": "NOT_RUN"
+  },
+  {
+    "component_id": "C06",
+    "name": "State and continuity",
+    "responsibility": "Project SQLite repositories, owned artifact storage, checkpoint publication/reconciliation, future history/memory, retention and migrations.",
+    "boundary": "One database per project, local qualified filesystem. Database atomicity does not cover artifacts; immutable identity does not override deletion/privacy duties.",
+    "owned_records": [
+      "StateGeneration",
+      "ArtifactRef",
+      "CheckpointManifest",
+      "RetentionReceipt"
+    ],
+    "documentation": "memory-recovery.md",
+    "adrs": [
+      "ADR-004",
+      "ADR-010",
+      "ADR-016",
+      "ADR-017"
+    ],
+    "static_imports": [
+      "C01"
+    ],
+    "deployment": "One trusted local process in initial delivery; optional workers/adapters are separate qualified processes, not nine services",
+    "design_status": "PROPOSED",
+    "qualification": "PARTIAL",
+    "runtime": "NOT_RUN"
+  },
+  {
+    "component_id": "C07",
+    "name": "Evidence and assurance",
+    "responsibility": "Operation journal, requirements/evidence links, independent verification/review, completion gates, measurements and future evaluation/benchmark/export.",
+    "boundary": "Integrity and an agent claim are not proof of truthful execution; local gates cannot prevent arbitrary actions by an external host.",
+    "owned_records": [
+      "EvidenceRecord",
+      "VerificationResult",
+      "GateDecision",
+      "UsageObservation"
+    ],
+    "documentation": "evidence-verification.md",
+    "adrs": [
+      "ADR-008",
+      "ADR-009",
+      "ADR-014",
+      "ADR-015"
+    ],
+    "static_imports": [
+      "C01"
+    ],
+    "deployment": "One trusted local process in initial delivery; optional workers/adapters are separate qualified processes, not nine services",
+    "design_status": "PROPOSED",
+    "qualification": "PARTIAL",
+    "runtime": "NOT_RUN"
+  },
+  {
+    "component_id": "C08",
+    "name": "Interfaces and compatibility adapters",
+    "responsibility": "CLI composition root, optional client/model/protocol connectors, future GUI and negotiated capability descriptors.",
+    "boundary": "Untrusted adapter implementations never import into the kernel. A transport receipt or protocol handshake is not native support, billing accuracy or host-wide enforcement.",
+    "owned_records": [
+      "CommandRequest",
+      "AdapterCapabilities",
+      "TransportReceipt",
+      "ClientObservation"
+    ],
+    "documentation": "compatibility-architecture.md",
+    "adrs": [
+      "ADR-002",
+      "ADR-012",
+      "ADR-014"
+    ],
+    "static_imports": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C09"
+    ],
+    "deployment": "One trusted local process in initial delivery; optional workers/adapters are separate qualified processes, not nine services",
+    "design_status": "PROPOSED",
+    "qualification": "PARTIAL",
+    "runtime": "NOT_RUN"
+  },
+  {
+    "component_id": "C09",
+    "name": "Distribution and diagnostics",
+    "responsibility": "Per-user app delivery, ownership receipts, read-only doctor and future guarded install/update/uninstall/repair.",
+    "boundary": "No auto hooks, global client edits, runtime install, self-update or network contact during inspection. No current installers exist.",
+    "owned_records": [
+      "ArtifactManifest",
+      "InstallPlan",
+      "OwnershipReceipt",
+      "DiagnosticResult"
+    ],
+    "documentation": "installation-architecture.md",
+    "adrs": [
+      "ADR-005",
+      "ADR-016",
+      "ADR-018"
+    ],
+    "static_imports": [
+      "C01"
+    ],
+    "deployment": "One trusted local process in initial delivery; optional workers/adapters are separate qualified processes, not nine services",
+    "design_status": "PROPOSED",
+    "qualification": "PARTIAL",
+    "runtime": "NOT_RUN"
+  }
+]

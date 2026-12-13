@@ -1,0 +1,246 @@
+[
+  {
+    "adr_id": "ADR-001",
+    "title": "Local modular monolith",
+    "file": "adrs/001.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-001",
+      "E04-007",
+      "E04-008"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-002",
+    "title": "One authored core language",
+    "file": "adrs/002.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-010",
+      "E04-011",
+      "E04-012",
+      "E04-013",
+      "E04-014",
+      "E04-015",
+      "E04-016",
+      "E04-017",
+      "E04-036",
+      "E04-037"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-003",
+    "title": "Strict portable data and read-only human configuration",
+    "file": "adrs/003.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-011",
+      "E04-018",
+      "E04-019",
+      "E04-020"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-004",
+    "title": "Local transactional state and owned artifacts",
+    "file": "adrs/004.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-010",
+      "E04-021",
+      "E04-022",
+      "E04-023",
+      "E04-031",
+      "E04-035"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-005",
+    "title": "Two explicit distribution tracks",
+    "file": "adrs/005.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-002",
+      "E04-012",
+      "E04-025",
+      "E04-030",
+      "E04-036",
+      "E04-037"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-006",
+    "title": "Policy, approval and OS confinement remain separate",
+    "file": "adrs/006.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-008",
+      "E04-009",
+      "E04-032",
+      "E04-033",
+      "E04-034"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-007",
+    "title": "Reader acquisition with distinct completeness axes",
+    "file": "adrs/007.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-002",
+      "E04-026",
+      "E04-027",
+      "E04-028"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-008",
+    "title": "Efficiency profiles preserve mandatory gates",
+    "file": "adrs/008.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-002",
+      "E04-028",
+      "E04-029"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-009",
+    "title": "Evidence-supported completion with independent scope",
+    "file": "adrs/009.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-002",
+      "E04-006",
+      "E04-008"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-010",
+    "title": "Generation checkpoints and effect reconciliation",
+    "file": "adrs/010.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-003",
+      "E04-008",
+      "E04-021",
+      "E04-023"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-011",
+    "title": "Declarative on-demand packages and isolated executables",
+    "file": "adrs/011.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-004",
+      "E04-005",
+      "E04-006",
+      "E04-008"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-012",
+    "title": "Negotiated clients with Codex first",
+    "file": "adrs/012.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-002",
+      "E04-007",
+      "E04-026",
+      "E04-027",
+      "E04-028",
+      "E04-029"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-013",
+    "title": "One task coordinator for recipes and later execution",
+    "file": "adrs/013.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-002",
+      "E04-003",
+      "E04-007",
+      "E04-008"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-014",
+    "title": "Local minimized telemetry and optional UI/exporters",
+    "file": "adrs/014.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-002",
+      "E04-007",
+      "E04-008",
+      "E04-028"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-015",
+    "title": "Qualification-first delivery and benchmark boundary",
+    "file": "adrs/015.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-002",
+      "E04-003",
+      "E04-006"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-016",
+    "title": "Owned updates, migration and compatibility",
+    "file": "adrs/016.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-003",
+      "E04-006",
+      "E04-025",
+      "E04-030"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-017",
+    "title": "Project scopes and protocol-neutral credential boundary",
+    "file": "adrs/017.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-002",
+      "E04-003",
+      "E04-006",
+      "E04-008"
+    ],
+    "qualification": "PARTIAL"
+  },
+  {
+    "adr_id": "ADR-018",
+    "title": "Free core and exact supply-chain rights intake",
+    "file": "adrs/018.md",
+    "status": "PROPOSED",
+    "evidence_ids": [
+      "E04-006",
+      "E04-009",
+      "E04-024",
+      "E04-025",
+      "E04-030"
+    ],
+    "qualification": "PARTIAL"
+  }
+]
