@@ -90,6 +90,12 @@ def main():
     sys.stderr.write(bp03_process.stderr.decode('utf-8',errors='replace'))
     if bp03_process.returncode:raise ValueError('BP03 product tests failed')
     bp03_tests=json.loads(bp03_output.read_bytes())
+    bp04_output=work/'bp04-tests.json'
+    bp04_process=subprocess.run([sys.executable,'-I','-S',str(REPO/'tools/test_bp02.py'),'--suite','BP04','--wheel',str(wheel),
+                                '--temp-root',str(work/'bp04-tests'),'--output',str(bp04_output)],env=env,capture_output=True,timeout=240)
+    sys.stderr.write(bp04_process.stderr.decode('utf-8',errors='replace'))
+    if bp04_process.returncode:raise ValueError('BP04 product tests failed')
+    bp04_tests=json.loads(bp04_output.read_bytes())
     target=work/'measured-install';receipt=lifecycle.install(wheel,target,built['sha256'])
     argv=receipt['qualified_entrypoint']+['--format','json','doctor','runtime']
     samples=[measure(argv,env) for _ in range(7)]
@@ -126,7 +132,10 @@ def main():
     bp03.update(scope='BP03 actual metadata/hierarchy plus available BP01/BP02 regression; no native/parity/BP08 qualification',bp03_tests=bp03_tests,
                 status='PARTIAL' if combined['status']=='PARTIAL' or bp03_tests['status']=='PARTIAL' else 'PASS')
     (artifacts/'bp03-result.json').write_text(json.dumps(bp03,indent=2)+'\n')
-    print(json.dumps({k:bp03[k] for k in ('status','package_version','python','os','architecture','wheel_bytes','median_startup_ns')},indent=2))
+    bp04=dict(bp03)
+    bp04.update(scope='BP04 admitted project metadata state/journal/rights plus full available BP01-BP03 regression; no native/parity/BP08 qualification',bp04_tests=bp04_tests,status='PARTIAL' if bp03['status']=='PARTIAL' or bp04_tests['status']=='PARTIAL' else 'PASS')
+    (artifacts/'bp04-result.json').write_text(json.dumps(bp04,indent=2)+'\n')
+    print(json.dumps({k:bp04[k] for k in ('status','package_version','python','os','architecture','wheel_bytes','median_startup_ns')},indent=2))
 
 
 if __name__=='__main__':main()

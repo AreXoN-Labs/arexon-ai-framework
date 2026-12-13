@@ -71,16 +71,24 @@ preserves original artifacts and **PARTIAL** qualification. [Closure](docs/repor
 BP02 (`0.1.0a2`) was accepted and archived in its [Pre-release](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.2);
 [closure](docs/reports/bp02-acceptance.md) retains PARTIAL and all limits.
 
-BP03 candidate `0.1.0a3` implements declared synthetic hierarchy/discovery, original
-inert bundle metadata/dependency plans and `skills/agents list|show --input -`.
-[Technical API](docs/development/bp03.md), [results](docs/reports/bp03.md),
-[installation](docs/user-guide/installation.md) and [usage](docs/user-guide/usage.md).
-No native discovery/delivery, bundle activation, SQLite or model execution is claimed.
-Windows filesystem features remain UNAVAILABLE; metadata stdin CLI is independent.
+BP03 (`0.1.0a3`) was accepted, merged and preserved in its
+[Pre-release](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.3);
+[closure](docs/reports/bp03-acceptance.md) preserves PARTIAL and all limits.
+
+BP04 candidate **0.1.0a4** implements admitted private project SQLite state,
+immutable CAS revisions, operation/audit journal, historical rights intake and
+metadata-only backup/isolated restore APIs. The separately admitted operator CLI
+supports init plan/apply, doctor/status project and task decision. It does not
+prepare tasks, restore native sessions, deliver instructions or execute extensions.
+[Technical API](docs/development/bp04.md), [results](docs/reports/bp04.md),
+[installation](docs/user-guide/installation.md), [project state guide](docs/user-guide/project-state.md).
+Windows state/source operations remain unavailable; runtime and stdin metadata are
+independent. Host/native/vendor qualification and retained-object recovery remain
+limited; **overall PARTIAL**.
 
 The accepted basis remains one local core/C01–C09,24 record kinds,22 interfaces,
-nine designed tables and18 ADRs. Full Foundation/MVP and BP08 qualification remain
-open. BP04–BP08 are NOT_RUN. Stop before BP04 owner acceptance.
+nine SQLite tables and18 ADRs. Full Foundation/MVP and BP08 qualification remain
+open. BP05–BP08 are NOT_RUN. Stop before BP05 owner acceptance.
 
 ---
 
@@ -199,7 +207,7 @@ Compatibility will be documented only after successful technical qualification.
 ## Installation
 
 An original pure-Python wheel and sanitized result are provided by the successful
-BP03 PR Actions artifacts (30-day retention), with accepted BP01 preserved in the
+BP04 PR Actions artifacts (30-day retention), with accepted BP01–BP03 preserved in their
 Pre-release above; building from reviewed source is also
 supported. There are **zero third-party Python runtime dependencies**. Use admitted
 CPython 3.12.16+, 3.13.18+ or 3.14.11+ within those branches; the recommended candidate
@@ -318,7 +326,7 @@ The authoritative stage sequence is in [ROADMAP.md](ROADMAP.md):
 | 03 | Unified Functional Capability Matrix — accepted / merged PR #5, PARTIAL retained |
 | 04 | System Architecture Design — accepted / merged PR #6, PARTIAL retained |
 | 05 | Technical Specification — accepted / merged PR #7; PARTIAL retained |
-| 06 | Implementation Foundation — BP01/BP02 accepted; BP03 candidate implemented; BP04–BP08 NOT_RUN |
+| 06 | Implementation Foundation — BP01–BP03 accepted; BP04 candidate implemented; BP05–BP08 NOT_RUN |
 
 See the [Stage 00 report](docs/reports/stage-00.md),
 [development workflow](docs/development/workflow.md) and

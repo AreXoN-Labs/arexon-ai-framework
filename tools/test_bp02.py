@@ -18,7 +18,7 @@ def load(name,path):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--suite',choices=('BP02','BP03'),default='BP02');p.add_argument('--wheel',type=Path,required=True);p.add_argument('--temp-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--suite',choices=('BP02','BP03','BP04'),default='BP02');p.add_argument('--wheel',type=Path,required=True);p.add_argument('--temp-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);args=p.parse_args()
     if not (sys.flags.isolated and sys.flags.no_site):raise SystemExit('Use -I -S')
     args.temp_root.mkdir(parents=True,exist_ok=True);target=args.temp_root/('installed-'+args.suite.lower());os.environ['AREXON_TEST_TEMP']=str(args.temp_root.resolve())
     lifecycle=load('trusted_lifecycle',REPO/'tools/lifecycle.py')

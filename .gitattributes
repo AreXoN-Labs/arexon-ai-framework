@@ -13,3 +13,7 @@ docs/specification/stage-05/schemas/contracts.schema.json text eol=lf
 docs/specification/stage-05/schemas/ports.schema.json text eol=lf
 docs/specification/stage-05/schemas/reader-manifest.schema.json text eol=lf
 docs/specification/stage-05/schemas/acceptance-plan.schema.json text eol=lf
+src/arexon/state/001-initial.sql text eol=lf
+src/arexon/state/append-record.sql text eol=lf
+docs/specification/stage-05/sql/001-initial.sql text eol=lf
+docs/specification/stage-05/sql/append-record.sql text eol=lf

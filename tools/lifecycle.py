@@ -19,8 +19,8 @@ import stat
 import zipfile
 
 REPO = Path(__file__).resolve().parents[1]
-VERSION = '0.1.0a3'
-DIST = 'arexon_ai_framework-0.1.0a3.dist-info'
+VERSION = '0.1.0a4'
+DIST = 'arexon_ai_framework-0.1.0a4.dist-info'
 APP_FILES = {'arexon_bootstrap.py','arexon/__init__.py','arexon/cli/__init__.py',
              'arexon/installation/__init__.py','arexon/contracts/__init__.py',
              'arexon/contracts/output-v2.schema.json',
@@ -28,7 +28,9 @@ APP_FILES = {'arexon_bootstrap.py','arexon/__init__.py','arexon/cli/__init__.py'
              'arexon/contracts/ports.schema.json','arexon/contracts/reader-manifest.schema.json',
              'arexon/contracts/acceptance-plan.schema.json','arexon/core/__init__.py',
              'arexon/policies/__init__.py','arexon/readers/__init__.py','arexon/readers/snapshot.py',
-             'arexon/readers/inventory.py','arexon/readers/discovery.py','arexon/extensions/__init__.py','arexon/cli/metadata.py'}
+             'arexon/readers/inventory.py','arexon/readers/discovery.py','arexon/extensions/__init__.py','arexon/cli/metadata.py','arexon/cli/project.py','arexon/state/__init__.py',
+             'arexon/state/001-initial.sql','arexon/state/append-record.sql',
+             'arexon/evidence/__init__.py','arexon/policies/rights.py','arexon/contracts/output-v3.schema.json'}
 META_FILES = {DIST+'/'+n for n in ('METADATA','WHEEL','RECORD','top_level.txt','licenses/LICENSE')}
 EXPECTED_FILES = APP_FILES | META_FILES
 

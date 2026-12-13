@@ -102,9 +102,9 @@ class InstalledTests(unittest.TestCase):
 
     def test_installed_version(self):
         result=self.cli('--version');self.assertEqual(result.returncode,0)
-        self.assertEqual(result.stdout.decode().splitlines(),['AreXoN AI Framework 0.1.0a3'])
+        self.assertEqual(result.stdout.decode().splitlines(),['AreXoN AI Framework 0.1.0a4'])
         data=self.decoded(self.cli('--format','json','--version'))
-        self.assertEqual(data['runtime_observation']['application_version'],'0.1.0a3')
+        self.assertEqual(data['runtime_observation']['application_version'],'0.1.0a4')
 
     def test_runtime_diagnostics_and_status(self):
         import platform
@@ -139,7 +139,7 @@ class InstalledTests(unittest.TestCase):
                 self.assertNotIn(b'fixture-sensitive-value',result.stdout+result.stderr)
 
     def test_future_features_explicitly_unsupported(self):
-        for args in [('init',),('read','plan'),('agents','run'),('tokens','show'),('update','apply'),('doctor','project')]:
+        for args in [('init',),('read','plan'),('agents','run'),('tokens','show'),('update','apply')]:
             with self.subTest(command=args):
                 self.assertEqual(self.decoded(self.cli('--format','json',*args),4)['outcome'],'UNSUPPORTED')
 
