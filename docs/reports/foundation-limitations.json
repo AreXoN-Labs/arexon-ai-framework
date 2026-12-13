@@ -154,6 +154,23 @@
       ],
       "blocks": "UNQUALIFIED_NATIVE_STATE_AND_RETAINED_OBJECT_RECOVERY",
       "blocks_independent_posix_implementation": false
+    },
+    {
+      "id": "FND-L10",
+      "status": "BLOCKED",
+      "scope": "Hosted BP04 positive SQLite state qualification: three Linux SDKs3.46.1 and macOS/Windows SDK3.50.4 are below accepted minimum3.51.3; each has41required BP04 cases skipped",
+      "evidence": "bp04-platforms.json",
+      "impact_on_next_packages": "Independent BP05 work may use the separately qualified local macOS/SQLite3.54.0 metadata backend. Stock hosted POSIX/Windows SDKs do not qualify BP04 state; Windows also lacks safe source/state handles.",
+      "security_impact": "Do not lower the native floor, substitute older libraries or infer admission from the Python version/job SUCCESS. No native libraries or global installations were modified.",
+      "removal_condition": "Admit exact SQLite>=3.51.3 source/build/native-loader/filesystem per supported OS/runtime and execute every applicable positive and negative BP04 state/lifecycle/recovery test with zero required skips. Retain all other native/rights gates.",
+      "planned_acceptance": "Before dependent platform support and BP08/Stable qualification; does not block independent admitted local-core implementation.",
+      "required_tests": [
+        "Actual above-floor pinned native SQLite build and loader/rights admission",
+        "All41positive/negative BP04 applicable state cases per claimed platform, plus regressions",
+        "Windows independently qualified safe path backend before state/source support"
+      ],
+      "blocks": "HOSTED_BP04_STATE_AND_STABLE_PLATFORM_SUPPORT",
+      "blocks_independent_posix_implementation": false
     }
   ]
 }

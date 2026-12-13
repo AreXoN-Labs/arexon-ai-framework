@@ -20,3 +20,8 @@ Local frozen package source checkpoint:9c372148e03ee1037e7420fb593d9d2e4ccc1dfd.
 Actual final local42BP04cases=41PASS+1N/A, prior suites29/29/22+2N/A; clean
 lifecycle. Four-way24-sample comparison completed and all four installed apps removed.
 Build/witness/native provenance remains PARTIAL; metrics are not a model benchmark.
+
+First public head9fd8426eadf6c4b7f5c4404b786213670e544b41: required3checks and
+5productjobs SUCCESS, but hosted state tests BLOCKED by native SQLite below3.51.3.
+Public bp04-platforms.json/FND-L10 preserve exact denominators and original CI run.
+This registration is documentation-only; final head/CI must be read from PR11.

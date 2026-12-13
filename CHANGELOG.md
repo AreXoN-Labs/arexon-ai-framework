@@ -8,6 +8,8 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- FND-L10: actual hosted SQLite3.46.1/3.50.4 is below the accepted native floor;41required BP04 state cases per cell remain BLOCKED, despite green jobs. Local positive state evidence is separate.
+
 - BP04 candidate0.1.0a4: admitted POSIX project SQLite v1 with the nine accepted STRICT tables, immutable CAS/generation/fence and exact revision edges, scoped operation/audit journal and unverified rights decisions.
 - Read-only init planning, explicit operator apply/project diagnostics/decision intake, additive project output3.0; runtime2.0 and24frozen record/22port schemas preserved.
 - Metadata-only backup, exact-manifest verification and isolated restore with fresh instance/epoch, bounded busy/conflicts, negative/crash/revocation tests and full available BP01–BP03 lifecycle regression.
