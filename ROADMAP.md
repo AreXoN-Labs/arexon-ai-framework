@@ -20,14 +20,14 @@ areas remain below as an unimplemented backlog, rather than approved modules.
 | 01 | Comprehensive ECC Audit | Accepted / merged PR #3 — qualification remains PARTIAL | Complete pinned feature/license/evidence ledger |
 | 02 | Comprehensive Competitive AI Ecosystem Research | Accepted / merged PR #4 — qualification remains PARTIAL | 41 scoped project assessments, source/license evidence and deduplicated capability catalog; runtime and completeness limits retained |
 | 03 | Unified Functional Capability Matrix | Accepted / merged PR #5 — qualification remains PARTIAL | Full source accounting; KEEP/IMPROVE/REPLACE/REMOVE/ADD/INTEGRATE/DEFER/RESEARCH decisions, requirements and future benchmark protocol |
-| 04 | System Architecture Design | PARTIAL / PROPOSED — owner acceptance pending | Nine logical owners, 22 conceptual ports, 18 ADRs and complete accepted requirement allocations; no runtime qualification |
-| 05 | Technical Specification | NOT_RUN | Testable interfaces and implementation scope accepted |
+| 04 | System Architecture Design | Accepted / merged PR #6 — qualification remains PARTIAL | Nine logical owners, 22 conceptual ports, 18 ADRs and complete accepted requirement allocations; no runtime qualification |
+| 05 | Technical Specification | PARTIAL / PROPOSED — owner acceptance pending | 24 record contracts, 22 typed ports, nine-table state proposal, eight bounded implementation packages and exact 9 Foundation / 8 MVP criteria |
 | 06 | Implementation Foundation | NOT_RUN | Minimal approved executable foundation with qualification evidence |
 
 See the [Stage 00 report](docs/reports/stage-00.md),
 [checkpoint](docs/reports/stage-00-checkpoint.md) and
 [detailed Stages 01–06 plan](docs/planning/stages-01-06.md).
-Stage 01 [acceptance closure](docs/reports/stage-01-acceptance.md) preserves the ECC v2.2.3 audit limits. Stage 02 [acceptance closure](docs/reports/stage-02-acceptance.md) preserves its PARTIAL research baseline. Stage 03 [acceptance closure](docs/reports/stage-03-acceptance.md) preserves PARTIAL qualification. Stage 04 was explicitly authorized; its [architecture proposal](docs/architecture/system-design/README.md) remains PARTIAL and awaits owner acceptance. Stage 05 remains NOT_RUN and requires a subsequent owner instruction.
+Stage 01 [acceptance closure](docs/reports/stage-01-acceptance.md) preserves the ECC v2.2.3 audit limits. Stage 02 [acceptance closure](docs/reports/stage-02-acceptance.md) preserves its PARTIAL research baseline. Stage 03 [acceptance closure](docs/reports/stage-03-acceptance.md) preserves PARTIAL qualification. Stage 04 [acceptance closure](docs/reports/stage-04-acceptance.md) records unchanged PR #6 merge and passing post-merge CI. Its architecture is accepted as the Stage 05 basis, with PARTIAL qualification retained. Stage 05 [specification](docs/specification/stage-05/README.md) awaits owner acceptance; Stage 06 remains NOT_RUN.
 Core modules require completed audits, approved architecture and specification.
 
 ## Stage 00 acceptance checklist
@@ -75,7 +75,7 @@ The [priority matrix](docs/research/unified-capabilities/implementation-prioriti
 
 ## Stage 04 design proposal
 
-The [architecture](docs/architecture/system-design/README.md) assigns all 87 candidate behaviors and the branding exclusion, 28 innovation views, 21 package families and 334 prerequisites. It proposes a local modular monolith with Python/SQLite/JSON/TOML, independently qualified adapters and unchanged security/instruction gates across efficiency profiles. The initial 9 Foundation / 8 MVP contracts remain an offline vertical slice; beginner bundles, arbitrary execution and native support need later admission/tests. Technology/artifact qualification and owner architecture approval remain open.
+The [architecture](docs/architecture/system-design/README.md) assigns all 87 candidate behaviors and the branding exclusion, 28 innovation views, 21 package families and 334 prerequisites. It proposes a local modular monolith with Python/SQLite/JSON/TOML, independently qualified adapters and unchanged security/instruction gates across efficiency profiles. The initial 9 Foundation / 8 MVP contracts remain an offline vertical slice; beginner bundles, arbitrary execution and native support need later admission/tests. Owner architecture approval is recorded; technology/artifact qualification remains open.
 
 ## Release planning
 
@@ -91,3 +91,7 @@ Every stage requires technical and user documentation, relevant tests, evidence,
 known limitations, changelog/roadmap updates, a PR, CI and independent review.
 Record source/license decisions before reuse and sanitize every public push.
 Track accepted work in GitHub; proposals do not constitute release commitments.
+
+## Stage 05 implementation readiness proposal
+
+The [specification](docs/specification/stage-05/README.md) retains C01–C09 and all prior allocations. BP01 first delivers a trusted installable CLI with runtime-only diagnostics; BP02–BP04 Foundation, BP05–BP07 MVP and BP08 integrated release qualification follow. No third-party Python runtime dependency is selected. Exact runtime/build/backend/platform intake gates apply before execution/release; future native integration gates do not block independently authored source. All product tests and benchmarks remain NOT_RUN. Owner acceptance and Stage 06 authorization are required before implementation.

@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "status": "SPECIFIED_NOT_IMPLEMENTED",
+  "actions": [
+    {
+      "action_id": "runtime.inspect",
+      "boundary": "Admitted runtime/app manifest only",
+      "delivery": "Read-only, no project/global/client scan"
+    },
+    {
+      "action_id": "project.resolve",
+      "boundary": "Explicit registered project locator/root identity",
+      "delivery": "No recursive/global discovery or registration"
+    },
+    {
+      "action_id": "source.read",
+      "boundary": "Current opened source under a named admitted root",
+      "delivery": "No retention or write permission"
+    },
+    {
+      "action_id": "source.retain",
+      "boundary": "Exact source bytes, owned target and retention policy",
+      "delivery": "Separate explicit request; metadata-only default"
+    },
+    {
+      "action_id": "metadata.read",
+      "boundary": "Exact bundle/client descriptor/resource manifest",
+      "delivery": "No executable import/activation/native launch"
+    },
+    {
+      "action_id": "state.read",
+      "boundary": "One registered project store and query scope",
+      "delivery": "No implicit create/migrate/write"
+    },
+    {
+      "action_id": "state.write",
+      "boundary": "Named operation, expected revision/generation/fence",
+      "delivery": "Typed internal operation only, never raw SQL"
+    },
+    {
+      "action_id": "state.create",
+      "boundary": "New absent owned project namespace and exact plan",
+      "delivery": "Explicit init apply; collision rejects"
+    },
+    {
+      "action_id": "evidence.attach",
+      "boundary": "Exact imported record/artifact digest",
+      "delivery": "Stores untrusted claim, does not verify it"
+    },
+    {
+      "action_id": "evidence.evaluate",
+      "boundary": "Admitted built-in checks over exact scope",
+      "delivery": "Cannot accept an arbitrary runner/expression"
+    },
+    {
+      "action_id": "review.attest",
+      "boundary": "Authenticated local operator, exact author/artifact/check scope",
+      "delivery": "Records actual assurance limits; no JSON identity import"
+    },
+    {
+      "action_id": "config.trust",
+      "boundary": "Exact declared config-role digest",
+      "delivery": "No new grants and no global rewrite"
+    },
+    {
+      "action_id": "export.prepare",
+      "boundary": "Exact sources/destination/rights/privacy plan",
+      "delivery": "New owned inert output only; no public send"
+    },
+    {
+      "action_id": "publication.send",
+      "boundary": "Exact outgoing bytes/new history/destination",
+      "delivery": "External operation unsupported by MVP; preview does not send"
+    },
+    {
+      "action_id": "install.apply",
+      "boundary": "Exact admitted app artifact and absent owned target",
+      "delivery": "Trusted external BP01 installer only; no package scripts"
+    },
+    {
+      "action_id": "execution.launch",
+      "boundary": "Exact executable/argv/child-tree/network/secret scope",
+      "delivery": "Future; UNSUPPORTED without separate qualification"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Stage 04 checkpoint
 
+Historical pre-acceptance record. See [Stage 04 acceptance closure](stage-04-acceptance.md) for owner acceptance, exact unchanged PR #6 merge and post-merge CI; qualification remains PARTIAL. Stage 05 was subsequently authorized.
+
 Observed 2026-12-13 UTC. Authorized: close accepted Stage 03 PR #5, then design and
 publish a reviewed system architecture proposal. Stage 05 and production core
 implementation remain outside authorization.

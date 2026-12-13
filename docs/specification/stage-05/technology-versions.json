@@ -1,0 +1,36 @@
+{
+  "specification_status": "PROPOSED",
+  "product_qualification": "NOT_RUN",
+  "language_floor": "3.12",
+  "branch_patch_floors": {
+    "3.12": "3.12.16",
+    "3.13": "3.13.18",
+    "3.14": "3.14.11"
+  },
+  "recommended_python": "3.14.11",
+  "forward_candidate": "3.15.3 (not initially supported)",
+  "sqlite_feature_floor": "3.37.0",
+  "sqlite_admission_floor": "3.51.3",
+  "recommended_sqlite": "3.55.0",
+  "sqlite_mode": "DELETE/FULL; WAL activation unsupported in v1",
+  "sqlite_floor_limit": "WAL-reset fixed baseline is not blanket security clearance; exact source/build/options and current security review still required",
+  "fixture_python": "3.14.6",
+  "fixture_sqlite": "3.53.4",
+  "fixture_scope": "Original specification-data and SQL fixtures only, not product or native support",
+  "runtime_third_party_python_dependencies": [],
+  "build_candidate": {
+    "package": "setuptools",
+    "version": "84.2.1",
+    "scope": "build only; replace custom wheel machinery",
+    "license_observation": "MIT metadata; exact bundled/transitive notices require intake",
+    "artifact_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "artifact_execution": "NOT_RUN",
+    "intake": "Required before build execution; missing artifact proof does not block authoring independent core",
+    "artifact_url": "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl",
+    "identity_scope": "Official PyPI metadata digest only; artifact bytes, source correspondence and notices not independently acquired/qualified"
+  },
+  "json": "RFC8259 strict project profile; JSONL exactly one bounded JSON envelope per LF-terminated line",
+  "toml": "1.0.0, stdlib tomllib; no existing-file rewriting",
+  "schema_dialect": "JSON Schema 2020-12 with closed declared keyword profile",
+  "observed_date": "2026-12-13"
+}

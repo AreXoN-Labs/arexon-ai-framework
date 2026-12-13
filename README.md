@@ -67,7 +67,7 @@ AreXoN AI Framework aims to address these challenges through modular architectur
 
 > This project is currently in its initial research, planning and architecture phase.
 
-Stages 00–03 were accepted and merged with **PARTIAL** research qualification retained. The [ECC audit](docs/research/ecc-v2.2.3/README.md), [41-project research](docs/research/ecosystem-2026-12/README.md) and [unified matrix](docs/research/unified-capabilities/README.md) remain the evidence baseline. The [Stage 04 system architecture](docs/architecture/system-design/README.md) proposes nine logical components, 22 conceptual ports, 18 ADRs and a minimal Foundation/MVP slice. It remains **PARTIAL / PROPOSED**, pending owner acceptance. Production implementation, native compatibility, functional parity and benchmarks remain **NOT_RUN**.
+Stages 00–04 were accepted and merged with **PARTIAL** research qualification retained. The [ECC audit](docs/research/ecc-v2.2.3/README.md), [41-project research](docs/research/ecosystem-2026-12/README.md) and [unified matrix](docs/research/unified-capabilities/README.md) remain the evidence baseline. The [Stage 04 system architecture](docs/architecture/system-design/README.md) establishes the accepted design basis: nine logical components, 22 ports, 18 ADRs and a minimal Foundation/MVP slice, with qualification **PARTIAL**. The [Stage 05 technical specification](docs/specification/stage-05/README.md) refines it into exact contracts and eight implementation packages; it remains **PARTIAL / PROPOSED**, pending owner acceptance. Production implementation, native compatibility, functional parity and benchmarks remain **NOT_RUN**.
 
 The capabilities described in this README represent the planned development scope.
 
@@ -159,7 +159,7 @@ AreXoN AI Framework
     └── Metrics
 ```
 
-This architecture is conceptual. The [Stage 04 proposal](docs/architecture/system-design/system-architecture.md) combines overlapping responsibilities into nine logical owners within one local core, with optional adapters and explicit trust boundaries. It is not owner-approved or runtime-qualified; this historical sketch is not the authoritative component boundary.
+This architecture is conceptual. The [Stage 04 proposal](docs/architecture/system-design/system-architecture.md) combines overlapping responsibilities into nine logical owners within one local core, with optional adapters and explicit trust boundaries. The owner accepted it as the specification basis; runtime qualification remains NOT_RUN. This historical sketch is not the authoritative component boundary.
 
 ---
 
@@ -269,6 +269,8 @@ No performance superiority is claimed at the current development stage. The [pro
 
 ## Documentation
 
+The [Stage 05 technical specification](docs/specification/stage-05/README.md) and [readiness report](docs/specification/stage-05/implementation-readiness.md) define exact contracts and eight small implementation packages. Status remains PARTIAL; no product commands or native compatibility are available yet.
+
 The [Stage 04 architecture guide](docs/architecture/system-design/README.md) and [progress report](docs/reports/stage-04.md) document the current proposal, ADRs, full allocations and limits.
 
 The [Stage 03 research guide](docs/research/unified-capabilities/README.md) links the normalized catalogs, full source accounting, ECC/competitive matrices, specialist ecosystem proposal, licensing decisions and validation instructions. The [progress report](docs/reports/stage-03.md) records limits and evidence.
@@ -309,8 +311,8 @@ The authoritative stage sequence is in [ROADMAP.md](ROADMAP.md):
 | 01 | Comprehensive ECC Audit — [v2.2.3 research baseline](docs/research/ecc-v2.2.3/README.md), PARTIAL qualification |
 | 02 | Comprehensive Competitive AI Ecosystem Research — [source baseline](docs/research/ecosystem-2026-12/README.md), PARTIAL |
 | 03 | Unified Functional Capability Matrix — accepted / merged PR #5, PARTIAL retained |
-| 04 | System Architecture Design — [proposal](docs/architecture/system-design/README.md), PARTIAL / owner acceptance pending |
-| 05 | Technical Specification |
+| 04 | System Architecture Design — accepted / merged PR #6, PARTIAL retained |
+| 05 | Technical Specification — [proposal](docs/specification/stage-05/README.md), PARTIAL / owner acceptance pending |
 | 06 | Implementation Foundation |
 
 See the [Stage 00 report](docs/reports/stage-00.md),

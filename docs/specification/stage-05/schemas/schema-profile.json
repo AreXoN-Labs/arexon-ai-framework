@@ -1,0 +1,33 @@
+{
+  "profile": "AREXON-JSON-CONTRACT-1",
+  "json_schema_dialect": "2020-12",
+  "record_contracts": 24,
+  "runtime_dependency": "None selected; explicit validators may implement only this frozen used subset",
+  "used_keywords": [
+    "$defs",
+    "$id",
+    "$ref",
+    "$schema",
+    "additionalProperties",
+    "anyOf",
+    "const",
+    "enum",
+    "items",
+    "maxItems",
+    "maxLength",
+    "maximum",
+    "minItems",
+    "minLength",
+    "minimum",
+    "oneOf",
+    "pattern",
+    "properties",
+    "required",
+    "title",
+    "type"
+  ],
+  "canonicalization": "AreXoN canonical JSON v1, not RFC8785/JCS",
+  "qualification": "PARTIAL",
+  "runtime": "NOT_RUN",
+  "sidecar_contracts": 2
+}

@@ -1,0 +1,17 @@
+{
+  "format_version": "1.0",
+  "task_id": "tsk-00000000000000000000000000000003",
+  "task_revision": 1,
+  "source_set_digest": "sha256:ca24b173ce698f2773c44efab03732cf82bf11bf9327bda608db9673d9b42d44",
+  "checks": [
+    {
+      "check_id": "acceptance-1",
+      "kind": "SOURCE_DIGEST_EQUALS",
+      "subject_id": "src-00000000000000000000000000000005",
+      "subject_revision": 1,
+      "expected_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+      "literal": null,
+      "required": true
+    }
+  ]
+}

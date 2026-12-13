@@ -8,6 +8,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- Stage 05 technical specification: 24 closed record schemas, 22 typed port/effect contracts, nine-table SQLite proposal, 13 CLI groups, four efficiency profiles and eight bounded implementation packages with exact 9 Foundation / 8 MVP accounting.
+- Original strict-JSON/schema and synthetic SQL verification, planned 19-suite product test/benchmark protocol, precise startup/security/recovery/rights boundaries and partial implementation-readiness report; no production implementation.
+- Stage 04 owner acceptance, unchanged PR #6 merge and all three passing post-merge checks; existing qualifications and limitations retained.
+
 - Stage 04 system architecture proposal: nine logical owners, 22 conceptual ports, 18 proposed ADRs, full accepted requirement/innovation/package/prerequisite allocation and minimal 9 Foundation / 8 MVP design.
 - Technology comparison, data/security/threat/context-token/evidence/recovery/extension/compatibility/install/UX/testing/benchmark architecture, original research validators and explicit qualification limits; no production modules.
 - Stage 03 accepted-revision merge closure and three post-merge CI results; all inherited PARTIAL/BLOCKED/NOT_RUN retained.

@@ -1,0 +1,20 @@
+path,component,responsibility,state
+src/arexon/__init__.py,C01,Namespace with no startup side effects,PLANNED_NOT_CREATED
+src/arexon/core/,C01,"IDs, project identity, errors and abstract ports",PLANNED_NOT_CREATED
+src/arexon/contracts/,C01,"Closed record types, ingress validation and format versions",PLANNED_NOT_CREATED
+src/arexon/cli/,C08,"Parsing, rendering and composition root",PLANNED_NOT_CREATED
+src/arexon/adapters/codex/,C08,Inert handoff first; separately qualified native transport later,PLANNED_NOT_CREATED
+src/arexon/policies/,C02,"Process-local admission, trust, rights and grants",PLANNED_NOT_CREATED
+src/arexon/readers/,C03,"Opened source snapshots, hierarchy, discovery and pages",PLANNED_NOT_CREATED
+src/arexon/context/,C03,"Scoped cache, selection, budget and four profiles",PLANNED_NOT_CREATED
+src/arexon/extensions/,C04,"Skill/agent manifests, dependency/conflict plans",PLANNED_NOT_CREATED
+src/arexon/workflows/,C05,Task/decision lifecycle and original procedural recipes,PLANNED_NOT_CREATED
+src/arexon/state/,C06,"SQLite, owned objects, generations, invalidation and recovery",PLANNED_NOT_CREATED
+src/arexon/evidence/,C07,Scoped operation observations and provenance,PLANNED_NOT_CREATED
+src/arexon/verification/,C07,Independent review and completion criteria/gates,PLANNED_NOT_CREATED
+src/arexon/telemetry/,C07,Native/estimated/unavailable counters and pricing provenance,PLANNED_NOT_CREATED
+src/arexon/installation/,C09,"Owned receipts, read-only doctor and immutable lifecycle plans",PLANNED_NOT_CREATED
+src/arexon_bootstrap.py,C09,Qualified absolute -I/-S entrypoint; load only admitted arexon namespace,PLANNED_NOT_CREATED
+tests/,C07,Unit/integration/contract/security/negative/recovery/regression/install/compat/perf/e2e fixtures,PLANNED_NOT_CREATED
+docs/,C07,User/developer references and exact public evidence; no runtime content activation,PLANNED_NOT_CREATED
+tools/build/,C09,Admitted pinned build backend and release metadata; not imported by runtime,PLANNED_NOT_CREATED

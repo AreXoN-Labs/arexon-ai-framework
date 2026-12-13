@@ -1,0 +1,21 @@
+{
+  "overall": "PARTIAL",
+  "accepted_base": "c60c788aa66162c705ad80d1a16205461b10bcd5",
+  "components": 9,
+  "record_contracts": 24,
+  "port_contracts": 22,
+  "architecture_adrs": 18,
+  "catalog_entries": 88,
+  "target_candidates": 87,
+  "requirement_dependencies": 334,
+  "innovation_lenses": 28,
+  "package_families": 21,
+  "implementation_packages": 8,
+  "foundation_requirements": 9,
+  "mvp_requirements": 8,
+  "product_implementation": "NOT_RUN",
+  "native_compatibility": "NOT_RUN",
+  "benchmarks": "NOT_RUN",
+  "owner_acceptance": "NOT_RUN",
+  "sidecar_contracts": 2
+}

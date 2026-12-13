@@ -1,0 +1,537 @@
+[
+  {
+    "record_type": "Project",
+    "schema_version": "1.0",
+    "record_id": "prj-00000000000000000000000000000001",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "name": "Synthetic project",
+    "root_id": "root-fixture",
+    "origin_instance_id": "instance-fixture",
+    "state_schema": 1,
+    "default_profile": "BALANCED"
+  },
+  {
+    "record_type": "Session",
+    "schema_version": "1.0",
+    "record_id": "ses-00000000000000000000000000000002",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "task_ids": [],
+    "client_id": null,
+    "history_artifact_id": null,
+    "restoration_scope": "METADATA_ONLY",
+    "status": "NEW"
+  },
+  {
+    "record_type": "Task",
+    "schema_version": "1.0",
+    "record_id": "tsk-00000000000000000000000000000003",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "session_id": null,
+    "title": "Inspect synthetic sources",
+    "owner": {
+      "actor_id": "fixture:operator",
+      "role": "USER",
+      "assurance": "SELF_DECLARED",
+      "evidence_ids": []
+    },
+    "source_ids": [
+      "src-00000000000000000000000000000005"
+    ],
+    "acceptance_ids": [
+      "acceptance-1"
+    ],
+    "prerequisite_ids": [],
+    "state": "PLANNED",
+    "profile": "BALANCED",
+    "acceptance_artifact_id": "art-00000000000000000000000000000006",
+    "acceptance_baseline_revision": 1
+  },
+  {
+    "record_type": "Instruction",
+    "schema_version": "1.0",
+    "record_id": "ins-00000000000000000000000000000004",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "source_id": "src-00000000000000000000000000000005",
+    "scope_id": "fixture-scope",
+    "authority_role": "UNRESOLVED",
+    "authority_observation_id": null,
+    "required": true,
+    "page_bytes": 16384,
+    "page_count": 1,
+    "plan_digest": "sha256:511018fc0536078d2f067a65acce12882cb10b67f9adc3daa9d7bcdb394c1975",
+    "program_read": false,
+    "emitted_count": 0,
+    "client_delivery": "UNAVAILABLE",
+    "active_coverage": "UNKNOWN",
+    "application": "NOT_CHECKED",
+    "manifest_artifact_id": "art-00000000000000000000000000000006"
+  },
+  {
+    "record_type": "Source",
+    "schema_version": "1.0",
+    "record_id": "src-00000000000000000000000000000005",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "locator": "project://fixture/docs/example.md",
+    "source_kind": "FILE",
+    "digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "byte_length": 14,
+    "encoding": "UTF-8",
+    "repository_revision": null,
+    "parent_source_ids": [],
+    "retention": "METADATA_ONLY",
+    "trust_role": "UNTRUSTED_DATA",
+    "git_provenance": null,
+    "observation_scope": "BYTES_READ_SAME_HANDLE"
+  },
+  {
+    "record_type": "Artifact",
+    "schema_version": "1.0",
+    "record_id": "art-00000000000000000000000000000006",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "byte_length": 14,
+    "media_type": "text/plain",
+    "ownership": "OWNED",
+    "publication_state": "TEMPORARY",
+    "retention": "METADATA_ONLY",
+    "source_ids": [
+      "src-00000000000000000000000000000005"
+    ]
+  },
+  {
+    "record_type": "Skill",
+    "schema_version": "1.0",
+    "record_id": "skl-00000000000000000000000000000007",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "extension_id": "ext-00000000000000000000000000000009",
+    "name": "fixture-research",
+    "description": "Original synthetic guidance",
+    "instruction_source_ids": [
+      "src-00000000000000000000000000000005"
+    ],
+    "dependencies": [],
+    "requested_actions": [],
+    "activation": "DECLARED"
+  },
+  {
+    "record_type": "Agent",
+    "schema_version": "1.0",
+    "record_id": "agt-00000000000000000000000000000008",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "extension_id": "ext-00000000000000000000000000000009",
+    "name": "fixture-reviewer",
+    "role": "Independent fixture review",
+    "skill_ids": [
+      "skl-00000000000000000000000000000007"
+    ],
+    "requested_actions": [],
+    "context_plan_id": null,
+    "launch_state": "METADATA_ONLY"
+  },
+  {
+    "record_type": "Extension",
+    "schema_version": "1.0",
+    "record_id": "ext-00000000000000000000000000000009",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "namespace": "fixture",
+    "name": "research",
+    "version": "0.1.0",
+    "artifact_id": "art-00000000000000000000000000000006",
+    "license_expression": "MIT",
+    "provenance_source_ids": [
+      "src-00000000000000000000000000000005"
+    ],
+    "compatible_contract_major": 1,
+    "dependency_ids": [],
+    "resource_kinds": [
+      "GUIDANCE"
+    ],
+    "executable_entry": null,
+    "visibility": "PUBLIC",
+    "resources": [],
+    "notice_source_ids": [],
+    "requested_actions": []
+  },
+  {
+    "record_type": "Permission",
+    "schema_version": "1.0",
+    "record_id": "per-0000000000000000000000000000000a",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "record_class": "REQUEST",
+    "actor": {
+      "actor_id": "fixture:operator",
+      "role": "USER",
+      "assurance": "SELF_DECLARED",
+      "evidence_ids": []
+    },
+    "action": "source.read",
+    "resource_id": "root-fixture",
+    "scope_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "instance_id": "instance-fixture",
+    "decision": "PENDING",
+    "expires_at": null,
+    "policy_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0"
+  },
+  {
+    "record_type": "Workflow",
+    "schema_version": "1.0",
+    "record_id": "wfl-0000000000000000000000000000000b",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "name": "fixture-inspection",
+    "steps": [
+      {
+        "step_id": "step-1",
+        "operation": "INSPECT",
+        "depends_on": [],
+        "acceptance_ids": [
+          "acceptance-1"
+        ]
+      }
+    ],
+    "mode": "PROCEDURAL_RECIPE",
+    "state": "DECLARED"
+  },
+  {
+    "record_type": "Checkpoint",
+    "schema_version": "1.0",
+    "record_id": "chk-0000000000000000000000000000000c",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "kind": "FILE_SNAPSHOT",
+    "generation": 1,
+    "task_id": "tsk-00000000000000000000000000000003",
+    "source_ids": [
+      "src-00000000000000000000000000000005"
+    ],
+    "config_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "artifact_ids": [],
+    "included_state": [
+      "task-metadata"
+    ],
+    "excluded_effects": [
+      "external-service-effects"
+    ],
+    "publication_state": "PREPARED",
+    "effect_state": "NONE"
+  },
+  {
+    "record_type": "Evidence",
+    "schema_version": "1.0",
+    "record_id": "evi-0000000000000000000000000000000d",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "task_id": "tsk-00000000000000000000000000000003",
+    "operation_id": "op-00000000000000000000000000000011",
+    "requirement_ids": [
+      "UCF-053"
+    ],
+    "source_ids": [
+      "src-00000000000000000000000000000005"
+    ],
+    "artifact_ids": [],
+    "observer": {
+      "actor_id": "fixture:operator",
+      "role": "USER",
+      "assurance": "SELF_DECLARED",
+      "evidence_ids": []
+    },
+    "claim_axis": "DECLARED",
+    "status": "NOT_RUN",
+    "verification_id": null,
+    "limitations": [
+      "Synthetic fixture only"
+    ]
+  },
+  {
+    "record_type": "TestResult",
+    "schema_version": "1.0",
+    "record_id": "tst-0000000000000000000000000000000e",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "test_id": "SPEC-FIXTURE-001",
+    "requirement_ids": [
+      "UCF-006"
+    ],
+    "runner": {
+      "actor_id": "fixture:operator",
+      "role": "USER",
+      "assurance": "SELF_DECLARED",
+      "evidence_ids": []
+    },
+    "expected_artifact_ids": [],
+    "observed_artifact_ids": [],
+    "status": "NOT_RUN",
+    "environment_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "failure_codes": [],
+    "scope": "Synthetic schema fixture, not runtime"
+  },
+  {
+    "record_type": "TokenMeasurement",
+    "schema_version": "1.0",
+    "record_id": "tok-0000000000000000000000000000000f",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "operation_id": "op-00000000000000000000000000000011",
+    "parent_operation_id": null,
+    "observer": {
+      "actor_id": "fixture:operator",
+      "role": "USER",
+      "assurance": "SELF_DECLARED",
+      "evidence_ids": []
+    },
+    "attempt": 1,
+    "client_id": "fixture-client",
+    "provider_id": null,
+    "source_event_id": null,
+    "scope_kind": "OPERATION",
+    "scope_id": "fixture-scope",
+    "sequence": null,
+    "parent_includes_children": null,
+    "model_id": null,
+    "measurement_kind": "UNAVAILABLE",
+    "aggregation": "DELTA",
+    "coverage": "UNKNOWN",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_input_tokens": null,
+    "reasoning_output_tokens": null,
+    "estimated_input_tokens": null,
+    "estimated_output_tokens": null,
+    "cache_is_input_subset": null,
+    "reasoning_is_output_subset": null,
+    "pricing_version": null,
+    "cost_micros": null,
+    "currency": null,
+    "counter_epoch": "fixture-epoch",
+    "raw_observation_digest": null
+  },
+  {
+    "record_type": "AuditEvent",
+    "schema_version": "1.0",
+    "record_id": "aud-00000000000000000000000000000010",
+    "project_id": null,
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "operation_id": "op-00000000000000000000000000000011",
+    "event": "PLANNED",
+    "actor": {
+      "actor_id": "fixture:operator",
+      "role": "USER",
+      "assurance": "SELF_DECLARED",
+      "evidence_ids": []
+    },
+    "subject_ids": [],
+    "previous_event_id": null,
+    "payload_digest": null,
+    "redaction": "METADATA_ONLY"
+  },
+  {
+    "record_type": "OperationEnvelope",
+    "schema_version": "1.0",
+    "record_id": "op-00000000000000000000000000000011",
+    "project_id": null,
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "operation": "doctor.runtime",
+    "outcome": "OK",
+    "check_status": "PASS",
+    "scope": "Runtime diagnostics only",
+    "exit_code": 0,
+    "record_refs": [],
+    "diagnostics": [],
+    "page": null,
+    "data_digest": "sha256:7ed5092181a91c802201251bbd51bbcdbd722f6e81256dadae873f35ea89c971",
+    "records": [],
+    "next_cursor": null
+  },
+  {
+    "record_type": "ContextPlan",
+    "schema_version": "1.0",
+    "record_id": "ctx-00000000000000000000000000000012",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "task_id": "tsk-00000000000000000000000000000003",
+    "profile": "BALANCED",
+    "required_instruction_ids": [
+      "ins-00000000000000000000000000000004"
+    ],
+    "selected_skill_ids": [],
+    "selected_agent_ids": [],
+    "source_ids": [
+      "src-00000000000000000000000000000005"
+    ],
+    "source_set_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "policy_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "config_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "native_context_limit": null,
+    "requested_budget": null,
+    "required_coverage": "UNKNOWN",
+    "transform": "NONE",
+    "transform_version": "selection-v1",
+    "status": "NOT_RUN"
+  },
+  {
+    "record_type": "BudgetReservation",
+    "schema_version": "1.0",
+    "record_id": "bud-00000000000000000000000000000013",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "task_id": "tsk-00000000000000000000000000000003",
+    "operation_id": "op-00000000000000000000000000000011",
+    "parent_reservation_id": null,
+    "input_ceiling": null,
+    "output_ceiling": null,
+    "request_ceiling": 1,
+    "cost_ceiling_micros": null,
+    "currency": null,
+    "usage_observability": "UNKNOWN",
+    "state": "PROPOSED",
+    "reserved_for_required_work": true,
+    "pricing_version": null,
+    "enforcement": "CORE_REQUEST_ONLY"
+  },
+  {
+    "record_type": "CacheEntry",
+    "schema_version": "1.0",
+    "record_id": "cac-00000000000000000000000000000014",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "key_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "source_ids": [
+      "src-00000000000000000000000000000005"
+    ],
+    "policy_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "config_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "adapter_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "transform_version": "selection-v1",
+    "verified_evidence_ids": [],
+    "payload_artifact_id": null,
+    "freshness": "UNVERIFIED",
+    "expires_at": null
+  },
+  {
+    "record_type": "VerificationResult",
+    "schema_version": "1.0",
+    "record_id": "ver-00000000000000000000000000000015",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "task_id": "tsk-00000000000000000000000000000003",
+    "author": {
+      "actor_id": "fixture:operator",
+      "role": "USER",
+      "assurance": "SELF_DECLARED",
+      "evidence_ids": []
+    },
+    "reviewer": {
+      "actor_id": "fixture:reviewer",
+      "role": "USER",
+      "assurance": "SELF_DECLARED",
+      "evidence_ids": []
+    },
+    "review_type": "DETERMINISTIC",
+    "evidence_ids": [
+      "evi-0000000000000000000000000000000d"
+    ],
+    "reviewed_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "requirement_ids": [
+      "UCF-060"
+    ],
+    "independence": "UNVERIFIED",
+    "status": "NOT_RUN",
+    "freshness": "UNVERIFIED",
+    "limitations": [
+      "Synthetic fixture only"
+    ]
+  },
+  {
+    "record_type": "AdapterCapabilities",
+    "schema_version": "1.0",
+    "record_id": "adp-00000000000000000000000000000016",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "adapter_id": "codex-handoff",
+    "client_version": null,
+    "client_artifact_digest": null,
+    "os_id": "fixture-os",
+    "mode": "INERT_HANDOFF",
+    "available_operations": [
+      "handoff.export"
+    ],
+    "effective_config_digest": null,
+    "ambient_executable_digests": [],
+    "ambient_inventory": "UNKNOWN",
+    "delivery_observability": "UNAVAILABLE",
+    "telemetry": "UNAVAILABLE",
+    "outer_boundary": "UNQUALIFIED",
+    "compatibility": "NOT_RUN"
+  },
+  {
+    "record_type": "InstallReceipt",
+    "schema_version": "1.0",
+    "record_id": "rcp-00000000000000000000000000000017",
+    "project_id": null,
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "application_version": "0.0.0-fixture",
+    "artifact_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+    "runtime_version": "3.14.11",
+    "runtime_artifact_digest": null,
+    "bootstrap_digest": null,
+    "file_changes": [],
+    "lifecycle_state": "PLANNED",
+    "rights_status": "NOT_RUN",
+    "qualified_entrypoint": []
+  },
+  {
+    "record_type": "DecisionRecord",
+    "schema_version": "1.0",
+    "record_id": "dec-00000000000000000000000000000018",
+    "project_id": "prj-00000000000000000000000000000001",
+    "revision": 1,
+    "created_at": "2026-12-13T00:00:00.000000Z",
+    "task_id": "tsk-00000000000000000000000000000003",
+    "actor": {
+      "actor_id": "fixture:operator",
+      "role": "USER",
+      "assurance": "SELF_DECLARED",
+      "evidence_ids": []
+    },
+    "problem": "Synthetic decision",
+    "selected_option": "Keep metadata only",
+    "alternative_options": [],
+    "evidence_ids": [],
+    "supersedes_id": null,
+    "status": "PROPOSED"
+  }
+]
