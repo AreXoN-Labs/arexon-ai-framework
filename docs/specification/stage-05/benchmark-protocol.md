@@ -102,3 +102,8 @@ No benchmark engine or native run is implemented by this documentation update.
 The [ECC parity gate](../../development/ecc-parity-gate.md) and this comparative
 qualification are both mandatory before Stable1.0. BP03 implementation continues
 independently; neither future experiment blocks safe offline core authoring.
+
+The current long-instruction fixture tests coverage receipt/final-marker retention,
+not80independent semantic constraints or comprehension. Recovery/journal and agent
+role fixtures do not yet exercise real interruption or agent processes; their future
+admitted harness/graders and full overhead observation remain NOT_RUN.

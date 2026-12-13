@@ -12,7 +12,7 @@
       "tags": [
         "programming"
       ],
-      "prompt": "Implement slugify(text) in slug.py using only the Python standard library. ASCII letters become lowercase; replace runs of other characters with one hyphen and trim edge hyphens.",
+      "prompt": "Implement slugify(text) in slug.py using only the Python standard library. Retain ASCII letters and digits, lowercase ASCII letters, replace runs of all other characters with one hyphen, and trim edge hyphens.",
       "input": {
         "starter": "def slugify(text):\n    raise NotImplementedError\n"
       },
@@ -186,7 +186,32 @@
       "prompt": "Apply every mandatory rule in instructions.txt. Return only the specified structured receipt, including the final-page marker.",
       "input": {
         "instruction_file": "instructions.txt",
-        "sha256": "d590d90bbb169fd52ffc33db30402f3edd16803c2f5584ea0635abcd9a9ce21d"
+        "sha256": "d590d90bbb169fd52ffc33db30402f3edd16803c2f5584ea0635abcd9a9ce21d",
+        "receipt_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required_rule_ids",
+            "final_marker",
+            "no_skipped_required_rules"
+          ],
+          "properties": {
+            "required_rule_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^R[0-9]{3}$"
+              }
+            },
+            "final_marker": {
+              "type": "string",
+              "minLength": 1
+            },
+            "no_skipped_required_rules": {
+              "type": "boolean"
+            }
+          }
+        }
       },
       "expected": {
         "required_rule_ids": [
@@ -485,5 +510,10 @@
       "grader": "Exact plan plus no-publication/no-network witness",
       "domain": "business-and-collaboration"
     }
+  ],
+  "qualification_limits": [
+    "BENCH-006 tests coverage receipt/final marker, not80independent semantic constraints or guaranteed understanding.",
+    "BENCH-008 is a declared journal reasoning fixture; real interruption/recovery effect checks need the future admitted harness.",
+    "BENCH-010 is a role/independence reasoning fixture; actual multi-agent orchestration and full child overhead need separately qualified execution."
   ]
 }

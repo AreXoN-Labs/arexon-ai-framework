@@ -120,5 +120,6 @@
     "margin": "Freeze task-specific minimally acceptable correctness and noninferiority margins before any pilot; independent review required",
     "uncertainty": "Paired task/domain-aware95percent intervals, multiplicity correction, all-attempt denominators and missing-data sensitivity"
   },
-  "private_benchmarks": "Separate nonpublic operator-owned task packs and reports; no private data exported or pooled silently with public results"
+  "private_benchmarks": "Separate nonpublic operator-owned task packs and reports; no private data exported or pooled silently with public results",
+  "task_pack_sha256": "f7d9c8423cf593d366a4c1bf5be1724cbf457693cd32973d0c1ae9f8ec41f2a1"
 }

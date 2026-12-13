@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "scope": "Actual repository ledger validation, not ECC runtime qualification",
+  "python": "3.14.11",
+  "checks": [
+    {
+      "case": "structural-valid",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "result": {
+        "status": "PASS",
+        "scope": "Source ledger structural accounting only, not functional parity",
+        "source_records": 1644,
+        "accounted_records": 1644,
+        "qualified_parity_records": 0,
+        "release_gate": "BLOCKED",
+        "benchmark": "NOT_RUN",
+        "reason": "BP08 independently admitted runtime parity and comparative benchmark do not exist; strings in a CSV cannot grant release qualification",
+        "errors": []
+      }
+    },
+    {
+      "case": "stable-gate",
+      "expected_exit": 6,
+      "observed_exit": 6,
+      "result": {
+        "status": "PASS",
+        "scope": "Source ledger structural accounting only, not functional parity",
+        "source_records": 1644,
+        "accounted_records": 1644,
+        "qualified_parity_records": 0,
+        "release_gate": "BLOCKED",
+        "benchmark": "NOT_RUN",
+        "reason": "BP08 independently admitted runtime parity and comparative benchmark do not exist; strings in a CSV cannot grant release qualification",
+        "errors": []
+      }
+    },
+    {
+      "case": "missing-source",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "result": {
+        "status": "FAIL",
+        "scope": "Source ledger structural accounting only, not functional parity",
+        "source_records": 1644,
+        "accounted_records": 1643,
+        "qualified_parity_records": 0,
+        "release_gate": "BLOCKED",
+        "benchmark": "NOT_RUN",
+        "reason": "BP08 independently admitted runtime parity and comparative benchmark do not exist; strings in a CSV cannot grant release qualification",
+        "errors": [
+          "SOURCE_COVERAGE_MISMATCH"
+        ]
+      }
+    },
+    {
+      "case": "forged-parity-PASS",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "result": {
+        "status": "FAIL",
+        "scope": "Source ledger structural accounting only, not functional parity",
+        "source_records": 1644,
+        "accounted_records": 1644,
+        "qualified_parity_records": 0,
+        "release_gate": "BLOCKED",
+        "benchmark": "NOT_RUN",
+        "reason": "BP08 independently admitted runtime parity and comparative benchmark do not exist; strings in a CSV cannot grant release qualification",
+        "errors": [
+          "NO_CURRENT_RUNTIME_PARITY_ADMISSION"
+        ]
+      }
+    }
+  ]
+}
