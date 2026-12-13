@@ -65,15 +65,16 @@ AreXoN AI Framework aims to address these challenges through modular architectur
 
 ## Development Status
 
-> This project is currently in its initial research, planning and architecture phase.
+BP01 now provides an actual locally installable wheel (`0.1.0a1`) and runtime-only CLI.
+Use [installation](docs/user-guide/installation.md), [usage](docs/user-guide/usage.md)
+and [the BP01 report](docs/reports/bp01.md). This is an early development package;
+broader qualification remains **PARTIAL**. No stable release, native AI integration,
+full ECC parity or benchmark superiority is claimed.
 
-Stages 00–04 were accepted and merged with **PARTIAL** research qualification retained. The [ECC audit](docs/research/ecc-v2.2.3/README.md), [41-project research](docs/research/ecosystem-2026-12/README.md) and [unified matrix](docs/research/unified-capabilities/README.md) remain the evidence baseline. The [Stage 04 system architecture](docs/architecture/system-design/README.md) establishes the accepted design basis: nine logical components, 22 ports, 18 ADRs and a minimal Foundation/MVP slice, with qualification **PARTIAL**. The [Stage 05 technical specification](docs/specification/stage-05/README.md) refines it into exact contracts and eight implementation packages; it remains **PARTIAL / PROPOSED**, pending owner acceptance. Production implementation, native compatibility, functional parity and benchmarks remain **NOT_RUN**.
-
-The capabilities described in this README represent the planned development scope.
-
-They should not be interpreted as implemented, tested or production-ready features.
-
-Installation instructions, supported integrations and benchmark results will be published as corresponding components become available and pass qualification.
+Stages 00–05 were accepted and merged with all research/security/license limitations
+retained. [The accepted specification](docs/specification/stage-05/README.md) remains
+the implementation basis. BP01 implements only C01/C08/C09 startup/CLI/owned lifecycle;
+BP02–BP08 and the full 9 Foundation / 8 MVP criteria remain unimplemented/unqualified.
 
 ---
 
@@ -183,47 +184,42 @@ Compatibility will be documented only after successful technical qualification.
 
 | Operating System | Status |
 |---|---|
-| macOS | Primary development target |
-| Windows | Planned |
-| Linux | Planned |
+| macOS | BP01 actual local/CI cases; broader qualification PARTIAL |
+| Windows | BP01 CI matrix; exact-head results and limitations in PR snapshot |
+| Linux | BP01 CI matrix; exact-head results and limitations in PR snapshot |
 
 ---
 
 ## Installation
 
-Installation packages are not yet available.
+An original pure-Python wheel and sanitized result are provided by the successful
+BP01 PR Actions artifacts (30-day retention); building from reviewed source is also
+supported. There are **zero third-party Python runtime dependencies**. Use admitted
+CPython 3.12.16+, 3.13.18+ or 3.14.11+ within those branches; the recommended candidate
+is 3.14.11. No global installation, shell activation or client configuration change.
 
-The project aims to provide documented, reproducible and secure installation methods for supported platforms.
-
-Planned distribution methods include:
-
-- Automated installers
-- Git-based installation
-- Platform-specific packages
-- Isolated development environments
-- Versioned releases
-- Safe update and rollback mechanisms
-
-Official installation instructions will be published after the first qualified development release.
+Follow the exact [build/install/uninstall instructions](docs/user-guide/installation.md).
+The first qualified entrypoint is the absolute admitted interpreter `-I -S` plus
+installed bootstrap. No normal console-script alias, automatic update or generic
+platform installer is advertised yet.
 
 ## Usage
 
-The planned user experience includes:
+Using that exact installed entrypoint as logical `arexon`:
 
-- Project initialization
-- Environment diagnostics
-- Skill management
-- Agent configuration
-- Workflow execution
-- Instruction verification
-- Checkpoint management
-- Automated testing
-- Evidence collection
-- Security validation
+```text
+arexon --version
+arexon doctor runtime
+arexon status runtime
+arexon --format json doctor runtime
+arexon --format jsonl status runtime
+arexon update inspect
+```
 
-Working examples and command references will be added alongside implemented features.
-
----
+[Usage and exit codes](docs/user-guide/usage.md) describe actual behavior. Diagnostics
+report the running OS/architecture/Python; JSON uses the closed BP01 envelope 2.0.
+`init`, reader/skills/agents/workflows/state/token/client operations remain explicitly
+UNSUPPORTED. No hidden model calls, SQLite initialization or background process.
 
 ## Security
 
@@ -269,7 +265,7 @@ No performance superiority is claimed at the current development stage. The [pro
 
 ## Documentation
 
-The [Stage 05 technical specification](docs/specification/stage-05/README.md) and [readiness report](docs/specification/stage-05/implementation-readiness.md) define exact contracts and eight small implementation packages. Status remains PARTIAL; no product commands or native compatibility are available yet.
+The [Stage 05 technical specification](docs/specification/stage-05/README.md) and [readiness report](docs/specification/stage-05/implementation-readiness.md) define exact contracts and eight small implementation packages. Specification qualification remains PARTIAL; BP01 implements the narrow CLI slice, while native compatibility remains NOT_RUN.
 
 The [Stage 04 architecture guide](docs/architecture/system-design/README.md) and [progress report](docs/reports/stage-04.md) document the current proposal, ADRs, full allocations and limits.
 
@@ -312,14 +308,14 @@ The authoritative stage sequence is in [ROADMAP.md](ROADMAP.md):
 | 02 | Comprehensive Competitive AI Ecosystem Research — [source baseline](docs/research/ecosystem-2026-12/README.md), PARTIAL |
 | 03 | Unified Functional Capability Matrix — accepted / merged PR #5, PARTIAL retained |
 | 04 | System Architecture Design — accepted / merged PR #6, PARTIAL retained |
-| 05 | Technical Specification — [proposal](docs/specification/stage-05/README.md), PARTIAL / owner acceptance pending |
-| 06 | Implementation Foundation |
+| 05 | Technical Specification — accepted / merged PR #7; PARTIAL retained |
+| 06 | Implementation Foundation — BP01 actual CLI slice; owner acceptance pending; BP02–BP08 NOT_RUN |
 
 See the [Stage 00 report](docs/reports/stage-00.md),
 [development workflow](docs/development/workflow.md) and
 [research plan](docs/planning/stages-01-06.md). The architecture above is conceptual;
 core implementation requires completed audits and approved design/specification.
-No runtime installation or benchmark superiority is currently available.
+BP01 provides the limited owned runtime installation described above; full framework/client compatibility and benchmark superiority remain unqualified.
 
 ---
 

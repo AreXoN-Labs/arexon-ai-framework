@@ -1,0 +1,82 @@
+"""C08 BP01 CLI. No project, SQLite, client, network or background process access."""
+import sys
+from arexon import __version__
+from arexon.contracts import envelope, encode
+
+HELP = '''AreXoN AI Framework BP01
+Usage: arexon [--format human|json|jsonl] [--profile PROFILE] COMMAND
+       arexon --version
+       arexon --help
+Commands: doctor runtime, status runtime, update inspect
+Profiles: ECO, BALANCED, QUALITY, DEEP AUDIT (same mandatory BP01 checks)
+Later project, reader, skill, agent, token and update-apply commands are unsupported.
+Use the installed absolute interpreter -I -S bootstrap vector; no global alias is installed.
+'''
+FUTURE = {'init','read','verify','checkpoint','resume','skills','agents','tokens','config','task'}
+
+
+def parse(arguments):
+    args = list(arguments)
+    options = {'format': 'human', 'profile': 'BALANCED'}
+    seen = set()
+    while args and args[0].startswith('--') and args[0] not in ('--help','--version'):
+        name = args.pop(0)[2:]
+        if name not in options or name in seen or not args:
+            raise ValueError('Invalid global option')
+        value = args.pop(0)
+        if (name == 'format' and value not in ('human','json','jsonl') or
+            name == 'profile' and value not in ('ECO','BALANCED','QUALITY','DEEP AUDIT')):
+            raise ValueError('Invalid global option value')
+        options[name] = value
+        seen.add(name)
+    return options, args
+
+
+def result_for(args, observation):
+    if args == ['--help'] or not args:
+        return envelope('cli.help'), HELP
+    if args == ['--version']:
+        return envelope('cli.version', runtime=observation), 'AreXoN AI Framework ' + __version__
+    if args in (['doctor','runtime'],['status','runtime']):
+        name = '.'.join(args)
+        text = f"AreXoN {__version__} | {observation['os']} {observation['architecture']} | Python {observation['python_version']}\nRuntime inspection: PASS. Project/native/platform release qualification: NOT_RUN."
+        return envelope(name, runtime=observation), text
+    if args == ['update','inspect']:
+        return envelope('update.inspect', runtime=observation), f'Installed version: {__version__}. Offline inspection only; automatic updates are unsupported.'
+    if args and (args[0] in FUTURE or args[0] in ('doctor','status','update') and len(args) == 2 and args[1] in ('project','task','adapter','plan','apply')):
+        return envelope('cli.dispatch', 'UNSUPPORTED', message='This operation belongs to a later package.', remedy='Use --help for BP01 commands.'), None
+    return envelope('cli.parse', 'INVALID_INPUT', message='Invalid command or arguments.', remedy='Use --help; global options precede the command.'), None
+
+
+def main(arguments=None):
+    arguments = sys.argv[1:] if arguments is None else arguments
+    fallback_format = 'json' if any(a in ('json','jsonl') for a in arguments) else 'human'
+    try:
+        options, args = parse(arguments)
+        fallback_format = options['format']
+        from arexon.installation import observe_runtime
+        observation = observe_runtime()
+        value, human = result_for(args, observation)
+    except ValueError:
+        value, human = envelope('cli.parse', 'INVALID_INPUT', message='Invalid command or arguments.', remedy='Use --help; do not repeat incompatible flags.'), None
+    except KeyboardInterrupt:
+        value, human = envelope('cli.run', 'CANCELLED', message='Operation cancelled; no project state was changed.'), None
+    except Exception:
+        value, human = envelope('cli.run', 'FAILED', message='Runtime inspection failed; details were withheld.'), None
+    try:
+        if fallback_format in ('json','jsonl'):
+            sys.stdout.buffer.write(encode(value))
+            sys.stdout.buffer.flush()
+        else:
+            sys.stdout.write((human or value['diagnostics'][0]['message']) + '\n')
+            sys.stdout.flush()
+    except (BrokenPipeError, OSError):
+        # Avoid a second flush failure during interpreter shutdown.
+        import os
+        try:
+            with open(os.devnull, 'wb') as sink:
+                os.dup2(sink.fileno(), sys.stdout.fileno())
+        except OSError:
+            pass
+        return 7
+    return value['exit_code']
