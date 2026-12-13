@@ -299,6 +299,69 @@ class StateBehavior(unittest.TestCase):
         with TrustedOperation(project=project,root=self.root,actor=self.op.actor,grants=keys,host_ceiling=keys,policy_digest=self.op.policy_digest,config_digest=self.op.config_digest) as op:
             self.assertCode('INCOMPLETE',lambda:restore(op,self.backup,changed,target,scope,op.authorize(*keys[0]),op.authorize(*keys[1]),op.authorize(*keys[2]),build=self.build));self.assertFalse(target.exists())
 
+    def test_backup_hash_refuses_a_live_target_connection(self):
+        from unittest.mock import patch
+        import arexon.state as state
+        baseline=dict(state._LIVE_INODES);retained=[];calls=[];original=self.op.require
+        def open_completed_target(capability,action,resource,scope):
+            value=original(capability,action,resource,scope)
+            if action=='state.create' and resource.startswith('backup-'):
+                calls.append(action)
+                if len(calls)==2:retained.append(state._connect(self.backup/'state.sqlite3','ro'))
+            return value
+        cap=self.op.authorize('state.create','backup-'+identity(str(self.backup))[7:],self.sd)
+        try:
+            with patch.object(self.op,'require',open_completed_target):
+                self.assertCode('CONFLICT',lambda:self.store.backup(self.read,self.backup,cap))
+            self.assertEqual(len(retained),1)
+            self.assertFalse((self.backup/'backup.json').exists())
+        finally:
+            for con in retained:con.close()
+        self.assertEqual(state._LIVE_INODES,baseline)
+
+    def test_managed_close_drains_cursor_and_is_idempotent(self):
+        import arexon.state as state
+        baseline=dict(state._LIVE_INODES)
+        con=state._connect(self.target/'state.sqlite3','ro')
+        cursor=con.execute('SELECT project_id FROM projects')
+        con.close();con.close()
+        self.assertEqual(state._LIVE_INODES,baseline)
+        with self.assertRaises(sqlite3.ProgrammingError):cursor.fetchone()
+
+    def test_backup_destination_open_failure_closes_source(self):
+        from unittest.mock import patch
+        import arexon.state as state
+        baseline=dict(state._LIVE_INODES)
+        original=state._connect
+        def fail_destination(path,mode):
+            if Path(path)==self.backup/'state.sqlite3':raise ContractError('UNAVAILABLE')
+            return original(path,mode)
+        cap=self.op.authorize('state.create','backup-'+identity(str(self.backup))[7:],self.sd)
+        with patch.object(state,'_connect',fail_destination):
+            self.assertCode('UNAVAILABLE',lambda:self.store.backup(self.read,self.backup,cap))
+        self.assertEqual(state._LIVE_INODES,baseline,'Failed backup leaked a native connection registration')
+        self.assertFalse((self.backup/'backup.json').exists())
+
+    def test_no_raw_database_reopen_while_sqlite_connection_is_live(self):
+        import sys
+        active=[False]
+        def audit(event,args):
+            if active[0] and event=='open' and args[0] in ('state.sqlite3',str(self.target/'state.sqlite3')):
+                raise AssertionError('Raw DB descriptor open/close during SQLite lifetime')
+        sys.addaudithook(audit)
+        with self.store._connection(True):
+            active[0]=True
+            try:self.store._files()
+            finally:active[0]=False
+
+    def test_competing_process_remains_blocked_after_identity_check(self):
+        import subprocess,sys
+        code="import sqlite3,sys;c=sqlite3.connect(sys.argv[1],timeout=0.1,autocommit=True)\ntry:c.execute('BEGIN IMMEDIATE');c.execute('ROLLBACK');sys.exit(0)\nexcept sqlite3.OperationalError as e:sys.exit(5 if e.sqlite_errorcode&255==sqlite3.SQLITE_BUSY else 7)\nfinally:c.close()"
+        with self.store._connection(True):
+            self.store._files()
+            child=subprocess.run([sys.executable,'-I','-S','-c',code,str(self.target/'state.sqlite3')],capture_output=True,timeout=10)
+            self.assertEqual(child.returncode,5,'Another process acquired the live writer lock')
+
     def test_source_root_swap_rejects_old_scope(self):
         self.root.rename(self.base/'old-source');self.root.mkdir()
         self.assertCode('DRIFT',lambda:self.store.inspect(self.read))

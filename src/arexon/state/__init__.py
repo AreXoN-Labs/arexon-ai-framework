@@ -4,7 +4,7 @@ SQLite reopens canonical paths: the operator must exclude hostile same-user/nati
 writers to the private namespace and its ancestors. This is not a custom safe VFS.
 Windows and network filesystems have not been qualified. No arbitrary DB imports.
 """
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
 from datetime import datetime, timezone
 import hashlib
 import os
@@ -12,13 +12,29 @@ from pathlib import Path
 import re
 import stat
 import time
+import threading
 import uuid
+import weakref
 from arexon.contracts.validation import ContractError, canonical, identity, strict_json, validate_record
 
 APPLICATION_ID=0x4152584e
 MAX_INT=9007199254740991
 TABLES={'schema_migrations','projects','records','record_edges','operations','artifact_objects','artifact_leases','generations','eligibility'}
 RELATIONS={'DERIVED_FROM','REQUIRES','OBSERVES','REVIEWS','INVALIDATES','ARTIFACT_REF','RETENTION_REF'}
+
+
+# C06 owns every on-disk SQLite connection in this process. A raw close() on
+# any descriptor of the same inode can cancel POSIX locks held by SQLite. Keep
+# short registry/raw-I/O sections mutually exclusive; never raw-open a live inode.
+_SQLITE_FILES=threading.RLock()
+_LIVE_INODES={}
+
+
+def _release_inode(key):
+    with _SQLITE_FILES:
+        count=_LIVE_INODES[key]-1
+        if count:_LIVE_INODES[key]=count
+        else:del _LIVE_INODES[key]
 
 
 def _fail(code='DENIED'):
@@ -149,8 +165,41 @@ def _configure(connection, writable=False):
 
 def _connect(path, mode):
     sqlite=_sqlite()
+    with _SQLITE_FILES:
+        info=os.stat(path,follow_symlinks=False)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1:_fail()
+        key=_identity(info)
+        _LIVE_INODES[key]=_LIVE_INODES.get(key,0)+1
+    class ManagedConnection(sqlite.Connection):
+        def cursor(self,*args,**kwargs):
+            cursor=super().cursor(*args,**kwargs)
+            self._owned_cursors.add(cursor)
+            return cursor
+        def execute(self,sql,parameters=()):return self.cursor().execute(sql,parameters)
+        def executemany(self,sql,parameters):return self.cursor().executemany(sql,parameters)
+        def executescript(self,sql):return self.cursor().executescript(sql)
+        def close(self):
+            with _SQLITE_FILES:
+                registered=getattr(self,'_owned_inode',None)
+                if registered is None:return
+                # Drain every owned statement before close_v2 can become a
+                # zombie connection retaining a native file/lock reference.
+                for cursor in list(self._owned_cursors):cursor.close()
+                super().close()  # SQLite coordinates its own shared descriptors.
+                if registered is not None:
+                    self._owned_inode=None
+                    _release_inode(registered)
+    opened=[]
+    def factory(*args,**kwargs):
+        connection=ManagedConnection(*args,**kwargs)
+        connection._owned_inode=key;connection._owned_cursors=weakref.WeakSet();opened.append(connection)
+        return connection
     try:
-        con=sqlite.connect(Path(path).as_uri()+'?mode='+mode,uri=True,timeout=2.0,autocommit=True)
+        try:con=sqlite.connect(Path(path).as_uri()+'?mode='+mode,uri=True,timeout=2.0,autocommit=True,factory=factory)
+        except BaseException:
+            if opened:opened[0].close()
+            else:_release_inode(key)
+            raise
         try:_configure(con,mode!='ro')
         except BaseException:con.close();raise
         return con
@@ -308,20 +357,27 @@ class ProjectStore:
         for name in names:
             info=os.stat(name,dir_fd=self.fd,follow_symlinks=False)
             if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_uid!=os.geteuid() or stat.S_IMODE(info.st_mode)&0o077:_fail()
-        fd=os.open('state.sqlite3',os.O_RDONLY|os.O_NOFOLLOW,dir_fd=self.fd)
-        try:
-            info=os.fstat(fd)
-            if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size>67108864:_fail()
+        with _SQLITE_FILES:
+            info=os.stat('state.sqlite3',dir_fd=self.fd,follow_symlinks=False)
+            if info.st_size>67108864:_fail()
             dbid=_identity(info)
             if self.db_identity is not None and dbid!=self.db_identity:_fail('DRIFT')
-            if not new:
-                data=os.read(fd,100)
-                if len(data)!=100 or data[:16]!=b'SQLite format 3\0':_fail()
-                if data[18:20]!=b'\1\1':_fail('UNSUPPORTED')
-                if int.from_bytes(data[68:72],'big')!=APPLICATION_ID:_fail()
-                if int.from_bytes(data[60:64],'big')!=1:_fail('UNSUPPORTED')
-            return dbid
-        finally:os.close(fd)
+            if _LIVE_INODES.get(dbid):
+                # Header was admitted before a managed connection opened it.
+                # During SQLite lifetime use stat only: no open/dup/close of DB.
+                return dbid
+            fd=os.open('state.sqlite3',os.O_RDONLY|os.O_NOFOLLOW,dir_fd=self.fd)
+            try:
+                info=os.fstat(fd)
+                if _identity(info)!=dbid or not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size>67108864:_fail()
+                if not new:
+                    data=os.read(fd,100)
+                    if len(data)!=100 or data[:16]!=b'SQLite format 3\0':_fail()
+                    if data[18:20]!=b'\1\1':_fail('UNSUPPORTED')
+                    if int.from_bytes(data[68:72],'big')!=APPLICATION_ID:_fail()
+                    if int.from_bytes(data[60:64],'big')!=1:_fail('UNSUPPORTED')
+                return dbid
+            finally:os.close(fd)
 
     def _require(self,cap,action):
         if identity(self.scope)!=self.scope_digest:_fail('DRIFT')
@@ -440,15 +496,18 @@ class ProjectStore:
                 try:
                     fd=os.open('state.sqlite3',os.O_CREAT|os.O_EXCL|os.O_RDWR|os.O_NOFOLLOW,0o600,dir_fd=target_fd);os.close(fd)
                 finally:os.close(target_fd)
-                source=_connect(self.path/'state.sqlite3','ro');dest=_connect(target/'state.sqlite3','rw')
-                deadline=time.monotonic()+2
-                def progress(*args):
-                    self._require(cap,'state.read')
-                    if time.monotonic()>deadline:_fail('CONFLICT')
-                try:source.backup(dest,pages=64,progress=progress,sleep=0.01);_validate_db(dest,self.op.project,self.scope['root_binding'])
-                finally:source.close();dest.close()
+                with ExitStack() as connections:
+                    source=_connect(self.path/'state.sqlite3','ro');connections.callback(source.close)
+                    dest=_connect(target/'state.sqlite3','rw');connections.callback(dest.close)
+                    deadline=time.monotonic()+2
+                    def progress(*args):
+                        self._require(cap,'state.read')
+                        if time.monotonic()>deadline:_fail('CONFLICT')
+                    source.backup(dest,pages=64,progress=progress,sleep=0.01);_validate_db(dest,self.op.project,self.scope['root_binding'])
                 self.op.require(target_cap,'state.create','backup-'+identity(str(target))[7:],self.scope_digest)
-                raw=(target/'state.sqlite3').read_bytes()
+                with _SQLITE_FILES:
+                    if _LIVE_INODES.get(_identity(os.stat(target/'state.sqlite3',follow_symlinks=False))):_fail('CONFLICT')
+                    raw=(target/'state.sqlite3').read_bytes()
                 manifest={'format_version':'1.0','project_id':self.op.project['project_id'],'database_digest':identity_bytes(raw),'bytes':len(raw),'objects':[],'scope':'metadata-only; grants and eligibility not activated'}
                 mfd=os.open(str(target/'backup.json'),os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
                 try:
@@ -466,7 +525,7 @@ class ProjectStore:
             return dict(zip(('operation_id','state','result_record_id','result_revision'),row))
 
 
-def _backup_bytes(target,manifest,project_id):
+def _backup_bytes_unlocked(target,manifest,project_id):
     """Closed snapshot intake shared by verify and restore, after exact admission."""
     fd=_directory(target,True)
     try:
@@ -487,6 +546,16 @@ def _backup_bytes(target,manifest,project_id):
         if len(raw)<100 or raw[:16]!=b'SQLite format 3\0' or raw[18:20]!=b'\1\1' or int.from_bytes(raw[68:72],'big')!=APPLICATION_ID or int.from_bytes(raw[60:64],'big')!=1:_fail('UNSUPPORTED')
         return raw
     finally:os.close(fd)
+
+
+def _backup_bytes(target,manifest,project_id):
+    with _SQLITE_FILES:
+        fd=_directory(target,True)
+        try:
+            info=os.stat('state.sqlite3',dir_fd=fd,follow_symlinks=False)
+            if _LIVE_INODES.get(_identity(info)):_fail('CONFLICT')
+            return _backup_bytes_unlocked(target,manifest,project_id)
+        finally:os.close(fd)
 
 
 def verify_backup(operation,target,manifest,capability,*,build):
@@ -540,6 +609,7 @@ def restore(operation,backup,manifest,target,scope,create_cap,backup_cap,restore
                     operation.require(create_cap,'state.create',operation.project['project_id'],identity(scope))
                     if time.monotonic()>deadline:_fail('CONFLICT')
                 source.backup(dest,pages=64,progress=progress,sleep=0.01)
+                source.close();source=None
                 _backup_bytes(backup,manifest,operation.project['project_id'])
                 dest.execute('BEGIN IMMEDIATE')
                 try:
@@ -558,7 +628,8 @@ def restore(operation,backup,manifest,target,scope,create_cap,backup_cap,restore
             finally:dest.close()
             return store
         except BaseException:store.close();raise
-    finally:source.close()
+    finally:
+        if source is not None:source.close()
 
 
 def restore_intent(scope,backup,manifest):
