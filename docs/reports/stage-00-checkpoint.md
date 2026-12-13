@@ -1,12 +1,13 @@
 # Stage 00 checkpoint
 
-Project: AreXoN AI Framework. Observation: 2026-12-13 UTC.
-State: PARTIAL — proposal awaiting final checks, independent review and owner acceptance.
+Project: AreXoN AI Framework. Observation: 2026-12-13T00:13:44.233300+00:00.
+State: PARTIAL — verified foundation proposal awaiting owner acceptance; broader qualification limits are explicit in the report.
 
 ## Revision references
 
 - Baseline/local main/remote main observed: `39d8ed98aa5ba677ffe45716cca0a6f82a93e32e`.
-- Last published probe: `971c2dfb9264eb41f2a9fad80e4a8c58e312c0b9`.
+- Verified published foundation revision: `bfd4b5fbb1d589702f41cb9d8c2d8c457fffff9d`.
+- Final reporting follow-up: use the enclosing commit and the PR verification section.
 - Topic branch: `qualification/stage-00-foundation`.
 - Live final head and CI: [PR #2](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/2).
   This checkpoint's enclosing commit is authoritative for its own content; it
@@ -17,14 +18,18 @@ State: PARTIAL — proposal awaiting final checks, independent review and owner 
 Initial 19-file audit; GitHub authentication/permissions/rules audit; safe branch,
 commit, push and PR; corrected existing CI names; all-green outdated-branch BEHIND
 probe; current-base failing-documentation BLOCKED probe; original banner restored.
-Public governance modules, revised roadmap/changelog and Stages 01–06 plan drafted.
+Public governance modules, revised roadmap/changelog and Stages 01–06 plan published.
+Independent review found no blockers; one P3 status ambiguity was corrected.
+All three required CI checks succeeded at the verified foundation revision; GitHub
+reported CLEAN and no auto-merge. The exact final reporting-head evidence is in PR #2.
 No core modules, production changes, new runtime dependencies or protection changes.
 
 ## Remaining and next action
 
-Run local checks on staged public content, complete independent review, resolve
-findings, commit/push the sanitized final proposal, inspect all required CI and
-record final results. Then present Stage 00 for owner acceptance and stop.
+After publication, verify the final reporting follow-up CI and closure review,
+record its exact head/check links in PR #2, then hand the results to the owner.
+At handoff, the PR verification section is the current evidence snapshot.
+The next owner action is Stage 00 acceptance; stop without starting Stage 01.
 No merge, auto-merge or Stage 01 is authorized in this task.
 
 ## Evidence and limits

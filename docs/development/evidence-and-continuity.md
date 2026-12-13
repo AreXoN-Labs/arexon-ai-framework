@@ -54,6 +54,5 @@ qualification limit; configuration-file inspection alone cannot attest them.
 Avoid repeated whole-repository dumps and parallel heavy jobs. Delegate a focused
 independent review when required, preserving author/reviewer independence.
 Token optimization must not omit mandatory evidence or checks. Report token usage
-only when measured. After two failed attempts at the same approach, diagnose and
-record new evidence before trying it a third time. Continue independent safe work
-when a local prerequisite is blocked.
+only when measured. Diagnose repeated failures and record the reason for changing
+an approach. Continue independent safe work when a local prerequisite is blocked.

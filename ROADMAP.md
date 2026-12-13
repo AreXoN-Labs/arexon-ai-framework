@@ -38,7 +38,7 @@ Core modules require completed audits, approved architecture and specification.
 - [x] Correct CI job names to match the required ruleset contexts.
 - [x] Observe outdated-branch blocking with three successful required checks.
 - [x] Record isolated failing-check blocking on a current branch.
-- [ ] Pass all required CI on the final proposal and complete independent review.
+- [x] Pass all required CI on the restored foundation proposal and complete independent review (see report and final-head PR checks).
 - [ ] Owner accepts Stage 00 and separately authorizes any merge.
 
 This checklist is updated from observed evidence; an expected test failure is a

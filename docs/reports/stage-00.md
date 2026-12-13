@@ -1,7 +1,8 @@
 # Stage 00 — Project Foundation & Qualification
 
 Report date: 2026-12-13 UTC. Overall status: **PARTIAL** — foundation proposal
-prepared; final-revision CI, independent review and owner acceptance are pending.
+verified within the scope below; owner acceptance and the documented broader
+qualification limits remain open. Final head/CI evidence is recorded in PR #2.
 This is not a software release. Stages 01–06 have not started.
 
 ## Identity and initial state
@@ -68,7 +69,7 @@ The branch began at an older known ancestor to test freshness without changing m
 | Initial negative documentation probe | `3e16d5a3966472023592b682f4e27ddc17b615bb` | Required names recognized; banner absence failed documentation; branch BEHIND |
 | Freshness isolated with green CI | `e6172570e3ac912593e5b49b8666e743f7ce3ebf` | All three required checks SUCCESS; GitHub merge state BEHIND |
 | Failing required CI isolated on current base | `971c2dfb9264eb41f2a9fad80e4a8c58e312c0b9` | Documentation FAILURE, other two SUCCESS; merge state BLOCKED |
-| Final restored proposal | PR live head, pending final update | Final CI not yet recorded in this draft |
+| Restored foundation proposal | `bfd4b5fbb1d589702f41cb9d8c2d8c457fffff9d` | All three required checks SUCCESS; GitHub merge state CLEAN; auto-merge absent |
 
 The base SHA in these observations was
 `39d8ed98aa5ba677ffe45716cca0a6f82a93e32e`. The topic branch incorporated main
@@ -81,6 +82,13 @@ Freshness evidence: [documentation](https://github.com/AreXoN-Labs/arexon-ai-fra
 Failure-block evidence: [expected missing-banner failure](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49043484463/job/150855158696),
 [repository validation success](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49043484451/job/150855158742),
 [security success](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49043484569/job/150855159856).
+
+Restored foundation evidence (all **PASS**, completed by 2026-12-13T00:12:13Z):
+[documentation](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49044314660/job/150857872159),
+[repository validation](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49044314666/job/150857872184),
+[security](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49044314658/job/150857872217).
+The reporting follow-up commit is also subject to all required checks; its exact
+head SHA and check URLs are recorded in the PR verification section after push.
 
 **PASS:** observed protected merge states, strict freshness and failing-check gate.
 **NOT_RUN:** merge API rejection, direct-main push, deletion and force-push probes.
@@ -105,22 +113,26 @@ No new runtime dependencies, custom hooks, duplicate CI framework or core module
 were added. Existing CI assertions provide the foundation tests. Local exact
 documentation/security payloads passed; 34 relative file links resolved; the
 banner matched main byte-for-byte; the 27-file staged publication scan and 31
-reachable historical blobs had no pattern findings. `git diff --cached --check`
+pre-commit historical blobs had no pattern findings. The post-commit scan at
+`bfd4b5f` covered 44 reachable blobs with no findings. `git diff --cached --check`
 passed. Evidence commands: extract and execute each existing workflow heredoc
 without alteration, scan `git ls-files` and `git rev-list --objects --all`, and
 resolve relative Markdown file targets. Local helpers/results are retained in
-ignored `.local/stage-00/`; CI links provide public execution evidence. Local YAML CI execution requires PyYAML, which is not installed; no
+ignored `.local/stage-00/`; CI links provide public execution evidence.
+Local YAML CI execution requires PyYAML, which is not installed; no
 host package installation is performed. Remote CI uses its existing pinned
 PyYAML dependency.
 
-Independent review: **PASS** for the staged foundation proposal against the baseline.
+Independent review: **PASS** for the foundation proposal at `bfd4b5f` against the baseline.
 A separate reviewer found no blocking correctness, privacy or CI defects, reran
 the documentation/security payloads and 34 relative links, and independently
 queried effective rules and the BLOCKED negative probe. One P3 status-label
 ambiguity was corrected: the legacy protection audit request ran and returned 404.
-The final publication/reporting delta will also be checked before handoff.
-Final-revision CI: **NOT_RUN** in this draft; PR links are the authoritative live
-head/check source, avoiding a self-referential report commit SHA.
+The reviewer also executed the local command documented in the development guide.
+See [the review record](stage-00-review.md) for scope and resolutions.
+Final publication checks and the report-only closure review are recorded in
+[PR #2](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/2), which carries
+the exact final head/check evidence without a self-referential report commit SHA.
 
 ## Tools, limits and next decision
 
