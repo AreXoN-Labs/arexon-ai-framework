@@ -46,7 +46,9 @@ def measure(argv, env):
         source='Wall time available; native per-child CPU/RSS collector unavailable on this platform'
     return {'elapsed_ns':time.perf_counter_ns()-start,'cpu_user_ns':user,'cpu_system_ns':system,
             'peak_rss_bytes':rss,'returncode':process.returncode,'collector':source,
-            'stdout_bytes':len(stdout),'stderr_bytes':len(stderr)}
+            'stdout_bytes':len(stdout),'stderr_bytes':len(stderr),
+            'filesystem_input_ops':int(usage.ru_inblock) if hasattr(os,'wait4') else None,
+            'filesystem_output_ops':int(usage.ru_oublock) if hasattr(os,'wait4') else None}
 
 
 def main():
