@@ -1,8 +1,9 @@
 {
-  "format_version": "1.0",
+  "format_version": "1.1",
   "package_checkpoint": "BP04_IN_PROGRESS",
   "product_denominator": 87,
   "source_catalog_sha256": "a0acae302e14be6fbc5f18995a7d239b8f0818d843d0ae66958520618292077c",
+  "source_ecc_ledger_sha256": "f03ee5e9cd4b41a6d804f365d8b85255972695b97814f00c46bb173bbc211b2f",
   "excluded_source_ids": {
     "UCF-087": "Approved REMOVE; upstream-exclusive commercial branding distribution is outside the planned product."
   },
@@ -58,6 +59,92 @@
           "count": 0,
           "percent": "0.00"
         }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 78,
+            "percent": "89.66"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "3.45"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 78,
+            "percent": "89.66"
+          },
+          "PARTIAL": {
+            "count": 9,
+            "percent": "10.34"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 78,
+            "percent": "89.66"
+          },
+          "PARTIAL": {
+            "count": 3,
+            "percent": "3.45"
+          },
+          "BLOCKED": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 87,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
       }
     },
     "Foundation": {
@@ -106,6 +193,92 @@
           "percent": "0.00"
         },
         "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 9,
+            "percent": "100.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "BLOCKED": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 9,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
           "count": 0,
           "percent": "0.00"
         }
@@ -160,6 +333,92 @@
           "count": 0,
           "percent": "0.00"
         }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 8,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
       }
     },
     "Alpha": {
@@ -208,6 +467,92 @@
           "percent": "0.00"
         },
         "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 32,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
           "count": 0,
           "percent": "0.00"
         }
@@ -262,6 +607,92 @@
           "count": 0,
           "percent": "0.00"
         }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 24,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
       }
     },
     "RC": {
@@ -310,6 +741,92 @@
           "percent": "0.00"
         },
         "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 2,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
           "count": 0,
           "percent": "0.00"
         }
@@ -364,6 +881,92 @@
           "count": 0,
           "percent": "0.00"
         }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 1,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
       }
     },
     "Future": {
@@ -415,6 +1018,92 @@
           "count": 0,
           "percent": "0.00"
         }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 11,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
       }
     }
   },
@@ -433,7 +1122,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/0/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "14",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-002",
@@ -449,7 +1146,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/1/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-003",
@@ -465,7 +1170,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/2/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "25",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-004",
@@ -481,7 +1194,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/3/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "26",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-005",
@@ -497,7 +1218,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/4/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "2",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-006",
@@ -513,7 +1242,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/5/acceptance_criteria",
       "limitations": "Native tool/provider breadth and integrated acceptance remain unqualified.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "PARTIAL",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "PARTIAL",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "39",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-007",
@@ -529,7 +1266,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/6/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "27",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-008",
@@ -545,7 +1290,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/7/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "6",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-009",
@@ -561,7 +1314,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/8/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "137",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-010",
@@ -577,7 +1338,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/9/acceptance_criteria",
       "limitations": "No native effective-override completeness attestation.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "PARTIAL",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "BLOCKED",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "9",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-011",
@@ -593,7 +1362,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/10/acceptance_criteria",
       "limitations": "No skill activation, agent launch or general SPDX/license clearance.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "PARTIAL",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "PARTIAL",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "748",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-012",
@@ -609,7 +1386,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/11/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "48",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-013",
@@ -625,7 +1410,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/12/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "231",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-014",
@@ -641,7 +1434,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/13/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "770",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-015",
@@ -657,7 +1458,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/14/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "49",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-016",
@@ -673,7 +1482,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/15/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "2",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-017",
@@ -689,7 +1506,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/16/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "48",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-018",
@@ -705,7 +1530,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/17/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "14",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-019",
@@ -721,7 +1554,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/18/acceptance_criteria",
       "limitations": "No native client authority attestation; Windows safe backend unavailable.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "PARTIAL",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "PARTIAL",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "65",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-020",
@@ -737,7 +1578,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/19/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "102",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-021",
@@ -753,7 +1602,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/20/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "117",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-022",
@@ -769,7 +1626,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/21/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "40",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-023",
@@ -785,7 +1650,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/22/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "77",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-024",
@@ -801,7 +1674,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/23/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "10",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-025",
@@ -817,7 +1698,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/24/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "89",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-026",
@@ -833,7 +1722,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/25/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "53",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-027",
@@ -849,7 +1746,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/26/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-028",
@@ -865,7 +1770,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/27/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "12",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-029",
@@ -881,7 +1794,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/28/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-030",
@@ -897,7 +1818,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/29/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "286",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-031",
@@ -913,7 +1842,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/30/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "22",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-032",
@@ -929,7 +1866,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/31/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "48",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-033",
@@ -945,7 +1890,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/32/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "289",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-034",
@@ -961,7 +1914,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/33/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-035",
@@ -977,7 +1938,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/34/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "16",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-036",
@@ -993,7 +1962,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/35/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "1",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-037",
@@ -1009,7 +1986,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/36/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "192",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-038",
@@ -1025,7 +2010,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/37/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "345",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-039",
@@ -1041,7 +2034,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/38/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "20",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-040",
@@ -1057,7 +2058,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/39/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "39",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-041",
@@ -1073,7 +2082,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/40/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-042",
@@ -1089,7 +2106,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/41/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-043",
@@ -1105,7 +2130,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/42/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "102",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-044",
@@ -1121,7 +2154,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/43/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "10",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-045",
@@ -1137,7 +2178,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/44/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "8",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-046",
@@ -1153,7 +2202,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/45/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-047",
@@ -1169,7 +2226,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/46/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-048",
@@ -1185,7 +2250,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/47/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "61",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-049",
@@ -1201,7 +2274,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/48/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-050",
@@ -1217,7 +2298,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/49/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "761",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-051",
@@ -1233,7 +2322,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/50/acceptance_criteria",
       "limitations": "Model delivery/application and native effective precedence not qualified.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "PARTIAL",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "BLOCKED",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "2",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-052",
@@ -1249,7 +2346,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/51/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "1",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-053",
@@ -1265,7 +2370,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/52/acceptance_criteria",
       "limitations": "Windows safe backend and packed/worktree Git qualification remain blocked.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "PARTIAL",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "BLOCKED",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "32",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-054",
@@ -1281,7 +2394,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/53/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "258",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-055",
@@ -1297,7 +2418,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/54/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "12",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-056",
@@ -1313,7 +2442,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/55/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "141",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-057",
@@ -1329,7 +2466,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/56/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "27",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-058",
@@ -1345,7 +2490,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/57/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "93",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-059",
@@ -1361,7 +2514,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/58/acceptance_criteria",
       "limitations": "Descriptor-lifetime fix under review; hosted positive tests blocked; full evidence lifecycle future.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "BLOCKED",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "BLOCKED",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "92",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-060",
@@ -1377,7 +2538,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/59/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "121",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-061",
@@ -1393,7 +2562,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/60/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "154",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-062",
@@ -1409,7 +2586,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/61/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "22",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-063",
@@ -1425,7 +2610,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/62/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "62",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-064",
@@ -1441,7 +2634,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/63/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "14",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-065",
@@ -1457,7 +2658,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/64/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "327",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-066",
@@ -1473,7 +2682,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/65/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "4",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-067",
@@ -1489,7 +2706,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/66/acceptance_criteria",
       "limitations": "No full current-rights evaluator or dependency supply-chain clearance.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "BLOCKED",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "BLOCKED",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "288",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-068",
@@ -1505,7 +2730,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/67/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "70",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-069",
@@ -1521,7 +2754,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/68/acceptance_criteria",
       "limitations": "Windows backend unavailable; SQLite admission decision and full native OS qualification open.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "BLOCKED",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "BLOCKED",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "126",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-070",
@@ -1537,7 +2778,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/69/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "143",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-071",
@@ -1553,7 +2802,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/70/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "99",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-072",
@@ -1569,7 +2826,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/71/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "10",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-073",
@@ -1585,7 +2850,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/72/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "19",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-074",
@@ -1601,7 +2874,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/73/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "26",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-075",
@@ -1617,7 +2898,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/74/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "55",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-076",
@@ -1633,7 +2922,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/75/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "80",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-077",
@@ -1649,7 +2946,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/76/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "27",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-078",
@@ -1665,7 +2970,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/77/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "61",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-079",
@@ -1681,7 +2994,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/78/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "1",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-080",
@@ -1697,7 +3018,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/79/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "22",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-081",
@@ -1713,7 +3042,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/80/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "206",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-082",
@@ -1729,7 +3066,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/81/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "30",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-083",
@@ -1745,7 +3090,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/82/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "230",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-084",
@@ -1761,7 +3114,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/83/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "34",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-085",
@@ -1777,7 +3138,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/84/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "43",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-086",
@@ -1793,7 +3162,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/85/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "168",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     },
     {
       "capability_id": "UCF-088",
@@ -1809,7 +3186,15 @@
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/87/acceptance_criteria",
       "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
       "acceptance_evidence": "",
-      "independent_review_evidence": ""
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "372",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
     }
   ]
 }

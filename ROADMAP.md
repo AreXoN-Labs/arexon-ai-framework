@@ -162,3 +162,5 @@ Do not delay independent local-core work or weaken native release admission.
 Product progress: [87-capability register](docs/reports/capability-progress.md), with separate implementation and functional qualification status. BP04 SQLite compatibility and integrity review remain open; no qualification promotion.
 
 The descriptor-lifetime correction now has46applicable local BP04 regression cases; hosted positive product qualification remains BLOCKED. [SQ-COMPAT-01](docs/development/sqlite-compatibility.md) proposes exact-build compatibility qualification, subject to owner approval; the production floor is unchanged.
+
+SQ-COMPAT-01 research/mechanisms/tests are owner-authorized. [Exact-build research](docs/research/sqlite-qualification/README.md) remains NOT_ADMITTED and production minimum3.51.3 is unchanged. BP05 and merge remain stopped; native SQLite and safe Windows filesystem qualification are separate gates. The87-ID register now carries implementation, functional, platform and ECC axes.

@@ -56,6 +56,71 @@ retained. Percentages use each phase denominator and independent rounding.
 | Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Future | 11 | 11 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 
+## Platform qualification (separate axis)
+
+Each platform status covers only the bounded source/package observations
+listed per original ID. No full capability or platform support is claimed.
+Native SQLite experiments do not qualify the Windows safe file backend.
+macOS BP04 PARTIAL includes local3.54 observations; hosted3.50 remains blocked.
+
+### linux
+
+| Phase | Total | NOT_RUN | PARTIAL | BLOCKED | FAIL | PASS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Overall | 87 | 78 (89.66%) | 6 (6.90%) | 3 (3.45%) | 0 (0.00%) | 0 (0.00%) |
+| Foundation | 9 | 0 (0.00%) | 6 (66.67%) | 3 (33.33%) | 0 (0.00%) | 0 (0.00%) |
+| MVP | 8 | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 32 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Beta | 24 | 24 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| RC | 2 | 2 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Future | 11 | 11 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+
+### macos
+
+| Phase | Total | NOT_RUN | PARTIAL | BLOCKED | FAIL | PASS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Overall | 87 | 78 (89.66%) | 9 (10.34%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Foundation | 9 | 0 (0.00%) | 9 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| MVP | 8 | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 32 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Beta | 24 | 24 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| RC | 2 | 2 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Future | 11 | 11 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+
+### windows
+
+| Phase | Total | NOT_RUN | PARTIAL | BLOCKED | FAIL | PASS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Overall | 87 | 78 (89.66%) | 3 (3.45%) | 6 (6.90%) | 0 (0.00%) | 0 (0.00%) |
+| Foundation | 9 | 0 (0.00%) | 3 (33.33%) | 6 (66.67%) | 0 (0.00%) | 0 (0.00%) |
+| MVP | 8 | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 32 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Beta | 24 | 24 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| RC | 2 | 2 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Future | 11 | 11 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+
+## ECC parity (separate axis)
+
+The1644-entry [ECC ledger](ecc-parity-progress.csv) is the source of each
+capability association count and parity status. Many-to-many source counts
+are not additional product features and must not be summed as unique rows.
+All87 capability associations currently remain NOT_RUN for parity; zero
+qualified routes or accepted exclusions. The Stable1.0 gate is BLOCKED.
+
+| Phase | Total | NOT_RUN | PARTIAL | BLOCKED | FAIL |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Overall | 87 | 87 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Foundation | 9 | 9 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| MVP | 8 | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 32 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Beta | 24 | 24 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| RC | 2 | 2 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Future | 11 | 11 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+
 ## Update and evidence rules
 
 Update all87 rows after every implementation package, preserving original

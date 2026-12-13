@@ -8,10 +8,12 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Fixed
 
+- BP04 journal-switch races: hold one actual snapshot through validation/use, check DELETE under the create writer lock before DDL, pin backup/restore validation and reject owned journal-policy changes.
 - C06 raw database descriptor lifetime: stat-only live checks, complete managed connection/cursor cleanup, and guarded backup hashing/intake. Local installed47-case suite has46PASS+1Windows N/A; native/platform qualification remains PARTIAL.
 
 ### Added
 
+- Owner-authorized SQ-COMPAT-01 exact-build native-helper research, public below-floor denial checks and separate platform/ECC axes for all87capabilities. Production SQLite minimum remains3.51.3; no older build is admitted.
 - Exact87-capability progress register with original IDs, per-phase counts/percentages and a separate functional qualification axis; mandatory update after every package.
 - Three-OS SQLite primitive research and SQ-COMPAT-01 decision proposal; no admission-floor amendment, system-library replacement or new runtime dependency.
 

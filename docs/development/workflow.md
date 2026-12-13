@@ -98,3 +98,10 @@ percentages and derived documents. An independent review must assess semantic
 status/evidence changes; structural validation does not certify implementation.
 Report counts and percentages for all six statuses overall and for Foundation,
 MVP, Alpha, Beta, RC, Stable and Future in every package report.
+
+Maintain four distinct axes in the same87-ID register: implementation, functional
+qualification, per-platform qualification and ECC parity. Derive ECC associations
+from the existing1644-entry ledger without treating many-to-many links as product
+features. Native SQLite helper experiments do not qualify public product flows or
+the Windows safe filesystem backend. Preserve exact evidence scope and required
+skips independently from green job outcomes.
