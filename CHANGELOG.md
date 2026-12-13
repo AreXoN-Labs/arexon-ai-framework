@@ -8,6 +8,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- ECC v2.2.3 research audit pinned to `c05b2d6614f62f6db0047669aa4eefb223d478f9`: complete tracked-file accounting, component/functional ledgers, architecture/security/license/verification analysis and explicit completeness limits.
+- Original reproducible audit metadata tools; no ECC implementation code imported.
+- Stage 00 acceptance/merge addendum and owner declaration of the project banner's ChatGPT origin, distinguished from independent technical verification.
+
 - Modular agent instructions and engineering, workflow, evidence and continuity standards.
 - Stage 00 repository audit, GitHub qualification report and acceptance checkpoint.
 - Stages 01–06 research/design plan with complete feature-ledger requirements and KEEP/IMPROVE/REPLACE/REMOVE/ADD decisions.

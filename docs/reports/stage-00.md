@@ -1,5 +1,10 @@
 # Stage 00 — Project Foundation & Qualification
 
+Historical snapshot: the owner later accepted this proposal and PR #2 was merged.
+See the [acceptance addendum](stage-00-acceptance.md) for closure and the remaining
+PARTIAL/NOT_RUN limits; earlier pending-gate text below is preserved as history.
+
+
 Report date: 2026-12-13 UTC. Overall status: **PARTIAL** — foundation proposal
 verified within the scope below; owner acceptance and the documented broader
 qualification limits remain open. Final head/CI evidence is recorded in PR #2.

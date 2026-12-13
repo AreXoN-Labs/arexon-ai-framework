@@ -1,0 +1,35 @@
+{
+  "scope": "Six deterministic inventory/dependency artifacts reproduced byte-for-byte from unchanged pinned source; LF CSV and single-line import metadata",
+  "results": [
+    {
+      "artifact": "file-inventory.csv",
+      "sha256": "d6e960ed39e67435e33e6a98e3b0f4e4ea8e9bef72fafbc4d3beef509b8be7a5",
+      "status": "PASS"
+    },
+    {
+      "artifact": "component-inventory.csv",
+      "sha256": "13a526814ac4fdf138f0abf76f603066b666ea852fbb3f3cb0d19780c81b2cc8",
+      "status": "PASS"
+    },
+    {
+      "artifact": "functional-matrix.csv",
+      "sha256": "f342112dead050c782c6f069cbe7221d11520272a484bc57efabd509f44371ff",
+      "status": "PASS"
+    },
+    {
+      "artifact": "inventory-summary.json",
+      "sha256": "6600adfb742d409324e9eda8c5d37d8dea860e487e176dcad6a580eb292d0f8a",
+      "status": "PASS"
+    },
+    {
+      "artifact": "dependency-register.csv",
+      "sha256": "1652e00447d25940d8dab3929c2378b4a10b822a7e7f77e4d1b737a312c0e71a",
+      "status": "PASS"
+    },
+    {
+      "artifact": "component-license-declarations.csv",
+      "sha256": "abdd781b88d5bee89d1a7627cf0d9f2b871d444bc0c46659775c2a74a09b216e",
+      "status": "PASS"
+    }
+  ]
+}

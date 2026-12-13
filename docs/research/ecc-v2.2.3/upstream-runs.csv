@@ -1,0 +1,11 @@
+conclusion,event,head_sha,html_url,id,name,status
+success,workflow_run,c05b2d6614f62f6db0047669aa4eefb223d478f9,https://github.com/affaan-m/ECC/actions/runs/36953640521,36953640521,Release Announce,completed
+skipped,workflow_run,c05b2d6614f62f6db0047669aa4eefb223d478f9,https://github.com/affaan-m/ECC/actions/runs/36953116588,36953116588,Release Announce,completed
+cancelled,schedule,c05b2d6614f62f6db0047669aa4eefb223d478f9,https://github.com/affaan-m/ECC/actions/runs/36949253421,36949253421,Supply-Chain Watch,completed
+skipped,workflow_run,c05b2d6614f62f6db0047669aa4eefb223d478f9,https://github.com/affaan-m/ECC/actions/runs/36938454535,36938454535,Release Announce,completed
+failure,release,c05b2d6614f62f6db0047669aa4eefb223d478f9,https://github.com/affaan-m/ECC/actions/runs/36938398892,36938398892,SLSA generic generator,completed
+success,dynamic,c05b2d6614f62f6db0047669aa4eefb223d478f9,https://github.com/affaan-m/ECC/actions/runs/36937516951,36937516951,"npm_and_yarn in / for @opencode-ai/plugin, @types/node, eslint, globals - Update #1603923800",completed
+success,push,c05b2d6614f62f6db0047669aa4eefb223d478f9,https://github.com/affaan-m/ECC/actions/runs/36937496267,36937496267,CI,completed
+success,push,c05b2d6614f62f6db0047669aa4eefb223d478f9,https://github.com/affaan-m/ECC/actions/runs/36937496259,36937496259,Release,completed
+success,push,c05b2d6614f62f6db0047669aa4eefb223d478f9,https://github.com/affaan-m/ECC/actions/runs/36937466906,36937466906,CI,completed
+success,dynamic,c05b2d6614f62f6db0047669aa4eefb223d478f9,https://github.com/affaan-m/ECC/actions/runs/36937466950,36937466950,Push on main,completed

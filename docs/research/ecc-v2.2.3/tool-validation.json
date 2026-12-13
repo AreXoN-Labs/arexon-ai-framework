@@ -1,0 +1,42 @@
+{
+  "observed_utc": "2026-12-13T00:54:08.819567+00:00",
+  "checks": [
+    {
+      "case": "unstaged mutation rejected: reproduce_inventory.py",
+      "status": "PASS",
+      "exit_code": 1,
+      "scope": "Disposable local public-source clone; original source unchanged; no output written"
+    },
+    {
+      "case": "unstaged mutation rejected: reproduce_dependencies.py",
+      "status": "PASS",
+      "exit_code": 1,
+      "scope": "Disposable local public-source clone; original source unchanged; no output written"
+    },
+    {
+      "case": "staged mutation rejected: reproduce_inventory.py",
+      "status": "PASS",
+      "exit_code": 1,
+      "scope": "Disposable local public-source clone; original source unchanged; no output written"
+    },
+    {
+      "case": "staged mutation rejected: reproduce_dependencies.py",
+      "status": "PASS",
+      "exit_code": 1,
+      "scope": "Disposable local public-source clone; original source unchanged; no output written"
+    },
+    {
+      "case": "wrong HEAD rejected: reproduce_inventory.py",
+      "status": "PASS",
+      "exit_code": 1,
+      "scope": "Guard before source indexing/output"
+    },
+    {
+      "case": "wrong HEAD rejected: reproduce_dependencies.py",
+      "status": "PASS",
+      "exit_code": 1,
+      "scope": "Guard before source indexing/output"
+    }
+  ],
+  "source_clean": true
+}

@@ -16,8 +16,8 @@ areas remain below as an unimplemented backlog, rather than approved modules.
 
 | Stage | Name | State | Acceptance outcome |
 | --- | --- | --- | --- |
-| 00 | Project Foundation & Qualification | PARTIAL — proposed in PR #2, awaiting owner acceptance | Audited repository, governance, safe GitHub qualification and independent review |
-| 01 | Comprehensive ECC Audit | NOT_RUN | Complete pinned feature/license/evidence ledger |
+| 00 | Project Foundation & Qualification | Accepted / merged PR #2 — broader qualification remains PARTIAL | Audited repository, governance, safe GitHub qualification and independent review |
+| 01 | Comprehensive ECC Audit | PARTIAL — pinned static audit prepared for owner review | Complete pinned feature/license/evidence ledger |
 | 02 | Competitive AI Framework Research | NOT_RUN | Reviewed alternatives with source and license evidence |
 | 03 | Functional Comparison Matrix | NOT_RUN | KEEP/IMPROVE/REPLACE/REMOVE/ADD decisions and benchmark protocol |
 | 04 | Architecture Design | NOT_RUN | Independently reviewed architecture approved by the owner |
@@ -27,7 +27,7 @@ areas remain below as an unimplemented backlog, rather than approved modules.
 See the [Stage 00 report](docs/reports/stage-00.md),
 [checkpoint](docs/reports/stage-00-checkpoint.md) and
 [detailed Stages 01–06 plan](docs/planning/stages-01-06.md).
-Stage 01 starts only after Stage 00 acceptance and a subsequent instruction.
+Stage 01 was explicitly authorized after Stage 00 acceptance. Its [audit baseline](docs/research/ecc-v2.2.3/README.md) is pinned to ECC v2.2.3; Stage 02 awaits owner review and a subsequent instruction.
 Core modules require completed audits, approved architecture and specification.
 
 ## Stage 00 acceptance checklist
@@ -39,7 +39,7 @@ Core modules require completed audits, approved architecture and specification.
 - [x] Observe outdated-branch blocking with three successful required checks.
 - [x] Record isolated failing-check blocking on a current branch.
 - [x] Pass all required CI on the restored foundation proposal and complete independent review (see report and final-head PR checks).
-- [ ] Owner accepts Stage 00 and separately authorizes any merge.
+- [x] Owner accepted revision `0dab33c` and authorized merge; [closure evidence](docs/reports/stage-00-acceptance.md) records the merge and post-merge CI.
 
 This checklist is updated from observed evidence; an expected test failure is a
 qualification probe, not an accepted final defect. No merge is performed as a test.
