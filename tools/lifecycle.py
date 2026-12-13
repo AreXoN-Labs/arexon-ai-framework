@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Trusted external BP01 installer. Requires a reviewed checkout and -I -S.
+
+This never invokes a resolver, package script, shell or global installer. Its caller
+admits the interpreter/loader and grants this exact new target; receipts are data.
+"""
+import sys
+sys.dont_write_bytecode = True
+import argparse
+import base64
+import csv
+import email.parser
+import hashlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import stat
+import zipfile
+
+REPO = Path(__file__).resolve().parents[1]
+VERSION = '0.1.0a1'
+DIST = 'arexon_ai_framework-0.1.0a1.dist-info'
+APP_FILES = {'arexon_bootstrap.py','arexon/__init__.py','arexon/cli/__init__.py',
+             'arexon/installation/__init__.py','arexon/contracts/__init__.py',
+             'arexon/contracts/output-v2.schema.json'}
+META_FILES = {DIST+'/'+n for n in ('METADATA','WHEEL','RECORD','top_level.txt','licenses/LICENSE')}
+EXPECTED_FILES = APP_FILES | META_FILES
+
+
+def load_bootstrap():
+    spec = importlib.util.spec_from_file_location('admitted_bootstrap', REPO/'src/arexon_bootstrap.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def output(value):
+    print(json.dumps(value,ensure_ascii=True,sort_keys=True,separators=(',',':')))
+
+
+def read_wheel(path, expected_digest):
+    if path.is_symlink() or not path.is_file() or path.stat().st_size>8388608:
+        raise ValueError('Non-regular or oversized artifact')
+    with path.open('rb') as stream:raw = stream.read(8388609)
+    if len(raw)>8388608 or 'sha256:'+hashlib.sha256(raw).hexdigest()!=expected_digest:
+        raise ValueError('Artifact identity mismatch')
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        infos=archive.infolist();names=[i.filename for i in infos]
+        if len(set(names))!=len(names) or set(names)!=EXPECTED_FILES:
+            raise ValueError('Unexpected wheel payload')
+        if any(i.file_size>1048576 or i.compress_size>8388608 or stat.S_ISLNK(i.external_attr>>16) for i in infos):
+            raise ValueError('Unsupported wheel member')
+        data={name:archive.read(name) for name in names}
+    meta=email.parser.BytesParser().parsebytes(data[DIST+'/METADATA'])
+    if (meta['Name']!='arexon-ai-framework' or meta['Version']!=VERSION or meta.get_all('Requires-Dist')
+            or meta['License-Expression']!='MIT' or data[DIST+'/licenses/LICENSE']!=(REPO/'LICENSE').read_bytes()):
+        raise ValueError('Unexpected package metadata')
+    if b'Root-Is-Purelib: true' not in data[DIST+'/WHEEL'] or b'Tag: py3-none-any' not in data[DIST+'/WHEEL']:
+        raise ValueError('Unsupported wheel layout')
+    records=list(csv.reader(io.StringIO(data[DIST+'/RECORD'].decode('utf-8'))))
+    if len(records)!=len(names) or {r[0] for r in records}!=set(names):
+        raise ValueError('Incomplete wheel RECORD')
+    for name, digest, size in records:
+        if name==DIST+'/RECORD':
+            if digest or size:raise ValueError('Invalid self RECORD')
+        elif digest!='sha256='+base64.urlsafe_b64encode(hashlib.sha256(data[name]).digest()).rstrip(b'=').decode() or size!=str(len(data[name])):
+            raise ValueError('Wheel RECORD mismatch')
+    return data
+
+
+def new_target(value):
+    path=Path(value).absolute()
+    if path.exists() or path.is_symlink() or not path.parent.is_dir():
+        raise ValueError('Target must be absent under an existing owned parent')
+    # Reject redirected ancestors; never resolve and then silently widen the target.
+    bootstrap=load_bootstrap()
+    for parent in [path.parent,*path.parent.parents]:
+        if bootstrap.is_link(parent):raise ValueError('Linked target ancestor')
+    return path
+
+
+def install(wheel, target, expected):
+    bootstrap=load_bootstrap()
+    runtime=bootstrap.fingerprint()
+    data=read_wheel(wheel,expected)
+    target=new_target(target)
+    # mkdir is exclusive. No overwrite of an existing destination, including races.
+    target.mkdir(mode=0o700)
+    try:
+        for relative,raw in data.items():
+            dest=target/relative;dest.parent.mkdir(parents=True,exist_ok=True)
+            with dest.open('xb') as stream:stream.write(raw)
+        payload={n:bootstrap.file_hash(target/n) for n in sorted(data)}
+        admission={'format_version':'1.0','runtime':runtime,'payload':payload,'wheel_digest':expected}
+        with (target/'.arexon-admission.json').open('x') as stream:json.dump(admission,stream,sort_keys=True,separators=(',',':'))
+        # Load only the already verified original record constructor, never an installer plugin.
+        spec=importlib.util.spec_from_file_location('admitted_contracts',REPO/'src/arexon/contracts/__init__.py')
+        contracts=importlib.util.module_from_spec(spec);spec.loader.exec_module(contracts)
+        receipt=contracts.header('InstallReceipt','rcp-')
+        receipt.update(application_version=VERSION,artifact_digest=expected,runtime_version=runtime['python_version'],
+                       runtime_artifact_digest=runtime['executable_digest'],bootstrap_digest=payload['arexon_bootstrap.py'],
+                       file_changes=[dict(relative_path=n,before_digest=None,after_digest=payload[n],ownership='OWNED_UNCHANGED',action='CREATE') for n in sorted(payload)],
+                       lifecycle_state='APPLIED',rights_status='PASS',qualified_entrypoint=[str(Path(sys.executable).absolute()),'-I','-S',str(target/'arexon_bootstrap.py')])
+        with (target/'.arexon-receipt.json').open('xb') as stream:stream.write(contracts.canonical(receipt))
+        return receipt
+    except BaseException:
+        # No recursive cleanup: retain the new owned tree and a bounded failure marker.
+        try:
+            with (target/'.arexon-failed-install.json').open('x') as stream:
+                json.dump({'operation':'install','state':'INCOMPLETE','automatic_cleanup':False},stream)
+        except OSError:
+            pass  # A full/unwritable volume can prevent even the marker; stdout reports failure.
+        raise
+
+
+def validate_uninstall_plan(root, receipt, admission):
+    """Narrow C09 plan validation, before any unlink; not a general record validator."""
+    import datetime
+    import re
+    required={'record_type','schema_version','record_id','project_id','revision','created_at',
+              'application_version','artifact_digest','runtime_version','runtime_artifact_digest',
+              'bootstrap_digest','file_changes','lifecycle_state','rights_status','qualified_entrypoint'}
+    if type(receipt) is not dict or set(receipt)!=required:
+        raise ValueError('Unknown receipt shape')
+    if (receipt['record_type']!='InstallReceipt' or receipt['schema_version']!='1.0' or receipt['application_version']!=VERSION
+            or receipt['project_id'] is not None or type(receipt['revision']) is not int or receipt['revision']!=1
+            or receipt['lifecycle_state']!='APPLIED' or receipt['rights_status']!='PASS'
+            or type(receipt['record_id']) is not str or not re.fullmatch('rcp-[0-9a-f]{32}',receipt['record_id'])):
+        raise ValueError('Unknown receipt scope')
+    if type(receipt['created_at']) is not str or not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z',receipt['created_at']):
+        raise ValueError('Invalid receipt time')
+    datetime.datetime.strptime(receipt['created_at'],'%Y-%m-%dT%H:%M:%S.%fZ')
+    def hash_value(value):
+        return type(value) is str and re.fullmatch('sha256:[0-9a-f]{64}',value) is not None
+    if any(not hash_value(receipt[k]) for k in ('artifact_digest','runtime_artifact_digest','bootstrap_digest')):
+        raise ValueError('Invalid receipt digest')
+    if type(receipt['runtime_version']) is not str or not re.fullmatch(r'3\.(12|13|14)\.[0-9]+',receipt['runtime_version']):
+        raise ValueError('Unknown receipt runtime')
+    entry=receipt['qualified_entrypoint']
+    if (type(entry) is not list or len(entry)!=4 or any(type(x) is not str for x in entry)
+            or entry[1:3]!=['-I','-S'] or entry[3]!=str(root/'arexon_bootstrap.py') or not Path(entry[0]).is_absolute()):
+        raise ValueError('Invalid receipt entrypoint')
+    if (type(admission) is not dict or set(admission)!={'format_version','runtime','payload','wheel_digest'}
+            or admission['format_version']!='1.0' or admission['wheel_digest']!=receipt['artifact_digest']):
+        raise ValueError('Invalid admission')
+    payload=admission['payload'];runtime=admission['runtime']
+    if (type(payload) is not dict or set(payload)!=EXPECTED_FILES or any(not hash_value(v) for v in payload.values())
+            or type(runtime) is not dict or runtime.get('executable_digest')!=receipt['runtime_artifact_digest']
+            or runtime.get('python_version')!=receipt['runtime_version'] or payload['arexon_bootstrap.py']!=receipt['bootstrap_digest']):
+        raise ValueError('Receipt/admission disagreement')
+    changes=receipt['file_changes']
+    if type(changes) is not list or len(changes)!=len(EXPECTED_FILES):
+        raise ValueError('Invalid change plan')
+    seen=set()
+    for change in changes:
+        if type(change) is not dict or set(change)!={'relative_path','before_digest','after_digest','ownership','action'}:
+            raise ValueError('Invalid change shape')
+        name=change['relative_path']
+        if (type(name) is not str or name not in EXPECTED_FILES or name in seen or change['before_digest'] is not None
+                or change['after_digest']!=payload[name] or change['ownership']!='OWNED_UNCHANGED' or change['action']!='CREATE'):
+            raise ValueError('Invalid change scope')
+        seen.add(name)
+    if seen!=EXPECTED_FILES:raise ValueError('Incomplete change plan')
+    return changes
+
+
+def uninstall(target):
+    bootstrap=load_bootstrap();root=Path(target).absolute()
+    for path in [root,*root.parents]:
+        if bootstrap.is_link(path):raise ValueError('Linked uninstall target')
+    for name in ('.arexon-receipt.json','.arexon-admission.json'):
+        if bootstrap.is_link(root/name):raise ValueError('Linked control file')
+    receipt=bootstrap.read_control(root/'.arexon-receipt.json')
+    admission=bootstrap.read_control(root/'.arexon-admission.json')
+    changes=validate_uninstall_plan(root,receipt,admission)
+    retained=[];removed=[]
+    # Validate scope/paths in the whole plan before removing any file.
+    for c in changes:
+        relative=c['relative_path']
+        if not bootstrap.safe_relative(relative):raise ValueError('Unowned receipt path')
+        for ancestor in (root/relative).parents:
+            if ancestor==root:break
+            if ancestor.exists() and bootstrap.is_link(ancestor):raise ValueError('Linked payload ancestor')
+    for c in changes:
+        path=root/c['relative_path']
+        if not path.exists() and not path.is_symlink():continue
+        if bootstrap.is_link(path) or not path.is_file() or bootstrap.file_hash(path)!=c['after_digest']:
+            retained.append(c['relative_path']);continue
+        path.unlink();removed.append(c['relative_path'])
+    # Keep control files while drift/unrelated files remain; safe repeat can finish.
+    controls={'.arexon-admission.json','.arexon-receipt.json'}
+    owned_dirs={parent.as_posix() for name in EXPECTED_FILES for parent in Path(name).parents if parent!=Path('.')}
+    actual={x.relative_to(root).as_posix() for x in root.rglob('*')}
+    extra=actual-controls-owned_dirs
+    if not retained and not extra:
+        for name in controls:
+            path=root/name
+            if bootstrap.is_link(path):raise ValueError('Linked control file')
+            path.unlink()
+        for name in sorted(owned_dirs,key=lambda x:len(Path(x).parts),reverse=True):
+            directory=root/name
+            if directory.is_dir():directory.rmdir()
+        root.rmdir()
+        state='REMOVED'
+    else:state='INCOMPLETE'
+    return {'operation':'uninstall','state':state,'removed_count':len(removed),'retained_count':len(retained),'unrelated_or_remaining_count':len(extra)}
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise ValueError('Invalid lifecycle arguments')
+
+
+def main():
+    parser=Parser(description='BP01 owned wheel lifecycle; requires trusted -I -S startup')
+    sub=parser.add_subparsers(dest='operation',required=True)
+    ins=sub.add_parser('install');ins.add_argument('--wheel',type=Path,required=True);ins.add_argument('--target',required=True);ins.add_argument('--sha256',required=True)
+    rem=sub.add_parser('uninstall');rem.add_argument('--target',required=True)
+    try:
+        if not (sys.flags.isolated and sys.flags.no_site):raise ValueError('Isolated startup required')
+        args=parser.parse_args()
+        value=install(args.wheel,args.target,args.sha256) if args.operation=='install' else uninstall(args.target)
+        output(value)
+        return 6 if value.get('state')=='INCOMPLETE' else 0
+    except (ValueError,OSError,KeyError,TypeError,zipfile.BadZipFile,csv.Error,UnicodeError,RecursionError):
+        output({'outcome':'DENIED','exit_code':3,'message':'Lifecycle scope, artifact or ownership validation failed; no global action was requested.'})
+        return 3
+    except KeyboardInterrupt:
+        output({'outcome':'CANCELLED','exit_code':130,'message':'Installation may be incomplete; preserve the owned target for inspection.'})
+        return 130
+    except Exception:
+        output({'outcome':'FAILED','exit_code':7,'message':'Lifecycle operation failed; preserve the owned target for inspection.'})
+        return 7
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

@@ -1,0 +1,170 @@
+{
+  "status": "PASS",
+  "scope": "BP01 actual applicable product cases only; no full framework/client/security certification",
+  "package_source_fingerprint_sha256": "0bf4e14ddd5d886f679164d53c94062d81ac52791831ae2c7432a2d99e773248",
+  "package_version": "0.1.0a1",
+  "python": "3.14.11",
+  "implementation": "cpython",
+  "os": "Darwin",
+  "os_release": "27.0.0",
+  "architecture": "arm64",
+  "wheel_name": "arexon_ai_framework-0.1.0a1-py3-none-any.whl",
+  "wheel_sha256": "sha256:7cfe5e4e65e86e71150e02ba26c3970aa75113949d955f3388beb2c478aa2f5f",
+  "wheel_bytes": 18260,
+  "installed_logical_bytes": 60069,
+  "runtime_dependencies": 0,
+  "build_backend": "setuptools84.2.1 (build-only; vendors separately licensed)",
+  "runtime_binary_sha256": "sha256:1380704d334238233327dd5f285ec47ae5a32ff54fba25a5648ca687c506cbea",
+  "runtime_code_inventory_sha256": "sha256:c0b16c76f5097826ca789720a6b894bd5810a2804b2527d3521e4851b030012f",
+  "runtime_code_file_count": 2675,
+  "tests": {
+    "tests": 29,
+    "passed": 29,
+    "failures": 0,
+    "errors": 0,
+    "not_applicable": [],
+    "skipped": [],
+    "status": "PASS",
+    "python": "3.14.11",
+    "source": "Actual wheel lifecycle and installed CLI subprocesses; original specification oracle used only to assert output shape"
+  },
+  "installation": "PASS",
+  "uninstallation": "PASS",
+  "runtime_observation": {
+    "check_status": "PASS",
+    "created_at": "2026-12-13T13:12:02.876376Z",
+    "data_digest": "sha256:410faa22a3de4620fa9241d32b906b5cdf36dcb72f70566dc5eda228d84d2782",
+    "diagnostics": [],
+    "exit_code": 0,
+    "next_cursor": null,
+    "operation": "doctor.runtime",
+    "outcome": "OK",
+    "page": null,
+    "project_id": null,
+    "record_id": "op-d3d5fd0cab484921bfca9f33b59ccf8d",
+    "record_refs": [
+      "aud-e4a9fb5baf13485fa92b7b1e1f00bd08"
+    ],
+    "record_type": "OperationEnvelope",
+    "records": [
+      {
+        "actor": {
+          "actor_id": "arexon:bp01-runtime",
+          "assurance": "SELF_DECLARED",
+          "evidence_ids": [],
+          "role": "OBSERVER"
+        },
+        "created_at": "2026-12-13T13:12:02.876786Z",
+        "event": "OBSERVED",
+        "operation_id": "op-d3d5fd0cab484921bfca9f33b59ccf8d",
+        "payload_digest": "sha256:e967dd8f14ff02c48ea61450633cf5c8958b40da03e04503036aaeb99b7bf14f",
+        "previous_event_id": null,
+        "project_id": null,
+        "record_id": "aud-e4a9fb5baf13485fa92b7b1e1f00bd08",
+        "record_type": "AuditEvent",
+        "redaction": "METADATA_ONLY",
+        "revision": 1,
+        "schema_version": "1.0",
+        "subject_ids": []
+      }
+    ],
+    "revision": 1,
+    "runtime_observation": {
+      "application_version": "0.1.0a1",
+      "architecture": "arm64",
+      "bytecode_writes": false,
+      "implementation": "cpython",
+      "isolated": true,
+      "native_clients": "NOT_RUN",
+      "no_site": true,
+      "observation_scope": "CURRENT_PROCESS_RUNTIME_ONLY",
+      "os": "Darwin",
+      "project_state": "NOT_RUN",
+      "python_version": "3.14.11",
+      "third_party_runtime_dependencies": 0,
+      "token_usage": null
+    },
+    "schema_version": "2.0",
+    "scope": "BP01 runtime and owned installation only; project/native features are unqualified"
+  },
+  "measurements": [
+    {
+      "elapsed_ns": 258223833,
+      "cpu_user_ns": 172277000,
+      "cpu_system_ns": 81555000,
+      "peak_rss_bytes": 23085056,
+      "returncode": 0,
+      "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+      "stdout_bytes": 1437,
+      "stderr_bytes": 0
+    },
+    {
+      "elapsed_ns": 262375542,
+      "cpu_user_ns": 174681000,
+      "cpu_system_ns": 81144000,
+      "peak_rss_bytes": 22921216,
+      "returncode": 0,
+      "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+      "stdout_bytes": 1437,
+      "stderr_bytes": 0
+    },
+    {
+      "elapsed_ns": 254131791,
+      "cpu_user_ns": 169518000,
+      "cpu_system_ns": 77952000,
+      "peak_rss_bytes": 22822912,
+      "returncode": 0,
+      "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+      "stdout_bytes": 1437,
+      "stderr_bytes": 0
+    },
+    {
+      "elapsed_ns": 252867333,
+      "cpu_user_ns": 169182000,
+      "cpu_system_ns": 80160000,
+      "peak_rss_bytes": 23019520,
+      "returncode": 0,
+      "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+      "stdout_bytes": 1437,
+      "stderr_bytes": 0
+    },
+    {
+      "elapsed_ns": 256257041,
+      "cpu_user_ns": 169222999,
+      "cpu_system_ns": 79321000,
+      "peak_rss_bytes": 22855680,
+      "returncode": 0,
+      "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+      "stdout_bytes": 1437,
+      "stderr_bytes": 0
+    },
+    {
+      "elapsed_ns": 259978583,
+      "cpu_user_ns": 170049000,
+      "cpu_system_ns": 80644000,
+      "peak_rss_bytes": 22855680,
+      "returncode": 0,
+      "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+      "stdout_bytes": 1437,
+      "stderr_bytes": 0
+    },
+    {
+      "elapsed_ns": 270640625,
+      "cpu_user_ns": 177453000,
+      "cpu_system_ns": 85072000,
+      "peak_rss_bytes": 23019520,
+      "returncode": 0,
+      "collector": "wait4: fresh single child; CPU seconds converted to ns; RSS Darwin bytes/Linux KiB converted to bytes",
+      "stdout_bytes": 1437,
+      "stderr_bytes": 0
+    }
+  ],
+  "median_startup_ns": 258223833,
+  "measurement_scope": "Fresh CLI process each attempt including interpreter/bootstrap/full admitted code inventory; filesystem cache uncontrolled after tests; POSIX reap polling adds up to 5ms scheduler observation delay",
+  "disk_read_bytes": null,
+  "disk_write_bytes": null,
+  "disk_counter_reason": "No portable native byte-I/O collector; audited runtime test forbids app writes, SQLite, network and child processes",
+  "token_usage": null,
+  "token_reason": "No model/provider invoked; no token-saving claim",
+  "future_project_native_integration": "NOT_RUN"
+}

@@ -1,0 +1,44 @@
+name: bp01-product
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  product:
+    name: bp01 / ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        # Four unavailable vendor-artifact cells remain BLOCKED in the full
+        # nine-cell register docs/reports/bp01-platforms.csv; no older fallback.
+        include:
+          - {os: macos-latest, python: '3.14.11'}
+          - {os: windows-latest, python: '3.14.11'}
+          - {os: ubuntu-latest, python: '3.12.16'}
+          - {os: ubuntu-latest, python: '3.13.18'}
+          - {os: ubuntu-latest, python: '3.14.11'}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+          check-latest: false
+      - name: Verify actual interpreter, build and test installed BP01
+        shell: bash
+        run: python -I -S tools/ci.py --work-dir .local/bp01-ci
+      - name: Upload original product and sanitized results
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: bp01-${{ matrix.os }}-${{ matrix.python }}
+          path: .local/bp01-ci/artifacts/
+          if-no-files-found: error
+          retention-days: 30

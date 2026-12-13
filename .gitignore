@@ -8,3 +8,8 @@ __pycache__/
 *.py[cod]
 .venv/
 .DS_Store
+
+# Local package build outputs
+build/
+dist/
+*.egg-info/

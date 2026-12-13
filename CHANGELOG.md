@@ -8,6 +8,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- BP01 actual 0.1.0a1 pure-Python wheel, runtime-only CLI, isolated no-site bootstrap and scoped emitted runtime observations; no third-party Python runtime dependency.
+- Owned install/uninstall tooling, exact payload/runtime/code-cache inventory, negative/contract/lifecycle tests, resource measurements and nine-cell OS/Python product CI.
+- BP01 installation/usage/technical boundaries and explicit OperationEnvelope 2.0 refinement; accepted 1.0 schemas and all 24 record kinds/C01–C09 remain unchanged.
+- Stage 05 owner acceptance/unchanged PR #7 merge and three passing post-merge checks; no qualification upgrade or BP02 work.
+
 - Stage 05 technical specification: 24 closed record schemas, 22 typed port/effect contracts, nine-table SQLite proposal, 13 CLI groups, four efficiency profiles and eight bounded implementation packages with exact 9 Foundation / 8 MVP accounting.
 - Original strict-JSON/schema and synthetic SQL verification, planned 19-suite product test/benchmark protocol, precise startup/security/recovery/rights boundaries and partial implementation-readiness report; no production implementation.
 - Stage 04 owner acceptance, unchanged PR #6 merge and all three passing post-merge checks; existing qualifications and limitations retained.
