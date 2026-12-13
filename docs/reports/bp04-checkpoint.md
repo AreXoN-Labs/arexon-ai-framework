@@ -36,3 +36,15 @@ managed-connection fix passed installed local44cases (43PASS,1Windows N/A), with
 full prior regression, pending independent review and public CI. Research-only
 SQL probes do not admit an older build or bypass production checks. BP05 remains
 NOT_STARTED. No global installation or system-library change.
+
+Current corrected source checkpoint63fba63 has installed47-case evidence:46PASS
+plus1Windows N/A, BP01/02/03regression29/29/22+2N/A, independent scoped review and
+all4resource-comparison apps removed. Productionfloor3.51.3unchanged. Research
+run49157483527 completed3OS:6SQLchecks perhostPASS; Linux/mac raw-close controls
+lose exclusion, stat controls hold; no rows changed/corruptionclaim. Exact reports
+bp04-integrity-result.json,bp04-integrity-resource-comparison.json,bp04-sqlite-probes.json
+and the SQ-COMPAT-01 proposal preserve evidence and outstanding acceptance.
+
+Productrun49158276426/source63fba63 finished5SUCCESS jobs; exact current report
+bp04-integrity-platforms.json retains46mandatoryBP04skips percell and historical
+macOS/Windows limitations. All26appfiles matchGit andwheel RECORDverified.

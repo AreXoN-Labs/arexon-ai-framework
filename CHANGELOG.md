@@ -6,9 +6,16 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+### Fixed
+
+- C06 raw database descriptor lifetime: stat-only live checks, complete managed connection/cursor cleanup, and guarded backup hashing/intake. Local installed47-case suite has46PASS+1Windows N/A; native/platform qualification remains PARTIAL.
+
 ### Added
 
-- FND-L10: actual hosted SQLite3.46.1/3.50.4 is below the accepted native floor;41required BP04 state cases per cell remain BLOCKED, despite green jobs. Local positive state evidence is separate.
+- Exact87-capability progress register with original IDs, per-phase counts/percentages and a separate functional qualification axis; mandatory update after every package.
+- Three-OS SQLite primitive research and SQ-COMPAT-01 decision proposal; no admission-floor amendment, system-library replacement or new runtime dependency.
+
+- FND-L10: actual hosted SQLite3.46.1/3.50.4 is below the accepted native floor;the original41required BP04 state cases per cell (now46 after integrity regressions) remain BLOCKED, despite green jobs. Local positive state evidence is separate.
 
 - BP04 candidate0.1.0a4: admitted POSIX project SQLite v1 with the nine accepted STRICT tables, immutable CAS/generation/fence and exact revision edges, scoped operation/audit journal and unverified rights decisions.
 - Read-only init planning, explicit operator apply/project diagnostics/decision intake, additive project output3.0; runtime2.0 and24frozen record/22port schemas preserved.

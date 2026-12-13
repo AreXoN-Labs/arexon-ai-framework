@@ -154,9 +154,11 @@ The12public scenarios/protocol are preserved; the full benchmark is NOT_RUN.
 No BP05 implementation before owner acceptance of BP04.
 
 Hosted BP04 state qualification is BLOCKED by FND-L10: stock Linux SQLite3.46.1
-and macOS/Windows3.50.4 are below the accepted3.51.3 floor.41required BP04 tests
+and macOS/Windows3.50.4 are below the accepted3.51.3 floor. Initially41required BP04 tests
 per cell are skipped, never passed. Local admitted macOS3.54.0 is a separate
 positive fixture; see [platform evidence](docs/reports/bp04-platforms.json).
 Do not delay independent local-core work or weaken native release admission.
 
 Product progress: [87-capability register](docs/reports/capability-progress.md), with separate implementation and functional qualification status. BP04 SQLite compatibility and integrity review remain open; no qualification promotion.
+
+The descriptor-lifetime correction now has46applicable local BP04 regression cases; hosted positive product qualification remains BLOCKED. [SQ-COMPAT-01](docs/development/sqlite-compatibility.md) proposes exact-build compatibility qualification, subject to owner approval; the production floor is unchanged.
