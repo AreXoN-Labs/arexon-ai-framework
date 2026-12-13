@@ -1,6 +1,6 @@
 # Stages 01–06: research and design plan
 
-Status: Stages 00–03 accepted and merged with qualification limits retained. Stage 04 is a PARTIAL architecture proposal for owner acceptance. Stages 05–06 remain NOT_RUN.
+Status: Stages 00–04 accepted and merged with qualification limits retained. Stage 05 is a PARTIAL technical specification proposal for owner acceptance. Stage 06 remains NOT_RUN.
 This document defines deliverables, not completed audits or approved architecture.
 
 ## Shared research contract
@@ -93,7 +93,7 @@ Exit: independent completeness review; owner accepts prioritized requirements.
 
 ## Stage 04 — System Architecture Design
 
-The [current proposal](../architecture/system-design/README.md) contains complete allocations, technology alternatives, component/port/data/security contracts and 18 proposed ADRs. It retains all source limits and the owner acceptance gate; no production implementation or Stage 05 specification has begun.
+The [current proposal](../architecture/system-design/README.md) contains complete allocations, technology alternatives, component/port/data/security contracts and 18 proposed ADRs. It retains all source limits. The owner accepted this architecture as the Stage 05 basis; no production implementation has begun.
 
 Design module boundaries and adapter contracts from accepted requirements.
 Evaluate language/packaging choices, instruction precedence, component discovery,
@@ -144,3 +144,7 @@ Update source/technical/user documentation as applicable, test results, report,
 limitations, CHANGELOG, ROADMAP, checkpoint and PR. Record final-revision CI and an
 independent review. Stop at required owner gates. Do not publish private host
 instructions, datasets or infrastructure details in research evidence.
+
+## Current Stage 05 design baseline
+
+Stage 04 was owner-accepted and merged in PR #6 with PARTIAL qualification retained. The [Stage 05 specification](../specification/stage-05/README.md) and [implementation backlog](../specification/stage-05/implementation-backlog.csv) refine that architecture into exact contracts and eight reviewable Stage 06 packages. Stage 05 is PARTIAL / proposed. Stage 06 remains NOT_RUN until owner acceptance and authorization; no production implementation is included.

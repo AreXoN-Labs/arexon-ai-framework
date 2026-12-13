@@ -1,0 +1,54 @@
+[
+  {
+    "profile": "ECO",
+    "optional_agent_slots": 0,
+    "required_review_budgeted_separately": true,
+    "default_concurrency": 1,
+    "required_instructions": "UNCHANGED_COMPLETE_OR_BLOCKED",
+    "mandatory_security_tests_review": "UNCHANGED",
+    "optional_retrieval": "minimal declared sources",
+    "unknown_native_telemetry": "UNAVAILABLE; do not claim hard model-token/spend enforcement",
+    "compression": "Lossless selection only for nonmandatory content; learned compression disabled",
+    "retry_policy": "Max2identicalfailures; further attempt requires recorded changed evidence/approach",
+    "status": "SPECIFIED_NOT_IMPLEMENTED"
+  },
+  {
+    "profile": "BALANCED",
+    "optional_agent_slots": 0,
+    "required_review_budgeted_separately": true,
+    "default_concurrency": 1,
+    "required_instructions": "UNCHANGED_COMPLETE_OR_BLOCKED",
+    "mandatory_security_tests_review": "UNCHANGED",
+    "optional_retrieval": "targeted freshness-aware retrieval",
+    "unknown_native_telemetry": "UNAVAILABLE; do not claim hard model-token/spend enforcement",
+    "compression": "Lossless selection only for nonmandatory content; learned compression disabled",
+    "retry_policy": "Max2identicalfailures; further attempt requires recorded changed evidence/approach",
+    "status": "SPECIFIED_NOT_IMPLEMENTED"
+  },
+  {
+    "profile": "QUALITY",
+    "optional_agent_slots": 1,
+    "required_review_budgeted_separately": true,
+    "default_concurrency": 1,
+    "required_instructions": "UNCHANGED_COMPLETE_OR_BLOCKED",
+    "mandatory_security_tests_review": "UNCHANGED",
+    "optional_retrieval": "additional independent cross-checks",
+    "unknown_native_telemetry": "UNAVAILABLE; do not claim hard model-token/spend enforcement",
+    "compression": "Lossless selection only for nonmandatory content; learned compression disabled",
+    "retry_policy": "Max2identicalfailures; further attempt requires recorded changed evidence/approach",
+    "status": "SPECIFIED_NOT_IMPLEMENTED"
+  },
+  {
+    "profile": "DEEP AUDIT",
+    "optional_agent_slots": 2,
+    "required_review_budgeted_separately": true,
+    "default_concurrency": 1,
+    "required_instructions": "UNCHANGED_COMPLETE_OR_BLOCKED",
+    "mandatory_security_tests_review": "UNCHANGED",
+    "optional_retrieval": "all declared audit sources and contradiction checks",
+    "unknown_native_telemetry": "UNAVAILABLE; do not claim hard model-token/spend enforcement",
+    "compression": "Lossless selection only for nonmandatory content; learned compression disabled",
+    "retry_policy": "Max2identicalfailures; further attempt requires recorded changed evidence/approach",
+    "status": "SPECIFIED_NOT_IMPLEMENTED"
+  }
+]

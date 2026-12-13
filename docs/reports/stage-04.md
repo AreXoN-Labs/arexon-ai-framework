@@ -1,5 +1,7 @@
 # Stage 04 — System Architecture Design
 
+Historical pre-acceptance record. See [Stage 04 acceptance closure](stage-04-acceptance.md) for owner acceptance, exact unchanged PR #6 merge and post-merge CI; qualification remains PARTIAL. Stage 05 was subsequently authorized.
+
 Overall status: **PARTIAL / PROPOSED**. Architecture is prepared for independent
 review and owner acceptance. No production implementation, installable framework,
 qualified adapter or benchmark result is claimed. Stage 05 has not started.

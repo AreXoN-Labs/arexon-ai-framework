@@ -1,0 +1,1401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arexon:ports:1.0",
+  "$defs": {
+    "P01": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "project.resolve"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^prj-[0-9a-f]{32}$",
+              "maxLength": 36
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "project": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Project"
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "project"
+      ],
+      "additionalProperties": false
+    },
+    "P02": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "envelope.validate"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^prj-[0-9a-f]{32}$",
+              "maxLength": 36
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "record": {
+          "oneOf": [
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Project"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Session"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Task"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Instruction"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Source"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Artifact"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Skill"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Agent"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Extension"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Permission"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Workflow"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Checkpoint"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Evidence"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/TestResult"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/TokenMeasurement"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/AuditEvent"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/OperationEnvelope"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/ContextPlan"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/BudgetReservation"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/CacheEntry"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/VerificationResult"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/AdapterCapabilities"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/InstallReceipt"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/DecisionRecord"
+            }
+          ]
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "P03": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "policy.evaluate"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "permission_request": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Permission"
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "permission_request"
+      ],
+      "additionalProperties": false
+    },
+    "P04": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "rights.inspect"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^prj-[0-9a-f]{32}$",
+              "maxLength": 36
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "extension": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Extension"
+        },
+        "artifact": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Artifact"
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "extension",
+        "artifact"
+      ],
+      "additionalProperties": false
+    },
+    "P05": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "source.snapshot"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "source": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Source"
+        },
+        "expected_digest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "maxLength": 71
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "source",
+        "expected_digest"
+      ],
+      "additionalProperties": false
+    },
+    "P06": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "instruction.acquire"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "instruction": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Instruction"
+        },
+        "adapter": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/AdapterCapabilities"
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "instruction",
+        "adapter"
+      ],
+      "additionalProperties": false
+    },
+    "P07": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "context.plan"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "context": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/ContextPlan"
+        },
+        "reservation": {
+          "anyOf": [
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/BudgetReservation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "context",
+        "reservation"
+      ],
+      "additionalProperties": false
+    },
+    "P08": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "bundle.plan"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "extension": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Extension"
+        },
+        "selected_skill_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "extension",
+        "selected_skill_ids"
+      ],
+      "additionalProperties": false
+    },
+    "P09": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "task.transition"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "task": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Task"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "task",
+        "expected_revision"
+      ],
+      "additionalProperties": false
+    },
+    "P10": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "execution.admit"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "task": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Task"
+        },
+        "permission_request": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Permission"
+        },
+        "adapter": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/AdapterCapabilities"
+        },
+        "reservation": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/BudgetReservation"
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "task",
+        "permission_request",
+        "adapter",
+        "reservation"
+      ],
+      "additionalProperties": false
+    },
+    "P11": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "repository.cas"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "record": {
+          "oneOf": [
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Project"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Session"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Task"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Instruction"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Source"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Artifact"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Skill"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Agent"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Extension"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Permission"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Workflow"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Checkpoint"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Evidence"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/TestResult"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/TokenMeasurement"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/AuditEvent"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/OperationEnvelope"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/ContextPlan"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/BudgetReservation"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/CacheEntry"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/VerificationResult"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/AdapterCapabilities"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/InstallReceipt"
+            },
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/DecisionRecord"
+            }
+          ]
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "expected_generation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "owner_fence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "record",
+        "expected_revision",
+        "expected_generation",
+        "owner_fence"
+      ],
+      "additionalProperties": false
+    },
+    "P12": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "checkpoint.publish"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "checkpoint": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Checkpoint"
+        },
+        "expected_generation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "owner_fence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "checkpoint",
+        "expected_generation",
+        "owner_fence"
+      ],
+      "additionalProperties": false
+    },
+    "P13": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "retention.plan"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "project": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Project"
+        },
+        "record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "maxItems": 4096
+        },
+        "expected_generation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "project",
+        "record_ids",
+        "expected_generation"
+      ],
+      "additionalProperties": false
+    },
+    "P14": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "evidence.record"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "evidence": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Evidence"
+        },
+        "expected_generation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "evidence",
+        "expected_generation"
+      ],
+      "additionalProperties": false
+    },
+    "P15": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "verification.evaluate"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "verification": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/VerificationResult"
+        },
+        "task": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Task"
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "verification",
+        "task"
+      ],
+      "additionalProperties": false
+    },
+    "P16": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "usage.reconcile"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "measurement": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/TokenMeasurement"
+        },
+        "reservation": {
+          "anyOf": [
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/BudgetReservation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "measurement",
+        "reservation"
+      ],
+      "additionalProperties": false
+    },
+    "P17": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "adapter.inspect"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "capabilities": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/AdapterCapabilities"
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    },
+    "P18": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "handoff.export"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "context": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/ContextPlan"
+        },
+        "adapter": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/AdapterCapabilities"
+        },
+        "artifact": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Artifact"
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "context",
+        "adapter",
+        "artifact"
+      ],
+      "additionalProperties": false
+    },
+    "P19": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "install.plan"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^prj-[0-9a-f]{32}$",
+              "maxLength": 36
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "receipt": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/InstallReceipt"
+        },
+        "expected_artifact_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "maxLength": 71
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "receipt",
+        "expected_artifact_digest"
+      ],
+      "additionalProperties": false
+    },
+    "P20": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "doctor.inspect"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^prj-[0-9a-f]{32}$",
+              "maxLength": 36
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "RUNTIME",
+            "PROJECT",
+            "ADAPTER"
+          ]
+        },
+        "project": {
+          "anyOf": [
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/Project"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "adapter": {
+          "anyOf": [
+            {
+              "$ref": "urn:arexon:contracts:1.0#/$defs/AdapterCapabilities"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "scope",
+        "project",
+        "adapter"
+      ],
+      "additionalProperties": false
+    },
+    "P21": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "credential.inspect"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "permission_request": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Permission"
+        },
+        "adapter": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/AdapterCapabilities"
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "permission_request",
+        "adapter"
+      ],
+      "additionalProperties": false
+    },
+    "P22": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "benchmark.plan"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^op-[0-9a-f]{32}$",
+          "maxLength": 35
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^prj-[0-9a-f]{32}$",
+          "maxLength": 36
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "task": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/Task"
+        },
+        "adapter": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/AdapterCapabilities"
+        },
+        "reservation": {
+          "$ref": "urn:arexon:contracts:1.0#/$defs/BudgetReservation"
+        }
+      },
+      "required": [
+        "method",
+        "schema_version",
+        "request_id",
+        "project_id",
+        "deadline_ms",
+        "task",
+        "adapter",
+        "reservation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/P01"
+    },
+    {
+      "$ref": "#/$defs/P02"
+    },
+    {
+      "$ref": "#/$defs/P03"
+    },
+    {
+      "$ref": "#/$defs/P04"
+    },
+    {
+      "$ref": "#/$defs/P05"
+    },
+    {
+      "$ref": "#/$defs/P06"
+    },
+    {
+      "$ref": "#/$defs/P07"
+    },
+    {
+      "$ref": "#/$defs/P08"
+    },
+    {
+      "$ref": "#/$defs/P09"
+    },
+    {
+      "$ref": "#/$defs/P10"
+    },
+    {
+      "$ref": "#/$defs/P11"
+    },
+    {
+      "$ref": "#/$defs/P12"
+    },
+    {
+      "$ref": "#/$defs/P13"
+    },
+    {
+      "$ref": "#/$defs/P14"
+    },
+    {
+      "$ref": "#/$defs/P15"
+    },
+    {
+      "$ref": "#/$defs/P16"
+    },
+    {
+      "$ref": "#/$defs/P17"
+    },
+    {
+      "$ref": "#/$defs/P18"
+    },
+    {
+      "$ref": "#/$defs/P19"
+    },
+    {
+      "$ref": "#/$defs/P20"
+    },
+    {
+      "$ref": "#/$defs/P21"
+    },
+    {
+      "$ref": "#/$defs/P22"
+    }
+  ]
+}

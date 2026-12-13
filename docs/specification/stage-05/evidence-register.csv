@@ -1,0 +1,21 @@
+evidence_id,locator,subject,evidence_kind,limitation,observed_date,qualification
+E05-001,https://devguide.python.org/versions/,Python branch maintenance,DOCUMENTATION,Security/bugfix lifecycle; not artifact admission,2026-12-13,PARTIAL
+E05-002,https://www.python.org/doc/versions/,Python patch candidates,DOCUMENTATION,Dated release index; branch/platform availability separately qualified,2026-12-13,PARTIAL
+E05-003,https://www.sqlite.org/changes.html,SQLite release history,DOCUMENTATION,"Current version and build/source identity, not installed product support",2026-12-13,PARTIAL
+E05-004,https://www.sqlite.org/stricttables.html,STRICT floor and coercion,DOCUMENTATION,SQL strict storage differs from strict JSON ingress,2026-12-13,PARTIAL
+E05-005,https://www.sqlite.org/wal.html,WAL-reset fixed baseline,DOCUMENTATION,3.51.3 baseline is not blanket security clearance; v1 DELETE only,2026-12-13,PARTIAL
+E05-006,https://docs.python.org/3.12/library/sqlite3.html,Autocommit/optional module/backup APIs,DOCUMENTATION,API existence is not binary/build/platform qualification,2026-12-13,PARTIAL
+E05-007,https://docs.python.org/3.12/library/tomllib.html,TOML 1.0 read-only stdlib parser,DOCUMENTATION,No existing-file rewrite or dependency,2026-12-13,PARTIAL
+E05-008,https://docs.python.org/3.12/using/cmdline.html,Isolated interpreter switches,DOCUMENTATION,-I alone does not qualify all startup/loader roots,2026-12-13,PARTIAL
+E05-009,https://docs.python.org/3.12/library/site.html,Site/.pth startup exposure,DOCUMENTATION,-S/equivalent plus full runtime/loader admission required,2026-12-13,PARTIAL
+E05-010,https://docs.python.org/3.12/library/importlib.html#importing-a-source-file-directly,Exact namespace loader option,DOCUMENTATION,Future owned bootstrap; not arbitrary module import permission,2026-12-13,PARTIAL
+E05-011,https://json-schema.org/draft/2020-12/json-schema-core,Schema dialect,STANDARD,"Finite used subset oracle, not full standards validator",2026-12-13,PARTIAL
+E05-012,https://www.sqlite.org/backup.html,SQLite backup API semantics,DOCUMENTATION,DB backup excludes external artifacts and active authority,2026-12-13,PARTIAL
+E05-013,https://www.sqlite.org/pragma.html,Connection/store PRAGMAs,DOCUMENTATION,Exact runtime readback still required,2026-12-13,PARTIAL
+E05-014,https://packaging.python.org/en/latest/specifications/binary-distribution-format/,Wheel metadata/RECORD format,STANDARD,Admitted builder/installer remains required,2026-12-13,PARTIAL
+E05-015,https://pypi.org/pypi/setuptools/84.2.1/json,Selected build artifact metadata,METADATA,MIT/Python>=3.10/version/URL/digest only; bytes/notices/source/security NOT_RUN,2026-12-13,PARTIAL
+E05-016,https://setuptools.pypa.io/en/latest/history.html,Build backend release context,DOCUMENTATION,No upstream code acquired/executed,2026-12-13,PARTIAL
+E05-017,input-manifest.json,All accepted Stage 00–04 tracked artifacts,SOURCE_IDENTITY,243 files at exact accepted base; source qualifications unchanged,2026-12-13,PARTIAL
+E05-018,schemas/contracts.schema.json,24 closed proposed record contracts,ORIGINAL_SPECIFICATION,"Finite synthetic checks only, no product enforcement",2026-12-13,PARTIAL
+E05-019,sql/001-initial.sql,Proposed 9-table store,ORIGINAL_SPECIFICATION,Owned synthetic SQL experiments; no power-loss/platform/runtime claim,2026-12-13,PARTIAL
+E05-020,../../architecture/system-design/source-provenance.md,Accepted Codex source profile,ACCEPTED_RESEARCH,Retain pinned source and native artifact/isolation/rights limits,2026-12-13,PARTIAL

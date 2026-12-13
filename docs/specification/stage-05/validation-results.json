@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "scope": "Specification traceability and finite fixtures only; product NOT_RUN",
+  "accepted_base": "c60c788aa66162c705ad80d1a16205461b10bcd5",
+  "accepted_files": 243,
+  "record_contracts": 24,
+  "typed_ports": 22,
+  "requirements": 88,
+  "dependencies": 334,
+  "innovation_lenses": 28,
+  "package_families": 21,
+  "adrs": 18,
+  "implementation_packages": 8,
+  "foundation_mvp_candidates": 17,
+  "planned_test_suites": 19,
+  "sidecar_contracts": 2,
+  "specification_tests": {
+    "status": "PASS",
+    "tests": 27,
+    "python": "3.14.6",
+    "sqlite": "3.53.4",
+    "scope": "Original finite schema/domain negatives, lifecycle and owned synthetic DDL experiments only"
+  },
+  "product_tests": "NOT_RUN",
+  "native_compatibility": "NOT_RUN",
+  "benchmarks": "NOT_RUN",
+  "overall": "PARTIAL"
+}

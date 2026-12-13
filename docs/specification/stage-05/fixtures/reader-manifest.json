@@ -1,0 +1,16 @@
+{
+  "format_version": "1.0",
+  "source_id": "src-00000000000000000000000000000005",
+  "source_revision": 1,
+  "source_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+  "source_byte_length": 14,
+  "page_bytes": 16384,
+  "pages": [
+    {
+      "ordinal": 0,
+      "offset": 0,
+      "byte_length": 14,
+      "chunk_digest": "sha256:f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0"
+    }
+  ]
+}

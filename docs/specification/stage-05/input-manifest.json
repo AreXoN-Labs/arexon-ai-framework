@@ -1,0 +1,1710 @@
+{
+  "accepted_base": "c60c788aa66162c705ad80d1a16205461b10bcd5",
+  "accepted_pr_head": "9cf6b49bc7ee8fa8724d00460d9bf80eeb3ea385",
+  "files": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/benchmark.yml",
+      "git_blob": "a3554a52e6dcb437fbdce5b0ec56f71ee68037a7",
+      "sha256": "75e63cbe9bc37fbafbb1b9a47a04b0072954af31ec7b3964b1626770de03592c",
+      "bytes": 929,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "git_blob": "8a9fe0957d3fe5ffeddfced728efb2231699506e",
+      "sha256": "ecf8c9e3b7fb3af38b242548c058b57993dec21904e9dbb973ba096413b2ed39",
+      "bytes": 848,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "git_blob": "dab9e0c95de3f44120f85ef8adf27bab7018987e",
+      "sha256": "19071971fbd65d043cd89b6acd91b677c6f078f78d36ee67c56fbdc3e213791f",
+      "bytes": 367,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/documentation.yml",
+      "git_blob": "d6e95496cda2875afe72eec3040f023a40388ba7",
+      "sha256": "fa84bca47f79c7c5fb3b0c8859a1c1cc77c85a9dcb885bf245fd9b2c4d6773cb",
+      "bytes": 638,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "git_blob": "66d25f09913df5006cdf3bab8af08592d524483b",
+      "sha256": "6c22c877beecc63b9ef888a689af2a4c45afc869c6ce801dab93426273725a6e",
+      "bytes": 720,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/integration.yml",
+      "git_blob": "8063eeba9371a10ae47c227021ff373b5728a20d",
+      "sha256": "fe324290cb60d6e73116770162b74f7276b976900e8e7fde9f45c2843a8fdf48",
+      "bytes": 863,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "git_blob": "d561f88eacc27ca0a01bf0458d7c98c1222f66ce",
+      "sha256": "a7c09a87e843df2ffed0a27b0f30af6238f0232722c9a5680b70be5624d35c49",
+      "bytes": 144,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "git_blob": "4a63d760f37b767f5e8f0940af39bea1baaea8aa",
+      "sha256": "66c3aa2f925350dbc97a02b8e28c0ed8aba337105134ccb90906b5cf3c6e6b3a",
+      "bytes": 1062,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/documentation.yml",
+      "git_blob": "c472526f7c77bcdd57e51859c846fa58b2494a8b",
+      "sha256": "5d7d2aaf7654fc8175771c304915f9ac4e2f013b35bcd604e7eaf3e5072ce335",
+      "bytes": 1023,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/repository-validation.yml",
+      "git_blob": "80494682f67928cc75d0b563c7f230dca91f05eb",
+      "sha256": "261f70cb8cbf37b1769c5cb8cf7f8acb4deec35f92fe7552db9bc934d0d14e06",
+      "bytes": 1295,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/security.yml",
+      "git_blob": "befafe9009431da167a70489891ea90b40d4b55b",
+      "sha256": "37a93056264c160388b36e029a8a55ca9296a6bb7a6d5e87785cf09baa271208",
+      "bytes": 1405,
+      "mode": "100644"
+    },
+    {
+      "path": ".gitignore",
+      "git_blob": "19e65d0062d4887abc026daf9dc861b3745e2d67",
+      "sha256": "9ba0447d501c941a65f75eb2056f7a4fdd41f1153d5e93d182ea908838edfc9e",
+      "bytes": 145,
+      "mode": "100644"
+    },
+    {
+      "path": "AGENTS.md",
+      "git_blob": "1543ae89a98e07a2648304c7c9a306fe4dd437cf",
+      "sha256": "b45ee2c8499efbff3324f228d63c6745404edcd4d914c5b4be99a3767c703a70",
+      "bytes": 3587,
+      "mode": "100644"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "git_blob": "fa18085c82f5446139c02a238ee1f5d3a4867aed",
+      "sha256": "30da24fc0abc745eb77095f0fae8185706739a27c5c4610d1c81ca6f336aea00",
+      "bytes": 6452,
+      "mode": "100644"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "git_blob": "386aff4c45c77d22e7df1e3cde81676a2dd0b7fb",
+      "sha256": "7287252cbda90e66583513db8df5e3cc08e6c86110cadd80068e7f27e7453441",
+      "bytes": 3065,
+      "mode": "100644"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "git_blob": "88ab5ce974016d58091fb43d245e15dba5f139cf",
+      "sha256": "12ac3664edcdb7319f540262c6472d068ffc24da4f0c1a57d30ea4cafcc442ef",
+      "bytes": 6712,
+      "mode": "100644"
+    },
+    {
+      "path": "LICENSE",
+      "git_blob": "c0305b6a3768be27f49ff92a638be46201f1136f",
+      "sha256": "02d89aac02b1788f9afa0d8db819fbe2820a75ffc894ab06aad04650dce5dcff",
+      "bytes": 1068,
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "git_blob": "aff821cb338da72748181579b96abf3ce9036f9b",
+      "sha256": "58f077be24997c1747347d2cf706a55bcbdacead6966d7b2b4ac84b5021b6c0e",
+      "bytes": 12685,
+      "mode": "100644"
+    },
+    {
+      "path": "ROADMAP.md",
+      "git_blob": "b385083efed14f302cd6dbd480828ea609aa2779",
+      "sha256": "51148039c39fdadb8d08442bb931aa5d72605431bcaa8210d074ddf9e049fb77",
+      "bytes": 8137,
+      "mode": "100644"
+    },
+    {
+      "path": "SECURITY.md",
+      "git_blob": "f58efb1dfd53dd651fd9a579a70d4b76e22b0722",
+      "sha256": "927c24d0ae83f97bc4b055baf3f861c9f7e6a34ccca731d79994779a67816f8a",
+      "bytes": 4315,
+      "mode": "100644"
+    },
+    {
+      "path": "banner.png",
+      "git_blob": "a1e6e79a86c8f4bbb7af0a03c28bac8424cd54d3",
+      "sha256": "681de2fbd8fc3abf49364c038e197fb99360ba2ba9f10b02a1ba7ce6c54b1b30",
+      "bytes": 1978281,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/README.md",
+      "git_blob": "d30286f106038aa7472e3df9aecbb2fe91721134",
+      "sha256": "d94161f52c0512aa4920c629a0f4c49e5443e118bd7729db114cdc4d21c410b1",
+      "bytes": 2728,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/acceptance-test-plan.csv",
+      "git_blob": "a51dfee2dd98aa325b8416c9fa07b89d6929ee11",
+      "sha256": "a9653c1d5a2fa447fad0d5ae65f671cca5d55ca6126e3af245c81a39c6c65331",
+      "bytes": 46321,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adr-register.json",
+      "git_blob": "4a62ec2d77f8255e925628a39fafe477d97f98fa",
+      "sha256": "5f63618bd15823d327870cdf2ce76d4f464c5d8af8701b3fcd4302734cc87fd1",
+      "bytes": 5142,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/001.md",
+      "git_blob": "464d9e064c0986e81eda7c88cbb2e0804c85b95b",
+      "sha256": "d24b89e1f54074e629d39999bb0ddfbc2e142cac7ffb6a2558f5a7c1ff1fc0ba",
+      "bytes": 2073,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/002.md",
+      "git_blob": "93a11d6bcc2baaf9021c3bed327bb821e4969638",
+      "sha256": "4799c1ea3a91a8b99f8980e62f0a47fde6938e8b8d84ff74237ae0b82ac2c2a0",
+      "bytes": 2775,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/003.md",
+      "git_blob": "09eb43b5effab9951d6acb9671cced263e0aa349",
+      "sha256": "84a1db68737d7a1db19d408d4fbb62163d16cbe03c4306cc2ac7ae88125ec2ae",
+      "bytes": 2499,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/004.md",
+      "git_blob": "afd3297f1219deb3d5b85ecbc0c5d6af402e2fc2",
+      "sha256": "07617ebf5c9d821e5f2769626ab476165c7f76a8f6e5f3a0e231e76130f7e9f2",
+      "bytes": 2250,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/005.md",
+      "git_blob": "8f74489d9e8b4c1743bbd633654668ffb5cb7480",
+      "sha256": "e06669ea0d3489cbd3b1b2594e5ca55bc15ca9f2d4a59f7a755304aee652dd38",
+      "bytes": 2727,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/006.md",
+      "git_blob": "e59b586296c599b0be842fb5f7dc8e53a43fd809",
+      "sha256": "61a0b35fc134636464240af21d8bce0464063638fdf4ec9d6a8394b8ad0cd6b7",
+      "bytes": 2224,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/007.md",
+      "git_blob": "98857a29a76712eff7dd84b4930eed8b02f2594b",
+      "sha256": "5550a06c7f8eabd362aa84ef3e036cdeabe6bbb5a34ad31f878e167b96861db7",
+      "bytes": 2193,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/008.md",
+      "git_blob": "fb8b09ea6675223770920acca1a06b84a29f6efd",
+      "sha256": "669b1ead7514523d5324c76ed6ea19e6e1d46d2e58e5dd3211caeac285113643",
+      "bytes": 2231,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/009.md",
+      "git_blob": "0dc565df412e0976be68865da1feac66c7e1ffa5",
+      "sha256": "091de08105091e378d24059aa785747615540167a50f90da8f12b19623b47a8c",
+      "bytes": 2076,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/010.md",
+      "git_blob": "9b4eec834007ff9b741af6872032a1bcfe1a6ccc",
+      "sha256": "18333e57de66adb285a62bd7d0a9c1758dd5b3736d04f34c0150a7c452dd2640",
+      "bytes": 2183,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/011.md",
+      "git_blob": "67828e89f20e3d5950f7e3a4b486fe46499bb009",
+      "sha256": "a28f43bb313f7a5d54435a150911d363e3e87dbbb6c40e2d14e1cabe01091205",
+      "bytes": 2165,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/012.md",
+      "git_blob": "475cbc1c76a6eaa388fe6a83d5e92dbb856aa259",
+      "sha256": "4327b5657c28f6223ed3c045d74d567fe1bed27d101f6ffd8c52896e8d856d7b",
+      "bytes": 2568,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/013.md",
+      "git_blob": "f7e70ee07a53463cdb8d4ce55a86069d1b45eb34",
+      "sha256": "7fb6f97623ff58089abe7141479a715f645a618cd7b9a50adac461ba778bcb6b",
+      "bytes": 2146,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/014.md",
+      "git_blob": "f2be38d78e6ce20708053070b8ab785c93eefef6",
+      "sha256": "8b3425dd659af43876e95327b2bde1bc9439c69f191a524b8b4624423ea7e983",
+      "bytes": 2118,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/015.md",
+      "git_blob": "baff74e390e3b45573f87b412cef21444195e189",
+      "sha256": "db24a131124cb81712c3e090ab1e62fbac17af551dcdaeebfe83aa0f355367ff",
+      "bytes": 2154,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/016.md",
+      "git_blob": "d1fb13efe0ed30d818d2c67e256e9ad27f1111ea",
+      "sha256": "3adc6b39133e99bc12b465bc2f84e7fd87793af355a47a358e116f413456d461",
+      "bytes": 2192,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/017.md",
+      "git_blob": "e10666f97911294be22135a7bf2f574cf7ae4501",
+      "sha256": "5d309323e23be613cacb9d340525519dc6a4b8f2c08a13003199b6bccf3c617e",
+      "bytes": 2244,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/018.md",
+      "git_blob": "c5268ef49e943dec2749fbf69cf9c26bf6b99308",
+      "sha256": "963684fb1dce6348d8dbc44371c7d72a5221eaf5dc357c3ba678f8a672f26fe2",
+      "bytes": 2190,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/adrs/README.md",
+      "git_blob": "058dc5cf4daa429030603132ca9b0b5f11a05b73",
+      "sha256": "1ca59b31aa5848edd15420e40442961e0b61365fcb09d73dc4e89bb11c6327f4",
+      "bytes": 1511,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/benchmark-architecture.md",
+      "git_blob": "38c3159c60d1ff70d5b7803ffda960f4817dfbad",
+      "sha256": "e1106fad916ad5d28c7ce889cb6a9748131254e5075b68d1d8aa5682ac876e87",
+      "bytes": 2061,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/compatibility-allocation.csv",
+      "git_blob": "558629b459bcef43bc082c30a9dafffa989a4dba",
+      "sha256": "0e8aab0787a32b552e3dd5250564becbec9eeed5d9d6a555e161937cdb92c5c4",
+      "bytes": 138700,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/compatibility-architecture.md",
+      "git_blob": "c2541292b21693a16fc155a37992e2e774b2d40a",
+      "sha256": "44b0a9936ee9c6a2dd94d1f9e9c68dd19296316145e76bd1d0596d8818bac3da",
+      "bytes": 6159,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/completeness.md",
+      "git_blob": "1c6f7e5f46fa5afec805a0d3ffdbf1d8bc8a4973",
+      "sha256": "a6e7f2af9283368a9dffe86bb7a2fcbbdb49bbc48be46034c56d6ecce2fdd1cb",
+      "bytes": 2320,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/component-architecture.md",
+      "git_blob": "94bfa1e9ca4f027b2765731f616a79b1090947bb",
+      "sha256": "aa549ec7114209b160cbd2b0ba6c082bdc3c6dd909447ab827be009d4c18aabb",
+      "bytes": 8663,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/components.json",
+      "git_blob": "b90ebb8b331e93b239ffcc0e27766a3bd32ede63",
+      "sha256": "b3d117d2586b051d51edad153ca0faf06eb836ce8d4beb71cc4a193e2d35d15d",
+      "bytes": 8414,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/context-token-efficiency.md",
+      "git_blob": "c719522dd7215c4ba2b78382839301b0b0e34a9e",
+      "sha256": "36980b9ab52d5489c942e804095da9cf23e77386634c88931d33ad9d313150c8",
+      "bytes": 6525,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/data-architecture.md",
+      "git_blob": "880dbf053a0fb3a3eb050055978ab164df55711c",
+      "sha256": "9bf925d27f2f87c6ac4732fc6c26cbcbcab61520a7169515ee0ab297bebcd856",
+      "bytes": 4456,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/dependency-allocation.csv",
+      "git_blob": "41d566fa37bf7228764225a0712cea68e59aa2f7",
+      "sha256": "431f39156f27e9d3777e6c07fe9c9ce7d6893668f4ef8542b216b8a0dc3f4822",
+      "bytes": 95249,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/diagrams.md",
+      "git_blob": "59c515d7a65b8235092afcfe910592bb0ea0f955",
+      "sha256": "bb547ba17e8ebc519731e1a7d37ca05bde2f9ab89b7a6cd8339b9a191e8284fc",
+      "bytes": 4043,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/evidence-register.csv",
+      "git_blob": "326831ebfba89ad855eb0dfc7b8c10c49304cddb",
+      "sha256": "1e98f1b53838f3138101d7b5ddbdfd520679ce92de8d71071a2c13ce95b0711d",
+      "bytes": 13715,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/evidence-verification.md",
+      "git_blob": "3d23292fb97f665cabcf69099528816cd3e1bdea",
+      "sha256": "5daf7ef71f1904b111548f4a864ded54409613bda736e18c1136f2be9d5a009d",
+      "bytes": 3948,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/extension-architecture.md",
+      "git_blob": "4d47c4d248e83ee4809aef35a142b4528bc261b7",
+      "sha256": "a597a8e55b4cafa633d7a102ee80865c593851eed5fac44326f41e540320346a",
+      "bytes": 3448,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/foundation-mvp-plan.csv",
+      "git_blob": "9ae918101fe5ce58b31d0852d73bf7523869392b",
+      "sha256": "75e7b6eed8861661e24e0355dc221975c9f51970e836acbce1096509b2a3df7a",
+      "bytes": 7172,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/foundation-mvp.md",
+      "git_blob": "2489d7af05f9ca5499fbb70faf52fecf3b049b1b",
+      "sha256": "0a94ae6b86ccd4c7cca5769cc8194f1aed196faef4735d70f371b82cbc120fc7",
+      "bytes": 3713,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/innovation-allocation.csv",
+      "git_blob": "6c35ab207880c6e48ce8394e002219926c48c01e",
+      "sha256": "64dd78b8d8819b3b6a22e9376089560abaa52dd3da9ed5ca96d6de3148e82e9f",
+      "bytes": 6474,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/input-manifest.json",
+      "git_blob": "9f600e241cc2abeac1229f41454175d4cb6a07d0",
+      "sha256": "daffefd5564a56d87741012898b977d14eaff9fde56275722baa551c97e3c3e0",
+      "bytes": 48337,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/installation-architecture.md",
+      "git_blob": "e71a84ff8627e5260e87fb1537b7da9e08b8f55c",
+      "sha256": "300f9895f01c37be3eca5a18a679c45c9552fa494149e6fc7868e3a0dd0375db",
+      "bytes": 5581,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/interfaces.json",
+      "git_blob": "bf1b56912c5d29eedf2157cd9558a48e28df8f24",
+      "sha256": "15510114ca8d99d2bb6381521654ccacf4954384682429b1e451a53d1b96654f",
+      "bytes": 17173,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/known-limitations.md",
+      "git_blob": "9b6f466f4011f2b834b44a8b8f015d0814dfa9d8",
+      "sha256": "ea60aca0fb83237fea85ed80af5b5a9a2f4b3d2b489cd821e10d1b025ff0de0c",
+      "bytes": 3567,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/memory-recovery.md",
+      "git_blob": "b5d4ddb75e8ebdde3ec445cc32e6e60012b57564",
+      "sha256": "476540b038eb857d85a605c593c54d809e3cb4709b25d28d1e19db53a90d7bbe",
+      "bytes": 4689,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/owner-area-allocation.csv",
+      "git_blob": "3ebf394b1a4e89f01044527204696f5d7ed4cf52",
+      "sha256": "593a23fe1bfd5c0960715f42303e5816a13c98d2eef8391cb2cda12aa07db280",
+      "bytes": 6162,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/owner-scope-register.csv",
+      "git_blob": "e17405e06b5fb003395883680ed5930b16bbac8f",
+      "sha256": "4fed8004b7ef35d182dac33e574db1bf411ba48d7fe62790f3b5de804b124d0d",
+      "bytes": 1527,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/package-allocation.csv",
+      "git_blob": "18532e9181c846f9615dfbc94e79f283cd367ec2",
+      "sha256": "68612cca82063ae57029ab5c1fba4a803f30294ba3b9c5c460a6631e60d68c37",
+      "bytes": 7871,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/requirements-traceability.csv",
+      "git_blob": "5e567ccbe2be200c2fc84ecefcd96ac6f56fe510",
+      "sha256": "e16caa73c422a8a699e98440252f7752f0e5a4380617e81a6ee3b3008fad9a8e",
+      "bytes": 103294,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/requirements-traceability.md",
+      "git_blob": "5c14dad060d02de2770b4b6284f12439e6e48c27",
+      "sha256": "4a76920a0fbc279e161086bc1bb6393c4b338c0f4de5146c7aaf3d121678a5f1",
+      "bytes": 3046,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/review.md",
+      "git_blob": "33315222578de84f2f81359ffa082974c09aa031",
+      "sha256": "285012320607c4551ecd49a5a65c82ee403847c61227c55a2c2df0b38b862097",
+      "bytes": 5408,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/security-architecture.md",
+      "git_blob": "4d367304f4dbea9226b9f1011b2cfccbad66df57",
+      "sha256": "3a010f40bf5e903d6e0e0cecbad0ed8086ccf6b7e268eed34bfaff1ac81e41ca",
+      "bytes": 6361,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/source-provenance.md",
+      "git_blob": "388d4b3f78ed47f8e1955cb4cc481e646292392d",
+      "sha256": "bd29997827ad9267a3ebdaf7675c3430a5c210c319c5375bf75194dd7ec2a6cf",
+      "bytes": 11218,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/summary.json",
+      "git_blob": "910ba1286bed6d21a7ec44e6d48e4b135909b21c",
+      "sha256": "b20cc87b31062d18981737782fecb515df961c2a42978b59778ec48ef595af40",
+      "bytes": 595,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/system-architecture.md",
+      "git_blob": "9ef7df6162fd837e55d4c90c52285e8addef3773",
+      "sha256": "6d0e243738403d3d568ef6b3b4edea0af0776a8d4de9f30b1a47caeec5dddebd",
+      "bytes": 4624,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/technology-selection.md",
+      "git_blob": "b637c4b49e3e10f24145a915db1d7f31887f1f65",
+      "sha256": "2b1753153b9cf88ec3e0ee83e01f55eec18fe3c1452bba1d979c288f5dbe7a58",
+      "bytes": 7265,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/test_design.py",
+      "git_blob": "3e460468460c2fc78ce9d8375a5459d845fd8454",
+      "sha256": "c6531f9e2f46ebccbe71fbd9ff6c7928327b7bb4953630cc9e9096eaedbf1099",
+      "bytes": 5582,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/testing-architecture.md",
+      "git_blob": "277004b8bb6e2493e497ed81f17e7a87f4a1776c",
+      "sha256": "d6a5dc5c692f0983f40bd2e4946416d413837124455a5a7a006dbde60c5eb099",
+      "bytes": 3142,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/threat-model.md",
+      "git_blob": "60a4365f90b6b6f4e41bb78952115d8b6e86863c",
+      "sha256": "9e9f55335e1e3cead21d96784436b1070b28c453b6249b25dcd3144c4c931aca",
+      "bytes": 5450,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/user-experience.md",
+      "git_blob": "5eacf6c1d4aeaad51e42ccd1c99e51a688608a33",
+      "sha256": "05ba5e27bf6f6433b5a50244fa8ffa1ddcc1fc0a6721b1546cd25e66a073ce02",
+      "bytes": 2832,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/validate_design.py",
+      "git_blob": "ce4a8be0f674590e40cc6c1e335e8d2ec294e35f",
+      "sha256": "0ce8f927f1f056f94f39e3bb8f270d7bcd2ed0aeeb26f93d74a47a9cf678d60e",
+      "bytes": 12021,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/validation-results.json",
+      "git_blob": "d51704335327914beab7af3fe83467efb9c83688",
+      "sha256": "02f4f962f6707bc4a523aacaa6e5b113ad6d2aee61aef2bcb607766a9e77c656",
+      "bytes": 634,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/system-design/verification.md",
+      "git_blob": "fa1de18f2fc7c814da85ee7c8ceeb218463649bb",
+      "sha256": "9f25ea3405abeefeb00cf56836a1b27260e6703ec7e4c05e27d95014326b7eb1",
+      "bytes": 2259,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/assets-provenance.md",
+      "git_blob": "a3405bd5f4b5beeffed4339f9669134a4a23af8a",
+      "sha256": "9b80fa2f756ca992c0ca3f7c91983de01b177f364334bd87cee693da1dc2cf83",
+      "bytes": 693,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/development/evidence-and-continuity.md",
+      "git_blob": "7f98a9a759689767020405474d86deffdea7d01c",
+      "sha256": "76822d993cc0c94397381495039edd8fa5c6fefa224a15c078f8a14dfa40f88a",
+      "bytes": 3132,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/development/standards.md",
+      "git_blob": "139bfa20c0f29f3881790262df4f53d699657844",
+      "sha256": "91a6a9d917a1e22077efe667e7a92e6c0fecbbf2228110d52acdd204041329ed",
+      "bytes": 4669,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/development/workflow.md",
+      "git_blob": "7cd882564e6357c58b10dcff1ef9c442ec9701da",
+      "sha256": "ed92046dfafeb3bf47be8df947fe3d873f33d2188bd7d1972ff4e62bdb93f8c5",
+      "bytes": 4424,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/planning/stages-01-06.md",
+      "git_blob": "ab319bbe1d2c13ac7fdf0a487e5208c09aade3c1",
+      "sha256": "ab2c634ff969acc38ef4773e48efa0f27ad844782958b0963af1c1587d5796e7",
+      "bytes": 9104,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-00-acceptance.md",
+      "git_blob": "fc73f0b1ae1fdf2067f3e9af135b5a408106148b",
+      "sha256": "fe42c5ae03530522983bd73485775f8f0d12defaee7f72fc119243bdc18aba30",
+      "bytes": 3205,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-00-checkpoint.md",
+      "git_blob": "8e6c8c3c0fad9d95e35f5db6b0efe87552776808",
+      "sha256": "1bc296edbe0b181d204a86128ed00fcaeaee0a9045ac730cc3b9300f0c2716ed",
+      "bytes": 2824,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-00-review.md",
+      "git_blob": "c4f3ddc571cb5c1de395ff5dc54917b2cc631d3b",
+      "sha256": "ada3efab0b855226dbeaf9e4d94720843fca2ef2f54c7d63b3eba551c377d094",
+      "bytes": 2701,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-00.md",
+      "git_blob": "37e263878e0063613a7682452ac6180c4d8ed294",
+      "sha256": "aa7010616b2327d290d3cafaa4ed49b73bb1b977b3193d16cba528f3361f0565",
+      "bytes": 11454,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-01-acceptance.md",
+      "git_blob": "1fddc40ead4a6409f781fa513ac72156f521368a",
+      "sha256": "6c76ae186ffd1732acdae99d118f52920ab89ee701c7a889dc90ca8370cb9831",
+      "bytes": 2783,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-01-checkpoint.md",
+      "git_blob": "97dca2f3f3eaee8e9e5240cc4775319cad30a28a",
+      "sha256": "557d73dbd228a4bbf65f7184c2c6f2f0a911a5492d2075c721de1e5d6e11d1bb",
+      "bytes": 2332,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-01.md",
+      "git_blob": "f69db77062a63ca0843fa8d96016254497e97041",
+      "sha256": "9c3f3e802d2a49f82ea7f2224d928f9bdfc9b474e6dfceb08aa4ab0038fed2be",
+      "bytes": 3628,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-02-acceptance.md",
+      "git_blob": "3bbbad2d1ae15e781f4718595331883f6cfdcf37",
+      "sha256": "a9d626d65123d55b2a0a50b903009b74a2b87b0c3576780c970fc8da59c88b1a",
+      "bytes": 2490,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-02-checkpoint.md",
+      "git_blob": "11fc6f61a285f4c2c3e90b68b2ee5a700b25e256",
+      "sha256": "23777f73932aaf1dc2ce1f8e34013521469e2b1c556c2222495eb8a64871ee62",
+      "bytes": 2159,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-02.md",
+      "git_blob": "69d39e4d7a13f6448ec3223543a13f0d0754e5b8",
+      "sha256": "fec09c8ab0968154fa236f29e31f34191eea682d66a3535fa398a90f8265fcce",
+      "bytes": 4203,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-03-acceptance.md",
+      "git_blob": "b29350227025e4824a1a22a42630a5db23c25e1e",
+      "sha256": "2921d61dd49e6aa728db489619a1c760640ec31d749f3db7acd2ea41fd82ba7d",
+      "bytes": 2691,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-03-checkpoint.md",
+      "git_blob": "92423486bff0fce1dc94c2fc9779503963d57bdb",
+      "sha256": "f35b845b33cb765f2387c579ad76303f85847f0418cbeffd5a5dc248fcb9ece6",
+      "bytes": 2401,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-03.md",
+      "git_blob": "efa7044c41a2e7ac9a876679855645ccd1d97f95",
+      "sha256": "3f0b9ab228aa5cad5a00a6b9fe67102999ad70d24c0eeb614c4b3841605eaa25",
+      "bytes": 9501,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-04-checkpoint.md",
+      "git_blob": "679174fa41c3d68497f65865697e5220c5758abb",
+      "sha256": "db598abbc42e03f169dafec9204ee332ca8bc3ff6b5ec58f17cdd197746d66a2",
+      "bytes": 1959,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/reports/stage-04.md",
+      "git_blob": "36a01c44f049194caf1f44bc83ce1aed5cd0e303",
+      "sha256": "96d093ed8ba83c460b0088dc6cc93bb0f403141bc1a33c61445509297dc1e454",
+      "bytes": 8077,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/NOTICE.md",
+      "git_blob": "7b2d0bb63eec663c138f01d71869140ab5ad5091",
+      "sha256": "6841be48c7d826bf836fe4aee62ac302f593e18af07e789bd83d387cbd1e1443",
+      "bytes": 1066,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/README.md",
+      "git_blob": "e89e7d04b26c3aabb9f48f4f43a7e416db9f4e4e",
+      "sha256": "259bfd326be681a7255dc0969a4f8070f6c774c0afa15c31a8e18f7d0e7c6de7",
+      "bytes": 3870,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/SOURCE_LICENSE_APACHE_2_0.txt",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/SOURCE_LICENSE_MIT.txt",
+      "git_blob": "b832b6f642312312367c07688dc7426db40a82ed",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "bytes": 1071,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/architecture.md",
+      "git_blob": "3ac539cc10001f304180837d9092118f23a1c958",
+      "sha256": "cf7bd26a9c1fd9a109ddf96d161db9cc3b76822241f9b4aa95d5bacd7e8f77b6",
+      "bytes": 12104,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/capabilities.md",
+      "git_blob": "aec68b38aa0dc868d503dc11668aec966eec532f",
+      "sha256": "df6db972521ee4b54ce5b93bdb074aeb7964eb30d8201b4649a8e30dfb35b0a4",
+      "bytes": 2724,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/completeness.md",
+      "git_blob": "f9e6bb1c36f5e7927796823f5ba45ba818c55255",
+      "sha256": "0b0cf534dc27734b284b599867299b93bdd4477a5924068fc87019bf183630a4",
+      "bytes": 5846,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/component-inventory.csv",
+      "git_blob": "652d8f5492bd11453ff47d493e26b03404c68bc2",
+      "sha256": "13a526814ac4fdf138f0abf76f603066b666ea852fbb3f3cb0d19780c81b2cc8",
+      "bytes": 2695900,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/component-license-declarations.csv",
+      "git_blob": "4ac853f8ea534d1cffff4c772a594c71be15f4e0",
+      "sha256": "abdd781b88d5bee89d1a7627cf0d9f2b871d444bc0c46659775c2a74a09b216e",
+      "bytes": 20463,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/dependency-register.csv",
+      "git_blob": "8fb1fdc204f4b27aaf08832f8bed5ffebe4ec11b",
+      "sha256": "1652e00447d25940d8dab3929c2378b4a10b822a7e7f77e4d1b737a312c0e71a",
+      "bytes": 224668,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/evidence-register.csv",
+      "git_blob": "fc6422a5091a274160018842646c9fb912788e7a",
+      "sha256": "ac07c7a75d945e1ddc7ead156e384493b34555f8bc12c4b8c1dd60427b99f74d",
+      "bytes": 32834,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/file-inventory.csv",
+      "git_blob": "af5bc24b3d6b69e53bc0187cafd0f0262f44e4f7",
+      "sha256": "d6e960ed39e67435e33e6a98e3b0f4e4ea8e9bef72fafbc4d3beef509b8be7a5",
+      "bytes": 6527658,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/functional-matrix.csv",
+      "git_blob": "27c3d5468cd590091920048779b5666bfbc0ed87",
+      "sha256": "f342112dead050c782c6f069cbe7221d11520272a484bc57efabd509f44371ff",
+      "bytes": 1037262,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/inventory-summary.json",
+      "git_blob": "ce39606a12855861c504e3ed2ae3c338c8ac6243",
+      "sha256": "6600adfb742d409324e9eda8c5d37d8dea860e487e176dcad6a580eb292d0f8a",
+      "bytes": 3558,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/licensing.md",
+      "git_blob": "04e0d9baa258233ba5c7e53f83de22503efa808d",
+      "sha256": "6033760d1f100fe005b9bbcc64c23b93bdecee7f06c6a3f5275bc871d15a81f8",
+      "bytes": 5404,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/provenance.md",
+      "git_blob": "f181e1ac6ad443e010919b4549d8c95a0906f361",
+      "sha256": "cc346a55916bbfff67261ceeb0cef8d0b4f2dab0f7d59aa8446021bf5d4c0fcc",
+      "bytes": 3393,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/release-history.csv",
+      "git_blob": "595f9a1ffb536e6f1747de5a8afd5b774f3dad0a",
+      "sha256": "677670cf7a86076f415c7681539a954f6a32be79bfaf3ed691f93b102a041599",
+      "bytes": 2795,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/reproduce_dependencies.py",
+      "git_blob": "f5648237f094ecdd2bf9bf775528849a889b88b9",
+      "sha256": "061082951b76c2a4dad2e6a867d7c1332bd21701202d07616be77c39d27b4bfd",
+      "bytes": 5289,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/reproduce_inventory.py",
+      "git_blob": "b859a9987eef07f75403607c439250b1565e0f0e",
+      "sha256": "84edf53df7e80ec5c9422ed0f402fd869c90df0f544411f41a53ccb7bc2c4aeb",
+      "bytes": 19603,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/reproduction-results.json",
+      "git_blob": "aab7a3cdc7feddabc8f06063a88ed70a5fcf13b8",
+      "sha256": "5d67c25fd8b36ed8c978fc612cf0665eb5883cbb17904dc96a89113df9024d80",
+      "bytes": 1172,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/review.md",
+      "git_blob": "5ffd66c98e12bfd6452ddfe9595d1eb25f494083",
+      "sha256": "1d9a2b4da6260c727ef51e0e3790bb0636c58840ecefb92057c29e06fd6caa40",
+      "bytes": 2317,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/security.md",
+      "git_blob": "6ff70726de663793088d6e7d398a925ac5809cdb",
+      "sha256": "ec3176351a70a9c4306836297fbaf8da28ac7aa11152b1494e3db5fc54dfeee0",
+      "bytes": 6500,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/strengths-and-opportunities.md",
+      "git_blob": "159ec2b88e962b2a7963bec6de92dd4b5b514d6f",
+      "sha256": "bd05105c556ee7bcdbe89eaeada96a4e9e9c749a516f95edf43dacac0ca2b414",
+      "bytes": 3926,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/tag-history.csv",
+      "git_blob": "6fd6229a64e72095d664622b623dc8dfd070ab3b",
+      "sha256": "da71a12c6f91d63dceafb426c283e771525e48a466d1f9acd73780c9da876d3c",
+      "bytes": 978,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/tool-validation.json",
+      "git_blob": "10e3ce83aabe3defc12a70922af229545666f734",
+      "sha256": "d95bff901ab9648e342c89a46bb4ffe1a6adc605872147451101ea6c76de9715",
+      "bytes": 1358,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/upstream-ci-jobs.csv",
+      "git_blob": "41dabf90eed47b1f42b71ff750273615a19e62c0",
+      "sha256": "39b5180ece11c52fa549247bcbc7d7202e77ff1445adbb43be81312e127d8fb4",
+      "bytes": 6066,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/upstream-runs.csv",
+      "git_blob": "5fb9b98f2177aba321038ea30027d73ad1045cc7",
+      "sha256": "1a55a511b368b14dec54849d9b41288ab212a76861b07b070bb6e2b3e0b45f78",
+      "bytes": 1634,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/verification-results.csv",
+      "git_blob": "8e79c37b546634c3f1353acd3b64d792f1e2f76e",
+      "sha256": "6ab9fc2ed17049de35a60d38f374d80002d359454ab62d8b868669d060eef6d5",
+      "bytes": 7474,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecc-v2.2.3/verification.md",
+      "git_blob": "918d05f2ad5fc4e2d2bcc74109c0c411c38f7af4",
+      "sha256": "1a57c1e4690a3ab9ead085f61419bfdfac54ebac73adf029be34e888fdac88d2",
+      "bytes": 5331,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/README.md",
+      "git_blob": "719462791bc8451e78c1c25cfee27e05f966697d",
+      "sha256": "3ce68508050d4c37bbf81c4daa59b2dbdb7bab4a840a5bb48e17e2d3b7a36346",
+      "bytes": 2412,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/architecture-patterns.md",
+      "git_blob": "bdaa825b906e8fa087bbd96d077091b41164ce9c",
+      "sha256": "0f159746377469c6b66cacf5201b057d1a14df4d3e31f03f25f925423ebf2b75",
+      "bytes": 3986,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/capability-catalog.csv",
+      "git_blob": "07d93cfd37cd4dc293a836b71e40a3d8edd7643c",
+      "sha256": "36a306aa1b214cb71c7c1262e752a120b56d690daaf52e1a476e6c8990728295",
+      "bytes": 11396,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/capability-implementations.csv",
+      "git_blob": "0258afb992b1880b6b9fc348cc21c3f66c841bd1",
+      "sha256": "eb4d992319f23ebc1946a6bdb0dddb9175a7e76ad8c39e2ed1f14d6f4adbc824",
+      "bytes": 111960,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/completeness.md",
+      "git_blob": "0f6c4cb8af02cec0bd308a23c61c41cc8d188f2d",
+      "sha256": "1fd4ed6ae1849fe2f823925428ce071fc87775a8baf671a4a01e419379c01868",
+      "bytes": 2769,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/ecosystem-overview.md",
+      "git_blob": "bd30ccf7e9192b153cf747e7bca137529696778d",
+      "sha256": "618285e164ee0e7975f729a2ab64d7f0880b0b79762a5ee8146dcc0c09070e9b",
+      "bytes": 4079,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/evidence-register.csv",
+      "git_blob": "35f585d34f362e265b1572f451e2d6289348eeda",
+      "sha256": "2ce5937f583f1986b82a18ce10c3650fa0449850918a7418ee6c5a45ce43e140",
+      "bytes": 204274,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/evidence.md",
+      "git_blob": "142e3570975c51524e2288968e4773433316ad1a",
+      "sha256": "d969dbf7d8f0bdadfb5c9ecece248ba192555c43a6675d4e99e6cfb2cf4900c1",
+      "bytes": 2088,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/integration-opportunities.md",
+      "git_blob": "40eb110bd62306c93e6fa2601103a4ce1345ab73",
+      "sha256": "2b5ec4eef917afd9611b099dc0c0e778f14b8e316178f0aecbbb832614d803de",
+      "bytes": 2657,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/license-locations.csv",
+      "git_blob": "d723e2223ee117ff910835c5543471917ed891a3",
+      "sha256": "5fb055d4d1ed5f96e1f12947b1bf446a6ee44e9928879c48808b397f7a2e6297",
+      "bytes": 276802,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/licensing.md",
+      "git_blob": "42efd2d3ebc08340655d7b888356065951a62217",
+      "sha256": "4d2f711ce25c63fa249208bffd419d188befda38d7a69a3c3290f54d39158065",
+      "bytes": 5174,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/limitations.md",
+      "git_blob": "59fb5af1d053d3952035e332d0a8bdb86ec3acaa",
+      "sha256": "ccc4371ec888bcdc492051eb5742c3fef45da5675b71673d23424f8d8f2f510f",
+      "bytes": 2742,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/manifest-observations.json",
+      "git_blob": "f990a70fdb21ecfc7263cecac0e63f7e69463e71",
+      "sha256": "401e19c3ec15b8b3a0fabe8c92f8a7b8542b004b73eaf2050117caf63d29d30d",
+      "bytes": 87246,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/methodology.md",
+      "git_blob": "daf58993e01814aa761374b38bf7d36e220ff1ed",
+      "sha256": "0e5eff1e57274076ad22a9a25d40a3e6bf2d1742bae5188bfd081e5a9f7423dc",
+      "bytes": 6520,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/project-assessments.md",
+      "git_blob": "275c05aeb957604becf90f8ba3b79a3721c49bd3",
+      "sha256": "1b98e23fc5de9591908d863d127088f18dfdf1ae667aee27e73e8eeed847fac6",
+      "bytes": 5622,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/project-inventory.csv",
+      "git_blob": "93adb159f7b97635d8ed72e25b60223f9d85cec9",
+      "sha256": "7b1f7613f0b66c1d11f2e1939cdd9813a4bf6ccf760d3839ccd1eebbaaecef94",
+      "bytes": 10153,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/a2a.md",
+      "git_blob": "53ecc4fe88c77a7067bb67697a22a77f9907d71f",
+      "sha256": "b4e600d79de96d5cc8dbaacf6da431beb4dda102cc46325355addd0091db8428",
+      "bytes": 5060,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/acp.md",
+      "git_blob": "3aff722ebfc6a0954664ea4ca7170ff712740953",
+      "sha256": "507f62b0c5ba8c68fc2a45818bda18c93e42598388046b597aec9a68f37f8946",
+      "bytes": 5987,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/agent-skills-standard.md",
+      "git_blob": "3538d074a117ae8fbe3943be57a958c62e472903",
+      "sha256": "8d381aa8284d9d4c161b5cd09fd18c8c2ab329ca103c38fa2a0734519a16a49c",
+      "bytes": 6882,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/aider.md",
+      "git_blob": "2a3701c96915e6a9f6ac250e7add2d0c03c09702",
+      "sha256": "95a81f9566a80b1aadf3015de81d654fb580ca0f229b6fd16686849875bb80e2",
+      "bytes": 9025,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/anthropic-skills.md",
+      "git_blob": "c2c5e4771d33f38af2a35f98f9ef38298d642508",
+      "sha256": "abec7b32b8d99d7a310399616460f388c6e82d3aed45ae786f083fe57bcaeb07",
+      "bytes": 7214,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/autogen.md",
+      "git_blob": "dafb53becbfe6f22bee3fecd49e202ead37bd9f3",
+      "sha256": "b5df864e77db15fd69cf18ff13d863df66be77e8f4090e03c204d4cac8f5af75",
+      "bytes": 7150,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/bubblewrap.md",
+      "git_blob": "0e149f1972d4548519fb55b8bb91e70e6ddd23c9",
+      "sha256": "b5631c82eafa020327abacc2f94db4a990b3a88b71e7fd939e227e0fc3fe4853",
+      "bytes": 5580,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/claude-code.md",
+      "git_blob": "88fe929a6fb9d8e5c5b6f38506bee02eaad061f8",
+      "sha256": "d55a83a070a128d0d6badc00e2ad1216dc8e4256bb7b8e965fe96db021dea0d4",
+      "bytes": 6597,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/cline.md",
+      "git_blob": "cdffa59e92ccbfdf6e6fbd045732163c468193f6",
+      "sha256": "129183178b939299bebf87da5ed0c032c2e256d1c0f880e9bb503dc9847cb9fd",
+      "bytes": 10912,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/codex.md",
+      "git_blob": "9bb66a7ba2c773d92fe0c5aa52ab9ef3d9415a3f",
+      "sha256": "ae4359d68a0b52666b7c60310d02d1951fdc7434f7842b8d652a6936e7dc95b9",
+      "bytes": 10373,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/continue.md",
+      "git_blob": "defaaac19c963f058dbb91f74aab44cfc43e64a9",
+      "sha256": "6b48165da32cda0e9a7ba286776811616a7293278b1e52d507ad252ce21fd6e5",
+      "bytes": 7336,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/copilot.md",
+      "git_blob": "3d7888b0840059ed64c5d60a833bb6eac3079efa",
+      "sha256": "39b384877cbe9ab39cbefbbcbf8f73fa45a779844bfff095f44fffc6f262e0f1",
+      "bytes": 6463,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/crewai.md",
+      "git_blob": "58e39cd767456fd7be10b1ce07efea604f9569f5",
+      "sha256": "62eba63889e8cc1fa310e5d3d406024b39e621d908de84b17ce48688242b81f9",
+      "bytes": 8470,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/daytona.md",
+      "git_blob": "5f1e0dd121b1bceed6925108364634d2a4084d83",
+      "sha256": "ced1e525627ae176e909d75596313277eec888dc29c7963f373cc79e5a24dd4c",
+      "bytes": 4847,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/deepagents.md",
+      "git_blob": "97692d0629fecdbbb6bbc3a53567d60a8f73d8dc",
+      "sha256": "bf5e1a1fb29f7d12e92515144b037ffe2b4d74592031aa827af67ae47271b11e",
+      "bytes": 7910,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/dspy.md",
+      "git_blob": "920bb83de322ed91a4b61221611f5dbf86495d9d",
+      "sha256": "0d7cc8c1ce67513ae1d35397344ca537a34cdf460d628232be5447236ee4c66f",
+      "bytes": 6302,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/gemini-cli.md",
+      "git_blob": "71a9b9065cce361e8e17e9fc02605d6eeb12957a",
+      "sha256": "a58e4d69d2f70cc3d11a737bd74779c947ebf12feb3e64ccb6009557fd52f683",
+      "bytes": 7838,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/langfuse.md",
+      "git_blob": "7ff022a30d360dc907a904aa35ef8e429a25a211",
+      "sha256": "0405bf9a4b872dec96e9f807113d684395a43e779729d23fe9235acbb354fb27",
+      "bytes": 8719,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/langgraph.md",
+      "git_blob": "d12fa7b94e7e1c869563c3ee66eae60a04962943",
+      "sha256": "7f4328b3e31752420e99f921bbda0744ce429fe61656c1e862210b444e602d79",
+      "bytes": 9281,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/letta.md",
+      "git_blob": "c6f59e537ed692ad5feb25928cd8cc1dfbba8043",
+      "sha256": "d978a7b3e46ea290460737e8de84ecba28579cb29d23bf3c95e55f1390360f93",
+      "bytes": 9190,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/llamaindex.md",
+      "git_blob": "af55e67b0efc21fd494723bc18c21b41ebf75381",
+      "sha256": "3ddebb4023691b0ad9503d338f1991c3cb218ec422b291d57ba989e59f097ea7",
+      "bytes": 6654,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/llmlingua.md",
+      "git_blob": "c21a19ab62923f6357a73c07d9178311d6316763",
+      "sha256": "55221e2d50f441e8680b91ae25ff694d40c3c5579fe0ff6b4c46a699e3d46a20",
+      "bytes": 6961,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/mcp-python-sdk.md",
+      "git_blob": "1bef9bc5a42708cc2a62dc8553bd4d31fd6373c2",
+      "sha256": "759281d514820114c9288a87822c9f64d0421d4ca20961cd86de6d49dc6d9944",
+      "bytes": 7252,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/mcp-registry.md",
+      "git_blob": "78916154b16021f60a7a54cd8e0efadf51451499",
+      "sha256": "a08071fc36ea8ce7c6426282e6a9d51a6fcdd96cbb04ecb7b26a8207f4739dee",
+      "bytes": 9062,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/mcp-spec.md",
+      "git_blob": "0da253cee22e21d1195a684caddb196d37c65265",
+      "sha256": "2c94890d00d537a94186a53c51a03b91b3175c1f5b868f17c2874af86df901e6",
+      "bytes": 7662,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/mem0.md",
+      "git_blob": "ab88c95b9acdc13fce532d30838c483452a6a11d",
+      "sha256": "491064ce8abae15217bfb6e6f5d7c5053a55d87cf74898dcad7bdc351c3f352c",
+      "bytes": 7543,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/microsoft-agent-framework.md",
+      "git_blob": "26506277153bb6adb21c3b29ffbca8b262d81011",
+      "sha256": "98d2bc8878e1ec3fc7a07a39eb690a7836c734984953e63c3d3790188a966b12",
+      "bytes": 11828,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/ollama.md",
+      "git_blob": "5e5df1cd6c4277c250ac363cb676d98b6ee4b8e8",
+      "sha256": "2fe7564018c09612f88d8d3281fd609de29f32d8123f220e8c4079952798f04e",
+      "bytes": 6185,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/openai-agents.md",
+      "git_blob": "7ca11a8d7c5b6bf4fc283d7e78357e0813af7cc6",
+      "sha256": "4073593a30584e182112869c08a028e10decc628ecd3416a34449bf140aecd8f",
+      "bytes": 9719,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/openai-skills.md",
+      "git_blob": "bf69b37d7de54d881e545401d3e897c61de09002",
+      "sha256": "b938edb46f70a12fce3d5d8c1fd35ab72c5d601795c16799722731012da99294",
+      "bytes": 6987,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/opencode.md",
+      "git_blob": "655ac44c5286f977aa8a362f4d37df7357f61658",
+      "sha256": "a7c7f8ef35ea75535f7bd1ee567208e0f75b9af42bf0ed2bfccb38c612837070",
+      "bytes": 10332,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/openhands.md",
+      "git_blob": "2e9a0032624fc868690fe4bb01f6ee0c30a8eaf7",
+      "sha256": "fb654b17343eba26f70bc751b5473d32607b367f3190116b53078a12ffa15620",
+      "bytes": 15156,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/phoenix.md",
+      "git_blob": "6744b960ac97df65f6c3ef24771c0ee1c9601879",
+      "sha256": "f3cae8805db414d7c59e41de1ec4444c6b9a346eb8350183da87a32700a92dbd",
+      "bytes": 6791,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/promptfoo.md",
+      "git_blob": "1636b053d170f5983d6b18f57790be56ec060583",
+      "sha256": "4e9319781040acfdf2f0cf0b2ce779d24e218c10e6595eab26f85bb75626b7de",
+      "bytes": 7182,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/pydantic-ai.md",
+      "git_blob": "1b78a1ab05fbfbeba33c0675d0c59b7e58c4f8fc",
+      "sha256": "ee6c3867b8acb5a6d7bda68cfb5ff0e819545bccf4d3cbab4ce409200a18cd34",
+      "bytes": 10679,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/qmd.md",
+      "git_blob": "613d6a9d96b1fbfa32ea48dc2dada5374f9a0e8f",
+      "sha256": "da5d59313d07871fa2608914b85c7c533811631b4cafafc2b42708c3bd020ca9",
+      "bytes": 7462,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/roo-code.md",
+      "git_blob": "047bbe41dd0720c12a9580da3c86df0f7d4c4ec4",
+      "sha256": "cb476eb05bb0dd432ed980919d3a26b24d65ee62d3e0802596177d4f21f36f16",
+      "bytes": 10324,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/semantic-kernel.md",
+      "git_blob": "1ca9d063a86ddfd46793f9fbf76d4bfde31e2911",
+      "sha256": "518c30f61b65445310c755deb808c9ff3b4df27f80b628e55b62a5dee39669b5",
+      "bytes": 8618,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/smolagents.md",
+      "git_blob": "6661376b2b41f9435b37168fdce22899e611000e",
+      "sha256": "521014aafa774cae1cd8b7a4a635a47a13c0ff381a88b551872628a3cc4b87eb",
+      "bytes": 6577,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/superpowers.md",
+      "git_blob": "239cca4fdde9fc6b58f384bb5c6ca70e42e0dcae",
+      "sha256": "b9fc54fff58a42c08aa969e444db6f2dfc8fda1595806bef6e6d8089ee4763ac",
+      "bytes": 6014,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/projects/swe-bench.md",
+      "git_blob": "b15e7a3274ae968b77549b2a339c47fb96aca7e5",
+      "sha256": "600fc310121c1f7323ad051891fb6bc40dc5b13004f1451cfe736b8c74223537",
+      "bytes": 7037,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/research-summary.json",
+      "git_blob": "19057fc3c7b3ea05cea5c048aa84ded69d849739",
+      "sha256": "2837578cd5d50f1b01b5f42c518c4fe4f49879e9ffd730544ecdd61cc2938118",
+      "bytes": 536,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/review.md",
+      "git_blob": "1ff119ef870576f2f6ac3fbf8bdc7bac642bfdf4",
+      "sha256": "5ad90b45ae8fc3fb87b8d250f9999b07756edf01953c2e34e400d10f5bea4793",
+      "bytes": 3534,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/security.md",
+      "git_blob": "2ece952e76ea6c6c2dcc69ec449fb6a9eec439df",
+      "sha256": "51e7595d1a6dd398489eaf2a59848fa93fc29739b5642605185a07c9d4207038",
+      "bytes": 3521,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/source-provenance.json",
+      "git_blob": "e8de7883edd4ab4b6a3e3c53619c3efc0a630893",
+      "sha256": "9693180aafad6b27136461847c3756213289a3dd881fb347f414ca1b46804356",
+      "bytes": 60726,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/validate_research.py",
+      "git_blob": "7ca97b5c343349b3f04e9af8e1eb0863404e7d69",
+      "sha256": "b2c387d63bd6be78fa0ba0d84dac5167dca6413785e0257f0fc82a48ea93fd3b",
+      "bytes": 6439,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/validation-results.json",
+      "git_blob": "d23e283d44219910bae7d779e2d449a25ac51732",
+      "sha256": "c136e61f9963df795fd7ad0073583ed160072e6f4561608125e0b319ae72e5be",
+      "bytes": 952,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/ecosystem-2026-12/verification.md",
+      "git_blob": "7c7c1eea9bf4e86491ec9a02a635d2a244dfbb35",
+      "sha256": "61e1b80c165602c6606de290f00581de0a3925f761c861f5770c0f0902695064",
+      "bytes": 2783,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/README.md",
+      "git_blob": "de83bcb7ddf83df06bfa5f29a069ff3d54a40ccc",
+      "sha256": "4034493cfebca39cab86b8dc6383668dbeeb84c9b494bf0ff548156a20f8d219",
+      "bytes": 2475,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/alias-register.csv",
+      "git_blob": "48426e90aff021af85f34c92c4a28cf010641e9d",
+      "sha256": "e81b5720d038a7a001b5a294bdd281aa7b53975cf9fb938eb57b2b6b4b9ed319",
+      "bytes": 5267,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/architecture-design-input.md",
+      "git_blob": "152ecf77102f4250d053d5a265aa1decfcf2c257",
+      "sha256": "9fac1cf23a2fd71c3fe26dc4b80e85e806eaf4fb7a7d5ad3df5bbf37a5e934fe",
+      "bytes": 2733,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/arexon-innovation-candidates.csv",
+      "git_blob": "ec1fef5ab0a37f96e552de1881d93acc7e96bd90",
+      "sha256": "38e15055ec35ea7bc9ba82a7b1ef5ee6147d77f4c8d2eb552faeab6e0bb993ab",
+      "bytes": 16051,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/benchmark-methodology.md",
+      "git_blob": "de7ba7576c8160613353e0e4d2f5bc66faabe086",
+      "sha256": "d9d18a3e56e1828e06255a896ccae93cdb753f30126e24452ed779b064161d73",
+      "bytes": 11225,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/benchmark-protocol.json",
+      "git_blob": "4dd7809d61fc2d82e51cfe29ee79e52c14520c06",
+      "sha256": "71287c4c499601850b0d6c8f7393dd6fa15c743017d1bd6c2eaddf70d1bace91",
+      "bytes": 2254,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/capability-catalog.csv",
+      "git_blob": "34dd91eae96b4d6ed3ecc1aca2abc765e6446083",
+      "sha256": "a0acae302e14be6fbc5f18995a7d239b8f0818d843d0ae66958520618292077c",
+      "bytes": 13094,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/capability-catalog.json",
+      "git_blob": "da5db57019766f4c55733172fd29489911e9fa37",
+      "sha256": "d205a100fe1c8bbbc2bd2133a8c6978c0c94ef5236402cd3e657f37cfb7fac90",
+      "bytes": 4316552,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/classification-decisions.csv",
+      "git_blob": "11b916d4be4a47d66d1bd522181c471ac50eccc7",
+      "sha256": "0b0ed2a6eccee65239ecc9d3d73387313f3abfd40737ba88a156236db3c87f2f",
+      "bytes": 62289,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/compatibility-matrix.csv",
+      "git_blob": "1c2c8635567e97cb925439f40717405e960809a2",
+      "sha256": "9efb3000991e2b45e8c1a9042a9d5fcd2dc4d323cddd4025aa283fb47ca2fa2a",
+      "bytes": 89800,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/compatibility.md",
+      "git_blob": "230a3164d475456295a55270c6f9e7451f82dbd1",
+      "sha256": "78c3e05e3aafb05e8fc7c8e98f45b84e3e978b5b24af71772729470a36b24811",
+      "bytes": 2088,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/competitive-capability-matrix.csv",
+      "git_blob": "2dc6b16ff283ceb0f7a2d3aaa56e1cbcea12384d",
+      "sha256": "627f6225fb08867fbab07ab9883dcefd642bbaaa04985f0f2d294af331a82f5c",
+      "bytes": 1463147,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/competitive-concept-map.csv",
+      "git_blob": "aeeb7dd8d02ae9cc69beec9319ccd03ffd19e4fe",
+      "sha256": "55b24d896042678b4260ccf4cc0b311aabdfe26c09daec97280cd34db4d1aa45",
+      "bytes": 23612,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/competitive-matrix.md",
+      "git_blob": "183fda65f0b1415cf599a4dff92fef45b17f933f",
+      "sha256": "02d20137d820898d0511dbf993af352e1db5efdfb60cb14202f5fb04b80ba7c3",
+      "bytes": 1587,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/completeness.md",
+      "git_blob": "5050acc51a16cdc3c3eb2974cd984a045070b8d1",
+      "sha256": "361b6e386a005bc930f14bf02096b76a567156cf7087e6759272b8ea422252bf",
+      "bytes": 3058,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/data-contract.json",
+      "git_blob": "acefb078a94dc5dfc2a5ff7f9c8a81f773f4fe87",
+      "sha256": "ed766a107c96959baf4bb882221df9331c48bf1a134a67ae6118649b85b336d4",
+      "bytes": 3382,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/dependency-analysis.csv",
+      "git_blob": "0a6cdf18522bf1ecf4c2cad0925c790510dcb10e",
+      "sha256": "471ddbc8e6aaedb51ff2f03f1b418717f92fb4f864ec414fef85c0c31780cf46",
+      "bytes": 59836,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/dependency-analysis.md",
+      "git_blob": "be08e90ad034f1baee7ee65b083d1397ea2e0e6d",
+      "sha256": "daab020f7567a9f57f48f96cbc1ce6ceb01d6be9bf42d77306f2c7b974e464f4",
+      "bytes": 1913,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/duplicate-content-register.csv",
+      "git_blob": "95ff4644a070c4a910ca184202b474356293021d",
+      "sha256": "9cd19c1f8e174bcb56d494b65ca9d5fbd8666dba5607b508bea70c9044cf815b",
+      "bytes": 106837,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/ecc-functional-parity.csv",
+      "git_blob": "b819d69c765f7e1f41a3ec01c67b1fe8de8aecde",
+      "sha256": "331352f7825569387bd098db763268c31814bb233ac8258d8b92fa15b2ee05a5",
+      "bytes": 2781325,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/ecc-parity.md",
+      "git_blob": "bf7138eb128009c8c8c1ab38734ea76f546f3531",
+      "sha256": "a1e3434bd92d6d353ef393cd5c9bbbcb9ca035f73a6e9736e5f6f677df66a2e1",
+      "bytes": 3153,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/functional-gap-analysis.csv",
+      "git_blob": "0dc19fcd6d96ed428b288f035cb0ec81b7902ea9",
+      "sha256": "4b67073fccd4ac9fbd052c0b63ebeef36fe72ced7251fdc6da17faeca1a93f62",
+      "bytes": 3292,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/functional-gap-analysis.md",
+      "git_blob": "2d14df7edbfd853c71f34089fdebda592cf2e117",
+      "sha256": "f46137e365c9f5ded77a59dde9fd0838ca389882d9faece10d2ac3b5933b33ed",
+      "bytes": 1187,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/implementation-priorities.csv",
+      "git_blob": "b6a99553ab8cf717c97690a55fc5a9b9870f9086",
+      "sha256": "8dc03370e2e432ed7a37be266dad870895f9477372423e77e2a6309c44cde8b9",
+      "bytes": 29141,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/implementation-priorities.md",
+      "git_blob": "a6a194b5822e63185f827b48ca9e0dfe89b1a12b",
+      "sha256": "6841025925e6bb128ef41302e0d1bf54fa3ddd1110efff1a818dcefe290de328",
+      "bytes": 2776,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/implementation-source-admission.csv",
+      "git_blob": "ace992965a1a249c26e7428c152bf16cf4d21e10",
+      "sha256": "afe942f0f9c6a26a1d825233ec1290b40f4b876413903aa5386aa8dc392206e1",
+      "bytes": 202041,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/innovation-candidates.md",
+      "git_blob": "81082a8e1cbf13dae3084e6b9e939622eeec3a4d",
+      "sha256": "5317778eb1f114d22236b968702534cd0aef1f0651981e283b1ad4dce5b36d18",
+      "bytes": 1744,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/input-manifest.json",
+      "git_blob": "596b9255798070516a8e021b8ba8fb3291a67cb8",
+      "sha256": "732085f6c0ccbdf1e0eb9500160783a07623ff4e2fe5f22a23c760f2b8c328eb",
+      "bytes": 56085,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/licensing-decision-register.csv",
+      "git_blob": "3ce42c37d0d6298bc0975c3ef5a13ee999c04a74",
+      "sha256": "a7f575e2d76909d85edf604b78fac99edc2229328588e2b5e612eb5ff052c4d9",
+      "bytes": 299144,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/licensing-decisions.md",
+      "git_blob": "b8ed102e2c78aa66bbf8cbf99cdb807ba975d485",
+      "sha256": "a3b4bfc87a7f9cf3c1b0acfff4bc37dd9578d7b274f73631ae75a3454ae40f24",
+      "bytes": 2559,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/mapping-edges.csv",
+      "git_blob": "8d3e45598ebd6406e387106876dc11f84e815c76",
+      "sha256": "6386126e1449e08f21a7b9fc09a624d5ecf17ee03fc99e5f2df96cec80137f2d",
+      "bytes": 8783825,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/normalization-method.md",
+      "git_blob": "796c62d3027963690a31911297e2795ec0d6bbc0",
+      "sha256": "0fc5d89d512c0656a832d3c1de64581f8b9808f56877df02da610de42468e380",
+      "bytes": 5872,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/normalization-ontology.json",
+      "git_blob": "4994d3888d8c9d5f2d31ddf20698cd4d51c05c1e",
+      "sha256": "80c75c151ba3c93687048eb171aa94b2f8b59f0ae7634eaeb56325c6ed2e3dc3",
+      "bytes": 2007,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/relation-summary.json",
+      "git_blob": "305217458dd3403fa63413db82c866df3a7a6241",
+      "sha256": "30cb7563fa1b081e7c7560384f7eaa694f53268054cb9a8b689145f0fe98db6a",
+      "bytes": 1413,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/research-limitations.md",
+      "git_blob": "6d80302b1c502c545d47febe74a571c16927c9ff",
+      "sha256": "27e63e03c2fc2ca004243f9025db541119e9d64a3372ae1f29290028ca16ae75",
+      "bytes": 2644,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/review.md",
+      "git_blob": "47a039e1a0a2b9b805d27ce7c214b74aee19ecd3",
+      "sha256": "1a188ff242db52bea96913cc858409e2490efb1e5566765636228e7186a3a0cc",
+      "bytes": 4796,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/skill-agent-ecosystem.md",
+      "git_blob": "0ffcbb490551b73c87c3764f6de80bb3039b1c71",
+      "sha256": "7bdaf8f829769509cfeda4f6bc392aceb0ad25f74a00d988012876846e00286b",
+      "bytes": 2832,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/skill-agent-package-proposal.csv",
+      "git_blob": "ea66c18c67c7f634c32c8bc865e3ac2b73a0ab47",
+      "sha256": "70cd039dceacd0be6b9fd30f171238e9a0e1185b00510645b75f6a37356e040d",
+      "bytes": 21648,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/source-traceability.csv",
+      "git_blob": "c21ca044038805644e5ade6328c34c521432eee2",
+      "sha256": "e5f739c954e5025d27caa8229e2cab34321473585ace0756da9d80f37e286d16",
+      "bytes": 11448832,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/source-traceability.md",
+      "git_blob": "aa3587ca2a16c7e118bd57f669b9bec39e36482f",
+      "sha256": "01283ffb5a828cc1a8d9beaa4dfca619f76336302ac14f53f3f64955172c3f0f",
+      "bytes": 2054,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/source_inputs.py",
+      "git_blob": "09518fc6b441658c416f81e8003ea054fe0e66e6",
+      "sha256": "bdec03b6118e4fbcb13e2db26aed794ceb7733b3d1fd11df1cd79a57827f5fb5",
+      "bytes": 4341,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/specialist-use-cases.csv",
+      "git_blob": "214a49ab6805a70c2327aa70306fbe6b0a764e6b",
+      "sha256": "9b2279ef436e34f8580f3114cb68f7a92f421c726a1a8693a45ff4b17e8f1399",
+      "bytes": 806927,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/summary.json",
+      "git_blob": "08be708ca8c2a408f8288f149669621dcd4c0287",
+      "sha256": "4467eda035f8963522723c66e69d6c635d0922f2f3eb9a98bbc53443fbe81fee",
+      "bytes": 1163,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/test_matrix.py",
+      "git_blob": "125b30aa4795e118268ff95bd40142141e539560",
+      "sha256": "efc1cf03862f20bcb2bcc048c623dd5cc26aeb77a61075e04a8ae2d45767290c",
+      "bytes": 7622,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/unified-capability-catalog.md",
+      "git_blob": "401a7457a001dad317b4ee8e67c33f6aefd280e4",
+      "sha256": "416435989d55fa9873988c144d367886b28bcd3391274f3f6e43652559dae138",
+      "bytes": 8284,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/validate_matrix.py",
+      "git_blob": "b4b9e431cf9a7312ca739714954f479afcac29d7",
+      "sha256": "9de311d25dbefb2309f5cabfa9cca05aa7eefda63b65fa70090b73f73e1e8c76",
+      "bytes": 16156,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/validation-results.json",
+      "git_blob": "7623c09518f3ba201ea4db0ad0b884428c28bda1",
+      "sha256": "4b24ca705245473b148f37a4203be289fdc6b58334e1ba319c9505140ceb82ef",
+      "bytes": 651,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/unified-capabilities/verification.md",
+      "git_blob": "fb46973d5fabeaed98c3c57d4364fd4811c666ed",
+      "sha256": "12fe1b1433086b49b2bfc0ff61b67324455253bfdae049edb715304554e52d97",
+      "bytes": 2124,
+      "mode": "100644"
+    }
+  ],
+  "file_count": 243,
+  "bytes": 45290571,
+  "scope": "All tracked public accepted Stage00\u201304 content; not installed/private sources"
+}
