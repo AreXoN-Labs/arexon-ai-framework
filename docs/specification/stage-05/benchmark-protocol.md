@@ -63,3 +63,47 @@ all planned/admitted/attempted/success/timeout/blocked/failed denominators and m
 sensitivity. Correct multiple confirmatory comparisons; label exploration. Include
 all-attempt and success-conditioned time/cost. No supremacy or percent savings can
 be asserted before actual qualified runs and independent protocol review.
+
+## BP03 owner-required Stable qualification addendum
+
+Current protocol is [AREXON-BENCH-PROPOSAL-002](../../research/unified-capabilities/benchmark-protocol.json),
+version0.2-bp03. The [original001](../../research/unified-capabilities/benchmarks/archive/benchmark-protocol-001.json)
+is archived unchanged; changing controls creates a new experiment identity.
+All model/native experiments remain **NOT_RUN**, ECC execution admission **BLOCKED**.
+No global ECC/Codex configuration is modified by preparing this protocol.
+
+Mandatory arms: A=Codex alone, B=same Codex+exact ECC, C=same Codex+exact accepted
+AreXoN. Freeze identical owner tasks/input/instructions, model/reasoning/Codex version,
+comparable hardware/images and permissions/tools, distinct isolated sessions, controlled
+cache strata and all framework/version digests. Framework-specific instructions are
+the declared intervention, never a hidden change to task quality criteria. Use six
+balanced arm orders and the accepted repeated paired design; preserve every retry,
+correction, failure and blocked cell. Freeze task-specific grading/noninferiority
+margins and independent review before pilot; no retrospective favorable thresholds.
+
+Measure native input, noncached input, cached input, output and total without subset
+double counting, observable cost, wall time, errors/retries/corrections, whole-tree
+CPU/RAM, recovery, security and stability. Include framework/agents/reviews/tools and
+all retries. Missing counters are null/UNAVAILABLE; total input minus cached input is
+valid only when the provider confirms identical/subset scope. No byte-derived fake
+native token counts. Report uncertainty, paired task/domain intervals and multiplicity.
+Comparable quality/completeness/security to ECC is mandatory; omission of required
+work fails regardless of efficiency. Superiority requires actual qualified results.
+
+[Public original task pack](../../research/unified-capabilities/benchmarks/public-task-pack-001.json)
+contains12 input/rubric scenarios covering coding, bugs, audits, documents, data,
+long instructions, multistage work, recovery, security and agent collaboration,
+plus research/business tasks. It is reproducible synthetic MIT material; executable
+and blinded grader qualification remains NOT_RUN. Public expected answers stay outside
+the model's admitted input/tool scope; use held-out variants and leakage controls.
+Private tasks/graders/results remain separate and are never exported with this pack.
+No benchmark engine or native run is implemented by this documentation update.
+
+The [ECC parity gate](../../development/ecc-parity-gate.md) and this comparative
+qualification are both mandatory before Stable1.0. BP03 implementation continues
+independently; neither future experiment blocks safe offline core authoring.
+
+The current long-instruction fixture tests coverage receipt/final-marker retention,
+not80independent semantic constraints or comprehension. Recovery/journal and agent
+role fixtures do not yet exercise real interruption or agent processes; their future
+admitted harness/graders and full overhead observation remain NOT_RUN.

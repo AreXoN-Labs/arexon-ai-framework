@@ -68,18 +68,19 @@ AreXoN AI Framework aims to address these challenges through modular architectur
 BP01 (`0.1.0a1`) was accepted and merged; its [development pre-release](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.1)
 preserves original artifacts and **PARTIAL** qualification. [Closure](docs/reports/bp01-acceptance.md).
 
-BP02 candidate `0.1.0a2` adds actual strict record/port validation, operation-bound
-default-deny policy and metadata-only source identity APIs. POSIX safe reads and
-bounded loose Git objects are implemented; Windows source reads remain UNAVAILABLE.
-Use [installation](docs/user-guide/installation.md), [CLI usage](docs/user-guide/usage.md),
-[BP02 API boundaries](docs/development/bp02.md) and [results](docs/reports/bp02.md).
-The runtime CLI remains the BP01 command set. No DB, project discovery, model/client
-integration, stable release, full ECC parity or token-saving claim.
+BP02 (`0.1.0a2`) was accepted and archived in its [Pre-release](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.2);
+[closure](docs/reports/bp02-acceptance.md) retains PARTIAL and all limits.
 
-Stages 00–05 remain the accepted implementation basis: one local core, C01–C09,
-24 record kinds, 22 port contracts, nine designed SQLite tables and 18 ADRs.
-Full 9 Foundation / 8 MVP criteria and BP08 integrated qualification remain open.
-BP03–BP08 are NOT_RUN; BP03 requires owner acceptance of BP02.
+BP03 candidate `0.1.0a3` implements declared synthetic hierarchy/discovery, original
+inert bundle metadata/dependency plans and `skills/agents list|show --input -`.
+[Technical API](docs/development/bp03.md), [results](docs/reports/bp03.md),
+[installation](docs/user-guide/installation.md) and [usage](docs/user-guide/usage.md).
+No native discovery/delivery, bundle activation, SQLite or model execution is claimed.
+Windows filesystem features remain UNAVAILABLE; metadata stdin CLI is independent.
+
+The accepted basis remains one local core/C01–C09,24 record kinds,22 interfaces,
+nine designed tables and18 ADRs. Full Foundation/MVP and BP08 qualification remain
+open. BP04–BP08 are NOT_RUN. Stop before BP04 owner acceptance.
 
 ---
 
@@ -198,7 +199,7 @@ Compatibility will be documented only after successful technical qualification.
 ## Installation
 
 An original pure-Python wheel and sanitized result are provided by the successful
-BP02 PR Actions artifacts (30-day retention), with accepted BP01 preserved in the
+BP03 PR Actions artifacts (30-day retention), with accepted BP01 preserved in the
 Pre-release above; building from reviewed source is also
 supported. There are **zero third-party Python runtime dependencies**. Use admitted
 CPython 3.12.16+, 3.13.18+ or 3.14.11+ within those branches; the recommended candidate
@@ -224,8 +225,8 @@ arexon update inspect
 
 [Usage and exit codes](docs/user-guide/usage.md) describe actual behavior. Diagnostics
 report the running OS/architecture/Python; JSON uses the closed BP01 envelope 2.0.
-`init`, reader/skills/agents/workflows/state/token/client operations remain explicitly
-UNSUPPORTED. No hidden model calls, SQLite initialization or background process.
+`skills/agents list|show` additionally inspect explicit stdin metadata. `init`,
+reader pages, activation/run, workflows/state/token/client operations remain UNSUPPORTED. No hidden model calls, SQLite initialization or background process.
 
 ## Security
 
@@ -265,7 +266,9 @@ Planned evaluation metrics include:
 
 Comparisons with other frameworks will be based on documented methodologies and reproducible evidence.
 
-No performance superiority is claimed at the current development stage. The [proposed benchmark methodology](docs/research/unified-capabilities/benchmark-methodology.md) defines controlled tasks, repetitions, admission, independent grading and failure reporting; all experiments remain NOT_RUN.
+Stable1.0 requires the [ECC functional parity gate](docs/development/ecc-parity-gate.md),
+with all1644 source entries accounted for in the [progress ledger](docs/reports/ecc-parity-progress.csv),
+and the preregistered three-arm comparative benchmark. No performance superiority is claimed at the current development stage. The [proposed benchmark methodology](docs/research/unified-capabilities/benchmark-methodology.md) defines controlled tasks, repetitions, admission, independent grading and failure reporting; all experiments remain NOT_RUN.
 
 ---
 
@@ -315,7 +318,7 @@ The authoritative stage sequence is in [ROADMAP.md](ROADMAP.md):
 | 03 | Unified Functional Capability Matrix — accepted / merged PR #5, PARTIAL retained |
 | 04 | System Architecture Design — accepted / merged PR #6, PARTIAL retained |
 | 05 | Technical Specification — accepted / merged PR #7; PARTIAL retained |
-| 06 | Implementation Foundation — BP01 accepted; BP02 candidate implemented; BP03–BP08 NOT_RUN |
+| 06 | Implementation Foundation — BP01/BP02 accepted; BP03 candidate implemented; BP04–BP08 NOT_RUN |
 
 See the [Stage 00 report](docs/reports/stage-00.md),
 [development workflow](docs/development/workflow.md) and

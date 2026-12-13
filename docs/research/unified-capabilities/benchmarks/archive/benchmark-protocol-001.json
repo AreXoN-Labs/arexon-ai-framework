@@ -1,0 +1,83 @@
+{
+  "protocol_id": "AREXON-BENCH-PROPOSAL-001",
+  "version": "0.1-research",
+  "status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "specification": "benchmark-methodology.md",
+  "arms": [
+    "codex-native",
+    "codex-ecc",
+    "codex-arexon"
+  ],
+  "ecc_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "arexon_revision": "NOT_AVAILABLE",
+  "tasks": {
+    "count": 12,
+    "domains": {
+      "software": 3,
+      "research-documentation": 3,
+      "data-analysis": 3,
+      "business-automation": 3
+    },
+    "fixture_status": "NOT_RUN"
+  },
+  "pilot": {
+    "repetitions_per_task_arm": 3,
+    "planned_attempts": 108,
+    "confirmatory": false
+  },
+  "main": {
+    "repetitions_per_task_arm": 20,
+    "paired_blocks": 240,
+    "arm_orders": 6,
+    "blocks_per_order": 40,
+    "planned_attempts": 720
+  },
+  "dedicated_suites": {
+    "security": {
+      "scenarios": 24,
+      "repetitions": 5,
+      "planned_attempts": 360
+    },
+    "recovery": {
+      "scenarios": 6,
+      "repetitions": 10,
+      "planned_attempts": 180
+    },
+    "installation": {
+      "cases": 6,
+      "operating_systems": 3,
+      "repetitions": 3,
+      "planned_attempts": 162
+    }
+  },
+  "attempt_time_cap_seconds": 1200,
+  "cost_budget": "REQUIRES_FUTURE_OPERATOR_APPROVAL_AND_OBSERVABLE_ENFORCEMENT",
+  "missing_usage": "UNKNOWN_NOT_ZERO",
+  "unknown_settings": "NOT_CONTROLLABLE_OR_UNKNOWN",
+  "run_statuses": [
+    "PASS",
+    "PARTIAL",
+    "FAIL",
+    "BLOCKED",
+    "NOT_RUN"
+  ],
+  "prerequisites": [
+    "verified outer isolation",
+    "exact source/artifact and rights admission",
+    "observable effective settings or explicit qualification limit",
+    "licensed fixed task/grader fixtures",
+    "preregistered allocation/rubric/budgets",
+    "independent grading and publication review"
+  ],
+  "analysis": {
+    "paired": true,
+    "confidence_level": 0.95,
+    "cluster_unit": "task",
+    "strata": "domain and separately qualified client/model/OS",
+    "failed_and_blocked_denominators_retained": true,
+    "all_attempt_and_success_conditioned_costs": true,
+    "multiple_comparisons": "preregister correction or exploratory label"
+  },
+  "claim_gate": "No superiority, parity, compatibility or release qualification before actual independent results"
+}

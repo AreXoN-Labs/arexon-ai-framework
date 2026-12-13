@@ -1,6 +1,6 @@
 {
-  "protocol_id": "AREXON-BENCH-PROPOSAL-001",
-  "version": "0.1-research",
+  "protocol_id": "AREXON-BENCH-PROPOSAL-002",
+  "version": "0.2-bp03",
   "status": "PARTIAL",
   "execution": "NOT_RUN",
   "specification": "benchmark-methodology.md",
@@ -10,16 +10,16 @@
     "codex-arexon"
   ],
   "ecc_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
-  "arexon_revision": "NOT_AVAILABLE",
+  "arexon_revision": "REQUIRES_FUTURE_ACCEPTED_EXACT_ARTIFACT",
   "tasks": {
     "count": 12,
     "domains": {
-      "software": 3,
-      "research-documentation": 3,
-      "data-analysis": 3,
-      "business-automation": 3
+      "software-workflows": 3,
+      "documents-and-instructions": 3,
+      "data-and-state": 3,
+      "business-and-collaboration": 3
     },
-    "fixture_status": "NOT_RUN"
+    "fixture_status": "ORIGINAL_PUBLIC_INPUTS_AND_RUBRICS_PREPARED; GRADER_AND_NATIVE_QUALIFICATION_NOT_RUN"
   },
   "pilot": {
     "repetitions_per_task_arm": 3,
@@ -79,5 +79,47 @@
     "all_attempt_and_success_conditioned_costs": true,
     "multiple_comparisons": "preregister correction or exploratory label"
   },
-  "claim_gate": "No superiority, parity, compatibility or release qualification before actual independent results"
+  "claim_gate": "No superiority, parity, compatibility or release qualification before actual independent results",
+  "supersedes": "benchmarks/archive/benchmark-protocol-001.json",
+  "task_pack": "benchmarks/public-task-pack-001.json",
+  "identical_controls": [
+    "Task/input/owner instruction digests identical across arms; only declared framework layer differs",
+    "Exact Codex build/model ID/reasoning level and tool availability fixed",
+    "Comparable admitted hardware/OS image and per-arm isolated state",
+    "Fresh independent sessions; no cross-arm memory or grading access",
+    "Explicit cold/warm cache strata with reset/witness procedure",
+    "Preregistered six balanced arm orders and paired repeated allocation",
+    "Exact all-component source/artifact/license/permission/isolation identities"
+  ],
+  "metrics": [
+    "correctness",
+    "completion",
+    "mandatory_instruction_compliance",
+    "input_tokens",
+    "uncached_input_tokens",
+    "cached_input_tokens",
+    "output_tokens",
+    "total_tokens_without_subset_double_count",
+    "cost_when_observable",
+    "wall_time",
+    "errors",
+    "retries",
+    "required_corrections",
+    "process_tree_cpu",
+    "process_tree_peak_rss",
+    "recovery_integrity",
+    "security_violations",
+    "stability"
+  ],
+  "overhead_scope": "Include framework startup/installation scope separately, auxiliary agents, reviews, tools, retries and recovery; retain failed attempts and unknown child telemetry",
+  "success_gate": {
+    "work_omission": "FAIL regardless of token/time savings",
+    "quality": "At least comparable correctness/completeness/security to ECC under preregistered noninferiority criteria",
+    "security": "Zero observed critical violations; disclose finite-test scope",
+    "claim": "No superiority or percent saving before independently qualified results",
+    "margin": "Freeze task-specific minimally acceptable correctness and noninferiority margins before any pilot; independent review required",
+    "uncertainty": "Paired task/domain-aware95percent intervals, multiplicity correction, all-attempt denominators and missing-data sensitivity"
+  },
+  "private_benchmarks": "Separate nonpublic operator-owned task packs and reports; no private data exported or pooled silently with public results",
+  "task_pack_sha256": "f7d9c8423cf593d366a4c1bf5be1724cbf457693cd32973d0c1ae9f8ec41f2a1"
 }

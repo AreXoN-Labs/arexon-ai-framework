@@ -1,6 +1,6 @@
 # AreXoN AI Framework — Development Roadmap
 
-Status: BP01 accepted; BP02 actual contracts/policy/source candidate; overall PARTIAL. No stable framework release,
+Status: BP01 accepted; BP02 accepted; BP03 hierarchy/metadata candidate; overall PARTIAL. No stable framework release,
 qualified AI-client integration or benchmark superiority is claimed.
 
 ## Vision
@@ -22,7 +22,7 @@ areas remain below as an unimplemented backlog, rather than approved modules.
 | 03 | Unified Functional Capability Matrix | Accepted / merged PR #5 — qualification remains PARTIAL | Full source accounting; KEEP/IMPROVE/REPLACE/REMOVE/ADD/INTEGRATE/DEFER/RESEARCH decisions, requirements and future benchmark protocol |
 | 04 | System Architecture Design | Accepted / merged PR #6 — qualification remains PARTIAL | Nine logical owners, 22 conceptual ports, 18 ADRs and complete accepted requirement allocations; no runtime qualification |
 | 05 | Technical Specification | Accepted / merged PR #7 — qualification remains PARTIAL | 24 record contracts, 22 typed ports, nine-table state proposal, eight bounded implementation packages and exact 9 Foundation / 8 MVP criteria |
-| 06 | Implementation Foundation | BP01 accepted / merged PR #8; BP02 candidate; BP03–BP08 NOT_RUN | Actual owned wheel install, runtime CLI, security/lifecycle tests and explicit per-platform evidence |
+| 06 | Implementation Foundation | BP01/BP02 accepted / merged PR #8/#9; BP03 candidate; BP04–BP08 NOT_RUN | Actual owned wheel install, runtime CLI, security/lifecycle tests and explicit per-platform evidence |
 
 See the [Stage 00 report](docs/reports/stage-00.md),
 [checkpoint](docs/reports/stage-00-checkpoint.md) and
@@ -94,7 +94,7 @@ Track accepted work in GitHub; proposals do not constitute release commitments.
 
 ## Stage 05 implementation readiness proposal
 
-The [specification](docs/specification/stage-05/README.md) retains C01–C09 and all prior allocations. BP01 first delivers a trusted installable CLI with runtime-only diagnostics; BP02–BP04 Foundation, BP05–BP07 MVP and BP08 integrated release qualification follow. No third-party Python runtime dependency is selected. Exact runtime/build/backend/platform intake gates apply before execution/release; future native integration gates do not block independently authored source. This historical specification is now accepted for implementation. BP01 product tests exist; benchmarks and later-package behavior remain NOT_RUN. BP01 owner acceptance authorizes BP02; STOP before BP03 owner acceptance.
+The [specification](docs/specification/stage-05/README.md) retains C01–C09 and all prior allocations. BP01 first delivers a trusted installable CLI with runtime-only diagnostics; BP02–BP04 Foundation, BP05–BP07 MVP and BP08 integrated release qualification follow. No third-party Python runtime dependency is selected. Exact runtime/build/backend/platform intake gates apply before execution/release; future native integration gates do not block independently authored source. This historical specification is now accepted for implementation. BP01 product tests exist; benchmarks and later-package behavior remain NOT_RUN. BP01 owner acceptance authorizes BP02; BP03 is owner-authorized; STOP before BP04 owner acceptance.
 
 ## BP01 actual foundation
 
@@ -114,4 +114,23 @@ BP03 discovery or new runtime dependency. [Report](docs/reports/bp02.md),
 [API scope](docs/development/bp02.md), [persistent limits](docs/reports/foundation-limitations.json)
 and [durable pre-release procedure](docs/development/release-artifacts.md).
 UCF-006/019/053 remain candidates requiring original criteria and BP08; Windows
-source backend and inherited BP01 limits prevent overall PASS. STOP before BP03.
+source backend and inherited BP01 limits prevent overall PASS. BP03 is owner-authorized; BP04 requires separate acceptance.
+
+
+## BP03 and Stable gates
+
+[BP03](docs/reports/bp03.md): actual declared hierarchy/source accounting, inert
+bundle metadata/dependency/resource-owner pins and stdin skills/agents list/show.
+No native delivery, installation/activation or database. [BP02 closure](docs/reports/bp02-acceptance.md)
+retains all limits. [Persistent release gates](docs/reports/foundation-limitations.json)
+identify package/platform/security impact and removal tests. BP04 remains NOT_RUN.
+
+Before Stable1.0, every valuable ECC behavior requires actual equivalent, verified
+integration, justified tested replacement or explicit accepted exclusion. Preserve
+all1644 source mappings; they are not1644 unique product features.
+[Gate and structural validation](docs/development/ecc-parity-gate.md) cannot infer
+parity from documentation or package associations. Final three-arm Codex alone/ECC/
+AreXoN benchmark must pass preregistered quality/completeness/security and telemetry
+admission with full overhead and uncertainty. [Protocol002 and public fixtures](docs/research/unified-capabilities/benchmark-protocol.json)
+are prepared; all actual benchmark runs remain NOT_RUN. No implementation delay or
+new general research phase is introduced by this future acceptance requirement.

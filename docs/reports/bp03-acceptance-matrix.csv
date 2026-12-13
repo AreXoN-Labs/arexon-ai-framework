@@ -1,0 +1,10 @@
+criterion,requirement,implementation,evidence,limits
+BP03-01,UCF-010 full declared candidate accounting,readers/discovery.py,DiscoveryTests.test_two_declared_profiles_have_deterministic_order_and_all_provenance;test_missing_extra_scope_and_digest_drift_reject,Synthetic admitted universe only; no native completeness
+BP03-02,UCF-051 hierarchy and unresolved scope,readers/discovery.py,DiscoveryTests.test_unknown_overrides_and_authority_conflict_remain_unresolved;test_duplicates_keep_roles_and_empty_sources_have_no_fake_pages,No model delivery or understanding claim
+BP03-03,Duplicate and alias provenance,readers/discovery.py,DiscoveryTests.test_aliases_and_symlinks_never_hide_scope,Links rejected; aliases do not remove sources
+BP03-04,UCF-011 actual bundle resources,extensions/__init__.py;readers/inventory.py,BundleTests.test_extra_hidden_script_and_declared_executable_rejected;test_script_added_after_first_inventory_blocks_intake,POSIX source/inventory backend; no executable activation
+BP03-05,Exact dependency and owner pins,extensions/__init__.py,BundleTests.test_long_dependency_chain_is_order_independent_and_bounded;test_cross_bundle_instruction_resource_owner_is_pinned,No network resolver or unpinned versions
+BP03-06,Rights and compatibility,extensions/__init__.py,BundleTests.test_declared_license_does_not_supply_rights;test_missing_cycle_conflicting_ids_alias_and_bad_versions,Original MIT host-witness scope only; no general SPDX solver
+BP03-07,CLI metadata list/show,cli/metadata.py,MetadataCLITests,Explicit stdin only; supplied metadata not trusted admission
+BP03-08,Full available regressions,tools/ci.py;tools/test_bp02.py,Actual installed BP01/BP02/BP03 suites,Required skips remain PARTIAL; exact platform evidence in final PR
+BP03-09,Stable ECC/comparative gates,tools/check_ecc_parity.py;docs/development/ecc-parity-gate.md,1644-row structural accounting and fail-closed release mode,Runtime parity and full model benchmark NOT_RUN

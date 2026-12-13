@@ -2,12 +2,140 @@
   "format_version": "1.0",
   "qualification": "PARTIAL",
   "items": [
-    {"id":"FND-L01","status":"BLOCKED","scope":"macOS/Windows CPython3.12.16/3.13.18: four exact vendor artifacts unavailable during BP01 probe","evidence":"bp01-platforms.csv","release_gate":"Qualify exact current admitted interpreters on all four actual OS/version cells; run complete applicable product/install/uninstall/security suites. No older-version fallback implies qualification."},
-    {"id":"FND-L02","status":"PARTIAL","scope":"Required runtime-cache fixture skipped on hosted macOS because interpreter relocation unavailable","evidence":"https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49115411307/job/151084459960","release_gate":"Execute the required attack on a qualified disposable runtime on the claimed macOS runner. Local custom-runtime PASS does not establish hosted coverage."},
-    {"id":"FND-L03","status":"PARTIAL","scope":"Initial Windows DENIED3 original cause UNKNOWN; not reproduced on subsequent two passing BP01 runs","evidence":"https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49112791112","release_gate":"Establish causal evidence or maintain an explicit reliability exception with repeated pinned evidence; do not label disappearance a root-cause fix."},
-    {"id":"FND-L04","status":"PARTIAL","scope":"Native runtime/loader/provider/OS and concurrent hostile mutation qualification incomplete","evidence":"../development/bp01.md","release_gate":"Independently admit interpreter/native dependency/import/loader identities, startup and enforced read-only/isolation boundary on each claimed platform; hashes alone do not authenticate the runtime."},
-    {"id":"FND-L05","status":"PARTIAL","scope":"setuptools84.2.1 build-only vendored licensing includes LGPL/MPL/Apache/BSD/MIT; bounded local build intake does not qualify redistribution","evidence":"../development/bp01.md#build-inputs","release_gate":"Complete per-vendor rights/notices/supply-chain intake before distributing the backend/runtime. Product wheels exclude that material; no blanket license clearance."},
-    {"id":"FND-L06","status":"BLOCKED","scope":"BP02 Windows safe source-handle/project.resolve backend unavailable; validation/policy and BP01 CLI remain independently testable","evidence":"../development/bp02.md","release_gate":"Implement and independently qualify Windows handle/reparse/race semantics before claiming source-read support. No pathname fallback."},
-    {"id":"FND-L07","status":"PARTIAL","scope":"BP02 Git backend supports bounded local loose sha1/sha256 objects only; no packed/worktree/remote backend","evidence":"../development/bp02.md","release_gate":"Qualify additional immutable repo backends before advertising general Git source acquisition; no fetch, filters or hooks by discovery."}
+    {
+      "id": "FND-L01",
+      "status": "BLOCKED",
+      "scope": "macOS/Windows CPython3.12.16/3.13.18: four exact vendor artifacts unavailable during BP01 probe",
+      "evidence": "bp01-platforms.csv",
+      "release_gate": "Qualify exact current admitted interpreters on all four actual OS/version cells; run complete applicable product/install/uninstall/security suites. No older-version fallback implies qualification.",
+      "impact_on_next_packages": "Does not block POSIX authoring; four older macOS/Windows product cells remain unavailable.",
+      "security_impact": "No support/security inference from Python portability.",
+      "removal_condition": "Qualify exact current admitted interpreters on all four actual OS/version cells; run complete applicable product/install/uninstall/security suites. No older-version fallback implies qualification.",
+      "planned_acceptance": "BP08 platform admission before Stable support claim.",
+      "required_tests": [
+        "Exact interpreter availability and provenance",
+        "All relevant unit/integration/security/install/uninstall suites"
+      ],
+      "blocks": "PLATFORM_AND_STABLE_SUPPORT",
+      "blocks_independent_posix_implementation": false
+    },
+    {
+      "id": "FND-L02",
+      "status": "PARTIAL",
+      "scope": "Required runtime-cache fixture skipped on hosted macOS because interpreter relocation unavailable",
+      "evidence": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49115411307/job/151084459960",
+      "release_gate": "Execute the required attack on a qualified disposable runtime on the claimed macOS runner. Local custom-runtime PASS does not establish hosted coverage.",
+      "impact_on_next_packages": "Allows BP03 independent metadata/code work; macOS full security qualification remains open.",
+      "security_impact": "Missing required runtime-cache attack coverage cannot be replaced by job SUCCESS.",
+      "removal_condition": "Execute the required attack on a qualified disposable runtime on the claimed macOS runner. Local custom-runtime PASS does not establish hosted coverage.",
+      "planned_acceptance": "BP08 macOS qualification before Stable.",
+      "required_tests": [
+        "Real disposable admitted runtime on claimed runner",
+        "Cache/redirect negative with code not executed"
+      ],
+      "blocks": "MACOS_RELEASE",
+      "blocks_independent_posix_implementation": false
+    },
+    {
+      "id": "FND-L03",
+      "status": "PARTIAL",
+      "scope": "Initial Windows DENIED3 original cause UNKNOWN; not reproduced on subsequent two passing BP01 runs",
+      "evidence": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49112791112",
+      "release_gate": "Establish causal evidence or maintain an explicit reliability exception with repeated pinned evidence; do not label disappearance a root-cause fix.",
+      "impact_on_next_packages": "Allows independent implementation; preserve original reliability incident across later regressions.",
+      "security_impact": "Disappearance is not a causal fix or security proof.",
+      "removal_condition": "Establish causal evidence or maintain an explicit reliability exception with repeated pinned evidence; do not label disappearance a root-cause fix.",
+      "planned_acceptance": "BP08 reliability review; cause stays UNKNOWN without evidence.",
+      "required_tests": [
+        "Pinned repeated Windows trials with diagnostic provenance",
+        "Causal reproduction or explicitly reviewed residual-risk treatment"
+      ],
+      "blocks": "STABLE_RELIABILITY_REVIEW",
+      "blocks_independent_posix_implementation": false
+    },
+    {
+      "id": "FND-L04",
+      "status": "PARTIAL",
+      "scope": "Native runtime/loader/provider/OS and concurrent hostile mutation qualification incomplete",
+      "evidence": "../development/bp01.md",
+      "release_gate": "Independently admit interpreter/native dependency/import/loader identities, startup and enforced read-only/isolation boundary on each claimed platform; hashes alone do not authenticate the runtime.",
+      "impact_on_next_packages": "Does not block offline core or inert handoff; blocks unqualified native launch/isolation claims.",
+      "security_impact": "Python hashes do not authenticate the interpreter/loader/OS or stop same-user/root compromise.",
+      "removal_condition": "Independently admit interpreter/native dependency/import/loader identities, startup and enforced read-only/isolation boundary on each claimed platform; hashes alone do not authenticate the runtime.",
+      "planned_acceptance": "Before any native launch and BP08 supported-platform Stable qualification.",
+      "required_tests": [
+        "Actual runtime/native-library/import/loader inventory and authenticity",
+        "Enforced isolation/read-only/escape negatives per supported OS"
+      ],
+      "blocks": "NATIVE_EXECUTION_AND_STABLE_SECURITY",
+      "blocks_independent_posix_implementation": false
+    },
+    {
+      "id": "FND-L05",
+      "status": "PARTIAL",
+      "scope": "setuptools84.2.1 build-only vendored licensing includes LGPL/MPL/Apache/BSD/MIT; bounded local build intake does not qualify redistribution",
+      "evidence": "../development/bp01.md#build-inputs",
+      "release_gate": "Complete per-vendor rights/notices/supply-chain intake before distributing the backend/runtime. Product wheels exclude that material; no blanket license clearance.",
+      "impact_on_next_packages": "Original code/wheels can progress without redistributing backend/vendors.",
+      "security_impact": "Build supply chain and rights are distinct; MIT claims do not clear all build inputs.",
+      "removal_condition": "Complete per-vendor rights/notices/supply-chain intake before distributing the backend/runtime. Product wheels exclude that material; no blanket license clearance.",
+      "planned_acceptance": "Before backend/runtime redistribution and BP08 release supply-chain review.",
+      "required_tests": [
+        "Per-vendor license/notices and exact artifact intake",
+        "Verify no vendor/backend/runtime code in product wheel"
+      ],
+      "blocks": "BACKEND_REDISTRIBUTION_AND_STABLE_INTAKE",
+      "blocks_independent_posix_implementation": false
+    },
+    {
+      "id": "FND-L06",
+      "status": "BLOCKED",
+      "scope": "BP02 Windows safe source-handle/project.resolve backend unavailable; validation/policy and BP01 CLI remain independently testable",
+      "evidence": "../development/bp02.md",
+      "release_gate": "Implement and independently qualify Windows handle/reparse/race semantics before claiming source-read support. No pathname fallback.",
+      "impact_on_next_packages": "Windows BP03 filesystem hierarchy/bundle intake is BLOCKED; stdin metadata CLI remains independently testable. BP04 Windows file/state integration needs safe handles first.",
+      "security_impact": "No check-then-path-open or permission fallback is allowed.",
+      "removal_condition": "Implement and independently qualify Windows handle/reparse/race semantics before claiming source-read support. No pathname fallback.",
+      "planned_acceptance": "Before Windows filesystem feature support; BP08 platform review.",
+      "required_tests": [
+        "Windows handle/reparse/path/case/hardlink/race negatives",
+        "Full source/project/bundle/state integration and lifecycle suite"
+      ],
+      "blocks": "WINDOWS_FILESYSTEM_FEATURES",
+      "blocks_independent_posix_implementation": false
+    },
+    {
+      "id": "FND-L07",
+      "status": "PARTIAL",
+      "scope": "BP02 Git backend supports bounded local loose sha1/sha256 objects only; no packed/worktree/remote backend",
+      "evidence": "../development/bp02.md",
+      "release_gate": "Qualify additional immutable repo backends before advertising general Git source acquisition; no fetch, filters or hooks by discovery.",
+      "impact_on_next_packages": "BP03 declared FILE fixtures and metadata can progress; general Git-backed source work remains partial.",
+      "security_impact": "Missing loose objects/packed/worktree/remote support must fail closed; never run hooks/filters/fetch implicitly.",
+      "removal_condition": "Qualify additional immutable repo backends before advertising general Git source acquisition; no fetch, filters or hooks by discovery.",
+      "planned_acceptance": "Before claiming each added Git backend; BP08 full support review.",
+      "required_tests": [
+        "Real packed SHA1/SHA256 repo relation and malformed-object negatives",
+        "Worktree/alternate/remote scope and rights/grant/isolation cases as applicable"
+      ],
+      "blocks": "GIT_BACKEND_SUPPORT",
+      "blocks_independent_posix_implementation": false
+    },
+    {
+      "id": "FND-L08",
+      "status": "PARTIAL",
+      "scope": "BP03 declared synthetic hierarchy and original MIT inert metadata only; no native effective-profile attestation, package installation/activation or full SPDX solver",
+      "evidence": "../development/bp03.md",
+      "impact_on_next_packages": "BP04 state can progress. BP05 native/discovery/delivery and later extension execution need separate admission.",
+      "security_impact": "Metadata and license strings cannot authorize execution, prove complete native discovery or model delivery.",
+      "removal_condition": "Qualify each actual adapter/effective override scope, rights mechanism and executable backend separately before the corresponding claim.",
+      "planned_acceptance": "BP05 inert/native scope separately; BP08 before supported Stable claims.",
+      "required_tests": [
+        "Actual effective profile/managed/session override discovery",
+        "Exact rights, ownership, isolation and native delivery negatives"
+      ],
+      "blocks": "NATIVE_DISCOVERY_AND_EXTENSION_ACTIVATION",
+      "blocks_independent_posix_implementation": false
+    }
   ]
 }

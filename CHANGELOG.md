@@ -8,6 +8,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- BP03 candidate0.1.0a3: actual synthetic hierarchy/discovery, bounded safe inventory, original inert bundle/dependency/rights metadata planning and stdin skills/agents list/show; no new runtime dependency.
+- Full available BP01/BP02 regression and actual installed BP03 tests, race/long-chain/resource-owner regressions; unchanged runtime output2.0 and existing typed metadata output1.0.
+- BP02 exact acceptance/normal PR9 merge and verified15-asset Pre-release0.1.0a2; inherited qualifications retained.
+- Expanded durable limitation release criteria,1644-row ECC progress/gate and protocol002 with12 original public benchmark tasks; all native benchmarks NOT_RUN.
+
 - BP02 candidate 0.1.0a2: bundled frozen record/port schemas, strict ingress/domain validation, default-deny operation-bound capabilities and POSIX metadata-only source snapshots with exact loose-Git provenance; zero new runtime dependencies.
 - Actual installed BP02 tests plus full available BP01 regression; explicit Windows source-backend limitation.
 - BP01 accepted PR #8 merge/post-merge CI, persistent foundation release gates and durable accepted 0.1.0a1 GitHub Pre-release artifacts; no PyPI publication.
@@ -140,3 +145,5 @@ Use the following structure for future releases. Remove empty categories when pu
 ## Release history
 
 [0.1.0-alpha.1 / Python 0.1.0a1](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.1), 2026-12-13: accepted BP01 development Pre-release, PARTIAL. No stable release or PyPI publication.
+
+[0.1.0-alpha.2 / Python0.1.0a2](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.2),2026-12-13: accepted BP02 development Pre-release, PARTIAL;15 assets re-downloaded and verified.
