@@ -12,7 +12,7 @@ Commands: doctor runtime, status runtime, update inspect
 Admitted operator only: init plan/apply, doctor/status project, task decision
 Metadata: skills/agents list --input -; skills/agents show --id ID --input -
 Profiles: ECO, BALANCED, QUALITY, DEEP AUDIT (same mandatory BP01 checks)
-Later project, reader, skill, agent, token and update-apply commands are unsupported.
+Reader pages, skill activation, agent running, tokens and update-apply remain unsupported.
 Use the installed absolute interpreter -I -S bootstrap vector; no global alias is installed.
 '''
 FUTURE = {'init','read','verify','checkpoint','resume','skills','agents','tokens','config','task'}

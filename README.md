@@ -234,7 +234,10 @@ arexon update inspect
 [Usage and exit codes](docs/user-guide/usage.md) describe actual behavior. Diagnostics
 report the running OS/architecture/Python; JSON uses the closed BP01 envelope 2.0.
 `skills/agents list|show` additionally inspect explicit stdin metadata. `init`,
-reader pages, activation/run, workflows/state/token/client operations remain UNSUPPORTED. No hidden model calls, SQLite initialization or background process.
+reader pages, activation/run, workflows/token/client operations remain UNSUPPORTED.
+BP04 state operations require the [reviewed operator host](docs/user-guide/project-state.md);
+the ordinary bootstrap denies project access. Runtime-only commands never initialize
+SQLite or start a background process.
 
 ## Security
 
