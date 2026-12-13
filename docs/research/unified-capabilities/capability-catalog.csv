@@ -1,0 +1,89 @@
+capability_id,name,category,decision,priority,milestone,qualification,execution,dependencies,record_count,details
+UCF-001,Portable task command interface,Interaction,IMPROVE,P0,MVP,PARTIAL,NOT_RUN,UCF-006;UCF-019;UCF-052;UCF-059;UCF-069,53,capability-catalog.json
+UCF-002,IDE workspace integration,Interaction,INTEGRATE,P2,Beta,PARTIAL,NOT_RUN,UCF-001;UCF-007;UCF-081,2,capability-catalog.json
+UCF-003,Optional graphical agent control,Interaction,DEFER,P2,Beta,PARTIAL,NOT_RUN,UCF-001;UCF-019;UCF-046;UCF-069;UCF-070,233,capability-catalog.json
+UCF-004,Provider-neutral model routing,Models,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-006;UCF-019;UCF-030;UCF-056,91,capability-catalog.json
+UCF-005,Local inference endpoint integration,Models,INTEGRATE,P1,Alpha,PARTIAL,NOT_RUN,UCF-004;UCF-067,11,capability-catalog.json
+UCF-006,Typed tool contracts,Contracts,KEEP,P0,Foundation,PARTIAL,NOT_RUN,UCF-053,445,capability-catalog.json
+UCF-007,Reversible artifact change sets,Artifacts,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-019;UCF-021;UCF-040;UCF-059,85,capability-catalog.json
+UCF-008,Structural source context maps,Knowledge,DEFER,P2,Beta,PARTIAL,NOT_RUN,UCF-009;UCF-019;UCF-054,46,capability-catalog.json
+UCF-009,Project knowledge retrieval,Knowledge,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-019;UCF-054;UCF-069,693,capability-catalog.json
+UCF-010,Instruction discovery,Instructions,IMPROVE,P0,Foundation,PARTIAL,NOT_RUN,UCF-051;UCF-053,124,capability-catalog.json
+UCF-011,Portable skill bundle manifests,Packages,KEEP,P0,Foundation,PARTIAL,NOT_RUN,UCF-006;UCF-053,2392,capability-catalog.json
+UCF-012,Skill metadata validation,Packages,IMPROVE,P0,MVP,PARTIAL,NOT_RUN,UCF-011;UCF-053,359,capability-catalog.json
+UCF-013,On-demand bundle installation,Packages,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-011;UCF-065;UCF-067;UCF-082;UCF-083,897,capability-catalog.json
+UCF-014,Reusable task workflow recipes,Workflows,KEEP,P0,MVP,PARTIAL,NOT_RUN,UCF-011;UCF-052;UCF-060,4502,capability-catalog.json
+UCF-015,MCP client connectivity,Interoperability,INTEGRATE,P2,Beta,PARTIAL,NOT_RUN,UCF-006;UCF-018;UCF-019;UCF-020;UCF-021;UCF-040;UCF-067;UCF-081,93,capability-catalog.json
+UCF-016,MCP server exports,Interoperability,INTEGRATE,P2,Beta,PARTIAL,NOT_RUN,UCF-006;UCF-018;UCF-019;UCF-021;UCF-040;UCF-046,11,capability-catalog.json
+UCF-017,Tool registry discovery and publisher identity,Interoperability,IMPROVE,P2,Beta,PARTIAL,NOT_RUN,UCF-019;UCF-044;UCF-067,89,capability-catalog.json
+UCF-018,Scoped credential lifecycle and authentication integration,Security,INTEGRATE,P2,Beta,PARTIAL,NOT_RUN,UCF-019;UCF-046;UCF-067,57,capability-catalog.json
+UCF-019,Permission policy evaluation,Security,IMPROVE,P0,Foundation,PARTIAL,NOT_RUN,UCF-006;UCF-053,476,capability-catalog.json
+UCF-020,Sensitive-action human approval,Security,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-019;UCF-040;UCF-059,713,capability-catalog.json
+UCF-021,OS execution confinement,Security,INTEGRATE,P1,Alpha,PARTIAL,NOT_RUN,UCF-006;UCF-019;UCF-038;UCF-040;UCF-067,715,capability-catalog.json
+UCF-022,Stateful graph workflow execution,Workflows,IMPROVE,P2,Beta,PARTIAL,NOT_RUN,UCF-006;UCF-019;UCF-040;UCF-057;UCF-058;UCF-071,500,capability-catalog.json
+UCF-023,Agent delegation with task ownership,Agents,IMPROVE,P2,Beta,PARTIAL,NOT_RUN,UCF-019;UCF-020;UCF-040;UCF-048;UCF-058;UCF-070;UCF-071,604,capability-catalog.json
+UCF-024,Checkpoint representations and scope,Recovery,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-006;UCF-053;UCF-059;UCF-069,153,capability-catalog.json
+UCF-025,Conversation history persistence,Memory,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-019;UCF-057;UCF-069;UCF-076,428,capability-catalog.json
+UCF-026,Semantic memory operations,Memory,IMPROVE,P2,Beta,PARTIAL,NOT_RUN,UCF-019;UCF-054;UCF-069;UCF-076,239,capability-catalog.json
+UCF-027,Versioned memory synchronization,Memory,DEFER,P3,Future Extensions,PARTIAL,NOT_RUN,UCF-026;UCF-058;UCF-067;UCF-076,2,capability-catalog.json
+UCF-028,Conversation compaction,Context,IMPROVE,P2,Beta,PARTIAL,NOT_RUN,UCF-030;UCF-052;UCF-054;UCF-055;UCF-056,121,capability-catalog.json
+UCF-029,Learned prompt compression,Context,RESEARCH,P3,Future Extensions,PARTIAL,NOT_RUN,UCF-028;UCF-049;UCF-056;UCF-067;UCF-086,2,capability-catalog.json
+UCF-030,"Context, request and spend budgets",Context,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-006;UCF-019;UCF-056;UCF-059,1026,capability-catalog.json
+UCF-031,Usage cost attribution,Observability,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-056;UCF-059;UCF-067,159,capability-catalog.json
+UCF-032,Execution tracing and exporters,Observability,INTEGRATE,P2,Beta,PARTIAL,NOT_RUN,UCF-019;UCF-059;UCF-068;UCF-076,331,capability-catalog.json
+UCF-033,Automated case evaluation,Verification,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-006;UCF-036;UCF-059;UCF-060,2882,capability-catalog.json
+UCF-034,Software patch benchmark adapter,Benchmarks,INTEGRATE,P1,Release Candidate,PARTIAL,NOT_RUN,UCF-021;UCF-033;UCF-067;UCF-086,101,capability-catalog.json
+UCF-035,Prompt/program optimization,Evaluation,RESEARCH,P3,Future Extensions,PARTIAL,NOT_RUN,UCF-030;UCF-033;UCF-049;UCF-056;UCF-067;UCF-086,90,capability-catalog.json
+UCF-036,Offline model and tool test doubles,Verification,KEEP,P1,Alpha,PARTIAL,NOT_RUN,UCF-006;UCF-019,5,capability-catalog.json
+UCF-037,Extension and lifecycle hook contracts,Extensions,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-006;UCF-019;UCF-040;UCF-061;UCF-067,1220,capability-catalog.json
+UCF-038,Cross-platform distribution,Distribution,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-006;UCF-065;UCF-067,1194,capability-catalog.json
+UCF-039,Structured model outputs,Contracts,KEEP,P1,Alpha,PARTIAL,NOT_RUN,UCF-004;UCF-006,62,capability-catalog.json
+UCF-040,Execution cancellation,Reliability,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-019;UCF-059,137,capability-catalog.json
+UCF-041,Agent-to-agent interoperability,Interoperability,DEFER,P3,Future Extensions,PARTIAL,NOT_RUN,UCF-018;UCF-019;UCF-023;UCF-046;UCF-048;UCF-081,2,capability-catalog.json
+UCF-042,Client-to-agent interoperability,Interoperability,INTEGRATE,P2,Beta,PARTIAL,NOT_RUN,UCF-001;UCF-019;UCF-020;UCF-040;UCF-081,3,capability-catalog.json
+UCF-043,Evidence-bound completion gates,Verification,IMPROVE,P0,MVP,PARTIAL,NOT_RUN,UCF-059;UCF-060,1452,capability-catalog.json
+UCF-044,Digest-scoped configuration trust,Security,IMPROVE,P0,MVP,PARTIAL,NOT_RUN,UCF-019;UCF-053,303,capability-catalog.json
+UCF-045,Sanitized evaluation and report export,Privacy,IMPROVE,P2,Beta,PARTIAL,NOT_RUN,UCF-033;UCF-068;UCF-076,12,capability-catalog.json
+UCF-046,Application resource access control,Security,IMPROVE,P2,Beta,PARTIAL,NOT_RUN,UCF-019;UCF-069,262,capability-catalog.json
+UCF-047,External durable workflow integration,Workflows,DEFER,P3,Future Extensions,PARTIAL,NOT_RUN,UCF-022;UCF-058;UCF-067;UCF-081,2,capability-catalog.json
+UCF-048,Delegated context filtering,Context,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-019;UCF-052;UCF-054;UCF-069,555,capability-catalog.json
+UCF-049,Grounding and source-quality evaluation,Verification,IMPROVE,P2,Beta,PARTIAL,NOT_RUN,UCF-033;UCF-039;UCF-054,389,capability-catalog.json
+UCF-050,Specialist package quality evaluation,Packages,IMPROVE,P2,Beta,PARTIAL,NOT_RUN,UCF-011;UCF-012;UCF-033;UCF-049;UCF-082,3905,capability-catalog.json
+UCF-051,Instruction hierarchy resolution,Instructions,ADD,P0,Foundation,PARTIAL,NOT_RUN,UCF-053,89,capability-catalog.json
+UCF-052,Smart Reader complete-delivery qualification,Instructions,ADD,P0,MVP,PARTIAL,NOT_RUN,UCF-010;UCF-051;UCF-053,86,capability-catalog.json
+UCF-053,Immutable source and document snapshots,Provenance,KEEP,P0,Foundation,PARTIAL,NOT_RUN,,904,capability-catalog.json
+UCF-054,Knowledge and context provenance,Provenance,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-053;UCF-059,2553,capability-catalog.json
+UCF-055,Stale context and evidence invalidation,Context,ADD,P1,Alpha,PARTIAL,NOT_RUN,UCF-052;UCF-053;UCF-054;UCF-059,135,capability-catalog.json
+UCF-056,Measured versus estimated token telemetry,Observability,REPLACE,P1,Alpha,PARTIAL,NOT_RUN,UCF-006;UCF-059,697,capability-catalog.json
+UCF-057,Atomic durable checkpoint publication,Recovery,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-019;UCF-024;UCF-053;UCF-059;UCF-069,201,capability-catalog.json
+UCF-058,Safe resume and side-effect reconciliation,Recovery,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-021;UCF-040;UCF-055;UCF-057;UCF-059,448,capability-catalog.json
+UCF-059,Operation evidence journal,Evidence,IMPROVE,P0,Foundation,PARTIAL,NOT_RUN,UCF-006;UCF-053,1448,capability-catalog.json
+UCF-060,Independent verification and review workflow,Verification,IMPROVE,P0,MVP,PARTIAL,NOT_RUN,UCF-006;UCF-059,1795,capability-catalog.json
+UCF-061,Critical hook failure contracts,Reliability,REPLACE,P1,Alpha,PARTIAL,NOT_RUN,UCF-006;UCF-019;UCF-040;UCF-059,538,capability-catalog.json
+UCF-062,Supervised scheduling and background work,Workflows,DEFER,P2,Beta,PARTIAL,NOT_RUN,UCF-019;UCF-037;UCF-040;UCF-058;UCF-071;UCF-076,75,capability-catalog.json
+UCF-063,Read-only project and environment diagnostics,Diagnostics,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-019;UCF-053;UCF-059;UCF-069;UCF-081,537,capability-catalog.json
+UCF-064,Guided repair with guarded rollback,Diagnostics,IMPROVE,P2,Beta,PARTIAL,NOT_RUN,UCF-019;UCF-020;UCF-058;UCF-063;UCF-065,66,capability-catalog.json
+UCF-065,"Ownership-aware install, uninstall and migration",Distribution,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-019;UCF-053;UCF-067;UCF-069,1443,capability-catalog.json
+UCF-066,Verified update planning and rollback,Distribution,REPLACE,P2,Beta,PARTIAL,NOT_RUN,UCF-020;UCF-053;UCF-058;UCF-065;UCF-067,248,capability-catalog.json
+UCF-067,"Dependency, license and rights intake",Licensing,IMPROVE,P0,Foundation,PARTIAL,NOT_RUN,UCF-006;UCF-053,5202,capability-catalog.json
+UCF-068,Privacy and publication checks,Privacy,IMPROVE,P0,MVP,PARTIAL,NOT_RUN,UCF-019;UCF-053;UCF-059,1247,capability-catalog.json
+UCF-069,Project-scoped workspace and state management,Projects,IMPROVE,P0,Foundation,PARTIAL,NOT_RUN,UCF-006;UCF-053,705,capability-catalog.json
+UCF-070,"Task planning, work items and decision records",Projects,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-059;UCF-069,960,capability-catalog.json
+UCF-071,"Bounded loops, concurrency and backpressure",Reliability,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-019;UCF-030;UCF-040;UCF-059,341,capability-catalog.json
+UCF-072,Terminal multiplexer integration,Interaction,DEFER,P3,Future Extensions,PARTIAL,NOT_RUN,UCF-019;UCF-040;UCF-067;UCF-081,47,capability-catalog.json
+UCF-073,Git worktree collaboration integration,Artifacts,DEFER,P2,Beta,PARTIAL,NOT_RUN,UCF-007;UCF-019;UCF-058;UCF-070,73,capability-catalog.json
+UCF-074,Notification and message connectors,Interaction,DEFER,P3,Future Extensions,PARTIAL,NOT_RUN,UCF-018;UCF-019;UCF-020;UCF-040;UCF-067;UCF-076,112,capability-catalog.json
+UCF-075,Opt-in observation and learned procedure capture,Learning,RESEARCH,P3,Future Extensions,PARTIAL,NOT_RUN,UCF-020;UCF-035;UCF-054;UCF-067;UCF-076,237,capability-catalog.json
+UCF-076,"Retention, deletion and derived-data invalidation",Privacy,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-019;UCF-054;UCF-059;UCF-069,427,capability-catalog.json
+UCF-077,Knowledge graph relationships,Knowledge,DEFER,P3,Future Extensions,PARTIAL,NOT_RUN,UCF-026;UCF-054;UCF-067;UCF-076,66,capability-catalog.json
+UCF-078,Remote compute and specialized control-plane brokerage,Integrations,RESEARCH,P3,Future Extensions,PARTIAL,NOT_RUN,UCF-018;UCF-019;UCF-020;UCF-030;UCF-046;UCF-058;UCF-067;UCF-081,254,capability-catalog.json
+UCF-079,Browser and desktop interaction adapters,Integrations,DEFER,P3,Future Extensions,PARTIAL,NOT_RUN,UCF-019;UCF-020;UCF-021;UCF-040;UCF-067;UCF-081,3,capability-catalog.json
+UCF-080,Multilingual user documentation and discovery metadata,Documentation,DEFER,P2,Stable 1.0,PARTIAL,NOT_RUN,UCF-001;UCF-011;UCF-081,1628,capability-catalog.json
+UCF-081,Cross-client capability negotiation and conformance,Compatibility,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-006;UCF-010;UCF-019;UCF-053,1498,capability-catalog.json
+UCF-082,Instruction deduplication and conflict analysis,Packages,ADD,P1,Alpha,PARTIAL,NOT_RUN,UCF-011;UCF-051;UCF-053,296,capability-catalog.json
+UCF-083,Dependency-compatible package selection,Packages,IMPROVE,P1,Alpha,PARTIAL,NOT_RUN,UCF-011;UCF-012;UCF-053;UCF-067,2532,capability-catalog.json
+UCF-084,Non-destructive state import and migration,Recovery,IMPROVE,P2,Beta,PARTIAL,NOT_RUN,UCF-020;UCF-053;UCF-058;UCF-065;UCF-067,118,capability-catalog.json
+UCF-085,Execution truth and evidence verification,Evidence,ADD,P2,Beta,PARTIAL,NOT_RUN,UCF-033;UCF-043;UCF-053;UCF-059;UCF-060,561,capability-catalog.json
+UCF-086,Controlled benchmark experiment orchestration,Benchmarks,IMPROVE,P1,Release Candidate,PARTIAL,NOT_RUN,UCF-021;UCF-031;UCF-033;UCF-038;UCF-056;UCF-057;UCF-067;UCF-081,779,capability-catalog.json
+UCF-087,Upstream-exclusive commercial branding distribution,Scope exclusion,REMOVE,P3,Future Extensions,PARTIAL,NOT_RUN,,2,capability-catalog.json
+UCF-088,Curated host and task profiles,Packages,IMPROVE,P2,Beta,PARTIAL,NOT_RUN,UCF-011;UCF-013;UCF-081;UCF-082;UCF-083,1820,capability-catalog.json

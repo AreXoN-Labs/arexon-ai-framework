@@ -4,7 +4,7 @@
 
 # AreXoN AI Framework
 
-### An extensible framework for reliable AI-assisted development
+### An extensible framework for reliable AI-assisted work
 
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Early%20Development-orange?style=for-the-badge)
@@ -38,11 +38,11 @@
 
 ## Overview
 
-AreXoN AI Framework is an independent open-source initiative designed to improve the reliability, organization, transparency and efficiency of AI-assisted software development.
+AreXoN AI Framework is an independent open-source initiative designed to improve the reliability, organization, transparency and efficiency of AI-assisted work across research, documents, data, business workflows and software engineering.
 
 The project aims to provide a unified environment for intelligent agents, modular skills, automated workflows, context management, project knowledge, security and evidence-based verification.
 
-The framework is intended for individual developers, engineering teams, researchers and organizations working with AI-powered tools.
+The framework is intended for individual users, engineering teams, researchers and organizations working with AI-powered tools.
 
 It is designed as a general-purpose framework rather than a solution limited to a specific industry or programming language.
 
@@ -67,7 +67,7 @@ AreXoN AI Framework aims to address these challenges through modular architectur
 
 > This project is currently in its initial research, planning and architecture phase.
 
-Stages 00 and 01 were accepted and merged. The [ECC v2.2.3 audit](docs/research/ecc-v2.2.3/README.md) retains PARTIAL qualification. The [Stage 02 ecosystem research](docs/research/ecosystem-2026-12/README.md) examines 41 projects at disclosed source-analysis depths, with 50 deduplicated capability concepts; overall qualification remains PARTIAL. Stage 03 and runtime implementation have not started.
+Stages 00–02 were accepted and merged. The [ECC v2.2.3 audit](docs/research/ecc-v2.2.3/README.md) and [41-project ecosystem research](docs/research/ecosystem-2026-12/README.md) retain **PARTIAL** qualification. The [Stage 03 unified matrix](docs/research/unified-capabilities/README.md) accounts for 10,865 frozen source records and proposes 88 catalog entries (87 target candidates and one explicit exclusion), with eight research decisions. Its semantic qualification remains **PARTIAL**, pending owner acceptance. Framework implementation, native compatibility, functional parity and benchmarks are **NOT_RUN**.
 
 The capabilities described in this README represent the planned development scope.
 
@@ -78,6 +78,10 @@ Installation instructions, supported integrations and benchmark results will be 
 ---
 
 ## Planned Capabilities
+
+The following names are historical concept areas, not approved module boundaries.
+Use the [unified catalog](docs/research/unified-capabilities/unified-capability-catalog.md)
+for current normalized behaviors, overlap, priorities and acceptance criteria.
 
 | Component | Purpose | Status |
 |---|---|---|
@@ -155,7 +159,7 @@ AreXoN AI Framework
     └── Metrics
 ```
 
-This architecture is conceptual and will evolve through research, technical design and implementation.
+This architecture is conceptual. The [Stage 03 design input](docs/research/unified-capabilities/architecture-design-input.md) identifies overlapping responsibilities and open choices; Stage 04 has not started and no final architecture is approved.
 
 ---
 
@@ -259,11 +263,13 @@ Planned evaluation metrics include:
 
 Comparisons with other frameworks will be based on documented methodologies and reproducible evidence.
 
-No performance superiority is claimed at the current development stage.
+No performance superiority is claimed at the current development stage. The [proposed benchmark methodology](docs/research/unified-capabilities/benchmark-methodology.md) defines controlled tasks, repetitions, admission, independent grading and failure reporting; all experiments remain NOT_RUN.
 
 ---
 
 ## Documentation
+
+The [Stage 03 research guide](docs/research/unified-capabilities/README.md) links the normalized catalogs, full source accounting, ECC/competitive matrices, specialist ecosystem proposal, licensing decisions and validation instructions. The [progress report](docs/reports/stage-03.md) records limits and evidence.
 
 The documentation will grow alongside the implementation.
 
@@ -300,7 +306,7 @@ The authoritative stage sequence is in [ROADMAP.md](ROADMAP.md):
 | 00 | Project Foundation & Qualification — accepted and merged in [PR #2](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/2); qualification limits retained |
 | 01 | Comprehensive ECC Audit — [v2.2.3 research baseline](docs/research/ecc-v2.2.3/README.md), PARTIAL qualification |
 | 02 | Comprehensive Competitive AI Ecosystem Research — [source baseline](docs/research/ecosystem-2026-12/README.md), PARTIAL |
-| 03 | Functional Comparison Matrix |
+| 03 | Unified Functional Capability Matrix — [research proposal](docs/research/unified-capabilities/README.md), PARTIAL |
 | 04 | Architecture Design |
 | 05 | Technical Specification |
 | 06 | Implementation Foundation |

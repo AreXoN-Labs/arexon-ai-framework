@@ -8,6 +8,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- Stage 03 unified capability research: 128 immutable input files / 10,865 source records fully accounted for, 88 catalog entries (87 candidates and one exclusion), typed source mappings and eight provisional decisions.
+- ECC parity/competitive matrices, on-demand specialist package proposal, compatibility/priority/dependency/license registers, 28 innovation lenses and future controlled benchmark protocol; no runtime or architecture approval.
+- Original portable source-reader/validator and positive/negative research-contract regression checks; inherited PARTIAL/BLOCKED/NOT_RUN remain unchanged.
+- Stage 02 accepted-revision merge and three post-merge CI results; owner publication acceptance does not qualify external runtimes or rights.
+
 - Stage 02 layered ecosystem research: 41 logical projects / 43 pinned repositories, 457 selected source files, 50 deduplicated capability concepts and 115 source mappings; explicit PARTIAL qualification, security/license boundaries and deferred execution.
 - Stage 01 accepted-revision merge and post-merge CI closure, with all ECC limitations retained.
 
@@ -25,6 +30,8 @@ The format follows the principles of Keep a Changelog. The project intends to us
 - Changelog structure and release documentation conventions.
 
 ### Changed
+
+- Updated Stage 03 planning to the owner-authorized eight-way classification; historical Stage 01 five-way records remain intact.
 
 - Aligned ROADMAP and README with the owner-defined stage sequence and design approval gates.
 - Clarified existing contribution guidance and the limited scope of current security checks.

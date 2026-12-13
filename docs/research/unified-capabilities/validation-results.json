@@ -1,0 +1,15 @@
+{
+  "observed_utc": "2026-12-13T10:12:45.898795+00:00",
+  "status": "PASS",
+  "scope": "Original research validator: one positive and nineteen negative register/semantic-regression guards; no upstream/framework runtime tests",
+  "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+  "test_cases": 20,
+  "positive_cases": 1,
+  "negative_cases": 19,
+  "failures": 0,
+  "errors": 0,
+  "validator_sha256": "9de311d25dbefb2309f5cabfa9cca05aa7eefda63b65fa70090b73f73e1e8c76",
+  "source_reader_sha256": "bdec03b6118e4fbcb13e2db26aed794ceb7733b3d1fd11df1cd79a57827f5fb5",
+  "semantic_completeness": "PARTIAL",
+  "external_execution": "NOT_RUN"
+}

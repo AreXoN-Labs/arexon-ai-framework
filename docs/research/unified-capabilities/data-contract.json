@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "allowed_decisions": [
+    "KEEP",
+    "IMPROVE",
+    "REPLACE",
+    "REMOVE",
+    "ADD",
+    "INTEGRATE",
+    "DEFER",
+    "RESEARCH"
+  ],
+  "allowed_dispositions": [
+    "MAPPED",
+    "EXCLUDED"
+  ],
+  "allowed_target_qualification": [
+    "PARTIAL"
+  ],
+  "allowed_target_execution": [
+    "NOT_RUN"
+  ],
+  "availability_states": [
+    "SOURCE_EVIDENCE_PRESENT",
+    "NOT_OBSERVED_IN_ACCEPTED_SAMPLE"
+  ],
+  "source_units": [
+    "csv_record",
+    "json_record",
+    "json_member",
+    "document_section",
+    "planned_requirement_row",
+    "supporting_file"
+  ],
+  "normative_target_fields": [
+    "capability_id",
+    "name",
+    "category",
+    "description",
+    "problem",
+    "use_cases",
+    "source_projects",
+    "source_revisions",
+    "evidence_record_ids",
+    "origin_locators",
+    "available_implementations",
+    "dependencies",
+    "system_requirements",
+    "required_permissions",
+    "limitations",
+    "qualification",
+    "target_execution",
+    "security_risk",
+    "security_requirements",
+    "licensing",
+    "maintenance_cost",
+    "complexity",
+    "implementation_risk",
+    "user_value",
+    "priority",
+    "milestone",
+    "decision",
+    "decision_rationale",
+    "test_requirements",
+    "acceptance_criteria",
+    "architecture_status"
+  ],
+  "phase_order": [
+    "Foundation",
+    "MVP",
+    "Alpha",
+    "Beta",
+    "Release Candidate",
+    "Stable 1.0",
+    "Future Extensions"
+  ],
+  "rule": "Structural schema for research artifacts only; no framework runtime/API or architecture approved",
+  "target_contract_coverage": [
+    "PARTIAL_OVERLAP_UNQUALIFIED",
+    "NOT_ESTABLISHED"
+  ],
+  "mapping_edge_relations": [
+    "accepted_source_behavior_partial_overlap",
+    "artifact_identity_or_variant_support",
+    "bundled_definition_not_execution",
+    "configuration_schema_or_variant",
+    "declared_alias_or_guide",
+    "dispatch_entrypoint_not_handler_qualification",
+    "documented_behavior_partial_overlap",
+    "documented_task_or_constraint_not_enforcement",
+    "excluded_target_behavior",
+    "external_definition_not_implementation",
+    "identity_metadata_or_support",
+    "procedural_task_example",
+    "proposed_requirement_not_upstream_implementation",
+    "proposed_requirement_or_documented_constraint",
+    "rights_intake_subject_or_source",
+    "rights_or_dependency_constraint",
+    "scoped_evidence_not_target_qualification",
+    "source_challenged_mechanism_not_target_implementation",
+    "source_component_partial_overlap",
+    "subject_to_package_quality_requirement",
+    "subject_to_package_requirement",
+    "support_or_required_constraint_not_implementation",
+    "test_or_workflow_support_not_behavior_implementation"
+  ],
+  "current_owner_scope": "Stage03 owner instruction explicitly expands decisions to KEEP/IMPROVE/REPLACE/REMOVE/ADD/INTEGRATE/DEFER/RESEARCH. Historical pending-stage gates/five-way triage in frozen inputs are superseded in scope only; technical/research/rights limits remain.",
+  "normalized_entity_types": [
+    "product_requirement",
+    "implementation_component",
+    "skill",
+    "agent",
+    "hook",
+    "command",
+    "workflow",
+    "integration",
+    "adapter",
+    "configuration",
+    "alias",
+    "dependency",
+    "internal_mechanism",
+    "research_concept",
+    "documentation_constraint",
+    "evidence_metadata",
+    "asset_or_support"
+  ]
+}

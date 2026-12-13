@@ -1,5 +1,7 @@
 # Stage 02 — Comprehensive Competitive AI Ecosystem Research
 
+Historical proposal/checkpoint. The owner subsequently accepted exact PR #4 revision; [acceptance closure](stage-02-acceptance.md) supersedes pending merge/authorization statements below. Research qualification and limitations remain unchanged.
+
 Overall status: **PARTIAL**. The source baseline passed independent review for bounded publication
 and is prepared for owner acceptance; exact-head publication CI is recorded in its PR. No runtime qualification, complete ecosystem
 coverage, framework implementation or Stage 03 work is claimed.

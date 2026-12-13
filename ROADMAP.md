@@ -18,8 +18,8 @@ areas remain below as an unimplemented backlog, rather than approved modules.
 | --- | --- | --- | --- |
 | 00 | Project Foundation & Qualification | Accepted / merged PR #2 — broader qualification remains PARTIAL | Audited repository, governance, safe GitHub qualification and independent review |
 | 01 | Comprehensive ECC Audit | Accepted / merged PR #3 — qualification remains PARTIAL | Complete pinned feature/license/evidence ledger |
-| 02 | Comprehensive Competitive AI Ecosystem Research | PARTIAL — source baseline prepared for owner acceptance | 41 scoped project assessments, source/license evidence and deduplicated capability catalog; runtime and completeness limits retained |
-| 03 | Functional Comparison Matrix | NOT_RUN | KEEP/IMPROVE/REPLACE/REMOVE/ADD decisions and benchmark protocol |
+| 02 | Comprehensive Competitive AI Ecosystem Research | Accepted / merged PR #4 — qualification remains PARTIAL | 41 scoped project assessments, source/license evidence and deduplicated capability catalog; runtime and completeness limits retained |
+| 03 | Unified Functional Capability Matrix | PARTIAL — research proposal for owner acceptance | Full source accounting; KEEP/IMPROVE/REPLACE/REMOVE/ADD/INTEGRATE/DEFER/RESEARCH decisions, requirements and future benchmark protocol |
 | 04 | Architecture Design | NOT_RUN | Independently reviewed architecture approved by the owner |
 | 05 | Technical Specification | NOT_RUN | Testable interfaces and implementation scope accepted |
 | 06 | Implementation Foundation | NOT_RUN | Minimal approved executable foundation with qualification evidence |
@@ -27,7 +27,7 @@ areas remain below as an unimplemented backlog, rather than approved modules.
 See the [Stage 00 report](docs/reports/stage-00.md),
 [checkpoint](docs/reports/stage-00-checkpoint.md) and
 [detailed Stages 01–06 plan](docs/planning/stages-01-06.md).
-Stage 01 [acceptance closure](docs/reports/stage-01-acceptance.md) preserves the ECC v2.2.3 audit limits. Stage 02 was explicitly authorized; its [research baseline](docs/research/ecosystem-2026-12/README.md) remains PARTIAL. Stage 03 awaits owner acceptance and authorization.
+Stage 01 [acceptance closure](docs/reports/stage-01-acceptance.md) preserves the ECC v2.2.3 audit limits. Stage 02 [acceptance closure](docs/reports/stage-02-acceptance.md) preserves its PARTIAL research baseline. Stage 03 was explicitly authorized; its [unified matrix](docs/research/unified-capabilities/README.md) is a PARTIAL proposal for acceptance. Stage 04 remains NOT_RUN and requires subsequent owner authorization.
 Core modules require completed audits, approved architecture and specification.
 
 ## Stage 00 acceptance checklist
@@ -47,7 +47,7 @@ qualification probe, not an accepted final defect. No merge is performed as a te
 ## Post-design capability backlog
 
 The following preserves the earlier roadmap's proposed scope. Stages 01–05 decide
-what is retained, improved, replaced, removed or added. Order and release versions
+what is retained, improved, replaced, removed, added, integrated, deferred or researched. Order and release versions
 remain provisional until the architecture and specification gates pass.
 
 | Area | Candidate scope | Future evidence required |
@@ -68,6 +68,10 @@ remain provisional until the architecture and specification gates pass.
 macOS is the initial development target; Windows and Linux remain unqualified.
 Do not treat a backlog entry, installed host tool or written policy as a working
 framework capability. Security and verification apply from the first stage.
+
+## Stage 03 priority proposal
+
+The [priority matrix](docs/research/unified-capabilities/implementation-priorities.md) proposes 9 Foundation contracts and 8 MVP behaviors, followed by 32 Alpha, 24 Beta, 2 Release Candidate, 1 Stable-localization and 12 Future entries (including the excluded branding behavior). These are requirement cohorts, not modules or release commitments. Stable 1.0 also requires all cumulative qualification gates. No delivery dates are assigned.
 
 ## Release planning
 

@@ -1,6 +1,6 @@
 # Stages 01–06: research and design plan
 
-Status: Stage 00 accepted; Stage 01 has a pinned research baseline under owner review. Stages 02–06 have not started.
+Status: Stages 00–02 accepted and merged with qualification limits retained. Stage 03 is a PARTIAL research proposal for owner acceptance. Stages 04–06 remain NOT_RUN.
 This document defines deliverables, not completed audits or approved architecture.
 
 ## Shared research contract
@@ -22,7 +22,7 @@ Use a feature ledger with these fields:
 | Dependencies | Runtime/tool requirements, platforms and integrations |
 | Licensing | License, provenance, reuse constraints and required attribution |
 | Verification | Tests, observed evidence, limitations and NOT_RUN reasons |
-| Decision | KEEP, IMPROVE, REPLACE, REMOVE or ADD with rationale |
+| Decision | Stage 01 historical five-way decisions retained; Stage 03 uses KEEP, IMPROVE, REPLACE, REMOVE, ADD, INTEGRATE, DEFER or RESEARCH with rationale |
 | Design link | Proposed requirement, acceptance test and architecture decision |
 
 Each discovered feature gets one decision; uncertainty stays explicit with a
@@ -37,6 +37,9 @@ No sampling-only audit may claim complete ECC coverage.
 | REPLACE | Meet the need through a different, justified design |
 | REMOVE | Exclude it with evidence and a recorded trade-off |
 | ADD | Introduce a justified need missing from the audited baseline |
+| INTEGRATE | Qualify an optional external contract instead of duplicating its engine |
+| DEFER | Preserve a justified later candidate with prerequisites and limits |
+| RESEARCH | Keep unresolved feasibility, rights or efficacy questions explicit |
 
 ## Stage 01 — Comprehensive ECC Audit
 
@@ -69,11 +72,11 @@ Distinguish a missing feature from one that could not be verified.
 Exit: independent source/license review and sufficient evidence to compare the
 selected alternatives without claiming ecosystem-wide completeness.
 
-## Stage 03 — Functional Comparison Matrix
+## Stage 03 — Unified Functional Capability Matrix
 
-Reconcile the ledgers into one taxonomy. Record supported, partial, absent and
-unverified behavior with immutable evidence. Assign one of the five decisions to
-every feature and explain omissions and additions.
+Reconcile every accepted source entry into a typed many-to-many taxonomy with mapping or justified exclusion. Preserve source origins, component versus product boundaries and original qualification. Distinguish source evidence, partial target overlap and unobserved sample scope; an empty cell never proves absence. The owner explicitly expands Stage 03 to eight decisions: KEEP, IMPROVE, REPLACE, REMOVE, ADD, INTEGRATE, DEFER and RESEARCH. This supersedes the earlier five-way Stage 03 plan without rewriting historical source classifications.
+
+The [current proposal](../research/unified-capabilities/README.md) covers 128 frozen input files, 10,865 records and 88 catalog entries. Deliver machine-readable catalogs, ECC/competitive matrices, provenance and exclusion registers, innovation candidates, on-demand package plans, client/OS compatibility hypotheses, dependency/priority/license decisions and architecture input. No feature, compatibility, license reuse or final module boundary is approved by catalog inclusion.
 
 Define benchmark protocol before collecting comparative results: task correctness,
 instruction compliance, context coverage, tokens/cost, elapsed time, regressions,
