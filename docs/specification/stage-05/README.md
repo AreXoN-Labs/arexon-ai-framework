@@ -1,5 +1,7 @@
 # Stage 05 technical specification and implementation readiness
 
+Historical specification accepted as the implementation basis in PR #7; [closure](../../reports/stage-05-acceptance.md). Qualification remains PARTIAL. BP01 implementation does not complete the entire Foundation/MVP.
+
 Status: **PARTIAL / PROPOSED — owner acceptance and Stage 06 authorization required**.
 This is the final major design specification, not an installed framework or actual
 native compatibility. The accepted architecture remains one local trusted core,

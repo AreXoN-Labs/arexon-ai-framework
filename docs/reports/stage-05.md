@@ -1,5 +1,7 @@
 # Stage 05 — Technical Specification & Implementation Readiness
 
+Historical pre-acceptance record. [Stage 05 acceptance closure](stage-05-acceptance.md) supersedes pending-owner wording; qualification stays PARTIAL and only BP01 was subsequently authorized.
+
 Overall **PARTIAL / PROPOSED — owner acceptance required before Stage 06**.
 [Stage 04 closure](stage-04-acceptance.md) records accepted exact PR #6 merge and
 three passing post-merge workflows. No production source, installed product,

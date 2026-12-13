@@ -1,6 +1,6 @@
 # Stages 01–06: research and design plan
 
-Status: Stages 00–04 accepted and merged with qualification limits retained. Stage 05 is a PARTIAL technical specification proposal for owner acceptance. Stage 06 remains NOT_RUN.
+Status: Stages 00–05 accepted and merged with qualification limits retained. Stage 06 BP01 is implemented for owner acceptance; BP02–BP08 remain NOT_RUN.
 This document defines deliverables, not completed audits or approved architecture.
 
 ## Shared research contract
@@ -148,3 +148,5 @@ instructions, datasets or infrastructure details in research evidence.
 ## Current Stage 05 design baseline
 
 Stage 04 was owner-accepted and merged in PR #6 with PARTIAL qualification retained. The [Stage 05 specification](../specification/stage-05/README.md) and [implementation backlog](../specification/stage-05/implementation-backlog.csv) refine that architecture into exact contracts and eight reviewable Stage 06 packages. Stage 05 is PARTIAL / proposed. Stage 06 remains NOT_RUN until owner acceptance and authorization; no production implementation is included.
+
+BP01 now has an actual [package/report](../reports/bp01.md) and [installation guide](../user-guide/installation.md). Earlier specification-only pending statements are historical. The current owner gate is BP01 acceptance before BP02.

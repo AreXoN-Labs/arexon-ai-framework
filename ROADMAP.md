@@ -1,7 +1,7 @@
 # AreXoN AI Framework — Development Roadmap
 
-Status: research and foundation qualification. No installable framework release,
-qualified runtime integration or benchmark superiority is claimed.
+Status: BP01 actual CLI foundation; overall PARTIAL. No stable framework release,
+qualified AI-client integration or benchmark superiority is claimed.
 
 ## Vision
 
@@ -21,13 +21,13 @@ areas remain below as an unimplemented backlog, rather than approved modules.
 | 02 | Comprehensive Competitive AI Ecosystem Research | Accepted / merged PR #4 — qualification remains PARTIAL | 41 scoped project assessments, source/license evidence and deduplicated capability catalog; runtime and completeness limits retained |
 | 03 | Unified Functional Capability Matrix | Accepted / merged PR #5 — qualification remains PARTIAL | Full source accounting; KEEP/IMPROVE/REPLACE/REMOVE/ADD/INTEGRATE/DEFER/RESEARCH decisions, requirements and future benchmark protocol |
 | 04 | System Architecture Design | Accepted / merged PR #6 — qualification remains PARTIAL | Nine logical owners, 22 conceptual ports, 18 ADRs and complete accepted requirement allocations; no runtime qualification |
-| 05 | Technical Specification | PARTIAL / PROPOSED — owner acceptance pending | 24 record contracts, 22 typed ports, nine-table state proposal, eight bounded implementation packages and exact 9 Foundation / 8 MVP criteria |
-| 06 | Implementation Foundation | NOT_RUN | Minimal approved executable foundation with qualification evidence |
+| 05 | Technical Specification | Accepted / merged PR #7 — qualification remains PARTIAL | 24 record contracts, 22 typed ports, nine-table state proposal, eight bounded implementation packages and exact 9 Foundation / 8 MVP criteria |
+| 06 | Implementation Foundation | BP01 implemented / owner acceptance pending; BP02–BP08 NOT_RUN | Actual owned wheel install, runtime CLI, security/lifecycle tests and explicit per-platform evidence |
 
 See the [Stage 00 report](docs/reports/stage-00.md),
 [checkpoint](docs/reports/stage-00-checkpoint.md) and
 [detailed Stages 01–06 plan](docs/planning/stages-01-06.md).
-Stage 01 [acceptance closure](docs/reports/stage-01-acceptance.md) preserves the ECC v2.2.3 audit limits. Stage 02 [acceptance closure](docs/reports/stage-02-acceptance.md) preserves its PARTIAL research baseline. Stage 03 [acceptance closure](docs/reports/stage-03-acceptance.md) preserves PARTIAL qualification. Stage 04 [acceptance closure](docs/reports/stage-04-acceptance.md) records unchanged PR #6 merge and passing post-merge CI. Its architecture is accepted as the Stage 05 basis, with PARTIAL qualification retained. Stage 05 [specification](docs/specification/stage-05/README.md) awaits owner acceptance; Stage 06 remains NOT_RUN.
+Stage 01 [acceptance closure](docs/reports/stage-01-acceptance.md) preserves the ECC v2.2.3 audit limits. Stage 02 [acceptance closure](docs/reports/stage-02-acceptance.md) preserves its PARTIAL research baseline. Stage 03 [acceptance closure](docs/reports/stage-03-acceptance.md) preserves PARTIAL qualification. Stage 04 [acceptance closure](docs/reports/stage-04-acceptance.md) records unchanged PR #6 merge and passing post-merge CI. Its architecture is accepted as the Stage 05 basis, with PARTIAL qualification retained. Stage 05 [acceptance closure](docs/reports/stage-05-acceptance.md) records unchanged PR #7 merge and post-merge CI. BP01 is authorized and implemented; BP02 remains blocked pending BP01 owner acceptance.
 Core modules require completed audits, approved architecture and specification.
 
 ## Stage 00 acceptance checklist
@@ -94,4 +94,13 @@ Track accepted work in GitHub; proposals do not constitute release commitments.
 
 ## Stage 05 implementation readiness proposal
 
-The [specification](docs/specification/stage-05/README.md) retains C01–C09 and all prior allocations. BP01 first delivers a trusted installable CLI with runtime-only diagnostics; BP02–BP04 Foundation, BP05–BP07 MVP and BP08 integrated release qualification follow. No third-party Python runtime dependency is selected. Exact runtime/build/backend/platform intake gates apply before execution/release; future native integration gates do not block independently authored source. All product tests and benchmarks remain NOT_RUN. Owner acceptance and Stage 06 authorization are required before implementation.
+The [specification](docs/specification/stage-05/README.md) retains C01–C09 and all prior allocations. BP01 first delivers a trusted installable CLI with runtime-only diagnostics; BP02–BP04 Foundation, BP05–BP07 MVP and BP08 integrated release qualification follow. No third-party Python runtime dependency is selected. Exact runtime/build/backend/platform intake gates apply before execution/release; future native integration gates do not block independently authored source. This historical specification is now accepted for implementation. BP01 product tests exist; benchmarks and later-package behavior remain NOT_RUN. BP02 requires separate BP01 owner acceptance.
+
+## BP01 actual foundation
+
+Implemented version 0.1.0a1: C01 output construction, C08 runtime CLI and C09 trusted
+startup/owned pure-wheel lifecycle. [Report](docs/reports/bp01.md),
+[installation](docs/user-guide/installation.md) and [usage](docs/user-guide/usage.md)
+record actual tests, artifacts and limits. BP01 alone closes no full UCF; all 9
+Foundation/8 MVP original criteria still require their assigned later packages and
+BP08 integrated qualification. STOP after BP01 owner review; no automatic BP02.

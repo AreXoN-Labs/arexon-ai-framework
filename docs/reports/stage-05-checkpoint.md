@@ -1,5 +1,7 @@
 # Stage 05 checkpoint
 
+Historical pre-acceptance record. [Stage 05 acceptance closure](stage-05-acceptance.md) supersedes pending-owner wording; qualification stays PARTIAL and only BP01 was subsequently authorized.
+
 Authorized: exact-head Stage04 PR6 merge, then technical specification/readiness
 on spec/stage-05-implementation-readiness. Accepted main/origin main:
 `c60c788aa66162c705ad80d1a16205461b10bcd5`; all three post-merge CI passed.
