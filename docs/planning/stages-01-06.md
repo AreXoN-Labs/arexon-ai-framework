@@ -1,0 +1,141 @@
+# Stages 01–06: research and design plan
+
+Status: planned, not started. Stage 00 owner acceptance is the entry gate.
+This document defines deliverables, not completed audits or approved architecture.
+
+## Shared research contract
+
+Pin every audited project to a repository URL, immutable revision, access date and
+license. Resolve the exact ECC upstream and revision before auditing it; the name
+alone is not a source. Inventory all upstream functionality, including optional,
+platform-specific, deprecated and experimental components. Separate documented,
+implemented, executable and independently verified capability evidence.
+
+Use a feature ledger with these fields:
+
+| Field | Required content |
+| --- | --- |
+| Identity | Stable feature ID, category and upstream name |
+| Source | Repository, SHA, file/line or documentation locator |
+| Behavior | Purpose, triggers, inputs, outputs and side effects |
+| Boundaries | Permissions, trust model, data retention and failure handling |
+| Dependencies | Runtime/tool requirements, platforms and integrations |
+| Licensing | License, provenance, reuse constraints and required attribution |
+| Verification | Tests, observed evidence, limitations and NOT_RUN reasons |
+| Decision | KEEP, IMPROVE, REPLACE, REMOVE or ADD with rationale |
+| Design link | Proposed requirement, acceptance test and architecture decision |
+
+Each discovered feature gets one decision; uncertainty stays explicit with a
+provisional decision and unresolved question. Reconcile the ledger against each
+upstream directory, manifest and documented capability so omissions are visible.
+No sampling-only audit may claim complete ECC coverage.
+
+| Decision | Meaning |
+| --- | --- |
+| KEEP | Preserve the useful behavior; reuse requires a separate license decision |
+| IMPROVE | Preserve the purpose and specify a measurable improvement |
+| REPLACE | Meet the need through a different, justified design |
+| REMOVE | Exclude it with evidence and a recorded trade-off |
+| ADD | Introduce a justified need missing from the audited baseline |
+
+## Stage 01 — Comprehensive ECC Audit
+
+Inventory instructions/rules, commands, skills, agents and orchestration, hooks,
+workflows, memory, context loading, checkpoints/recovery, evidence/verification,
+quality gates, security, permissions, dependencies, MCP/tool integrations,
+configuration, installation/update/uninstall, portability, diagnostics, telemetry,
+token/cost accounting, testing, benchmarks, documentation and distribution.
+Include every additional category discovered in the pinned source.
+
+Deliver: source/license register, exhaustive component ledger, dependency and
+trust-boundary analysis, reproducible qualification procedures, observed results,
+gaps and initial KEEP/IMPROVE/REPLACE/REMOVE/ADD decisions. Do not copy private
+adaptations or treat host-installed components as public upstream functionality.
+
+Exit: independent review reconciles the ledger with the complete pinned upstream
+inventory; every unexecuted behavior and provenance uncertainty is explicit.
+
+## Stage 02 — Competitive AI Framework Research
+
+Select alternatives using documented criteria: functional overlap, activity,
+openness, extensibility, security model and reproducibility. Research multiple
+framework approaches and native AI clients; do not assume familiar brand names
+are equivalent products. Pin revisions and licenses before comparison.
+
+Deliver: selection rationale, source register, capability ledgers, installation
+and permission models, strengths/limitations, comparable tasks and evidence.
+Distinguish a missing feature from one that could not be verified.
+
+Exit: independent source/license review and sufficient evidence to compare the
+selected alternatives without claiming ecosystem-wide completeness.
+
+## Stage 03 — Functional Comparison Matrix
+
+Reconcile the ledgers into one taxonomy. Record supported, partial, absent and
+unverified behavior with immutable evidence. Assign one of the five decisions to
+every feature and explain omissions and additions.
+
+Define benchmark protocol before collecting comparative results: task correctness,
+instruction compliance, context coverage, tokens/cost, elapsed time, regressions,
+recovery, verification accuracy, security and installation reliability. Pin models,
+clients, hardware, inputs and budgets; use repeated trials, scored outputs where
+feasible, variance and failure reporting. Use licensed public or synthetic
+fixtures. Do not select only favorable tasks or equate lower cost with correctness.
+
+Deliver: matrix, requirement priorities, proposed acceptance tests, benchmark
+protocol and unresolved risks. Superiority remains unproven until real benchmark
+execution after implementation.
+
+Exit: independent completeness review; owner accepts prioritized requirements.
+
+## Stage 04 — Architecture Design
+
+Design module boundaries and adapter contracts from accepted requirements.
+Evaluate language/packaging choices, instruction precedence, component discovery,
+permissions, configuration isolation, state/evidence schemas, error propagation,
+checkpoint consistency, cancellation, recovery, observability and portability.
+
+Deliver: architecture document, diagrams, threat model, ADRs, compatibility policy,
+migration strategy, resource model and rejected alternatives. Conceptual README
+modules are inputs for evaluation, not preapproved implementation choices.
+
+Exit: independent architecture/security review and explicit owner approval.
+Core implementation stays blocked until this gate and Stage 05 are complete.
+
+## Stage 05 — Technical Specification
+
+Specify public interfaces, manifests, schemas, CLI behavior, lifecycle states,
+permission contracts, dependency policy, error taxonomy, evidence formats,
+acceptance criteria and test/benchmark plans. Map each requirement to an interface
+and test. Define release and compatibility rules without promising unsupported
+platforms or integrations.
+
+Deliver: implementable specifications, traceability matrix, synthetic fixture
+specification, work breakdown and qualification/release gates.
+
+Exit: independent consistency review, no unresolved blocking design decisions and
+owner acceptance of the implementation scope.
+
+## Stage 06 — Implementation Foundation
+
+Only after prior gates, implement the smallest approved vertical foundation:
+repository/package layout, chosen build tooling, initial configuration validation,
+minimal entry point and appropriate unit/integration/negative tests. Establish
+reproducible development setup and extend existing CI rather than duplicating it.
+The exact modules and language follow the accepted specification.
+
+Deliver: source, developer setup, a real user quickstart, technical reference,
+tests and actual results, dependency/licenses register, sanitized evidence, known
+limitations, changelog, roadmap, PR, CI and independent review.
+
+Exit: clean-environment execution of the approved slice, required checks passing,
+review findings resolved or explicitly accepted and owner acceptance. Broader
+runtime modules and comparative superiority claims remain separately gated.
+
+## Delivery rule for every stage
+
+Use the common [stage exit requirements](../development/workflow.md).
+Update source/technical/user documentation as applicable, test results, report,
+limitations, CHANGELOG, ROADMAP, checkpoint and PR. Record final-revision CI and an
+independent review. Stop at required owner gates. Do not publish private host
+instructions, datasets or infrastructure details in research evidence.

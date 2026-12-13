@@ -8,6 +8,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- Modular agent instructions and engineering, workflow, evidence and continuity standards.
+- Stage 00 repository audit, GitHub qualification report and acceptance checkpoint.
+- Stages 01–06 research/design plan with complete feature-ledger requirements and KEEP/IMPROVE/REPLACE/REMOVE/ADD decisions.
+
 - Initial project overview and proposed architecture.
 - Development roadmap and planned capability inventory.
 - Security policy, contribution guidelines and community code of conduct prepared for the repository.
@@ -15,14 +19,17 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Changed
 
-- No software changes recorded yet.
+- Aligned ROADMAP and README with the owner-defined stage sequence and design approval gates.
+- Clarified existing contribution guidance and the limited scope of current security checks.
 
 ### Fixed
 
-- No verified software fixes recorded yet.
+- Matched the three CI job display names to the existing required ruleset contexts; earlier jobs all emitted `validate`.
+- Qualified strict branch freshness and failing-check blocking on a topic PR without modifying main.
 
 ### Security
 
+- Added ignored local evidence storage and an explicit publication-content/history review requirement.
 - Security requirements documented. Runtime security controls are not yet qualified.
 
 ### Known limitations

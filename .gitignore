@@ -1,0 +1,10 @@
+# Local audit evidence and machine-specific working state
+.local/
+.env
+.env.*
+!.env.example
+!.env.sample
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store

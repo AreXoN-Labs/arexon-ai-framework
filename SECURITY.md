@@ -66,7 +66,7 @@ Contributors must not commit secrets, authentication tokens, private datasets, o
 
 ## Release security
 
-Before a stable release, the project intends to establish automated security checks, dependency review, regression testing, documented supported versions, and a verified vulnerability reporting channel. Release documentation will distinguish implemented controls from planned capabilities.
+Foundation CI includes a basic tracked-file credential scan. GitHub secret scanning and push protection are enabled as observed in the Stage 00 audit; these do not constitute comprehensive security qualification. Before a stable release, the project still needs substantive dependency review, runtime regression/security testing, documented supported versions, and a verified private vulnerability reporting channel. Release documentation will distinguish implemented controls from planned capabilities.
 
 ## Policy updates
 
