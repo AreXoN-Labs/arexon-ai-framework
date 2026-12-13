@@ -1,5 +1,10 @@
 # Stage 01 — Comprehensive ECC Audit
 
+> Acceptance update: the owner accepted the confirmed scope and authorized PR #3.
+> It was merged without changing the accepted head; see [closure](stage-01-acceptance.md).
+> Historical pending-work/stop statements below describe the pre-acceptance snapshot.
+> Stage 01 qualification remains PARTIAL; Stage 02 was subsequently authorized.
+
 Status: **PARTIAL** — reproducible broad static research baseline prepared for
 owner acceptance; no complete semantic/runtime/rights-chain qualification claimed.
 Stage 00 accepted revision `0dab33c` was merged as `460dfc1` with all post-merge CI PASS;

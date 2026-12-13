@@ -1,0 +1,38 @@
+{
+  "observed_utc": "2026-12-13T08:55:25.685516+00:00",
+  "status": "PASS",
+  "scope": "Original research-register validator; not external runtime tests",
+  "positive_cases": 1,
+  "negative_cases": 5,
+  "cases": [
+    {
+      "case": "Live registers and selected byte/locator verification",
+      "status": "PASS"
+    },
+    {
+      "case": "wrong_revision",
+      "status": "PASS",
+      "observed_refusal": "Evidence revision mismatch"
+    },
+    {
+      "case": "promoted_qualification",
+      "status": "PASS",
+      "observed_refusal": "Unqualified runtime promoted"
+    },
+    {
+      "case": "unknown_capability",
+      "status": "PASS",
+      "observed_refusal": "Unknown capability"
+    },
+    {
+      "case": "source_path_escape",
+      "status": "PASS",
+      "observed_refusal": "Source path leaves cache"
+    },
+    {
+      "case": "tampered_source",
+      "status": "PASS",
+      "observed_refusal": "Source content mismatch"
+    }
+  ]
+}

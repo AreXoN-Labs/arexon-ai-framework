@@ -67,7 +67,7 @@ AreXoN AI Framework aims to address these challenges through modular architectur
 
 > This project is currently in its initial research, planning and architecture phase.
 
-Stage 00 governance was accepted and merged. The [ECC v2.2.3 audit](docs/research/ecc-v2.2.3/README.md) provides a pinned static research baseline with explicit qualification limits. Stage 02 and runtime implementation have not started.
+Stages 00 and 01 were accepted and merged. The [ECC v2.2.3 audit](docs/research/ecc-v2.2.3/README.md) retains PARTIAL qualification. The [Stage 02 ecosystem research](docs/research/ecosystem-2026-12/README.md) examines 41 projects at disclosed source-analysis depths, with 50 deduplicated capability concepts; overall qualification remains PARTIAL. Stage 03 and runtime implementation have not started.
 
 The capabilities described in this README represent the planned development scope.
 
@@ -299,7 +299,7 @@ The authoritative stage sequence is in [ROADMAP.md](ROADMAP.md):
 | --- | --- |
 | 00 | Project Foundation & Qualification — accepted and merged in [PR #2](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/2); qualification limits retained |
 | 01 | Comprehensive ECC Audit — [v2.2.3 research baseline](docs/research/ecc-v2.2.3/README.md), PARTIAL qualification |
-| 02 | Competitive AI Framework Research |
+| 02 | Comprehensive Competitive AI Ecosystem Research — [source baseline](docs/research/ecosystem-2026-12/README.md), PARTIAL |
 | 03 | Functional Comparison Matrix |
 | 04 | Architecture Design |
 | 05 | Technical Specification |
