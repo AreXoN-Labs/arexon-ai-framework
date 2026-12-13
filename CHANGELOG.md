@@ -8,6 +8,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- BP02 candidate 0.1.0a2: bundled frozen record/port schemas, strict ingress/domain validation, default-deny operation-bound capabilities and POSIX metadata-only source snapshots with exact loose-Git provenance; zero new runtime dependencies.
+- Actual installed BP02 tests plus full available BP01 regression; explicit Windows source-backend limitation.
+- BP01 accepted PR #8 merge/post-merge CI, persistent foundation release gates and durable accepted 0.1.0a1 GitHub Pre-release artifacts; no PyPI publication.
+
 - BP01 actual 0.1.0a1 pure-Python wheel, runtime-only CLI, isolated no-site bootstrap and scoped emitted runtime observations; no third-party Python runtime dependency.
 - Owned install/uninstall tooling, exact payload/runtime/code-cache inventory, negative/contract/lifecycle tests, resource measurements and nine-cell OS/Python product CI.
 - BP01 installation/usage/technical boundaries and explicit OperationEnvelope 2.0 refinement; accepted 1.0 schemas and all 24 record kinds/C01–C09 remain unchanged.
@@ -61,8 +65,8 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Known limitations
 
-- The framework is in the research and planning phase.
-- No installable software release or verified runtime integration is announced here.
+- Foundation implementation is partial; remaining capabilities are planned.
+- BP01 0.1.0a1 is an accepted development Pre-release; no stable release or native AI integration is qualified.
 - Planned capabilities are not evidence of implementation.
 - Repository publication and test results must be verified before release entries are finalized.
 
@@ -135,4 +139,4 @@ Use the following structure for future releases. Remove empty categories when pu
 
 ## Release history
 
-No versioned software release has been recorded yet.
+[0.1.0-alpha.1 / Python 0.1.0a1](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.1), 2026-12-13: accepted BP01 development Pre-release, PARTIAL. No stable release or PyPI publication.

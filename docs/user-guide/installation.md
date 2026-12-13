@@ -1,9 +1,9 @@
-# BP01 installation (0.1.0a1)
+# BP02 candidate installation (0.1.0a2)
 
-BP01 is an actual pure-Python wheel and runtime-only CLI. It does not initialize
+BP02 retains an actual pure-Python wheel and runtime-only CLI. It does not initialize
 projects or install client integrations. Nothing is installed globally. The Python
-package version is PEP 440 `0.1.0a1` (the SemVer prerelease equivalent is
-`0.1.0-alpha.1`); this is not a stable release or a PyPI publication.
+package version is PEP 440 `0.1.0a2` (the SemVer prerelease equivalent is
+`0.1.0-alpha.2`); this is not a stable release or a PyPI publication.
 
 ## Prerequisites and trust
 
@@ -67,3 +67,10 @@ No recursive automatic cleanup, unrelated-file deletion or global uninstall occu
 A full/unwritable volume can prevent even the failure marker; preserve the target
 for manual inspection. Replacing/repairing a drifted installation is not an implicit
 update operation. No model invocation, credential access, hooks or background service.
+
+
+The accepted previous BP01 0.1.0a1 has a permanent [Pre-release](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.1).
+Use its own accepted source checkout and instructions, rather than the current
+0.1.0a2 installer (exact versions and payloads intentionally differ). Do not combine
+an older wheel with a newer lifecycle tool. BP02 candidate archives remain in its
+PR CI until owner acceptance; no global installation or PyPI release occurs.

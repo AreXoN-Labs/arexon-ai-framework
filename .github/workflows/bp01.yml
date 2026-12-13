@@ -1,4 +1,4 @@
-name: bp01-product
+name: foundation-product
 on:
   push:
     branches: [main]
@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   product:
-    name: bp01 / ${{ matrix.os }} / Python ${{ matrix.python }}
+    name: bp02 / ${{ matrix.os }} / Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
@@ -32,13 +32,13 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           check-latest: false
-      - name: Verify actual interpreter, build and test installed BP01
+      - name: Verify actual interpreter, build and test installed BP02 and BP01 regression
         shell: bash
         run: python -I -S tools/ci.py --work-dir .local/bp01-ci
       - name: Upload original product and sanitized results
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: bp01-${{ matrix.os }}-${{ matrix.python }}
+          name: bp02-${{ matrix.os }}-${{ matrix.python }}
           path: .local/bp01-ci/artifacts/
           if-no-files-found: error
           retention-days: 30

@@ -19,11 +19,15 @@ import stat
 import zipfile
 
 REPO = Path(__file__).resolve().parents[1]
-VERSION = '0.1.0a1'
-DIST = 'arexon_ai_framework-0.1.0a1.dist-info'
+VERSION = '0.1.0a2'
+DIST = 'arexon_ai_framework-0.1.0a2.dist-info'
 APP_FILES = {'arexon_bootstrap.py','arexon/__init__.py','arexon/cli/__init__.py',
              'arexon/installation/__init__.py','arexon/contracts/__init__.py',
-             'arexon/contracts/output-v2.schema.json'}
+             'arexon/contracts/output-v2.schema.json',
+             'arexon/contracts/validation.py','arexon/contracts/contracts.schema.json',
+             'arexon/contracts/ports.schema.json','arexon/contracts/reader-manifest.schema.json',
+             'arexon/contracts/acceptance-plan.schema.json','arexon/core/__init__.py',
+             'arexon/policies/__init__.py','arexon/readers/__init__.py','arexon/readers/snapshot.py'}
 META_FILES = {DIST+'/'+n for n in ('METADATA','WHEEL','RECORD','top_level.txt','licenses/LICENSE')}
 EXPECTED_FILES = APP_FILES | META_FILES
 

@@ -65,16 +65,21 @@ AreXoN AI Framework aims to address these challenges through modular architectur
 
 ## Development Status
 
-BP01 now provides an actual locally installable wheel (`0.1.0a1`) and runtime-only CLI.
-Use [installation](docs/user-guide/installation.md), [usage](docs/user-guide/usage.md)
-and [the BP01 report](docs/reports/bp01.md). This is an early development package;
-broader qualification remains **PARTIAL**. No stable release, native AI integration,
-full ECC parity or benchmark superiority is claimed.
+BP01 (`0.1.0a1`) was accepted and merged; its [development pre-release](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.1)
+preserves original artifacts and **PARTIAL** qualification. [Closure](docs/reports/bp01-acceptance.md).
 
-Stages 00–05 were accepted and merged with all research/security/license limitations
-retained. [The accepted specification](docs/specification/stage-05/README.md) remains
-the implementation basis. BP01 implements only C01/C08/C09 startup/CLI/owned lifecycle;
-BP02–BP08 and the full 9 Foundation / 8 MVP criteria remain unimplemented/unqualified.
+BP02 candidate `0.1.0a2` adds actual strict record/port validation, operation-bound
+default-deny policy and metadata-only source identity APIs. POSIX safe reads and
+bounded loose Git objects are implemented; Windows source reads remain UNAVAILABLE.
+Use [installation](docs/user-guide/installation.md), [CLI usage](docs/user-guide/usage.md),
+[BP02 API boundaries](docs/development/bp02.md) and [results](docs/reports/bp02.md).
+The runtime CLI remains the BP01 command set. No DB, project discovery, model/client
+integration, stable release, full ECC parity or token-saving claim.
+
+Stages 00–05 remain the accepted implementation basis: one local core, C01–C09,
+24 record kinds, 22 port contracts, nine designed SQLite tables and 18 ADRs.
+Full 9 Foundation / 8 MVP criteria and BP08 integrated qualification remain open.
+BP03–BP08 are NOT_RUN; BP03 requires owner acceptance of BP02.
 
 ---
 
@@ -193,7 +198,8 @@ Compatibility will be documented only after successful technical qualification.
 ## Installation
 
 An original pure-Python wheel and sanitized result are provided by the successful
-BP01 PR Actions artifacts (30-day retention); building from reviewed source is also
+BP02 PR Actions artifacts (30-day retention), with accepted BP01 preserved in the
+Pre-release above; building from reviewed source is also
 supported. There are **zero third-party Python runtime dependencies**. Use admitted
 CPython 3.12.16+, 3.13.18+ or 3.14.11+ within those branches; the recommended candidate
 is 3.14.11. No global installation, shell activation or client configuration change.
@@ -309,7 +315,7 @@ The authoritative stage sequence is in [ROADMAP.md](ROADMAP.md):
 | 03 | Unified Functional Capability Matrix — accepted / merged PR #5, PARTIAL retained |
 | 04 | System Architecture Design — accepted / merged PR #6, PARTIAL retained |
 | 05 | Technical Specification — accepted / merged PR #7; PARTIAL retained |
-| 06 | Implementation Foundation — BP01 actual CLI slice; owner acceptance pending; BP02–BP08 NOT_RUN |
+| 06 | Implementation Foundation — BP01 accepted; BP02 candidate implemented; BP03–BP08 NOT_RUN |
 
 See the [Stage 00 report](docs/reports/stage-00.md),
 [development workflow](docs/development/workflow.md) and

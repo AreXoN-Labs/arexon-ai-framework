@@ -76,6 +76,12 @@ def main():
     sys.stderr.write(result.stderr.decode('utf-8',errors='replace'))
     if result.returncode:raise ValueError('Actual product tests failed')
     tests=json.loads(test_output.read_text())
+    bp02_output=work/'bp02-tests.json'
+    bp02_process=subprocess.run([sys.executable,'-I','-S',str(REPO/'tools/test_bp02.py'),'--wheel',str(wheel),
+                                '--temp-root',str(work/'bp02-tests'),'--output',str(bp02_output)],env=env,capture_output=True,timeout=240)
+    sys.stderr.write(bp02_process.stderr.decode('utf-8',errors='replace'))
+    if bp02_process.returncode:raise ValueError('BP02 product tests failed')
+    bp02_tests=json.loads(bp02_output.read_bytes())
     target=work/'measured-install';receipt=lifecycle.install(wheel,target,built['sha256'])
     argv=receipt['qualified_entrypoint']+['--format','json','doctor','runtime']
     samples=[measure(argv,env) for _ in range(7)]
@@ -102,6 +108,12 @@ def main():
             'token_usage':None,'token_reason':'No model/provider invoked; no token-saving claim',
             'future_project_native_integration':'NOT_RUN'}
     (artifacts/'bp01-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    combined=dict(result)
+    combined.update(scope='BP02 actual installed contracts/policy/source plus full available BP01 regression; no full UCF/BP08 closure',bp01_regression=tests,bp02_tests=bp02_tests,
+                    status='PARTIAL' if tests['status']=='PARTIAL' or bp02_tests['status']=='PARTIAL' else 'PASS',
+                    source_path_backend='POSIX anchored no-follow descriptors; Windows source reads UNAVAILABLE',
+                    source_git_backend='Local bounded loose sha1/sha256 objects only; packed/worktree/remote backends unqualified')
+    (artifacts/'bp02-result.json').write_text(json.dumps(combined,indent=2)+'\n')
     print(json.dumps({k:result[k] for k in ('status','package_version','python','os','architecture','wheel_bytes','median_startup_ns')},indent=2))
 
 
