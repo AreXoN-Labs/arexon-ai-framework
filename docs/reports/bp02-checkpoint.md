@@ -11,3 +11,8 @@ runtime CLI and exact-version lifecycle; C01/C02/C03 APIs add no database/client
 The report/PR exact-head CI and independent review govern acceptance; a checkpoint
 cannot contain its own final commit SHA. Machine-local logs and environments stay
 ignored. No global installation/private configuration changes. **STOP before BP03**.
+
+First remote run49135869387 retained as evidence: four product cells succeeded;
+Windows failed a frozen-schema LF/CRLF checkout byte comparison. Four exact text
+attributes correct checkout bytes; no assertions or original schema blobs changed.
+Final-revision CI must be observed; original BP01 DENIED3 cause remains UNKNOWN.

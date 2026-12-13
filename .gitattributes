@@ -7,3 +7,9 @@
 /pyproject.toml text eol=lf
 /README.md text eol=lf
 /LICENSE text eol=lf
+
+# Frozen original text schemas used in exact product/fixture byte comparisons.
+docs/specification/stage-05/schemas/contracts.schema.json text eol=lf
+docs/specification/stage-05/schemas/ports.schema.json text eol=lf
+docs/specification/stage-05/schemas/reader-manifest.schema.json text eol=lf
+docs/specification/stage-05/schemas/acceptance-plan.schema.json text eol=lf
