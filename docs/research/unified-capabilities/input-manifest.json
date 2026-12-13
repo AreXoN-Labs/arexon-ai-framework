@@ -1,0 +1,1159 @@
+{
+  "accepted_base": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+  "source_files": [
+    {
+      "input_id": "INPUT-001",
+      "path": ".github/ISSUE_TEMPLATE/benchmark.yml",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "a3554a52e6dcb437fbdce5b0ec56f71ee68037a7",
+      "sha256": "75e63cbe9bc37fbafbb1b9a47a04b0072954af31ec7b3964b1626770de03592c",
+      "bytes": 929,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-002",
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "8a9fe0957d3fe5ffeddfced728efb2231699506e",
+      "sha256": "ecf8c9e3b7fb3af38b242548c058b57993dec21904e9dbb973ba096413b2ed39",
+      "bytes": 848,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-003",
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "dab9e0c95de3f44120f85ef8adf27bab7018987e",
+      "sha256": "19071971fbd65d043cd89b6acd91b677c6f078f78d36ee67c56fbdc3e213791f",
+      "bytes": 367,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-004",
+      "path": ".github/ISSUE_TEMPLATE/documentation.yml",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "d6e95496cda2875afe72eec3040f023a40388ba7",
+      "sha256": "fa84bca47f79c7c5fb3b0c8859a1c1cc77c85a9dcb885bf245fd9b2c4d6773cb",
+      "bytes": 638,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-005",
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "66d25f09913df5006cdf3bab8af08592d524483b",
+      "sha256": "6c22c877beecc63b9ef888a689af2a4c45afc869c6ce801dab93426273725a6e",
+      "bytes": 720,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-006",
+      "path": ".github/ISSUE_TEMPLATE/integration.yml",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "8063eeba9371a10ae47c227021ff373b5728a20d",
+      "sha256": "fe324290cb60d6e73116770162b74f7276b976900e8e7fde9f45c2843a8fdf48",
+      "bytes": 863,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-007",
+      "path": ".github/dependabot.yml",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "d561f88eacc27ca0a01bf0458d7c98c1222f66ce",
+      "sha256": "a7c09a87e843df2ffed0a27b0f30af6238f0232722c9a5680b70be5624d35c49",
+      "bytes": 144,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-008",
+      "path": ".github/pull_request_template.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "4a63d760f37b767f5e8f0940af39bea1baaea8aa",
+      "sha256": "66c3aa2f925350dbc97a02b8e28c0ed8aba337105134ccb90906b5cf3c6e6b3a",
+      "bytes": 1062,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-009",
+      "path": ".github/workflows/documentation.yml",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "c472526f7c77bcdd57e51859c846fa58b2494a8b",
+      "sha256": "5d7d2aaf7654fc8175771c304915f9ac4e2f013b35bcd604e7eaf3e5072ce335",
+      "bytes": 1023,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-010",
+      "path": ".github/workflows/repository-validation.yml",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "80494682f67928cc75d0b563c7f230dca91f05eb",
+      "sha256": "261f70cb8cbf37b1769c5cb8cf7f8acb4deec35f92fe7552db9bc934d0d14e06",
+      "bytes": 1295,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-011",
+      "path": ".github/workflows/security.yml",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "befafe9009431da167a70489891ea90b40d4b55b",
+      "sha256": "37a93056264c160388b36e029a8a55ca9296a6bb7a6d5e87785cf09baa271208",
+      "bytes": 1405,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-012",
+      "path": ".gitignore",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "19e65d0062d4887abc026daf9dc861b3745e2d67",
+      "sha256": "9ba0447d501c941a65f75eb2056f7a4fdd41f1153d5e93d182ea908838edfc9e",
+      "bytes": 145,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-013",
+      "path": "AGENTS.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "1543ae89a98e07a2648304c7c9a306fe4dd437cf",
+      "sha256": "b45ee2c8499efbff3324f228d63c6745404edcd4d914c5b4be99a3767c703a70",
+      "bytes": 3587,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-014",
+      "path": "CHANGELOG.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "0067538453fd87ac6073a314cd5a162eb09e601b",
+      "sha256": "9be319fb8dfccf87a90d743e4817ec5d00a6a00b2189fd4559a7162a00ee76b5",
+      "bytes": 5007,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-015",
+      "path": "CODE_OF_CONDUCT.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "386aff4c45c77d22e7df1e3cde81676a2dd0b7fb",
+      "sha256": "7287252cbda90e66583513db8df5e3cc08e6c86110cadd80068e7f27e7453441",
+      "bytes": 3065,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-016",
+      "path": "CONTRIBUTING.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "88ab5ce974016d58091fb43d245e15dba5f139cf",
+      "sha256": "12ac3664edcdb7319f540262c6472d068ffc24da4f0c1a57d30ea4cafcc442ef",
+      "bytes": 6712,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-017",
+      "path": "LICENSE",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "c0305b6a3768be27f49ff92a638be46201f1136f",
+      "sha256": "02d89aac02b1788f9afa0d8db819fbe2820a75ffc894ab06aad04650dce5dcff",
+      "bytes": 1068,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-018",
+      "path": "README.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "494d9dd5bd1da17d6a7c114769cc6b86115a55cb",
+      "sha256": "a4a0ffe9f39ef10f38de3dc34c0b0157112365efcbac204d09a36f88c497034e",
+      "bytes": 10989,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-019",
+      "path": "ROADMAP.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "e56f547daeb52290bdeb908ab12214aa30b84b4a",
+      "sha256": "b3e1415dfd8607d720927c78e2ffe9525fdb985c8a5f8dafe7b060efd3a17fb0",
+      "bytes": 6505,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-020",
+      "path": "SECURITY.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "f58efb1dfd53dd651fd9a579a70d4b76e22b0722",
+      "sha256": "927c24d0ae83f97bc4b055baf3f861c9f7e6a34ccca731d79994779a67816f8a",
+      "bytes": 4315,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-021",
+      "path": "banner.png",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "a1e6e79a86c8f4bbb7af0a03c28bac8424cd54d3",
+      "sha256": "681de2fbd8fc3abf49364c038e197fb99360ba2ba9f10b02a1ba7ce6c54b1b30",
+      "bytes": 1978281,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-022",
+      "path": "docs/assets-provenance.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "a3405bd5f4b5beeffed4339f9669134a4a23af8a",
+      "sha256": "9b80fa2f756ca992c0ca3f7c91983de01b177f364334bd87cee693da1dc2cf83",
+      "bytes": 693,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-023",
+      "path": "docs/development/evidence-and-continuity.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "7f98a9a759689767020405474d86deffdea7d01c",
+      "sha256": "76822d993cc0c94397381495039edd8fa5c6fefa224a15c078f8a14dfa40f88a",
+      "bytes": 3132,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-024",
+      "path": "docs/development/standards.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "139bfa20c0f29f3881790262df4f53d699657844",
+      "sha256": "91a6a9d917a1e22077efe667e7a92e6c0fecbbf2228110d52acdd204041329ed",
+      "bytes": 4669,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-025",
+      "path": "docs/development/workflow.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "7cd882564e6357c58b10dcff1ef9c442ec9701da",
+      "sha256": "ed92046dfafeb3bf47be8df947fe3d873f33d2188bd7d1972ff4e62bdb93f8c5",
+      "bytes": 4424,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-026",
+      "path": "docs/planning/stages-01-06.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "5e9413c35b3acdb8f88fff67d50825f68aa50700",
+      "sha256": "69570916b1aebf9c5599d7137e631102794b21636b155aad9356f34b1066bc6a",
+      "bytes": 7569,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-027",
+      "path": "docs/reports/stage-00-acceptance.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "fc73f0b1ae1fdf2067f3e9af135b5a408106148b",
+      "sha256": "fe42c5ae03530522983bd73485775f8f0d12defaee7f72fc119243bdc18aba30",
+      "bytes": 3205,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-028",
+      "path": "docs/reports/stage-00-checkpoint.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "8e6c8c3c0fad9d95e35f5db6b0efe87552776808",
+      "sha256": "1bc296edbe0b181d204a86128ed00fcaeaee0a9045ac730cc3b9300f0c2716ed",
+      "bytes": 2824,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-029",
+      "path": "docs/reports/stage-00-review.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "c4f3ddc571cb5c1de395ff5dc54917b2cc631d3b",
+      "sha256": "ada3efab0b855226dbeaf9e4d94720843fca2ef2f54c7d63b3eba551c377d094",
+      "bytes": 2701,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-030",
+      "path": "docs/reports/stage-00.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "37e263878e0063613a7682452ac6180c4d8ed294",
+      "sha256": "aa7010616b2327d290d3cafaa4ed49b73bb1b977b3193d16cba528f3361f0565",
+      "bytes": 11454,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-031",
+      "path": "docs/reports/stage-01-acceptance.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "1fddc40ead4a6409f781fa513ac72156f521368a",
+      "sha256": "6c76ae186ffd1732acdae99d118f52920ab89ee701c7a889dc90ca8370cb9831",
+      "bytes": 2783,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-032",
+      "path": "docs/reports/stage-01-checkpoint.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "97dca2f3f3eaee8e9e5240cc4775319cad30a28a",
+      "sha256": "557d73dbd228a4bbf65f7184c2c6f2f0a911a5492d2075c721de1e5d6e11d1bb",
+      "bytes": 2332,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-033",
+      "path": "docs/reports/stage-01.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "f69db77062a63ca0843fa8d96016254497e97041",
+      "sha256": "9c3f3e802d2a49f82ea7f2224d928f9bdfc9b474e6dfceb08aa4ab0038fed2be",
+      "bytes": 3628,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-034",
+      "path": "docs/reports/stage-02-checkpoint.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "797d1378ede271ca998d29d02a345bee2d2c25d4",
+      "sha256": "0627d3db1fd9652a286b147cd382f9a8dfba525f86bfaac5c23617078798e017",
+      "bytes": 1913,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-035",
+      "path": "docs/reports/stage-02.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "16a21eb3346ee2ead80f0447f2a51db354725c62",
+      "sha256": "244622833cb7ef8d5f4caefd898113a02a58a6d8fff2100139f05e3ee901daa1",
+      "bytes": 3957,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-036",
+      "path": "docs/research/ecc-v2.2.3/NOTICE.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "7b2d0bb63eec663c138f01d71869140ab5ad5091",
+      "sha256": "6841be48c7d826bf836fe4aee62ac302f593e18af07e789bd83d387cbd1e1443",
+      "bytes": 1066,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-037",
+      "path": "docs/research/ecc-v2.2.3/README.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "e89e7d04b26c3aabb9f48f4f43a7e416db9f4e4e",
+      "sha256": "259bfd326be681a7255dc0969a4f8070f6c774c0afa15c31a8e18f7d0e7c6de7",
+      "bytes": 3870,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-038",
+      "path": "docs/research/ecc-v2.2.3/SOURCE_LICENSE_APACHE_2_0.txt",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-039",
+      "path": "docs/research/ecc-v2.2.3/SOURCE_LICENSE_MIT.txt",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "b832b6f642312312367c07688dc7426db40a82ed",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "bytes": 1071,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-040",
+      "path": "docs/research/ecc-v2.2.3/architecture.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "3ac539cc10001f304180837d9092118f23a1c958",
+      "sha256": "cf7bd26a9c1fd9a109ddf96d161db9cc3b76822241f9b4aa95d5bacd7e8f77b6",
+      "bytes": 12104,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-041",
+      "path": "docs/research/ecc-v2.2.3/capabilities.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "aec68b38aa0dc868d503dc11668aec966eec532f",
+      "sha256": "df6db972521ee4b54ce5b93bdb074aeb7964eb30d8201b4649a8e30dfb35b0a4",
+      "bytes": 2724,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-042",
+      "path": "docs/research/ecc-v2.2.3/completeness.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "f9e6bb1c36f5e7927796823f5ba45ba818c55255",
+      "sha256": "0b0cf534dc27734b284b599867299b93bdd4477a5924068fc87019bf183630a4",
+      "bytes": 5846,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-043",
+      "path": "docs/research/ecc-v2.2.3/component-inventory.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "652d8f5492bd11453ff47d493e26b03404c68bc2",
+      "sha256": "13a526814ac4fdf138f0abf76f603066b666ea852fbb3f3cb0d19780c81b2cc8",
+      "bytes": 2695900,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-044",
+      "path": "docs/research/ecc-v2.2.3/component-license-declarations.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "4ac853f8ea534d1cffff4c772a594c71be15f4e0",
+      "sha256": "abdd781b88d5bee89d1a7627cf0d9f2b871d444bc0c46659775c2a74a09b216e",
+      "bytes": 20463,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-045",
+      "path": "docs/research/ecc-v2.2.3/dependency-register.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "8fb1fdc204f4b27aaf08832f8bed5ffebe4ec11b",
+      "sha256": "1652e00447d25940d8dab3929c2378b4a10b822a7e7f77e4d1b737a312c0e71a",
+      "bytes": 224668,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-046",
+      "path": "docs/research/ecc-v2.2.3/evidence-register.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "fc6422a5091a274160018842646c9fb912788e7a",
+      "sha256": "ac07c7a75d945e1ddc7ead156e384493b34555f8bc12c4b8c1dd60427b99f74d",
+      "bytes": 32834,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-047",
+      "path": "docs/research/ecc-v2.2.3/file-inventory.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "af5bc24b3d6b69e53bc0187cafd0f0262f44e4f7",
+      "sha256": "d6e960ed39e67435e33e6a98e3b0f4e4ea8e9bef72fafbc4d3beef509b8be7a5",
+      "bytes": 6527658,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-048",
+      "path": "docs/research/ecc-v2.2.3/functional-matrix.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "27c3d5468cd590091920048779b5666bfbc0ed87",
+      "sha256": "f342112dead050c782c6f069cbe7221d11520272a484bc57efabd509f44371ff",
+      "bytes": 1037262,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-049",
+      "path": "docs/research/ecc-v2.2.3/inventory-summary.json",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "ce39606a12855861c504e3ed2ae3c338c8ac6243",
+      "sha256": "6600adfb742d409324e9eda8c5d37d8dea860e487e176dcad6a580eb292d0f8a",
+      "bytes": 3558,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-050",
+      "path": "docs/research/ecc-v2.2.3/licensing.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "04e0d9baa258233ba5c7e53f83de22503efa808d",
+      "sha256": "6033760d1f100fe005b9bbcc64c23b93bdecee7f06c6a3f5275bc871d15a81f8",
+      "bytes": 5404,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-051",
+      "path": "docs/research/ecc-v2.2.3/provenance.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "f181e1ac6ad443e010919b4549d8c95a0906f361",
+      "sha256": "cc346a55916bbfff67261ceeb0cef8d0b4f2dab0f7d59aa8446021bf5d4c0fcc",
+      "bytes": 3393,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-052",
+      "path": "docs/research/ecc-v2.2.3/release-history.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "595f9a1ffb536e6f1747de5a8afd5b774f3dad0a",
+      "sha256": "677670cf7a86076f415c7681539a954f6a32be79bfaf3ed691f93b102a041599",
+      "bytes": 2795,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-053",
+      "path": "docs/research/ecc-v2.2.3/reproduce_dependencies.py",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "f5648237f094ecdd2bf9bf775528849a889b88b9",
+      "sha256": "061082951b76c2a4dad2e6a867d7c1332bd21701202d07616be77c39d27b4bfd",
+      "bytes": 5289,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-054",
+      "path": "docs/research/ecc-v2.2.3/reproduce_inventory.py",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "b859a9987eef07f75403607c439250b1565e0f0e",
+      "sha256": "84edf53df7e80ec5c9422ed0f402fd869c90df0f544411f41a53ccb7bc2c4aeb",
+      "bytes": 19603,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-055",
+      "path": "docs/research/ecc-v2.2.3/reproduction-results.json",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "aab7a3cdc7feddabc8f06063a88ed70a5fcf13b8",
+      "sha256": "5d67c25fd8b36ed8c978fc612cf0665eb5883cbb17904dc96a89113df9024d80",
+      "bytes": 1172,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-056",
+      "path": "docs/research/ecc-v2.2.3/review.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "5ffd66c98e12bfd6452ddfe9595d1eb25f494083",
+      "sha256": "1d9a2b4da6260c727ef51e0e3790bb0636c58840ecefb92057c29e06fd6caa40",
+      "bytes": 2317,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-057",
+      "path": "docs/research/ecc-v2.2.3/security.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "6ff70726de663793088d6e7d398a925ac5809cdb",
+      "sha256": "ec3176351a70a9c4306836297fbaf8da28ac7aa11152b1494e3db5fc54dfeee0",
+      "bytes": 6500,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-058",
+      "path": "docs/research/ecc-v2.2.3/strengths-and-opportunities.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "159ec2b88e962b2a7963bec6de92dd4b5b514d6f",
+      "sha256": "bd05105c556ee7bcdbe89eaeada96a4e9e9c749a516f95edf43dacac0ca2b414",
+      "bytes": 3926,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-059",
+      "path": "docs/research/ecc-v2.2.3/tag-history.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "6fd6229a64e72095d664622b623dc8dfd070ab3b",
+      "sha256": "da71a12c6f91d63dceafb426c283e771525e48a466d1f9acd73780c9da876d3c",
+      "bytes": 978,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-060",
+      "path": "docs/research/ecc-v2.2.3/tool-validation.json",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "10e3ce83aabe3defc12a70922af229545666f734",
+      "sha256": "d95bff901ab9648e342c89a46bb4ffe1a6adc605872147451101ea6c76de9715",
+      "bytes": 1358,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-061",
+      "path": "docs/research/ecc-v2.2.3/upstream-ci-jobs.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "41dabf90eed47b1f42b71ff750273615a19e62c0",
+      "sha256": "39b5180ece11c52fa549247bcbc7d7202e77ff1445adbb43be81312e127d8fb4",
+      "bytes": 6066,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-062",
+      "path": "docs/research/ecc-v2.2.3/upstream-runs.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "5fb9b98f2177aba321038ea30027d73ad1045cc7",
+      "sha256": "1a55a511b368b14dec54849d9b41288ab212a76861b07b070bb6e2b3e0b45f78",
+      "bytes": 1634,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-063",
+      "path": "docs/research/ecc-v2.2.3/verification-results.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "8e79c37b546634c3f1353acd3b64d792f1e2f76e",
+      "sha256": "6ab9fc2ed17049de35a60d38f374d80002d359454ab62d8b868669d060eef6d5",
+      "bytes": 7474,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-064",
+      "path": "docs/research/ecc-v2.2.3/verification.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "918d05f2ad5fc4e2d2bcc74109c0c411c38f7af4",
+      "sha256": "1a57c1e4690a3ab9ead085f61419bfdfac54ebac73adf029be34e888fdac88d2",
+      "bytes": 5331,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-065",
+      "path": "docs/research/ecosystem-2026-12/README.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "719462791bc8451e78c1c25cfee27e05f966697d",
+      "sha256": "3ce68508050d4c37bbf81c4daa59b2dbdb7bab4a840a5bb48e17e2d3b7a36346",
+      "bytes": 2412,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-066",
+      "path": "docs/research/ecosystem-2026-12/architecture-patterns.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "bdaa825b906e8fa087bbd96d077091b41164ce9c",
+      "sha256": "0f159746377469c6b66cacf5201b057d1a14df4d3e31f03f25f925423ebf2b75",
+      "bytes": 3986,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-067",
+      "path": "docs/research/ecosystem-2026-12/capability-catalog.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "07d93cfd37cd4dc293a836b71e40a3d8edd7643c",
+      "sha256": "36a306aa1b214cb71c7c1262e752a120b56d690daaf52e1a476e6c8990728295",
+      "bytes": 11396,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-068",
+      "path": "docs/research/ecosystem-2026-12/capability-implementations.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "0258afb992b1880b6b9fc348cc21c3f66c841bd1",
+      "sha256": "eb4d992319f23ebc1946a6bdb0dddb9175a7e76ad8c39e2ed1f14d6f4adbc824",
+      "bytes": 111960,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-069",
+      "path": "docs/research/ecosystem-2026-12/completeness.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "0f6c4cb8af02cec0bd308a23c61c41cc8d188f2d",
+      "sha256": "1fd4ed6ae1849fe2f823925428ce071fc87775a8baf671a4a01e419379c01868",
+      "bytes": 2769,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-070",
+      "path": "docs/research/ecosystem-2026-12/ecosystem-overview.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "bd30ccf7e9192b153cf747e7bca137529696778d",
+      "sha256": "618285e164ee0e7975f729a2ab64d7f0880b0b79762a5ee8146dcc0c09070e9b",
+      "bytes": 4079,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-071",
+      "path": "docs/research/ecosystem-2026-12/evidence-register.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "35f585d34f362e265b1572f451e2d6289348eeda",
+      "sha256": "2ce5937f583f1986b82a18ce10c3650fa0449850918a7418ee6c5a45ce43e140",
+      "bytes": 204274,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-072",
+      "path": "docs/research/ecosystem-2026-12/evidence.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "142e3570975c51524e2288968e4773433316ad1a",
+      "sha256": "d969dbf7d8f0bdadfb5c9ecece248ba192555c43a6675d4e99e6cfb2cf4900c1",
+      "bytes": 2088,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-073",
+      "path": "docs/research/ecosystem-2026-12/integration-opportunities.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "40eb110bd62306c93e6fa2601103a4ce1345ab73",
+      "sha256": "2b5ec4eef917afd9611b099dc0c0e778f14b8e316178f0aecbbb832614d803de",
+      "bytes": 2657,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-074",
+      "path": "docs/research/ecosystem-2026-12/license-locations.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "d723e2223ee117ff910835c5543471917ed891a3",
+      "sha256": "5fb055d4d1ed5f96e1f12947b1bf446a6ee44e9928879c48808b397f7a2e6297",
+      "bytes": 276802,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-075",
+      "path": "docs/research/ecosystem-2026-12/licensing.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "42efd2d3ebc08340655d7b888356065951a62217",
+      "sha256": "4d2f711ce25c63fa249208bffd419d188befda38d7a69a3c3290f54d39158065",
+      "bytes": 5174,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-076",
+      "path": "docs/research/ecosystem-2026-12/limitations.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "59fb5af1d053d3952035e332d0a8bdb86ec3acaa",
+      "sha256": "ccc4371ec888bcdc492051eb5742c3fef45da5675b71673d23424f8d8f2f510f",
+      "bytes": 2742,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-077",
+      "path": "docs/research/ecosystem-2026-12/manifest-observations.json",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "f990a70fdb21ecfc7263cecac0e63f7e69463e71",
+      "sha256": "401e19c3ec15b8b3a0fabe8c92f8a7b8542b004b73eaf2050117caf63d29d30d",
+      "bytes": 87246,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-078",
+      "path": "docs/research/ecosystem-2026-12/methodology.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "daf58993e01814aa761374b38bf7d36e220ff1ed",
+      "sha256": "0e5eff1e57274076ad22a9a25d40a3e6bf2d1742bae5188bfd081e5a9f7423dc",
+      "bytes": 6520,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-079",
+      "path": "docs/research/ecosystem-2026-12/project-assessments.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "275c05aeb957604becf90f8ba3b79a3721c49bd3",
+      "sha256": "1b98e23fc5de9591908d863d127088f18dfdf1ae667aee27e73e8eeed847fac6",
+      "bytes": 5622,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-080",
+      "path": "docs/research/ecosystem-2026-12/project-inventory.csv",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "93adb159f7b97635d8ed72e25b60223f9d85cec9",
+      "sha256": "7b1f7613f0b66c1d11f2e1939cdd9813a4bf6ccf760d3839ccd1eebbaaecef94",
+      "bytes": 10153,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-081",
+      "path": "docs/research/ecosystem-2026-12/projects/a2a.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "53ecc4fe88c77a7067bb67697a22a77f9907d71f",
+      "sha256": "b4e600d79de96d5cc8dbaacf6da431beb4dda102cc46325355addd0091db8428",
+      "bytes": 5060,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-082",
+      "path": "docs/research/ecosystem-2026-12/projects/acp.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "3aff722ebfc6a0954664ea4ca7170ff712740953",
+      "sha256": "507f62b0c5ba8c68fc2a45818bda18c93e42598388046b597aec9a68f37f8946",
+      "bytes": 5987,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-083",
+      "path": "docs/research/ecosystem-2026-12/projects/agent-skills-standard.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "3538d074a117ae8fbe3943be57a958c62e472903",
+      "sha256": "8d381aa8284d9d4c161b5cd09fd18c8c2ab329ca103c38fa2a0734519a16a49c",
+      "bytes": 6882,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-084",
+      "path": "docs/research/ecosystem-2026-12/projects/aider.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "2a3701c96915e6a9f6ac250e7add2d0c03c09702",
+      "sha256": "95a81f9566a80b1aadf3015de81d654fb580ca0f229b6fd16686849875bb80e2",
+      "bytes": 9025,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-085",
+      "path": "docs/research/ecosystem-2026-12/projects/anthropic-skills.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "c2c5e4771d33f38af2a35f98f9ef38298d642508",
+      "sha256": "abec7b32b8d99d7a310399616460f388c6e82d3aed45ae786f083fe57bcaeb07",
+      "bytes": 7214,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-086",
+      "path": "docs/research/ecosystem-2026-12/projects/autogen.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "dafb53becbfe6f22bee3fecd49e202ead37bd9f3",
+      "sha256": "b5df864e77db15fd69cf18ff13d863df66be77e8f4090e03c204d4cac8f5af75",
+      "bytes": 7150,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-087",
+      "path": "docs/research/ecosystem-2026-12/projects/bubblewrap.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "0e149f1972d4548519fb55b8bb91e70e6ddd23c9",
+      "sha256": "b5631c82eafa020327abacc2f94db4a990b3a88b71e7fd939e227e0fc3fe4853",
+      "bytes": 5580,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-088",
+      "path": "docs/research/ecosystem-2026-12/projects/claude-code.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "88fe929a6fb9d8e5c5b6f38506bee02eaad061f8",
+      "sha256": "d55a83a070a128d0d6badc00e2ad1216dc8e4256bb7b8e965fe96db021dea0d4",
+      "bytes": 6597,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-089",
+      "path": "docs/research/ecosystem-2026-12/projects/cline.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "cdffa59e92ccbfdf6e6fbd045732163c468193f6",
+      "sha256": "129183178b939299bebf87da5ed0c032c2e256d1c0f880e9bb503dc9847cb9fd",
+      "bytes": 10912,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-090",
+      "path": "docs/research/ecosystem-2026-12/projects/codex.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "9bb66a7ba2c773d92fe0c5aa52ab9ef3d9415a3f",
+      "sha256": "ae4359d68a0b52666b7c60310d02d1951fdc7434f7842b8d652a6936e7dc95b9",
+      "bytes": 10373,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-091",
+      "path": "docs/research/ecosystem-2026-12/projects/continue.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "defaaac19c963f058dbb91f74aab44cfc43e64a9",
+      "sha256": "6b48165da32cda0e9a7ba286776811616a7293278b1e52d507ad252ce21fd6e5",
+      "bytes": 7336,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-092",
+      "path": "docs/research/ecosystem-2026-12/projects/copilot.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "3d7888b0840059ed64c5d60a833bb6eac3079efa",
+      "sha256": "39b384877cbe9ab39cbefbbcbf8f73fa45a779844bfff095f44fffc6f262e0f1",
+      "bytes": 6463,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-093",
+      "path": "docs/research/ecosystem-2026-12/projects/crewai.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "58e39cd767456fd7be10b1ce07efea604f9569f5",
+      "sha256": "62eba63889e8cc1fa310e5d3d406024b39e621d908de84b17ce48688242b81f9",
+      "bytes": 8470,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-094",
+      "path": "docs/research/ecosystem-2026-12/projects/daytona.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "5f1e0dd121b1bceed6925108364634d2a4084d83",
+      "sha256": "ced1e525627ae176e909d75596313277eec888dc29c7963f373cc79e5a24dd4c",
+      "bytes": 4847,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-095",
+      "path": "docs/research/ecosystem-2026-12/projects/deepagents.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "97692d0629fecdbbb6bbc3a53567d60a8f73d8dc",
+      "sha256": "bf5e1a1fb29f7d12e92515144b037ffe2b4d74592031aa827af67ae47271b11e",
+      "bytes": 7910,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-096",
+      "path": "docs/research/ecosystem-2026-12/projects/dspy.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "920bb83de322ed91a4b61221611f5dbf86495d9d",
+      "sha256": "0d7cc8c1ce67513ae1d35397344ca537a34cdf460d628232be5447236ee4c66f",
+      "bytes": 6302,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-097",
+      "path": "docs/research/ecosystem-2026-12/projects/gemini-cli.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "71a9b9065cce361e8e17e9fc02605d6eeb12957a",
+      "sha256": "a58e4d69d2f70cc3d11a737bd74779c947ebf12feb3e64ccb6009557fd52f683",
+      "bytes": 7838,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-098",
+      "path": "docs/research/ecosystem-2026-12/projects/langfuse.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "7ff022a30d360dc907a904aa35ef8e429a25a211",
+      "sha256": "0405bf9a4b872dec96e9f807113d684395a43e779729d23fe9235acbb354fb27",
+      "bytes": 8719,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-099",
+      "path": "docs/research/ecosystem-2026-12/projects/langgraph.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "d12fa7b94e7e1c869563c3ee66eae60a04962943",
+      "sha256": "7f4328b3e31752420e99f921bbda0744ce429fe61656c1e862210b444e602d79",
+      "bytes": 9281,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-100",
+      "path": "docs/research/ecosystem-2026-12/projects/letta.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "c6f59e537ed692ad5feb25928cd8cc1dfbba8043",
+      "sha256": "d978a7b3e46ea290460737e8de84ecba28579cb29d23bf3c95e55f1390360f93",
+      "bytes": 9190,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-101",
+      "path": "docs/research/ecosystem-2026-12/projects/llamaindex.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "af55e67b0efc21fd494723bc18c21b41ebf75381",
+      "sha256": "3ddebb4023691b0ad9503d338f1991c3cb218ec422b291d57ba989e59f097ea7",
+      "bytes": 6654,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-102",
+      "path": "docs/research/ecosystem-2026-12/projects/llmlingua.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "c21a19ab62923f6357a73c07d9178311d6316763",
+      "sha256": "55221e2d50f441e8680b91ae25ff694d40c3c5579fe0ff6b4c46a699e3d46a20",
+      "bytes": 6961,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-103",
+      "path": "docs/research/ecosystem-2026-12/projects/mcp-python-sdk.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "1bef9bc5a42708cc2a62dc8553bd4d31fd6373c2",
+      "sha256": "759281d514820114c9288a87822c9f64d0421d4ca20961cd86de6d49dc6d9944",
+      "bytes": 7252,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-104",
+      "path": "docs/research/ecosystem-2026-12/projects/mcp-registry.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "78916154b16021f60a7a54cd8e0efadf51451499",
+      "sha256": "a08071fc36ea8ce7c6426282e6a9d51a6fcdd96cbb04ecb7b26a8207f4739dee",
+      "bytes": 9062,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-105",
+      "path": "docs/research/ecosystem-2026-12/projects/mcp-spec.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "0da253cee22e21d1195a684caddb196d37c65265",
+      "sha256": "2c94890d00d537a94186a53c51a03b91b3175c1f5b868f17c2874af86df901e6",
+      "bytes": 7662,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-106",
+      "path": "docs/research/ecosystem-2026-12/projects/mem0.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "ab88c95b9acdc13fce532d30838c483452a6a11d",
+      "sha256": "491064ce8abae15217bfb6e6f5d7c5053a55d87cf74898dcad7bdc351c3f352c",
+      "bytes": 7543,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-107",
+      "path": "docs/research/ecosystem-2026-12/projects/microsoft-agent-framework.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "26506277153bb6adb21c3b29ffbca8b262d81011",
+      "sha256": "98d2bc8878e1ec3fc7a07a39eb690a7836c734984953e63c3d3790188a966b12",
+      "bytes": 11828,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-108",
+      "path": "docs/research/ecosystem-2026-12/projects/ollama.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "5e5df1cd6c4277c250ac363cb676d98b6ee4b8e8",
+      "sha256": "2fe7564018c09612f88d8d3281fd609de29f32d8123f220e8c4079952798f04e",
+      "bytes": 6185,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-109",
+      "path": "docs/research/ecosystem-2026-12/projects/openai-agents.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "7ca11a8d7c5b6bf4fc283d7e78357e0813af7cc6",
+      "sha256": "4073593a30584e182112869c08a028e10decc628ecd3416a34449bf140aecd8f",
+      "bytes": 9719,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-110",
+      "path": "docs/research/ecosystem-2026-12/projects/openai-skills.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "bf69b37d7de54d881e545401d3e897c61de09002",
+      "sha256": "b938edb46f70a12fce3d5d8c1fd35ab72c5d601795c16799722731012da99294",
+      "bytes": 6987,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-111",
+      "path": "docs/research/ecosystem-2026-12/projects/opencode.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "655ac44c5286f977aa8a362f4d37df7357f61658",
+      "sha256": "a7c7f8ef35ea75535f7bd1ee567208e0f75b9af42bf0ed2bfccb38c612837070",
+      "bytes": 10332,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-112",
+      "path": "docs/research/ecosystem-2026-12/projects/openhands.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "2e9a0032624fc868690fe4bb01f6ee0c30a8eaf7",
+      "sha256": "fb654b17343eba26f70bc751b5473d32607b367f3190116b53078a12ffa15620",
+      "bytes": 15156,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-113",
+      "path": "docs/research/ecosystem-2026-12/projects/phoenix.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "6744b960ac97df65f6c3ef24771c0ee1c9601879",
+      "sha256": "f3cae8805db414d7c59e41de1ec4444c6b9a346eb8350183da87a32700a92dbd",
+      "bytes": 6791,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-114",
+      "path": "docs/research/ecosystem-2026-12/projects/promptfoo.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "1636b053d170f5983d6b18f57790be56ec060583",
+      "sha256": "4e9319781040acfdf2f0cf0b2ce779d24e218c10e6595eab26f85bb75626b7de",
+      "bytes": 7182,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-115",
+      "path": "docs/research/ecosystem-2026-12/projects/pydantic-ai.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "1b78a1ab05fbfbeba33c0675d0c59b7e58c4f8fc",
+      "sha256": "ee6c3867b8acb5a6d7bda68cfb5ff0e819545bccf4d3cbab4ce409200a18cd34",
+      "bytes": 10679,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-116",
+      "path": "docs/research/ecosystem-2026-12/projects/qmd.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "613d6a9d96b1fbfa32ea48dc2dada5374f9a0e8f",
+      "sha256": "da5d59313d07871fa2608914b85c7c533811631b4cafafc2b42708c3bd020ca9",
+      "bytes": 7462,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-117",
+      "path": "docs/research/ecosystem-2026-12/projects/roo-code.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "047bbe41dd0720c12a9580da3c86df0f7d4c4ec4",
+      "sha256": "cb476eb05bb0dd432ed980919d3a26b24d65ee62d3e0802596177d4f21f36f16",
+      "bytes": 10324,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-118",
+      "path": "docs/research/ecosystem-2026-12/projects/semantic-kernel.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "1ca9d063a86ddfd46793f9fbf76d4bfde31e2911",
+      "sha256": "518c30f61b65445310c755deb808c9ff3b4df27f80b628e55b62a5dee39669b5",
+      "bytes": 8618,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-119",
+      "path": "docs/research/ecosystem-2026-12/projects/smolagents.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "6661376b2b41f9435b37168fdce22899e611000e",
+      "sha256": "521014aafa774cae1cd8b7a4a635a47a13c0ff381a88b551872628a3cc4b87eb",
+      "bytes": 6577,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-120",
+      "path": "docs/research/ecosystem-2026-12/projects/superpowers.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "239cca4fdde9fc6b58f384bb5c6ca70e42e0dcae",
+      "sha256": "b9fc54fff58a42c08aa969e444db6f2dfc8fda1595806bef6e6d8089ee4763ac",
+      "bytes": 6014,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-121",
+      "path": "docs/research/ecosystem-2026-12/projects/swe-bench.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "b15e7a3274ae968b77549b2a339c47fb96aca7e5",
+      "sha256": "600fc310121c1f7323ad051891fb6bc40dc5b13004f1451cfe736b8c74223537",
+      "bytes": 7037,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-122",
+      "path": "docs/research/ecosystem-2026-12/research-summary.json",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "19057fc3c7b3ea05cea5c048aa84ded69d849739",
+      "sha256": "2837578cd5d50f1b01b5f42c518c4fe4f49879e9ffd730544ecdd61cc2938118",
+      "bytes": 536,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-123",
+      "path": "docs/research/ecosystem-2026-12/review.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "1ff119ef870576f2f6ac3fbf8bdc7bac642bfdf4",
+      "sha256": "5ad90b45ae8fc3fb87b8d250f9999b07756edf01953c2e34e400d10f5bea4793",
+      "bytes": 3534,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-124",
+      "path": "docs/research/ecosystem-2026-12/security.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "2ece952e76ea6c6c2dcc69ec449fb6a9eec439df",
+      "sha256": "51e7595d1a6dd398489eaf2a59848fa93fc29739b5642605185a07c9d4207038",
+      "bytes": 3521,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-125",
+      "path": "docs/research/ecosystem-2026-12/source-provenance.json",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "e8de7883edd4ab4b6a3e3c53619c3efc0a630893",
+      "sha256": "9693180aafad6b27136461847c3756213289a3dd881fb347f414ca1b46804356",
+      "bytes": 60726,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-126",
+      "path": "docs/research/ecosystem-2026-12/validate_research.py",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "7ca97b5c343349b3f04e9af8e1eb0863404e7d69",
+      "sha256": "b2c387d63bd6be78fa0ba0d84dac5167dca6413785e0257f0fc82a48ea93fd3b",
+      "bytes": 6439,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-127",
+      "path": "docs/research/ecosystem-2026-12/validation-results.json",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "d23e283d44219910bae7d779e2d449a25ac51732",
+      "sha256": "c136e61f9963df795fd7ad0073583ed160072e6f4561608125e0b319ae72e5be",
+      "bytes": 952,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    },
+    {
+      "input_id": "INPUT-128",
+      "path": "docs/research/ecosystem-2026-12/verification.md",
+      "accepted_revision": "dbbf23a95dd5f9a1418d12312e875de5d20cd713",
+      "git_blob": "7c7c1eea9bf4e86491ec9a02a635d2a244dfbb35",
+      "sha256": "61e1b80c165602c6606de290f00581de0a3925f761c861f5770c0f0902695064",
+      "bytes": 2783,
+      "scope": "Accepted public material at merged Stage02 baseline; not private host data"
+    }
+  ],
+  "unit_rules": "CSV logical record; JSON top-level object/member including full nested value; Markdown section; planned table row; supporting file. Overlapping provenance layers are not product-feature counts.",
+  "record_count": 10865
+}

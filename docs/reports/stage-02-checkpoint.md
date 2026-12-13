@@ -1,5 +1,7 @@
 # Stage 02 checkpoint
 
+Historical proposal/checkpoint. The owner subsequently accepted exact PR #4 revision; [acceptance closure](stage-02-acceptance.md) supersedes pending merge/authorization statements below. Research qualification and limitations remain unchanged.
+
 Observed UTC: 2026-12-13. Authorized: merge accepted PR #3 after final checks, then
 public competitive ecosystem research with PARTIAL outcomes preserved. Stage 03
 and framework implementation remain outside authorization.

@@ -1,0 +1,30 @@
+{
+  "edges": 58399,
+  "roles": {
+    "proposed_requirement_or_documented_constraint": 10741,
+    "artifact_identity_or_variant_support": 13736,
+    "identity_metadata_or_support": 18983,
+    "rights_or_dependency_constraint": 3276,
+    "scoped_evidence_not_target_qualification": 3115,
+    "configuration_schema_or_variant": 1253,
+    "support_or_required_constraint_not_implementation": 1862,
+    "subject_to_package_requirement": 1262,
+    "test_or_workflow_support_not_behavior_implementation": 1260,
+    "rights_intake_subject_or_source": 170,
+    "source_component_partial_overlap": 286,
+    "subject_to_package_quality_requirement": 154,
+    "procedural_task_example": 577,
+    "documented_behavior_partial_overlap": 775,
+    "documented_task_or_constraint_not_enforcement": 300,
+    "declared_alias_or_guide": 28,
+    "source_challenged_mechanism_not_target_implementation": 7,
+    "external_definition_not_implementation": 102,
+    "bundled_definition_not_execution": 4,
+    "dispatch_entrypoint_not_handler_qualification": 371,
+    "proposed_requirement_not_upstream_implementation": 21,
+    "excluded_target_behavior": 1,
+    "accepted_source_behavior_partial_overlap": 115
+  },
+  "implementation_candidates": 375,
+  "rule": "No support/subject/constraint/definition/test/dispatch/challenged-mechanism relation alone is an available target implementation; complete target acceptance remains NOT_RUN."
+}

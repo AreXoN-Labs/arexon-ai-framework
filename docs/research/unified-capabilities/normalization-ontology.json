@@ -1,0 +1,19 @@
+{
+  "product_requirement": "A proposed observable user behavior/acceptance contract; not an implemented module.",
+  "implementation_component": "Source unit that may contribute to behavior; several units can implement one capability.",
+  "skill": "Specialist instruction/resource bundle, activated on demand; task quality and authority separately qualified.",
+  "agent": "Role/procedure/tool preference carrier, not automatic runtime permissions or a product capability per persona.",
+  "hook": "Registered lifecycle action/dispatch; event support/failure policy and execution remain separately qualified.",
+  "command": "Named/parser/dispatch operation; aliases and verbs are not automatically distinct product behaviors.",
+  "workflow": "Procedure/graph execution definition; a written recipe does not prove a running engine.",
+  "integration": "External or bundled connection definition; implementation and rights depend on explicit provenance.",
+  "adapter": "Client/platform translation or target-specific resource; file presence does not prove compatibility.",
+  "configuration": "Manifest/schema/profile/rule configuration rather than independent behavior.",
+  "alias": "Declared compatibility name retained with source identity; not another product feature.",
+  "dependency": "External requirement/declaration/lock entry, not an installed package or reuse permission.",
+  "internal_mechanism": "Helper/state/maintenance mechanism contributing to capabilities; not counted per function/symbol.",
+  "research_concept": "Unqualified proposal/gap or conceptual capability; not an upstream implementation.",
+  "documentation_constraint": "Documented requirement, limitation, provenance, history or guide; may constrain several capabilities.",
+  "evidence_metadata": "Source/test/CI/rights/identity record; preserves scope rather than conferring best-status qualification.",
+  "asset_or_support": "Asset, governance or research-support file retained by identity, not an independent product capability."
+}
