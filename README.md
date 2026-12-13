@@ -291,55 +291,23 @@ English will be the primary documentation language, with Polish documentation pl
 
 ## Roadmap
 
-### Phase 1: Research and Foundation
+The authoritative stage sequence is in [ROADMAP.md](ROADMAP.md):
 
-- [ ] Existing framework research
-- [ ] Feature inventory
-- [ ] Compatibility analysis
-- [ ] Architecture specification
-- [ ] Security model
-- [ ] Development standards
+| Stage | Scope |
+| --- | --- |
+| 00 | Project Foundation & Qualification — proposed in [PR #2](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/2), awaiting acceptance |
+| 01 | Comprehensive ECC Audit |
+| 02 | Competitive AI Framework Research |
+| 03 | Functional Comparison Matrix |
+| 04 | Architecture Design |
+| 05 | Technical Specification |
+| 06 | Implementation Foundation |
 
-### Phase 2: Core Development
-
-- [ ] Core Engine
-- [ ] Skill Manager
-- [ ] Agent Manager
-- [ ] Hook Engine
-- [ ] Workflow Engine
-
-### Phase 3: Intelligence and Knowledge
-
-- [ ] Smart Reader
-- [ ] Context Engine
-- [ ] Memory Engine
-- [ ] Agent Orchestrator
-
-### Phase 4: Reliability and Security
-
-- [ ] Evidence Engine
-- [ ] Verification Engine
-- [ ] Quality Gates
-- [ ] Recovery Engine
-- [ ] Security Engine
-
-### Phase 5: Integration and Management
-
-- [ ] OpenAI Codex integration
-- [ ] Project Manager
-- [ ] System Doctor
-- [ ] Update Manager
-- [ ] Cross-platform installers
-- [ ] Management Dashboard
-
-### Phase 6: Evaluation and Release
-
-- [ ] Independent security review
-- [ ] Regression qualification
-- [ ] Reproducible benchmarks
-- [ ] Complete user documentation
-- [ ] Public development release
-- [ ] First stable release
+See the [Stage 00 report](docs/reports/stage-00.md),
+[development workflow](docs/development/workflow.md) and
+[research plan](docs/planning/stages-01-06.md). The architecture above is conceptual;
+core implementation requires completed audits and approved design/specification.
+No runtime installation or benchmark superiority is currently available.
 
 ---
 
@@ -360,7 +328,7 @@ English will be the primary documentation language, with Polish documentation pl
 
 Community feedback, technical discussions and constructive contributions are welcome.
 
-Formal contribution guidelines, development standards and issue templates will be introduced as the project progresses.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) and the existing issue and pull request templates. For the current contributor workflow and CI limits, read the [development guide](docs/development/workflow.md).
 
 ## License
 

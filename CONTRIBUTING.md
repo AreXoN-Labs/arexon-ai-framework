@@ -38,6 +38,8 @@ Runtime dependencies, installation commands and test commands will be documented
 
 ## Engineering standards
 
+Read [AGENTS.md](AGENTS.md) and the linked engineering, workflow and evidence modules before substantive work.
+
 - Keep changes focused, modular and maintainable.
 - Prefer explicit interfaces and predictable behavior.
 - Validate external inputs and handle errors explicitly.
@@ -91,7 +93,7 @@ Keep unrelated changes in separate pull requests. Respond to review feedback and
 
 ## Review and release
 
-Proposed changes should be reviewed for correctness, security, maintainability, licensing and documentation. Required checks must pass before a change is considered qualified. Any exceptions must be explicit and justified by maintainers. Automated checks and release gates will be introduced as the project develops; this policy does not claim that they already exist.
+Proposed changes should be reviewed for correctness, security, maintainability, licensing and documentation. Required checks must pass before a change is considered qualified. Any exceptions must be explicit and justified by maintainers. Three foundation CI checks and an active main-branch ruleset are currently configured. See the [development workflow](docs/development/workflow.md) and [Stage 00 report](docs/reports/stage-00.md) for verified scope and limitations. Runtime release gates remain planned.
 
 Only maintainers should publish official releases. Release notes should distinguish implemented, experimental and planned capabilities.
 
@@ -101,7 +103,7 @@ By submitting a contribution, you agree to license your contribution under the r
 
 ## Community conduct
 
-Be respectful, constructive and inclusive. Discuss technical disagreements using evidence and avoid personal attacks. Do not post spam, harassment or confidential information. Follow the repository's code of conduct when published.
+Be respectful, constructive and inclusive. Discuss technical disagreements using evidence and avoid personal attacks. Do not post spam, harassment or confidential information. Follow the repository's [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Questions
 
