@@ -1,0 +1,79 @@
+# Daily Codex use
+
+The owner-accepted SM-01 candidate remains the installed reference. The small
+repository launcher reuses its C09/FILE/context/state APIs; no runtime rebuild,
+SDK, daemon, hook, global alias or permission change is needed.
+
+From the repository root:
+
+```sh
+./arexon status
+./arexon prepare "Review the usage guide" \
+  --guidance-license MIT \
+  --instruction docs/development/local-mvp-quickstart.md
+```
+
+The local `.local/arexon/config.json` selects the admitted app. `AREXON_PYTHON`
+optionally selects the retained interpreter; the macOS default is the existing
+Framework runtime under the user's Application Support directory. A different
+installation can pass `--app` before the command. No system Python is modified.
+
+Preparation creates a new owned job with typed request, ordered original context
+frames and a manifest/handoff prompt. The active Codex can consume it directly;
+the existing native task API can start a fresh task from that prompt. This route
+has completed two actual repository tasks. No separate model API is used.
+`codex` prepares the same job and invokes the official interactive Codex CLI with
+inherited settings. That standalone launch was **NOT_RUN here**; it must not be
+used to retry a denied startup operation. No silent fallback or auto-retry exists.
+
+Selection in this simple entry is **explicit user-requested guidance**, not a
+simulated semantic decision. The existing hybrid remains available through the
+reviewed typed workflow operator. The initial core metadata profile accepts MIT
+only: declare it for actually applicable guidance; do not relabel vendor material.
+Unknown/non-MIT intake remains unsupported by this entry. No resources execute.
+
+State is optional: `--state-parent` names an existing private0700directory outside
+the source root. The launcher reserves the absent job output before persistence
+and retains a state-effects journal. Confirmed partial metadata is inspectable
+on failure. Without that option, preparation creates no SQLite state. Completed
+model work does not automatically change the product Task from PLANNED.
+
+## Available measurements
+
+```sh
+./arexon observe --thread THREAD_ID --session-log EXACT_SESSION_JSONL \
+  --job JOB_DIRECTORY
+```
+
+Use only the exact authorized session for that job. The observer reads a bounded
+same-opened file snapshot, retaining aggregate counters/hashes rather than copying
+private transcripts. Existing output is preserved; `--output` permits another
+snapshot. A partial tail or a reset is not silently accepted as complete telemetry.
+
+It records actual Codex-reported input/output/cache-write/cache-read/reasoning
+session totals, observed model/effort/settings history, timestamp span, context
+bytes/declared skill and agent IDs, and explicit error/correction/test observations.
+Latest cumulative totals are retained, never summed across updates. Cache-read is
+part of input; reasoning is part of output. Missing observations stay unavailable;
+absent explicit error entries do not establish zero native errors. Guidance IDs do
+not mean an agent executed. Child usage and provider billing remain unqualified.
+
+Job linkage is caller-supplied unless a retained launch result binds the actual
+returned thread ID to the manifest. A separately observed client preview can
+confirm the prompt binding; this is a local observation, not cryptographic proof.
+The session log may omit initial user text in paginated history. Do not invent it.
+
+[Official CLI flags](https://learn.chatgpt.com/docs/developer-commands) and
+[App Server](https://learn.chatgpt.com/docs/app-server) support normal client use,
+explicit model/effort and usage events. The included App Server request builder
+preserves inherited permissions/instructions; no raw transport was launched or
+qualified here. The tested route uses the existing Codex task interface and its
+actual version0.177.4 local session records.
+
+`compare_settings()` rejects missing histories, model/effort changes, mismatched
+observed settings/common instruction hashes and a later unfinished turn. Its PASS
+covers those observations only. A/B/C still requires pinned distinct optional
+context treatments, identical tasks/fixtures and fresh conversations. Mandatory
+common instructions remain in every arm; inherited ECC rules cannot count as B's
+extra treatment. The prepared27trial order/tasks remain unchanged; no superiority
+or whole-token-cost claim follows from the two real documentation tasks.

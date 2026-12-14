@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -13,6 +14,7 @@ import statistics
 import subprocess
 import time
 import urllib.request
+import traceback
 
 REPO=Path(__file__).resolve().parents[1]
 BACKEND_URL='https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl'
@@ -23,6 +25,67 @@ def load(name):
     spec=importlib.util.spec_from_file_location('owned_'+name,REPO/'tools'/f'{name}.py')
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     return module
+
+
+qualification=load('qualification')
+
+
+def run_suites(wheel, work, env, artifacts, *, payload_profile='bp04', qualification_profile=qualification.PROFILE):
+    """Retain child logs/raw reports before independently checking their claims."""
+    reports={};issues=[];stages={}
+    for suite in ('BP01','BP02','BP03','BP04'):
+        output=artifacts/(suite.lower()+'-tests.json')
+        script='test_bp01.py' if suite=='BP01' else 'test_bp02.py'
+        argv=[sys.executable,'-I','-S','-B',str(REPO/'tools'/script),'--wheel',str(wheel),
+              '--temp-root',str(work/(suite.lower()+'-tests')),'--output',str(output)]
+        if suite in ('BP03','BP04'):argv+=['--suite',suite]
+        if payload_profile!='bp04':argv+=['--payload-profile',payload_profile]
+        if qualification_profile!=qualification.PROFILE:argv+=['--qualification-profile',qualification_profile]
+        try:
+            process=subprocess.run(argv,env=env,capture_output=True,timeout=240)
+            (artifacts/(suite.lower()+'.stdout.log')).write_bytes(process.stdout)
+            (artifacts/(suite.lower()+'.stderr.log')).write_bytes(process.stderr)
+            sys.stderr.write(process.stderr.decode('utf-8',errors='replace'))
+            # Size and duplicate-key validation are independent of runner exit.
+            def unique(pairs):
+                obj={}
+                for key,value in pairs:
+                    if key in obj:raise ValueError('Duplicate report key')
+                    obj[key]=value
+                return obj
+            if output.stat().st_size>2097152:raise ValueError('Oversized report')
+            def reject_constant(value):
+                raise ValueError('Non-JSON numeric constant: '+value)
+            def finite_float(value):
+                number=float(value)
+                if not math.isfinite(number):raise ValueError('Unrepresentable JSON number')
+                return number
+            report=json.loads(output.read_bytes(),object_pairs_hook=unique,
+                              parse_constant=reject_constant,parse_float=finite_float)
+            status,errors=qualification.validate(report,suite)
+            if report.get('profile')!=qualification_profile or (payload_profile!='bp04' and report.get('payload_profile')!=payload_profile):errors.append('Runner profile mismatch')
+            if process.returncode:errors.append('Runner exit nonzero: '+str(process.returncode))
+            reports[suite]=report
+            stages[suite]={'status':'FAIL' if errors else status,
+                           'report_status':report.get('status') if type(report) is dict else None,
+                           'exit_code':process.returncode,'gate_errors':errors}
+            if errors or status!='PASS':issues.append(suite+' qualification incomplete/failed')
+        except Exception as error:
+            # Raw report (including invalid JSON) is never overwritten by a verdict.
+            if isinstance(error,subprocess.TimeoutExpired):
+                (artifacts/(suite.lower()+'.stdout.log')).write_bytes(error.stdout or b'')
+                (artifacts/(suite.lower()+'.stderr.log')).write_bytes(error.stderr or b'')
+            detail=traceback.format_exc()
+            (artifacts/(suite.lower()+'.runner-error.log')).write_text(detail)
+            stages[suite]={'status':'FAIL','exit_code':None,'gate_errors':[detail]}
+            issues.append(suite+' report unavailable/invalid')
+    summary={'status':'FAIL' if issues else 'PASS','profile':qualification_profile,'payload_profile':payload_profile,
+             'scope':'Installed local-product BP01-BP04 tests only; no native/platform/distribution qualification',
+             'qualification':{'local_product':'FAIL' if issues else 'PASS','native_profile':'NOT_RUN',
+                              'platform_qualification':'NOT_RUN','distribution':'NOT_RUN'},
+             'stages':stages,'gate_errors':issues}
+    qualification.write_report(artifacts/'qualification-result.json',summary)
+    return reports,summary
 
 
 def measure(argv, env):
@@ -51,11 +114,10 @@ def measure(argv, env):
             'filesystem_output_ops':int(usage.ru_oublock) if hasattr(os,'wait4') else None}
 
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--work-dir',type=Path,required=True)
-    parser.add_argument('--backend-wheel',type=Path)
-    args=parser.parse_args();work=args.work_dir.resolve();work.parent.mkdir(parents=True,exist_ok=True);work.mkdir(mode=0o700)
+def execute(args,work,artifacts):
+    qualification.admit_profile(args.qualification_profile,args.payload_profile)
+    if args.qualification_profile==qualification.LOCAL_PROFILE and args.backend_wheel is None:
+        raise ValueError('Trusted local profile requires the retained explicit backend wheel; no network intake')
     builder=load('build');lifecycle=load('lifecycle')
     runtime=lifecycle.load_bootstrap().fingerprint()  # Exact version checked before any product tests.
     if args.backend_wheel:
@@ -66,37 +128,18 @@ def main():
             raw=response.read(2097153)
         if len(raw)>2097152 or hashlib.sha256(raw).hexdigest()!=BACKEND_SHA:raise ValueError('Backend integrity')
         backend.write_bytes(raw)
-    built=builder.build(backend,work/'build')
-    wheel=Path(built['wheel']);artifacts=work/'artifacts';artifacts.mkdir()
+    options={} if args.payload_profile=='bp04' else {'profile':args.payload_profile}
+    built=builder.build(backend,work/'build',**options)
+    wheel=Path(built['wheel'])
     import shutil
     shutil.copyfile(wheel,artifacts/wheel.name)
     env=builder.clean_environment(work/'test-home');(work/'test-home').mkdir()
-    test_output=work/'product-tests.json'
-    result=subprocess.run([sys.executable,'-I','-S',str(REPO/'tools/test_bp01.py'),'--wheel',str(wheel),
-                           '--temp-root',str(work/'tests'),'--output',str(test_output)],env=env,capture_output=True,timeout=240)
-    # Full failure diagnostics remain in CI's public ephemeral-runner log; never include host secrets.
-    sys.stderr.write(result.stderr.decode('utf-8',errors='replace'))
-    if result.returncode:raise ValueError('Actual product tests failed')
-    tests=json.loads(test_output.read_text())
-    bp02_output=work/'bp02-tests.json'
-    bp02_process=subprocess.run([sys.executable,'-I','-S',str(REPO/'tools/test_bp02.py'),'--wheel',str(wheel),
-                                '--temp-root',str(work/'bp02-tests'),'--output',str(bp02_output)],env=env,capture_output=True,timeout=240)
-    sys.stderr.write(bp02_process.stderr.decode('utf-8',errors='replace'))
-    if bp02_process.returncode:raise ValueError('BP02 product tests failed')
-    bp02_tests=json.loads(bp02_output.read_bytes())
-    bp03_output=work/'bp03-tests.json'
-    bp03_process=subprocess.run([sys.executable,'-I','-S',str(REPO/'tools/test_bp02.py'),'--suite','BP03','--wheel',str(wheel),
-                                '--temp-root',str(work/'bp03-tests'),'--output',str(bp03_output)],env=env,capture_output=True,timeout=240)
-    sys.stderr.write(bp03_process.stderr.decode('utf-8',errors='replace'))
-    if bp03_process.returncode:raise ValueError('BP03 product tests failed')
-    bp03_tests=json.loads(bp03_output.read_bytes())
-    bp04_output=work/'bp04-tests.json'
-    bp04_process=subprocess.run([sys.executable,'-I','-S',str(REPO/'tools/test_bp02.py'),'--suite','BP04','--wheel',str(wheel),
-                                '--temp-root',str(work/'bp04-tests'),'--output',str(bp04_output)],env=env,capture_output=True,timeout=240)
-    sys.stderr.write(bp04_process.stderr.decode('utf-8',errors='replace'))
-    if bp04_process.returncode:raise ValueError('BP04 product tests failed')
-    bp04_tests=json.loads(bp04_output.read_bytes())
-    target=work/'measured-install';receipt=lifecycle.install(wheel,target,built['sha256'])
+    reports,summary=run_suites(wheel,work,env,artifacts,payload_profile=args.payload_profile,qualification_profile=args.qualification_profile)
+    if summary['status']!='PASS':
+        qualification.write_report(artifacts/'bp04-result.json',summary)
+        return 1
+    tests,bp02_tests,bp03_tests,bp04_tests=[reports[s] for s in ('BP01','BP02','BP03','BP04')]
+    target=work/'measured-install';receipt=lifecycle.install(wheel,target,built['sha256'],**options)
     argv=receipt['qualified_entrypoint']+['--format','json','doctor','runtime']
     samples=[measure(argv,env) for _ in range(7)]
     if any(s['returncode'] or s['stderr_bytes'] for s in samples):raise ValueError('Measurement attempt failed')
@@ -105,7 +148,7 @@ def main():
     installed_bytes=sum(p.stat().st_size for p in target.rglob('*') if p.is_file())
     removed=lifecycle.uninstall(target)
     if removed['state']!='REMOVED' or target.exists():raise ValueError('Measured install uninstall failed')
-    files=sorted(lifecycle.APP_FILES)
+    files=sorted(lifecycle.payload_files(args.payload_profile))
     source_identity=hashlib.sha256()
     for name in ['pyproject.toml','README.md','LICENSE']+['src/'+n for n in files]:
         source_identity.update(name.encode()+b'\0'+hashlib.sha256((REPO/name).read_bytes()).digest())
@@ -120,7 +163,8 @@ def main():
             'measurement_scope':'Fresh CLI process each attempt including interpreter/bootstrap/full admitted code inventory; filesystem cache uncontrolled after tests; POSIX reap polling adds up to 5ms scheduler observation delay',
             'disk_read_bytes':None,'disk_write_bytes':None,'disk_counter_reason':'No portable native byte-I/O collector; audited runtime test forbids app writes, SQLite, network and child processes',
             'token_usage':None,'token_reason':'No model/provider invoked; no token-saving claim',
-            'future_project_native_integration':'NOT_RUN'}
+            'future_project_native_integration':'NOT_RUN','profile':args.qualification_profile,'payload_profile':args.payload_profile,
+            'qualification':summary['qualification']}
     (artifacts/'bp01-result.json').write_text(json.dumps(result,indent=2)+'\n')
     combined=dict(result)
     combined.update(scope='BP02 actual installed contracts/policy/source plus full available BP01 regression; no full UCF/BP08 closure',bp01_regression=tests,bp02_tests=bp02_tests,
@@ -136,6 +180,29 @@ def main():
     bp04.update(scope='BP04 admitted project metadata state/journal/rights plus full available BP01-BP03 regression; no native/parity/BP08 qualification',bp04_tests=bp04_tests,status='PARTIAL' if bp03['status']=='PARTIAL' or bp04_tests['status']=='PARTIAL' else 'PASS')
     (artifacts/'bp04-result.json').write_text(json.dumps(bp04,indent=2)+'\n')
     print(json.dumps({k:bp04[k] for k in ('status','package_version','python','os','architecture','wheel_bytes','median_startup_ns')},indent=2))
+    return 0
 
 
-if __name__=='__main__':main()
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--work-dir',type=Path,required=True)
+    parser.add_argument('--backend-wheel',type=Path)
+    parser.add_argument('--payload-profile',choices=('bp04','bp05','mvp-next','intensive-02','intensive-03'),default='bp04')
+    parser.add_argument('--qualification-profile',choices=qualification.PROFILES,default=qualification.PROFILE)
+    args=parser.parse_args();work=args.work_dir.resolve()
+    work.parent.mkdir(parents=True,exist_ok=True);work.mkdir(mode=0o700)
+    artifacts=work/'artifacts';artifacts.mkdir()
+    try:
+        return execute(args,work,artifacts)
+    except Exception:
+        detail=traceback.format_exc()
+        (artifacts/'pipeline-error.log').write_text(detail)
+        # Preserve stage/raw evidence even if build, measurement or cleanup fails.
+        summary={'status':'FAIL','profile':args.qualification_profile,'payload_profile':args.payload_profile,'execution_errors':[detail],
+                 'qualification':{'local_product':'FAIL','native_profile':'NOT_RUN',
+                                  'platform_qualification':'NOT_RUN','distribution':'NOT_RUN'}}
+        qualification.write_report(artifacts/'bp04-result.json',summary)
+        return 1
+
+
+if __name__=='__main__':raise SystemExit(main())

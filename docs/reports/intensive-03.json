@@ -1,0 +1,261 @@
+{
+  "package": "INTENSIVE-03",
+  "status": "PARTIAL",
+  "working_scope": "Trusted local macOS DEV/MVP under SM-01",
+  "implementation": [
+    "Optional bounded Python AST symbol map with digest/line provenance, no code execution; unsupported languages/binary explicit.",
+    "Digest-bound cited line excerpts, lexical retrieval and explicit misses over scoped supplied corpus; no semantic model or fabricated answers.",
+    "Conservative history view keeps user/system rules, explicit constraints, citations and tool pairs; originals retained as caller-managed archive bytes; no actual token-saving claim.",
+    "Recipient-filtered cited context retains mandatory/active constraints or fails; cache hit rechecks current filter; scope metadata is not authority.",
+    "Versioned entities/relations with source/parent provenance and transitive invalidation/deletion; linkage does not authenticate facts."
+  ],
+  "new_capability_ids": [
+    "UCF-008",
+    "UCF-009",
+    "UCF-028",
+    "UCF-048",
+    "UCF-077"
+  ],
+  "source_tests": {
+    "normal": 333,
+    "optimized": 333,
+    "skipped": 0
+  },
+  "installed_tests": {
+    "BP01": "29PASS",
+    "BP02": "29PASS",
+    "BP03": "22PASS+2predefinedWindowsNA",
+    "BP04": "51PASS+1predefinedWindowsNA",
+    "BP05": "5PASS",
+    "new_api": 4,
+    "daily": 6,
+    "catalog_daily": 6
+  },
+  "artifact": {
+    "profile": "intensive-03",
+    "sha256": "080e40ca7a43cc635462572b8804dc093c120c612227051a656698e91ee979c7",
+    "bytes": 158630,
+    "app_files": 57,
+    "runtime_dependencies": 0
+  },
+  "review": "PASS_EXACT_BOUNDED_ARTIFACT_SOURCE_EVIDENCE_AND_REGISTRY",
+  "limits": {
+    "open_foundation": 11,
+    "matched_trials": 27,
+    "matched_trials_status": "NOT_RUN",
+    "frozen_hybrid_quality": "Unchanged; no selector optimization",
+    "source_integrity_only": "Native instruction discovery overrides not fully attested"
+  },
+  "next": "Subsequent dependency-ordered packages remain authorized",
+  "original87_balance": {
+    "Overall": {
+      "NOT_STARTED": {
+        "count": 46,
+        "percent": 52.87
+      },
+      "IN_PROGRESS": {
+        "count": 35,
+        "percent": 40.23
+      },
+      "PARTIAL": {
+        "count": 6,
+        "percent": 6.9
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Foundation": {
+      "NOT_STARTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IN_PROGRESS": {
+        "count": 3,
+        "percent": 33.33
+      },
+      "PARTIAL": {
+        "count": 6,
+        "percent": 66.67
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "MVP": {
+      "NOT_STARTED": {
+        "count": 2,
+        "percent": 25.0
+      },
+      "IN_PROGRESS": {
+        "count": 6,
+        "percent": 75.0
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Alpha": {
+      "NOT_STARTED": {
+        "count": 14,
+        "percent": 43.75
+      },
+      "IN_PROGRESS": {
+        "count": 18,
+        "percent": 56.25
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Beta": {
+      "NOT_STARTED": {
+        "count": 17,
+        "percent": 70.83
+      },
+      "IN_PROGRESS": {
+        "count": 7,
+        "percent": 29.17
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "RC": {
+      "NOT_STARTED": {
+        "count": 2,
+        "percent": 100.0
+      },
+      "IN_PROGRESS": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Stable": {
+      "NOT_STARTED": {
+        "count": 1,
+        "percent": 100.0
+      },
+      "IN_PROGRESS": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Future": {
+      "NOT_STARTED": {
+        "count": 10,
+        "percent": 90.91
+      },
+      "IN_PROGRESS": {
+        "count": 1,
+        "percent": 9.09
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    }
+  },
+  "review_scope": "Independent AI review of exact installed artifact, source, applicable execution logs and original87 progress; overall product/platform/distribution qualification remains PARTIAL."
+}

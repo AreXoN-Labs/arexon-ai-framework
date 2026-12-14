@@ -17,3 +17,6 @@ src/arexon/state/001-initial.sql text eol=lf
 src/arexon/state/append-record.sql text eol=lf
 docs/specification/stage-05/sql/001-initial.sql text eol=lf
 docs/specification/stage-05/sql/append-record.sql text eol=lf
+
+# Exact embedded third-party notice bytes must retain their original whitespace.
+docs/legal/fs-p02-license-texts.txt -whitespace

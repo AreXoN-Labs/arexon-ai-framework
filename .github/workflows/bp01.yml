@@ -32,6 +32,11 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           check-latest: false
+      - name: Test qualification process exits and applicability policy
+        shell: bash
+        run: |
+          python -I -S -B tests/test_qualification_gate.py
+          python -I -S -B -O tests/test_qualification_gate.py
       - name: Verify actual interpreter, build and test installed BP04 and BP01-BP03 regressions
         shell: bash
         run: python -I -S tools/ci.py --work-dir .local/bp01-ci

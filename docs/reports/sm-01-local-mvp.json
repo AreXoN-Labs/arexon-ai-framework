@@ -1,0 +1,696 @@
+{
+  "package": "SM-01-LOCAL",
+  "status": "PARTIAL",
+  "owner_authorization": "SM-01 S1-S8 accepted for trusted local DEV/MVP on existing MacBook; no public distribution or untrusted execution",
+  "qualification": {
+    "installed_BP01_BP04": "PASS",
+    "installed_BP05_changed_flow": "PASS",
+    "trusted_local_assisted_pilot": "PASS_BOUNDED",
+    "formal_BP05": "PARTIAL",
+    "generic_native_client": "NOT_RUN",
+    "other_platforms": "NOT_RUN_IN_THIS_PACKAGE",
+    "distribution": "NOT_RUN",
+    "matched_27_comparison": "BLOCKED_NOT_RUN",
+    "trusted_local_MVP": "PASS_BOUNDED_ASSISTED_PROFILE"
+  },
+  "reference": {
+    "head": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+    "branch": "feat/bp04-project-state-journal-rights",
+    "runtime": "Retained CPython3.14.11 macOS arm64, unchanged",
+    "runtime_executable_sha256": "sha256:66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+    "selector_sha256": "ad550a1d1d59c9325dd4669afa5e96a819ac563b1d930901990cc946053ca7d4"
+  },
+  "candidate": {
+    "version": "0.1.0a4",
+    "payload_profile": "bp05",
+    "sha256": "sha256:2825bd17e2709a1586ff03b987d5eed7c5676d27b98319f30f8469ed08496da3",
+    "wheel_bytes": 125876,
+    "zip_entries": 54,
+    "application_files": 49,
+    "runtime_dependencies": 0,
+    "build_backend": "Retained SHA-pinned setuptools84.2.1; no network intake",
+    "backend_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "installed_logical_bytes": 513201,
+    "install_uninstall": "PASS in actual suites; separate candidate target retained for pilot; reference untouched",
+    "rights": "Actual original MIT wheel checked; no bundled CPython/Apple/ECC/runtime redistribution qualified"
+  },
+  "tests": {
+    "reference_normal": {
+      "methods": 197,
+      "seconds": 4.421,
+      "skipped": 0,
+      "status": "PASS"
+    },
+    "reference_optimized": {
+      "methods": 197,
+      "seconds": 4.459,
+      "skipped": 0,
+      "status": "PASS"
+    },
+    "source_local_integration": {
+      "methods": 8,
+      "status": "PASS"
+    },
+    "profile_policy_and_process": {
+      "methods": 6,
+      "status": "PASS",
+      "scope": "Normal child-process synthetic harnesses, not native product qualification"
+    },
+    "legacy_gate_regression": {
+      "methods": 7,
+      "status": "PASS",
+      "scope": "Normal synthetic runner/aggregator process tests"
+    },
+    "installed_suites": [
+      {
+        "suite": "BP01",
+        "status": "PASS",
+        "tests": 29,
+        "passed": 29,
+        "failures": 0,
+        "errors": 0,
+        "not_applicable": [],
+        "skipped": [],
+        "gate_errors": []
+      },
+      {
+        "suite": "BP02",
+        "status": "PASS",
+        "tests": 29,
+        "passed": 29,
+        "failures": 0,
+        "errors": 0,
+        "not_applicable": [],
+        "skipped": [],
+        "gate_errors": []
+      },
+      {
+        "suite": "BP03",
+        "status": "PASS",
+        "tests": 24,
+        "passed": 22,
+        "failures": 0,
+        "errors": 0,
+        "not_applicable": [
+          "N/A: Windows-specific bundle backend denial",
+          "N/A: Windows-specific backend denial"
+        ],
+        "skipped": [],
+        "gate_errors": []
+      },
+      {
+        "suite": "BP04",
+        "status": "PASS",
+        "tests": 52,
+        "passed": 51,
+        "failures": 0,
+        "errors": 0,
+        "not_applicable": [
+          "N/A: Windows-specific backend denial"
+        ],
+        "skipped": [],
+        "gate_errors": []
+      },
+      {
+        "suite": "BP05",
+        "status": "PASS",
+        "tests": 5,
+        "passed": 5,
+        "failures": 0,
+        "errors": 0,
+        "not_applicable": [],
+        "skipped": [],
+        "gate_errors": []
+      }
+    ],
+    "first_BP05_attempt": {
+      "passed": 3,
+      "failures": 2,
+      "status": "FAIL",
+      "cause": "Synthetic source decision pin did not match actual operator allowed-action catalog snapshot; guard correctly returned DRIFT",
+      "resolution": "Fixture now requests actual installed catalog and binds its synthetic decision to that exact snapshot; no guard or artifact change",
+      "historical_failure_retained": true
+    }
+  },
+  "sqlite": {
+    "availability": "AVAILABLE",
+    "version": "3.54.0",
+    "source_id": "2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl",
+    "compile_options": [
+      "ATOMIC_INTRINSICS=1",
+      "BUG_COMPATIBLE_20160819",
+      "CCCRYPT256",
+      "CODEC=see-cccrypt",
+      "COMPILER=clang-21.0.0",
+      "DEFAULT_AUTOVACUUM",
+      "DEFAULT_CACHE_SIZE=2000",
+      "DEFAULT_CKPTFULLFSYNC",
+      "DEFAULT_FILE_FORMAT=4",
+      "DEFAULT_JOURNAL_SIZE_LIMIT=32768",
+      "DEFAULT_LOOKASIDE=1200,102",
+      "DEFAULT_MEMSTATUS=0",
+      "DEFAULT_MMAP_SIZE=0",
+      "DEFAULT_PAGE_SIZE=4096",
+      "DEFAULT_PCACHE_INITSZ=20",
+      "DEFAULT_RECURSIVE_TRIGGERS",
+      "DEFAULT_SECTOR_SIZE=4096",
+      "DEFAULT_SYNCHRONOUS=2",
+      "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+      "DEFAULT_WAL_SYNCHRONOUS=1",
+      "DEFAULT_WORKER_THREADS=0",
+      "DIRECT_OVERFLOW_READ",
+      "DQS=3",
+      "ENABLE_API_ARMOR",
+      "ENABLE_BYTECODE_VTAB",
+      "ENABLE_CARRAY",
+      "ENABLE_COLUMN_METADATA",
+      "ENABLE_DBSTAT_VTAB",
+      "ENABLE_FTS3",
+      "ENABLE_FTS3_PARENTHESIS",
+      "ENABLE_FTS3_TOKENIZER",
+      "ENABLE_FTS4",
+      "ENABLE_FTS5",
+      "ENABLE_LOCKING_STYLE=1",
+      "ENABLE_MATH_FUNCTIONS",
+      "ENABLE_NORMALIZE",
+      "ENABLE_PERCENTILE",
+      "ENABLE_PREUPDATE_HOOK",
+      "ENABLE_RTREE",
+      "ENABLE_SESSION",
+      "ENABLE_SETLK_TIMEOUT",
+      "ENABLE_SNAPSHOT",
+      "ENABLE_SQLLOG",
+      "ENABLE_STMT_SCANSTATUS",
+      "ENABLE_UNKNOWN_SQL_FUNCTION",
+      "ENABLE_UPDATE_DELETE_LIMIT",
+      "HAS_CODEC_RESTRICTED",
+      "HAVE_ISNAN",
+      "MALLOC_SOFT_LIMIT=1024",
+      "MAX_ATTACHED=10",
+      "MAX_COLUMN=2000",
+      "MAX_COMPOUND_SELECT=500",
+      "MAX_DEFAULT_PAGE_SIZE=8192",
+      "MAX_EXPR_DEPTH=1000",
+      "MAX_FUNCTION_ARG=127",
+      "MAX_LENGTH=2147483645",
+      "MAX_LIKE_PATTERN_LENGTH=50000",
+      "MAX_MMAP_SIZE=1073741824",
+      "MAX_PAGE_COUNT=1073741823",
+      "MAX_PAGE_SIZE=65536",
+      "MAX_SQL_LENGTH=1000000000",
+      "MAX_TRIGGER_DEPTH=1000",
+      "MAX_VARIABLE_NUMBER=500000",
+      "MAX_VDBE_OP=250000000",
+      "MAX_WORKER_THREADS=8",
+      "MUTEX_UNFAIR",
+      "OMIT_AUTORESET",
+      "OMIT_LOAD_EXTENSION",
+      "STMTJRNL_SPILL=131072",
+      "SYSTEM_MALLOC",
+      "TEMP_STORE=1",
+      "THREADSAFE=2",
+      "USE_URI"
+    ],
+    "python_extension_sha256": "sha256:91f7c994271cba752898c58f260e6821dfcfb6be704ed845c0c2a241a0fab446",
+    "native_library_admission": "PARTIAL; identity observation is not independent vendor or loader authentication"
+  },
+  "pilot": {
+    "task": "Write a concise local MVP usage note in the real Framework repository",
+    "catalog_entries": 2,
+    "selected_skills": 1,
+    "selected_agent_instruction_bodies": 1,
+    "agents_executed": 0,
+    "source": "docs/development/macos-pilot.md",
+    "pages": 6,
+    "original_bytes": 5274,
+    "source_digest": "sha256:35f829abfa00e781b7ef80cd907915d10b5708f0ab8c6b62fb517a2112acb548",
+    "ordered_integrity": "PASS",
+    "actual_root_tool_read": "Six full original pages exposed untruncated in current task; exact ordered bytes checked",
+    "generic_client_receipt": "UNKNOWN",
+    "automatic_instruction_use_proof": "NOT_ESTABLISHED",
+    "output": "docs/development/local-mvp-quickstart.md",
+    "output_sha256": "0b595967c04826ae178e1db9760e2ed9f721b6f9cfb0e0b90b2847978856d45f",
+    "metadata_storage": "METADATA_CONFIRMED",
+    "state_generation": 4,
+    "stored_records_including_audit": 7,
+    "state_scope": "Own private0700temporary namespace outside source root; retained, not a durable production deployment",
+    "task_state": "PLANNED; acceptance checks not evaluated or completion marked",
+    "readonly_views_state_unchanged": true
+  },
+  "measurements": {
+    "pipeline_wall_ns": 108499413959,
+    "startup_median_ns": 1012126542,
+    "startup_samples": 7,
+    "startup_max_rss_bytes": 29917184,
+    "startup_scope": "Fresh CLI process each attempt including interpreter/bootstrap/full admitted code inventory; filesystem cache uncontrolled after tests; POSIX reap polling adds up to 5ms scheduler observation delay",
+    "pilot_prepare_process_wall_ns": 1088097292,
+    "pilot_six_page_process_wall_ns": 6345948082,
+    "pilot_context_bytes": 9495,
+    "pilot_cache": {
+      "HIT": 1,
+      "INDEX_HIT": 0,
+      "INDEX_MISS": 0,
+      "INPUT_CHANGED": 0,
+      "MISS": 1,
+      "REQUEST_FAILED": 0,
+      "SELECTOR_CHANGED": 0,
+      "SOURCES_CHANGED": 0
+    },
+    "cost_limits": "Fresh CLI calls repeat C09 full runtime/app checks; native per-page overhead is included. These timings exclude the parent model decision/authoring and are not a complete task benchmark. Pilot workflow RSS/native heap and provider token counters unavailable; no token savings claim."
+  },
+  "benchmark": {
+    "planned": 27,
+    "run": 0,
+    "status": "BLOCKED",
+    "scope": "Matching actual A/B/C model/reasoning and active treatment cannot be established with exposed create/read-thread methods. Current TUI methods omit effort/effective-config control; no approved raw App Server endpoint exposed. Missing tokens alone is not the blocker.",
+    "quality_time_only": "AUTHORIZED_BUT_NOT_RUN",
+    "tokens": "UNAVAILABLE",
+    "supported_next_route": "Official App Server thread/start + turn/start effort and actual instructions, with approved connection to existing server; capture real events. No server launch, global config change, denied alias/sandbox retry or stand-in agent was used.",
+    "reference": "https://learn.chatgpt.com/docs/app-server",
+    "ui_availability": "Single read-only Computer Use inventory: native-app discovery timed out; browser host unavailable. No app launched, UI/config changes or retry."
+  },
+  "limitations": [
+    {
+      "id": "FND-L01",
+      "whole_status": "BLOCKED",
+      "local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "NON_GATING",
+        "result": "Other Python/platform cells remain BLOCKED; macOS arm64 retained3.14.11 is the admitted local target.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "BLOCKED",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      }
+    },
+    {
+      "id": "FND-L02",
+      "whole_status": "PARTIAL",
+      "local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "LOCAL_CASE_PASS_HOSTED_OPEN",
+        "result": "Current installed BP01 required bytecode-cache negative passes; hosted macOS missing evidence remains PARTIAL.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      }
+    },
+    {
+      "id": "FND-L03",
+      "whole_status": "PARTIAL",
+      "local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "NON_GATING",
+        "result": "Windows DENIED cause remains UNKNOWN; no Windows rerun or support claim.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      }
+    },
+    {
+      "id": "FND-L04",
+      "whole_status": "PARTIAL",
+      "local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "OWNER_TRUSTED_LOCAL_EXECUTION_PASS",
+        "result": "Retained runtime identity, C09 install/startup and actual FILE/SQLite tests pass in unchanged platform controls. Independent provider/loader/source authenticity remains PARTIAL; no crypto or vendor claim.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      }
+    },
+    {
+      "id": "FND-L05",
+      "whole_status": "PARTIAL",
+      "local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "LOCAL_ORIGINAL_PAYLOAD_CHECKED_DISTRIBUTION_OPEN",
+        "result": "Actual54-entry candidate RECORD/MIT license checked; no runtime/Apple/ECC code redistributed. Remaining shipped-runtime rights/notices stay PARTIAL.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      }
+    },
+    {
+      "id": "FND-L06",
+      "whole_status": "BLOCKED",
+      "local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "NON_GATING",
+        "result": "Windows safe handles BLOCKED; only explicit predefined Windows-only N/A cases are used on macOS.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "BLOCKED",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      }
+    },
+    {
+      "id": "FND-L07",
+      "whole_status": "PARTIAL",
+      "local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "NON_GATING",
+        "result": "Pilot uses FILE only. Bounded loose Git backend limitation remains PARTIAL and no Git backend upgrade is claimed.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      }
+    },
+    {
+      "id": "FND-L08",
+      "whole_status": "PARTIAL",
+      "local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "ASSISTED_LOCAL_READ_OBSERVED_FULL_CLIENT_OPEN",
+        "result": "Actual installed operator pages reach the current root tool context; generic client receipt/application/effective native discovery remain unknown. Matched A/B/C arm control unavailable in exposed tools.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      }
+    },
+    {
+      "id": "FND-L09",
+      "whole_status": "PARTIAL",
+      "local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "METADATA_LOCAL_TESTS_PASS_FULL_RECOVERY_OPEN",
+        "result": "Actual BP04 backup/recovery/integrity/concurrency cases pass. Full-object, power-loss and previously denied external termination remain outside local profile/unexecuted.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      }
+    },
+    {
+      "id": "FND-L10",
+      "whole_status": "BLOCKED",
+      "local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "LOCAL_SQLITE_FLOOR_PASS_HOSTED_OPEN",
+        "result": "Actual retained-runtime SQLite3.54.0 meets unchanged3.51.3 floor; hosted stock-provider/platform cells remain BLOCKED.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "BLOCKED",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      }
+    },
+    {
+      "id": "FND-L11",
+      "whole_status": "PARTIAL",
+      "local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "EXACT_LOCAL_CANDIDATE_TESTS_PASS_BROADER_OPEN",
+        "result": "Current exact BP05 artifact installed/uninstalled and BP01\u2013BP04/BP05 native fixture tests pass. No other build/platform/public/native-client qualification follows.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      }
+    }
+  ],
+  "capabilities": {
+    "denominator": 87,
+    "phase_counts": [
+      {
+        "phase": "Overall",
+        "total": 87,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 73,
+            "percentage": 83.91
+          },
+          "IN_PROGRESS": {
+            "count": 8,
+            "percentage": 9.2
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percentage": 6.9
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percentage": 0.0
+          }
+        }
+      },
+      {
+        "phase": "Foundation",
+        "total": 9,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percentage": 33.33
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percentage": 66.67
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percentage": 0.0
+          }
+        }
+      },
+      {
+        "phase": "MVP",
+        "total": 8,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 5,
+            "percentage": 62.5
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percentage": 37.5
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percentage": 0.0
+          }
+        }
+      },
+      {
+        "phase": "Alpha",
+        "total": 32,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 30,
+            "percentage": 93.75
+          },
+          "IN_PROGRESS": {
+            "count": 2,
+            "percentage": 6.25
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percentage": 0.0
+          }
+        }
+      },
+      {
+        "phase": "Beta",
+        "total": 24,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 24,
+            "percentage": 100.0
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percentage": 0.0
+          }
+        }
+      },
+      {
+        "phase": "RC",
+        "total": 2,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 2,
+            "percentage": 100.0
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percentage": 0.0
+          }
+        }
+      },
+      {
+        "phase": "Stable",
+        "total": 1,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 1,
+            "percentage": 100.0
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percentage": 0.0
+          }
+        }
+      },
+      {
+        "phase": "Future",
+        "total": 11,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 11,
+            "percentage": 100.0
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percentage": 0.0
+          }
+        }
+      }
+    ],
+    "whole_status_changes": 0,
+    "qualification": "Five related rows gain exact local macOS PARTIAL evidence, no whole-ID PASS; original acceptance/phase/ECC axes retained"
+  },
+  "storage": {
+    "budget_bytes": 209715200,
+    "sampled_peak_logical_bytes": 136630290,
+    "sample_count": 495,
+    "sampling_scope": "Observed own evidence/build/test tree, excluding symlink targets; sampled lower bound not APFS exclusive bytes",
+    "required_temporary_runtime_copy_bytes": 131736972,
+    "copy_reason": "Existing mandatory BP01 owned-bytecode negative fixture, automatically removed by its test; no new persistent runtime or repository copy",
+    "free_before_bytes": 59801600000,
+    "free_after_bytes": 59801600000,
+    "physical_exclusive_bytes": null,
+    "retention": "Own code/artifact/evidence/candidate/pilot metadata KEEP for review; no global cleanup. Outside-root temporary pilot state retained."
+  },
+  "review": {
+    "pre_execution_code": "PASS independent AI source15 review; material input/invalidation/state-effect findings fixed",
+    "candidate_results": "PASS independent read-only candidate/report/fixture-delta review",
+    "pilot_and_final": "PASS independent scoped pilot/output/final package review; external post-review manifest records exact content",
+    "last_targeted_delta": "Failure diagnostics preserve the requested local qualification/payload profile; focused RED/GREEN child-process test. No product wheel change."
+  },
+  "safety": {
+    "protected_reference_files_unchanged": true,
+    "selector_unchanged": true,
+    "platform_permissions_unchanged": true,
+    "denied_operations_retried": false,
+    "new_binaries_or_dependencies_installed": false,
+    "local_original_candidate_installed": true,
+    "runtime_rebuilt": false,
+    "publication": false,
+    "PR11_merged": false,
+    "BP06_started": false,
+    "imac_or_VM_used": false
+  },
+  "evidence_scope": "Sanitized public summary of ignored local command/log/manifests; hashes identify artifacts and do not authenticate vendor provenance, model identity, rights or instruction use"
+}

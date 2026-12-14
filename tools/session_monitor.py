@@ -1,0 +1,300 @@
+"""Codex local session/App Server observations; no model, launch or access grants.
+
+Stdlib only. Keep latest cumulative counters; cached input and reasoning output
+are subsets. Local records are observed telemetry, not billing or child coverage.
+"""
+import hashlib
+import json
+import re
+import time
+
+MAX=9007199254740991
+COUNTS=('input_tokens','cached_input_tokens','output_tokens','reasoning_output_tokens','total_tokens')
+
+def strict(raw):
+ if type(raw) is not bytes or len(raw)>2097152:raise ValueError('Bounded JSON bytes required')
+ def unique(pairs):
+  out={}
+  for k,v in pairs:
+   if k in out:raise ValueError('Duplicate field')
+   out[k]=v
+  return out
+ def invalid(v):raise ValueError('Non-JSON constant')
+ return json.loads(raw,object_pairs_hook=unique,parse_constant=invalid)
+
+def pin(v):return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest()
+
+def counts(v):
+ if type(v) is not dict or not set(COUNTS)<=set(v):raise ValueError('Incomplete counters')
+ out={k:v[k] for k in COUNTS}
+ if any(type(n) is not int or not 0<=n<=MAX for n in out.values()):raise ValueError('Invalid counter')
+ if out['total_tokens']!=out['input_tokens']+out['output_tokens']:raise ValueError('Inconsistent total')
+ if 'cache_write_input_tokens' in v:
+  n=v['cache_write_input_tokens']
+  if type(n) is not int or not 0<=n<=MAX:raise ValueError('Invalid cache write counter')
+  out['cache_write_input_tokens']=n
+ if out['cached_input_tokens']>out['input_tokens'] or out['reasoning_output_tokens']>out['output_tokens']:raise ValueError('Invalid subsets')
+ return out
+
+class SessionMonitor:
+ def __init__(self,thread_id):
+  if type(thread_id) is not str or re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',thread_id) is None:raise ValueError('Invalid thread identity')
+  self.thread=thread_id;self.start=time.monotonic_ns();self.usage=None;self.settings={};self.context_info=None
+  self.samples=0;self.events=0;self.tests=[];self.errors=[];self.corrections=[];self.invalid=False;self.meta=False;self.completed=False
+  self.first_pin=None;self.last_pin=None;self.models=set();self.turns=set();self.first_time=None;self.last_time=None;self.prompt_pins=set();self.instruction_pins=set();self.setting_pins=[];self.efforts=set();self.session_identity=None;self.children=set();self.own_start=None;self.own_started=False;self.last_ordinal=None
+ def accept(self,raw):
+  if self.invalid:raise ValueError('Invalidated telemetry')
+  try:
+   v=strict(raw)
+   if type(v) is not dict:raise ValueError('Invalid event')
+   self.events+=1
+   if self.events>200000:raise ValueError('Event limit')
+   kind=v.get('type');p=v.get('payload',{})
+   if self.own_start is not None:
+    ordinal=v.get('ordinal')
+    if type(ordinal) is not int or ordinal<0 or (self.last_ordinal is not None and ordinal<=self.last_ordinal):raise ValueError('Invalid native ordinal')
+    self.last_ordinal=ordinal
+    if ordinal<self.own_start:return
+    if ordinal==self.own_start:self.own_started=True
+    if not self.own_started:raise ValueError('Missing own-history boundary')
+   stamp=v.get('timestamp')
+   if type(stamp) is str:
+    from datetime import datetime,timezone
+    parsed=datetime.fromisoformat(stamp.replace('Z','+00:00'))
+    if parsed.tzinfo is None:raise ValueError('Timestamp timezone required')
+    dt=parsed-datetime(1970,1,1,tzinfo=timezone.utc);ns=(dt.days*86400+dt.seconds)*1000000000+dt.microseconds*1000
+    self.first_time=ns if self.first_time is None else min(self.first_time,ns);self.last_time=ns if self.last_time is None else max(self.last_time,ns)
+   if v.get('method')=='thread/tokenUsage/updated':
+    a=v.get('params',{})
+    if a.get('threadId')!=self.thread:raise ValueError('Foreign session')
+    total=a['tokenUsage']['total']
+    p={'type':'token_count','info':{'total_token_usage':{snake:total[camel] for snake,camel in zip(COUNTS,('inputTokens','cachedInputTokens','outputTokens','reasoningOutputTokens','totalTokens'))}}};kind='event_msg'
+   if type(p) is not dict:return
+   if kind=='event_msg' and p.get('type')=='user_message' and type(p.get('message')) is str:
+    if len(self.prompt_pins)>=64:raise ValueError('Prompt limit')
+    self.prompt_pins.add(hashlib.sha256(p['message'].encode()).hexdigest())
+   if kind=='response_item' and p.get('type')=='message' and p.get('role')=='user':
+    for part in p.get('content',[]):
+     if type(part) is dict and type(part.get('text')) is str:
+      if len(self.prompt_pins)>=64:raise ValueError('Prompt limit')
+      self.prompt_pins.add(hashlib.sha256(part['text'].encode()).hexdigest())
+      if 'AREXON-INSTRUCTION-ACQUISITION:BEGIN' in part['text']:self.instruction_pins.add(hashlib.sha256(part['text'].encode()).hexdigest())
+   if kind=='event_msg' and p.get('type')=='item_completed':
+    item=p.get('item',{})
+    if type(item) is dict and item.get('type')=='SubAgentActivity' and item.get('kind')=='started':
+     child=item.get('agent_thread_id')
+     if type(child) is not str or re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',child) is None or child==self.thread:raise ValueError('Invalid native child identity')
+     if len(self.children)>=256 and child not in self.children:raise ValueError('Child limit')
+     self.children.add(child)
+   if kind=='session_meta':
+    if p.get('id')!=self.thread:raise ValueError('Foreign session')
+    identity={k:p.get(k) for k in ('id','cwd','parent_thread_id')}
+    if any(v is not None and type(v) is not str for v in identity.values()):raise ValueError('Invalid session identity')
+    if self.session_identity is not None and self.session_identity!=identity:raise ValueError('Session identity changed')
+    if not self.meta and p.get('subagent_history_start_ordinal') is not None:
+     boundary=p['subagent_history_start_ordinal']
+     if type(boundary) is not int or not 1<=boundary<=MAX or p.get('history_mode')!='paginated' or type(p.get('parent_thread_id')) is not str or v.get('ordinal')!=0:raise ValueError('Unsupported native fork boundary')
+     self.own_start=boundary;self.last_ordinal=0
+    self.session_identity=identity;self.meta=True
+    for key in ('cli_version','originator','model_provider'):
+     if key in p:self.settings[key]=p[key]
+    if p.get('base_instructions') is not None:self.settings['base_instructions_sha256']=pin(p['base_instructions'])
+   elif kind=='turn_context':
+    for key in ('model','effort','approval_policy','approvals_reviewer','permission_profile','sandbox_policy','file_system_sandbox_policy','cwd'):
+     if key in p:self.settings[key]=p[key]
+    for key in ('developer_instructions','instructions','base_instructions'):
+     if key in p:self.settings[key+'_sha256']=pin(p[key])
+    if type(p.get('model')) is str:self.models.add(p['model'])
+    if type(p.get('effort')) is str:self.efforts.add(p['effort'])
+    if len(self.setting_pins)>=1024:raise ValueError('Setting history limit')
+    self.setting_pins.append(pin(self.settings))
+    if type(p.get('turn_id')) is str:self.turns.add(p['turn_id'])
+   elif kind=='event_msg' and p.get('type')=='token_count':
+    info=p.get('info')
+    if info is not None:
+     if type(info) is not dict:raise ValueError('Invalid usage')
+     current=counts(info.get('total_token_usage'))
+     if self.usage is not None and (set(current)!=set(self.usage) or any(current[k]<self.usage[k] for k in current)):raise ValueError('Usage reset/schema changed; interval cannot be combined')
+     self.usage=current;self.samples+=1;self.last_pin=hashlib.sha256(raw).hexdigest()
+     if self.first_pin is None:self.first_pin=self.last_pin
+   elif kind=='event_msg' and p.get('type') in ('task_started','turn_started'):self.completed=False
+   elif kind=='event_msg' and p.get('type') in ('task_complete','task_completed','turn_complete','turn_completed'):self.completed=True
+  except BaseException:
+   self.invalid=True;raise
+ def context(self,*,skills,agents,instructions,context_bytes):
+  if type(skills) is not list or type(agents) is not list or not all(type(v) is str for v in skills+agents):raise ValueError('Invalid selection')
+  if any(type(v) is not int or not 0<=v<=MAX for v in (instructions,context_bytes)):raise ValueError('Invalid context count')
+  self.context_info=dict(skills=sorted(set(skills)),agents=sorted(set(agents)),instructions=instructions,bytes=context_bytes,agent_execution='NOT_INFERRED_FROM_GUIDANCE')
+ def test_result(self,label,exit_code):
+  if type(label) is not str or len(label)>128 or type(exit_code) is not int:raise ValueError('Invalid result')
+  if len(self.tests)>=1000:raise ValueError('Result limit')
+  self.tests.append(dict(label=label,exit_code=exit_code,scope='Caller-observed process result; not inferred from model prose'))
+ def error(self,label):self._label(self.errors,label)
+ def correction(self,label):self._label(self.corrections,label)
+ def _label(self,target,label):
+  if type(label) is not str or not 0<len(label)<=128 or len(target)>=1000:raise ValueError('Invalid observation')
+  target.append(label)
+ def report(self):
+  return dict(thread_id=self.thread,status='INVALIDATED' if self.invalid else 'INCOMPLETE_OWN_HISTORY' if self.own_start is not None and not self.own_started else 'OBSERVED' if self.meta else 'UNCONFIRMED_SESSION',usage=None if self.invalid else self.usage,
+   history_scope='CANONICAL_HEADER_AND_OWN_ORDINAL_RANGE' if self.own_start is not None else 'DECLARED_SESSION_RECORDS',own_history_start_ordinal=self.own_start,session_identity=self.session_identity,observed_child_ids=sorted(self.children),usage_scope='CODEX_REPORTED_SESSION_TOTAL',usage_samples=self.samples,usage_source='Owner-local Codex session event records; no provider cryptographic/billing attestation',
+   cache_accounting='cached_input subset of input; reasoning subset of output; neither added to totals',child_usage='UNKNOWN',model_history=sorted(self.models),
+   settings=self.settings,setting_history_sha256=list(self.setting_pins),effort_history=sorted(self.efforts),settings_scope='Observed session_meta/turn_context records; no guarantee of provider-side reroute reporting',user_prompt_sha256=sorted(self.prompt_pins),instruction_message_sha256=sorted(self.instruction_pins),completed_event_observed=self.completed,context=self.context_info,monitor_wall_ns=time.monotonic_ns()-self.start,
+   session_record_wall_ns=None if self.first_time is None else self.last_time-self.first_time,first_record_epoch_us=None if self.first_time is None else self.first_time//1000,last_record_epoch_us=None if self.last_time is None else self.last_time//1000,
+   timing_scope='Monitor interval and separately recorded session timestamp span; span may include idle time and is not pure inference',errors=len(self.errors),error_labels=self.errors,
+   error_correction_scope='Explicitly recorded observations; absence is not proof of zero native errors/corrections',corrections=len(self.corrections),correction_labels=self.corrections,test_results=self.tests,events=self.events,first_usage_sha256=self.first_pin,last_usage_sha256=self.last_pin)
+
+def appserver_requests(*,cwd,model,effort,prompt,model_catalog=None):
+ if any(type(v) is not str or not v for v in (cwd,model,prompt)):raise ValueError('Invalid request')
+ if model_catalog is None:
+  if effort not in ('low','medium','high','xhigh'):raise ValueError('Native catalog required for additional reasoning levels')
+ else:
+  from arexon.cli.models import select
+  select(model_catalog,model_id=model,reasoning=effort)
+ return dict(initialize={'id':0,'method':'initialize','params':{'clientInfo':{'name':'arexon-local','version':'0.1.0'},'capabilities':{}}},
+  initialized={'method':'initialized','params':{}},start={'id':1,'method':'thread/start','params':{'cwd':cwd,'model':model}},
+  turn_params={'effort':effort,'input':[{'type':'text','text':prompt}]},
+  scope='Bind actual returned threadId before turn/start; inherit platform settings and mandatory instructions; no transport or server launched')
+
+def observe_file(path,thread_id,*,context=None,max_bytes=32*1024*1024):
+ from pathlib import Path
+ import os
+ if type(max_bytes) is not int or not 1<=max_bytes<=32*1024*1024:raise ValueError('Snapshot byte bound')
+ fd=os.open(Path(path),os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+ return _observe_descriptor(fd,thread_id,context=context,max_bytes=max_bytes)
+
+
+def _open_beneath(root,relative):
+ """Hold each directory fd; no pathname check/open window for ancestors."""
+ import os
+ from pathlib import Path
+ root=Path(root).absolute();relative=Path(relative)
+ if relative.is_absolute() or not relative.parts or any(p in ('.','..') for p in relative.parts):raise ValueError('Log path escape')
+ flags=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW
+ current=os.open('/',flags)
+ try:
+  for part in root.parts[1:]+relative.parts[:-1]:
+   child=os.open(part,flags,dir_fd=current)
+   os.close(current);current=child
+  return os.open(relative.parts[-1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=current)
+ finally:os.close(current)
+
+
+def _observe_descriptor(fd,thread_id,*,context=None,max_bytes=32*1024*1024,reserve=None,admit_header=None):
+ from pathlib import Path
+ import stat,os
+ try:
+  if type(max_bytes) is not int or not 1<=max_bytes<=32*1024*1024:raise ValueError('Snapshot byte bound')
+  observer=SessionMonitor(thread_id);digest=hashlib.sha256();complete=True
+  info=os.fstat(fd)
+  if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size>max_bytes:raise ValueError('Invalid session log')
+  if reserve is not None:reserve(info.st_size)
+  remaining=info.st_size
+  if admit_header is not None:
+   # Read precisely the canonical header before permitting buffered body reads.
+   header=bytearray()
+   while remaining and len(header)<2097153:
+    byte=os.read(fd,1)
+    if not byte:raise ValueError('Missing canonical header')
+    header.extend(byte);remaining-=1
+    if byte==b'\n':break
+   if not header.endswith(b'\n'):raise ValueError('Incomplete canonical header')
+   admitted=strict(bytes(header));admit_header(admitted);digest.update(header);observer.accept(bytes(header))
+  with os.fdopen(fd,'rb',closefd=False) as stream:
+   while remaining:
+    raw=stream.readline(min(2097153,remaining))
+    if not raw:raise ValueError('Session truncated')
+    remaining-=len(raw);digest.update(raw)
+    if not raw.endswith(b'\n'):
+     complete=False;break
+    observer.accept(raw)
+  after=os.fstat(fd)
+  if after.st_size<info.st_size:raise ValueError('Session truncated')
+ finally:os.close(fd)
+ if context is not None:observer.context(**context)
+ report=observer.report();report['log_sha256']=digest.hexdigest();report['log_size_bytes']=info.st_size
+ report['complete_snapshot']=complete
+ report['snapshot_scope']='Bounded same-opened initial-size snapshot; later growth excluded, partial tail is not a completed record'
+ if not complete:report['status']='INCOMPLETE'
+ return report
+
+
+def compare_settings(reports):
+ """Finite observed settings parity; never proof that treatments/tasks match."""
+ required=('model','effort','approval_policy','sandbox_policy','cwd','base_instructions_sha256')
+ if type(reports) is not list or len(reports)<2:raise ValueError('At least two reports required')
+ problems=[];first=reports[0].get('settings',{})
+ for i,r in enumerate(reports):
+  settings=r.get('settings',{})
+  if r.get('status')!='OBSERVED' or not r.get('completed_event_observed'):problems.append(str(i)+': incomplete session')
+  if any(k not in settings or settings[k] is None for k in required):problems.append(str(i)+': missing required observed settings')
+  if settings!=first:problems.append(str(i)+': settings differ')
+  if len(set(r.get('setting_history_sha256',[])))!=1 or len(r.get('model_history',[]))!=1 or len(r.get('effort_history',[]))!=1:problems.append(str(i)+': settings changed or history missing')
+  if not r.get('instruction_message_sha256'):problems.append(str(i)+': mandatory instruction observation missing')
+  if r.get('instruction_message_sha256')!=reports[0].get('instruction_message_sha256'):problems.append(str(i)+': instruction observations differ')
+ return dict(status='PARTIAL' if problems else 'PASS_OBSERVED_SETTINGS_ONLY',issues=problems,
+  scope='Exact observed settings/common-instruction hashes only; task/treatment/child-cost/benchmark equality not inferred')
+
+
+def observe_tree(parent_log,root_thread,*,log_root,project_root,max_nodes=32):
+ """Read only native-started descendants in a caller-approved log root/project.
+
+ Native event linkage and matching child metadata are corroboration, not signature
+ or permissions. Per-session totals may overlap; never manufacture a grand total.
+ Only metadata/counters leave the parser. No raw transcript or failure text export.
+ """
+ from pathlib import Path
+ root=Path(log_root).absolute();project=str(Path(project_root).absolute())
+ if type(max_nodes) is not int or not 1<=max_nodes<=128:raise ValueError('Tree bound')
+ if root.is_symlink() or not root.is_dir():raise ValueError('Owned log root required')
+ def admitted(path):
+  path=Path(path).absolute()
+  relative=path.relative_to(root)
+  if any(part in ('.','..') for part in relative.parts):raise ValueError('Log path escape')
+  current=root
+  for part in relative.parts:
+   current=current/part
+   if current.is_symlink():raise ValueError('Symlink log path')
+  return path
+ sessions={};unavailable={};attempted=0;discovered=1;discovery_dropped=0;pending=[(root_thread,admitted(parent_log),None)];queued={root_thread};total_bytes=0
+ while pending:
+  thread,path,parent=pending.pop(0)
+  if attempted>=max_nodes:unavailable[thread]='NODE_LIMIT';continue
+  attempted+=1
+  try:
+   remaining=128*1024*1024-total_bytes
+   if remaining<=0:raise ValueError('Tree byte bound')
+   relative=Path(path).absolute().relative_to(root)
+   fd=_open_beneath(root,relative)
+   def reserve(size):
+    nonlocal total_bytes
+    if size>128*1024*1024-total_bytes:raise ValueError('Tree byte bound')
+    total_bytes+=size
+   def header(row):
+    if type(row) is not dict:raise ValueError('Invalid canonical header')
+    p=row.get('payload',{}) if type(row) is dict else {}
+    if row.get('type')!='session_meta' or type(p) is not dict or p.get('id')!=thread or p.get('cwd')!=project or (parent is not None and p.get('parent_thread_id')!=parent):raise ValueError('Canonical header scope mismatch')
+   report=_observe_descriptor(fd,thread,max_bytes=min(32*1024*1024,remaining),reserve=reserve,admit_header=header)
+   if total_bytes>128*1024*1024:raise ValueError('Tree byte bound')
+   ident=report.get('session_identity') or {}
+   if ident.get('cwd')!=project or (parent is not None and ident.get('parent_thread_id')!=parent):raise ValueError('Project or parent mismatch')
+   if report.get('status')!='OBSERVED':raise ValueError('Incomplete node')
+   # Export counters and narrow identity only; no private permission/config paths.
+   sessions[thread]=dict(parent_id=parent,usage=report['usage'],complete=report['completed_event_observed'],model_history=report['model_history'],effort_history=report['effort_history'],log_sha256=report['log_sha256'],observed_child_ids=report['observed_child_ids'],scope='NATIVE_REPORTED_SESSION_TOTAL_NOT_BILLING')
+   for child in report['observed_child_ids']:
+    discovered+=1
+    if discovered>1024:discovery_dropped+=1;continue
+    if attempted+len(pending)>=max_nodes:unavailable[child]='NODE_LIMIT';continue
+    if child in queued:unavailable[child]='DUPLICATE_OR_CYCLE';continue
+    queued.add(child)
+    if re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}',child) is None:unavailable[child]='UNSUPPORTED_NATIVE_ID';continue
+    # Filename lookup only for this native-started ID; unrelated content not read.
+    candidates=list(root.glob('*'+child+'.jsonl'))+list(root.glob('????/??/??/*'+child+'.jsonl'))
+    if len(candidates)!=1:unavailable[child]='MISSING_OR_AMBIGUOUS_LOG';continue
+    pending.append((child,candidates[0],thread))
+  except (ValueError,OSError):
+   if parent is None:raise ValueError('Root session not admitted') from None
+   unavailable[thread]='CHILD_NOT_ADMITTED'
+ complete=not unavailable and not discovery_dropped and all(n['complete'] and n['usage'] is not None for n in sessions.values())
+ status='PARTIAL_UNKNOWN_OVERLAP' if len(sessions)>1 and complete else 'OBSERVED_SINGLE_SESSION' if complete else 'INCOMPLETE'
+ return dict(root_thread_id=root_thread,status=status,sessions=sessions,unavailable=unavailable,aggregate_usage=None,
+  aggregation='UNKNOWN_PARENT_CHILD_OVERLAP; direct counters preserved, no sum or token estimate',billing='UNKNOWN',source='Owner-local native logs, not cryptographic attribution',byte_accounting='Initial descriptor snapshot reservations including rejected parsing; not actual read volume',log_snapshot_bytes=total_bytes,attempted_nodes=attempted,discovered_nodes=min(discovered,1024),discovery_dropped=discovery_dropped)

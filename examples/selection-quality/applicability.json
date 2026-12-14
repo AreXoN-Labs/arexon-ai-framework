@@ -1,0 +1,368 @@
+{
+  "format_version": "1.0",
+  "scope": "Host-curated conservative context-selection preferences pinned to public metadata, not claims of exclusive upstream applicability. These may be narrower than upstream UseWhen prose; explicit caller selection remains available. No native permissions/competence/runtime dependency assertions. Finite in-sample refinement, gold unchanged.",
+  "rules": {
+    "ecc/plan-orchestrate": [
+      [
+        "plan"
+      ],
+      [
+        "document",
+        "orchestrate",
+        "chain",
+        "catalogue"
+      ]
+    ],
+    "ecc/architecture-decision-records": [
+      [
+        "architecture",
+        "adr",
+        "decision",
+        "alternatives",
+        "consequences"
+      ]
+    ],
+    "ecc/hexagonal-architecture": [
+      [
+        "architecture",
+        "hexagonal",
+        "ports",
+        "adapters",
+        "domain"
+      ]
+    ],
+    "ecc/intent-driven-development": [
+      [
+        "acceptance",
+        "prd",
+        "specification",
+        "requirements",
+        "intent"
+      ]
+    ],
+    "ecc/security-scan": [
+      [
+        "claude",
+        "agentshield",
+        "configuration",
+        "config"
+      ]
+    ],
+    "ecc/repo-scan": [
+      [
+        "bootstrap",
+        "installer",
+        "install"
+      ]
+    ],
+    "ecc/benchmark-methodology": [
+      [
+        "competitor",
+        "competitive",
+        "positioning",
+        "market"
+      ]
+    ],
+    "ecc/agent/code-explorer": [
+      [
+        "explore",
+        "analyze",
+        "existing",
+        "codebase",
+        "trace"
+      ]
+    ],
+    "ecc/agent/architect": [
+      [
+        "design",
+        "architecture",
+        "adr",
+        "ports",
+        "hexagonal"
+      ]
+    ],
+    "ecc/agent/code-architect": [
+      [
+        "design",
+        "architecture",
+        "interfaces",
+        "blueprint"
+      ]
+    ],
+    "ecc/agent/docs-lookup": [
+      [
+        "lookup",
+        "reference",
+        "context7",
+        "library",
+        "libraries",
+        "examples",
+        "setup"
+      ]
+    ],
+    "ecc/agent/pr-test-analyzer": [
+      [
+        "test",
+        "coverage"
+      ],
+      [
+        "review",
+        "pull",
+        "pr"
+      ]
+    ],
+    "ecc/agent/doc-updater": [
+      [
+        "documentation",
+        "docs",
+        "readme",
+        "codemap",
+        "guide"
+      ]
+    ],
+    "ecc/fastapi-patterns": [
+      [
+        "fastapi"
+      ]
+    ],
+    "ecc/mysql-patterns": [
+      [
+        "mysql"
+      ]
+    ],
+    "ecc/frontend-patterns": [
+      [
+        "frontend",
+        "browser",
+        "react",
+        "css",
+        "ui"
+      ]
+    ],
+    "ecc/react-patterns": [
+      [
+        "react",
+        "jsx",
+        "tsx"
+      ]
+    ],
+    "ecc/react-testing": [
+      [
+        "react",
+        "jsx",
+        "tsx"
+      ]
+    ],
+    "ecc/golang-patterns": [
+      [
+        "golang",
+        "go"
+      ]
+    ],
+    "ecc/golang-testing": [
+      [
+        "golang",
+        "go"
+      ]
+    ],
+    "ecc/java-coding-standards": [
+      [
+        "java",
+        "jvm",
+        "spring"
+      ]
+    ],
+    "ecc/springboot-security": [
+      [
+        "java",
+        "spring"
+      ]
+    ],
+    "ecc/cpp-testing": [
+      [
+        "cpp",
+        "cxx",
+        "c"
+      ]
+    ],
+    "ecc/django-patterns": [
+      [
+        "django"
+      ]
+    ],
+    "ecc/django-security": [
+      [
+        "django"
+      ]
+    ],
+    "ecc/django-tdd": [
+      [
+        "django"
+      ]
+    ],
+    "ecc/pytorch-patterns": [
+      [
+        "pytorch",
+        "torch"
+      ]
+    ],
+    "ecc/agent/fastapi-reviewer": [
+      [
+        "fastapi"
+      ]
+    ],
+    "ecc/agent/react-reviewer": [
+      [
+        "react",
+        "jsx",
+        "tsx"
+      ]
+    ],
+    "ecc/tdd-workflow": [
+      [
+        "test",
+        "pytest",
+        "tdd",
+        "regression",
+        "fixture",
+        "coverage"
+      ]
+    ],
+    "sp/test-driven-development": [
+      [
+        "test",
+        "pytest",
+        "tdd",
+        "regression",
+        "fixture",
+        "coverage"
+      ]
+    ],
+    "ecc/verification-loop": [
+      [
+        "verification",
+        "verify",
+        "lint",
+        "coverage",
+        "release",
+        "precommit"
+      ]
+    ],
+    "sp/diagnosing-superpowers": [
+      [
+        "superpowers"
+      ]
+    ],
+    "sp/using-superpowers": [
+      [
+        "superpowers"
+      ]
+    ],
+    "sp/requesting-code-review": [
+      [
+        "code",
+        "implementation",
+        "pull",
+        "pr",
+        "merge",
+        "feature"
+      ],
+      [
+        "review",
+        "reviewer"
+      ]
+    ],
+    "sp/receiving-code-review": [
+      [
+        "review",
+        "reviewer",
+        "feedback"
+      ]
+    ],
+    "sp/executing-plans": [
+      [
+        "plan"
+      ],
+      [
+        "execute",
+        "executing",
+        "inline"
+      ]
+    ],
+    "sp/using-git-worktrees": [
+      [
+        "worktree",
+        "worktrees",
+        "git",
+        "checkout"
+      ]
+    ],
+    "sp/subagent-driven-development": [
+      [
+        "subagent",
+        "delegation",
+        "parallel"
+      ]
+    ],
+    "sp/dispatching-parallel-agents": [
+      [
+        "parallel",
+        "concurrent",
+        "independent"
+      ]
+    ],
+    "ecc/data-throughput-accelerator": [
+      [
+        "throughput",
+        "performance",
+        "speed",
+        "ingestion",
+        "etl",
+        "backfill",
+        "large",
+        "loading",
+        "synchronization"
+      ]
+    ],
+    "ecc/database-migrations": [
+      [
+        "migration",
+        "migrations",
+        "ddl",
+        "zero-downtime",
+        "expand-contract"
+      ]
+    ],
+    "ecc/codebase-onboarding": [
+      [
+        "onboard",
+        "onboarding",
+        "unfamiliar",
+        "first-time"
+      ]
+    ],
+    "ecc/error-handling": [
+      [
+        "retry",
+        "retries",
+        "circuit",
+        "error",
+        "failure",
+        "exception"
+      ]
+    ],
+    "ecc/search-first": [
+      [
+        "search",
+        "research",
+        "reuse",
+        "discover",
+        "package",
+        "library",
+        "libraries",
+        "tool",
+        "tools"
+      ]
+    ]
+  }
+}

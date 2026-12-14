@@ -25,7 +25,24 @@ Its path-bearing trace is private; CI does not enable that flag. Children are
 bounded, owned synthetic processes. A denied forced termination stays PARTIAL/
 BLOCKED; bounded self-exit is not credited as SIGKILL or TerminateProcess.
 
-## Executed scopes
+## Harness scopes (execution evidence is separate)
+
+Current [ETAP02 evidence](../../reports/bp04-runtime-qualification.md) uses the
+rebuilt above-floor local fixture:13PASS+1PARTIAL native checks, with separate
+installed51BP04PASS+1Windows N/A. A recorded prior host denial can be preserved by
+`--blocked-forced-termination-reason HOST_PERMISSION_DENIED_PREVIOUSLY`: no killed
+child starts, the subcase remains BLOCKED/NOT_RUN and the combined check remains
+PARTIAL. This does not grant product/build admission or turn a required skip into
+PASS. Default hosted behavior is unchanged. The later above-floor report-gate label
+correction is metadata-only; old raw reports retain their original executed hash.
+
+Historical pre-recovery state at local8ba2b0f: the harness was wired into the product workflow's three3.14.11OS
+cells, but no hosted run exists for this local revision. The prior six-check
+primitive workflow is separate. A historical local diagnostic summary is PARTIAL;
+forced termination was host BLOCKED and is not retried. The old diagnostic runtime
+and installed wheel are absent, while the available interpreter is below product
+policy. Do not treat the following implemented experiment paths as completed
+three-platform qualification. See the [BP04 resume audit](../../reports/bp04.md#resume-audit-at-local8ba2b0f).
 
 - Reuse the six existing exact9-table SQL/JSON/STRICT/FK/CAS/history/backup probes.
 - Observe actual already-loaded C API version/source, default VFS and provider

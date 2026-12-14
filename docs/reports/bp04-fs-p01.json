@@ -1,0 +1,3182 @@
+{
+  "format_version": "1.0",
+  "observed_utc": "2026-12-14T00:26:23.831899+00:00",
+  "package": "FS-P01",
+  "status": "PARTIAL",
+  "overall_BP04": "PARTIAL/HOLD",
+  "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+  "owner_scope": "FS-P01 approved,200MiB; local ETAP02 product PASS accepted; no publication/BP05/backend change",
+  "source": {
+    "observed_utc": "2026-12-14T00:20:42.613837+00:00",
+    "official_release_url": "https://www.python.org/downloads/release/python-31411/",
+    "release_date": "2026-12-08",
+    "source_url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz",
+    "official_sha256": "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+    "source_size_bytes": 24249692,
+    "fresh_local_digest_match": "PASS",
+    "signature_bundle_url_from_release": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz.sigstore",
+    "required_identity": "hugo@python.org",
+    "required_oidc_issuer": "https://github.com/login/oauth",
+    "identity_source": "https://www.python.org/downloads/metadata/sigstore/",
+    "cryptographic_verification": "BLOCKED verifier bootstrap",
+    "sha256_scope": "Integrity relative to official published HTTPS metadata, not cryptographic source-signature authentication",
+    "license": "Retained CPython LICENSE previously read; PSF2 plus historical notices, exact inventory retained. No blanket clearance of native dependencies."
+  },
+  "verifier": {
+    "status": "BLOCKED",
+    "binary_downloaded": false,
+    "binary_executed": false,
+    "candidate": "Cosign3.1.6 Darwin arm64",
+    "candidate_sha256": "0ce6045c42e9f21427b3a8b70d54b130ca35cdd88a38358cc303fc6fec7366ba",
+    "candidate_size_bytes": 99904258,
+    "independent_bootstrap": "NOT_ESTABLISHED; existing maintained TUF client/authenticated artifact key unavailable in bounded search",
+    "route_limits": "No admitted current Cosign/sigstore/TUF/SLSA verifier identified. Existing gh2.97.0 ad-hoc signature is not vendor authentication; applicable pre-download attestation route not established. No claim that all possible routes are impossible.",
+    "crypto_cases": {
+      "exact_source_positive": "BLOCKED: verifier bootstrap prerequisite unavailable; not a passed or skipped check",
+      "changed_payload_negative": "BLOCKED: verifier bootstrap prerequisite unavailable; not a passed or skipped check",
+      "wrong_identity_negative": "BLOCKED: verifier bootstrap prerequisite unavailable; not a passed or skipped check",
+      "wrong_issuer_negative": "BLOCKED: verifier bootstrap prerequisite unavailable; not a passed or skipped check",
+      "changed_or_truncated_bundle_negative": "BLOCKED: verifier bootstrap prerequisite unavailable; not a passed or skipped check",
+      "invalid_trust_material_negative": "BLOCKED: verifier bootstrap prerequisite unavailable; not a passed or skipped check"
+    },
+    "verifier_boundary_cases": "NOT_RUN: no admitted verifier; not replaced by Python boundary tests",
+    "independent_work_continued": true
+  },
+  "runtime_integrity": {
+    "status": "PASS bounded integrity",
+    "file_link_count": 8426,
+    "exact_path_set_match": true,
+    "runtime_binary_sha256": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+    "rebuild": false,
+    "source_copied": false,
+    "all_runtime_bytes_copied": false
+  },
+  "sqlite": {
+    "observation": "PASS current bounded local process; authentication/patches/rights PARTIAL",
+    "host": {
+      "os": "macOS",
+      "version": "27.0.1",
+      "build": "26A434",
+      "architecture": "arm64"
+    },
+    "version": "3.54.0",
+    "source_id": "2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl",
+    "compile_options": [
+      "ATOMIC_INTRINSICS=1",
+      "BUG_COMPATIBLE_20160819",
+      "CCCRYPT256",
+      "CODEC=see-cccrypt",
+      "COMPILER=clang-21.0.0",
+      "DEFAULT_AUTOVACUUM",
+      "DEFAULT_CACHE_SIZE=2000",
+      "DEFAULT_CKPTFULLFSYNC",
+      "DEFAULT_FILE_FORMAT=4",
+      "DEFAULT_JOURNAL_SIZE_LIMIT=32768",
+      "DEFAULT_LOOKASIDE=1200,102",
+      "DEFAULT_MEMSTATUS=0",
+      "DEFAULT_MMAP_SIZE=0",
+      "DEFAULT_PAGE_SIZE=4096",
+      "DEFAULT_PCACHE_INITSZ=20",
+      "DEFAULT_RECURSIVE_TRIGGERS",
+      "DEFAULT_SECTOR_SIZE=4096",
+      "DEFAULT_SYNCHRONOUS=2",
+      "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+      "DEFAULT_WAL_SYNCHRONOUS=1",
+      "DEFAULT_WORKER_THREADS=0",
+      "DIRECT_OVERFLOW_READ",
+      "DQS=3",
+      "ENABLE_API_ARMOR",
+      "ENABLE_BYTECODE_VTAB",
+      "ENABLE_CARRAY",
+      "ENABLE_COLUMN_METADATA",
+      "ENABLE_DBSTAT_VTAB",
+      "ENABLE_FTS3",
+      "ENABLE_FTS3_PARENTHESIS",
+      "ENABLE_FTS3_TOKENIZER",
+      "ENABLE_FTS4",
+      "ENABLE_FTS5",
+      "ENABLE_LOCKING_STYLE=1",
+      "ENABLE_MATH_FUNCTIONS",
+      "ENABLE_NORMALIZE",
+      "ENABLE_PERCENTILE",
+      "ENABLE_PREUPDATE_HOOK",
+      "ENABLE_RTREE",
+      "ENABLE_SESSION",
+      "ENABLE_SETLK_TIMEOUT",
+      "ENABLE_SNAPSHOT",
+      "ENABLE_SQLLOG",
+      "ENABLE_STMT_SCANSTATUS",
+      "ENABLE_UNKNOWN_SQL_FUNCTION",
+      "ENABLE_UPDATE_DELETE_LIMIT",
+      "HAS_CODEC_RESTRICTED",
+      "HAVE_ISNAN",
+      "MALLOC_SOFT_LIMIT=1024",
+      "MAX_ATTACHED=10",
+      "MAX_COLUMN=2000",
+      "MAX_COMPOUND_SELECT=500",
+      "MAX_DEFAULT_PAGE_SIZE=8192",
+      "MAX_EXPR_DEPTH=1000",
+      "MAX_FUNCTION_ARG=127",
+      "MAX_LENGTH=2147483645",
+      "MAX_LIKE_PATTERN_LENGTH=50000",
+      "MAX_MMAP_SIZE=1073741824",
+      "MAX_PAGE_COUNT=1073741823",
+      "MAX_PAGE_SIZE=65536",
+      "MAX_SQL_LENGTH=1000000000",
+      "MAX_TRIGGER_DEPTH=1000",
+      "MAX_VARIABLE_NUMBER=500000",
+      "MAX_VDBE_OP=250000000",
+      "MAX_WORKER_THREADS=8",
+      "MUTEX_UNFAIR",
+      "OMIT_AUTORESET",
+      "OMIT_LOAD_EXTENSION",
+      "STMTJRNL_SPILL=131072",
+      "SYSTEM_MALLOC",
+      "TEMP_STORE=1",
+      "THREADSAFE=2",
+      "USE_URI"
+    ],
+    "compile_options_sha256": "71d63d9a75885c21c63c7a2cbeab0530690700f9fdb8e31b174fd6a249b2c446",
+    "native": {
+      "python_extension_sha256": "sha256:91f7c994271cba752898c58f260e6821dfcfb6be704ed845c0c2a241a0fab446",
+      "provider_authentication": "NOT_QUALIFIED",
+      "backports": "NOT_INFERRED",
+      "default_vfs": "unix",
+      "provider_sha256": null,
+      "C_API_matches_binding": "PASS",
+      "provider_basename": "libsqlite3.dylib",
+      "provider_hash_limit": "Image may be in OS shared cache; no independent file digest available",
+      "VFS_scope": "Current default selection in isolated process; no arbitrary registration/URI-vfs; not filesystem certification"
+    },
+    "registered_vfs": [
+      {
+        "name": "unix",
+        "version": 3,
+        "file_size": 192,
+        "max_path": 1024
+      },
+      {
+        "name": "memdb",
+        "version": 2,
+        "file_size": 192,
+        "max_path": 1024
+      },
+      {
+        "name": "memvfs",
+        "version": 2,
+        "file_size": 40,
+        "max_path": 1024
+      },
+      {
+        "name": "unix-proxy",
+        "version": 3,
+        "file_size": 192,
+        "max_path": 1024
+      },
+      {
+        "name": "unix-nfs",
+        "version": 3,
+        "file_size": 192,
+        "max_path": 1024
+      },
+      {
+        "name": "unix-afp",
+        "version": 3,
+        "file_size": 192,
+        "max_path": 1024
+      },
+      {
+        "name": "unix-flock",
+        "version": 3,
+        "file_size": 192,
+        "max_path": 1024
+      },
+      {
+        "name": "unix-posix",
+        "version": 3,
+        "file_size": 192,
+        "max_path": 1024
+      },
+      {
+        "name": "unix-excl",
+        "version": 3,
+        "file_size": 192,
+        "max_path": 1024
+      },
+      {
+        "name": "unix-dotfile",
+        "version": 3,
+        "file_size": 192,
+        "max_path": 1024
+      },
+      {
+        "name": "unix-none",
+        "version": 3,
+        "file_size": 192,
+        "max_path": 1024
+      }
+    ],
+    "symbol_origins": {
+      "sqlite3_sourceid": "/usr/lib/libsqlite3.dylib",
+      "sqlite3_libversion": "/usr/lib/libsqlite3.dylib",
+      "sqlite3_vfs_find": "/usr/lib/libsqlite3.dylib",
+      "_dyld_image_count": "/usr/lib/system/libdyld.dylib"
+    },
+    "loaded_images": [
+      {
+        "path": "<owned-runtime>/bin/python3.14",
+        "LC_UUID": "13f35526-c848-3e08-a603-5849755919af"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+        "LC_UUID": "727e905e-f344-3823-8e13-e7a096388321"
+      },
+      {
+        "path": "/usr/lib/libobjc.A.dylib",
+        "LC_UUID": "c0680df6-9900-3c29-a071-95a031686ef8"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/CoreServicesInternal.framework/Versions/A/CoreServicesInternal",
+        "LC_UUID": "6f8147e6-5c1e-3606-94d8-e74383900808"
+      },
+      {
+        "path": "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+        "LC_UUID": "4317f7c6-73d2-3be9-b010-f318f1198a1b"
+      },
+      {
+        "path": "/usr/lib/liboah.dylib",
+        "LC_UUID": "e359944b-d230-33f9-a04e-0c3b17c3326e"
+      },
+      {
+        "path": "/usr/lib/libfakelink.dylib",
+        "LC_UUID": "76412133-41dc-3ee8-9ac1-12441ab8ee4e"
+      },
+      {
+        "path": "/usr/lib/libicucore.A.dylib",
+        "LC_UUID": "7c675d41-84b1-395f-80ca-4ff1837f0da0"
+      },
+      {
+        "path": "/usr/lib/libSystem.B.dylib",
+        "LC_UUID": "4fdc9aa6-b344-37fe-b8c6-a4c94a038f57"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/SoftLinking.framework/Versions/A/SoftLinking",
+        "LC_UUID": "467a5bb5-639e-31d1-8582-d5b0ab28d1f5"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend.dylib",
+        "LC_UUID": "41179ede-dc97-3bbe-8848-6400d12c1436"
+      },
+      {
+        "path": "/usr/lib/libc++abi.dylib",
+        "LC_UUID": "a21743ee-6e1c-3e74-97ea-7af793de4bdf"
+      },
+      {
+        "path": "/usr/lib/libRosetta.dylib",
+        "LC_UUID": "e359944b-d230-33f9-a04e-0c3b17c3326e"
+      },
+      {
+        "path": "/usr/lib/libc++.1.dylib",
+        "LC_UUID": "1e9ba4aa-b5da-3cf3-80ac-4b880049573f"
+      },
+      {
+        "path": "/usr/lib/system/libcache.dylib",
+        "LC_UUID": "80bae197-e285-3f6e-a1ee-b77fe37d7e5d"
+      },
+      {
+        "path": "/usr/lib/system/libcommonCrypto.dylib",
+        "LC_UUID": "41c99f45-c5e6-39db-b1f2-a1bea9d242a4"
+      },
+      {
+        "path": "/usr/lib/system/libcompiler_rt.dylib",
+        "LC_UUID": "dfb5ce7f-a36e-36aa-bece-1392d3d43607"
+      },
+      {
+        "path": "/usr/lib/system/libcopyfile.dylib",
+        "LC_UUID": "72d95af9-bf5e-3a84-81a6-bcc5bdb99857"
+      },
+      {
+        "path": "/usr/lib/system/libcorecrypto.dylib",
+        "LC_UUID": "807aa6c9-5d8a-3ca5-b4ce-face5296ef6a"
+      },
+      {
+        "path": "/usr/lib/system/libdispatch.dylib",
+        "LC_UUID": "022bf08f-0b3a-3225-9e65-16d1553ce90d"
+      },
+      {
+        "path": "/usr/lib/system/libdyld.dylib",
+        "LC_UUID": "62863bca-dd60-3d32-a9db-89099ba6f3d7"
+      },
+      {
+        "path": "/usr/lib/system/libkeymgr.dylib",
+        "LC_UUID": "5ec997ef-3ada-360b-9fcd-5f940c83fa4e"
+      },
+      {
+        "path": "/usr/lib/system/libmacho.dylib",
+        "LC_UUID": "50deadec-3e99-3519-afc3-4a3feb3f14c3"
+      },
+      {
+        "path": "/usr/lib/system/libquarantine.dylib",
+        "LC_UUID": "7fd4ae22-86ef-382b-83f5-adf9336c1160"
+      },
+      {
+        "path": "/usr/lib/system/libremovefile.dylib",
+        "LC_UUID": "e6e6dfcf-6b2c-3f30-a59d-816cab1190ce"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_asl.dylib",
+        "LC_UUID": "b4d449b7-a821-3a9a-8019-e917b291f10a"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_blocks.dylib",
+        "LC_UUID": "6f304731-d95d-3501-b4ad-f2934f7f2446"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_c.dylib",
+        "LC_UUID": "fba7b23e-aa60-3a90-9aa4-a7a2e0ad63ee"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_collections.dylib",
+        "LC_UUID": "1e8022d4-5a37-3a7a-8936-603e6fa88358"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_configuration.dylib",
+        "LC_UUID": "f3eb66a7-7a24-3ae5-b6e8-9a37bb00f119"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_containermanager.dylib",
+        "LC_UUID": "08a57205-555d-3792-8931-9d5b585af326"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_coreservices.dylib",
+        "LC_UUID": "57248e07-11a5-3857-918e-4a3a63b69fe8"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_darwin.dylib",
+        "LC_UUID": "4e66c888-993c-3e6a-a8da-a949c01c5b67"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_darwindirectory.dylib",
+        "LC_UUID": "61264923-2aa5-3658-b8c4-550c71e9d4b3"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_dnssd.dylib",
+        "LC_UUID": "de22096f-1e5b-3d6e-8164-771582dd6391"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_eligibility.dylib",
+        "LC_UUID": "edde8e9c-a2cf-3931-bbb3-321cb852eb30"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_featureflags.dylib",
+        "LC_UUID": "20c1cab2-1f13-3426-8146-9cae9ff2a33d"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_info.dylib",
+        "LC_UUID": "bc387aeb-1cef-3513-92d7-d7f913596711"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_m.dylib",
+        "LC_UUID": "a3fb340f-3ed5-30f4-8b64-9d5860f64d35"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_malloc.dylib",
+        "LC_UUID": "2339cb57-fe5a-3154-a206-a76059c749eb"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_networkextension.dylib",
+        "LC_UUID": "22e1d190-486f-324f-aba4-f36ab841bfe9"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_notify.dylib",
+        "LC_UUID": "58fd36d8-37a7-311c-80f2-8e64dd8710cf"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_sandbox.dylib",
+        "LC_UUID": "1e892b56-092e-3832-bde3-dce356d7a4fa"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_sanitizers.dylib",
+        "LC_UUID": "7138ed99-7aa0-34ea-b35b-20ef6adb1eed"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_secinit.dylib",
+        "LC_UUID": "de037464-4c5d-3e96-a33f-2a4557cc6a20"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_kernel.dylib",
+        "LC_UUID": "f63bf418-8f75-34a4-aaf1-8caf2b9b6a05"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_platform.dylib",
+        "LC_UUID": "080e4444-a0fb-3913-9756-4e470015f32f"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_pthread.dylib",
+        "LC_UUID": "5a1828c3-cbc2-3b85-bd07-c8ed10021a41"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_symptoms.dylib",
+        "LC_UUID": "60ee7884-9f4e-3184-a6ac-fa40a7a0297d"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_trace.dylib",
+        "LC_UUID": "b48a8e3e-a12a-3342-8321-428b555e965e"
+      },
+      {
+        "path": "/usr/lib/system/libsystem_trial.dylib",
+        "LC_UUID": "6ae48824-ec44-3a8c-b501-be57dbe892e7"
+      },
+      {
+        "path": "/usr/lib/system/libunwind.dylib",
+        "LC_UUID": "3070ab81-b082-39e8-8a00-ef88dde9ac47"
+      },
+      {
+        "path": "/usr/lib/system/libxpc.dylib",
+        "LC_UUID": "0791121f-b5fc-3f84-bf04-115e86d2d882"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+        "LC_UUID": "92e25f67-1006-322c-b4b8-9f3840f8d9b3"
+      },
+      {
+        "path": "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+        "LC_UUID": "7b094bb2-dd4d-3a81-8c29-5879451255f5"
+      },
+      {
+        "path": "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+        "LC_UUID": "0e4cf3e4-b0c2-312a-b147-0bd4978ef0b7"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/DiskImages.framework/Versions/A/DiskImages",
+        "LC_UUID": "6fc7dd54-ce06-30b3-9231-123022bf8cf8"
+      },
+      {
+        "path": "/System/Library/Frameworks/NetFS.framework/Versions/A/NetFS",
+        "LC_UUID": "e3e650e1-6780-3a10-980d-3a7faccb7288"
+      },
+      {
+        "path": "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork",
+        "LC_UUID": "f78b7942-c45b-3520-92c8-dd66e11c46fe"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/FSEvents",
+        "LC_UUID": "43d6afa4-5794-3dc0-ac1f-6eb406b5e1de"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/CarbonCore",
+        "LC_UUID": "a2180bac-d51d-3e70-acce-e33f35587cb7"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Metadata",
+        "LC_UUID": "db51bb9f-f63f-30c7-88b8-0f23756f2571"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/OSServices.framework/Versions/A/OSServices",
+        "LC_UUID": "efdd75a9-c053-36e5-ac5a-e61ce1312712"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SearchKit.framework/Versions/A/SearchKit",
+        "LC_UUID": "e10e4cc4-cd23-36bc-b33c-bd33a3793509"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A/AE",
+        "LC_UUID": "75e434bb-9cd3-39a5-9bb9-87bbd3a2bc3b"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/LaunchServices",
+        "LC_UUID": "00ed6a89-5e67-37aa-9342-51eb93f68ee5"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/DictionaryServices.framework/Versions/A/DictionaryServices",
+        "LC_UUID": "769713a5-4c54-3a47-a3a2-042fe798dd5d"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A/SharedFileList",
+        "LC_UUID": "81c1a25d-b0a6-39f3-9872-8472670f05fd"
+      },
+      {
+        "path": "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+        "LC_UUID": "10869e21-4b5a-3d06-9a03-f0ba544a6dc8"
+      },
+      {
+        "path": "/usr/lib/libapple_nghttp2.dylib",
+        "LC_UUID": "6486cf8f-dc50-35bf-a36c-080d6e27965d"
+      },
+      {
+        "path": "/usr/lib/libcompression.dylib",
+        "LC_UUID": "c25ca2c2-8de6-3dbb-a03f-b81a9a0daf50"
+      },
+      {
+        "path": "/usr/lib/libsqlite3.dylib",
+        "LC_UUID": "73d616f2-7b6c-3046-8de6-656f74793d5f"
+      },
+      {
+        "path": "/usr/lib/libz.1.dylib",
+        "LC_UUID": "09881e57-159d-3e5f-b9eb-b708249ac31e"
+      },
+      {
+        "path": "/System/Library/Frameworks/Network.framework/Versions/A/Network",
+        "LC_UUID": "174b455b-2de6-3364-bff6-3802cfa599ce"
+      },
+      {
+        "path": "/usr/lib/libDiagnosticMessagesClient.dylib",
+        "LC_UUID": "b97372c5-7a87-378a-9ee0-77b6dd4825d0"
+      },
+      {
+        "path": "/usr/lib/libenergytrace.dylib",
+        "LC_UUID": "09e921a2-6fb1-33a4-8db0-2bb45a8dbbe2"
+      },
+      {
+        "path": "/usr/lib/libbsm.0.dylib",
+        "LC_UUID": "e1d17fee-e5f2-307d-a0a4-a7da07424e2e"
+      },
+      {
+        "path": "/usr/lib/system/libkxld.dylib",
+        "LC_UUID": "e83fdcce-f143-360f-a06a-9bc9993989b0"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AppleKeyStore.framework/Versions/A/AppleKeyStore",
+        "LC_UUID": "7965dcde-5074-391f-a878-324d84651857"
+      },
+      {
+        "path": "/usr/lib/libCoreEntitlements.dylib",
+        "LC_UUID": "8f204f37-23d4-3aab-ad38-57b3d8cb73ec"
+      },
+      {
+        "path": "/usr/lib/libTLE.dylib",
+        "LC_UUID": "6968082f-cbf6-356d-9b29-82b9fec2fc2d"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/MessageSecurity.framework/Versions/A/MessageSecurity",
+        "LC_UUID": "030ece37-158d-3e06-89f2-9d3cc3a18d39"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/ProtocolBuffer.framework/Versions/A/ProtocolBuffer",
+        "LC_UUID": "02b6311a-faea-3d68-bcea-466709877974"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/SymptomDiagnosticReporter.framework/Versions/A/SymptomDiagnosticReporter",
+        "LC_UUID": "049798af-eda0-3108-9cf8-373b605ab558"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/CrashReporterSupport.framework/Versions/A/CrashReporterSupport",
+        "LC_UUID": "94f81559-b4ad-3bdd-a37b-75e023a5c9b9"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/CoreAnalytics.framework/Versions/A/CoreAnalytics",
+        "LC_UUID": "bd3f050b-5131-3206-a468-4b4f18965f11"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/CoreTime.framework/Versions/A/CoreTime",
+        "LC_UUID": "090bf232-5377-30c2-a128-c72dc9152ebb"
+      },
+      {
+        "path": "/usr/lib/libMobileGestalt.dylib",
+        "LC_UUID": "ea99c094-01f2-3a79-8afe-368392b35226"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AppleFSCompression.framework/Versions/A/AppleFSCompression",
+        "LC_UUID": "3b5065d1-5d8a-3443-b4b8-293da9fe47c3"
+      },
+      {
+        "path": "/usr/lib/libcoretls.dylib",
+        "LC_UUID": "431c2f12-0081-3638-8b2f-d1f650b40942"
+      },
+      {
+        "path": "/usr/lib/libcoretls_cfhelpers.dylib",
+        "LC_UUID": "290fbb06-5d27-3c11-96b7-21d9770e7d8a"
+      },
+      {
+        "path": "/usr/lib/libpam.2.dylib",
+        "LC_UUID": "b9c75402-03f2-3d7a-acde-a67d9859b499"
+      },
+      {
+        "path": "/usr/lib/libxar.1.dylib",
+        "LC_UUID": "e5a8c033-10f5-305c-883b-3433d8ec6871"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/NSPredicateSecurityPolicy.framework/Versions/A/NSPredicateSecurityPolicy",
+        "LC_UUID": "031a156f-8bb6-36b2-96d2-4ccff1d3174c"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/CoreAutoLayout.framework/Versions/A/CoreAutoLayout",
+        "LC_UUID": "759521bc-e562-3be6-8aa2-3248573b8e1e"
+      },
+      {
+        "path": "/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration",
+        "LC_UUID": "bce1a22d-ce13-3f92-b7d5-c21e22bd8b19"
+      },
+      {
+        "path": "/usr/lib/libarchive.2.dylib",
+        "LC_UUID": "2869f71c-09c9-3037-b209-f5ee4ed7b73e"
+      },
+      {
+        "path": "/usr/lib/libxml2.2.dylib",
+        "LC_UUID": "bb183da3-ef8e-3f22-8150-e158bf761c0b"
+      },
+      {
+        "path": "/usr/lib/liblangid.dylib",
+        "LC_UUID": "ae74f74f-21e6-3fa5-aa06-6bbd2d3e3626"
+      },
+      {
+        "path": "/System/Library/Frameworks/Combine.framework/Versions/A/Combine",
+        "LC_UUID": "1d189755-83eb-3fc1-a86a-23a60cdab34a"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/CollectionsInternal.framework/Versions/A/CollectionsInternal",
+        "LC_UUID": "42ffa870-2b08-331f-9b93-8d67e4a9aa1e"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/ReflectionInternal.framework/Versions/A/ReflectionInternal",
+        "LC_UUID": "84a8f5c2-03f0-378b-bda5-7670124dca98"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/RuntimeInternal.framework/Versions/A/RuntimeInternal",
+        "LC_UUID": "4e29ab5b-73bc-35d0-942e-066a3b19abc6"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftCore.dylib",
+        "LC_UUID": "c9b36da7-bb34-35af-bc5d-91ecbcaa9ed0"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+        "LC_UUID": "45079b74-1b3f-3ee0-8331-5a36b71c3530"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftDarwin.dylib",
+        "LC_UUID": "b4f37828-524c-32f7-94fd-63cb8177aeec"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftDispatch.dylib",
+        "LC_UUID": "c01f5e48-7d6c-3663-a336-0f66ac49b65d"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftIOKit.dylib",
+        "LC_UUID": "125c8cc5-3cfc-3f43-9c25-5dd08c2e4bbd"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftObjectiveC.dylib",
+        "LC_UUID": "3143a5eb-68ca-37e3-b414-98792711ff44"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftObservation.dylib",
+        "LC_UUID": "01edb949-a7d9-361f-812d-4c21e3f6537e"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftSynchronization.dylib",
+        "LC_UUID": "523dd911-05ca-39ce-a98a-27eab3ba63a4"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftSystem.dylib",
+        "LC_UUID": "8131bba8-df06-3ea3-97ae-e7a0646f18bb"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftXPC.dylib",
+        "LC_UUID": "a4abda3a-3856-3607-ac51-9229fa1d5777"
+      },
+      {
+        "path": "/usr/lib/swift/libswift_Builtin_float.dylib",
+        "LC_UUID": "9cb6f7d2-f14f-3c51-9e30-edcb674b970e"
+      },
+      {
+        "path": "/usr/lib/swift/libswift_Concurrency.dylib",
+        "LC_UUID": "f2f652dd-14b0-35e2-bc9d-47fe153d579e"
+      },
+      {
+        "path": "/usr/lib/swift/libswift_DarwinFoundation1.dylib",
+        "LC_UUID": "8c802776-95ae-3ed7-bf1c-d9eb9a7db358"
+      },
+      {
+        "path": "/usr/lib/swift/libswift_StringProcessing.dylib",
+        "LC_UUID": "da701840-2499-3238-af4f-4ad3c96c6c55"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftos.dylib",
+        "LC_UUID": "010a7f00-d6f4-3e94-918d-39ef4e33ef95"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AppleSystemInfo.framework/Versions/A/AppleSystemInfo",
+        "LC_UUID": "0c53a195-e323-368e-9a0a-88aabfb4af66"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/ConnectedMode.framework/Versions/A/ConnectedMode",
+        "LC_UUID": "d390876b-3179-3bec-9cf0-c8f57ccb3b76"
+      },
+      {
+        "path": "/System/Library/Frameworks/SwiftData.framework/Versions/A/SwiftData",
+        "LC_UUID": "80467bd4-1405-3400-9475-b5bfce896e12"
+      },
+      {
+        "path": "/usr/lib/libboringssl.dylib",
+        "LC_UUID": "a958707f-4e4b-3e4e-bace-dcd225f57c58"
+      },
+      {
+        "path": "/usr/lib/libdns_services.dylib",
+        "LC_UUID": "fa5ea1ef-d140-32bb-86de-8abecf70eb95"
+      },
+      {
+        "path": "/usr/lib/libquic.dylib",
+        "LC_UUID": "e55b3940-f54e-35a0-9c42-345155d8e76f"
+      },
+      {
+        "path": "/usr/lib/libusrtcp.dylib",
+        "LC_UUID": "dd6de768-c695-31da-a1b8-b089ad8721fc"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AtomicsInternal.framework/Versions/A/AtomicsInternal",
+        "LC_UUID": "3b48b13c-ec92-3b98-a685-e7af32fd42f3"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/InternalSwiftProtobuf.framework/Versions/A/InternalSwiftProtobuf",
+        "LC_UUID": "48d97bb1-9659-3732-94e3-ae6a574300cc"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftDistributed.dylib",
+        "LC_UUID": "e5ce2297-9720-3fc8-bd0e-647f8c4f6af0"
+      },
+      {
+        "path": "/usr/lib/libswiftPrespecialized.dylib",
+        "LC_UUID": "6b5cc7bc-073a-3b54-b913-1c7857dd14ee"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreData.framework/Versions/A/CoreData",
+        "LC_UUID": "0d53ca68-008e-3228-8ae7-8738fa67143c"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/FeatureFlags.framework/Versions/A/FeatureFlags",
+        "LC_UUID": "6a89074e-fdb5-3d09-8e6b-349d0ec61d9d"
+      },
+      {
+        "path": "/usr/lib/liblzma.5.dylib",
+        "LC_UUID": "2b34f3ef-c505-3d29-9656-e7cee143585c"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/IOMobileFramebuffer.framework/Versions/A/IOMobileFramebuffer",
+        "LC_UUID": "b1c5bb2d-db25-332b-ad82-cf1ec6170e8b"
+      },
+      {
+        "path": "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+        "LC_UUID": "b7a5ec30-bfb0-3e94-8055-507fd98db913"
+      },
+      {
+        "path": "/usr/lib/swift/libswift_DarwinFoundation2.dylib",
+        "LC_UUID": "a659d9fc-0554-33a6-9f7a-479b268f8993"
+      },
+      {
+        "path": "/usr/lib/swift/libswift_DarwinFoundation3.dylib",
+        "LC_UUID": "48a04494-256b-3ce1-88a6-79e4b8e9e7b8"
+      },
+      {
+        "path": "/usr/lib/swift/libswift_RegexParser.dylib",
+        "LC_UUID": "1e7009e2-b2b6-3a40-99bc-4c2d9df18c76"
+      },
+      {
+        "path": "/usr/lib/libbz2.1.0.dylib",
+        "LC_UUID": "c53e464d-6e83-37ee-8454-acc2c20ef446"
+      },
+      {
+        "path": "/usr/lib/libiconv.2.dylib",
+        "LC_UUID": "c343d6f7-6932-30e8-8e8f-f756946d8413"
+      },
+      {
+        "path": "/usr/lib/libcharset.1.dylib",
+        "LC_UUID": "3c9b584e-740a-3664-a1b0-52e561ea4b0b"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS",
+        "LC_UUID": "207380e2-6e65-3463-89a3-52b3a82ffd24"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/SwiftASN1Internal.framework/Versions/A/SwiftASN1Internal",
+        "LC_UUID": "d96b3e7b-6235-3989-accf-1b77c7bd3295"
+      },
+      {
+        "path": "/usr/lib/libutil.dylib",
+        "LC_UUID": "38245f99-d78c-38f1-94ee-22df75e72ade"
+      },
+      {
+        "path": "/usr/lib/libheimdal-asn1.dylib",
+        "LC_UUID": "3ab630aa-8755-33c3-b955-a3cecebbfa4b"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AppleSauce.framework/Versions/A/AppleSauce",
+        "LC_UUID": "fd3f8924-2d39-325a-a2a2-e15cb08c42f2"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/OSAnalytics.framework/Versions/A/OSAnalytics",
+        "LC_UUID": "fc435aaf-0915-3fee-a21e-d5f8465c7605"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/DeviceRecovery.framework/Versions/A/DeviceRecovery",
+        "LC_UUID": "1a71d6dd-caec-393c-a79a-8cb6fb1a7e6e"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication",
+        "LC_UUID": "d4672f79-1dde-3aae-95ac-c199b84b9355"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/Symbolication.framework/Versions/A/Symbolication",
+        "LC_UUID": "8797c0c4-4eb6-3ba7-ba93-4f41ffac09f7"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/DebugSymbols.framework/Versions/A/DebugSymbols",
+        "LC_UUID": "ae8a54b1-9840-3582-8480-45b38c2f4c30"
+      },
+      {
+        "path": "/usr/lib/libAppleArchive.dylib",
+        "LC_UUID": "d62616ff-0c2c-343d-ad67-0fdeefcf52b9"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/MallocStackLogging.framework/Versions/A/MallocStackLogging",
+        "LC_UUID": "ff92b432-827a-36cd-a3cb-7baaa6581179"
+      },
+      {
+        "path": "/usr/lib/libCheckFix.dylib",
+        "LC_UUID": "dab53395-f433-3e13-a6cc-a028029f379c"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC",
+        "LC_UUID": "6eb227c1-e59c-35dd-b07f-888eabafd85f"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/CoreNLP.framework/Versions/A/CoreNLP",
+        "LC_UUID": "a8a964e1-9979-3e3c-ac50-dd9c02de142f"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/MetadataUtilities.framework/Versions/A/MetadataUtilities",
+        "LC_UUID": "86e8a8a2-12cc-3f59-8efd-074a26a19e5a"
+      },
+      {
+        "path": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+        "LC_UUID": "a697e7b9-8ff4-356c-a507-64b38af1ccaa"
+      },
+      {
+        "path": "/usr/lib/libmecab.dylib",
+        "LC_UUID": "dcff867c-64ab-34e3-a2d1-b1bf117c5700"
+      },
+      {
+        "path": "/usr/lib/libCRFSuite.dylib",
+        "LC_UUID": "2d2c2f35-ab83-332b-88f0-f3bc4a3d8463"
+      },
+      {
+        "path": "/usr/lib/libgermantok.dylib",
+        "LC_UUID": "66456142-ba99-3d22-9e97-0ead77d8fe5f"
+      },
+      {
+        "path": "/usr/lib/libThaiTokenizer.dylib",
+        "LC_UUID": "ddafa8fa-194e-315b-8b0c-d1a801f6bcf9"
+      },
+      {
+        "path": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vImage.framework/Versions/A/vImage",
+        "LC_UUID": "54cf15b0-6ab6-360d-a4be-f3130d8eeedb"
+      },
+      {
+        "path": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/vecLib",
+        "LC_UUID": "a85314ad-5f04-353c-b6fd-9cbdb885cf75"
+      },
+      {
+        "path": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvMisc.dylib",
+        "LC_UUID": "8e6d9b3d-641b-3bb7-aba2-1a5f55e21535"
+      },
+      {
+        "path": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib",
+        "LC_UUID": "31104d4f-4a7e-3fa7-9e18-55937b2011f2"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+        "LC_UUID": "2dd9bdac-2339-34e3-b1d4-3c6680f85485"
+      },
+      {
+        "path": "/System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync",
+        "LC_UUID": "2eafbbee-e9e2-33fa-bdf4-1a4f3c60334e"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+        "LC_UUID": "b0fb9ac2-e3cc-31c2-a90e-0d38a776bae2"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+        "LC_UUID": "d53bfd8d-65e8-389d-b9a5-1223e1ee9acc"
+      },
+      {
+        "path": "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+        "LC_UUID": "9f466bff-cd36-33eb-9240-a9dc03202193"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight",
+        "LC_UUID": "8a3b348e-4637-3685-92d0-6cbc2f36a234"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/FontServices.framework/libFontParser.dylib",
+        "LC_UUID": "6b07df95-1102-3971-a1b0-f92cd10792ef"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/BiomeLibrary.framework/Versions/A/BiomeLibrary",
+        "LC_UUID": "0042911b-273e-30d9-b87d-8f143ef1ebe6"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/BaseBoard.framework/Versions/A/BaseBoard",
+        "LC_UUID": "56ec64e5-6042-3349-b16d-bd9331fe2ee2"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/BoardServices.framework/Versions/A/BoardServices",
+        "LC_UUID": "c248c55d-d69d-3d61-a345-443ba92b3f36"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/BackBoardServices.framework/Versions/A/BackBoardServices",
+        "LC_UUID": "a4c4201b-02fd-3b1b-b58a-a60bb4023b8c"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/BackBoardHIDEventFoundation.framework/Versions/A/BackBoardHIDEventFoundation",
+        "LC_UUID": "e43c4333-66a6-3453-84f6-b2eefcffedd2"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreDisplay.framework/Versions/A/CoreDisplay",
+        "LC_UUID": "d83242de-f9d7-35f7-bdb1-2d0741aab3b4"
+      },
+      {
+        "path": "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+        "LC_UUID": "6edc2f05-b68b-3810-9103-16b2dce770b4"
+      },
+      {
+        "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/MetalPerformanceShaders",
+        "LC_UUID": "cac089e6-4489-3d36-b155-1bb2af360a22"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/ProDisplayLibrary.framework/Versions/A/ProDisplayLibrary",
+        "LC_UUID": "a1059c52-147f-3275-be00-ca7ca60d4980"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/IOSurfaceAccelerator.framework/Versions/A/IOSurfaceAccelerator",
+        "LC_UUID": "0499772a-ab15-393f-b655-6db5e6d24755"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/RunningBoardServices.framework/Versions/A/RunningBoardServices",
+        "LC_UUID": "eacc9165-43b0-302d-b4ba-44bde05debe4"
+      },
+      {
+        "path": "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+        "LC_UUID": "b0bc74fe-7080-347d-92ee-38195058ccce"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/IOAccelerator.framework/Versions/A/IOAccelerator",
+        "LC_UUID": "a1e30bdd-e8d3-3159-a93e-f601837b956b"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+        "LC_UUID": "976829d2-c1f5-35e4-9fde-3cccaf19ed9c"
+      },
+      {
+        "path": "/usr/lib/libSMC.dylib",
+        "LC_UUID": "eaf84b62-8a69-395a-9e31-dae0f74e6a14"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/WatchdogClient.framework/Versions/A/WatchdogClient",
+        "LC_UUID": "02171a1c-6e1d-3348-b7db-ca81f61bd3ab"
+      },
+      {
+        "path": "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+        "LC_UUID": "216f70f6-aef9-3d60-942b-f64c636def69"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/MultitouchSupport.framework/Versions/A/MultitouchSupport",
+        "LC_UUID": "da05747a-43db-39dd-82da-c9d6c2ede68e"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/BackBoardHIDTouchEventProcessor.framework/Versions/A/BackBoardHIDTouchEventProcessor",
+        "LC_UUID": "cab22cca-c972-3e18-b0d5-5923bddc9a55"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/Gestures.framework/Versions/A/Gestures",
+        "LC_UUID": "722c0ea0-8210-3433-8d57-b9092be776e2"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftAccelerate.dylib",
+        "LC_UUID": "a57ebf98-4c09-3a2a-8266-6336537116c1"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftCoreAudio.dylib",
+        "LC_UUID": "2f5d4013-d077-34c3-821e-9a376638588d"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftMetal.dylib",
+        "LC_UUID": "fae1b768-4d95-3eb2-bef3-6d845c38988c"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftOSLog.dylib",
+        "LC_UUID": "2243b3a2-a831-3f96-8d1b-29acf2fd7fde"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftQuartzCore.dylib",
+        "LC_UUID": "303ba471-c8bd-3a89-b8ad-a54c26d39328"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+        "LC_UUID": "9c27643c-cac9-3687-a19b-0f3f40f9cab1"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftsimd.dylib",
+        "LC_UUID": "be72a6ec-6a5c-30d2-bba0-44111d3f604c"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/BiomeStreams.framework/Versions/A/BiomeStreams",
+        "LC_UUID": "c751108f-893c-3d25-a648-222d9e14f46a"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/BiomeStorage.framework/Versions/A/BiomeStorage",
+        "LC_UUID": "34109228-69b3-359f-a58d-2930545a9651"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/BiomeFoundation.framework/Versions/A/BiomeFoundation",
+        "LC_UUID": "85b9ea77-dae9-3aad-bd96-d90de71be680"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/IntelligencePlatformLibrary.framework/Versions/A/IntelligencePlatformLibrary",
+        "LC_UUID": "9431dc2e-dc4f-3a48-bee1-4bacf5b13fee"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/PoirotSchematizer.framework/Versions/A/PoirotSchematizer",
+        "LC_UUID": "8f63b1c9-e53a-3d4f-8b12-665fcf11937e"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/BiomeSync.framework/Versions/A/BiomeSync",
+        "LC_UUID": "fe07b092-2187-38fc-a475-d904c6a2a45d"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/BiomeDSL.framework/Versions/A/BiomeDSL",
+        "LC_UUID": "f8dcc3f9-5846-35f6-bef1-fbddbfc389b1"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/BiomePubSub.framework/Versions/A/BiomePubSub",
+        "LC_UUID": "3a1e7edf-3d89-362e-876e-53d841bcb6bc"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/LoggingSupport.framework/Versions/A/LoggingSupport",
+        "LC_UUID": "1f7476aa-2f22-3c20-8fca-c8b0e47abb21"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/ProactiveSupport.framework/Versions/A/ProactiveSupport",
+        "LC_UUID": "620cab1d-5b4c-3449-af3b-5d18989b8d76"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/PoirotUDFs.framework/Versions/A/PoirotUDFs",
+        "LC_UUID": "b0aa646f-edc3-3b2e-b85e-56c9bcfb77d2"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/MobileAsset.framework/Versions/A/MobileAsset",
+        "LC_UUID": "242d2797-aa04-34df-9308-70c298e0778a"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/MobileKeyBag.framework/Versions/A/MobileKeyBag",
+        "LC_UUID": "3e21d7e4-5c92-3781-940a-f1d90d3e7501"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/InternationalTextSearch.framework/Versions/A/InternationalTextSearch",
+        "LC_UUID": "5b798abd-bb61-3d16-bb42-0167b3c55a0a"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/SoftwareUpdateCoreSupport.framework/Versions/A/SoftwareUpdateCoreSupport",
+        "LC_UUID": "ed2dbb36-9a42-3a54-958c-93f2b1d34546"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/SoftwareUpdateCoreConnect.framework/Versions/A/SoftwareUpdateCoreConnect",
+        "LC_UUID": "df7be13c-a22a-3ebb-9e5a-85deb5c3e193"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/StreamingZip.framework/Versions/A/StreamingZip",
+        "LC_UUID": "5651dfe8-5c8c-3921-8cc7-a62f564577c9"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/RemoteServiceDiscovery.framework/Versions/A/RemoteServiceDiscovery",
+        "LC_UUID": "bcc760cb-6667-3798-8e4c-eefc5f9130cd"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/MSUDataAccessor.framework/Versions/A/MSUDataAccessor",
+        "LC_UUID": "b575ce52-8a1c-35c6-b1ec-281fbf18e16e"
+      },
+      {
+        "path": "/usr/lib/libbootpolicy.dylib",
+        "LC_UUID": "528b381c-8756-328f-be20-8b9573a7ec3a"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/UserManagement.framework/Versions/A/UserManagement",
+        "LC_UUID": "ed7940b6-bf1d-3b80-9df4-0db10f9bff52"
+      },
+      {
+        "path": "/usr/lib/libpartition2_dynamic.dylib",
+        "LC_UUID": "25aee4a8-7c62-3a7f-a279-a3bb6f14e569"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/RemoteXPC.framework/Versions/A/RemoteXPC",
+        "LC_UUID": "1c3fdaba-4dcb-3557-8126-5b437d640f24"
+      },
+      {
+        "path": "/usr/lib/libFDR.dylib",
+        "LC_UUID": "921820a7-bfa7-3d97-a82d-4276c08554c0"
+      },
+      {
+        "path": "/usr/lib/libamsupport.dylib",
+        "LC_UUID": "53c7da2c-3acc-36fe-863a-2fc6d5902000"
+      },
+      {
+        "path": "/usr/lib/libReverseProxyDevice.dylib",
+        "LC_UUID": "9227b01d-28ca-380b-b95a-8c1b10aeac73"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AppleDeviceQuerySupport.framework/Versions/A/AppleDeviceQuerySupport",
+        "LC_UUID": "5e705ad8-327f-3fe0-9a83-173570ce79ac"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AggregateDictionary.framework/Versions/A/AggregateDictionary",
+        "LC_UUID": "cdcfa5a2-d392-384c-a334-2d3873f61cf8"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/PoirotSQLite.framework/Versions/A/PoirotSQLite",
+        "LC_UUID": "c14fee63-4dfb-3c71-bb15-892f2bfeef7b"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/CascadeSets",
+        "LC_UUID": "a0246cba-8aee-3a2a-9932-804ee71d5290"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AppSupport.framework/Versions/A/AppSupport",
+        "LC_UUID": "10780e13-654e-39c1-879a-b994f5b2990f"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/CorePhoneNumbers.framework/Versions/A/CorePhoneNumbers",
+        "LC_UUID": "696a225a-f3bc-383e-a1db-f8b793b1aa9a"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AppleJPEG.framework/Versions/A/AppleJPEG",
+        "LC_UUID": "453d6ae3-2dba-3bd6-9cd7-82b023c2556e"
+      },
+      {
+        "path": "/usr/lib/libexpat.1.dylib",
+        "LC_UUID": "1a30e0de-a426-3209-a3b4-2675027f2cf9"
+      },
+      {
+        "path": "/System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libPng.dylib",
+        "LC_UUID": "2d9734e3-0991-3823-875a-a7a1abdc63b4"
+      },
+      {
+        "path": "/System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libTIFF.dylib",
+        "LC_UUID": "2ff49954-b5f5-3cd4-a4c7-39948eb833a7"
+      },
+      {
+        "path": "/System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libGIF.dylib",
+        "LC_UUID": "6830cd73-c87e-3b59-ad95-fee4ecc0b759"
+      },
+      {
+        "path": "/System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJP2.dylib",
+        "LC_UUID": "8c641091-4df4-3be2-bce5-e38f88b81fc7"
+      },
+      {
+        "path": "/usr/lib/libate.dylib",
+        "LC_UUID": "693a742f-b963-3654-b3e7-f7baa5b9582f"
+      },
+      {
+        "path": "/System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJPEG.dylib",
+        "LC_UUID": "d27a6e08-328d-3560-a211-a182b505dab8"
+      },
+      {
+        "path": "/System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libRadiance.dylib",
+        "LC_UUID": "447c6d93-da95-3a0a-975b-f9be9095cc28"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftRegexBuilder.dylib",
+        "LC_UUID": "c15cf9e4-1d44-3567-a47e-07340f9f95a7"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libllvm-flatbuffers.dylib",
+        "LC_UUID": "613beb0e-cb65-30bb-af95-50f06c817d39"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/FramePacing.framework/Versions/A/FramePacing",
+        "LC_UUID": "7e7531cc-3812-331e-bc31-4fd430ac45da"
+      },
+      {
+        "path": "/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreFSCache.dylib",
+        "LC_UUID": "dff19406-d7f3-3d45-937a-042fa0aa5ba8"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libGPUCompilerUtils.dylib",
+        "LC_UUID": "fffe6ebe-fb56-3144-9f59-e6ecca97d0c2"
+      },
+      {
+        "path": "/System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers",
+        "LC_UUID": "7eec2f07-8f37-3eab-94c9-9625f7af5532"
+      },
+      {
+        "path": "/System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/ExtensionFoundation",
+        "LC_UUID": "231850d6-9680-3aed-890a-484d2bbefc28"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AppServerSupport.framework/Versions/A/AppServerSupport",
+        "LC_UUID": "0ea6af48-f033-31db-ae1b-4729f37cf2e5"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/OSEligibility.framework/Versions/A/OSEligibility",
+        "LC_UUID": "b05ab25f-83c0-3574-b5f3-a4e373624e77"
+      },
+      {
+        "path": "/System/Library/Frameworks/LightweightCodeRequirements.framework/Versions/A/LightweightCodeRequirements",
+        "LC_UUID": "c90102a4-551f-3efc-9f72-2ce1d702e358"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/PlugInKit.framework/Versions/A/PlugInKit",
+        "LC_UUID": "af2a6019-5213-368b-a1e3-03269b5e8993"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AssertionServices.framework/Versions/A/AssertionServices",
+        "LC_UUID": "c57e2645-3386-395f-88d1-82c3944647dd"
+      },
+      {
+        "path": "/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL",
+        "LC_UUID": "1dd82d16-39f7-3822-998c-f8de41f9bd6a"
+      },
+      {
+        "path": "/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLU.dylib",
+        "LC_UUID": "4b9b9dfd-36b5-3e59-a0f7-9711b7ff0961"
+      },
+      {
+        "path": "/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGFXShared.dylib",
+        "LC_UUID": "b475fa8d-63ef-369e-adac-37eea94cf2be"
+      },
+      {
+        "path": "/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib",
+        "LC_UUID": "dc2fa229-1380-385e-aecd-c2881ad085a5"
+      },
+      {
+        "path": "/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLImage.dylib",
+        "LC_UUID": "3d0c3f87-6ecc-390d-b26b-5bb17f8ee6c0"
+      },
+      {
+        "path": "/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCVMSPluginSupport.dylib",
+        "LC_UUID": "a84e529f-47de-35ee-8222-64a7ee00a1f3"
+      },
+      {
+        "path": "/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreVMClient.dylib",
+        "LC_UUID": "c262adf6-0e9a-3d9d-b18d-8525cb90b0dc"
+      },
+      {
+        "path": "/System/Library/Frameworks/OSLog.framework/Versions/A/OSLog",
+        "LC_UUID": "21ab9089-83d7-3bac-8191-b2694336154a"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage",
+        "LC_UUID": "374bb926-bf7c-3439-843c-d6e5f0d518f6"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/ASEProcessing.framework/Versions/A/ASEProcessing",
+        "LC_UUID": "6a028f2d-5b7e-324e-be22-b589f34b1925"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/PhotosensitivityProcessing.framework/Versions/A/PhotosensitivityProcessing",
+        "LC_UUID": "5378d4f0-1832-3522-8fe3-25d775df12ba"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/TimeSync.framework/Versions/A/TimeSync",
+        "LC_UUID": "04424ce0-d831-3898-81a1-1e7e4ff2fe92"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AppleMSG.framework/Versions/A/AppleMSG",
+        "LC_UUID": "41bf3334-137d-3619-b482-1fb98c162fda"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/SILManager.framework/Versions/A/SILManager",
+        "LC_UUID": "42d7a7c9-bb41-3a05-bd71-72d9809d1002"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/GraphVisualizer.framework/Versions/A/GraphVisualizer",
+        "LC_UUID": "3ed4c650-0272-38d7-9eac-befe69696e71"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/FontServices.framework/Versions/A/FontServices",
+        "LC_UUID": "1095a112-9900-3801-ae96-12ddb7cbe5ec"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/OTSVG.framework/Versions/A/OTSVG",
+        "LC_UUID": "4e0c0bf7-ea1c-3cba-b7b1-7e0ac107a174"
+      },
+      {
+        "path": "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Resources/libFontRegistry.dylib",
+        "LC_UUID": "6744349a-6836-3ed2-a2a2-9bcd309d768f"
+      },
+      {
+        "path": "/usr/lib/libhvf.dylib",
+        "LC_UUID": "eb152559-8134-3c36-ab2f-446a5a909bd1"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/ParsingInternal.framework/Versions/A/ParsingInternal",
+        "LC_UUID": "408a4bef-67e6-3328-8017-54f85c8b6c74"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/FontServices.framework/libXTFontStaticRegistryData.dylib",
+        "LC_UUID": "5eb06df3-ea80-3b1a-9ee4-87170c7d2ec9"
+      },
+      {
+        "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSCore.framework/Versions/A/MPSCore",
+        "LC_UUID": "95e809a5-cd68-36b9-8c22-5b11055368d4"
+      },
+      {
+        "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSImage.framework/Versions/A/MPSImage",
+        "LC_UUID": "d09927cc-5c30-3542-ac58-dac8507b7e10"
+      },
+      {
+        "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNeuralNetwork.framework/Versions/A/MPSNeuralNetwork",
+        "LC_UUID": "532f2ffa-8383-3586-973a-910ff82f7f40"
+      },
+      {
+        "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSMatrix.framework/Versions/A/MPSMatrix",
+        "LC_UUID": "d0c6726a-1af1-3c81-9050-c3ed0e7ebc5e"
+      },
+      {
+        "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSRayIntersector.framework/Versions/A/MPSRayIntersector",
+        "LC_UUID": "c91f6d93-6f2c-37fd-9cdf-90063befcc3c"
+      },
+      {
+        "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNDArray.framework/Versions/A/MPSNDArray",
+        "LC_UUID": "556369d5-2b69-3cd5-8383-54a36a42ed24"
+      },
+      {
+        "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSFunctions.framework/Versions/A/MPSFunctions",
+        "LC_UUID": "18d723c8-6584-3f46-ad20-843c1fd0ccb9"
+      },
+      {
+        "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSBenchmarkLoop.framework/Versions/A/MPSBenchmarkLoop",
+        "LC_UUID": "00087510-13f7-342f-b967-49761b4306c8"
+      },
+      {
+        "path": "/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSHost.framework/Versions/A/MPSHost",
+        "LC_UUID": "eeb725e7-28bb-3f1a-a100-203078bb7b88"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/MetalTools.framework/Versions/A/MetalTools",
+        "LC_UUID": "8317ebc9-11a1-3c21-b224-ff97b6275a67"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/MTL3On4.framework/Versions/A/MTL3On4",
+        "LC_UUID": "5738514a-41de-3aeb-a3fe-767d60c8b457"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/IOAccelMemoryInfo.framework/Versions/A/IOAccelMemoryInfo",
+        "LC_UUID": "3e60aa32-713b-3346-b95d-e97e10193f0f"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/kperf.framework/Versions/A/kperf",
+        "LC_UUID": "d72f399e-388f-3c1e-8270-7208346c0088"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/GPURawCounter.framework/Versions/A/GPURawCounter",
+        "LC_UUID": "2383c07b-9f0e-3cac-9c5a-5272664b255c"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/IOKitten.framework/Versions/A/IOKitten",
+        "LC_UUID": "6b3da7ed-00ef-31bb-894e-48b53f7c4593"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/Tightbeam.framework/Versions/A/Tightbeam",
+        "LC_UUID": "1b7da405-96f3-3efa-9653-3de645e0e097"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftCompression.dylib",
+        "LC_UUID": "a3677b2c-332e-3e7e-acff-f6dd4e6613f8"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AFKUser.framework/Versions/A/AFKUser",
+        "LC_UUID": "43a2f367-7736-3ae3-aa92-118d27d4dacf"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/GraphicsServices.framework/Versions/A/GraphicsServices",
+        "LC_UUID": "b54ac2cc-7fbd-3302-91ea-6048a79cba5b"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/GPUWrangler.framework/Versions/A/GPUWrangler",
+        "LC_UUID": "dd1a8136-0b38-32c0-a23d-794b162af26a"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/IOPresentment.framework/Versions/A/IOPresentment",
+        "LC_UUID": "e2f60270-a88b-34b2-a6ab-6be37b001b75"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/DSExternalDisplay.framework/Versions/A/DSExternalDisplay",
+        "LC_UUID": "a566e2b1-a7cc-3ae3-96a4-4e2994f8c1d0"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/VideoToolboxParavirtualizationSupport.framework/Versions/A/VideoToolboxParavirtualizationSupport",
+        "LC_UUID": "310a3a22-a78c-3557-8cce-a975490c1d02"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AppleVA.framework/Versions/A/AppleVA",
+        "LC_UUID": "77418c1a-1cb1-3c54-a10d-b2b87798aca7"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/CMCaptureCore.framework/Versions/A/CMCaptureCore",
+        "LC_UUID": "e5b093a6-e1af-3abd-8a1d-e1dca943156c"
+      },
+      {
+        "path": "/usr/lib/libspindump.dylib",
+        "LC_UUID": "b59289a5-b57f-3d61-8c87-7d74456047a9"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio",
+        "LC_UUID": "3ab8f076-7437-38aa-9f5b-b083cf020ada"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/PowerLog.framework/Versions/A/PowerLog",
+        "LC_UUID": "5ae600a4-1463-3080-a50c-33517aa61b91"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/perfdata.framework/Versions/A/perfdata",
+        "LC_UUID": "5f510e06-26be-33d3-8072-b516312a9fe4"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AudioToolboxCore.framework/Versions/A/AudioToolboxCore",
+        "LC_UUID": "49229a03-c7b7-38de-99d1-c8a923169fab"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/caulk.framework/Versions/A/caulk",
+        "LC_UUID": "c7ba2b3e-b175-30e9-abf6-4d568d9daa51"
+      },
+      {
+        "path": "/usr/lib/libAudioStatistics.dylib",
+        "LC_UUID": "e5f218a4-4ec6-3334-9ee3-f63e737ab26c"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/SystemPolicy.framework/Versions/A/SystemPolicy",
+        "LC_UUID": "df086382-d2c6-3905-b921-2196a77e9180"
+      },
+      {
+        "path": "/usr/lib/swift/libswiftCoreMIDI.dylib",
+        "LC_UUID": "bb0b90a6-1aaf-3a9c-998c-d4822f79b050"
+      },
+      {
+        "path": "/System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI",
+        "LC_UUID": "da3e2cf1-d70c-3055-bf59-0f604da694a9"
+      },
+      {
+        "path": "/usr/lib/libperfcheck.dylib",
+        "LC_UUID": "be4bd34c-951a-3cb4-a9e8-c46e38e62e02"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AudioAnalytics.framework/Versions/A/AudioAnalytics",
+        "LC_UUID": "b01007f1-b7af-3fff-bde2-8df9913ccc84"
+      },
+      {
+        "path": "/usr/lib/libmis.dylib",
+        "LC_UUID": "4a873ae2-bd1a-38d5-b98e-aaf4039d4133"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/HIDDisplay.framework/Versions/A/HIDDisplay",
+        "LC_UUID": "3494ab7c-6c5a-3b1a-aa34-e93d7ef29852"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/HID.framework/Versions/A/HID",
+        "LC_UUID": "edb0e5d5-3547-3681-8291-dc8129ef0e41"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/LinguisticData.framework/Versions/A/LinguisticData",
+        "LC_UUID": "35cc48a6-0e31-368d-944c-2248c8b34cb7"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/Lexicon.framework/Versions/A/Lexicon",
+        "LC_UUID": "15a671c9-c620-33e0-9813-d5746ec5ecef"
+      },
+      {
+        "path": "/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory",
+        "LC_UUID": "ed898655-1f26-371a-b87a-e00b455da537"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/MediaKit.framework/Versions/A/MediaKit",
+        "LC_UUID": "b378dae0-a2af-3f1c-8ab3-e1eab5b26e7a"
+      },
+      {
+        "path": "/System/Library/Frameworks/DiscRecording.framework/Versions/A/DiscRecording",
+        "LC_UUID": "b1b79268-6dc3-3611-9323-c0a14fdf44b3"
+      },
+      {
+        "path": "/System/Library/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation",
+        "LC_UUID": "b4c1fcb9-3a20-316c-a7bb-160a0c9099af"
+      },
+      {
+        "path": "/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox",
+        "LC_UUID": "c5fddd2a-a45c-39e0-af9c-64755a6bd394"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AudioSession.framework/Versions/A/AudioSession",
+        "LC_UUID": "51ebb45a-c823-3bca-8a5b-5321ea1d636a"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/MediaExperience.framework/Versions/A/MediaExperience",
+        "LC_UUID": "dff7f55d-6ef0-39c4-886c-2a7dd31a81f5"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AudioSession.framework/libSessionUtility.dylib",
+        "LC_UUID": "2d305f72-8e2a-3b72-8617-4278a3d605a4"
+      },
+      {
+        "path": "/System/Library/Frameworks/OpenDirectory.framework/Versions/A/Frameworks/CFOpenDirectory.framework/Versions/A/CFOpenDirectory",
+        "LC_UUID": "537d9d7d-9092-3692-be4d-447afb0465f7"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/MIL.framework/Versions/A/MIL",
+        "LC_UUID": "c53aa54f-53df-30a7-a411-1d4eb634ea5d"
+      },
+      {
+        "path": "/System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos",
+        "LC_UUID": "b9e15097-7f2a-33aa-b86a-8942eb8f69bd"
+      },
+      {
+        "path": "/System/Library/Frameworks/GSS.framework/Versions/A/GSS",
+        "LC_UUID": "e935474f-dcea-30ff-92c2-c3722f95e8ed"
+      },
+      {
+        "path": "/usr/lib/libresolv.9.dylib",
+        "LC_UUID": "7d890d7a-3c34-3e74-bbb6-83fa14a6be0a"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/Heimdal.framework/Versions/A/Heimdal",
+        "LC_UUID": "61dddef4-d205-362e-b7c2-63dc75f3aff5"
+      },
+      {
+        "path": "/System/Library/Frameworks/Kerberos.framework/Versions/A/Libraries/libHeimdalProxy.dylib",
+        "LC_UUID": "6341e9af-9cd5-3a7a-acd4-829ee3e79a6d"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A/CommonAuth",
+        "LC_UUID": "08f95713-d604-382b-b59f-0bd5d92e72e6"
+      },
+      {
+        "path": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvDSP.dylib",
+        "LC_UUID": "0826f134-170a-3e0b-a99f-b2cf01a56680"
+      },
+      {
+        "path": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib",
+        "LC_UUID": "8a02e4db-01ca-32d3-9384-dc2af9fae7c0"
+      },
+      {
+        "path": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLinearAlgebra.dylib",
+        "LC_UUID": "34c0511a-9a4d-3302-9e1d-0dd4abd6e9d1"
+      },
+      {
+        "path": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparseBLAS.dylib",
+        "LC_UUID": "c182284a-6122-3e5d-b910-5aab4c981b00"
+      },
+      {
+        "path": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libQuadrature.dylib",
+        "LC_UUID": "6ba9713a-aebb-3aff-84f9-7e1f25ba9563"
+      },
+      {
+        "path": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBNNS.dylib",
+        "LC_UUID": "21ace428-0efb-3080-afe4-a86ef66d84c6"
+      },
+      {
+        "path": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparse.dylib",
+        "LC_UUID": "5375a133-2487-3429-b891-9917a51a23b9"
+      },
+      {
+        "path": "/usr/lib/libapp_launch_measurement.dylib",
+        "LC_UUID": "7815b21d-226c-3e90-83ae-77e0623b1737"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/InstalledContentLibrary.framework/Versions/A/InstalledContentLibrary",
+        "LC_UUID": "271e80b3-4e8c-3652-9b73-ef9cbef8d7f7"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/CoreServicesStore.framework/Versions/A/CoreServicesStore",
+        "LC_UUID": "aac9e652-2f49-3855-bd1b-5973cca58c5d"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/AppleMobileFileIntegrity.framework/Versions/A/AppleMobileFileIntegrity",
+        "LC_UUID": "76da48c4-9f86-3d4b-bae4-82b436938abd"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/MobileSystemServices.framework/Versions/A/MobileSystemServices",
+        "LC_UUID": "a415af41-e605-36ea-ad1b-01200b7e1fce"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/ConfigProfileHelper.framework/Versions/A/ConfigProfileHelper",
+        "LC_UUID": "edea7ad5-09e2-3ff0-8daa-6603fa706017"
+      },
+      {
+        "path": "/usr/lib/libxslt.1.dylib",
+        "LC_UUID": "993e7f4a-90f1-35c1-bd90-84203244d58a"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/BackgroundTaskManagement",
+        "LC_UUID": "1a1a491b-b068-3842-b7e6-2df944b668fa"
+      },
+      {
+        "path": "/usr/lib/libcurl.4.dylib",
+        "LC_UUID": "c067b2c6-dd0e-3bea-bcc0-f048b2a17545"
+      },
+      {
+        "path": "/usr/lib/libcrypto.46.dylib",
+        "LC_UUID": "e2d5a8b9-c4e6-38a5-91f5-450d4a4152fd"
+      },
+      {
+        "path": "/usr/lib/libssl.48.dylib",
+        "LC_UUID": "563a2af9-97e5-3d1e-80b8-954b9dc97e59"
+      },
+      {
+        "path": "/System/Library/Frameworks/LDAP.framework/Versions/A/LDAP",
+        "LC_UUID": "df9ef86f-9e46-3dc5-8c25-31697c7ac19e"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/TrustEvaluationAgent.framework/Versions/A/TrustEvaluationAgent",
+        "LC_UUID": "8cb2434f-ffbe-3d9f-abb0-24fa33527ab6"
+      },
+      {
+        "path": "/usr/lib/libsasl2.2.dylib",
+        "LC_UUID": "ed27922c-c85d-3fe9-b7b6-41b5b7b4084e"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/NetAuth.framework/Versions/A/NetAuth",
+        "LC_UUID": "6c13e8af-2d7f-33ff-9bcb-d23227f8add8"
+      },
+      {
+        "path": "/System/Library/PrivateFrameworks/login.framework/Versions/A/Frameworks/loginsupport.framework/Versions/A/loginsupport",
+        "LC_UUID": "ad64998c-2323-3410-ad8e-e2871b210ca4"
+      },
+      {
+        "path": "/usr/lib/libsharedcache.dylib",
+        "LC_UUID": "bbf95357-bebf-3d89-8900-2bbb14a667c5"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend1.dylib",
+        "LC_UUID": "b40d9b2a-e1ee-37ed-8004-711a1f263de1"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend2.dylib",
+        "LC_UUID": "bd27a84b-c9ae-3282-bbea-3b6119837b5a"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend3.dylib",
+        "LC_UUID": "c0860d68-ddfc-3bd7-8b06-db0645cbbed4"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend4.dylib",
+        "LC_UUID": "a6153bf5-622b-3b01-81b6-f64a365ef613"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend5.dylib",
+        "LC_UUID": "3913a71c-b29a-3aea-820b-bec40ac1861a"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend6.dylib",
+        "LC_UUID": "9bc523a3-e167-3f6c-8cae-0f3eba671791"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend7.dylib",
+        "LC_UUID": "248b7bce-5b4c-34c7-a340-43d5228628c5"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend8.dylib",
+        "LC_UUID": "3e041bad-a8e8-3069-b741-78cd1a45b176"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend9.dylib",
+        "LC_UUID": "34a67969-21a0-39d6-bb81-8fda5a2409db"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend10.dylib",
+        "LC_UUID": "678186c0-8ead-3b35-8cbb-00285b41e4a0"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend11.dylib",
+        "LC_UUID": "e05cb08c-e956-36fa-8967-ae8e346a8d2c"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend12.dylib",
+        "LC_UUID": "10ab03aa-ff1f-3fdc-9dfb-bfc40042c501"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend13.dylib",
+        "LC_UUID": "abf53427-fa6f-3d0d-8f9d-7ad795ca5c92"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend14.dylib",
+        "LC_UUID": "9a844c46-a6da-34d4-8ebf-2ad775c30684"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend15.dylib",
+        "LC_UUID": "7c995666-2b2d-3284-aa0a-ebf7c922838e"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend16.dylib",
+        "LC_UUID": "b6c0e14b-53ae-3e22-9ed5-1729c49f46f2"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend17.dylib",
+        "LC_UUID": "07b4cf85-251b-301b-832b-20b315a59e19"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend18.dylib",
+        "LC_UUID": "43e575b7-04db-3999-a633-1a3b638ba6e3"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend19.dylib",
+        "LC_UUID": "736f4d85-76f7-3b28-8d87-c07e8f7a0ef4"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend20.dylib",
+        "LC_UUID": "74e67c8b-6bca-3184-a18e-a97f370052c6"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend21.dylib",
+        "LC_UUID": "cc0d732f-98e7-3888-9e15-70984da2fb04"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend22.dylib",
+        "LC_UUID": "85a60286-5de3-32ba-b18c-2a498b065c88"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend23.dylib",
+        "LC_UUID": "5452a0d2-6b19-39be-addd-80b7bcde3a98"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend24.dylib",
+        "LC_UUID": "94bbf2d6-722b-350d-8557-4d25a8e8d53a"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend25.dylib",
+        "LC_UUID": "35481387-5a8e-3ae4-86a6-94ceb3cc8726"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend26.dylib",
+        "LC_UUID": "9e0c8664-e7f4-39d1-aafc-bd92b255e4e8"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend27.dylib",
+        "LC_UUID": "fd424935-55a9-3650-955a-eed3441a1d19"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend28.dylib",
+        "LC_UUID": "09ba7b97-7df7-3c7f-932a-b6847662fc49"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend29.dylib",
+        "LC_UUID": "36d5ba3f-2139-30b0-8558-556764be9813"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend30.dylib",
+        "LC_UUID": "9f05564a-9d12-372c-98fc-e9f0e6be4f04"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend31.dylib",
+        "LC_UUID": "0985e20f-78c3-3466-a2b2-dbb95f7104a3"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend32.dylib",
+        "LC_UUID": "0d309d58-d576-3e5d-ad4b-6d55ab491702"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend33.dylib",
+        "LC_UUID": "346e0484-48fa-369b-8a64-93b5f5341cfe"
+      },
+      {
+        "path": "/usr/lib/objc/libobjcMsgSend34.dylib",
+        "LC_UUID": "6a31f809-bcbe-3e01-a367-e91fdacce324"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_ctypes.cpython-314-darwin.so",
+        "LC_UUID": "9ac06344-a546-3aa5-9208-655a0d13c0b5"
+      },
+      {
+        "path": "/usr/lib/libffi.dylib",
+        "LC_UUID": "cb95fab9-d085-3080-9fab-ad37f49eb01d"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_struct.cpython-314-darwin.so",
+        "LC_UUID": "0b08fefc-34b4-34f1-9c21-a68607ff54b9"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_md5.cpython-314-darwin.so",
+        "LC_UUID": "cd1f9788-c161-3131-b6a3-cfa565da369a"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_sha1.cpython-314-darwin.so",
+        "LC_UUID": "23726cc2-bcbb-3009-88d3-a3b9dc3face3"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_sha2.cpython-314-darwin.so",
+        "LC_UUID": "972f55fc-b5a4-397f-a77a-ffba15202f44"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_blake2.cpython-314-darwin.so",
+        "LC_UUID": "b41baa14-4274-3bd1-9469-2257b8a68001"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_sha3.cpython-314-darwin.so",
+        "LC_UUID": "cc8e34a7-5271-3568-8837-4b3969344318"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_json.cpython-314-darwin.so",
+        "LC_UUID": "060d0c74-1fb4-36ac-a9f1-9522558d88ad"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/grp.cpython-314-darwin.so",
+        "LC_UUID": "395f1b31-6b3a-31b0-8ea2-1768aee76ffa"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/fcntl.cpython-314-darwin.so",
+        "LC_UUID": "d02cf1d5-9148-3892-b48a-a94d1cff325e"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_socket.cpython-314-darwin.so",
+        "LC_UUID": "b06ecf73-0512-3e60-8de1-e1615b1b9caa"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_posixsubprocess.cpython-314-darwin.so",
+        "LC_UUID": "98cb3a59-77af-3ec6-bf0d-39667f9cdd38"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/select.cpython-314-darwin.so",
+        "LC_UUID": "13fe0f05-bb7a-3a16-a06f-8991d1a2e9d3"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/math.cpython-314-darwin.so",
+        "LC_UUID": "cef5e6bc-1225-3e6f-8dab-b81fe052a3b2"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_uuid.cpython-314-darwin.so",
+        "LC_UUID": "1cad5d0d-54da-3d58-88bd-0358d3b0e28c"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/unicodedata.cpython-314-darwin.so",
+        "LC_UUID": "01fb1e2a-b1f7-30cb-a663-52fd88ebeb86"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_sqlite3.cpython-314-darwin.so",
+        "LC_UUID": "2519cff3-66b7-38d4-ba61-040a87481ac5"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/zlib.cpython-314-darwin.so",
+        "LC_UUID": "86feb0fd-5f24-3c79-997e-b2fcf3f7b3e3"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_bz2.cpython-314-darwin.so",
+        "LC_UUID": "a02ff1f4-9670-3dfa-b7b4-3367565a4706"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_bisect.cpython-314-darwin.so",
+        "LC_UUID": "76ac0c9a-414f-3802-a77f-492b7f7b4b9f"
+      },
+      {
+        "path": "<owned-runtime>/lib/python3.14/lib-dynload/_random.cpython-314-darwin.so",
+        "LC_UUID": "6fc7bb42-8e26-328b-9ee4-7a9b7c246a49"
+      }
+    ],
+    "loaded_image_count": 411,
+    "loaded_identity_scope": "Names and LC_UUID observed in this process only; no code-signature or loaded-memory digest authentication",
+    "backports": [
+      {
+        "issues": [
+          "WAL-reset"
+        ],
+        "upstream_fix": "3.51.3; documented earlier branch backports",
+        "C06_scope": "DELETE/FULL enforced in owned flows; no universal hostile host exclusion",
+        "vendor_patch_correspondence": "UNKNOWN"
+      },
+      {
+        "issues": [
+          "CVE-2026-119371",
+          "CVE-2026-119376",
+          "CVE-2026-119591"
+        ],
+        "C06_scope": "Fixed SQL with recursive query; separately admitted owned backup DB opened before complete semantic validation remains a native input boundary",
+        "vendor_patch_correspondence": "UNKNOWN"
+      },
+      {
+        "issues": [
+          "CVE-2026-119372",
+          "CVE-2026-119373",
+          "CVE-2026-119374",
+          "CVE-2026-11822",
+          "CVE-2026-11824"
+        ],
+        "C06_scope": "FTS compile features present, no intended C06 FTS schema/query",
+        "vendor_patch_correspondence": "UNKNOWN"
+      },
+      {
+        "issues": [
+          "CVE-2026-119377"
+        ],
+        "C06_scope": "Existing authorizer and fixed joins; no blanket authorizer proof",
+        "vendor_patch_correspondence": "UNKNOWN"
+      },
+      {
+        "issues": [
+          "CVE-2026-119378",
+          "CVE-2026-119379"
+        ],
+        "C06_scope": "RTree/session compiled; no C06 API usage",
+        "vendor_patch_correspondence": "UNKNOWN"
+      },
+      {
+        "issues": [
+          "CVE-2026-119375"
+        ],
+        "C06_scope": "No owned WAL use; untrusted DB/native parser boundary remains",
+        "vendor_patch_correspondence": "UNKNOWN"
+      }
+    ],
+    "backport_source": "https://www.sqlite.org/cves.html",
+    "source_correspondence": "Apple source ID differs from upstream3.54.0 release identity, no exact source/patch correspondence established; no tampering or patch absence inferred",
+    "rights": "Upstream core public domain; Apple CODEC/SEE options require exact vendor/license evidence. No Apple image redistribution clearance.",
+    "repeatability": "Retained artifact hashes/build lineage PASS; OS provider changes and bit-identical rebuilding not qualified"
+  },
+  "tests": {
+    "existing_runtime_boundary": [
+      {
+        "scope": "parent",
+        "blocked": [
+          "owned_same_uid_outside_read",
+          "ancestor_listing",
+          "runtime_write",
+          "source_write",
+          "outside_write",
+          "network"
+        ]
+      },
+      {
+        "scope": "child",
+        "blocked": [
+          "owned_same_uid_outside_read",
+          "ancestor_listing",
+          "runtime_write",
+          "source_write",
+          "outside_write",
+          "network"
+        ]
+      }
+    ],
+    "existing_runtime_boundary_status": "PASS 12 existing-runtime parent/child negatives",
+    "binding_C_API": "PASS",
+    "default_VFS": "PASS observed unix",
+    "compile_options_pin": "PASS",
+    "loaded_provider_origin": "PASS observed names/UUID only, not authentication",
+    "artifact_integrity": {
+      "observed_utc": "2026-12-14T00:23:57.468035+00:00",
+      "status": "PASS bounded integrity",
+      "wheel_sha256": "4ca94f9b4b2b636ddb22c7e5fa1476ed32e27b31272e2ff9daa1774287e0b531",
+      "wheel_size_bytes": 69679,
+      "current_source_payloads_equal": 26,
+      "RECORD_digests_verified": 30,
+      "CPython_LICENSE_sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
+      "source_recipe_observation": {
+        "PCbuild/python.props": [
+          {
+            "line": 78,
+            "text": "<sqlite3Dir Condition=\"$(sqlite3Dir) == ''\">$(ExternalsDir)sqlite-3.50.4.0\\</sqlite3Dir>"
+          }
+        ],
+        "Mac/BuildScript/build-installer.py": [
+          {
+            "line": 362,
+            "text": "name=\"SQLite 3.50.4\","
+          }
+        ]
+      },
+      "scope": "Retained artifact inspection only, no extraction/install/rebuild/product execution"
+    },
+    "product_regression": "NOT_RERUN: FS-P01 changed no product/owned-runtime/native inputs; observed provider identities match but provider byte authentication remains PARTIAL. Accepted historical ETAP02 131PASS+3genuineWindowsN/A/134cases retained.",
+    "native_stress_suite": "NOT_RERUN; existing helper native_provider identity function only",
+    "forced_termination": "BLOCKED prior host denial; not retried",
+    "post_probe_runtime_integrity": "PASS8426file/link hashes and exact set; pinned source unchanged",
+    "probe_sha256": "4c4e695b5030362e93b105299107f67691fbed0bf4e706658e3f19d8d52ec985",
+    "retained_policy_sha256": "6a8d2e04c309c0d0e3d0361a45b69625563f8bc1723e0858c52bbb9d39fa098b",
+    "existing_native_helper_sha256": "37a22208b992d820fc1669d14a84c446cde4823e3b4b7c879b9e055f542a17c7"
+  },
+  "runtime_candidates": {
+    "tag": "20261211",
+    "published": "2026-12-11T16:06:23Z",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/tag/20261211",
+    "assets": [
+      {
+        "name": "cpython-3.14.11+20261211-aarch64-apple-darwin-install_only_stripped.tar.gz",
+        "size": 24114347,
+        "digest": "sha256:fc033ff8bcac2d58601590d86883d681631f3482132c143672e7fc3179954c47",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-aarch64-apple-darwin-install_only_stripped.tar.gz"
+      },
+      {
+        "name": "cpython-3.14.11+20261211-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "size": 23769276,
+        "digest": "sha256:5247f95c0eb3fa100b7b74257a224e4a82678c3454f006128c52ddff3ac22b50",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
+      },
+      {
+        "name": "cpython-3.14.11+20261211-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+        "size": 32761523,
+        "digest": "sha256:aaa35bdf0d0e1319bebdeb87b480c990ad47aecf3d76ac20bcfcb4f482907aaa",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+      }
+    ],
+    "status": "AVAILABILITY_ONLY_NOT_DOWNLOADED_NOT_ADMITTED",
+    "project_build_system_license": {
+      "id": "MPL-2.0",
+      "source_url": "https://github.com/astral-sh/python-build-standalone/blob/20261211/LICENSE",
+      "retained_license_sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "scope": "Build-project license only; generated CPython/native components have their own rights/notices; no bundle clearance."
+    }
+  },
+  "architecture_decision": "NONE; compare system-linked, pinned own SQLite, qualified ready bundle. End user must not compile Python or resolve SQLite conflicts.",
+  "capabilities": {
+    "register_unchanged": true,
+    "denominator": 87,
+    "fully_qualified": 0,
+    "summary": {
+      "Overall": {
+        "total": 87,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 78,
+            "percent": "89.66"
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": "3.45"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 78,
+            "percent": "89.66"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "3.45"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 6,
+              "percent": "6.90"
+            },
+            "BLOCKED": {
+              "count": 3,
+              "percent": "3.45"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 9,
+              "percent": "10.34"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 3,
+              "percent": "3.45"
+            },
+            "BLOCKED": {
+              "count": 6,
+              "percent": "6.90"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 87,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Foundation": {
+        "total": 9,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 6,
+              "percent": "66.67"
+            },
+            "BLOCKED": {
+              "count": 3,
+              "percent": "33.33"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 9,
+              "percent": "100.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 3,
+              "percent": "33.33"
+            },
+            "BLOCKED": {
+              "count": 6,
+              "percent": "66.67"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 9,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "MVP": {
+        "total": 8,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Alpha": {
+        "total": 32,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Beta": {
+        "total": 24,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "RC": {
+        "total": 2,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Stable": {
+        "total": 1,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Future": {
+        "total": 11,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      }
+    },
+    "canonical_register": "capability-progress.csv"
+  },
+  "storage": {
+    "budget_bytes": 209715200,
+    "free_before_bytes": 74547200000,
+    "measurement_note": "Final local package ledger accounts all new files plus staged diagnostic script and conservatively whole current public package files. Volume deltas include concurrent activity; not task-only consumption.",
+    "no_runtime_copy_or_new_environment": true,
+    "retention": "KEEP evidence hold; no TTL/deletion activated",
+    "allocated_bytes_snapshot": 536576,
+    "logical_bytes_snapshot": 471964,
+    "free_after_bytes_snapshot": 73318400000,
+    "observed_utc": "2026-12-14T00:37:40.910290+00:00",
+    "snapshot_scope": "All FS-P01 local files including initial independent-review receipt, one staged probe and conservatively whole current11public files. Final closure receipts are written afterwards and remeasured locally. Volume delta is not task-only cost."
+  },
+  "independent_review": {
+    "status": "PASS",
+    "type": "Independent separate-agent read-only AI review",
+    "scope": "11publicdocuments, retained diagnostic/helper/profile chain, raw411images/12controls projection, source metadata, rights scope,5protectedETAP02artifacts and unchanged87summary",
+    "findings": "No remaining actionable findings after recorded corrections",
+    "limitations": "Reviewer did not execute probe/product/exploit/verifier/network/native suite; no Apple byte/backport authentication, platform certification or human/owner approval",
+    "exact_fingerprints": "Retained in ignored local review and final closure receipts; no self-referential public document hash"
+  },
+  "limitations_open": 11,
+  "next_package": {
+    "id": "FS-P02",
+    "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+    "scope": "FND-L05/R02 exact existing build/runtime component rights/notices and proposed ready-runtime metadata intake; separate build-use from redistribution; no binary install/rebuild/provider/architecture change",
+    "crypto_prerequisite": "Independent ledger work does not require full R01 success. Future crypto verification still needs new admitted trust evidence."
+  },
+  "evidence_locator": "Ignored local FS-P01 evidence; portable public report has no personal paths",
+  "sources": [
+    "https://www.python.org/downloads/release/python-31411/",
+    "https://www.python.org/downloads/metadata/sigstore/",
+    "https://docs.sigstore.dev/cosign/system_config/installation/",
+    "https://cli.github.com/manual/gh_attestation_verify",
+    "https://www.sqlite.org/releaselog/3_54_0.html",
+    "https://www.sqlite.org/cves.html",
+    "https://www.sqlite.org/wal.html",
+    "https://www.sqlite.org/copyright.html",
+    "https://www.sqlite.org/see/doc/trunk/www/readme.wiki",
+    "https://www.apple.com/legal/sla/",
+    "https://github.com/astral-sh/python-build-standalone/releases/tag/20261211"
+  ],
+  "pinned_document_blobs": [
+    {
+      "repository": "astral-sh/python-build-standalone",
+      "path": "docs/technotes.rst",
+      "git_blob_sha1": "f9c60d6bd0d9cc2ead3570c91b8b95fa13ae5b18"
+    },
+    {
+      "repository": "astral-sh/python-build-standalone",
+      "path": "docs/distributions.rst",
+      "git_blob_sha1": "5d73e7417a130160ef36983d65db09450fffebda"
+    }
+  ]
+}

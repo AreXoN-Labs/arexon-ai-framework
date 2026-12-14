@@ -146,7 +146,7 @@ def candidate_pin(native,diagnostic):
     return dict(identity=identity,compile_options=options,candidate_id=matches[0]['candidate_id'] if matches else 'LOCAL_CONTROL_NOT_A_CANDIDATE',pin_match='PASS' if matches else 'NOT_APPLICABLE_DIAGNOSTIC',native_provider_pin='PASS' if matches and 'native_provider_sha256' in matches[0] else 'DISCOVERY_ONLY_NOT_YET_PINNED',profile_status='NOT_ADMITTED')
 
 
-def native_suite(work,state,probe,checks):
+def native_suite(work,state,probe,checks,blocked_forced_termination_reason=None):
     observations={}
     def checked(name,callback):
         start=time.perf_counter_ns()
@@ -186,6 +186,12 @@ def native_suite(work,state,probe,checks):
     def crash():
         signal_blocked=False
         for mode,expected in [('abrupt',b'original'*2048),('killed',b'original'*2048),('committed',b'changed'*2048)]:
+            if mode=='killed' and blocked_forced_termination_reason:
+                signal_blocked=True
+                observations[mode]={'status':'BLOCKED','termination':'NOT_RUN',
+                    'reason':blocked_forced_termination_reason,'child_started':False,
+                    'native_recovery':'NOT_RUN','scope':'Required forced-termination evidence remains missing; no retry or self-exit substitute'}
+                continue
             marker=work/(mode+'-ready')
             if mode=='killed':
                 p=subprocess.Popen([sys.executable,'-I','-S','-c',CRASH_CHILD,str(path),mode,str(marker)],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
@@ -279,7 +285,9 @@ def native_suite(work,state,probe,checks):
 
 def main():
     if not(sys.flags.isolated and sys.flags.no_site):raise SystemExit('Use -I -S')
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--wheel',type=Path,required=True);p.add_argument('--work-parent',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--diagnostic',action='store_true');args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--wheel',type=Path,required=True);p.add_argument('--work-parent',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--diagnostic',action='store_true')
+    p.add_argument('--blocked-forced-termination-reason',choices=['HOST_PERMISSION_DENIED_PREVIOUSLY'],help='Preserve a known required BLOCKED case without starting/killing its child; never counts as PASS')
+    args=p.parse_args()
     args.work_parent.mkdir(parents=True,exist_ok=True);checks=[];result={};lifecycle=load('lifecycle')
     try:
         with tempfile.TemporaryDirectory(prefix='sq-compat-',dir=args.work_parent) as name:
@@ -297,8 +305,8 @@ def main():
                 else:assert args.diagnostic,'Unexpected above-floor candidate'
                 probe=load('probe_sqlite_contracts');primitive=probe.run(work,checks)
                 primitive['checks']=list(checks)  # Freeze the six SQL-only observations.
-                observations=native_suite(work,state,probe,checks)
-                result=dict(format_version='1.0',status='PARTIAL',experiment_execution='PARTIAL' if any(c['status']!='PASS' for c in checks) else 'PASS',sqlite_candidate_qualification='BLOCKED',product_admission='NOT_GRANTED',scope='Actual installed private C06 native-helper research only; public ProjectStore flows below floor NOT_RUN',wheel_sha256=sha(wheel.read_bytes()),candidate=pin,native_provider=native,public_older_build_denial='PASS' if denied else 'N/A_DIAGNOSTIC_ABOVE_FLOOR',production_floor='UNCHANGED >=3.51.3',checks=checks,primitive_observation=primitive,observations=observations,qualification_gates={'full_product_flow':'BLOCKED_BY_UNCHANGED_FLOOR','WAL_reset_exclusion_entire_host_scope':'BLOCKED_NOT_PROVEN','native_security_backports':'UNQUALIFIED','physical_power_loss':'NOT_RUN','safe_Windows_file_backend':'BLOCKED' if os.name=='nt' else 'SEPARATE_PRODUCT_GATE','native_vendor_loader_authenticity':'PARTIAL'},helper_test_scope='C06 _connect/_configure/managed close plus owned SQL; no public SQLiteBuild/ProjectStore workaround or alternate runtime',system_libraries_modified=False,runner_image={'os':os.environ.get('ImageOS'),'version':os.environ.get('ImageVersion')})
+                observations=native_suite(work,state,probe,checks,args.blocked_forced_termination_reason)
+                result=dict(format_version='1.0',status='PARTIAL',experiment_execution='PARTIAL' if any(c['status']!='PASS' for c in checks) else 'PASS',sqlite_candidate_qualification='BLOCKED',product_admission='NOT_GRANTED',scope='Actual installed private C06 native-helper research only; public ProjectStore flows below floor NOT_RUN',wheel_sha256=sha(wheel.read_bytes()),candidate=pin,native_provider=native,public_older_build_denial='PASS' if denied else 'N/A_DIAGNOSTIC_ABOVE_FLOOR',production_floor='UNCHANGED >=3.51.3',checks=checks,primitive_observation=primitive,observations=observations,qualification_gates={'full_product_flow':('NOT_RUN_BY_NATIVE_HELPER; see separate installed product result' if sqlite3.sqlite_version_info>=(3,51,3) else 'BLOCKED_BY_UNCHANGED_FLOOR'),'WAL_reset_exclusion_entire_host_scope':'BLOCKED_NOT_PROVEN','native_security_backports':'UNQUALIFIED','physical_power_loss':'NOT_RUN','safe_Windows_file_backend':'BLOCKED' if os.name=='nt' else 'SEPARATE_PRODUCT_GATE','native_vendor_loader_authenticity':'PARTIAL'},helper_test_scope='C06 _connect/_configure/managed close plus owned SQL; no public SQLiteBuild/ProjectStore workaround or alternate runtime',system_libraries_modified=False,runner_image={'os':os.environ.get('ImageOS'),'version':os.environ.get('ImageVersion')})
             finally:
                 removed=lifecycle.uninstall(app)
                 if removed['state']!='REMOVED' or app.exists():raise ValueError('Owned application uninstall incomplete')

@@ -6,18 +6,65 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+### Added
+
+- INTENSIVE-01 adds task-bound project catalog guidance, original agent pages, bounded project memory with provenance/invalidation, deterministic trusted workflows with review/cancellation/resource controls, and future-model capability descriptors. New exact mvp-next candidate retains BP04/BP05 payload compatibility; installed and source regression evidence is recorded separately. No runtime rebuild or platform change.
+
+- DAILY-01 repository launcher for typed guidance preparation, existing Codex task handoff and bounded local session monitoring. Reuses the accepted SM-01 wheel/runtime with no rebuild or new dependency. Two actual native Codex repository tasks completed with reported input/output/cache/reasoning counters and observed model/effort settings; child cost/billing remains unknown.6 daily adapter and8 telemetry methods PASS. UCF-056 gains scoped IN_PROGRESS/PARTIAL attribution; all87IDs/11whole limitations retained.27matched trials remain separately NOT_RUN; no permission/global configuration change or publication.
+
+### Changed
+
+- Owner-accepted SM-01 S1-S8 implemented for trusted local macOS DEV/MVP: explicit qualification/payload profiles, existing C09/FILE/HybridCLIHost/SQLite metadata operator, actual candidate build/install/uninstall and bounded repository pilot.197reference methods normal/optimized PASS; installed BP01/BP02 29/29 each, BP03 22+2OS N/A, BP04 51+1OS N/A, BP05 5/5 PASS. No mandatory skips. Frozen selector, runtime,87IDs and11open limits retained. Formal BP05 PARTIAL;27matched trials NOT_RUN because current interfaces cannot establish per-arm reasoning/actual optional context treatment. Missing tokens alone is not a quality/time gate. No global permission/config change or publication.
+
 ### Fixed
+
+- BP05 opt-in scoped Skill decisions and required role guidance independent from engagement preserve mandatory/dependency closure and invalidate old decision-cache identities.180 source tests PASS normal/optimized. New sealed36-task/40-stage actual host-model cohort retains47/47Skill,6/6Agent and93/93Source groups;37/40exact stages FAIL the95%gate. Optional procedural allowances limit interpretation of six outside-allowed Skill/body occurrences; frozen scores remain unchanged. Actual27-client comparison BLOCKED/NOT_RUN, with missing BP05 wheel modules and native/configuration/usage prerequisites documented. Package PARTIAL; no runtime, shipping allowlist or native qualification change.
+
+- Source-selection acceptance now checks every required Skill, Agent and Source group separately from host-mandatory/selected closure. The independent09 cohort reaches95%exact stages but omits a required reviewer body; its owner acceptance remains FAIL. A separate counts-only process gate retains diagnostics and exits0/1/2 for PASS/FAIL/BLOCKED without rewriting frozen evidence.
+
+- FS-P03-A qualification exits: both runners and CI reject missing/required-skipped tests, unjustified N/A, inconsistent diagnostics and false PASS using explicit case/OS profiles. Retain raw failure reports and separate local/native/platform/distribution results. Synthetic process regression passes normal/optimized; fresh installed regression is BLOCKED before product start by OS sandbox application denial.
 
 - BP04 journal-switch races: hold one actual snapshot through validation/use, check DELETE under the create writer lock before DDL, pin backup/restore validation and reject owned journal-policy changes.
 - C06 raw database descriptor lifetime: stat-only live checks, complete managed connection/cursor cleanup, and guarded backup hashing/intake. Local installed47-case suite has46PASS+1Windows N/A; native/platform qualification remains PARTIAL.
 
 ### Added
 
+- BP05 product-integration candidate: explicit C09 BP05 payload profile while retaining the BP04 default, prepared hybrid-to-C08 task/context/page binding, and bounded supplied App Server counter deltas. Native tokens stay UNAVAILABLE. Selector and previous180tests retained; no new selection benchmark, built/installed product, live client or comparison result. Four execution prerequisites and a real-project macOS pilot are prepared; overall qualification remains PARTIAL.
+
+- BP05 need-based optional actor assessments, full proposed-actor Skill closure retention, scoped/revalidated bounded decision cache and explicit partial discovery index/full-detail lookup.168 source methods pass normal/optimized. New36-task/40-stage actual host-model cohort:100%requiredSkill recall,0extraAgents, but1requiredAgent/body missing. Source package PARTIAL. Known4stage failures corrected separately; real27-trial Codex/ECC/AreXoN comparison prepared, NOT_RUN. No provider SDK, runtime change or native qualification.
+
+- BP05 cooperative hybrid source prototype: complete paged metadata catalog, pinned host-model proposals, preserved host requirements, full declared dependency closure and bounded context refinement/uncertainty stop.150 source tests pass normal/optimized. New independent36-task/40-stage actual current-session comparison: rules11/40 with23missingSkill groups; AI/hybrid36/40 with100%requiredSkill recall. Three extra agent bodies keep95%exact-stage target FAIL. Hybrid adds0dependencies on this already closed cohort; no provider SDK, native launch or quality superiority claim. Original rule selector retained.
+
+- BP05 clause-local intent/domain coverage, explicit mandatory selections, specialist agent coverage, bounded uncertainty and selector-bound cache invalidation. The known18-task regression reaches24/24 exact stages under the common stricter oracle. Two independent unseen cohorts remain FAIL; the final36-task/40-stage evaluation reaches16/40 with12 missing required skill groups despite93.59% median client-packet reduction.132 source tests pass normal/optimized; no native, token-saving or general selection-quality qualification is claimed.
+
+- BP05 task-guided source selection: inert public-guidance metadata intake, deterministic staged recommendations, multiple declared agents, mandatory dependency/body closure and version-bound advisory scope. Quality monitoring and an18-task/24-stage pinned ECC/Superpowers corpus benchmark report false choices, omissions and excess sources separately from integrity and cache performance. Selection quality remains PARTIAL; native integration unchanged.
+
+- BP05 selective-context scalability: exact descriptor aliases coalesce without weakening mandatory rules; distinct equal-content sources retain provenance/manifests. Source-pool refresh invalidates cache, shared monitoring counts selection/cache/errors, and existing source CLI gains skill validation, agent planning and bound metadata pagination. Deterministic10–500-skill benchmarks use required/dependency and complete typed-reference/transcript oracles.
+
+- BP05 source MVP: existing C08 dispatch now connects supplied task/context views, declared requirement matching, selective dependency selection, typed page pins and inert client packet preparation. Basic operation/size/Python-allocation monitor reports native tokens unavailable. Complete synthetic adapter demo and source regression; installed/native qualification remains separate.
+
+- BP05 composition: declared agent/skill dependency and resource-owner selection, typed ContextPlan over existing task/instruction/page validators, cross-input record identity consistency and a runnable synthetic source demo.50 normal/optimized tests; native qualification stays separate. Environment diagnostics closed BLOCKED by owner; independent functional authoring resumed.
+
+- BP05 supplied-data implementation02: prepared immutable pages, incremental bounded-memory transcript validation, initial Instruction/manifest record-edge preview, pinned schema inputs, closed Task/AcceptancePlan preparation and inert catalog metadata checks.35 normal/optimized tests and exact-source performance evidence; three UCFs IN_PROGRESS/PARTIAL. No actual FILE/state/CLI/native/install qualification; all11 foundation limits retained and FS-P03-B remains BLOCKED.
+
+- Owner-approved separate work scopes: FS-P03-B macOS PBS intake remains BLOCKED at verifier/isolation prerequisites without binary download; bounded BP05 authoring implements a pure UTF-8 manifest/page/transcript kernel and context identity. Synthetic source tests preserve unknown acquisition/sink/native/active coverage; no FILE/state/CLI/install integration or full capability/platform closure.
+
+- FS-P03 technical proposal replaces the rejected mapping-only follow-up: five-scope gates for all11limitations, pinned ready-runtime recommendation, minimum shipping payload, concrete repair/test/budget queue and first qualification-exit fix for owner approval. No implementation, binary acquisition, test-result promotion or BP05 authorization.
+
+- FS-P02 bounded rights inventory, SPDX snapshot and draft third-party notices:547positions/9329artifact members,37unique notice texts, inactive pip/test wheel vendors and external OS/CI scopes separated. Fail-closed accounting checks include6negative cases under normal/optimized Python. Full source/notice/native redistribution rights remain PARTIAL; FND-L05 stays open. No runtime, architecture, dependency installation or publication change.
+
+- FS-P01 source/provider provenance evidence: retained runtime/source/wheel integrity, current SQLite symbol/VFS/options and411loaded-image observations,12existing-runtime boundary negatives, scoped backport/rights ledger and three-OS runtime comparison. Verifier bootstrap/source cryptography BLOCKED, no verifier downloaded; all11limits and overall BP04 HOLD retained. No runtime/backend/architecture change or publication.
+
+- Owner acceptance of local BP04 ETAP02 product PASS with overall PARTIAL/HOLD retained; ETAP03 planning adds six-scope classification of all11 open limitations, a subtask dependency order, cross-platform runtime comparison and a concrete first source/provider provenance package for approval. Runtime/source/manifests/test evidence preserved; no package execution, backend change or BP05.
+
+- Owner-approved BP04 runtime reconstruction, durable pinned-source/build/file recovery records, current installed52-case BP04 and full BP01-BP03 regression, native SQLite/concurrency/recovery evidence and an11-limitation cause/user-impact/acceptance matrix. Local product131PASS+3platform N/A; native13PASS+1PARTIAL with forced termination BLOCKED. No overall qualification promotion, global change or publication.
+- BP04 runtime recovery investigation and owner-approval proposal: surviving official3.14.11source digest verified, missing disposable runtime identified, current Apple/Homebrew SQLite providers distinguished; no reconstruction, installation or qualification promotion.
+- BP04 resume audit and STAB-01–STAB-09 foundation-stabilization plan, with early feature-specific gates. All52 current BP04 tests are referenced in the acceptance matrix; historical46-case hosted skips and local run23 remain separate from unexecuted current-artifact qualification. No admission or support status is promoted.
 - Owner-authorized SQ-COMPAT-01 exact-build native-helper research, public below-floor denial checks and separate platform/ECC axes for all87capabilities. Production SQLite minimum remains3.51.3; no older build is admitted.
 - Exact87-capability progress register with original IDs, per-phase counts/percentages and a separate functional qualification axis; mandatory update after every package.
 - Three-OS SQLite primitive research and SQ-COMPAT-01 decision proposal; no admission-floor amendment, system-library replacement or new runtime dependency.
 
-- FND-L10: actual hosted SQLite3.46.1/3.50.4 is below the accepted native floor;the original41required BP04 state cases per cell (now46 after integrity regressions) remain BLOCKED, despite green jobs. Local positive state evidence is separate.
+- FND-L10: actual hosted SQLite3.46.1/3.50.4 is below the accepted native floor; original41required state skips grew to46 in published CI. Current local source requires51POSIX state cases plus1Windows-only denial; that expanded hosted run is NOT_RUN. Local positive state evidence is separate.
 
 - BP04 candidate0.1.0a4: admitted POSIX project SQLite v1 with the nine accepted STRICT tables, immutable CAS/generation/fence and exact revision edges, scoped operation/audit journal and unverified rights decisions.
 - Read-only init planning, explicit operator apply/project diagnostics/decision intake, additive project output3.0; runtime2.0 and24frozen record/22port schemas preserved.

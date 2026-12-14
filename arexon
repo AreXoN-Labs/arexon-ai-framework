@@ -1,0 +1,6 @@
+#!/bin/sh
+# macOS local convenience entry; no global alias, permission or Python change.
+set -eu
+arexon_repo=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+arexon_python=${AREXON_PYTHON:-"$HOME/Library/Application Support/AreXoN-AI-Framework/runtimes/cpython-3.14.11-macos-arm64/bin/python3.14"}
+exec "$arexon_python" -I -S -B "$arexon_repo/tools/daily.py" "$@"

@@ -1,6 +1,6 @@
 # Product capability progress
 
-**PARTIAL — BP04 in progress; zero capabilities fully qualified.**
+**PARTIAL — trusted local macOS BP04/BP05 integration qualified; formal qualification remains partial; zero capabilities fully qualified.**
 
 The denominator is the87 planned product capabilities from the approved
 [catalog](../research/unified-capabilities/capability-catalog.csv). Original
@@ -27,34 +27,34 @@ no fabricated aggregate percentage of completion.
 
 | Phase | Total | NOT_STARTED | IN_PROGRESS | IMPLEMENTED | VERIFIED | PARTIAL | BLOCKED |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Overall | 87 | 78 (89.66%) | 3 (3.45%) | 0 (0.00%) | 0 (0.00%) | 6 (6.90%) | 0 (0.00%) |
+| Overall | 87 | 46 (52.87%) | 35 (40.23%) | 0 (0.00%) | 0 (0.00%) | 6 (6.90%) | 0 (0.00%) |
 | Foundation | 9 | 0 (0.00%) | 3 (33.33%) | 0 (0.00%) | 0 (0.00%) | 6 (66.67%) | 0 (0.00%) |
-| MVP | 8 | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Alpha | 32 | 32 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Beta | 24 | 24 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| MVP | 8 | 2 (25.00%) | 6 (75.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 14 (43.75%) | 18 (56.25%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Beta | 24 | 17 (70.83%) | 7 (29.17%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | RC | 2 | 2 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Future | 11 | 11 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Future | 11 | 10 (90.91%) | 1 (9.09%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 
 ## Functional qualification (separate axis)
 
 PASS requires full original criteria in declared scope; positive subset tests
 and green CI jobs do not qualify an entire capability. NOT_RUN means the
 capability was not functionally qualified; it is not a failure or a pass.
-BP04 currently remains BLOCKED for acceptance while SQLite policy and
-the new integrity finding are resolved; local positive subset evidence is
-retained. Percentages use each phase denominator and independent rounding.
+SM-01 admits the tested trusted local macOS assisted subset;
+global/native/platform qualification remains PARTIAL/HOLD and FS-P03-B BLOCKED.
+Percentages use each phase denominator and independent rounding.
 
 | Phase | Total | NOT_RUN | PARTIAL | BLOCKED | FAIL | PASS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Overall | 87 | 78 (89.66%) | 6 (6.90%) | 3 (3.45%) | 0 (0.00%) | 0 (0.00%) |
+| Overall | 87 | 46 (52.87%) | 38 (43.68%) | 3 (3.45%) | 0 (0.00%) | 0 (0.00%) |
 | Foundation | 9 | 0 (0.00%) | 6 (66.67%) | 3 (33.33%) | 0 (0.00%) | 0 (0.00%) |
-| MVP | 8 | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Alpha | 32 | 32 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Beta | 24 | 24 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| MVP | 8 | 2 (25.00%) | 6 (75.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 14 (43.75%) | 18 (56.25%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Beta | 24 | 17 (70.83%) | 7 (29.17%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | RC | 2 | 2 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Future | 11 | 11 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Future | 11 | 10 (90.91%) | 1 (9.09%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 
 ## Platform qualification (separate axis)
 
@@ -80,14 +80,14 @@ macOS BP04 PARTIAL includes local3.54 observations; hosted3.50 remains blocked.
 
 | Phase | Total | NOT_RUN | PARTIAL | BLOCKED | FAIL | PASS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Overall | 87 | 78 (89.66%) | 9 (10.34%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Overall | 87 | 46 (52.87%) | 41 (47.13%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Foundation | 9 | 0 (0.00%) | 9 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| MVP | 8 | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Alpha | 32 | 32 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Beta | 24 | 24 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| MVP | 8 | 2 (25.00%) | 6 (75.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 14 (43.75%) | 18 (56.25%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Beta | 24 | 17 (70.83%) | 7 (29.17%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | RC | 2 | 2 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Future | 11 | 11 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Future | 11 | 10 (90.91%) | 1 (9.09%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 
 ### windows
 

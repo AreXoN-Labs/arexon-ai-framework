@@ -33,6 +33,7 @@ import tempfile
 import zipfile
 
 WHEEL = Path(os.environ['AREXON_TEST_WHEEL']).resolve() if os.environ.get('AREXON_TEST_WHEEL') else None
+PAYLOAD_PROFILE = os.environ.get('AREXON_TEST_PAYLOAD','bp04')
 TEMP_ROOT = Path(os.environ.get('AREXON_TEST_TEMP') or tempfile.gettempdir()).resolve()
 
 
@@ -48,7 +49,7 @@ def call(args, *, cwd=None, env=None):
 def install_at(target, wheel=None):
     wheel=wheel or WHEEL
     expected='sha256:'+hashlib.sha256(wheel.read_bytes()).hexdigest()
-    return call([REPO/'tools/lifecycle.py','install','--wheel',wheel,'--target',target,'--sha256',expected])
+    return call([REPO/'tools/lifecycle.py','install','--wheel',wheel,'--target',target,'--sha256',expected,'--payload-profile',PAYLOAD_PROFILE])
 
 
 @unittest.skipUnless(WHEEL, 'Use tools/test_bp01.py with an actual built wheel')
@@ -181,7 +182,7 @@ class InstalledTests(unittest.TestCase):
         code='import pathlib;pathlib.Path('+repr(str(canary))+').write_text("EXECUTED")'
         (site/'hostile.pth').write_text(code+'\n');(site/'sitecustomize.py').write_text(code+'\n')
         target=envdir/'app';expected='sha256:'+hashlib.sha256(WHEEL.read_bytes()).hexdigest()
-        result=subprocess.run([str(executable),'-I','-S',str(REPO/'tools/lifecycle.py'),'install','--wheel',str(WHEEL),'--target',str(target),'--sha256',expected],capture_output=True,env=clean_env(),timeout=30)
+        result=subprocess.run([str(executable),'-I','-S',str(REPO/'tools/lifecycle.py'),'install','--wheel',str(WHEEL),'--target',str(target),'--sha256',expected,'--payload-profile',PAYLOAD_PROFILE],capture_output=True,env=clean_env(),timeout=30)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
         result=subprocess.run([str(executable),'-I','-S',str(target/'arexon_bootstrap.py'),'--format','json','--version'],capture_output=True,env=clean_env(),timeout=30)
         self.decoded(result);self.assertFalse(canary.exists())
@@ -251,7 +252,7 @@ class LifecycleTests(unittest.TestCase):
         source=lib/'arexon_owned_cache_fixture.py';source.write_text('VALUE="original"\n')
         pyc=Path(py_compile.compile(str(source),doraise=True))
         target=self.root/'cache-app';expected='sha256:'+hashlib.sha256(WHEEL.read_bytes()).hexdigest()
-        result=subprocess.run([str(executable),'-I','-S','-B',str(REPO/'tools/lifecycle.py'),'install','--wheel',str(WHEEL),'--target',str(target),'--sha256',expected],capture_output=True,env=clean_env(),timeout=30)
+        result=subprocess.run([str(executable),'-I','-S','-B',str(REPO/'tools/lifecycle.py'),'install','--wheel',str(WHEEL),'--target',str(target),'--sha256',expected,'--payload-profile',PAYLOAD_PROFILE],capture_output=True,env=clean_env(),timeout=30)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
         argv=[str(executable),'-I','-S','-B',str(target/'arexon_bootstrap.py'),'--format','json','--version']
         self.assertEqual(subprocess.run(argv,capture_output=True,env=clean_env(),timeout=30).returncode,0)

@@ -11,13 +11,117 @@
       "impact_on_next_packages": "Does not block POSIX authoring; four older macOS/Windows product cells remain unavailable.",
       "security_impact": "No support/security inference from Python portability.",
       "removal_condition": "Qualify exact current admitted interpreters on all four actual OS/version cells; run complete applicable product/install/uninstall/security suites. No older-version fallback implies qualification.",
-      "planned_acceptance": "BP08 platform admission before Stable support claim.",
+      "planned_acceptance": "Before macOS/Windows Python3.12 or3.13 support is advertised; BP08 verifies integration, not automatic closure.",
       "required_tests": [
         "Exact interpreter availability and provenance",
         "All relevant unit/integration/security/install/uninstall suites"
       ],
       "blocks": "PLATFORM_AND_STABLE_SUPPORT",
-      "blocks_independent_posix_implementation": false
+      "blocks_independent_posix_implementation": false,
+      "stabilization_work_items": [
+        "STAB-05"
+      ],
+      "first_resolution_gate": "Before macOS/Windows Python3.12 or3.13 support is advertised",
+      "cause": "Requested macOS/Windows3.12.16/3.13.18 official releases are source-only with no installers; historical vendor setup cells were unavailable. No replacement source/vendor distribution is qualified.",
+      "user_impact": "Those exact Python/platform combinations cannot be advertised as supported.",
+      "current_verification": {
+        "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+        "stage02": "NOT_RUN: four historical missing OS/Python cells not revisited",
+        "historical_evidence": "bp01-platforms.csv",
+        "fresh_evidence": "bp04-runtime-qualification.json",
+        "scope_limit": "Current local owned macOS fixture only; no promotion of unexecuted platform/native claims",
+        "fs_p01": "Ready-runtime exact3.14.11 candidate availability observed on three OS targets; this neither qualifies missing3.12/3.13 cells nor changes support.",
+        "fs_p02": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence."
+      },
+      "required_solution": "Pinned available vendor assets or a separately approved source-build distribution plan; no older patch fallback",
+      "stage03": {
+        "initial_status": "BLOCKED",
+        "final_status": "BLOCKED",
+        "categories": [
+          "PLATFORM",
+          "DISTRIBUTION",
+          "FRAMEWORK",
+          "OWNER",
+          "EXTERNAL"
+        ],
+        "bp04_relation": "CONDITIONAL: four advertised macOS/Windows3.12/3.13 cells; not the accepted local3.14 fixture.",
+        "dependency_step": "R03",
+        "proposed_solution": "Choose a separately qualified source/vendor distribution or explicitly narrow support. Do not substitute older patch releases.",
+        "work_performed": "Official3.12.16/3.13.18 release pages confirm source-only releases and no installers. Actual four target cells NOT_RUN. FS-P01: Ready-runtime exact3.14.11 candidate availability observed on three OS targets; this neither qualifies missing3.12/3.13 cells nor changes support.",
+        "tests": "No repair execution in this limitation scope. Accepted ETAP02 retained; scoped FS-P01 observations do not close this gate.",
+        "evidence": [
+          "bp04-runtime-qualification.json",
+          "../planning/foundation-stabilization.json",
+          "../planning/bp04-first-stabilization-package.md",
+          "bp04-fs-p01.json"
+        ],
+        "remaining_blockers": "Qualify exact current admitted interpreters on all four actual OS/version cells; run complete applicable product/install/uninstall/security suites. No older-version fallback implies qualification.",
+        "execution": "NOT_RUN_IN_FS_P01",
+        "research_sources": [
+          "https://www.python.org/downloads/release/python-31216/",
+          "https://www.python.org/downloads/release/python-31318/"
+        ]
+      },
+      "fs_p01": {
+        "initial_status": "BLOCKED",
+        "final_status": "BLOCKED",
+        "work_performed": "Ready-runtime exact3.14.11 candidate availability observed on three OS targets; this neither qualifies missing3.12/3.13 cells nor changes support.",
+        "evidence": "bp04-fs-p01.json",
+        "remaining_blockers": "Qualify exact current admitted interpreters on all four actual OS/version cells; run complete applicable product/install/uninstall/security suites. No older-version fallback implies qualification."
+      },
+      "fs_p02": {
+        "initial_status": "BLOCKED",
+        "final_status": "BLOCKED",
+        "work_performed": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence.",
+        "evidence": "bp04-fs-p02.json",
+        "remaining_blockers": "Qualify exact current admitted interpreters on all four actual OS/version cells; run complete applicable product/install/uninstall/security suites. No older-version fallback implies qualification."
+      },
+      "fs_p03_gates": {
+        "title": "Unavailable Python cells",
+        "bp04_correctness": "No: accepted local3.14 unaffected",
+        "local_development": "No: existing fixture usable",
+        "platform": "Four macOS/Windows3.12/3.13 cells",
+        "public_distribution": "Before advertising those cells",
+        "future_packages": "No dependency for a3.14-only reader",
+        "pre_bp05": "Not a prerequisite for bounded local BP05",
+        "repair_ids": "B,F"
+      },
+      "fs_p03_a": {
+        "status": "UNCHANGED",
+        "tooling_repair": "NOT_APPLICABLE_TO_THIS_LIMITATION",
+        "work": "No repair/admission in this limitation scope. Existing operation-specific gate retained.",
+        "tests": "No new dependent test in this scope",
+        "new_installed_regression": "BLOCKED before Python/product start; no retry",
+        "evidence": "bp04-fs-p03-a.json",
+        "whole_id_status": "BLOCKED"
+      },
+      "current_authorization": {
+        "foundation_B": "OWNER_APPROVED_B0_AND_ISOLATION_BLOCKED",
+        "BP04_local": "OWNER_CONDITIONALLY_ACCEPTED_BOUNDED_DEPENDENCY",
+        "BP05": "OWNER_APPROVED_SYNTHETIC_OFFLINE_FILE_METADATA_ONLY_AUTHORING"
+      },
+      "bp05_authoring_01": {
+        "dependency": "Not a prerequisite for bounded local BP05",
+        "actual_scope": "Supplied-byte memory-only kernel, not FILE acquisition/state/CLI/native execution",
+        "boundary": "Original operation-specific gate retained; no whole-ID closure",
+        "evidence": "bp05-authoring-01.json"
+      },
+      "bp05_authoring_02": {
+        "dependency": "Not a prerequisite for bounded local BP05",
+        "actual_scope": "Supplied bytes/records only: paging, initial Instruction preview, task preparation and catalog checks; no FILE/state/CLI/native qualification",
+        "evidence": "bp05-authoring-02.json",
+        "boundary": "Operation-specific gate retained; no whole-ID closure or denied-operation retry"
+      },
+      "sm_01_local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "NON_GATING",
+        "result": "Other Python/platform cells remain BLOCKED; macOS arm64 retained3.14.11 is the admitted local target.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "BLOCKED",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      },
+      "intensive_01_scope": "Retained open; trusted local development progresses independently. No blocked operation or platform/PBS qualification retried."
     },
     {
       "id": "FND-L02",
@@ -28,13 +132,112 @@
       "impact_on_next_packages": "Allows BP03 independent metadata/code work; macOS full security qualification remains open.",
       "security_impact": "Missing required runtime-cache attack coverage cannot be replaced by job SUCCESS.",
       "removal_condition": "Execute the required attack on a qualified disposable runtime on the claimed macOS runner. Local custom-runtime PASS does not establish hosted coverage.",
-      "planned_acceptance": "BP08 macOS qualification before Stable.",
+      "planned_acceptance": "Next macOS Foundation security qualification, before claiming the missing BP01 case; BP08 verifies integration, not automatic closure.",
       "required_tests": [
         "Real disposable admitted runtime on claimed runner",
         "Cache/redirect negative with code not executed"
       ],
       "blocks": "MACOS_RELEASE",
-      "blocks_independent_posix_implementation": false
+      "blocks_independent_posix_implementation": false,
+      "stabilization_work_items": [
+        "STAB-04"
+      ],
+      "first_resolution_gate": "Next macOS Foundation security qualification, before claiming the missing BP01 case",
+      "cause": "The hosted macOS interpreter could not be relocated for the required runtime-cache attack fixture.",
+      "user_impact": "The hosted macOS security claim lacks one mandatory negative case.",
+      "current_verification": {
+        "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+        "stage02": "Local BP01 cache case PASS; hosted macOS required-cache case still NOT_RUN",
+        "historical_evidence": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49115411307/job/151084459960",
+        "fresh_evidence": "bp04-runtime-qualification.json",
+        "scope_limit": "Current local owned macOS fixture only; no promotion of unexecuted platform/native claims",
+        "fs_p01": "Fresh12 existing-runtime boundary negatives PASS; hosted macOS cache case not executed and remains open.",
+        "fs_p02": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence."
+      },
+      "required_solution": "Disposable admitted runtime on the actual hosted macOS runner and real cache-canary execution attempt",
+      "stage03": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "categories": [
+          "PLATFORM",
+          "DISTRIBUTION",
+          "FRAMEWORK",
+          "EXTERNAL"
+        ],
+        "bp04_relation": "CONDITIONAL: mandatory hosted macOS security claim; local cache case already PASS.",
+        "dependency_step": "R04",
+        "proposed_solution": "Use an admitted disposable runtime on the claimed hosted runner; execute cache/redirect canary negatives, proving no code execution.",
+        "work_performed": "Preserved local cache PASS and historical hosted skip; no new hosted execution. FS-P01: Fresh12 existing-runtime boundary negatives PASS; hosted macOS cache case not executed and remains open.",
+        "tests": "No repair execution in this limitation scope. Accepted ETAP02 retained; scoped FS-P01 observations do not close this gate.",
+        "evidence": [
+          "bp04-runtime-qualification.json",
+          "../planning/foundation-stabilization.json",
+          "../planning/bp04-first-stabilization-package.md",
+          "bp04-fs-p01.json"
+        ],
+        "remaining_blockers": "Execute the required attack on a qualified disposable runtime on the claimed macOS runner. Local custom-runtime PASS does not establish hosted coverage.",
+        "execution": "NOT_RUN_IN_FS_P01"
+      },
+      "fs_p01": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "Fresh12 existing-runtime boundary negatives PASS; hosted macOS cache case not executed and remains open.",
+        "evidence": "bp04-fs-p01.json",
+        "remaining_blockers": "Execute the required attack on a qualified disposable runtime on the claimed macOS runner. Local custom-runtime PASS does not establish hosted coverage."
+      },
+      "fs_p02": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence.",
+        "evidence": "bp04-fs-p02.json",
+        "remaining_blockers": "Execute the required attack on a qualified disposable runtime on the claimed macOS runner. Local custom-runtime PASS does not establish hosted coverage."
+      },
+      "fs_p03_gates": {
+        "title": "Hosted macOS cache fixture",
+        "bp04_correctness": "No open local failure; hosted mandatory case missing",
+        "local_development": "No: local cache case passed",
+        "platform": "Hosted macOS security",
+        "public_distribution": "Before macOS hosted-qualified claim",
+        "future_packages": "Only consumers relying on that platform claim",
+        "pre_bp05": "Local PASS retained; hosted claim waits for C",
+        "repair_ids": "A,C"
+      },
+      "fs_p03_a": {
+        "status": "PARTIAL",
+        "tooling_repair": "PASS",
+        "work": "Qualification exit/content/applicability gate repaired and independently tested; missing actual platform/provider evidence is not closed.",
+        "tests": "7methods/62subprocess scenarios normal and optimized;12OS/suite data profiles; synthetic maintainer scope only",
+        "new_installed_regression": "BLOCKED before Python/product start; no retry",
+        "evidence": "bp04-fs-p03-a.json",
+        "whole_id_status": "PARTIAL"
+      },
+      "current_authorization": {
+        "foundation_B": "OWNER_APPROVED_B0_AND_ISOLATION_BLOCKED",
+        "BP04_local": "OWNER_CONDITIONALLY_ACCEPTED_BOUNDED_DEPENDENCY",
+        "BP05": "OWNER_APPROVED_SYNTHETIC_OFFLINE_FILE_METADATA_ONLY_AUTHORING"
+      },
+      "bp05_authoring_01": {
+        "dependency": "Local PASS retained; hosted claim waits for C",
+        "actual_scope": "Supplied-byte memory-only kernel, not FILE acquisition/state/CLI/native execution",
+        "boundary": "Original operation-specific gate retained; no whole-ID closure",
+        "evidence": "bp05-authoring-01.json"
+      },
+      "bp05_authoring_02": {
+        "dependency": "Local PASS retained; hosted claim waits for C",
+        "actual_scope": "Supplied bytes/records only: paging, initial Instruction preview, task preparation and catalog checks; no FILE/state/CLI/native qualification",
+        "evidence": "bp05-authoring-02.json",
+        "boundary": "Operation-specific gate retained; no whole-ID closure or denied-operation retry"
+      },
+      "sm_01_local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "LOCAL_CASE_PASS_HOSTED_OPEN",
+        "result": "Current installed BP01 required bytecode-cache negative passes; hosted macOS missing evidence remains PARTIAL.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      },
+      "intensive_01_scope": "Retained open; trusted local development progresses independently. No blocked operation or platform/PBS qualification retried."
     },
     {
       "id": "FND-L03",
@@ -45,13 +248,113 @@
       "impact_on_next_packages": "Allows independent implementation; preserve original reliability incident across later regressions.",
       "security_impact": "Disappearance is not a causal fix or security proof.",
       "removal_condition": "Establish causal evidence or maintain an explicit reliability exception with repeated pinned evidence; do not label disappearance a root-cause fix.",
-      "planned_acceptance": "BP08 reliability review; cause stays UNKNOWN without evidence.",
+      "planned_acceptance": "Windows Foundation reliability review, before a broad support claim; BP08 verifies integration, not automatic closure.",
       "required_tests": [
         "Pinned repeated Windows trials with diagnostic provenance",
         "Causal reproduction or explicitly reviewed residual-risk treatment"
       ],
       "blocks": "STABLE_RELIABILITY_REVIEW",
-      "blocks_independent_posix_implementation": false
+      "blocks_independent_posix_implementation": false,
+      "stabilization_work_items": [
+        "STAB-08"
+      ],
+      "first_resolution_gate": "Windows Foundation reliability review, before a broad support claim",
+      "cause": "Initial Windows DENIED3 had no established causal explanation; later passing jobs did not reproduce it.",
+      "user_impact": "Windows reliability retains an unresolved incident and cannot be called causally repaired.",
+      "current_verification": {
+        "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+        "stage02": "NOT_RUN: Windows original cause remains UNKNOWN",
+        "historical_evidence": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49112791112",
+        "fresh_evidence": "bp04-runtime-qualification.json",
+        "scope_limit": "Current local owned macOS fixture only; no promotion of unexecuted platform/native claims",
+        "fs_p01": "No Windows diagnostics in FS-P01; original DENIED3 cause remains UNKNOWN.",
+        "fs_p02": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence."
+      },
+      "required_solution": "Pinned repeated trials and causal diagnostic evidence, or explicit owner-reviewed residual-risk treatment",
+      "stage03": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "categories": [
+          "PLATFORM",
+          "DISTRIBUTION",
+          "FRAMEWORK",
+          "OWNER",
+          "EXTERNAL"
+        ],
+        "bp04_relation": "CONDITIONAL: Windows reliability claim, independently of state backend completeness.",
+        "dependency_step": "R05",
+        "proposed_solution": "Pinned diagnostic trials on Windows; causal fix or explicitly reviewed reliability residual-risk decision. No security/test waiver.",
+        "work_performed": "Historical UNKNOWN cause preserved; two subsequent passing jobs remain observations, not causal repair. FS-P01: No Windows diagnostics in FS-P01; original DENIED3 cause remains UNKNOWN.",
+        "tests": "No repair execution in this limitation scope. Accepted ETAP02 retained; scoped FS-P01 observations do not close this gate.",
+        "evidence": [
+          "bp04-runtime-qualification.json",
+          "../planning/foundation-stabilization.json",
+          "../planning/bp04-first-stabilization-package.md",
+          "bp04-fs-p01.json"
+        ],
+        "remaining_blockers": "Establish causal evidence or maintain an explicit reliability exception with repeated pinned evidence; do not label disappearance a root-cause fix.",
+        "execution": "NOT_RUN_IN_FS_P01"
+      },
+      "fs_p01": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "No Windows diagnostics in FS-P01; original DENIED3 cause remains UNKNOWN.",
+        "evidence": "bp04-fs-p01.json",
+        "remaining_blockers": "Establish causal evidence or maintain an explicit reliability exception with repeated pinned evidence; do not label disappearance a root-cause fix."
+      },
+      "fs_p02": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence.",
+        "evidence": "bp04-fs-p02.json",
+        "remaining_blockers": "Establish causal evidence or maintain an explicit reliability exception with repeated pinned evidence; do not label disappearance a root-cause fix."
+      },
+      "fs_p03_gates": {
+        "title": "Windows DENIED reliability incident",
+        "bp04_correctness": "Windows reliability unproven; no established cause",
+        "local_development": "No effect on accepted POSIX fixture",
+        "platform": "Windows",
+        "public_distribution": "Before reliable Windows claim",
+        "future_packages": "Windows consumers only",
+        "pre_bp05": "Not a POSIX prerequisite",
+        "repair_ids": "D,F"
+      },
+      "fs_p03_a": {
+        "status": "UNCHANGED",
+        "tooling_repair": "NOT_APPLICABLE_TO_THIS_LIMITATION",
+        "work": "No repair/admission in this limitation scope. Existing operation-specific gate retained.",
+        "tests": "No new dependent test in this scope",
+        "new_installed_regression": "BLOCKED before Python/product start; no retry",
+        "evidence": "bp04-fs-p03-a.json",
+        "whole_id_status": "PARTIAL"
+      },
+      "current_authorization": {
+        "foundation_B": "OWNER_APPROVED_B0_AND_ISOLATION_BLOCKED",
+        "BP04_local": "OWNER_CONDITIONALLY_ACCEPTED_BOUNDED_DEPENDENCY",
+        "BP05": "OWNER_APPROVED_SYNTHETIC_OFFLINE_FILE_METADATA_ONLY_AUTHORING"
+      },
+      "bp05_authoring_01": {
+        "dependency": "Not a POSIX prerequisite",
+        "actual_scope": "Supplied-byte memory-only kernel, not FILE acquisition/state/CLI/native execution",
+        "boundary": "Original operation-specific gate retained; no whole-ID closure",
+        "evidence": "bp05-authoring-01.json"
+      },
+      "bp05_authoring_02": {
+        "dependency": "Not a POSIX prerequisite",
+        "actual_scope": "Supplied bytes/records only: paging, initial Instruction preview, task preparation and catalog checks; no FILE/state/CLI/native qualification",
+        "evidence": "bp05-authoring-02.json",
+        "boundary": "Operation-specific gate retained; no whole-ID closure or denied-operation retry"
+      },
+      "sm_01_local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "NON_GATING",
+        "result": "Windows DENIED cause remains UNKNOWN; no Windows rerun or support claim.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      },
+      "intensive_01_scope": "Retained open; trusted local development progresses independently. No blocked operation or platform/PBS qualification retried."
     },
     {
       "id": "FND-L04",
@@ -62,13 +365,120 @@
       "impact_on_next_packages": "Does not block offline core or inert handoff; blocks unqualified native launch/isolation claims.",
       "security_impact": "Python hashes do not authenticate the interpreter/loader/OS or stop same-user/root compromise.",
       "removal_condition": "Independently admit interpreter/native dependency/import/loader identities, startup and enforced read-only/isolation boundary on each claimed platform; hashes alone do not authenticate the runtime.",
-      "planned_acceptance": "Before any native launch and BP08 supported-platform Stable qualification.",
+      "planned_acceptance": "Before each native client launch or native state/platform admission, including dependent BP05 use; BP08 verifies integration, not automatic closure.",
       "required_tests": [
         "Actual runtime/native-library/import/loader inventory and authenticity",
         "Enforced isolation/read-only/escape negatives per supported OS"
       ],
       "blocks": "NATIVE_EXECUTION_AND_STABLE_SECURITY",
-      "blocks_independent_posix_implementation": false
+      "blocks_independent_posix_implementation": false,
+      "stabilization_work_items": [
+        "STAB-06"
+      ],
+      "first_resolution_gate": "Before each native client launch or native state/platform admission, including dependent BP05 use",
+      "cause": "Complete native vendor/loader authenticity and enforced host-boundary evidence is not available for every claimed environment.",
+      "user_impact": "Unqualified native clients or environments cannot safely be admitted.",
+      "current_verification": {
+        "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+        "stage02": "Local startup/imports/sandbox and73image paths PASS; vendor/loader authenticity PARTIAL",
+        "historical_evidence": "../development/bp01.md",
+        "fresh_evidence": "bp04-runtime-qualification.json",
+        "scope_limit": "Current local owned macOS fixture only; no promotion of unexecuted platform/native claims",
+        "fs_p01": "Full8426-file/link integrity PASS; source SHA matches official metadata. Existing-runtime12negative controls PASS.411actual loaded images and SQLite symbol origin/UUID observed. Verifier bootstrap and crypto source tests BLOCKED; binary not downloaded. Provider authentication/backports still incomplete.",
+        "fs_p02": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence."
+      },
+      "required_solution": "Exact interpreter/native dependencies/import roots/provider identity, enforced host boundary and supported local filesystem scope",
+      "stage03": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "categories": [
+          "BP04",
+          "PLATFORM",
+          "DISTRIBUTION",
+          "FRAMEWORK",
+          "OWNER",
+          "EXTERNAL"
+        ],
+        "bp04_relation": "DIRECT for native state admission: exact source/provider/loader/isolation chain remains incomplete.",
+        "dependency_step": "R01",
+        "proposed_solution": "FS-P01 source/provider provenance subset first; then actual per-OS loader/isolation/race admission. Full STAB-06 closure remains later.",
+        "work_performed": "Read-only full8426-file/link runtime and pinned-source preservation PASS. Source Sigstore still NOT_RUN; provider authenticity PARTIAL. FS-P01: Full8426-file/link integrity PASS; source SHA matches official metadata. Existing-runtime12negative controls PASS.411actual loaded images and SQLite symbol origin/UUID observed. Verifier bootstrap and crypto source tests BLOCKED; binary not downloaded. Provider authentication/backports still incomplete.",
+        "tests": "FS-P01 preservation/provider/boundary checks as scoped in bp04-fs-p01.json; prior ETAP02 retained. No new platform/product/stress execution; crypto cases BLOCKED.",
+        "evidence": [
+          "bp04-runtime-qualification.json",
+          "../planning/foundation-stabilization.json",
+          "../planning/bp04-first-stabilization-package.md",
+          "bp04-fs-p01.json"
+        ],
+        "remaining_blockers": "Independently admit interpreter/native dependency/import/loader identities, startup and enforced read-only/isolation boundary on each claimed platform; hashes alone do not authenticate the runtime.",
+        "execution": "PARTIAL_EXECUTED_INTAKE_ONLY"
+      },
+      "fs_p01": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "Full8426-file/link integrity PASS; source SHA matches official metadata. Existing-runtime12negative controls PASS.411actual loaded images and SQLite symbol origin/UUID observed. Verifier bootstrap and crypto source tests BLOCKED; binary not downloaded. Provider authentication/backports still incomplete.",
+        "evidence": "bp04-fs-p01.json",
+        "remaining_blockers": "Independently admit interpreter/native dependency/import/loader identities, startup and enforced read-only/isolation boundary on each claimed platform; hashes alone do not authenticate the runtime."
+      },
+      "fs_p02": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence.",
+        "evidence": "bp04-fs-p02.json",
+        "remaining_blockers": "Independently admit interpreter/native dependency/import/loader identities, startup and enforced read-only/isolation boundary on each claimed platform; hashes alone do not authenticate the runtime."
+      },
+      "fs_p03_gates": {
+        "title": "Native provenance and host boundary",
+        "bp04_correctness": "Required for each newly admitted native state profile",
+        "local_development": "Existing bounded synthetic fixture usable; new native execution still gated",
+        "platform": "Each exact runtime/loader/OS",
+        "public_distribution": "Authenticity and isolation required for shipped profile",
+        "future_packages": "Every actual native/client action retains admission",
+        "pre_bp05": "No waiver: bounded fixture authoring only; unadmitted native operations denied",
+        "repair_ids": "B,F"
+      },
+      "fs_p03_a": {
+        "status": "UNCHANGED",
+        "tooling_repair": "NOT_APPLICABLE_TO_THIS_LIMITATION",
+        "work": "No repair/admission in this limitation scope. Existing operation-specific gate retained.",
+        "tests": "No new dependent test in this scope",
+        "new_installed_regression": "BLOCKED before Python/product start; no retry",
+        "evidence": "bp04-fs-p03-a.json",
+        "whole_id_status": "PARTIAL"
+      },
+      "current_authorization": {
+        "foundation_B": "OWNER_APPROVED_B0_AND_ISOLATION_BLOCKED",
+        "BP04_local": "OWNER_CONDITIONALLY_ACCEPTED_BOUNDED_DEPENDENCY",
+        "BP05": "OWNER_APPROVED_SYNTHETIC_OFFLINE_FILE_METADATA_ONLY_AUTHORING"
+      },
+      "bp05_authoring_01": {
+        "dependency": "No waiver: bounded fixture authoring only; unadmitted native operations denied",
+        "actual_scope": "Supplied-byte memory-only kernel, not FILE acquisition/state/CLI/native execution",
+        "boundary": "Original operation-specific gate retained; no whole-ID closure",
+        "evidence": "bp05-authoring-01.json"
+      },
+      "fs_p03_b": {
+        "status": "BLOCKED",
+        "work": "Read-only exact asset/verifier/preservation preflight; no authenticated candidate or native execution",
+        "evidence": "bp04-fs-p03-b.json",
+        "whole_id_status": "PARTIAL"
+      },
+      "bp05_authoring_02": {
+        "dependency": "No waiver: bounded fixture authoring only; unadmitted native operations denied",
+        "actual_scope": "Supplied bytes/records only: paging, initial Instruction preview, task preparation and catalog checks; no FILE/state/CLI/native qualification",
+        "evidence": "bp05-authoring-02.json",
+        "boundary": "Operation-specific gate retained; no whole-ID closure or denied-operation retry"
+      },
+      "sm_01_local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "OWNER_TRUSTED_LOCAL_EXECUTION_PASS",
+        "result": "Retained runtime identity, C09 install/startup and actual FILE/SQLite tests pass in unchanged platform controls. Independent provider/loader/source authenticity remains PARTIAL; no crypto or vendor claim.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      },
+      "intensive_01_scope": "Retained open; trusted local development progresses independently. No blocked operation or platform/PBS qualification retried."
     },
     {
       "id": "FND-L05",
@@ -79,13 +489,118 @@
       "impact_on_next_packages": "Original code/wheels can progress without redistributing backend/vendors.",
       "security_impact": "Build supply chain and rights are distinct; MIT claims do not clear all build inputs.",
       "removal_condition": "Complete per-vendor rights/notices/supply-chain intake before distributing the backend/runtime. Product wheels exclude that material; no blanket license clearance.",
-      "planned_acceptance": "Before backend/runtime redistribution and BP08 release supply-chain review.",
+      "planned_acceptance": "Before any backend/vendor/runtime redistribution and before release supply-chain acceptance; BP08 verifies integration, not automatic closure.",
       "required_tests": [
         "Per-vendor license/notices and exact artifact intake",
         "Verify no vendor/backend/runtime code in product wheel"
       ],
       "blocks": "BACKEND_REDISTRIBUTION_AND_STABLE_INTAKE",
-      "blocks_independent_posix_implementation": false
+      "blocks_independent_posix_implementation": false,
+      "stabilization_work_items": [
+        "STAB-07"
+      ],
+      "first_resolution_gate": "Before any backend/vendor/runtime redistribution and before release supply-chain acceptance",
+      "cause": "Exact source/notices and native/vendor redistribution correspondence remains incomplete despite comprehensive retained-artifact accounting; inactive pip/test wheels and incorporated code add separate obligations.",
+      "user_impact": "No bundled runtime/backend distribution or blanket MIT claim is permitted.",
+      "current_verification": {
+        "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+        "stage02": "Source notices and exact backend digest checked; complete native/vendor redistribution rights PARTIAL",
+        "historical_evidence": "../development/bp01.md#build-inputs",
+        "fresh_evidence": "bp04-runtime-qualification.json",
+        "scope_limit": "Current local owned macOS fixture only; no promotion of unexecuted platform/native claims",
+        "fs_p01": "CPython notice digest retained, original wheel26payloads/30RECORD entries verified; core SQLite public-domain status separated from SEE/Apple native rights. No redistribution clearance; FS-P02 proposed.",
+        "fs_p02": "FS-P02547position ledger/9329member accounting/37exact notice texts, draft SPDX/THIRD_PARTY_NOTICES, role separation and6negative checks normal/-O. Per-file/source/notice and redistribution rights remain PARTIAL; FND-L05 not closed."
+      },
+      "required_solution": "Exact per-vendor component/license/notice/source correspondence register; original MIT scope kept separate",
+      "stage03": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "categories": [
+          "DISTRIBUTION",
+          "FRAMEWORK",
+          "OWNER",
+          "EXTERNAL"
+        ],
+        "bp04_relation": "CONDITIONAL: bundled backend/native/runtime redistribution; original wheel excludes those inputs. Build-use trust remains a separate gate.",
+        "dependency_step": "R02",
+        "proposed_solution": "Exact component/source/SBOM/notices and rights ledger; separate build-use, maintainer-tool use and redistribution decisions.",
+        "work_performed": "Preserved notices/backend checks and original wheel separation. No new redistribution clearance. FS-P01: CPython notice digest retained, original wheel26payloads/30RECORD entries verified; core SQLite public-domain status separated from SEE/Apple native rights. No redistribution clearance; FS-P02 proposed.",
+        "tests": "FS-P01 preservation/provider/boundary checks as scoped in bp04-fs-p01.json; prior ETAP02 retained. No new platform/product/stress execution; crypto cases BLOCKED.",
+        "evidence": [
+          "bp04-runtime-qualification.json",
+          "../planning/foundation-stabilization.json",
+          "../planning/bp04-first-stabilization-package.md",
+          "bp04-fs-p01.json"
+        ],
+        "remaining_blockers": "Complete per-vendor rights/notices/supply-chain intake before distributing the backend/runtime. Product wheels exclude that material; no blanket license clearance.",
+        "execution": "PARTIAL_EXECUTED_INTAKE_ONLY"
+      },
+      "fs_p01": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "CPython notice digest retained, original wheel26payloads/30RECORD entries verified; core SQLite public-domain status separated from SEE/Apple native rights. No redistribution clearance; FS-P02 proposed.",
+        "evidence": "bp04-fs-p01.json",
+        "remaining_blockers": "Complete per-vendor rights/notices/supply-chain intake before distributing the backend/runtime. Product wheels exclude that material; no blanket license clearance."
+      },
+      "fs_p02": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "FS-P02547position ledger/9329member accounting/37exact notice texts, draft SPDX/THIRD_PARTY_NOTICES, role separation and6negative checks normal/-O. Per-file/source/notice and redistribution rights remain PARTIAL; FND-L05 not closed.",
+        "evidence": "bp04-fs-p02.json",
+        "remaining_blockers": "Complete per-vendor rights/notices/supply-chain intake before distributing the backend/runtime. Product wheels exclude that material; no blanket license clearance."
+      },
+      "fs_p03_gates": {
+        "title": "Rights and notices",
+        "bp04_correctness": "No identified original-wheel correctness failure",
+        "local_development": "Original authoring independent; unknown third-party reuse denied",
+        "platform": "Payload-specific, not all OS process images",
+        "public_distribution": "Hard gate for every actually shipped third-party member",
+        "future_packages": "New dependencies require their own rights intake",
+        "pre_bp05": "No blanket prerequisite for original-code local BP05",
+        "repair_ids": "G"
+      },
+      "fs_p03_a": {
+        "status": "UNCHANGED",
+        "tooling_repair": "NOT_APPLICABLE_TO_THIS_LIMITATION",
+        "work": "No repair/admission in this limitation scope. Existing operation-specific gate retained.",
+        "tests": "No new dependent test in this scope",
+        "new_installed_regression": "BLOCKED before Python/product start; no retry",
+        "evidence": "bp04-fs-p03-a.json",
+        "whole_id_status": "PARTIAL"
+      },
+      "current_authorization": {
+        "foundation_B": "OWNER_APPROVED_B0_AND_ISOLATION_BLOCKED",
+        "BP04_local": "OWNER_CONDITIONALLY_ACCEPTED_BOUNDED_DEPENDENCY",
+        "BP05": "OWNER_APPROVED_SYNTHETIC_OFFLINE_FILE_METADATA_ONLY_AUTHORING"
+      },
+      "bp05_authoring_01": {
+        "dependency": "No blanket prerequisite for original-code local BP05",
+        "actual_scope": "Supplied-byte memory-only kernel, not FILE acquisition/state/CLI/native execution",
+        "boundary": "Original operation-specific gate retained; no whole-ID closure",
+        "evidence": "bp05-authoring-01.json"
+      },
+      "fs_p03_b": {
+        "status": "PARTIAL",
+        "work": "Read-only exact asset/verifier/preservation preflight; no authenticated candidate or native execution",
+        "evidence": "bp04-fs-p03-b.json",
+        "whole_id_status": "PARTIAL"
+      },
+      "bp05_authoring_02": {
+        "dependency": "No blanket prerequisite for original-code local BP05",
+        "actual_scope": "Supplied bytes/records only: paging, initial Instruction preview, task preparation and catalog checks; no FILE/state/CLI/native qualification",
+        "evidence": "bp05-authoring-02.json",
+        "boundary": "Operation-specific gate retained; no whole-ID closure or denied-operation retry"
+      },
+      "sm_01_local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "LOCAL_ORIGINAL_PAYLOAD_CHECKED_DISTRIBUTION_OPEN",
+        "result": "Actual54-entry candidate RECORD/MIT license checked; no runtime/Apple/ECC code redistributed. Remaining shipped-runtime rights/notices stay PARTIAL.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      },
+      "intensive_01_scope": "Retained open; trusted local development progresses independently. No blocked operation or platform/PBS qualification retried."
     },
     {
       "id": "FND-L06",
@@ -96,13 +611,114 @@
       "impact_on_next_packages": "Windows BP03 filesystem hierarchy/bundle intake is BLOCKED; stdin metadata CLI remains independently testable. BP04 Windows file/state integration needs safe handles first.",
       "security_impact": "No check-then-path-open or permission fallback is allowed.",
       "removal_condition": "Implement and independently qualify Windows handle/reparse/race semantics before claiming source-read support. No pathname fallback.",
-      "planned_acceptance": "Before Windows filesystem feature support; BP08 platform review.",
+      "planned_acceptance": "Before Windows BP03/BP04 filesystem qualification or BP05 file-backed integration; BP08 verifies integration, not automatic closure.",
       "required_tests": [
         "Windows handle/reparse/path/case/hardlink/race negatives",
         "Full source/project/bundle/state integration and lifecycle suite"
       ],
       "blocks": "WINDOWS_FILESYSTEM_FEATURES",
-      "blocks_independent_posix_implementation": false
+      "blocks_independent_posix_implementation": false,
+      "stabilization_work_items": [
+        "STAB-02"
+      ],
+      "first_resolution_gate": "Before Windows BP03/BP04 filesystem qualification or BP05 file-backed integration",
+      "cause": "A reviewed Windows retained-handle/reparse/race-safe source/state backend is not implemented.",
+      "user_impact": "Windows source/discovery/state operations fail closed; there is no pathname fallback.",
+      "current_verification": {
+        "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+        "stage02": "Windows backend NOT_IMPLEMENTED; no Windows positive execution here",
+        "historical_evidence": "../development/bp02.md",
+        "fresh_evidence": "bp04-runtime-qualification.json",
+        "scope_limit": "Current local owned macOS fixture only; no promotion of unexecuted platform/native claims",
+        "fs_p01": "No Windows backend implementation or positive test; SQLite observations do not supply safe handles.",
+        "fs_p02": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence."
+      },
+      "required_solution": "Reviewed Win32 handle-based path/reparse/identity backend in existing C02/C03; separate SQLite namespace admission",
+      "stage03": {
+        "initial_status": "BLOCKED",
+        "final_status": "BLOCKED",
+        "categories": [
+          "BP04",
+          "PLATFORM",
+          "DISTRIBUTION",
+          "FRAMEWORK",
+          "OWNER",
+          "EXTERNAL"
+        ],
+        "bp04_relation": "DIRECT for Windows positive filesystem/state BP04; independent of SQLite version. No effect on already accepted POSIX fixture.",
+        "dependency_step": "R06",
+        "proposed_solution": "Design retained Win32 handles, ancestor/reparse/identity/race checks and handle-based reads in C02/C03; separately qualify C06 namespace. No pathname fallback.",
+        "work_performed": "Windows backend still NOT_IMPLEMENTED. No positive Windows tests run. FS-P01: No Windows backend implementation or positive test; SQLite observations do not supply safe handles.",
+        "tests": "No repair execution in this limitation scope. Accepted ETAP02 retained; scoped FS-P01 observations do not close this gate.",
+        "evidence": [
+          "bp04-runtime-qualification.json",
+          "../planning/foundation-stabilization.json",
+          "../planning/bp04-first-stabilization-package.md",
+          "bp04-fs-p01.json"
+        ],
+        "remaining_blockers": "Implement and independently qualify Windows handle/reparse/race semantics before claiming source-read support. No pathname fallback.",
+        "execution": "NOT_RUN_IN_FS_P01"
+      },
+      "fs_p01": {
+        "initial_status": "BLOCKED",
+        "final_status": "BLOCKED",
+        "work_performed": "No Windows backend implementation or positive test; SQLite observations do not supply safe handles.",
+        "evidence": "bp04-fs-p01.json",
+        "remaining_blockers": "Implement and independently qualify Windows handle/reparse/race semantics before claiming source-read support. No pathname fallback."
+      },
+      "fs_p02": {
+        "initial_status": "BLOCKED",
+        "final_status": "BLOCKED",
+        "work_performed": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence.",
+        "evidence": "bp04-fs-p02.json",
+        "remaining_blockers": "Implement and independently qualify Windows handle/reparse/race semantics before claiming source-read support. No pathname fallback."
+      },
+      "fs_p03_gates": {
+        "title": "Windows safe handles",
+        "bp04_correctness": "Hard blocker of positive Windows filesystem/state",
+        "local_development": "No POSIX block",
+        "platform": "Windows/NTFS",
+        "public_distribution": "Before Windows filesystem product claim",
+        "future_packages": "Windows file-backed reader needs this backend",
+        "pre_bp05": "Hard prerequisite only for Windows file-backed BP05",
+        "repair_ids": "E,F"
+      },
+      "fs_p03_a": {
+        "status": "UNCHANGED",
+        "tooling_repair": "NOT_APPLICABLE_TO_THIS_LIMITATION",
+        "work": "No repair/admission in this limitation scope. Existing operation-specific gate retained.",
+        "tests": "No new dependent test in this scope",
+        "new_installed_regression": "BLOCKED before Python/product start; no retry",
+        "evidence": "bp04-fs-p03-a.json",
+        "whole_id_status": "BLOCKED"
+      },
+      "current_authorization": {
+        "foundation_B": "OWNER_APPROVED_B0_AND_ISOLATION_BLOCKED",
+        "BP04_local": "OWNER_CONDITIONALLY_ACCEPTED_BOUNDED_DEPENDENCY",
+        "BP05": "OWNER_APPROVED_SYNTHETIC_OFFLINE_FILE_METADATA_ONLY_AUTHORING"
+      },
+      "bp05_authoring_01": {
+        "dependency": "Hard prerequisite only for Windows file-backed BP05",
+        "actual_scope": "Supplied-byte memory-only kernel, not FILE acquisition/state/CLI/native execution",
+        "boundary": "Original operation-specific gate retained; no whole-ID closure",
+        "evidence": "bp05-authoring-01.json"
+      },
+      "bp05_authoring_02": {
+        "dependency": "Hard prerequisite only for Windows file-backed BP05",
+        "actual_scope": "Supplied bytes/records only: paging, initial Instruction preview, task preparation and catalog checks; no FILE/state/CLI/native qualification",
+        "evidence": "bp05-authoring-02.json",
+        "boundary": "Operation-specific gate retained; no whole-ID closure or denied-operation retry"
+      },
+      "sm_01_local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "NON_GATING",
+        "result": "Windows safe handles BLOCKED; only explicit predefined Windows-only N/A cases are used on macOS.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "BLOCKED",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      },
+      "intensive_01_scope": "Retained open; trusted local development progresses independently. No blocked operation or platform/PBS qualification retried."
     },
     {
       "id": "FND-L07",
@@ -113,13 +729,111 @@
       "impact_on_next_packages": "BP03 declared FILE fixtures and metadata can progress; general Git-backed source work remains partial.",
       "security_impact": "Missing loose objects/packed/worktree/remote support must fail closed; never run hooks/filters/fetch implicitly.",
       "removal_condition": "Qualify additional immutable repo backends before advertising general Git source acquisition; no fetch, filters or hooks by discovery.",
-      "planned_acceptance": "Before claiming each added Git backend; BP08 full support review.",
+      "planned_acceptance": "Before general Git-backed BP05/MVP use or each added backend claim; BP08 verifies integration, not automatic closure.",
       "required_tests": [
         "Real packed SHA1/SHA256 repo relation and malformed-object negatives",
         "Worktree/alternate/remote scope and rights/grant/isolation cases as applicable"
       ],
       "blocks": "GIT_BACKEND_SUPPORT",
-      "blocks_independent_posix_implementation": false
+      "blocks_independent_posix_implementation": false,
+      "stabilization_work_items": [
+        "STAB-03"
+      ],
+      "first_resolution_gate": "Before general Git-backed BP05/MVP use or each added backend claim",
+      "cause": "The implemented Git source backend intentionally supports bounded local loose objects only.",
+      "user_impact": "Common packed repositories, worktrees, alternates and remote acquisition are outside support.",
+      "current_verification": {
+        "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+        "stage02": "Existing bounded loose-Git negatives pass in BP02; packed/worktree/remote support NOT_IMPLEMENTED",
+        "historical_evidence": "../development/bp02.md",
+        "fresh_evidence": "bp04-runtime-qualification.json",
+        "scope_limit": "Current local owned macOS fixture only; no promotion of unexecuted platform/native claims",
+        "fs_p01": "No Git backend implementation or qualification change.",
+        "fs_p02": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence."
+      },
+      "required_solution": "Qualify an existing C03 backend for bounded packed SHA1/SHA256 repositories; explicitly separate worktree/alternate/remote scope",
+      "stage03": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "categories": [
+          "FRAMEWORK",
+          "OWNER",
+          "EXTERNAL"
+        ],
+        "bp04_relation": "CONDITIONAL: general Git-backed source claims; not bounded FILE/loose-object metadata BP04.",
+        "dependency_step": "R08",
+        "proposed_solution": "Compare admitted Git cat-file raw batch with a bounded parser. Disable hooks/config-driven filters/textconv/fetch; exact commit/tree/blob relations, resource limits and isolation. Qualify packed support separately from other backends.",
+        "work_performed": "Current loose-object scope preserved; no packed/worktree/alternate/remote implementation. FS-P01: No Git backend implementation or qualification change.",
+        "tests": "No repair execution in this limitation scope. Accepted ETAP02 retained; scoped FS-P01 observations do not close this gate.",
+        "evidence": [
+          "bp04-runtime-qualification.json",
+          "../planning/foundation-stabilization.json",
+          "../planning/bp04-first-stabilization-package.md",
+          "bp04-fs-p01.json"
+        ],
+        "remaining_blockers": "Qualify additional immutable repo backends before advertising general Git source acquisition; no fetch, filters or hooks by discovery.",
+        "execution": "NOT_RUN_IN_FS_P01"
+      },
+      "fs_p01": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "No Git backend implementation or qualification change.",
+        "evidence": "bp04-fs-p01.json",
+        "remaining_blockers": "Qualify additional immutable repo backends before advertising general Git source acquisition; no fetch, filters or hooks by discovery."
+      },
+      "fs_p02": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence.",
+        "evidence": "bp04-fs-p02.json",
+        "remaining_blockers": "Qualify additional immutable repo backends before advertising general Git source acquisition; no fetch, filters or hooks by discovery."
+      },
+      "fs_p03_gates": {
+        "title": "Bounded loose Git only",
+        "bp04_correctness": "No: FILE/bounded loose objects work",
+        "local_development": "No for FILE/loose scope",
+        "platform": "All platforms claiming extended Git support",
+        "public_distribution": "Before general Git support claim",
+        "future_packages": "Packed/worktree/alternate/remote reader scope",
+        "pre_bp05": "Packed Git optional for bounded FILE-first BP05; never claim it works",
+        "repair_ids": "H"
+      },
+      "fs_p03_a": {
+        "status": "UNCHANGED",
+        "tooling_repair": "NOT_APPLICABLE_TO_THIS_LIMITATION",
+        "work": "No repair/admission in this limitation scope. Existing operation-specific gate retained.",
+        "tests": "No new dependent test in this scope",
+        "new_installed_regression": "BLOCKED before Python/product start; no retry",
+        "evidence": "bp04-fs-p03-a.json",
+        "whole_id_status": "PARTIAL"
+      },
+      "current_authorization": {
+        "foundation_B": "OWNER_APPROVED_B0_AND_ISOLATION_BLOCKED",
+        "BP04_local": "OWNER_CONDITIONALLY_ACCEPTED_BOUNDED_DEPENDENCY",
+        "BP05": "OWNER_APPROVED_SYNTHETIC_OFFLINE_FILE_METADATA_ONLY_AUTHORING"
+      },
+      "bp05_authoring_01": {
+        "dependency": "Packed Git optional for bounded FILE-first BP05; never claim it works",
+        "actual_scope": "Supplied-byte memory-only kernel, not FILE acquisition/state/CLI/native execution",
+        "boundary": "Original operation-specific gate retained; no whole-ID closure",
+        "evidence": "bp05-authoring-01.json"
+      },
+      "bp05_authoring_02": {
+        "dependency": "Packed Git optional for bounded FILE-first BP05; never claim it works",
+        "actual_scope": "Supplied bytes/records only: paging, initial Instruction preview, task preparation and catalog checks; no FILE/state/CLI/native qualification",
+        "evidence": "bp05-authoring-02.json",
+        "boundary": "Operation-specific gate retained; no whole-ID closure or denied-operation retry"
+      },
+      "sm_01_local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "NON_GATING",
+        "result": "Pilot uses FILE only. Bounded loose Git backend limitation remains PARTIAL and no Git backend upgrade is claimed.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      },
+      "intensive_01_scope": "Retained open; trusted local development progresses independently. No blocked operation or platform/PBS qualification retried."
     },
     {
       "id": "FND-L08",
@@ -129,13 +843,117 @@
       "impact_on_next_packages": "BP04 state can progress. BP05 native/discovery/delivery and later extension execution need separate admission.",
       "security_impact": "Metadata and license strings cannot authorize execution, prove complete native discovery or model delivery.",
       "removal_condition": "Qualify each actual adapter/effective override scope, rights mechanism and executable backend separately before the corresponding claim.",
-      "planned_acceptance": "BP05 inert/native scope separately; BP08 before supported Stable claims.",
+      "planned_acceptance": "BP05 declared-page delivery acceptance; before any actual-client completeness or extension execution claim; BP08 verifies integration, not automatic closure.",
       "required_tests": [
         "Actual effective profile/managed/session override discovery",
         "Exact rights, ownership, isolation and native delivery negatives"
       ],
       "blocks": "NATIVE_DISCOVERY_AND_EXTENSION_ACTIVATION",
-      "blocks_independent_posix_implementation": false
+      "blocks_independent_posix_implementation": false,
+      "stabilization_work_items": [
+        "STAB-09"
+      ],
+      "first_resolution_gate": "BP05 declared-page delivery acceptance; before any actual-client completeness or extension execution claim",
+      "cause": "Declared metadata is implemented, while actual client effective-discovery/delivery/activation qualification is absent.",
+      "user_impact": "Inert metadata cannot prove complete instructions, execute extensions or grant rights.",
+      "current_verification": {
+        "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+        "stage02": "Current BP03 declared/inert cases PASS; actual-client completeness/activation NOT_RUN",
+        "historical_evidence": "../development/bp03.md",
+        "fresh_evidence": "bp04-runtime-qualification.json",
+        "scope_limit": "Current local owned macOS fixture only; no promotion of unexecuted platform/native claims",
+        "fs_p01": "No native client/effective-profile delivery or BP05 implementation; prior declared metadata scope retained.",
+        "fs_p02": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence."
+      },
+      "required_solution": "Separate declared transport evidence from actual client discovery/delivery/application; current rights and execution admission only where implemented",
+      "stage03": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "categories": [
+          "FRAMEWORK",
+          "OWNER",
+          "EXTERNAL"
+        ],
+        "bp04_relation": "NOT a current bounded BP04 blocker. Native effective-discovery/delivery/activation claims have their own later gates.",
+        "dependency_step": "R10",
+        "proposed_solution": "Prepare contract and actual-client qualification plan only. Implement reader delivery only after separate BP05 authorization; hashes/config files do not attest effective native scope.",
+        "work_performed": "Declared/inert BP03 scope retained; native profile attestation and delivery NOT_RUN. No BP05 implementation. FS-P01: No native client/effective-profile delivery or BP05 implementation; prior declared metadata scope retained.",
+        "tests": "No repair execution in this limitation scope. Accepted ETAP02 retained; scoped FS-P01 observations do not close this gate.",
+        "evidence": [
+          "bp04-runtime-qualification.json",
+          "../planning/foundation-stabilization.json",
+          "../planning/bp04-first-stabilization-package.md",
+          "bp04-fs-p01.json"
+        ],
+        "remaining_blockers": "Qualify each actual adapter/effective override scope, rights mechanism and executable backend separately before the corresponding claim.",
+        "execution": "NOT_RUN_IN_FS_P01"
+      },
+      "fs_p01": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "No native client/effective-profile delivery or BP05 implementation; prior declared metadata scope retained.",
+        "evidence": "bp04-fs-p01.json",
+        "remaining_blockers": "Qualify each actual adapter/effective override scope, rights mechanism and executable backend separately before the corresponding claim."
+      },
+      "fs_p02": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence.",
+        "evidence": "bp04-fs-p02.json",
+        "remaining_blockers": "Qualify each actual adapter/effective override scope, rights mechanism and executable backend separately before the corresponding claim."
+      },
+      "fs_p03_gates": {
+        "title": "Native instruction delivery",
+        "bp04_correctness": "No: declared inert BP03 metadata works",
+        "local_development": "No for inert declared-scope work",
+        "platform": "Each actual client and effective profile",
+        "public_distribution": "Before corresponding native-adapter claim",
+        "future_packages": "Reader/native delivery belongs to BP05 or later",
+        "pre_bp05": "A BP05 deliverable, not a circular prerequisite to start it",
+        "repair_ids": "J"
+      },
+      "fs_p03_a": {
+        "status": "UNCHANGED",
+        "tooling_repair": "NOT_APPLICABLE_TO_THIS_LIMITATION",
+        "work": "No repair/admission in this limitation scope. Existing operation-specific gate retained.",
+        "tests": "No new dependent test in this scope",
+        "new_installed_regression": "BLOCKED before Python/product start; no retry",
+        "evidence": "bp04-fs-p03-a.json",
+        "whole_id_status": "PARTIAL"
+      },
+      "current_authorization": {
+        "foundation_B": "OWNER_APPROVED_B0_AND_ISOLATION_BLOCKED",
+        "BP04_local": "OWNER_CONDITIONALLY_ACCEPTED_BOUNDED_DEPENDENCY",
+        "BP05": "OWNER_APPROVED_SYNTHETIC_OFFLINE_FILE_METADATA_ONLY_AUTHORING"
+      },
+      "bp05_authoring_01": {
+        "dependency": "A BP05 deliverable, not a circular prerequisite to start it",
+        "actual_scope": "Supplied-byte memory-only kernel, not FILE acquisition/state/CLI/native execution",
+        "boundary": "Original operation-specific gate retained; no whole-ID closure",
+        "evidence": "bp05-authoring-01.json"
+      },
+      "bp05_authoring_02": {
+        "dependency": "A BP05 deliverable, not a circular prerequisite to start it",
+        "actual_scope": "Supplied bytes/records only: paging, initial Instruction preview, task preparation and catalog checks; no FILE/state/CLI/native qualification",
+        "evidence": "bp05-authoring-02.json",
+        "boundary": "Operation-specific gate retained; no whole-ID closure or denied-operation retry"
+      },
+      "sm_01_local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "ASSISTED_LOCAL_READ_OBSERVED_FULL_CLIENT_OPEN",
+        "result": "Actual installed operator pages reach the current root tool context; generic client receipt/application/effective native discovery remain unknown. Matched A/B/C arm control unavailable in exposed tools.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      },
+      "daily_01": {
+        "status": "PARTIAL",
+        "local_observation": "Existing Codex native task handoff completed two actual tasks; exact session model/effort/settings and reported token totals observed. Earlier interface-observability blocker has a supported local-session-data route; generic client delivery/use and full discovery are not qualified.",
+        "evidence": "daily-01.md",
+        "global_status_unchanged": "PARTIAL"
+      },
+      "intensive_01_scope": "Current mvp-next exact candidate: BP01-BP04, BP05 installed, catalog/FILE and in-process memory/workflow checked locally; broader platform/distribution qualification remains partial."
     },
     {
       "id": "FND-L09",
@@ -145,7 +963,7 @@
       "impact_on_next_packages": "BP05 may use admitted POSIX metadata state. Windows state, retained-object backups/hot-journal repair and native integration remain separately blocked.",
       "security_impact": "Host must protect native libraries and owned local namespace/ancestors against hostile same-user writers. Historical rights/PASS never grant current authority.",
       "removal_condition": "Qualify each actual native runtime/VFS/filesystem, exact object inventory backup/restore, crash recovery and current rights mechanism before claiming support.",
-      "planned_acceptance": "Separate dependent BP05-BP08 gates; required before corresponding Stable support claim.",
+      "planned_acceptance": "Before each native client launch or native state/platform admission, including dependent BP05 use; BP08 verifies integration, not automatic closure.",
       "required_tests": [
         "Actual supported filesystem/native library admission and hostile swap boundary",
         "Full retained-object manifests and corruption/missing-object backup/restore negatives",
@@ -153,24 +971,231 @@
         "Current rights/revocation and source/config freshness end-to-end"
       ],
       "blocks": "UNQUALIFIED_NATIVE_STATE_AND_RETAINED_OBJECT_RECOVERY",
-      "blocks_independent_posix_implementation": false
+      "blocks_independent_posix_implementation": false,
+      "stabilization_work_items": [
+        "STAB-06"
+      ],
+      "first_resolution_gate": "Before each native client launch or native state/platform admission, including dependent BP05 use",
+      "cause": "Current recovery is metadata-only; retained objects, hot-journal repair and full native filesystem admission are separate unimplemented/unqualified scopes.",
+      "user_impact": "Backups with retained objects are refused and recovery does not replay authority or external effects.",
+      "current_verification": {
+        "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+        "stage02": "Local metadata backup/restore and abrupt/committed recovery PASS; retained objects/hot-journal repair unsupported; forced termination BLOCKED; power loss NOT_RUN",
+        "historical_evidence": "../development/bp04.md",
+        "fresh_evidence": "bp04-runtime-qualification.json",
+        "scope_limit": "Current local owned macOS fixture only; no promotion of unexecuted platform/native claims",
+        "fs_p01": "Fresh existing-runtime boundary/provider observation; no full object recovery/hot-journal repair implementation, no forced termination retry or power-loss test.",
+        "fs_p02": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence."
+      },
+      "required_solution": "Exact interpreter/native dependencies/import roots/provider identity, enforced host boundary and supported local filesystem scope Separately implement and qualify complete retained-object inventory/manifests, owned copy/publication and checkpoint/hot-journal recovery before dependent use; preserve metadata-only refusal meanwhile.",
+      "stage03": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "categories": [
+          "BP04",
+          "PLATFORM",
+          "FRAMEWORK",
+          "OWNER",
+          "EXTERNAL"
+        ],
+        "bp04_relation": "DIRECT: native/VFS/filesystem state boundary. CONDITIONAL: retained objects/hot-journal repair and physical power loss where claimed; metadata-only scope remains bounded.",
+        "dependency_step": "R09",
+        "proposed_solution": "Separate native namespace qualification from full object manifests, owned copy/publication and checkpoint/recovery design. Preserve authority/replay and metadata-only refusals until separately approved implementation and tests.",
+        "work_performed": "Local metadata recovery evidence preserved; full objects/hot-journal repair unsupported, forced termination BLOCKED, power loss NOT_RUN. FS-P01: Fresh existing-runtime boundary/provider observation; no full object recovery/hot-journal repair implementation, no forced termination retry or power-loss test.",
+        "tests": "FS-P01 preservation/provider/boundary checks as scoped in bp04-fs-p01.json; prior ETAP02 retained. No new platform/product/stress execution; crypto cases BLOCKED.",
+        "evidence": [
+          "bp04-runtime-qualification.json",
+          "../planning/foundation-stabilization.json",
+          "../planning/bp04-first-stabilization-package.md",
+          "bp04-fs-p01.json"
+        ],
+        "remaining_blockers": "Qualify each actual native runtime/VFS/filesystem, exact object inventory backup/restore, crash recovery and current rights mechanism before claiming support.",
+        "execution": "PARTIAL_EXECUTED_INTAKE_ONLY"
+      },
+      "fs_p01": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "Fresh existing-runtime boundary/provider observation; no full object recovery/hot-journal repair implementation, no forced termination retry or power-loss test.",
+        "evidence": "bp04-fs-p01.json",
+        "remaining_blockers": "Qualify each actual native runtime/VFS/filesystem, exact object inventory backup/restore, crash recovery and current rights mechanism before claiming support."
+      },
+      "fs_p02": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence.",
+        "evidence": "bp04-fs-p02.json",
+        "remaining_blockers": "Qualify each actual native runtime/VFS/filesystem, exact object inventory backup/restore, crash recovery and current rights mechanism before claiming support."
+      },
+      "fs_p03_gates": {
+        "title": "Recovery beyond metadata",
+        "bp04_correctness": "Metadata local PASS; native profile and unsupported recovery remain gated",
+        "local_development": "No for accepted metadata-only synthetic fixture",
+        "platform": "Actual VFS/local filesystem only",
+        "public_distribution": "Before advertised object/hot-journal/crash guarantees",
+        "future_packages": "Full retained-object backup before first retained-object feature",
+        "pre_bp05": "Metadata-only BP05 can proceed conditionally; retained objects and repair stay denied",
+        "repair_ids": "B,F,I"
+      },
+      "fs_p03_a": {
+        "status": "UNCHANGED",
+        "tooling_repair": "NOT_APPLICABLE_TO_THIS_LIMITATION",
+        "work": "No repair/admission in this limitation scope. Existing operation-specific gate retained.",
+        "tests": "No new dependent test in this scope",
+        "new_installed_regression": "BLOCKED before Python/product start; no retry",
+        "evidence": "bp04-fs-p03-a.json",
+        "whole_id_status": "PARTIAL"
+      },
+      "current_authorization": {
+        "foundation_B": "OWNER_APPROVED_B0_AND_ISOLATION_BLOCKED",
+        "BP04_local": "OWNER_CONDITIONALLY_ACCEPTED_BOUNDED_DEPENDENCY",
+        "BP05": "OWNER_APPROVED_SYNTHETIC_OFFLINE_FILE_METADATA_ONLY_AUTHORING"
+      },
+      "bp05_authoring_01": {
+        "dependency": "Metadata-only BP05 can proceed conditionally; retained objects and repair stay denied",
+        "actual_scope": "Supplied-byte memory-only kernel, not FILE acquisition/state/CLI/native execution",
+        "boundary": "Original operation-specific gate retained; no whole-ID closure",
+        "evidence": "bp05-authoring-01.json"
+      },
+      "bp05_authoring_02": {
+        "dependency": "Metadata-only BP05 can proceed conditionally; retained objects and repair stay denied",
+        "actual_scope": "Supplied bytes/records only: paging, initial Instruction preview, task preparation and catalog checks; no FILE/state/CLI/native qualification",
+        "evidence": "bp05-authoring-02.json",
+        "boundary": "Operation-specific gate retained; no whole-ID closure or denied-operation retry"
+      },
+      "sm_01_local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "METADATA_LOCAL_TESTS_PASS_FULL_RECOVERY_OPEN",
+        "result": "Actual BP04 backup/recovery/integrity/concurrency cases pass. Full-object, power-loss and previously denied external termination remain outside local profile/unexecuted.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      },
+      "intensive_01_scope": "Retained open; trusted local development progresses independently. No blocked operation or platform/PBS qualification retried."
     },
     {
       "id": "FND-L10",
       "status": "BLOCKED",
-      "scope": "Hosted BP04 positive SQLite state qualification: three Linux SDKs3.46.1 and macOS/Windows SDK3.50.4 are below accepted minimum3.51.3; each has41required BP04 cases skipped at historical9fd8426 checkpoint; descriptor regressions increase current mandatory state coverage to46 cases.",
+      "scope": "Hosted BP04 positive SQLite state qualification: three Linux SDKs3.46.1 and macOS/Windows SDK3.50.4 are below accepted minimum3.51.3. Historical9fd8426 has41required skips per cell; badde43 has46. Local8ba2b0f source contains51required POSIX state cases plus1Windows-only denial; hosted execution of the expanded suite is NOT_RUN.",
       "evidence": "bp04-platforms.json",
       "impact_on_next_packages": "Independent BP05 work may use the separately qualified local macOS/SQLite3.54.0 metadata backend. Stock hosted POSIX/Windows SDKs do not qualify BP04 state; Windows also lacks safe source/state handles.",
       "security_impact": "Do not lower the native floor, substitute older libraries or infer admission from the Python version/job SUCCESS. No native libraries or global installations were modified.",
       "removal_condition": "Admit exact SQLite>=3.51.3 source/build/native-loader/filesystem per supported OS/runtime and execute every applicable positive and negative BP04 state/lifecycle/recovery test with zero required skips. Retain all other native/rights gates. Any alternative exact-build profile requires owner-approved SQ-COMPAT-01 and complete security/integrity/positive-test evidence; no amendment is active.",
-      "planned_acceptance": "Before dependent platform support and BP08/Stable qualification; does not block independent admitted local-core implementation.",
+      "planned_acceptance": "BP04 report and owner acceptance, before BP05 persistence; BP08 verifies integration, not automatic closure.",
       "required_tests": [
         "Actual above-floor pinned native SQLite build and loader/rights admission",
-        "All46current applicable BP04 state cases (the original41 plus5descriptor-lifetime regressions) per claimed platform, plus regressions",
+        "All51current applicable POSIX BP04 state cases (original41 plus5descriptor-lifetime and5journal/snapshot regressions) per claimed platform, plus BP01-BP03 regressions; separate Windows backend-denial case does not qualify positive state",
         "Windows independently qualified safe path backend before state/source support"
       ],
       "blocks": "HOSTED_BP04_STATE_AND_STABLE_PLATFORM_SUPPORT",
-      "blocks_independent_posix_implementation": false
+      "blocks_independent_posix_implementation": false,
+      "stabilization_work_items": [
+        "STAB-01"
+      ],
+      "first_resolution_gate": "BP04 report and owner acceptance, before BP05 persistence",
+      "cause": "Historical hosted SQLite builds are below the unchanged3.51.3floor; older exact-build research profiles remain NOT_ADMITTED.",
+      "user_impact": "Hosted positive BP04 state qualification remains blocked despite successful surrounding jobs.",
+      "current_verification": {
+        "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+        "stage02": "Current above-floor Apple3.54.0 local51BP04 PASS; published below-floor hosted qualification remains BLOCKED; no new CI",
+        "historical_evidence": "bp04-platforms.json",
+        "fresh_evidence": "bp04-runtime-qualification.json",
+        "scope_limit": "Current local owned macOS fixture only; no promotion of unexecuted platform/native claims",
+        "fs_p01": "Current Apple3.54.0 identity/defaultunix/options and411loaded images observed; stock hosted below-floor builds remain NOT_ADMITTED. Ready bundle names/digests are availability-only; actual SQLite binary contents not qualified.",
+        "fs_p02": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence."
+      },
+      "required_solution": "Select exact reproducible per-OS runtime/provider profiles, source/build/authenticity/rights/VFS/filesystem evidence; all applicable BP04 and BP01–BP03 checks with zero mandatory skips. Floor3.51.3 unchanged.",
+      "stage03": {
+        "initial_status": "BLOCKED",
+        "final_status": "BLOCKED",
+        "categories": [
+          "BP04",
+          "PLATFORM",
+          "DISTRIBUTION",
+          "FRAMEWORK",
+          "OWNER",
+          "EXTERNAL"
+        ],
+        "bp04_relation": "DIRECT: exact hosted/provider BP04 qualification. Local above-floor state PASS does not admit stock below-floor profiles.",
+        "dependency_step": "R03",
+        "proposed_solution": "Select exact reproducible per-OS runtime/provider profiles, source/build/authenticity/rights/VFS/filesystem evidence; all applicable BP04 and BP01–BP03 checks with zero mandatory skips. Floor3.51.3 unchanged.",
+        "work_performed": "Local Apple3.54.0 and hosted3.46.1/3.50.4 results retained. Current upstream download availability is not a qualified Python binding. FS-P01: Current Apple3.54.0 identity/defaultunix/options and411loaded images observed; stock hosted below-floor builds remain NOT_ADMITTED. Ready bundle names/digests are availability-only; actual SQLite binary contents not qualified.",
+        "tests": "FS-P01 preservation/provider/boundary checks as scoped in bp04-fs-p01.json; prior ETAP02 retained. No new platform/product/stress execution; crypto cases BLOCKED.",
+        "evidence": [
+          "bp04-runtime-qualification.json",
+          "../planning/foundation-stabilization.json",
+          "../planning/bp04-first-stabilization-package.md",
+          "bp04-fs-p01.json"
+        ],
+        "remaining_blockers": "Admit exact SQLite>=3.51.3 source/build/native-loader/filesystem per supported OS/runtime and execute every applicable positive and negative BP04 state/lifecycle/recovery test with zero required skips. Retain all other native/rights gates. Any alternative exact-build profile requires owner-approved SQ-COMPAT-01 and complete security/integrity/positive-test evidence; no amendment is active.",
+        "execution": "PARTIAL_EXECUTED_INTAKE_ONLY"
+      },
+      "fs_p01": {
+        "initial_status": "BLOCKED",
+        "final_status": "BLOCKED",
+        "work_performed": "Current Apple3.54.0 identity/defaultunix/options and411loaded images observed; stock hosted below-floor builds remain NOT_ADMITTED. Ready bundle names/digests are availability-only; actual SQLite binary contents not qualified.",
+        "evidence": "bp04-fs-p01.json",
+        "remaining_blockers": "Admit exact SQLite>=3.51.3 source/build/native-loader/filesystem per supported OS/runtime and execute every applicable positive and negative BP04 state/lifecycle/recovery test with zero required skips. Retain all other native/rights gates. Any alternative exact-build profile requires owner-approved SQ-COMPAT-01 and complete security/integrity/positive-test evidence; no amendment is active."
+      },
+      "fs_p02": {
+        "initial_status": "BLOCKED",
+        "final_status": "BLOCKED",
+        "work_performed": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence.",
+        "evidence": "bp04-fs-p02.json",
+        "remaining_blockers": "Admit exact SQLite>=3.51.3 source/build/native-loader/filesystem per supported OS/runtime and execute every applicable positive and negative BP04 state/lifecycle/recovery test with zero required skips. Retain all other native/rights gates. Any alternative exact-build profile requires owner-approved SQ-COMPAT-01 and complete security/integrity/positive-test evidence; no amendment is active."
+      },
+      "fs_p03_gates": {
+        "title": "Below-floor hosted SQLite",
+        "bp04_correctness": "Hard blocker on those builds; accepted local3.54 unaffected",
+        "local_development": "No on existing fixture; blocked on below-floor providers",
+        "platform": "Historical hosted Linux/macOS/Windows cells",
+        "public_distribution": "Each shipped provider must meet unchanged floor and exact profile",
+        "future_packages": "Persistence on each new profile requires qualification",
+        "pre_bp05": "Existing local fixture distinct; all new profiles require B/F",
+        "repair_ids": "A,B,F"
+      },
+      "fs_p03_a": {
+        "status": "PARTIAL",
+        "tooling_repair": "PASS",
+        "work": "Qualification exit/content/applicability gate repaired and independently tested; missing actual platform/provider evidence is not closed.",
+        "tests": "7methods/62subprocess scenarios normal and optimized;12OS/suite data profiles; synthetic maintainer scope only",
+        "new_installed_regression": "BLOCKED before Python/product start; no retry",
+        "evidence": "bp04-fs-p03-a.json",
+        "whole_id_status": "BLOCKED"
+      },
+      "current_authorization": {
+        "foundation_B": "OWNER_APPROVED_B0_AND_ISOLATION_BLOCKED",
+        "BP04_local": "OWNER_CONDITIONALLY_ACCEPTED_BOUNDED_DEPENDENCY",
+        "BP05": "OWNER_APPROVED_SYNTHETIC_OFFLINE_FILE_METADATA_ONLY_AUTHORING"
+      },
+      "bp05_authoring_01": {
+        "dependency": "Existing local fixture distinct; all new profiles require B/F",
+        "actual_scope": "Supplied-byte memory-only kernel, not FILE acquisition/state/CLI/native execution",
+        "boundary": "Original operation-specific gate retained; no whole-ID closure",
+        "evidence": "bp05-authoring-01.json"
+      },
+      "fs_p03_b": {
+        "status": "BLOCKED",
+        "work": "Read-only exact asset/verifier/preservation preflight; no authenticated candidate or native execution",
+        "evidence": "bp04-fs-p03-b.json",
+        "whole_id_status": "BLOCKED"
+      },
+      "bp05_authoring_02": {
+        "dependency": "Existing local fixture distinct; all new profiles require B/F",
+        "actual_scope": "Supplied bytes/records only: paging, initial Instruction preview, task preparation and catalog checks; no FILE/state/CLI/native qualification",
+        "evidence": "bp05-authoring-02.json",
+        "boundary": "Operation-specific gate retained; no whole-ID closure or denied-operation retry"
+      },
+      "sm_01_local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "LOCAL_SQLITE_FLOOR_PASS_HOSTED_OPEN",
+        "result": "Actual retained-runtime SQLite3.54.0 meets unchanged3.51.3 floor; hosted stock-provider/platform cells remain BLOCKED.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "BLOCKED",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      },
+      "intensive_01_scope": "Retained open; trusted local development progresses independently. No blocked operation or platform/PBS qualification retried."
     },
     {
       "id": "FND-L11",
@@ -178,9 +1203,9 @@
       "scope": "C06 raw-descriptor lifetime invariant and older-build qualification reopened",
       "evidence": "bp04.md;../development/sqlite-compatibility.md",
       "impact_on_next_packages": "BP05-BP08 persistent operations require corrected qualified C06. No BP05 starts before owner BP04 acceptance; independent design scope remains unchanged.",
-      "security_impact": "Raw closing a live SQLite inode can release POSIX locks. Linux3.46.1 synthetic negative control reproduced exclusion loss; no data was written or corruption claimed. Managed C06 fix passed installed local46applicable cases; hosted positive product tests remain BLOCKED by current floor.",
+      "security_impact": "Raw closing a live SQLite inode can release POSIX locks. Historical raw-close controls changed no rows or claimed corruption. Current rebuilt local fixture passed51applicable BP04cases and managed-descriptor/CAS native checks; forced termination remains BLOCKED and hosted/native release evidence incomplete.",
       "removal_condition": "Independent exact-artifact review of fix, all mandatory applicable product state tests including two-process exclusion, failed-connect cleanup, cursor-close and backup/restore guards on every claimed build/VFS; unresolved known issues remain blocking.",
-      "planned_acceptance": "BP04 owner gate for correction/policy proposal; native platform admission before dependent support and BP08/Stable.",
+      "planned_acceptance": "BP04 report and owner acceptance, before BP05 persistence; BP08 verifies integration, not automatic closure.",
       "required_tests": [
         "No raw DB opens while a managed connection is live",
         "Separate-process writer exclusion before/after identity check",
@@ -188,7 +1213,136 @@
         "Full BP01-BP04 installed lifecycle and recovery regression per admitted platform"
       ],
       "blocks": "BP04_ACCEPTANCE_AND_UNQUALIFIED_NATIVE_PLATFORM_RELEASE",
-      "blocks_independent_posix_implementation": false
+      "blocks_independent_posix_implementation": false,
+      "stabilization_work_items": [
+        "STAB-01"
+      ],
+      "first_resolution_gate": "BP04 report and owner acceptance, before BP05 persistence",
+      "cause": "Earlier raw descriptor closes could release POSIX locks; corrected ownership and held snapshots need exact-artifact regression and per-build qualification.",
+      "user_impact": "Local corrected product results are accepted; full per-build/native BP04 acceptance remains held.",
+      "current_verification": {
+        "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+        "stage02": "Current exact wheel51BP04 PASS plus managed-descriptor/CAS/native tests; required forced termination BLOCKED and per-build/global qualification incomplete",
+        "historical_evidence": "bp04.md;../development/sqlite-compatibility.md",
+        "fresh_evidence": "bp04-runtime-qualification.json",
+        "scope_limit": "Current local owned macOS fixture only; no promotion of unexecuted platform/native claims",
+        "fs_p01": "Retained exact wheel/source/inventory integrity PASS; accepted local product/CAS/descriptor tests remain historical. No integrity-code changes or native stress rerun; forced termination BLOCKED and global profile gates open.",
+        "fs_p02": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence."
+      },
+      "required_solution": "Corrected held-snapshot state path, exact native identity/patch/VFS evidence, explicit NOT_ADMITTED decisions and regression reports",
+      "stage03": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "categories": [
+          "BP04",
+          "PLATFORM",
+          "FRAMEWORK",
+          "OWNER",
+          "EXTERNAL"
+        ],
+        "bp04_relation": "DIRECT: overall BP04 integrity/native acceptance. Local code correction/tests/review are accepted; per-build and blocked recovery evidence remain open.",
+        "dependency_step": "R07",
+        "proposed_solution": "Qualify corrected exact artifacts per admitted platform; concurrency/descriptor/backup/recovery regression and independent review. Forced termination stays BLOCKED unless actual authorized host conditions change; never retry denial or substitute self-exit.",
+        "work_performed": "Owner accepted local ETAP02 product PASS. Prior independent code/evidence review preserved; no promotion to global qualification. FS-P01: Retained exact wheel/source/inventory integrity PASS; accepted local product/CAS/descriptor tests remain historical. No integrity-code changes or native stress rerun; forced termination BLOCKED and global profile gates open.",
+        "tests": "FS-P01 preservation/provider/boundary checks as scoped in bp04-fs-p01.json; prior ETAP02 retained. No new platform/product/stress execution; crypto cases BLOCKED.",
+        "evidence": [
+          "bp04-runtime-qualification.json",
+          "../planning/foundation-stabilization.json",
+          "../planning/bp04-first-stabilization-package.md",
+          "bp04-fs-p01.json"
+        ],
+        "remaining_blockers": "Independent exact-artifact review of fix, all mandatory applicable product state tests including two-process exclusion, failed-connect cleanup, cursor-close and backup/restore guards on every claimed build/VFS; unresolved known issues remain blocking.",
+        "execution": "PARTIAL_EXECUTED_INTAKE_ONLY"
+      },
+      "fs_p01": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "Retained exact wheel/source/inventory integrity PASS; accepted local product/CAS/descriptor tests remain historical. No integrity-code changes or native stress rerun; forced termination BLOCKED and global profile gates open.",
+        "evidence": "bp04-fs-p01.json",
+        "remaining_blockers": "Independent exact-artifact review of fix, all mandatory applicable product state tests including two-process exclusion, failed-connect cleanup, cursor-close and backup/restore guards on every claimed build/VFS; unresolved known issues remain blocking."
+      },
+      "fs_p02": {
+        "initial_status": "PARTIAL",
+        "final_status": "PARTIAL",
+        "work_performed": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence.",
+        "evidence": "bp04-fs-p02.json",
+        "remaining_blockers": "Independent exact-artifact review of fix, all mandatory applicable product state tests including two-process exclusion, failed-connect cleanup, cursor-close and backup/restore guards on every claimed build/VFS; unresolved known issues remain blocking."
+      },
+      "fs_p03_gates": {
+        "title": "Integrity/per-build evidence",
+        "bp04_correctness": "Prior descriptor/snapshot bug fixed; no known open local code failure",
+        "local_development": "Existing accepted regression remains usable",
+        "platform": "Per-build native/hosted/recovery evidence incomplete",
+        "public_distribution": "Before integrity/recovery claim for each new build",
+        "future_packages": "Dependent persistent flows inherit exact profile",
+        "pre_bp05": "No unresolved local integrity defect; new artifact requires affected regressions/review",
+        "repair_ids": "A,B,F"
+      },
+      "fs_p03_a": {
+        "status": "PARTIAL",
+        "tooling_repair": "PASS",
+        "work": "Qualification exit/content/applicability gate repaired and independently tested; missing actual platform/provider evidence is not closed.",
+        "tests": "7methods/62subprocess scenarios normal and optimized;12OS/suite data profiles; synthetic maintainer scope only",
+        "new_installed_regression": "BLOCKED before Python/product start; no retry",
+        "evidence": "bp04-fs-p03-a.json",
+        "whole_id_status": "PARTIAL"
+      },
+      "current_authorization": {
+        "foundation_B": "OWNER_APPROVED_B0_AND_ISOLATION_BLOCKED",
+        "BP04_local": "OWNER_CONDITIONALLY_ACCEPTED_BOUNDED_DEPENDENCY",
+        "BP05": "OWNER_APPROVED_SYNTHETIC_OFFLINE_FILE_METADATA_ONLY_AUTHORING"
+      },
+      "bp05_authoring_01": {
+        "dependency": "No unresolved local integrity defect; new artifact requires affected regressions/review",
+        "actual_scope": "Supplied-byte memory-only kernel, not FILE acquisition/state/CLI/native execution",
+        "boundary": "Original operation-specific gate retained; no whole-ID closure",
+        "evidence": "bp05-authoring-01.json"
+      },
+      "fs_p03_b": {
+        "status": "BLOCKED",
+        "work": "Read-only exact asset/verifier/preservation preflight; no authenticated candidate or native execution",
+        "evidence": "bp04-fs-p03-b.json",
+        "whole_id_status": "PARTIAL"
+      },
+      "bp05_authoring_02": {
+        "dependency": "No unresolved local integrity defect; new artifact requires affected regressions/review",
+        "actual_scope": "Supplied bytes/records only: paging, initial Instruction preview, task preparation and catalog checks; no FILE/state/CLI/native qualification",
+        "evidence": "bp05-authoring-02.json",
+        "boundary": "Operation-specific gate retained; no whole-ID closure or denied-operation retry"
+      },
+      "sm_01_local": {
+        "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
+        "applicability": "EXACT_LOCAL_CANDIDATE_TESTS_PASS_BROADER_OPEN",
+        "result": "Current exact BP05 artifact installed/uninstalled and BP01–BP04/BP05 native fixture tests pass. No other build/platform/public/native-client qualification follows.",
+        "evidence": "sm-01-local-mvp.md",
+        "global_status_unchanged": "PARTIAL",
+        "platform_controls": "UNCHANGED",
+        "old_denied_operations": "NOT_RETRIED"
+      },
+      "intensive_01_scope": "Retained open; trusted local development progresses independently. No blocked operation or platform/PBS qualification retried."
     }
-  ]
+  ],
+  "stage03": {
+    "status": "FS_P02_PARTIAL_RIGHTS_OPEN",
+    "local_stage02_acceptance": "OWNER_ACCEPTED_PASS",
+    "overall_BP04": "PARTIAL/HOLD",
+    "categories": {
+      "BP04": "BP04 qualification",
+      "PLATFORM": "Platform qualification",
+      "DISTRIBUTION": "Product distribution in the affected payload/support scope",
+      "FRAMEWORK": "Full Framework qualification",
+      "OWNER": "Owner decision required before the proposed scope/tool/design change",
+      "EXTERNAL": "External environment or vendor evidence required"
+    },
+    "category_rule": "Overlapping categories with exact bp04_relation and payload/support scope; not every limitation blocks bounded local BP04. OWNER identifies decisions, never permission to waive security or required tests.",
+    "preservation": "Current runtime, source, build/checksum and test evidence preserved; no rebuild/install/backend change.",
+    "first_package": "../planning/bp04-first-stabilization-package.md",
+    "first_package_result": "bp04-fs-p01.json",
+    "next_owner_decision": "FS-P03 proposed runtime export manifest and remaining per-file notice/source mapping"
+  },
+  "fs_p03": "Architecture direction accepted; A tooling repair executed PASS with installed regression BLOCKED. All11whole-ID statuses and original criteria unchanged.",
+  "current_decision": "B approved/blocked; local BP04 conditionally accepted; restricted BP05 authoring approved/started. All11original statuses/criteria retained.",
+  "intensive_01": "Owner-authorized functional implementation and parallel work; all11 limitations retained. Current-client catalog selection is separate from unexecuted matched27trials.",
+  "intensive-02": "Bounded trusted-local candidate and APIs checked; all11 original limitations retained, no blocked operation retried.",
+  "intensive-03": "Bounded trusted-local candidate and APIs checked; all11 original limitations retained, no blocked operation retried."
 }

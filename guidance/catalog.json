@@ -1,0 +1,42 @@
+{
+  "format_version": "1.0",
+  "license_expression": "MIT",
+  "entries": [
+    {
+      "id": "project-quality",
+      "kind": "SKILL",
+      "path": "guidance/project-quality.md",
+      "description": "Preserve project boundaries, exact evidence, and mandatory task acceptance.",
+      "requires": [],
+      "mandatory": true
+    },
+    {
+      "id": "implementation",
+      "kind": "SKILL",
+      "path": "guidance/implementation.md",
+      "description": "Implement or repair trusted project code using existing architecture and focused regression tests.",
+      "requires": [
+        "verification"
+      ],
+      "mandatory": false
+    },
+    {
+      "id": "verification",
+      "kind": "SKILL",
+      "path": "guidance/verification.md",
+      "description": "Test behavior, negative cases and regressions; distinguish executed checks from unknown evidence.",
+      "requires": [],
+      "mandatory": false
+    },
+    {
+      "id": "independent-review",
+      "kind": "AGENT",
+      "path": "guidance/independent-review.md",
+      "description": "Independently review substantive changes for correctness and regressions; require a distinct reviewer.",
+      "requires": [
+        "verification"
+      ],
+      "mandatory": false
+    }
+  ]
+}

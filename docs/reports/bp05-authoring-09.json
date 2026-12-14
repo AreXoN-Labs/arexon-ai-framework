@@ -1,0 +1,2280 @@
+{
+  "format_version": "1.0",
+  "package": "BP05-AUTHORING-09",
+  "status": "PARTIAL",
+  "owner_selection_acceptance": "FAIL",
+  "scope": "Local supplied-source code, actual cooperative existing-host model selection; no installed/native/platform qualification",
+  "observed_utc": "2026-12-14T13:23:06.055790+00:00",
+  "benchmark": {
+    "case_count": 36,
+    "stage_count": 40,
+    "gold_sha256": "a21b6c77b1830abbd417363d848a7ebe2a1a31575ad7f673971c9aee415938ce",
+    "protocol_sha256": "56293ed90a29f716098664620911551df9994f8d76b3a43dc05d108186ad5b92",
+    "metric_definition_sha256": "a37ac3c9a6c5a1a845b052a46b935c8165535e6f65a8d22a54f9631a14c0a612",
+    "engine_sha256": "698dfcbc9362839ab62899b28e1999beb8e7310d3f56a8f0ea7109f1062f948d",
+    "proposal_sha256": "aa55ea458d6ea1356d380ca6320b1e09b918b3194fac6ec452f7d2e3c7caf26b",
+    "source_code_fingerprints": {
+      "new4": "52f212b2bb614739fde94fedcafd2fca13dcd4bb2f990c8846925c58670e9381",
+      "rules18": "31527c44a98aae6f10015d0d82cef4cfc2740b46c118da8fb25efaf35d9d1fa3"
+    },
+    "raw_sha256": "8e8ce6e5bdb0597e7b18feb2456444bbf9108a14fd166f0d87f8cb483ab8e1a0",
+    "execution_freeze_sha256": "042520942f080ff5eda5c68d46cbc4ecc520bd0e3c18459c573dd7ecc0788c2a",
+    "collection_complete": true,
+    "model_cost": {
+      "catalog_bytes": 58058,
+      "catalog_scope": "INCLUDED_IN complete decision-request, not added twice",
+      "decision_request_bytes": 77890,
+      "proposal_bytes": 18854,
+      "actual_model_alias_artifact_bytes": 8188,
+      "host_decision_wall_ns": 155125926792,
+      "scope": "Observed prepared artifact sizes and captured ROOT workflow elapsed only; no total-provider-byte/token or per-task marginal-saving claim",
+      "extra_render_tool_provider_overhead": "UNAVAILABLE; not0; observed ROOT input-read/capture limitations retained separately in actual model capture artifact",
+      "provider_model_identifier": "UNAVAILABLE",
+      "provider_usage": "UNAVAILABLE",
+      "provider_billable_or_inference_call_count": "UNAVAILABLE",
+      "framework_provider_api_requests": 0
+    },
+    "limitations": [
+      "Prior authoring07/08 evaluator knowledge and broad existing ROOT conversation context disclosed; not isolated inference",
+      "Current ROOT actual selection is cooperatively attested; JSON does not authenticate provider execution",
+      "AI/HYBRID32explicit serialization versus unchanged RULES legacy retrieval hints; no matched-budget/root-semantics claim",
+      "One immutable model choice set reused across AI/HYBRID; no feedback refinement",
+      "Byte reduction diagnostic, no90percent hard gate or token estimate",
+      "Python traced allocations are not RSS/native heap; pre-existing corpus excluded",
+      "Decision-reused trial totals exclude separate initial validation/remember prime and are not complete cold end-to-end/provider latency; per-case1entry/defaultcapacity32 cache, no additional model call",
+      "AI_HOST and HYBRID both honor actual USE/OMIT; all raw candidate Skill closure preserved; labels/rationales are not semantic proof",
+      "Cached setup-plus-warm-prepare arithmetic excludes priming and is not a cold end-to-end measurement; report prepare and prime separately",
+      "Finite independently reviewed gold is a source-selection oracle, not task-execution or population-wide correctness proof"
+    ],
+    "arms": {
+      "RULES": {
+        "exact_stages": 8,
+        "complete_tasks": 34,
+        "metrics": {
+          "skills": {
+            "selected": 69,
+            "allowed_selected": 28,
+            "raw_required_groups": 50,
+            "required_groups": 50,
+            "matched_groups": 26,
+            "missing_groups": 24,
+            "false_id_count": 41,
+            "precision": 0.4057971014492754,
+            "required_group_recall": 0.52,
+            "mixed_f1": 0.4558547276142768,
+            "strict_group_precision": 0.37681159420289856,
+            "strict_group_f1": 0.4369747899159664
+          },
+          "agents": {
+            "selected": 49,
+            "allowed_selected": 24,
+            "raw_required_groups": 7,
+            "required_groups": 7,
+            "matched_groups": 6,
+            "missing_groups": 1,
+            "false_id_count": 25,
+            "precision": 0.4897959183673469,
+            "required_group_recall": 0.8571428571428571,
+            "mixed_f1": 0.6233766233766234,
+            "strict_group_precision": 0.12244897959183673,
+            "strict_group_f1": 0.21428571428571427
+          },
+          "sources": {
+            "selected": 155,
+            "allowed_selected": 89,
+            "raw_required_groups": 97,
+            "required_groups": 97,
+            "matched_groups": 69,
+            "missing_groups": 28,
+            "false_id_count": 66,
+            "precision": 0.5741935483870968,
+            "required_group_recall": 0.711340206185567,
+            "mixed_f1": 0.6354511589403974,
+            "strict_group_precision": 0.44516129032258067,
+            "strict_group_f1": 0.5476190476190477
+          }
+        },
+        "task_union_metrics": {
+          "skills": {
+            "selected": 69,
+            "allowed_selected": 28,
+            "raw_required_groups": 50,
+            "required_groups": 46,
+            "matched_groups": 26,
+            "missing_groups": 20,
+            "false_id_count": 41,
+            "precision": 0.4057971014492754,
+            "required_group_recall": 0.5652173913043478,
+            "mixed_f1": 0.472420506164828,
+            "strict_group_precision": 0.37681159420289856,
+            "strict_group_f1": 0.45217391304347826
+          },
+          "agents": {
+            "selected": 49,
+            "allowed_selected": 24,
+            "raw_required_groups": 7,
+            "required_groups": 7,
+            "matched_groups": 6,
+            "missing_groups": 1,
+            "false_id_count": 25,
+            "precision": 0.4897959183673469,
+            "required_group_recall": 0.8571428571428571,
+            "mixed_f1": 0.6233766233766234,
+            "strict_group_precision": 0.12244897959183673,
+            "strict_group_f1": 0.21428571428571427
+          },
+          "sources": {
+            "selected": 152,
+            "allowed_selected": 86,
+            "raw_required_groups": 97,
+            "required_groups": 89,
+            "matched_groups": 66,
+            "missing_groups": 23,
+            "false_id_count": 66,
+            "precision": 0.5657894736842105,
+            "required_group_recall": 0.7415730337078652,
+            "mixed_f1": 0.6418636209431188,
+            "strict_group_precision": 0.4342105263157895,
+            "strict_group_f1": 0.5477178423236515
+          }
+        },
+        "semantic_omissions": {
+          "required_root_skill_groups": 44,
+          "missing_root_skill_groups": 21,
+          "required_projected_prerequisite_groups": 6,
+          "missing_projected_prerequisite_groups": 3,
+          "missing_required_agent_groups": 1,
+          "missing_required_source_groups": 28
+        },
+        "selection_counts": {
+          "raw_candidate_agent_occurrences": 0,
+          "model_intended_use_agent_occurrences": 0,
+          "withheld_agent_occurrences": 0,
+          "model_assessment_decisions": {},
+          "explicit_model_skill_occurrences": 0,
+          "closure_added_skill_occurrences": 0,
+          "resolved_skill_occurrences": 69,
+          "agent_occurrences": 49
+        },
+        "context": {
+          "planned_pairs": 36,
+          "comparable_pairs": 34,
+          "whole_cohort_comparability": "UNQUALIFIED",
+          "median_packet_reduction": 0.9280329338778922,
+          "body_reduction": {
+            "count": 34,
+            "minimum": 0.9211840885777252,
+            "median": 0.9606440149031923,
+            "maximum": 0.983407762677427,
+            "sum": 32.55480734369528
+          },
+          "hard_reduction_gate": null,
+          "all_incorrect_comparable_pairs_included": true
+        },
+        "bytes": {
+          "metadata_bytes": {
+            "count": 34,
+            "minimum": 42588,
+            "median": 48135.0,
+            "maximum": 66224,
+            "sum": 1671143
+          },
+          "page_frame_bytes": {
+            "count": 34,
+            "minimum": 15049,
+            "median": 34834.5,
+            "maximum": 69753,
+            "sum": 1272967
+          },
+          "total_context_bytes": {
+            "count": 34,
+            "minimum": 57637,
+            "median": 84034.0,
+            "maximum": 132203,
+            "sum": 2944110
+          },
+          "original_body_bytes": {
+            "count": 34,
+            "minimum": 13409,
+            "median": 31805.5,
+            "maximum": 63695,
+            "sum": 1167931
+          }
+        },
+        "families": {
+          "architecture": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 0
+          },
+          "code-audit": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 2
+          },
+          "data-analysis": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 0
+          },
+          "debugging": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 0
+          },
+          "documentation": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 1
+          },
+          "multi-stage": {
+            "tasks": 4,
+            "stages": 8,
+            "exact_stages": 0
+          },
+          "programming": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 3
+          },
+          "project-management": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 0
+          },
+          "testing": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 2
+          }
+        },
+        "frozen_under_scoped_gate": "FAIL",
+        "owner_acceptance": "FAIL",
+        "cache_equality": {
+          "status": "UNQUALIFIED",
+          "completed_pairs": 34,
+          "planned_pairs": 36,
+          "completed_scope_status": "PASS",
+          "scope": "Actual plan/quality/packet byte equality checked per successful case by driver; no success credit for absent cached output"
+        },
+        "decision_cache_equality": "NOT_APPLICABLE_TO_RULES_CONTROL",
+        "modes": {
+          "fresh": {
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 34,
+                "minimum": 186583208,
+                "median": 228773603.5,
+                "maximum": 1233296042,
+                "sum": 15175236624
+              },
+              "prepare_cpu_medians": {
+                "count": 34,
+                "minimum": 186469000,
+                "median": 228654500.0,
+                "maximum": 1232469000,
+                "sum": 15168308000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 102,
+                "minimum": 1174625,
+                "median": 1525958.0,
+                "maximum": 10775667,
+                "sum": 314889710
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 102,
+                "minimum": 1174000,
+                "median": 1527500.0,
+                "maximum": 10775000,
+                "sum": 314750000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": {
+                "count": 34,
+                "minimum": 187643000,
+                "median": 230267000.0,
+                "maximum": 1240715000,
+                "sum": 15271106000
+              },
+              "cold_boundary_plus_prepare_wall_medians": {
+                "count": 34,
+                "minimum": 187757833,
+                "median": 230379916.0,
+                "maximum": 1241519792,
+                "sum": 15279262547
+              },
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 34,
+                  "minimum": 1283842,
+                  "median": 1425387.5,
+                  "maximum": 1565922,
+                  "sum": 48953759
+                },
+                "python_traced_peak_bytes": {
+                  "count": 34,
+                  "minimum": 4061138,
+                  "median": 4071984.5,
+                  "maximum": 4148192,
+                  "sum": 138688893
+                },
+                "wall_ns": {
+                  "count": 34,
+                  "minimum": 603932000,
+                  "median": 707340042.0,
+                  "maximum": 3887311792,
+                  "sum": 45445922918
+                },
+                "process_cpu_ns": {
+                  "count": 34,
+                  "minimum": 603537000,
+                  "median": 707065000.0,
+                  "maximum": 3886154000,
+                  "sum": 45427434000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "python_traced_peak_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "wall_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "process_cpu_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                }
+              }
+            },
+            "decision_cache": {
+              "cases": 0,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 0,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "prime_process_cpu_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "stored_bytes_per_case": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            }
+          },
+          "cached": {
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 34,
+                "minimum": 30715791,
+                "median": 37245000.0,
+                "maximum": 210990666,
+                "sum": 2403549956
+              },
+              "prepare_cpu_medians": {
+                "count": 34,
+                "minimum": 30709000,
+                "median": 37220000.0,
+                "maximum": 210991000,
+                "sum": 2402103000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 102,
+                "minimum": 1158333,
+                "median": 1428542.0,
+                "maximum": 8983750,
+                "sum": 272081839
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 102,
+                "minimum": 1158000,
+                "median": 1428500.0,
+                "maximum": 8983000,
+                "sum": 271997000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": "NOT_A_COLD_MEASUREMENT",
+              "cold_boundary_plus_prepare_wall_medians": "NOT_A_COLD_MEASUREMENT",
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 34,
+                  "minimum": 162878,
+                  "median": 180180.5,
+                  "maximum": 240089,
+                  "sum": 6251607
+                },
+                "python_traced_peak_bytes": {
+                  "count": 34,
+                  "minimum": 2159793,
+                  "median": 2160206.0,
+                  "maximum": 2162635,
+                  "sum": 73454600
+                },
+                "wall_ns": {
+                  "count": 34,
+                  "minimum": 72209792,
+                  "median": 89677166.5,
+                  "maximum": 514065834,
+                  "sum": 6072010498
+                },
+                "process_cpu_ns": {
+                  "count": 34,
+                  "minimum": 72171000,
+                  "median": 89635000.0,
+                  "maximum": 513668000,
+                  "sum": 6069691000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 34,
+                  "minimum": 1381858,
+                  "median": 1423880.0,
+                  "maximum": 1566567,
+                  "sum": 49019277
+                },
+                "python_traced_peak_bytes": {
+                  "count": 34,
+                  "minimum": 4057661,
+                  "median": 4068913.5,
+                  "maximum": 4159025,
+                  "sum": 138594611
+                },
+                "wall_ns": {
+                  "count": 34,
+                  "minimum": 602353458,
+                  "median": 737945792.0,
+                  "maximum": 3945031083,
+                  "sum": 48687728541
+                },
+                "process_cpu_ns": {
+                  "count": 34,
+                  "minimum": 601997000,
+                  "median": 737711000.0,
+                  "maximum": 3942987000,
+                  "sum": 48670142000
+                }
+              }
+            },
+            "decision_cache": {
+              "cases": 0,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 0,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "prime_process_cpu_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "stored_bytes_per_case": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            }
+          }
+        }
+      },
+      "AI_HOST": {
+        "exact_stages": 38,
+        "complete_tasks": 36,
+        "metrics": {
+          "skills": {
+            "selected": 55,
+            "allowed_selected": 54,
+            "raw_required_groups": 50,
+            "required_groups": 50,
+            "matched_groups": 50,
+            "missing_groups": 0,
+            "false_id_count": 1,
+            "precision": 0.9818181818181818,
+            "required_group_recall": 1.0,
+            "mixed_f1": 0.9908256880733944,
+            "strict_group_precision": 0.9090909090909091,
+            "strict_group_f1": 0.9523809523809523
+          },
+          "agents": {
+            "selected": 10,
+            "allowed_selected": 10,
+            "raw_required_groups": 7,
+            "required_groups": 7,
+            "matched_groups": 6,
+            "missing_groups": 1,
+            "false_id_count": 0,
+            "precision": 1.0,
+            "required_group_recall": 0.8571428571428571,
+            "mixed_f1": 0.923076923076923,
+            "strict_group_precision": 0.6,
+            "strict_group_f1": 0.7058823529411764
+          },
+          "sources": {
+            "selected": 105,
+            "allowed_selected": 104,
+            "raw_required_groups": 97,
+            "required_groups": 97,
+            "matched_groups": 96,
+            "missing_groups": 1,
+            "false_id_count": 1,
+            "precision": 0.9904761904761905,
+            "required_group_recall": 0.9896907216494846,
+            "mixed_f1": 0.9900833002776677,
+            "strict_group_precision": 0.9142857142857143,
+            "strict_group_f1": 0.9504950495049506
+          }
+        },
+        "task_union_metrics": {
+          "skills": {
+            "selected": 51,
+            "allowed_selected": 50,
+            "raw_required_groups": 50,
+            "required_groups": 46,
+            "matched_groups": 46,
+            "missing_groups": 0,
+            "false_id_count": 1,
+            "precision": 0.9803921568627451,
+            "required_group_recall": 1.0,
+            "mixed_f1": 0.99009900990099,
+            "strict_group_precision": 0.9019607843137255,
+            "strict_group_f1": 0.9484536082474228
+          },
+          "agents": {
+            "selected": 10,
+            "allowed_selected": 10,
+            "raw_required_groups": 7,
+            "required_groups": 7,
+            "matched_groups": 6,
+            "missing_groups": 1,
+            "false_id_count": 0,
+            "precision": 1.0,
+            "required_group_recall": 0.8571428571428571,
+            "mixed_f1": 0.923076923076923,
+            "strict_group_precision": 0.6,
+            "strict_group_f1": 0.7058823529411764
+          },
+          "sources": {
+            "selected": 97,
+            "allowed_selected": 96,
+            "raw_required_groups": 97,
+            "required_groups": 89,
+            "matched_groups": 88,
+            "missing_groups": 1,
+            "false_id_count": 1,
+            "precision": 0.9896907216494846,
+            "required_group_recall": 0.9887640449438202,
+            "mixed_f1": 0.9892271662763467,
+            "strict_group_precision": 0.9072164948453608,
+            "strict_group_f1": 0.9462365591397849
+          }
+        },
+        "semantic_omissions": {
+          "required_root_skill_groups": 44,
+          "missing_root_skill_groups": 0,
+          "required_projected_prerequisite_groups": 6,
+          "missing_projected_prerequisite_groups": 0,
+          "missing_required_agent_groups": 1,
+          "missing_required_source_groups": 1
+        },
+        "selection_counts": {
+          "raw_candidate_agent_occurrences": 14,
+          "model_intended_use_agent_occurrences": 10,
+          "withheld_agent_occurrences": 4,
+          "model_assessment_decisions": {
+            "USE": 10,
+            "OMIT": 4
+          },
+          "explicit_model_skill_occurrences": 55,
+          "closure_added_skill_occurrences": 0,
+          "resolved_skill_occurrences": 55,
+          "agent_occurrences": 10
+        },
+        "context": {
+          "planned_pairs": 36,
+          "comparable_pairs": 36,
+          "whole_cohort_comparability": "QUALIFIED",
+          "median_packet_reduction": 0.9477679110504397,
+          "body_reduction": {
+            "count": 36,
+            "minimum": 0.9236366066158592,
+            "median": 0.9746581385363342,
+            "maximum": 0.9940642134061912,
+            "sum": 35.026149880776934
+          },
+          "hard_reduction_gate": null,
+          "all_incorrect_comparable_pairs_included": true
+        },
+        "bytes": {
+          "metadata_bytes": {
+            "count": 36,
+            "minimum": 27773,
+            "median": 40485.0,
+            "maximum": 52363,
+            "sum": 1465238
+          },
+          "page_frame_bytes": {
+            "count": 36,
+            "minimum": 5710,
+            "median": 22192.0,
+            "maximum": 67269,
+            "sum": 858715
+          },
+          "total_context_bytes": {
+            "count": 36,
+            "minimum": 38275,
+            "median": 60990.0,
+            "maximum": 112603,
+            "sum": 2323953
+          },
+          "original_body_bytes": {
+            "count": 36,
+            "minimum": 4797,
+            "median": 20480.0,
+            "maximum": 61713,
+            "sum": 787016
+          }
+        },
+        "families": {
+          "architecture": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "code-audit": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "data-analysis": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "debugging": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "documentation": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 3
+          },
+          "multi-stage": {
+            "tasks": 4,
+            "stages": 8,
+            "exact_stages": 8
+          },
+          "programming": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "project-management": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 3
+          },
+          "testing": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          }
+        },
+        "frozen_under_scoped_gate": "PASS",
+        "owner_acceptance": "FAIL",
+        "cache_equality": {
+          "status": "PASS",
+          "completed_pairs": 36,
+          "planned_pairs": 36,
+          "completed_scope_status": "PASS",
+          "scope": "Actual plan/quality/packet byte equality checked per successful case by driver; no success credit for absent cached output"
+        },
+        "decision_cache_equality": {
+          "status": "PASS",
+          "planned_pairs": 36,
+          "completed_pairs": 36,
+          "completed_scope_status": "PASS",
+          "scope": "Actual fresh vs revalidated decision-reuse plan/quality/packet byte equality checked per successful case by driver; C08delivery cold, not existing primed host"
+        },
+        "modes": {
+          "fresh": {
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 36,
+                "minimum": 175201292,
+                "median": 182864229.0,
+                "maximum": 1143786750,
+                "sum": 8599867292
+              },
+              "prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 174674000,
+                "median": 181985500.0,
+                "maximum": 1136934000,
+                "sum": 8562071000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 108,
+                "minimum": 82067875,
+                "median": 87709167.0,
+                "maximum": 527190625,
+                "sum": 12224471881
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 108,
+                "minimum": 81958000,
+                "median": 86982000.0,
+                "maximum": 525125000,
+                "sum": 12179902000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 258233000,
+                "median": 269866500.0,
+                "maximum": 1659315000,
+                "sum": 12612771000
+              },
+              "cold_boundary_plus_prepare_wall_medians": {
+                "count": 36,
+                "minimum": 259193125,
+                "median": 271394979.0,
+                "maximum": 1667496333,
+                "sum": 12664186499
+              },
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 1365864,
+                  "median": 1513943.0,
+                  "maximum": 1625788,
+                  "sum": 54569536
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 4516197,
+                  "median": 4526289.0,
+                  "maximum": 4578761,
+                  "sum": 163043186
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 825818417,
+                  "median": 874762479.0,
+                  "maximum": 5233535375,
+                  "sum": 40442489170
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 824573000,
+                  "median": 866651500.0,
+                  "maximum": 5227344000,
+                  "sum": 40284366000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "python_traced_peak_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "wall_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "process_cpu_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                }
+              }
+            },
+            "decision_cache": {
+              "cases": 0,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 0,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "prime_process_cpu_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "stored_bytes_per_case": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            }
+          },
+          "cached": {
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 36,
+                "minimum": 40056167,
+                "median": 45281854.0,
+                "maximum": 278256333,
+                "sum": 2087439168
+              },
+              "prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 40027000,
+                "median": 44897500.0,
+                "maximum": 278026000,
+                "sum": 2078485000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 108,
+                "minimum": 81034584,
+                "median": 87878750.0,
+                "maximum": 518399875,
+                "sum": 12182663790
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 108,
+                "minimum": 80983000,
+                "median": 87545500.0,
+                "maximum": 518145000,
+                "sum": 12131378000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": "NOT_A_COLD_MEASUREMENT",
+              "cold_boundary_plus_prepare_wall_medians": "NOT_A_COLD_MEASUREMENT",
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 108316,
+                  "median": 140894.5,
+                  "maximum": 172798,
+                  "sum": 5087689
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 2236489,
+                  "median": 2237045.0,
+                  "maximum": 2238453,
+                  "sum": 80536214
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 90691500,
+                  "median": 100783291.5,
+                  "maximum": 659908083,
+                  "sum": 4750254458
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 90443000,
+                  "median": 100440500.0,
+                  "maximum": 659500000,
+                  "sum": 4732364000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 1354125,
+                  "median": 1539799.5,
+                  "maximum": 1632492,
+                  "sum": 55051004
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 4517434,
+                  "median": 4527821.0,
+                  "maximum": 4590098,
+                  "sum": 163060953
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 829551625,
+                  "median": 879976625.0,
+                  "maximum": 5420214125,
+                  "sum": 41617509834
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 827186000,
+                  "median": 872612500.0,
+                  "maximum": 5330696000,
+                  "sum": 41330137000
+                }
+              }
+            },
+            "decision_cache": {
+              "cases": 0,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 0,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "prime_process_cpu_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "stored_bytes_per_case": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            }
+          },
+          "decision_reused": {
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 36,
+                "minimum": 173936167,
+                "median": 183042458.0,
+                "maximum": 1136233291,
+                "sum": 8594969411
+              },
+              "prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 173417000,
+                "median": 182033000.0,
+                "maximum": 1135629000,
+                "sum": 8514662000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 108,
+                "minimum": 82984708,
+                "median": 89634021.0,
+                "maximum": 534745458,
+                "sum": 12636423339
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 108,
+                "minimum": 82878000,
+                "median": 89060000.0,
+                "maximum": 534430000,
+                "sum": 12511016000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": "NOT_A_COLD_MEASUREMENT",
+              "cold_boundary_plus_prepare_wall_medians": "NOT_A_COLD_MEASUREMENT",
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 1370111,
+                  "median": 1516076.0,
+                  "maximum": 1631539,
+                  "sum": 54968185
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 4518383,
+                  "median": 4526371.5,
+                  "maximum": 4574661,
+                  "sum": 163078150
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 832166209,
+                  "median": 878336729.0,
+                  "maximum": 5277810625,
+                  "sum": 40395512462
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 829262000,
+                  "median": 873911000.0,
+                  "maximum": 5274964000,
+                  "sum": 40240914000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "python_traced_peak_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "wall_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "process_cpu_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                }
+              }
+            },
+            "decision_cache": {
+              "cases": 36,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 144,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 36,
+                "minimum": 83916959,
+                "median": 89398541.5,
+                "maximum": 535550125,
+                "sum": 4371181998
+              },
+              "prime_process_cpu_ns": {
+                "count": 36,
+                "minimum": 83855000,
+                "median": 88976500.0,
+                "maximum": 533685000,
+                "sum": 4278783000
+              },
+              "stored_bytes_per_case": {
+                "count": 36,
+                "minimum": 830,
+                "median": 985.5,
+                "maximum": 2395,
+                "sum": 46627
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            }
+          }
+        }
+      },
+      "HYBRID": {
+        "exact_stages": 38,
+        "complete_tasks": 36,
+        "metrics": {
+          "skills": {
+            "selected": 55,
+            "allowed_selected": 54,
+            "raw_required_groups": 50,
+            "required_groups": 50,
+            "matched_groups": 50,
+            "missing_groups": 0,
+            "false_id_count": 1,
+            "precision": 0.9818181818181818,
+            "required_group_recall": 1.0,
+            "mixed_f1": 0.9908256880733944,
+            "strict_group_precision": 0.9090909090909091,
+            "strict_group_f1": 0.9523809523809523
+          },
+          "agents": {
+            "selected": 10,
+            "allowed_selected": 10,
+            "raw_required_groups": 7,
+            "required_groups": 7,
+            "matched_groups": 6,
+            "missing_groups": 1,
+            "false_id_count": 0,
+            "precision": 1.0,
+            "required_group_recall": 0.8571428571428571,
+            "mixed_f1": 0.923076923076923,
+            "strict_group_precision": 0.6,
+            "strict_group_f1": 0.7058823529411764
+          },
+          "sources": {
+            "selected": 105,
+            "allowed_selected": 104,
+            "raw_required_groups": 97,
+            "required_groups": 97,
+            "matched_groups": 96,
+            "missing_groups": 1,
+            "false_id_count": 1,
+            "precision": 0.9904761904761905,
+            "required_group_recall": 0.9896907216494846,
+            "mixed_f1": 0.9900833002776677,
+            "strict_group_precision": 0.9142857142857143,
+            "strict_group_f1": 0.9504950495049506
+          }
+        },
+        "task_union_metrics": {
+          "skills": {
+            "selected": 51,
+            "allowed_selected": 50,
+            "raw_required_groups": 50,
+            "required_groups": 46,
+            "matched_groups": 46,
+            "missing_groups": 0,
+            "false_id_count": 1,
+            "precision": 0.9803921568627451,
+            "required_group_recall": 1.0,
+            "mixed_f1": 0.99009900990099,
+            "strict_group_precision": 0.9019607843137255,
+            "strict_group_f1": 0.9484536082474228
+          },
+          "agents": {
+            "selected": 10,
+            "allowed_selected": 10,
+            "raw_required_groups": 7,
+            "required_groups": 7,
+            "matched_groups": 6,
+            "missing_groups": 1,
+            "false_id_count": 0,
+            "precision": 1.0,
+            "required_group_recall": 0.8571428571428571,
+            "mixed_f1": 0.923076923076923,
+            "strict_group_precision": 0.6,
+            "strict_group_f1": 0.7058823529411764
+          },
+          "sources": {
+            "selected": 97,
+            "allowed_selected": 96,
+            "raw_required_groups": 97,
+            "required_groups": 89,
+            "matched_groups": 88,
+            "missing_groups": 1,
+            "false_id_count": 1,
+            "precision": 0.9896907216494846,
+            "required_group_recall": 0.9887640449438202,
+            "mixed_f1": 0.9892271662763467,
+            "strict_group_precision": 0.9072164948453608,
+            "strict_group_f1": 0.9462365591397849
+          }
+        },
+        "semantic_omissions": {
+          "required_root_skill_groups": 44,
+          "missing_root_skill_groups": 0,
+          "required_projected_prerequisite_groups": 6,
+          "missing_projected_prerequisite_groups": 0,
+          "missing_required_agent_groups": 1,
+          "missing_required_source_groups": 1
+        },
+        "selection_counts": {
+          "raw_candidate_agent_occurrences": 14,
+          "model_intended_use_agent_occurrences": 10,
+          "withheld_agent_occurrences": 4,
+          "model_assessment_decisions": {
+            "USE": 10,
+            "OMIT": 4
+          },
+          "explicit_model_skill_occurrences": 55,
+          "closure_added_skill_occurrences": 0,
+          "resolved_skill_occurrences": 55,
+          "agent_occurrences": 10
+        },
+        "context": {
+          "planned_pairs": 36,
+          "comparable_pairs": 36,
+          "whole_cohort_comparability": "QUALIFIED",
+          "median_packet_reduction": 0.9477679110504397,
+          "body_reduction": {
+            "count": 36,
+            "minimum": 0.9236366066158592,
+            "median": 0.9746581385363342,
+            "maximum": 0.9940642134061912,
+            "sum": 35.026149880776934
+          },
+          "hard_reduction_gate": null,
+          "all_incorrect_comparable_pairs_included": true
+        },
+        "bytes": {
+          "metadata_bytes": {
+            "count": 36,
+            "minimum": 27773,
+            "median": 40485.0,
+            "maximum": 52363,
+            "sum": 1465238
+          },
+          "page_frame_bytes": {
+            "count": 36,
+            "minimum": 5710,
+            "median": 22192.0,
+            "maximum": 67269,
+            "sum": 858715
+          },
+          "total_context_bytes": {
+            "count": 36,
+            "minimum": 38275,
+            "median": 60990.0,
+            "maximum": 112603,
+            "sum": 2323953
+          },
+          "original_body_bytes": {
+            "count": 36,
+            "minimum": 4797,
+            "median": 20480.0,
+            "maximum": 61713,
+            "sum": 787016
+          }
+        },
+        "families": {
+          "architecture": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "code-audit": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "data-analysis": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "debugging": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "documentation": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 3
+          },
+          "multi-stage": {
+            "tasks": 4,
+            "stages": 8,
+            "exact_stages": 8
+          },
+          "programming": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "project-management": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 3
+          },
+          "testing": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          }
+        },
+        "frozen_under_scoped_gate": "PASS",
+        "owner_acceptance": "FAIL",
+        "cache_equality": {
+          "status": "PASS",
+          "completed_pairs": 36,
+          "planned_pairs": 36,
+          "completed_scope_status": "PASS",
+          "scope": "Actual plan/quality/packet byte equality checked per successful case by driver; no success credit for absent cached output"
+        },
+        "decision_cache_equality": {
+          "status": "PASS",
+          "planned_pairs": 36,
+          "completed_pairs": 36,
+          "completed_scope_status": "PASS",
+          "scope": "Actual fresh vs revalidated decision-reuse plan/quality/packet byte equality checked per successful case by driver; C08delivery cold, not existing primed host"
+        },
+        "modes": {
+          "fresh": {
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 36,
+                "minimum": 174111792,
+                "median": 183706500.0,
+                "maximum": 195340042,
+                "sum": 6589509999
+              },
+              "prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 173670000,
+                "median": 182877500.0,
+                "maximum": 194264000,
+                "sum": 6559019000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 108,
+                "minimum": 81136583,
+                "median": 86322500.0,
+                "maximum": 100314666,
+                "sum": 9470044171
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 108,
+                "minimum": 81049000,
+                "median": 85980500.0,
+                "maximum": 99939000,
+                "sum": 9426959000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 257934000,
+                "median": 268331000.0,
+                "maximum": 288019000,
+                "sum": 9705177000
+              },
+              "cold_boundary_plus_prepare_wall_medians": {
+                "count": 36,
+                "minimum": 258639876,
+                "median": 269927520.5,
+                "maximum": 289226041,
+                "sum": 9750529541
+              },
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 1332406,
+                  "median": 1513844.0,
+                  "maximum": 1624442,
+                  "sum": 54540261
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 4517715,
+                  "median": 4526460.0,
+                  "maximum": 4578958,
+                  "sum": 163092701
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 827448500,
+                  "median": 863189499.5,
+                  "maximum": 955603917,
+                  "sum": 31379134586
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 824973000,
+                  "median": 859397000.0,
+                  "maximum": 947362000,
+                  "sum": 31199872000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "python_traced_peak_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "wall_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "process_cpu_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                }
+              }
+            },
+            "decision_cache": {
+              "cases": 0,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 0,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "prime_process_cpu_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "stored_bytes_per_case": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            }
+          },
+          "cached": {
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 36,
+                "minimum": 41941458,
+                "median": 44016103.5,
+                "maximum": 49420208,
+                "sum": 1598200418
+              },
+              "prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 41893000,
+                "median": 43923000.0,
+                "maximum": 49213000,
+                "sum": 1590483000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 108,
+                "minimum": 80998167,
+                "median": 86693854.0,
+                "maximum": 103892125,
+                "sum": 9463492203
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 108,
+                "minimum": 80936000,
+                "median": 86374000.0,
+                "maximum": 103112000,
+                "sum": 9420081000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": "NOT_A_COLD_MEASUREMENT",
+              "cold_boundary_plus_prepare_wall_medians": "NOT_A_COLD_MEASUREMENT",
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 109401,
+                  "median": 141328.5,
+                  "maximum": 172428,
+                  "sum": 5092154
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 2236316,
+                  "median": 2237094.0,
+                  "maximum": 2238170,
+                  "sum": 80538661
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 93680500,
+                  "median": 101003208.0,
+                  "maximum": 119446250,
+                  "sum": 3649834248
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 93382000,
+                  "median": 100584000.0,
+                  "maximum": 110070000,
+                  "sum": 3623410000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 1322825,
+                  "median": 1515926.5,
+                  "maximum": 1633009,
+                  "sum": 54605805
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 4517201,
+                  "median": 4526923.5,
+                  "maximum": 4586617,
+                  "sum": 163084127
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 839095042,
+                  "median": 869251208.5,
+                  "maximum": 938674833,
+                  "sum": 31420225710
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 836193000,
+                  "median": 864604500.0,
+                  "maximum": 932587000,
+                  "sum": 31284114000
+                }
+              }
+            },
+            "decision_cache": {
+              "cases": 0,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 0,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "prime_process_cpu_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "stored_bytes_per_case": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            }
+          },
+          "decision_reused": {
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 36,
+                "minimum": 172049667,
+                "median": 183047604.5,
+                "maximum": 195178459,
+                "sum": 6606159252
+              },
+              "prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 171509000,
+                "median": 182247000.0,
+                "maximum": 193803000,
+                "sum": 6576498000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 108,
+                "minimum": 83687792,
+                "median": 88860125.0,
+                "maximum": 105087500,
+                "sum": 9687855126
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 108,
+                "minimum": 83579000,
+                "median": 88602500.0,
+                "maximum": 104551000,
+                "sum": 9644025000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": "NOT_A_COLD_MEASUREMENT",
+              "cold_boundary_plus_prepare_wall_medians": "NOT_A_COLD_MEASUREMENT",
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 1451754,
+                  "median": 1537672.0,
+                  "maximum": 1629624,
+                  "sum": 55146343
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 4516739,
+                  "median": 4527372.5,
+                  "maximum": 4565451,
+                  "sum": 163042091
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 842047958,
+                  "median": 868000083.0,
+                  "maximum": 958116292,
+                  "sum": 31404400289
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 839629000,
+                  "median": 864160500.0,
+                  "maximum": 954931000,
+                  "sum": 31268541000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "python_traced_peak_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "wall_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "process_cpu_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                }
+              }
+            },
+            "decision_cache": {
+              "cases": 36,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 144,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 36,
+                "minimum": 83968583,
+                "median": 89878083.5,
+                "maximum": 102072042,
+                "sum": 3240287665
+              },
+              "prime_process_cpu_ns": {
+                "count": 36,
+                "minimum": 83893000,
+                "median": 89422000.0,
+                "maximum": 101695000,
+                "sum": 3224400000
+              },
+              "stored_bytes_per_case": {
+                "count": 36,
+                "minimum": 830,
+                "median": 985.5,
+                "maximum": 2395,
+                "sum": 46627
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            }
+          }
+        }
+      }
+    },
+    "full_reference": {
+      "status": "COMPLETE",
+      "metadata_bytes": 293102,
+      "frame_bytes": 874571,
+      "total_bytes": 1167673,
+      "body_bytes": 808149,
+      "samples": [
+        {
+          "boundary_setup_wall_ns": 1220750,
+          "boundary_setup_process_cpu_ns": 1221000,
+          "prepare_wall_ns": 418119542,
+          "prepare_process_cpu_ns": 418043000,
+          "total_cold_boundary_plus_prepare_wall_ns": 419340292,
+          "total_cold_boundary_plus_prepare_process_cpu_ns": 419264000,
+          "cache_before_timed_prepare": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 0,
+            "INPUT_CHANGED": 0,
+            "MISS": 0,
+            "REQUEST_FAILED": 0,
+            "SELECTOR_CHANGED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "cache_after_timed_prepare": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 0,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SELECTOR_CHANGED": 0,
+            "SOURCES_CHANGED": 0
+          }
+        },
+        {
+          "boundary_setup_wall_ns": 1065250,
+          "boundary_setup_process_cpu_ns": 1066000,
+          "prepare_wall_ns": 417737333,
+          "prepare_process_cpu_ns": 417639000,
+          "total_cold_boundary_plus_prepare_wall_ns": 418802583,
+          "total_cold_boundary_plus_prepare_process_cpu_ns": 418705000,
+          "cache_before_timed_prepare": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 0,
+            "INPUT_CHANGED": 0,
+            "MISS": 0,
+            "REQUEST_FAILED": 0,
+            "SELECTOR_CHANGED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "cache_after_timed_prepare": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 0,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SELECTOR_CHANGED": 0,
+            "SOURCES_CHANGED": 0
+          }
+        },
+        {
+          "boundary_setup_wall_ns": 1097291,
+          "boundary_setup_process_cpu_ns": 1096000,
+          "prepare_wall_ns": 418963917,
+          "prepare_process_cpu_ns": 418849000,
+          "total_cold_boundary_plus_prepare_wall_ns": 420061208,
+          "total_cold_boundary_plus_prepare_process_cpu_ns": 419945000,
+          "cache_before_timed_prepare": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 0,
+            "INPUT_CHANGED": 0,
+            "MISS": 0,
+            "REQUEST_FAILED": 0,
+            "SELECTOR_CHANGED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "cache_after_timed_prepare": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 0,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SELECTOR_CHANGED": 0,
+            "SOURCES_CHANGED": 0
+          }
+        }
+      ],
+      "allocation": {
+        "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+        "operation": "authoring09.prepare",
+        "process_cpu_ns": 1300617000,
+        "python_traced_current_bytes": 2121346,
+        "python_traced_peak_bytes": 4839416,
+        "status": "OK",
+        "timing_with_tracing": true,
+        "tracing_observation": "Start/end states only; changes between observations are not detected",
+        "wall_ns": 1300979875
+      },
+      "scope": "One task-invariant all-eligible reference preparation,3trials; no repeated model decision"
+    }
+  },
+  "original_errors": {
+    "stages": 4,
+    "extra_agents": 3,
+    "original_body_bytes": 11337,
+    "canonical_frame_bytes": 12820,
+    "known_feedback_current_exact_stages": 4,
+    "known_feedback_stages": 4,
+    "all_original_skill_choices_preserved": true
+  },
+  "new_errors": [
+    {
+      "case_id": "h09-022",
+      "stage_id": "phase-1",
+      "cause": "Extra article-writing Skill/body on SDK reference task",
+      "extra_body_bytes": 2926,
+      "extra_frame_bytes": 3407
+    },
+    {
+      "case_id": "h09-032",
+      "stage_id": "phase-1",
+      "cause": "Required code-reviewer role/body withheld while organizing review gates",
+      "missing_required_agent_groups": 1,
+      "missing_required_source_groups": 1
+    }
+  ],
+  "qualification_gate": {
+    "defect": "Frozen aggregate checked host-mandatory and selected closure but omitted all required semantic Sources",
+    "resolution": "Separate acceptance-only helper and actual process checks; original frozen artifacts retained",
+    "actual_cli_exit_codes": {
+      "RULES": 1,
+      "AI_HOST": 1,
+      "HYBRID": 1
+    },
+    "authenticity": "Supplied counts only; independent reconciliation required"
+  },
+  "tests": {
+    "normal": {
+      "exit_code": 0,
+      "summary": [
+        "----------------------------------------------------------------------",
+        "Ran 168 tests in 3.226s",
+        "",
+        "OK"
+      ]
+    },
+    "optimized": {
+      "exit_code": 0,
+      "summary": [
+        "----------------------------------------------------------------------",
+        "Ran 168 tests in 3.239s",
+        "",
+        "OK"
+      ]
+    }
+  },
+  "independent_review": {
+    "code": "PASS independent source/12normal+12optimized methods and actor-only indirect-closure counterexample",
+    "acceptance_gate": "PASS independent6normal+6optimized, direct optimizedCLI exits0/1/2",
+    "new_source4_fingerprint": "52f212b2bb614739fde94fedcafd2fca13dcd4bb2f990c8846925c58670e9381",
+    "acceptance3_fingerprint": "df1f5a25aa12586c2f9149ea3919b0192919120fdf3999f3311dd9e2467cbff3",
+    "gold_and_method": "PASS independent pre-outcome source-fit/novelty and neutral adapter review",
+    "evidence": "PASS independent offline284complete outputs/1002original frame hashes/52142typed references/886manifest pins; arithmetic and ownerFAIL reconciliation verified",
+    "limits": "AI reviews, not human GitHub approvals or native/model-provider authentication",
+    "final_evidence_receipt_sha256": "47f633769a7e389bd07001381a1a37fc90236101861cef410c3b49ff4ba7b02b",
+    "public_review": {
+      "status": "PASS",
+      "reviewed20_fingerprint": "6717358794d13b803007d2d89335f81dcb7ee7e326d868bb6ccdc2f32298196d",
+      "map_receipt": "f28ce3",
+      "postreview_delta": "Reports only: add frozen full_reference numeric record and final review/check receipts; final external SHA map retained separately"
+    }
+  },
+  "legacy": {
+    "cases": 36,
+    "stages": 40,
+    "exact_stages": 36,
+    "selected_ids_metadata_quality_equal": true,
+    "recovery_scope": "Exactly36LEGACY +3knowncases prepared once, no model/inference repeat/profiling/retiming. Original orchestration aborted at phase1vsphase-1 lookup before thirdknown preparation; first38outputs recovered from stored receipts/typedmetadata/observations, not rerun. Thirdcase separately prepared once after pure stage-label transport correction. This is NOT unseen09 and is excluded from09denominators.",
+    "retained_frame_hash_limit": "First38current outputs recovered without retained current frame-hash arrays; do not claim new complete legacy frame evidence",
+    "prior08_semantic_source_sha256": "a62bf50c35863e9db54addc05c1f51501972e2425aff0a882c36ef4da17512d4"
+  },
+  "real_client_comparison": {
+    "status": "PREPARED_NOT_RUN",
+    "tasks": 3,
+    "planned_trials": 27,
+    "plan": "examples/client-comparison/plan.json",
+    "protocol": "docs/development/client-comparison.md",
+    "hidden_executable_probe_sha256": "d391eb37d3dbe0b9969f03f1cffcb360d7aa6a4c30048bcb7c9db6aa6c936279",
+    "initial_fixture_probe_scope": "CSV/retry expected failures; flag behavior baseline PASS; no actual A/B/C task result",
+    "actual_tokens": "UNAVAILABLE"
+  },
+  "capability_progress": {
+    "Overall": {
+      "total": 87,
+      "statuses": {
+        "NOT_STARTED": {
+          "count": 73,
+          "percent": 83.91
+        },
+        "IN_PROGRESS": {
+          "count": 8,
+          "percent": 9.2
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "PARTIAL": {
+          "count": 6,
+          "percent": 6.9
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": 0.0
+        }
+      }
+    },
+    "Foundation": {
+      "total": 9,
+      "statuses": {
+        "NOT_STARTED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "IN_PROGRESS": {
+          "count": 3,
+          "percent": 33.33
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "PARTIAL": {
+          "count": 6,
+          "percent": 66.67
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": 0.0
+        }
+      }
+    },
+    "MVP": {
+      "total": 8,
+      "statuses": {
+        "NOT_STARTED": {
+          "count": 5,
+          "percent": 62.5
+        },
+        "IN_PROGRESS": {
+          "count": 3,
+          "percent": 37.5
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": 0.0
+        }
+      }
+    },
+    "Alpha": {
+      "total": 32,
+      "statuses": {
+        "NOT_STARTED": {
+          "count": 30,
+          "percent": 93.75
+        },
+        "IN_PROGRESS": {
+          "count": 2,
+          "percent": 6.25
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": 0.0
+        }
+      }
+    },
+    "Beta": {
+      "total": 24,
+      "statuses": {
+        "NOT_STARTED": {
+          "count": 24,
+          "percent": 100.0
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": 0.0
+        }
+      }
+    },
+    "RC": {
+      "total": 2,
+      "statuses": {
+        "NOT_STARTED": {
+          "count": 2,
+          "percent": 100.0
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": 0.0
+        }
+      }
+    },
+    "Stable": {
+      "total": 1,
+      "statuses": {
+        "NOT_STARTED": {
+          "count": 1,
+          "percent": 100.0
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": 0.0
+        }
+      }
+    },
+    "Future": {
+      "total": 11,
+      "statuses": {
+        "NOT_STARTED": {
+          "count": 11,
+          "percent": 100.0
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": 0.0
+        }
+      }
+    }
+  },
+  "preserved": {
+    "original_capability_ids": 87,
+    "foundation_limits": 11,
+    "original_integrated_bp05_criteria": "6PARTIAL/0fullPASS",
+    "seatbelt": "BLOCKED",
+    "fs_p03_b": "BLOCKED",
+    "c09_allowlist": "UNCHANGED",
+    "publication": "NONE",
+    "pr11_merge": "NONE",
+    "bp06": "NOT_STARTED"
+  },
+  "source_sha256": {
+    "src/arexon/cli/semantic.py": "519dda99bafee390e6399ff472b20c82ed96d098fdfba9e859aaa564c811f1a5",
+    "src/arexon/cli/decisions.py": "62f278db879b0bb33237521b5e2ec6e713102989ec4227580187a09fea84d1e0",
+    "tests/test_bp05_agent_need.py": "c54ef6eaeb4744d896f0be482619788efac982a05891be8368e912eb9f34108a",
+    "examples/bp05_agent_selection.py": "06e21944095ddc23fcc728f1b4b9ff988ab7edc9a6b892e9f80a096fd1c23719",
+    "src/arexon/performance/acceptance.py": "2d390238339d7b4e2ace16bba20359658c10587a454b926c638e2be5d268778a",
+    "tools/check_selection_acceptance.py": "746947c992530925bc772709adaa58b5ac59db96b9fdac264d3473277777e729",
+    "tests/test_bp05_selection_acceptance.py": "cda2747ff9a9ead378add769ea9bcc2292bbda8a88909ada3a26997922f7af78"
+  },
+  "evidence_pins": {
+    "aggregate-09.json": "4273e770438b66c45acbe42893b7c84b2e01adaa0e57deec48ff2d385eed2eda",
+    "aggregate-09-compact-sanitized.json": "2cc8558f833827da557cc1ac0cfca313e81649fd6cfa0074ea7e6a1978f865db",
+    "report-09.md": "ab352dc5e5e72fa2b2641fd1c0864faad97e45ef1ef0516183d904afcafae591",
+    "derivation-receipt-09.json": "afd51ae027c0fa9c2b17725c33f0e65b6fb43f988712fe58931f3e7d6187d7a2",
+    "owner-requirements-overlay-09.json": "76f6cadc240fdcc0663824e5df9478ae55184a7910795dffdc6ff0437d86ba29",
+    "legacy08-known-feedback-results.json": "875779aba35594e3daba980a618a33811c4cec35beb4ddc63649c04cdc0a75c1"
+  },
+  "storage": {
+    "before_free_bytes": 61440000000,
+    "after_free_bytes": 59801600000,
+    "measured_own_private_logical_bytes": 15753206,
+    "own_private_files": 491,
+    "classification": "KEEP, golden/raw/legal/uncommitted/rollback hold",
+    "scope": "Own logical sizes only, not APFS exclusive bytes or attribution of hostwide free-space delta; no cleanup/copy/runtime environment creation",
+    "large_write_admission": "CRITICAL, hardware unverified; only small source/evidence work performed"
+  },
+  "checks": {
+    "documentation_payload": "PASS",
+    "security_payload": "PASS",
+    "git_diff_check": "PASS",
+    "capability_register": "PASS",
+    "relative_file_links": 76,
+    "limited_privatepath_credential_patterns": "PASS",
+    "yaml_validation": "NOT_RUN: qualified environment lacks PyYAML; no install",
+    "hosted_ci": "NOT_RUN: no publication",
+    "native_integrations": "NOT_RUN: existing separate admission blocks",
+    "instruction_source_integrity": "PASS at unchangedpin; native effective discovery/delivery UNCONFIRMED",
+    "skills": [
+      "research-first",
+      "TDD",
+      "code-review",
+      "efficient-execution"
+    ]
+  }
+}

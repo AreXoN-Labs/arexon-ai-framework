@@ -33,6 +33,37 @@ APP_FILES = {'arexon_bootstrap.py','arexon/__init__.py','arexon/cli/__init__.py'
              'arexon/evidence/__init__.py','arexon/policies/rights.py','arexon/contracts/output-v3.schema.json'}
 META_FILES = {DIST+'/'+n for n in ('METADATA','WHEEL','RECORD','top_level.txt','licenses/LICENSE')}
 EXPECTED_FILES = APP_FILES | META_FILES
+BP05_APP_FILES = frozenset(APP_FILES | {
+    'arexon/contracts/supplied.py', 'arexon/readers/instruction.py', 'arexon/readers/pages.py',
+    'arexon/extensions/metadata.py', 'arexon/extensions/guidance.py',
+    'arexon/context/__init__.py', 'arexon/context/plan.py', 'arexon/context/delivery.py',
+    'arexon/workflows/__init__.py', 'arexon/workflows/task.py', 'arexon/workflows/selection.py',
+    'arexon/workflows/matching.py', 'arexon/workflows/intents.py',
+    'arexon/cli/workflow.py', 'arexon/cli/semantic.py', 'arexon/cli/decisions.py',
+    'arexon/performance/__init__.py', 'arexon/performance/quality.py',
+    'arexon/performance/matching.py', 'arexon/performance/acceptance.py',
+    'arexon/performance/usage.py',
+    'arexon/cli/prepared.py', 'arexon/cli/local.py',
+})
+
+MVP_NEXT_APP_FILES = BP05_APP_FILES | frozenset({'arexon/extensions/catalog.py','arexon/cli/models.py','arexon/context/memory.py','arexon/workflows/engine.py'})
+
+INTENSIVE02_APP_FILES = MVP_NEXT_APP_FILES | frozenset({'arexon/performance/accounting.py','arexon/performance/evaluation.py'})
+INTENSIVE03_APP_FILES = INTENSIVE02_APP_FILES | frozenset({'arexon/context/retrieval.py','arexon/context/compaction.py'})
+
+
+def payload_files(profile='bp04'):
+    """Explicit candidate recipe, not runtime/native/distribution admission.
+
+    Keep the accepted BP04 default and historical artifact usable. BP05 ships only
+    original inert modules, not benchmark corpora, tests, agents or executable skills.
+    """
+    if profile == 'bp04': return frozenset(APP_FILES)
+    if profile == 'bp05': return BP05_APP_FILES
+    if profile == 'mvp-next': return MVP_NEXT_APP_FILES
+    if profile == 'intensive-02': return INTENSIVE02_APP_FILES
+    if profile == 'intensive-03': return INTENSIVE03_APP_FILES
+    raise ValueError('Unknown payload profile')
 
 
 def load_bootstrap():
@@ -46,7 +77,8 @@ def output(value):
     print(json.dumps(value,ensure_ascii=True,sort_keys=True,separators=(',',':')))
 
 
-def read_wheel(path, expected_digest):
+def read_wheel(path, expected_digest, *, profile='bp04'):
+    expected_files = payload_files(profile) | META_FILES
     if path.is_symlink() or not path.is_file() or path.stat().st_size>8388608:
         raise ValueError('Non-regular or oversized artifact')
     with path.open('rb') as stream:raw = stream.read(8388609)
@@ -54,7 +86,7 @@ def read_wheel(path, expected_digest):
         raise ValueError('Artifact identity mismatch')
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         infos=archive.infolist();names=[i.filename for i in infos]
-        if len(set(names))!=len(names) or set(names)!=EXPECTED_FILES:
+        if len(set(names))!=len(names) or set(names)!=expected_files:
             raise ValueError('Unexpected wheel payload')
         if any(i.file_size>1048576 or i.compress_size>8388608 or stat.S_ISLNK(i.external_attr>>16) for i in infos):
             raise ValueError('Unsupported wheel member')
@@ -87,10 +119,11 @@ def new_target(value):
     return path
 
 
-def install(wheel, target, expected):
+def install(wheel, target, expected, *, profile='bp04'):
+    payload_files(profile)  # Reject unknown scope before runtime inspection or IO.
     bootstrap=load_bootstrap()
     runtime=bootstrap.fingerprint()
-    data=read_wheel(wheel,expected)
+    data=read_wheel(wheel,expected,profile=profile)
     target=new_target(target)
     # mkdir is exclusive. No overwrite of an existing destination, including races.
     target.mkdir(mode=0o700)
@@ -152,23 +185,24 @@ def validate_uninstall_plan(root, receipt, admission):
             or admission['format_version']!='1.0' or admission['wheel_digest']!=receipt['artifact_digest']):
         raise ValueError('Invalid admission')
     payload=admission['payload'];runtime=admission['runtime']
-    if (type(payload) is not dict or set(payload)!=EXPECTED_FILES or any(not hash_value(v) for v in payload.values())
+    if (type(payload) is not dict or set(payload) not in (EXPECTED_FILES, BP05_APP_FILES | META_FILES, MVP_NEXT_APP_FILES | META_FILES, INTENSIVE02_APP_FILES | META_FILES, INTENSIVE03_APP_FILES | META_FILES) or any(not hash_value(v) for v in payload.values())
             or type(runtime) is not dict or runtime.get('executable_digest')!=receipt['runtime_artifact_digest']
             or runtime.get('python_version')!=receipt['runtime_version'] or payload['arexon_bootstrap.py']!=receipt['bootstrap_digest']):
         raise ValueError('Receipt/admission disagreement')
     changes=receipt['file_changes']
-    if type(changes) is not list or len(changes)!=len(EXPECTED_FILES):
+    expected_files = set(payload)
+    if type(changes) is not list or len(changes)!=len(expected_files):
         raise ValueError('Invalid change plan')
     seen=set()
     for change in changes:
         if type(change) is not dict or set(change)!={'relative_path','before_digest','after_digest','ownership','action'}:
             raise ValueError('Invalid change shape')
         name=change['relative_path']
-        if (type(name) is not str or name not in EXPECTED_FILES or name in seen or change['before_digest'] is not None
+        if (type(name) is not str or name not in expected_files or name in seen or change['before_digest'] is not None
                 or change['after_digest']!=payload[name] or change['ownership']!='OWNED_UNCHANGED' or change['action']!='CREATE'):
             raise ValueError('Invalid change scope')
         seen.add(name)
-    if seen!=EXPECTED_FILES:raise ValueError('Incomplete change plan')
+    if seen!=expected_files:raise ValueError('Incomplete change plan')
     return changes
 
 
@@ -197,7 +231,7 @@ def uninstall(target):
         path.unlink();removed.append(c['relative_path'])
     # Keep control files while drift/unrelated files remain; safe repeat can finish.
     controls={'.arexon-admission.json','.arexon-receipt.json'}
-    owned_dirs={parent.as_posix() for name in EXPECTED_FILES for parent in Path(name).parents if parent!=Path('.')}
+    owned_dirs={parent.as_posix() for name in admission['payload'] for parent in Path(name).parents if parent!=Path('.')}
     actual={x.relative_to(root).as_posix() for x in root.rglob('*')}
     extra=actual-controls-owned_dirs
     if not retained and not extra:
@@ -223,11 +257,12 @@ def main():
     parser=Parser(description='BP01 owned wheel lifecycle; requires trusted -I -S startup')
     sub=parser.add_subparsers(dest='operation',required=True)
     ins=sub.add_parser('install');ins.add_argument('--wheel',type=Path,required=True);ins.add_argument('--target',required=True);ins.add_argument('--sha256',required=True)
+    ins.add_argument('--payload-profile', choices=('bp04','bp05','mvp-next','intensive-02','intensive-03'), default='bp04')
     rem=sub.add_parser('uninstall');rem.add_argument('--target',required=True)
     try:
         if not (sys.flags.isolated and sys.flags.no_site):raise ValueError('Isolated startup required')
         args=parser.parse_args()
-        value=install(args.wheel,args.target,args.sha256) if args.operation=='install' else uninstall(args.target)
+        value=install(args.wheel,args.target,args.sha256,profile=args.payload_profile) if args.operation=='install' else uninstall(args.target)
         output(value)
         return 6 if value.get('state')=='INCOMPLETE' else 0
     except (ValueError,OSError,KeyError,TypeError,zipfile.BadZipFile,csv.Error,UnicodeError,RecursionError):

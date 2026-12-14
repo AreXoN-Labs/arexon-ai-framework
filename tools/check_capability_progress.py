@@ -87,7 +87,7 @@ def summaries(rows):
 
 def render(rows):
     summary=summaries(rows)
-    payload={'format_version':'1.1','package_checkpoint':'BP04_IN_PROGRESS','product_denominator':87,
+    payload={'format_version':'1.1','package_checkpoint':'DAILY01_TRUSTED_LOCAL_MVP','product_denominator':87,
              'source_catalog_sha256':hashlib.sha256((BASE/'capability-catalog.csv').read_bytes()).hexdigest(),
              'source_ecc_ledger_sha256':hashlib.sha256((REPORTS/'ecc-parity-progress.csv').read_bytes()).hexdigest(),
              'excluded_source_ids':{'UCF-087':'Approved REMOVE; upstream-exclusive commercial branding distribution is outside the planned product.'},
@@ -95,7 +95,7 @@ def render(rows):
              'scope':'Product capability progress only. Structural validation does not qualify behavior; no weighted completion score.',
              'summary':summary,'capabilities':rows}
     lines=['# Product capability progress','',
-           '**PARTIAL — BP04 in progress; zero capabilities fully qualified.**', '',
+           '**PARTIAL — trusted local macOS BP04/BP05 integration qualified; formal qualification remains partial; zero capabilities fully qualified.**', '',
            'The denominator is the87 planned product capabilities from the approved',
            '[catalog](../research/unified-capabilities/capability-catalog.csv). Original',
            'IDs are retained: UCF-087 is the one approved REMOVE entry; UCF-088 remains',
@@ -122,9 +122,9 @@ def render(rows):
               'PASS requires full original criteria in declared scope; positive subset tests',
               'and green CI jobs do not qualify an entire capability. NOT_RUN means the',
               'capability was not functionally qualified; it is not a failure or a pass.',
-              'BP04 currently remains BLOCKED for acceptance while SQLite policy and',
-              'the new integrity finding are resolved; local positive subset evidence is',
-              'retained. Percentages use each phase denominator and independent rounding.', '',
+              'SM-01 admits the tested trusted local macOS assisted subset;',
+              'global/native/platform qualification remains PARTIAL/HOLD and FS-P03-B BLOCKED.',
+              'Percentages use each phase denominator and independent rounding.', '',
               '| Phase | Total | '+' | '.join(QUALIFICATIONS)+' |',
               '| --- | ---: | '+' | '.join('---:' for _ in QUALIFICATIONS)+' |']
     for phase,g in summary.items():

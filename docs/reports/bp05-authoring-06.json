@@ -1,0 +1,5265 @@
+{
+  "format_version": "1.0",
+  "observed_utc": "2026-12-14T08:04:36.275397+00:00",
+  "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+  "status": "PARTIAL",
+  "scope": "Owner-authorized offline supplied-data BP05 source authoring. Source behavior verification separate from finite selection-quality and native/product gates",
+  "implementation": [
+    "Strict inert metadata extraction; external tools/model/hooks never adopted",
+    "English deterministic staged lexical recommendations with version-bound advisory preferences; explicit multiple inert agents",
+    "Full declared dependency closure, required Skill and Agent body Sources, mandatory boundary, no procedure removal based on term overlap",
+    "Source context recommend route and per-stage context traces; reusable catalog index and exact snapshot context cache",
+    "Bounded supplied-reference quality observer with stage false/missing groups and separate all-actual task-union Source accounting"
+  ],
+  "source_sha256": {
+    "src/arexon/cli/__init__.py": "a17a370d0699a8f6cd4c33e5960ca40e0f057d4249934481f92e40f0068dcb1e",
+    "src/arexon/cli/workflow.py": "6a6a171a8cf5147d9d9e748fa4f7f77fe48fca70503397519942db4e6e4bd86c",
+    "src/arexon/workflows/selection.py": "cf457fd0109fc4c0d8864aa1201de04820fa80187855ec6b41bd3f25dd8947af",
+    "src/arexon/workflows/matching.py": "5be98008edee9ce72cd04322e8ad55c488b7fcf5bef182b92dc65f5181600898",
+    "src/arexon/performance/__init__.py": "e1d99dda18bcf8005042a1f614e77b29be81bddd06c73b3433aa192aebdfe67a",
+    "src/arexon/performance/quality.py": "a4c08991fd639b5629dc5f256af1fed2d24fd3c485390fe0351bb16bbb37ebc2",
+    "src/arexon/extensions/guidance.py": "94c34039bc25836ddb5988b09d600693896a2a8d2024889675d7bcea80b65a56",
+    "examples/bp05_public_corpus.py": "bec90bea3960b7a648c6360d624f594ae89b54a678a8f0271b5811b7890b1d1e",
+    "examples/bp05_selection_quality.py": "23873a1b91d5c7a820e3c91053258bce3db1e76f79aca4a0422343f244006d5d",
+    "examples/bp05_scalability.py": "06f1bbbd4d919aff6048922ce3944bc4af72b2bc029cc725ef199595cc403593",
+    "examples/selection-quality/corpus.json": "dfa090048db9334dcdd85f0b079653b7665b763ef8e858b56625506c2895b227",
+    "examples/selection-quality/tasks.json": "172d9144fc1c536de0fdad2085f0fcc1eecc2894058b35b2878dc66d2c4f4208",
+    "examples/selection-quality/applicability.json": "3c7c9e608633318180b400b158d8549babdb6123976aee1a04aa18ab0605103e",
+    "tests/test_bp05_recommendation.py": "a4359f2e1f2ac12ea1232063835d516e40fdbec8afc0cecdbb69a2de728fdf96"
+  },
+  "tests": {
+    "scope": "Maintainer supplied-source BP05 only",
+    "normal_methods": 106,
+    "optimized_methods": 106,
+    "outcome": "PASS",
+    "additional_methods_since_authoring05": 13,
+    "previous_demos_normal_and_optimized": "PASS",
+    "unexecuted": "Installed/native FILE, SQLite, CLI/client, hosted CI/platform/distribution qualification; unchanged prior BP01-BP04 native suites not repeated"
+  },
+  "corpus": {
+    "skills": 66,
+    "agents": 17,
+    "active_guidance_bytes": 805852,
+    "retained_files_including_two_quarantined_and_two_licenses": 87,
+    "retained_text_bytes": 817221,
+    "origins": {
+      "ecc": {
+        "repository": "affaan-m/ECC",
+        "revision": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+        "license": "MIT",
+        "copyright": "2026 Affaan Mustafa"
+      },
+      "superpowers": {
+        "repository": "obra/superpowers",
+        "revision": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "license": "MIT",
+        "copyright": "2025 Jesse Vincent"
+      }
+    },
+    "manifest_sha256": "dfa090048db9334dcdd85f0b079653b7665b763ef8e858b56625506c2895b227",
+    "notices": "docs/legal/bp05-benchmark-notices.md",
+    "quarantined": [
+      "ecc/skills/postgres-patterns/SKILL.md",
+      "ecc/agents/database-reviewer.md"
+    ],
+    "scope": "Optional inert benchmark text, not installed or shipped runtime payload; additional Supabase attribution chain excluded, no FND-L05 closure"
+  },
+  "oracle": {
+    "revision": 2,
+    "sha256": "172d9144fc1c536de0fdad2085f0fcc1eecc2894058b35b2878dc66d2c4f4208",
+    "cases": 18,
+    "stages": 24,
+    "families": 9,
+    "frozen_before_first_matcher_execution": true,
+    "blinded": false,
+    "scope": "Authored finite in-sample suite; both paraphrase/development texts visible; root limits before dependency closure; gold never enters candidate requests",
+    "curated_dependencies": {
+      "ecc/fastapi-patterns": [
+        "ecc/api-design"
+      ],
+      "ecc/python-testing": [
+        "ecc/tdd-workflow"
+      ],
+      "sp/systematic-debugging": [
+        "sp/verification-before-completion"
+      ]
+    }
+  },
+  "selection_quality": {
+    "status": "PARTIAL",
+    "modes": {
+      "full": {
+        "fully_correct_stages": 0,
+        "stages": 24,
+        "false_choices": 1868,
+        "missing_required_groups": 0,
+        "unnecessary_loaded_sources": 1372,
+        "unnecessary_loaded_bytes": 13166356,
+        "missing_by_kind": {
+          "skills": 0,
+          "agents": 0,
+          "sources": 0
+        },
+        "false_by_kind": {
+          "skills": 1502,
+          "agents": 366
+        }
+      },
+      "selective": {
+        "fully_correct_stages": 17,
+        "stages": 24,
+        "false_choices": 6,
+        "missing_required_groups": 6,
+        "unnecessary_loaded_sources": 5,
+        "unnecessary_loaded_bytes": 42132,
+        "missing_by_kind": {
+          "skills": 3,
+          "agents": 0,
+          "sources": 3
+        },
+        "false_by_kind": {
+          "skills": 6,
+          "agents": 0
+        },
+        "measurement_ranges": {
+          "median_wall_ns": {
+            "min": 183956375,
+            "median": 191905041.5,
+            "max": 229163542
+          },
+          "median_process_cpu_ns": {
+            "min": 183707000,
+            "median": 190715000.0,
+            "max": 228850000
+          },
+          "selected_content_bytes": {
+            "min": 13497,
+            "median": 31206.0,
+            "max": 141619
+          },
+          "context_metadata_bytes": {
+            "min": 52379,
+            "median": 55696.0,
+            "max": 91421
+          },
+          "page_frame_bytes": {
+            "min": 15065,
+            "median": 34309.0,
+            "max": 153167
+          }
+        },
+        "peak_allocated_bytes": {
+          "min": 3598987,
+          "median": 3633281.5,
+          "max": 3752828
+        }
+      },
+      "cached": {
+        "fully_correct_stages": 17,
+        "stages": 24,
+        "false_choices": 6,
+        "missing_required_groups": 6,
+        "unnecessary_loaded_sources": 5,
+        "unnecessary_loaded_bytes": 42132,
+        "missing_by_kind": {
+          "skills": 3,
+          "agents": 0,
+          "sources": 3
+        },
+        "false_by_kind": {
+          "skills": 6,
+          "agents": 0
+        },
+        "measurement_ranges": {
+          "median_wall_ns": {
+            "min": 29854250,
+            "median": 31640895.5,
+            "max": 39442417
+          },
+          "median_process_cpu_ns": {
+            "min": 29825000,
+            "median": 31465000.0,
+            "max": 39434000
+          },
+          "selected_content_bytes": {
+            "min": 13497,
+            "median": 31206.0,
+            "max": 141619
+          },
+          "context_metadata_bytes": {
+            "min": 52379,
+            "median": 55696.0,
+            "max": 91421
+          },
+          "page_frame_bytes": {
+            "min": 15065,
+            "median": 34309.0,
+            "max": 153167
+          }
+        },
+        "peak_allocated_bytes": {
+          "min": 1858617,
+          "median": 1859409.5,
+          "max": 1862343
+        }
+      }
+    },
+    "families": {
+      "programming": {
+        "fully_correct_stages": 2,
+        "stages": 2,
+        "false_choices": 0,
+        "missing_required_groups": 0,
+        "unnecessary_loaded_sources": 0,
+        "unnecessary_loaded_bytes": 0
+      },
+      "debugging": {
+        "fully_correct_stages": 2,
+        "stages": 2,
+        "false_choices": 0,
+        "missing_required_groups": 0,
+        "unnecessary_loaded_sources": 0,
+        "unnecessary_loaded_bytes": 0
+      },
+      "code-audit": {
+        "fully_correct_stages": 1,
+        "stages": 2,
+        "false_choices": 1,
+        "missing_required_groups": 0,
+        "unnecessary_loaded_sources": 1,
+        "unnecessary_loaded_bytes": 3605
+      },
+      "data-analysis": {
+        "fully_correct_stages": 1,
+        "stages": 2,
+        "false_choices": 1,
+        "missing_required_groups": 0,
+        "unnecessary_loaded_sources": 1,
+        "unnecessary_loaded_bytes": 12034
+      },
+      "architecture": {
+        "fully_correct_stages": 2,
+        "stages": 2,
+        "false_choices": 0,
+        "missing_required_groups": 0,
+        "unnecessary_loaded_sources": 0,
+        "unnecessary_loaded_bytes": 0
+      },
+      "documentation": {
+        "fully_correct_stages": 1,
+        "stages": 2,
+        "false_choices": 1,
+        "missing_required_groups": 0,
+        "unnecessary_loaded_sources": 1,
+        "unnecessary_loaded_bytes": 15308
+      },
+      "testing": {
+        "fully_correct_stages": 2,
+        "stages": 2,
+        "false_choices": 0,
+        "missing_required_groups": 0,
+        "unnecessary_loaded_sources": 0,
+        "unnecessary_loaded_bytes": 0
+      },
+      "project-management": {
+        "fully_correct_stages": 1,
+        "stages": 2,
+        "false_choices": 1,
+        "missing_required_groups": 0,
+        "unnecessary_loaded_sources": 1,
+        "unnecessary_loaded_bytes": 6749
+      },
+      "multi-stage": {
+        "fully_correct_stages": 5,
+        "stages": 8,
+        "false_choices": 2,
+        "missing_required_groups": 6,
+        "unnecessary_loaded_sources": 1,
+        "unnecessary_loaded_bytes": 4436
+      }
+    },
+    "remaining_stage_errors": [
+      {
+        "case_id": "code-audit-02.s1",
+        "wrong": {
+          "skills": [
+            "ecc/research-ops"
+          ],
+          "agents": []
+        },
+        "missing": {
+          "skills": [],
+          "agents": [],
+          "sources": []
+        }
+      },
+      {
+        "case_id": "data-analysis-02.s1",
+        "wrong": {
+          "skills": [
+            "ecc/database-migrations"
+          ],
+          "agents": []
+        },
+        "missing": {
+          "skills": [],
+          "agents": [],
+          "sources": []
+        }
+      },
+      {
+        "case_id": "documentation-02.s1",
+        "wrong": {
+          "skills": [
+            "ecc/git-workflow"
+          ],
+          "agents": []
+        },
+        "missing": {
+          "skills": [],
+          "agents": [],
+          "sources": []
+        }
+      },
+      {
+        "case_id": "project-management-02.s1",
+        "wrong": {
+          "skills": [
+            "ecc/regex-vs-llm-structured-text"
+          ],
+          "agents": []
+        },
+        "missing": {
+          "skills": [],
+          "agents": [],
+          "sources": []
+        }
+      },
+      {
+        "case_id": "multi-stage-01.s4",
+        "wrong": {
+          "skills": [
+            "ecc/project-flow-ops"
+          ],
+          "agents": []
+        },
+        "missing": {
+          "skills": [],
+          "agents": [],
+          "sources": []
+        }
+      },
+      {
+        "case_id": "multi-stage-02.s1",
+        "wrong": {
+          "skills": [
+            "ecc/product-capability"
+          ],
+          "agents": []
+        },
+        "missing": {
+          "skills": [
+            [
+              "sp/writing-plans"
+            ]
+          ],
+          "agents": [],
+          "sources": [
+            [
+              "sp/writing-plans"
+            ]
+          ]
+        }
+      },
+      {
+        "case_id": "multi-stage-02.s2",
+        "wrong": {
+          "skills": [],
+          "agents": []
+        },
+        "missing": {
+          "skills": [
+            [
+              "ecc/python-testing"
+            ],
+            [
+              "ecc/tdd-workflow"
+            ]
+          ],
+          "agents": [],
+          "sources": [
+            [
+              "ecc/python-testing"
+            ],
+            [
+              "ecc/tdd-workflow"
+            ]
+          ]
+        }
+      }
+    ],
+    "measurement_meaning": "False/missing counts sum stage decisions; excess Source/bytes counts unique actual task-union per case; missing Skill and Source count separately. Not downstream task correctness, semantic competence or generalization"
+  },
+  "benchmark": {
+    "status": "COMPLETE",
+    "runtime": "Retained reference CPython3.14.11 macOS arm64; no rebuild",
+    "launch_source_sha256": {
+      "src/arexon/cli/__init__.py": "a17a370d0699a8f6cd4c33e5960ca40e0f057d4249934481f92e40f0068dcb1e",
+      "src/arexon/cli/workflow.py": "6a6a171a8cf5147d9d9e748fa4f7f77fe48fca70503397519942db4e6e4bd86c",
+      "src/arexon/workflows/selection.py": "cf457fd0109fc4c0d8864aa1201de04820fa80187855ec6b41bd3f25dd8947af",
+      "src/arexon/workflows/matching.py": "5be98008edee9ce72cd04322e8ad55c488b7fcf5bef182b92dc65f5181600898",
+      "src/arexon/performance/__init__.py": "e1d99dda18bcf8005042a1f614e77b29be81bddd06c73b3433aa192aebdfe67a",
+      "src/arexon/performance/quality.py": "a4c08991fd639b5629dc5f256af1fed2d24fd3c485390fe0351bb16bbb37ebc2",
+      "src/arexon/extensions/guidance.py": "94c34039bc25836ddb5988b09d600693896a2a8d2024889675d7bcea80b65a56",
+      "examples/bp05_public_corpus.py": "bec90bea3960b7a648c6360d624f594ae89b54a678a8f0271b5811b7890b1d1e",
+      "examples/bp05_selection_quality.py": "23873a1b91d5c7a820e3c91053258bce3db1e76f79aca4a0422343f244006d5d",
+      "examples/bp05_scalability.py": "06f1bbbd4d919aff6048922ce3944bc4af72b2bc029cc725ef199595cc403593",
+      "examples/selection-quality/corpus.json": "dfa090048db9334dcdd85f0b079653b7665b763ef8e858b56625506c2895b227",
+      "examples/selection-quality/tasks.json": "172d9144fc1c536de0fdad2085f0fcc1eecc2894058b35b2878dc66d2c4f4208",
+      "examples/selection-quality/applicability.json": "3c7c9e608633318180b400b158d8549babdb6123976aee1a04aa18ab0605103e",
+      "tests/test_bp05_recommendation.py": "9713fb43798786ab1493eee8efe352700942b045c8a746dcf01daae4fb053256"
+    },
+    "source_matches_launch_except_added_test_methods": true,
+    "full_baseline": {
+      "samples": [
+        {
+          "wall_ns": 424294083,
+          "process_cpu_ns": 422693000
+        },
+        {
+          "wall_ns": 416845125,
+          "process_cpu_ns": 415704000
+        },
+        {
+          "wall_ns": 437151042,
+          "process_cpu_ns": 433584000
+        }
+      ],
+      "median_wall_ns": 424294083,
+      "median_process_cpu_ns": 422693000,
+      "min_wall_ns": 416845125,
+      "max_wall_ns": 437151042,
+      "separate_traced_sample": {
+        "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+        "operation": "context.prepare",
+        "process_cpu_ns": 1340256000,
+        "python_traced_current_bytes": 1978951,
+        "python_traced_peak_bytes": 4676051,
+        "status": "OK",
+        "timing_with_tracing": true,
+        "tracing_observation": "Start/end states only; changes between observations are not detected",
+        "wall_ns": 1349462625
+      },
+      "separate_cache_prime_sample": null,
+      "cache": {
+        "HIT": 1,
+        "INDEX_HIT": 0,
+        "INDEX_MISS": 0,
+        "INPUT_CHANGED": 0,
+        "MISS": 1,
+        "REQUEST_FAILED": 0,
+        "SOURCES_CHANGED": 0
+      },
+      "pages_verified": 97,
+      "context_metadata_bytes": 292651,
+      "page_frame_bytes": 874571,
+      "selected_content_bytes": 808149,
+      "input_metadata_bytes": 203815
+    },
+    "cases": [
+      {
+        "case_id": "programming-01",
+        "family": "programming",
+        "split": "development",
+        "quality": {
+          "fully_correct_stages": 1,
+          "stages": 1,
+          "false_choices": 0,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 211492292,
+              "process_cpu_ns": 204953000
+            },
+            {
+              "wall_ns": 200527333,
+              "process_cpu_ns": 198732000
+            },
+            {
+              "wall_ns": 190899291,
+              "process_cpu_ns": 190645000
+            }
+          ],
+          "median_wall_ns": 200527333,
+          "median_process_cpu_ns": 198732000,
+          "min_wall_ns": 190899291,
+          "max_wall_ns": 211492292,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 630302000,
+            "python_traced_current_bytes": 1288614,
+            "python_traced_peak_bytes": 3645582,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 634189458
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 8,
+          "context_metadata_bytes": 61882,
+          "page_frame_bytes": 81836,
+          "selected_content_bytes": 75223,
+          "input_metadata_bytes": 209831
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 32388167,
+              "process_cpu_ns": 32372000
+            },
+            {
+              "wall_ns": 31777125,
+              "process_cpu_ns": 31750000
+            },
+            {
+              "wall_ns": 32888208,
+              "process_cpu_ns": 32767000
+            }
+          ],
+          "median_wall_ns": 32388167,
+          "median_process_cpu_ns": 32372000,
+          "min_wall_ns": 31777125,
+          "max_wall_ns": 32888208,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 81580000,
+            "python_traced_current_bytes": 231998,
+            "python_traced_peak_bytes": 1858617,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 82212500
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 651295000,
+            "python_traced_current_bytes": 1116747,
+            "python_traced_peak_bytes": 3682401,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 656486791
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 8,
+          "context_metadata_bytes": 61882,
+          "page_frame_bytes": 81836,
+          "selected_content_bytes": 75223,
+          "input_metadata_bytes": 209831
+        },
+        "stage_results": [
+          {
+            "case_id": "programming-01.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:50117ffb108f5efec1b800ffc8d575d87fa36921d9720c65525eac4f8d335456",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 4,
+                  "selected": 4,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 6,
+                  "selected": 6,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:d30a337d491b1d0488214169e5e26c570198cacc6901c615a631e0abce78c48a",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:50117ffb108f5efec1b800ffc8d575d87fa36921d9720c65525eac4f8d335456",
+          "observed_digest": "sha256:d30a337d491b1d0488214169e5e26c570198cacc6901c615a631e0abce78c48a",
+          "groups": {
+            "skills": {
+              "selected": 4,
+              "required_groups": 4,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 6,
+              "required_groups": 6,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        }
+      },
+      {
+        "case_id": "programming-02",
+        "family": "programming",
+        "split": "frozen-paraphrase",
+        "quality": {
+          "fully_correct_stages": 1,
+          "stages": 1,
+          "false_choices": 0,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 191777291,
+              "process_cpu_ns": 191385000
+            },
+            {
+              "wall_ns": 202659708,
+              "process_cpu_ns": 200754000
+            },
+            {
+              "wall_ns": 194117041,
+              "process_cpu_ns": 193639000
+            }
+          ],
+          "median_wall_ns": 194117041,
+          "median_process_cpu_ns": 193639000,
+          "min_wall_ns": 191777291,
+          "max_wall_ns": 202659708,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 628563000,
+            "python_traced_current_bytes": 1232091,
+            "python_traced_peak_bytes": 3699949,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 630943916
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 8,
+          "context_metadata_bytes": 61880,
+          "page_frame_bytes": 81836,
+          "selected_content_bytes": 75223,
+          "input_metadata_bytes": 209829
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 41537917,
+              "process_cpu_ns": 38803000
+            },
+            {
+              "wall_ns": 33715375,
+              "process_cpu_ns": 33497000
+            },
+            {
+              "wall_ns": 35166583,
+              "process_cpu_ns": 34676000
+            }
+          ],
+          "median_wall_ns": 35166583,
+          "median_process_cpu_ns": 34676000,
+          "min_wall_ns": 33715375,
+          "max_wall_ns": 41537917,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 85037000,
+            "python_traced_current_bytes": 233632,
+            "python_traced_peak_bytes": 1858655,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 86154500
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 631337000,
+            "python_traced_current_bytes": 1218491,
+            "python_traced_peak_bytes": 3685150,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 635114125
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 8,
+          "context_metadata_bytes": 61880,
+          "page_frame_bytes": 81836,
+          "selected_content_bytes": 75223,
+          "input_metadata_bytes": 209829
+        },
+        "stage_results": [
+          {
+            "case_id": "programming-02.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:50117ffb108f5efec1b800ffc8d575d87fa36921d9720c65525eac4f8d335456",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 4,
+                  "selected": 4,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 6,
+                  "selected": 6,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:d30a337d491b1d0488214169e5e26c570198cacc6901c615a631e0abce78c48a",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:50117ffb108f5efec1b800ffc8d575d87fa36921d9720c65525eac4f8d335456",
+          "observed_digest": "sha256:d30a337d491b1d0488214169e5e26c570198cacc6901c615a631e0abce78c48a",
+          "groups": {
+            "skills": {
+              "selected": 4,
+              "required_groups": 4,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 6,
+              "required_groups": 6,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        }
+      },
+      {
+        "case_id": "debugging-01",
+        "family": "debugging",
+        "split": "development",
+        "quality": {
+          "fully_correct_stages": 1,
+          "stages": 1,
+          "false_choices": 0,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 190601375,
+              "process_cpu_ns": 190168000
+            },
+            {
+              "wall_ns": 195004250,
+              "process_cpu_ns": 193961000
+            },
+            {
+              "wall_ns": 193973625,
+              "process_cpu_ns": 193298000
+            }
+          ],
+          "median_wall_ns": 193973625,
+          "median_process_cpu_ns": 193298000,
+          "min_wall_ns": 190601375,
+          "max_wall_ns": 195004250,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 612485000,
+            "python_traced_current_bytes": 1276497,
+            "python_traced_peak_bytes": 3640816,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 613982667
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 5,
+          "context_metadata_bytes": 62920,
+          "page_frame_bytes": 34309,
+          "selected_content_bytes": 31206,
+          "input_metadata_bytes": 209858
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 32785500,
+              "process_cpu_ns": 32722000
+            },
+            {
+              "wall_ns": 31356916,
+              "process_cpu_ns": 31327000
+            },
+            {
+              "wall_ns": 34136833,
+              "process_cpu_ns": 34066000
+            }
+          ],
+          "median_wall_ns": 32785500,
+          "median_process_cpu_ns": 32722000,
+          "min_wall_ns": 31356916,
+          "max_wall_ns": 34136833,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 76781000,
+            "python_traced_current_bytes": 232875,
+            "python_traced_peak_bytes": 1859615,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 76844875
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 623736000,
+            "python_traced_current_bytes": 1203102,
+            "python_traced_peak_bytes": 3674129,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 626643334
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 5,
+          "context_metadata_bytes": 62920,
+          "page_frame_bytes": 34309,
+          "selected_content_bytes": 31206,
+          "input_metadata_bytes": 209858
+        },
+        "stage_results": [
+          {
+            "case_id": "debugging-01.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:8f725d9e6d2e8e352c693421bb0e65b71fcef77585de28e7a78dd89e1c077edd",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 2,
+                  "selected": 3,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 4,
+                  "selected": 5,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:9d900ff46785d0176e65f77d9a0312da0c09dd968dc3f497f195074f7d3924c8",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:8f725d9e6d2e8e352c693421bb0e65b71fcef77585de28e7a78dd89e1c077edd",
+          "observed_digest": "sha256:9d900ff46785d0176e65f77d9a0312da0c09dd968dc3f497f195074f7d3924c8",
+          "groups": {
+            "skills": {
+              "selected": 3,
+              "required_groups": 2,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 5,
+              "required_groups": 4,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        }
+      },
+      {
+        "case_id": "debugging-02",
+        "family": "debugging",
+        "split": "frozen-paraphrase",
+        "quality": {
+          "fully_correct_stages": 1,
+          "stages": 1,
+          "false_choices": 0,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 192838542,
+              "process_cpu_ns": 192083000
+            },
+            {
+              "wall_ns": 209639791,
+              "process_cpu_ns": 203597000
+            },
+            {
+              "wall_ns": 200655917,
+              "process_cpu_ns": 197889000
+            }
+          ],
+          "median_wall_ns": 200655917,
+          "median_process_cpu_ns": 197889000,
+          "min_wall_ns": 192838542,
+          "max_wall_ns": 209639791,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 619863000,
+            "python_traced_current_bytes": 1275375,
+            "python_traced_peak_bytes": 3639502,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 622721583
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 5,
+          "context_metadata_bytes": 62908,
+          "page_frame_bytes": 34309,
+          "selected_content_bytes": 31206,
+          "input_metadata_bytes": 209846
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 32556958,
+              "process_cpu_ns": 32435000
+            },
+            {
+              "wall_ns": 32400250,
+              "process_cpu_ns": 32261000
+            },
+            {
+              "wall_ns": 32953334,
+              "process_cpu_ns": 32827000
+            }
+          ],
+          "median_wall_ns": 32556958,
+          "median_process_cpu_ns": 32435000,
+          "min_wall_ns": 32400250,
+          "max_wall_ns": 32953334,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 78110000,
+            "python_traced_current_bytes": 231870,
+            "python_traced_peak_bytes": 1859197,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 78243917
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 616220000,
+            "python_traced_current_bytes": 1205960,
+            "python_traced_peak_bytes": 3676887,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 617166334
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 5,
+          "context_metadata_bytes": 62908,
+          "page_frame_bytes": 34309,
+          "selected_content_bytes": 31206,
+          "input_metadata_bytes": 209846
+        },
+        "stage_results": [
+          {
+            "case_id": "debugging-02.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:8f725d9e6d2e8e352c693421bb0e65b71fcef77585de28e7a78dd89e1c077edd",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 2,
+                  "selected": 3,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 4,
+                  "selected": 5,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:9d900ff46785d0176e65f77d9a0312da0c09dd968dc3f497f195074f7d3924c8",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:8f725d9e6d2e8e352c693421bb0e65b71fcef77585de28e7a78dd89e1c077edd",
+          "observed_digest": "sha256:9d900ff46785d0176e65f77d9a0312da0c09dd968dc3f497f195074f7d3924c8",
+          "groups": {
+            "skills": {
+              "selected": 3,
+              "required_groups": 2,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 5,
+              "required_groups": 4,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        }
+      },
+      {
+        "case_id": "code-audit-01",
+        "family": "code-audit",
+        "split": "development",
+        "quality": {
+          "fully_correct_stages": 1,
+          "stages": 1,
+          "false_choices": 0,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 179701583,
+              "process_cpu_ns": 179482000
+            },
+            {
+              "wall_ns": 200801834,
+              "process_cpu_ns": 194199000
+            },
+            {
+              "wall_ns": 204883583,
+              "process_cpu_ns": 199021000
+            }
+          ],
+          "median_wall_ns": 200801834,
+          "median_process_cpu_ns": 194199000,
+          "min_wall_ns": 179701583,
+          "max_wall_ns": 204883583,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 662211000,
+            "python_traced_current_bytes": 1175299,
+            "python_traced_peak_bytes": 3621328,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 707397458
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 3,
+          "context_metadata_bytes": 52379,
+          "page_frame_bytes": 22568,
+          "selected_content_bytes": 20698,
+          "input_metadata_bytes": 209856
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 40889666,
+              "process_cpu_ns": 36655000
+            },
+            {
+              "wall_ns": 37323167,
+              "process_cpu_ns": 34262000
+            },
+            {
+              "wall_ns": 32342458,
+              "process_cpu_ns": 31454000
+            }
+          ],
+          "median_wall_ns": 37323167,
+          "median_process_cpu_ns": 34262000,
+          "min_wall_ns": 32342458,
+          "max_wall_ns": 40889666,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 80702000,
+            "python_traced_current_bytes": 199825,
+            "python_traced_peak_bytes": 1859234,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 83913333
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 676941000,
+            "python_traced_current_bytes": 1105323,
+            "python_traced_peak_bytes": 3651114,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 714214125
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 3,
+          "context_metadata_bytes": 52379,
+          "page_frame_bytes": 22568,
+          "selected_content_bytes": 20698,
+          "input_metadata_bytes": 209856
+        },
+        "stage_results": [
+          {
+            "case_id": "code-audit-01.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:ac6b0a5adb5088bb061b68cddc2040eec5eb256402d428098aa3128256fa8dae",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 3,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:add53a4690d6d68ba5954ae62e349ce0889e4c6ad4f83b25eb75fa58cdcd443f",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:ac6b0a5adb5088bb061b68cddc2040eec5eb256402d428098aa3128256fa8dae",
+          "observed_digest": "sha256:add53a4690d6d68ba5954ae62e349ce0889e4c6ad4f83b25eb75fa58cdcd443f",
+          "groups": {
+            "skills": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 3,
+              "required_groups": 3,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        }
+      },
+      {
+        "case_id": "code-audit-02",
+        "family": "code-audit",
+        "split": "frozen-paraphrase",
+        "quality": {
+          "fully_correct_stages": 0,
+          "stages": 1,
+          "false_choices": 1,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 1,
+          "unnecessary_loaded_bytes": 3605,
+          "quality_status": "PARTIAL"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 185962750,
+              "process_cpu_ns": 185734000
+            },
+            {
+              "wall_ns": 185998584,
+              "process_cpu_ns": 185399000
+            },
+            {
+              "wall_ns": 191333042,
+              "process_cpu_ns": 190064000
+            }
+          ],
+          "median_wall_ns": 185998584,
+          "median_process_cpu_ns": 185734000,
+          "min_wall_ns": 185962750,
+          "max_wall_ns": 191333042,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 609647000,
+            "python_traced_current_bytes": 1214770,
+            "python_traced_peak_bytes": 3631793,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 611752416
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 4,
+          "context_metadata_bytes": 55404,
+          "page_frame_bytes": 26687,
+          "selected_content_bytes": 24303,
+          "input_metadata_bytes": 209849
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 31412000,
+              "process_cpu_ns": 31350000
+            },
+            {
+              "wall_ns": 31293916,
+              "process_cpu_ns": 31160000
+            },
+            {
+              "wall_ns": 31561667,
+              "process_cpu_ns": 31295000
+            }
+          ],
+          "median_wall_ns": 31412000,
+          "median_process_cpu_ns": 31295000,
+          "min_wall_ns": 31293916,
+          "max_wall_ns": 31561667,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 74862000,
+            "python_traced_current_bytes": 211188,
+            "python_traced_peak_bytes": 1859753,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 75019458
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 621007000,
+            "python_traced_current_bytes": 1141599,
+            "python_traced_peak_bytes": 3662758,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 624275416
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 4,
+          "context_metadata_bytes": 55404,
+          "page_frame_bytes": 26687,
+          "selected_content_bytes": 24303,
+          "input_metadata_bytes": 209849
+        },
+        "stage_results": [
+          {
+            "case_id": "code-audit-02.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 1,
+              "format_version": "1.0",
+              "gold_digest": "sha256:ac6b0a5adb5088bb061b68cddc2040eec5eb256402d428098aa3128256fa8dae",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 2,
+                  "unnecessary_ids": [
+                    "skl-68b2a31956be6c47321b203edc99ac44"
+                  ]
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 4,
+                  "unnecessary_ids": [
+                    "src-68b2a31956be6c47321b203edc99ac44"
+                  ]
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:60a085a6e6df0f24b1ab7f972d40992a860ddb00ed095722d26ad519496ee48c",
+              "quality_status": "PARTIAL",
+              "unnecessary_loaded_bytes": 3605,
+              "unnecessary_loaded_sources": 1
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:ac6b0a5adb5088bb061b68cddc2040eec5eb256402d428098aa3128256fa8dae",
+          "observed_digest": "sha256:60a085a6e6df0f24b1ab7f972d40992a860ddb00ed095722d26ad519496ee48c",
+          "groups": {
+            "skills": {
+              "selected": 2,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": [
+                "skl-68b2a31956be6c47321b203edc99ac44"
+              ]
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 4,
+              "required_groups": 3,
+              "missing_groups": [],
+              "unnecessary_ids": [
+                "src-68b2a31956be6c47321b203edc99ac44"
+              ]
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 1,
+          "unnecessary_loaded_sources": 1,
+          "unnecessary_loaded_bytes": 3605,
+          "quality_status": "PARTIAL"
+        }
+      },
+      {
+        "case_id": "data-analysis-01",
+        "family": "data-analysis",
+        "split": "development",
+        "quality": {
+          "fully_correct_stages": 1,
+          "stages": 1,
+          "false_choices": 0,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 186316125,
+              "process_cpu_ns": 185589000
+            },
+            {
+              "wall_ns": 183956375,
+              "process_cpu_ns": 183707000
+            },
+            {
+              "wall_ns": 183928542,
+              "process_cpu_ns": 183588000
+            }
+          ],
+          "median_wall_ns": 183956375,
+          "median_process_cpu_ns": 183707000,
+          "min_wall_ns": 183928542,
+          "max_wall_ns": 186316125,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 648351000,
+            "python_traced_current_bytes": 1120913,
+            "python_traced_peak_bytes": 3665001,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 663362958
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 4,
+          "context_metadata_bytes": 52549,
+          "page_frame_bytes": 37174,
+          "selected_content_bytes": 35000,
+          "input_metadata_bytes": 209879
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 30848500,
+              "process_cpu_ns": 30656000
+            },
+            {
+              "wall_ns": 31013250,
+              "process_cpu_ns": 30720000
+            },
+            {
+              "wall_ns": 30302792,
+              "process_cpu_ns": 30167000
+            }
+          ],
+          "median_wall_ns": 30848500,
+          "median_process_cpu_ns": 30656000,
+          "min_wall_ns": 30302792,
+          "max_wall_ns": 31013250,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 74205000,
+            "python_traced_current_bytes": 200300,
+            "python_traced_peak_bytes": 1859744,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 74931291
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 611385000,
+            "python_traced_current_bytes": 1107292,
+            "python_traced_peak_bytes": 3652409,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 614440625
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 4,
+          "context_metadata_bytes": 52549,
+          "page_frame_bytes": 37174,
+          "selected_content_bytes": 35000,
+          "input_metadata_bytes": 209879
+        },
+        "stage_results": [
+          {
+            "case_id": "data-analysis-01.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:d2f25fe92eb397222edcd5f2b60641c32481f70bf789f9418fb852f056dd84ce",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 3,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:8eda581b53db6bdc586bc67fb3e042c0f82362ec764936c9bfa202884ac92f10",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:d2f25fe92eb397222edcd5f2b60641c32481f70bf789f9418fb852f056dd84ce",
+          "observed_digest": "sha256:8eda581b53db6bdc586bc67fb3e042c0f82362ec764936c9bfa202884ac92f10",
+          "groups": {
+            "skills": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 3,
+              "required_groups": 3,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        }
+      },
+      {
+        "case_id": "data-analysis-02",
+        "family": "data-analysis",
+        "split": "frozen-paraphrase",
+        "quality": {
+          "fully_correct_stages": 0,
+          "stages": 1,
+          "false_choices": 1,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 1,
+          "unnecessary_loaded_bytes": 12034,
+          "quality_status": "PARTIAL"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 188904666,
+              "process_cpu_ns": 188047000
+            },
+            {
+              "wall_ns": 187822041,
+              "process_cpu_ns": 187518000
+            },
+            {
+              "wall_ns": 189027417,
+              "process_cpu_ns": 188172000
+            }
+          ],
+          "median_wall_ns": 188904666,
+          "median_process_cpu_ns": 188047000,
+          "min_wall_ns": 187822041,
+          "max_wall_ns": 189027417,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 621084000,
+            "python_traced_current_bytes": 1217263,
+            "python_traced_peak_bytes": 3633394,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 624775875
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 5,
+          "context_metadata_bytes": 55763,
+          "page_frame_bytes": 50082,
+          "selected_content_bytes": 47034,
+          "input_metadata_bytes": 209854
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 30901000,
+              "process_cpu_ns": 30836000
+            },
+            {
+              "wall_ns": 31143167,
+              "process_cpu_ns": 31097000
+            },
+            {
+              "wall_ns": 32154000,
+              "process_cpu_ns": 31859000
+            }
+          ],
+          "median_wall_ns": 31143167,
+          "median_process_cpu_ns": 31097000,
+          "min_wall_ns": 30901000,
+          "max_wall_ns": 32154000,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 76266000,
+            "python_traced_current_bytes": 211245,
+            "python_traced_peak_bytes": 1859684,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 76701625
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 616858000,
+            "python_traced_current_bytes": 1143517,
+            "python_traced_peak_bytes": 3663636,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 620923000
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 5,
+          "context_metadata_bytes": 55763,
+          "page_frame_bytes": 50082,
+          "selected_content_bytes": 47034,
+          "input_metadata_bytes": 209854
+        },
+        "stage_results": [
+          {
+            "case_id": "data-analysis-02.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 1,
+              "format_version": "1.0",
+              "gold_digest": "sha256:d2f25fe92eb397222edcd5f2b60641c32481f70bf789f9418fb852f056dd84ce",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 2,
+                  "unnecessary_ids": [
+                    "skl-f3673f3f0d56a8e19d683e6f778605dd"
+                  ]
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 4,
+                  "unnecessary_ids": [
+                    "src-f3673f3f0d56a8e19d683e6f778605dd"
+                  ]
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:f448646ac0ee58daa5d9da6f21156b5bc88f7cbb145b4d17fe9f321a02e0350e",
+              "quality_status": "PARTIAL",
+              "unnecessary_loaded_bytes": 12034,
+              "unnecessary_loaded_sources": 1
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:d2f25fe92eb397222edcd5f2b60641c32481f70bf789f9418fb852f056dd84ce",
+          "observed_digest": "sha256:f448646ac0ee58daa5d9da6f21156b5bc88f7cbb145b4d17fe9f321a02e0350e",
+          "groups": {
+            "skills": {
+              "selected": 2,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": [
+                "skl-f3673f3f0d56a8e19d683e6f778605dd"
+              ]
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 4,
+              "required_groups": 3,
+              "missing_groups": [],
+              "unnecessary_ids": [
+                "src-f3673f3f0d56a8e19d683e6f778605dd"
+              ]
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 1,
+          "unnecessary_loaded_sources": 1,
+          "unnecessary_loaded_bytes": 12034,
+          "quality_status": "PARTIAL"
+        }
+      },
+      {
+        "case_id": "architecture-01",
+        "family": "architecture",
+        "split": "development",
+        "quality": {
+          "fully_correct_stages": 1,
+          "stages": 1,
+          "false_choices": 0,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 192158583,
+              "process_cpu_ns": 190826000
+            },
+            {
+              "wall_ns": 197039042,
+              "process_cpu_ns": 194597000
+            },
+            {
+              "wall_ns": 189096375,
+              "process_cpu_ns": 188688000
+            }
+          ],
+          "median_wall_ns": 192158583,
+          "median_process_cpu_ns": 190826000,
+          "min_wall_ns": 189096375,
+          "max_wall_ns": 197039042,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 611180000,
+            "python_traced_current_bytes": 1213808,
+            "python_traced_peak_bytes": 3629824,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 612815709
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 4,
+          "context_metadata_bytes": 55604,
+          "page_frame_bytes": 30629,
+          "selected_content_bytes": 28275,
+          "input_metadata_bytes": 209853
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 33402458,
+              "process_cpu_ns": 32995000
+            },
+            {
+              "wall_ns": 32529709,
+              "process_cpu_ns": 32066000
+            },
+            {
+              "wall_ns": 31061375,
+              "process_cpu_ns": 30956000
+            }
+          ],
+          "median_wall_ns": 32529709,
+          "median_process_cpu_ns": 32066000,
+          "min_wall_ns": 31061375,
+          "max_wall_ns": 33402458,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 78290000,
+            "python_traced_current_bytes": 211671,
+            "python_traced_peak_bytes": 1859673,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 79490667
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 649597000,
+            "python_traced_current_bytes": 1039488,
+            "python_traced_peak_bytes": 3617403,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 654668750
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 4,
+          "context_metadata_bytes": 55604,
+          "page_frame_bytes": 30629,
+          "selected_content_bytes": 28275,
+          "input_metadata_bytes": 209853
+        },
+        "stage_results": [
+          {
+            "case_id": "architecture-01.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:d5457518616df7caaa15609f8ddcd8a9cff4591e2a2105b275b148fc25b8a070",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 2,
+                  "selected": 2,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 4,
+                  "selected": 4,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:7b09a82ee2bad80d2d1f8f7e96c73bec6153b5b604ff0ea287fe9e468ea3b447",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:d5457518616df7caaa15609f8ddcd8a9cff4591e2a2105b275b148fc25b8a070",
+          "observed_digest": "sha256:7b09a82ee2bad80d2d1f8f7e96c73bec6153b5b604ff0ea287fe9e468ea3b447",
+          "groups": {
+            "skills": {
+              "selected": 2,
+              "required_groups": 2,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 4,
+              "required_groups": 4,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        }
+      },
+      {
+        "case_id": "architecture-02",
+        "family": "architecture",
+        "split": "frozen-paraphrase",
+        "quality": {
+          "fully_correct_stages": 1,
+          "stages": 1,
+          "false_choices": 0,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 196403875,
+              "process_cpu_ns": 194238000
+            },
+            {
+              "wall_ns": 198178042,
+              "process_cpu_ns": 196226000
+            },
+            {
+              "wall_ns": 193042500,
+              "process_cpu_ns": 191926000
+            }
+          ],
+          "median_wall_ns": 196403875,
+          "median_process_cpu_ns": 194238000,
+          "min_wall_ns": 193042500,
+          "max_wall_ns": 198178042,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 626663000,
+            "python_traced_current_bytes": 1157004,
+            "python_traced_peak_bytes": 3677065,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 629507917
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 4,
+          "context_metadata_bytes": 55603,
+          "page_frame_bytes": 25738,
+          "selected_content_bytes": 23524,
+          "input_metadata_bytes": 209855
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 31872916,
+              "process_cpu_ns": 31707000
+            },
+            {
+              "wall_ns": 31210625,
+              "process_cpu_ns": 31090000
+            },
+            {
+              "wall_ns": 30389375,
+              "process_cpu_ns": 30327000
+            }
+          ],
+          "median_wall_ns": 31210625,
+          "median_process_cpu_ns": 31090000,
+          "min_wall_ns": 30389375,
+          "max_wall_ns": 31872916,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 76160000,
+            "python_traced_current_bytes": 210561,
+            "python_traced_peak_bytes": 1859420,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 76519000
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 611556000,
+            "python_traced_current_bytes": 1141930,
+            "python_traced_peak_bytes": 3662585,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 613177750
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 4,
+          "context_metadata_bytes": 55603,
+          "page_frame_bytes": 25738,
+          "selected_content_bytes": 23524,
+          "input_metadata_bytes": 209855
+        },
+        "stage_results": [
+          {
+            "case_id": "architecture-02.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:d5457518616df7caaa15609f8ddcd8a9cff4591e2a2105b275b148fc25b8a070",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 2,
+                  "selected": 2,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 4,
+                  "selected": 4,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:eb88ffeda1ebc101619cfbb29d6212f4eec280d3687a09fa0a5bae537564d94a",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:d5457518616df7caaa15609f8ddcd8a9cff4591e2a2105b275b148fc25b8a070",
+          "observed_digest": "sha256:eb88ffeda1ebc101619cfbb29d6212f4eec280d3687a09fa0a5bae537564d94a",
+          "groups": {
+            "skills": {
+              "selected": 2,
+              "required_groups": 2,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 4,
+              "required_groups": 4,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        }
+      },
+      {
+        "case_id": "documentation-01",
+        "family": "documentation",
+        "split": "development",
+        "quality": {
+          "fully_correct_stages": 1,
+          "stages": 1,
+          "false_choices": 0,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 182648667,
+              "process_cpu_ns": 182153000
+            },
+            {
+              "wall_ns": 187748416,
+              "process_cpu_ns": 186847000
+            },
+            {
+              "wall_ns": 186042042,
+              "process_cpu_ns": 185345000
+            }
+          ],
+          "median_wall_ns": 186042042,
+          "median_process_cpu_ns": 185345000,
+          "min_wall_ns": 182648667,
+          "max_wall_ns": 187748416,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 596148000,
+            "python_traced_current_bytes": 1174275,
+            "python_traced_peak_bytes": 3619289,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 597815834
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 3,
+          "context_metadata_bytes": 52682,
+          "page_frame_bytes": 16645,
+          "selected_content_bytes": 15155,
+          "input_metadata_bytes": 209843
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 30615833,
+              "process_cpu_ns": 30542000
+            },
+            {
+              "wall_ns": 30426791,
+              "process_cpu_ns": 30323000
+            },
+            {
+              "wall_ns": 30278500,
+              "process_cpu_ns": 30150000
+            }
+          ],
+          "median_wall_ns": 30426791,
+          "median_process_cpu_ns": 30323000,
+          "min_wall_ns": 30278500,
+          "max_wall_ns": 30615833,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 71365000,
+            "python_traced_current_bytes": 200499,
+            "python_traced_peak_bytes": 1859154,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 71598292
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 613410000,
+            "python_traced_current_bytes": 1106918,
+            "python_traced_peak_bytes": 3650505,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 616133416
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 3,
+          "context_metadata_bytes": 52682,
+          "page_frame_bytes": 16645,
+          "selected_content_bytes": 15155,
+          "input_metadata_bytes": 209843
+        },
+        "stage_results": [
+          {
+            "case_id": "documentation-01.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:864db8269d826f083e3994d15fadd2f5e786df9002e01e5cd04e66edcc26f25d",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 3,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:da76e450033e8fda518298ef975681f7a3b7e2591947472bc19f7de8e4026b1a",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:864db8269d826f083e3994d15fadd2f5e786df9002e01e5cd04e66edcc26f25d",
+          "observed_digest": "sha256:da76e450033e8fda518298ef975681f7a3b7e2591947472bc19f7de8e4026b1a",
+          "groups": {
+            "skills": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 3,
+              "required_groups": 3,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        }
+      },
+      {
+        "case_id": "documentation-02",
+        "family": "documentation",
+        "split": "frozen-paraphrase",
+        "quality": {
+          "fully_correct_stages": 0,
+          "stages": 1,
+          "false_choices": 1,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 1,
+          "unnecessary_loaded_bytes": 15308,
+          "quality_status": "PARTIAL"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 190284167,
+              "process_cpu_ns": 189514000
+            },
+            {
+              "wall_ns": 189161416,
+              "process_cpu_ns": 188824000
+            },
+            {
+              "wall_ns": 196847625,
+              "process_cpu_ns": 195204000
+            }
+          ],
+          "median_wall_ns": 190284167,
+          "median_process_cpu_ns": 189514000,
+          "min_wall_ns": 189161416,
+          "max_wall_ns": 196847625,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 617808000,
+            "python_traced_current_bytes": 1215126,
+            "python_traced_peak_bytes": 3630098,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 619396750
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 4,
+          "context_metadata_bytes": 55939,
+          "page_frame_bytes": 33111,
+          "selected_content_bytes": 30463,
+          "input_metadata_bytes": 209850
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 32227625,
+              "process_cpu_ns": 31981000
+            },
+            {
+              "wall_ns": 31295334,
+              "process_cpu_ns": 31226000
+            },
+            {
+              "wall_ns": 31161750,
+              "process_cpu_ns": 31133000
+            }
+          ],
+          "median_wall_ns": 31295334,
+          "median_process_cpu_ns": 31226000,
+          "min_wall_ns": 31161750,
+          "max_wall_ns": 32227625,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 77231000,
+            "python_traced_current_bytes": 210589,
+            "python_traced_peak_bytes": 1859261,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 77518416
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 632677000,
+            "python_traced_current_bytes": 1144552,
+            "python_traced_peak_bytes": 3661788,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 636670917
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 4,
+          "context_metadata_bytes": 55939,
+          "page_frame_bytes": 33111,
+          "selected_content_bytes": 30463,
+          "input_metadata_bytes": 209850
+        },
+        "stage_results": [
+          {
+            "case_id": "documentation-02.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 1,
+              "format_version": "1.0",
+              "gold_digest": "sha256:864db8269d826f083e3994d15fadd2f5e786df9002e01e5cd04e66edcc26f25d",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 2,
+                  "unnecessary_ids": [
+                    "skl-c1c4501aa148a14d2ff1285776be8fb2"
+                  ]
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 4,
+                  "unnecessary_ids": [
+                    "src-c1c4501aa148a14d2ff1285776be8fb2"
+                  ]
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:a8388607aa346533ad4322ab1eb1f0df6b2d511e09f313d4dee34fee8e846ade",
+              "quality_status": "PARTIAL",
+              "unnecessary_loaded_bytes": 15308,
+              "unnecessary_loaded_sources": 1
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:864db8269d826f083e3994d15fadd2f5e786df9002e01e5cd04e66edcc26f25d",
+          "observed_digest": "sha256:a8388607aa346533ad4322ab1eb1f0df6b2d511e09f313d4dee34fee8e846ade",
+          "groups": {
+            "skills": {
+              "selected": 2,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": [
+                "skl-c1c4501aa148a14d2ff1285776be8fb2"
+              ]
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 4,
+              "required_groups": 3,
+              "missing_groups": [],
+              "unnecessary_ids": [
+                "src-c1c4501aa148a14d2ff1285776be8fb2"
+              ]
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 1,
+          "unnecessary_loaded_sources": 1,
+          "unnecessary_loaded_bytes": 15308,
+          "quality_status": "PARTIAL"
+        }
+      },
+      {
+        "case_id": "testing-01",
+        "family": "testing",
+        "split": "development",
+        "quality": {
+          "fully_correct_stages": 1,
+          "stages": 1,
+          "false_choices": 0,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 189675625,
+              "process_cpu_ns": 188937000
+            },
+            {
+              "wall_ns": 191630500,
+              "process_cpu_ns": 190632000
+            },
+            {
+              "wall_ns": 190294250,
+              "process_cpu_ns": 189708000
+            }
+          ],
+          "median_wall_ns": 190294250,
+          "median_process_cpu_ns": 189708000,
+          "min_wall_ns": 189675625,
+          "max_wall_ns": 191630500,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 621806000,
+            "python_traced_current_bytes": 1215349,
+            "python_traced_peak_bytes": 3630541,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 625179250
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 6,
+          "context_metadata_bytes": 55694,
+          "page_frame_bytes": 51189,
+          "selected_content_bytes": 46713,
+          "input_metadata_bytes": 209834
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 30695000,
+              "process_cpu_ns": 30663000
+            },
+            {
+              "wall_ns": 31380167,
+              "process_cpu_ns": 31182000
+            },
+            {
+              "wall_ns": 32078500,
+              "process_cpu_ns": 31953000
+            }
+          ],
+          "median_wall_ns": 31380167,
+          "median_process_cpu_ns": 31182000,
+          "min_wall_ns": 30695000,
+          "max_wall_ns": 32078500,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 76166000,
+            "python_traced_current_bytes": 211394,
+            "python_traced_peak_bytes": 1859399,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 76477500
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 620812000,
+            "python_traced_current_bytes": 1145361,
+            "python_traced_peak_bytes": 3664006,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 624603625
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 6,
+          "context_metadata_bytes": 55694,
+          "page_frame_bytes": 51189,
+          "selected_content_bytes": 46713,
+          "input_metadata_bytes": 209834
+        },
+        "stage_results": [
+          {
+            "case_id": "testing-01.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:f68b1151edaa7c095b9598d3e917d586aea992aaef00a093158b265711230815",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 2,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 5,
+                  "selected": 4,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:710537d5908a94e7e8467ab8b888608f2a81d84f1faec00b73274d1a71879bc4",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:f68b1151edaa7c095b9598d3e917d586aea992aaef00a093158b265711230815",
+          "observed_digest": "sha256:710537d5908a94e7e8467ab8b888608f2a81d84f1faec00b73274d1a71879bc4",
+          "groups": {
+            "skills": {
+              "selected": 2,
+              "required_groups": 3,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 4,
+              "required_groups": 5,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        }
+      },
+      {
+        "case_id": "testing-02",
+        "family": "testing",
+        "split": "frozen-paraphrase",
+        "quality": {
+          "fully_correct_stages": 1,
+          "stages": 1,
+          "false_choices": 0,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 193806750,
+              "process_cpu_ns": 192699000
+            },
+            {
+              "wall_ns": 188558917,
+              "process_cpu_ns": 188041000
+            },
+            {
+              "wall_ns": 191651500,
+              "process_cpu_ns": 190604000
+            }
+          ],
+          "median_wall_ns": 191651500,
+          "median_process_cpu_ns": 190604000,
+          "min_wall_ns": 188558917,
+          "max_wall_ns": 193806750,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 616190000,
+            "python_traced_current_bytes": 1214652,
+            "python_traced_peak_bytes": 3629860,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 618674625
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 6,
+          "context_metadata_bytes": 55698,
+          "page_frame_bytes": 51189,
+          "selected_content_bytes": 46713,
+          "input_metadata_bytes": 209838
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 31869791,
+              "process_cpu_ns": 31635000
+            },
+            {
+              "wall_ns": 36807333,
+              "process_cpu_ns": 34675000
+            },
+            {
+              "wall_ns": 31114792,
+              "process_cpu_ns": 31086000
+            }
+          ],
+          "median_wall_ns": 31869791,
+          "median_process_cpu_ns": 31635000,
+          "min_wall_ns": 31114792,
+          "max_wall_ns": 36807333,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 75743000,
+            "python_traced_current_bytes": 211094,
+            "python_traced_peak_bytes": 1859313,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 76228625
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 607573000,
+            "python_traced_current_bytes": 1144593,
+            "python_traced_peak_bytes": 3663349,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 609697041
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 6,
+          "context_metadata_bytes": 55698,
+          "page_frame_bytes": 51189,
+          "selected_content_bytes": 46713,
+          "input_metadata_bytes": 209838
+        },
+        "stage_results": [
+          {
+            "case_id": "testing-02.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:f68b1151edaa7c095b9598d3e917d586aea992aaef00a093158b265711230815",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 2,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 5,
+                  "selected": 4,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:710537d5908a94e7e8467ab8b888608f2a81d84f1faec00b73274d1a71879bc4",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:f68b1151edaa7c095b9598d3e917d586aea992aaef00a093158b265711230815",
+          "observed_digest": "sha256:710537d5908a94e7e8467ab8b888608f2a81d84f1faec00b73274d1a71879bc4",
+          "groups": {
+            "skills": {
+              "selected": 2,
+              "required_groups": 3,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 4,
+              "required_groups": 5,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        }
+      },
+      {
+        "case_id": "project-management-01",
+        "family": "project-management",
+        "split": "development",
+        "quality": {
+          "fully_correct_stages": 1,
+          "stages": 1,
+          "false_choices": 0,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 190999458,
+              "process_cpu_ns": 189316000
+            },
+            {
+              "wall_ns": 188350500,
+              "process_cpu_ns": 186988000
+            },
+            {
+              "wall_ns": 185522334,
+              "process_cpu_ns": 184710000
+            }
+          ],
+          "median_wall_ns": 188350500,
+          "median_process_cpu_ns": 186988000,
+          "min_wall_ns": 185522334,
+          "max_wall_ns": 190999458,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 635889000,
+            "python_traced_current_bytes": 1157399,
+            "python_traced_peak_bytes": 3598987,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 637831583
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 3,
+          "context_metadata_bytes": 52385,
+          "page_frame_bytes": 15065,
+          "selected_content_bytes": 13497,
+          "input_metadata_bytes": 209853
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 30462125,
+              "process_cpu_ns": 30265000
+            },
+            {
+              "wall_ns": 29854250,
+              "process_cpu_ns": 29825000
+            },
+            {
+              "wall_ns": 28790166,
+              "process_cpu_ns": 28769000
+            }
+          ],
+          "median_wall_ns": 29854250,
+          "median_process_cpu_ns": 29825000,
+          "min_wall_ns": 28790166,
+          "max_wall_ns": 30462125,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 71217000,
+            "python_traced_current_bytes": 200012,
+            "python_traced_peak_bytes": 1859211,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 71316459
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 605638000,
+            "python_traced_current_bytes": 1106896,
+            "python_traced_peak_bytes": 3650262,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 607915500
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 3,
+          "context_metadata_bytes": 52385,
+          "page_frame_bytes": 15065,
+          "selected_content_bytes": 13497,
+          "input_metadata_bytes": 209853
+        },
+        "stage_results": [
+          {
+            "case_id": "project-management-01.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:85c5c7383bb06f40a0ce2f114ad53cb5ec5c47dfaddd3b36740acc8bdb58dc07",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 3,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:14818f8d6990e28eb0c7c7a2ea0ac6e31c7b16b4f90535dea7b1ea1ac283cbb6",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:85c5c7383bb06f40a0ce2f114ad53cb5ec5c47dfaddd3b36740acc8bdb58dc07",
+          "observed_digest": "sha256:14818f8d6990e28eb0c7c7a2ea0ac6e31c7b16b4f90535dea7b1ea1ac283cbb6",
+          "groups": {
+            "skills": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 3,
+              "required_groups": 3,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        }
+      },
+      {
+        "case_id": "project-management-02",
+        "family": "project-management",
+        "split": "frozen-paraphrase",
+        "quality": {
+          "fully_correct_stages": 0,
+          "stages": 1,
+          "false_choices": 1,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 1,
+          "unnecessary_loaded_bytes": 6749,
+          "quality_status": "PARTIAL"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 185828292,
+              "process_cpu_ns": 185418000
+            },
+            {
+              "wall_ns": 189455500,
+              "process_cpu_ns": 188655000
+            },
+            {
+              "wall_ns": 187732875,
+              "process_cpu_ns": 187326000
+            }
+          ],
+          "median_wall_ns": 187732875,
+          "median_process_cpu_ns": 187326000,
+          "min_wall_ns": 185828292,
+          "max_wall_ns": 189455500,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 599990000,
+            "python_traced_current_bytes": 1217539,
+            "python_traced_peak_bytes": 3633169,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 601257750
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 4,
+          "context_metadata_bytes": 55629,
+          "page_frame_bytes": 22511,
+          "selected_content_bytes": 20246,
+          "input_metadata_bytes": 209833
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 31331667,
+              "process_cpu_ns": 31301000
+            },
+            {
+              "wall_ns": 30443542,
+              "process_cpu_ns": 30413000
+            },
+            {
+              "wall_ns": 30333959,
+              "process_cpu_ns": 30319000
+            }
+          ],
+          "median_wall_ns": 30443542,
+          "median_process_cpu_ns": 30413000,
+          "min_wall_ns": 30333959,
+          "max_wall_ns": 31331667,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 74074000,
+            "python_traced_current_bytes": 212239,
+            "python_traced_peak_bytes": 1859655,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 74251542
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 607695000,
+            "python_traced_current_bytes": 1144300,
+            "python_traced_peak_bytes": 3663201,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 609429416
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 4,
+          "context_metadata_bytes": 55629,
+          "page_frame_bytes": 22511,
+          "selected_content_bytes": 20246,
+          "input_metadata_bytes": 209833
+        },
+        "stage_results": [
+          {
+            "case_id": "project-management-02.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 1,
+              "format_version": "1.0",
+              "gold_digest": "sha256:85c5c7383bb06f40a0ce2f114ad53cb5ec5c47dfaddd3b36740acc8bdb58dc07",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 2,
+                  "unnecessary_ids": [
+                    "skl-f8b3fe34db2b0c2101059bbdf09f1c7e"
+                  ]
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 4,
+                  "unnecessary_ids": [
+                    "src-f8b3fe34db2b0c2101059bbdf09f1c7e"
+                  ]
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:d8f38e8de6669a21123ef472298312534d3530db5cd6168df64464f7b11ec407",
+              "quality_status": "PARTIAL",
+              "unnecessary_loaded_bytes": 6749,
+              "unnecessary_loaded_sources": 1
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:85c5c7383bb06f40a0ce2f114ad53cb5ec5c47dfaddd3b36740acc8bdb58dc07",
+          "observed_digest": "sha256:d8f38e8de6669a21123ef472298312534d3530db5cd6168df64464f7b11ec407",
+          "groups": {
+            "skills": {
+              "selected": 2,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": [
+                "skl-f8b3fe34db2b0c2101059bbdf09f1c7e"
+              ]
+            },
+            "agents": {
+              "selected": 1,
+              "required_groups": 1,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 4,
+              "required_groups": 3,
+              "missing_groups": [],
+              "unnecessary_ids": [
+                "src-f8b3fe34db2b0c2101059bbdf09f1c7e"
+              ]
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 1,
+          "unnecessary_loaded_sources": 1,
+          "unnecessary_loaded_bytes": 6749,
+          "quality_status": "PARTIAL"
+        }
+      },
+      {
+        "case_id": "multi-stage-01",
+        "family": "multi-stage",
+        "split": "development",
+        "quality": {
+          "fully_correct_stages": 3,
+          "stages": 4,
+          "false_choices": 1,
+          "missing_required_groups": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PARTIAL"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 227705333,
+              "process_cpu_ns": 227519000
+            },
+            {
+              "wall_ns": 229163542,
+              "process_cpu_ns": 228850000
+            },
+            {
+              "wall_ns": 236701917,
+              "process_cpu_ns": 235806000
+            }
+          ],
+          "median_wall_ns": 229163542,
+          "median_process_cpu_ns": 228850000,
+          "min_wall_ns": 227705333,
+          "max_wall_ns": 236701917,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 739791000,
+            "python_traced_current_bytes": 1323951,
+            "python_traced_peak_bytes": 3752828,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 742277125
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 16,
+          "context_metadata_bytes": 91421,
+          "page_frame_bytes": 153167,
+          "selected_content_bytes": 141619,
+          "input_metadata_bytes": 210209
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 39442417,
+              "process_cpu_ns": 39434000
+            },
+            {
+              "wall_ns": 41215542,
+              "process_cpu_ns": 41088000
+            },
+            {
+              "wall_ns": 39376500,
+              "process_cpu_ns": 39332000
+            }
+          ],
+          "median_wall_ns": 39442417,
+          "median_process_cpu_ns": 39434000,
+          "min_wall_ns": 39376500,
+          "max_wall_ns": 41215542,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 108688000,
+            "python_traced_current_bytes": 333855,
+            "python_traced_peak_bytes": 1862343,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 109274833
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 736874000,
+            "python_traced_current_bytes": 1336779,
+            "python_traced_peak_bytes": 3653375,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 738297584
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 16,
+          "context_metadata_bytes": 91421,
+          "page_frame_bytes": 153167,
+          "selected_content_bytes": 141619,
+          "input_metadata_bytes": 210209
+        },
+        "stage_results": [
+          {
+            "case_id": "multi-stage-01.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:9977c49ba9e6bf6bf2e55f671d7e0b45ccad5e2c69fc4da6cb0448fabb9f9fe8",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 2,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 4,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:554a80a9f062e17eddc9c15fd25376560f22124f4117dcb843904d33ea21302a",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          },
+          {
+            "case_id": "multi-stage-01.s2",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:07e465f609e37d8e56aefad7b830a84512742114647c2384296639c16492ac12",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 4,
+                  "selected": 4,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 6,
+                  "selected": 6,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:d30a337d491b1d0488214169e5e26c570198cacc6901c615a631e0abce78c48a",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          },
+          {
+            "case_id": "multi-stage-01.s3",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:ac6b0a5adb5088bb061b68cddc2040eec5eb256402d428098aa3128256fa8dae",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 3,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:add53a4690d6d68ba5954ae62e349ce0889e4c6ad4f83b25eb75fa58cdcd443f",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          },
+          {
+            "case_id": "multi-stage-01.s4",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 1,
+              "format_version": "1.0",
+              "gold_digest": "sha256:864db8269d826f083e3994d15fadd2f5e786df9002e01e5cd04e66edcc26f25d",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 2,
+                  "unnecessary_ids": [
+                    "skl-70d2d86a757d900275cff7bd67603f77"
+                  ]
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 4,
+                  "unnecessary_ids": [
+                    "src-70d2d86a757d900275cff7bd67603f77"
+                  ]
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:3e4b4ea3c14399718ec9522bf197f67c7255e03f55f3f95e7973a06ea51abc4e",
+              "quality_status": "PARTIAL",
+              "unnecessary_loaded_bytes": 3145,
+              "unnecessary_loaded_sources": 1
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:a72ff1a71e5c391c34654ffcfc93b1e27a4663dc73ec37b21390215e7c3dd559",
+          "observed_digest": "sha256:23d2fd9388719f53a5c863e2d8b83a201d5d84fea0b9bff0b382cb3b40742386",
+          "groups": {
+            "skills": {
+              "selected": 9,
+              "required_groups": 7,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "agents": {
+              "selected": 4,
+              "required_groups": 4,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 14,
+              "required_groups": 12,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            }
+          },
+          "missing_required_groups": 0,
+          "false_choices": 0,
+          "unnecessary_loaded_sources": 0,
+          "unnecessary_loaded_bytes": 0,
+          "quality_status": "PASS"
+        }
+      },
+      {
+        "case_id": "multi-stage-02",
+        "family": "multi-stage",
+        "split": "frozen-paraphrase",
+        "quality": {
+          "fully_correct_stages": 2,
+          "stages": 4,
+          "false_choices": 1,
+          "missing_required_groups": 6,
+          "unnecessary_loaded_sources": 1,
+          "unnecessary_loaded_bytes": 4436,
+          "quality_status": "PARTIAL"
+        },
+        "selective": {
+          "samples": [
+            {
+              "wall_ns": 225503208,
+              "process_cpu_ns": 224923000
+            },
+            {
+              "wall_ns": 222094625,
+              "process_cpu_ns": 221694000
+            },
+            {
+              "wall_ns": 222574000,
+              "process_cpu_ns": 222205000
+            }
+          ],
+          "median_wall_ns": 222574000,
+          "median_process_cpu_ns": 222205000,
+          "min_wall_ns": 222094625,
+          "max_wall_ns": 225503208,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 708163000,
+            "python_traced_current_bytes": 1260218,
+            "python_traced_peak_bytes": 3729364,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 710345584
+          },
+          "separate_cache_prime_sample": null,
+          "cache": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 11,
+          "context_metadata_bytes": 82151,
+          "page_frame_bytes": 99436,
+          "selected_content_bytes": 92024,
+          "input_metadata_bytes": 210150
+        },
+        "cached": {
+          "samples": [
+            {
+              "wall_ns": 37694959,
+              "process_cpu_ns": 37630000
+            },
+            {
+              "wall_ns": 37984042,
+              "process_cpu_ns": 37944000
+            },
+            {
+              "wall_ns": 39143375,
+              "process_cpu_ns": 38841000
+            }
+          ],
+          "median_wall_ns": 37984042,
+          "median_process_cpu_ns": 37944000,
+          "min_wall_ns": 37694959,
+          "max_wall_ns": 39143375,
+          "separate_traced_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "context.prepare",
+            "process_cpu_ns": 95684000,
+            "python_traced_current_bytes": 299267,
+            "python_traced_peak_bytes": 1861779,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 95776916
+          },
+          "separate_cache_prime_sample": {
+            "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+            "operation": "cache.prime",
+            "process_cpu_ns": 701784000,
+            "python_traced_current_bytes": 1216516,
+            "python_traced_peak_bytes": 3622569,
+            "status": "OK",
+            "timing_with_tracing": true,
+            "tracing_observation": "Start/end states only; changes between observations are not detected",
+            "wall_ns": 703269667
+          },
+          "cache": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 1,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "pages_verified": 11,
+          "context_metadata_bytes": 82151,
+          "page_frame_bytes": 99436,
+          "selected_content_bytes": 92024,
+          "input_metadata_bytes": 210150
+        },
+        "stage_results": [
+          {
+            "case_id": "multi-stage-02.s1",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 1,
+              "format_version": "1.0",
+              "gold_digest": "sha256:9977c49ba9e6bf6bf2e55f671d7e0b45ccad5e2c69fc4da6cb0448fabb9f9fe8",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [
+                    0
+                  ],
+                  "required_groups": 1,
+                  "selected": 2,
+                  "unnecessary_ids": [
+                    "skl-418c4ae5704e8c1b2289ed689206754e"
+                  ]
+                },
+                "sources": {
+                  "missing_groups": [
+                    1
+                  ],
+                  "required_groups": 3,
+                  "selected": 4,
+                  "unnecessary_ids": [
+                    "src-418c4ae5704e8c1b2289ed689206754e"
+                  ]
+                }
+              },
+              "missing_required_groups": 2,
+              "observed_digest": "sha256:40cb6f55463c002c9239afdec5df6cd0e26aefe1c503e2e15f550bc6034cf314",
+              "quality_status": "PARTIAL",
+              "unnecessary_loaded_bytes": 4436,
+              "unnecessary_loaded_sources": 1
+            }
+          },
+          {
+            "case_id": "multi-stage-02.s2",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:07e465f609e37d8e56aefad7b830a84512742114647c2384296639c16492ac12",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [
+                    1,
+                    3
+                  ],
+                  "required_groups": 4,
+                  "selected": 2,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [
+                    2,
+                    4
+                  ],
+                  "required_groups": 6,
+                  "selected": 4,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 4,
+              "observed_digest": "sha256:f9a7f633b0bbf527ade3803bc69638312f53d9ddbf4cf9db8656f2af037f8f86",
+              "quality_status": "PARTIAL",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          },
+          {
+            "case_id": "multi-stage-02.s3",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:ac6b0a5adb5088bb061b68cddc2040eec5eb256402d428098aa3128256fa8dae",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 2,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 4,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:33f766e28506d73522ec6c3a1f178c61b451e403a12065a5302fe983e9685527",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          },
+          {
+            "case_id": "multi-stage-02.s4",
+            "result": {
+              "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+              "false_choices": 0,
+              "format_version": "1.0",
+              "gold_digest": "sha256:864db8269d826f083e3994d15fadd2f5e786df9002e01e5cd04e66edcc26f25d",
+              "groups": {
+                "agents": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "skills": {
+                  "missing_groups": [],
+                  "required_groups": 1,
+                  "selected": 1,
+                  "unnecessary_ids": []
+                },
+                "sources": {
+                  "missing_groups": [],
+                  "required_groups": 3,
+                  "selected": 3,
+                  "unnecessary_ids": []
+                }
+              },
+              "missing_required_groups": 0,
+              "observed_digest": "sha256:da76e450033e8fda518298ef975681f7a3b7e2591947472bc19f7de8e4026b1a",
+              "quality_status": "PASS",
+              "unnecessary_loaded_bytes": 0,
+              "unnecessary_loaded_sources": 0
+            }
+          }
+        ],
+        "task_union_result": {
+          "format_version": "1.0",
+          "assurance": "DECLARED_REFERENCE_COMPARISON_ONLY",
+          "gold_digest": "sha256:a72ff1a71e5c391c34654ffcfc93b1e27a4663dc73ec37b21390215e7c3dd559",
+          "observed_digest": "sha256:412993d7c93457693752411a5b373776defb655c74dfbbb89ddb52be1d10fa0d",
+          "groups": {
+            "skills": {
+              "selected": 6,
+              "required_groups": 7,
+              "missing_groups": [
+                0,
+                2,
+                4
+              ],
+              "unnecessary_ids": [
+                "skl-418c4ae5704e8c1b2289ed689206754e"
+              ]
+            },
+            "agents": {
+              "selected": 4,
+              "required_groups": 4,
+              "missing_groups": [],
+              "unnecessary_ids": []
+            },
+            "sources": {
+              "selected": 11,
+              "required_groups": 12,
+              "missing_groups": [
+                1,
+                4,
+                6
+              ],
+              "unnecessary_ids": [
+                "src-418c4ae5704e8c1b2289ed689206754e"
+              ]
+            }
+          },
+          "missing_required_groups": 6,
+          "false_choices": 1,
+          "unnecessary_loaded_sources": 1,
+          "unnecessary_loaded_bytes": 4436,
+          "quality_status": "PARTIAL"
+        }
+      }
+    ],
+    "method": "Warm process;3 untraced preparation trials including every typed metadata continuation; fixture/schema/source-pool setup excluded. Independent record closure and full supplied transcripts outside clocks/tracing. Full-all identical packet measured once and assessed against each gold. Separate single memory samples and cache-prime samples. Exact selection preserved cached/uncached",
+    "memory_limit": "Python traced allocations only, no RSS/native heap; preallocated complete corpus excluded in all modes; cached incremental excludes primed cache, retained/current includes output",
+    "native_tokens": {
+      "status": "UNAVAILABLE",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_tokens": null
+    },
+    "claim_limit": "Different guidance populations and remaining omissions prevent semantic equivalence or real token-saving/model-quality claims"
+  },
+  "history": {
+    "legacy": "Declared-action AUTO selected one agent and no Skills regardless of intent; insufficient routing baseline",
+    "v1": {
+      "exact_stages": 6,
+      "false_choices": 24,
+      "missing_groups": 24
+    },
+    "v2": {
+      "exact_stages": 11,
+      "false_choices": 15,
+      "missing_groups": 12
+    },
+    "v3": {
+      "exact_stages": 10,
+      "false_choices": 14,
+      "missing_groups": 14,
+      "disposition": "Rejected novelty heuristic dropped a distinct required testing role"
+    },
+    "v4": {
+      "exact_stages": 17,
+      "false_choices": 6,
+      "missing_groups": 6
+    },
+    "limits": "Gold v1 reviewer corrections occurred before matcher; gold v2 unchanged through matcher tuning. Earlier stage-only Source excess oracle superseded; candidate timing lacks exact launch snapshot and is excluded. Final exact-launch run after declared-action/stage-binding guards is authoritative"
+  },
+  "independent_review": {
+    "status": "PASS",
+    "scope": "Independent bounded25-path source, documentation and evidence review; no remaining code/security blocker",
+    "reviewer": "Independent AI reviewer, not human GitHub approval",
+    "reviewed_fingerprint": "f944db9da34369e4d2311326da005c405a371c87f23c5bc9c0a40fa00d819e0d",
+    "normal_methods": 106,
+    "optimized_methods": 106,
+    "independent_test_transcript_chunks": [
+      "cc1358",
+      "c5dde1"
+    ],
+    "relative_links_checked": 73,
+    "private_path_scan_files": 25,
+    "scan_hits": 0,
+    "source_and_evidence_sha256": "Confirmed",
+    "protected_references": 6,
+    "limitations": "No repeated heavy benchmark; not native product/platform/install/full rights chain/generalization qualification. YAML/hosted CI NOT_RUN",
+    "resolved_findings": [
+      "P2 all actual task-union Sources accounted;30B/phantom regressions",
+      "P3 stale novelty-method wording removed"
+    ],
+    "receipt_only_editorial_correction": "11 limitations in3 canonical files, not11 files"
+  },
+  "capability_progress": {
+    "register_sha256": "832babf8ab4599c18ccc78d474862a019d08a8511904689a7234e88eb7d51da1",
+    "summary": {
+      "Overall": {
+        "total": 87,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 73,
+            "percent": "83.91"
+          },
+          "IN_PROGRESS": {
+            "count": 8,
+            "percent": "9.20"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 73,
+            "percent": "83.91"
+          },
+          "PARTIAL": {
+            "count": 11,
+            "percent": "12.64"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "3.45"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 6,
+              "percent": "6.90"
+            },
+            "BLOCKED": {
+              "count": 3,
+              "percent": "3.45"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 9,
+              "percent": "10.34"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 3,
+              "percent": "3.45"
+            },
+            "BLOCKED": {
+              "count": 6,
+              "percent": "6.90"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 87,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Foundation": {
+        "total": 9,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 6,
+              "percent": "66.67"
+            },
+            "BLOCKED": {
+              "count": 3,
+              "percent": "33.33"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 9,
+              "percent": "100.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 3,
+              "percent": "33.33"
+            },
+            "BLOCKED": {
+              "count": 6,
+              "percent": "66.67"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 9,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "MVP": {
+        "total": 8,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 5,
+            "percent": "62.50"
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": "37.50"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 5,
+            "percent": "62.50"
+          },
+          "PARTIAL": {
+            "count": 3,
+            "percent": "37.50"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Alpha": {
+        "total": 32,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 30,
+            "percent": "93.75"
+          },
+          "IN_PROGRESS": {
+            "count": 2,
+            "percent": "6.25"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 30,
+            "percent": "93.75"
+          },
+          "PARTIAL": {
+            "count": 2,
+            "percent": "6.25"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Beta": {
+        "total": 24,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "RC": {
+        "total": 2,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Stable": {
+        "total": 1,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Future": {
+        "total": 11,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      }
+    },
+    "changed_rows": [
+      "UCF-001",
+      "UCF-012",
+      "UCF-052",
+      "UCF-082",
+      "UCF-083"
+    ],
+    "status_and_phase_and_platform_and_ecc_axes_unchanged": true
+  },
+  "BP05_original_composite_acceptance": {
+    "total": 6,
+    "full_pass": 0,
+    "partial": 6,
+    "code_completion_percent": null,
+    "reason": "Native/installed/integrated original gates unchanged; synthetic source evidence never substitutes for them"
+  },
+  "foundation": {
+    "open_limits": 11,
+    "register_sha256": "af3d752e46dbf3b7c9d210297d90f213c7208a2b613167f7bdd309f66429b6d9",
+    "all_three_limit_files_unchanged": true,
+    "protected_reference_count": 6,
+    "protected_references_unchanged": true,
+    "C09_allowlist_unchanged": true,
+    "isolation": "BLOCKED and diagnostic stage closed, no retry",
+    "FS_P03_B": "BLOCKED, no verifier/runtime intake or retry"
+  },
+  "evidence_sha256": {
+    "normal-final-106.log": "82f1c367ed8c81727f134fbbcdde64f2b7fc59f78eda1bedfdae3ab10b875180",
+    "optimized-final-106.log": "dfe724e1aa721fd2fd8498e4a69642673efa1bf60c699d7ac4c052d22698c808",
+    "demo.json": "1b1050106fbcd27b3582847ce27556f6493cbc0941053e6764a7c545d3650cc0",
+    "demo-optimized.json": "e0043055f872aa788d96d1d05025f1ee812897b86617fef90fdc11d2949f3fab",
+    "composition-demo.json": "b822d84cec62080dabc992ab07b88a906ab5b5a6c163eb75a195e15e4aa85255",
+    "composition-demo-optimized.json": "b822d84cec62080dabc992ab07b88a906ab5b5a6c163eb75a195e15e4aa85255",
+    "real-benchmark-final.jsonl": "94103e5c2cd7dcd5428ad6759d180b271a582c9b8fa8bf5a777ef4d759f6aee2",
+    "real-benchmark-final.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "benchmark-launch.json": "26bd68240a376e0da30a6a661a1c9fde6d3d144336ece44cbbcc908c63cc040f",
+    "gold-v2-pin.json": "eef290cb6eef56616cb6656c87752b2022d558ee976fce1cd7616221fc90a3b1",
+    "ecc-source-plan.json": "6c21ddf729c1f6515afbf2ed4721d7dd0ac0274e1cd9cdb64699bc7d04195455",
+    "superpowers-source-plan.json": "96a7135c72ec0f55d757a6dbdd85dbba2e6f002101525e8369b90d3599ae819b",
+    "failures.json": "82fa90c4c0b6083f6311e2f9e793b458a86b16f0cae0c49943df4f8a8a7c65a7",
+    "integrity.json": "2d9279e6d4261ad71c5cc6d9817deed735be875fef8b6f0d9217885c000e8ab6",
+    "quality-final.jsonl": "affb33ac6c82e60f86126331cd445e0d54d5592f7e78fc4a1a81ff266c54df07",
+    "quality-final.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "union-oracle-red.log": "37b4c3eb7ac3ef75924191d14cb87619ee21953f23f33ce361ba39a05661f6c5",
+    "union-oracle-green.log": "72829864d82a394eee7b66c0758c95a8f402292219fd772addcf1e86252d9f1e",
+    "alias-red.log": "f8f21a42b8fa0e3f476e2723b721b36a8899c9d66d481cb7b70dab26e342b69b",
+    "alias-green.log": "78c25b9fc8f92ddca3642f89f443515c0a29f23b0d7b168d16b15b847c863891",
+    "matcher-v3-regression-note.txt": "c7b6b7d38ada4a9391dff7e52581315bd7d488f971e9520808acd4dac74c4096",
+    "documentation-security.log": "903ed6c2e29b8fc4684cd421372d58ea546b504a04dc5dcb9a3cd6836a78fd4c",
+    "public-checks.json": "c3120a7889c295f3d602e7882ed0a7961ad760263184ebf3279e22675c120853",
+    "normal-final.log": "dbf2bc3f75d9f2feab47c10c8f1adb5f5b4567207e91a070b2d5b4f8327e65a9",
+    "optimized-final.log": "e51f2bbffbb6cca6bb53b9f9def6026961bfea3724ddd5251a9e7bf6c4b28027",
+    "real-benchmark-candidate.jsonl": "fafe1c70cab2de92828227148dc8ea22880a3f4279edafb1ae20df0ca4d8695c",
+    "independent-review.json": "a1f805039b938b0f34bf352b9926448cd418a15adb4f19e4c12391f44fb86fc0"
+  },
+  "changes": "No dependency/binary install, runtime rebuild, architecture/C09 installed payload change, security/config change, publication, PR11 merge or BP06",
+  "checks": {
+    "capability_register": "PASS:87 original IDs; phases/status/platform/ECC axes unchanged;5 scope/evidence rows updated",
+    "git_diff_check": "PASS",
+    "documentation_security_payloads": "PASS:existing embedded assertions locally, not hosted CI",
+    "repository_validation_payload": "NOT_RUN:PyYAML unavailable; no package installed",
+    "relative_links_and_basic_public_scan": {
+      "public_files_scanned": 25,
+      "private_path_or_basic_credential_pattern_hits": 0,
+      "broken_relative_file_links": 0,
+      "scope": "Selected package files, basic pattern scan only, not comprehensive secret certification or publication authorization"
+    },
+    "instruction_acquisition": "3 full pages read with pinned source-integrity check; global defaults only; native session/managed discovery completeness unconfirmed"
+  },
+  "disk": {
+    "package_evidence_bytes": 2233676,
+    "retained_corpus_bytes": 817221,
+    "before_global_free_bytes": 63897600000,
+    "after_global_free_bytes": 66355200000,
+    "scope": "Logical bytes before receipt-only finalization; global delta includes unrelated processes. No full clones/environment copies or deletion under assumed retention rules"
+  }
+}
