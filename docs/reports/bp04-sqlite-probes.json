@@ -1,0 +1,383 @@
+{
+  "format_version": "1.0",
+  "qualification": "PARTIAL",
+  "source_commit": "9e3b9ed8f784163b213ab997fb1fa04ec3f87bfa",
+  "ci_run": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49157483527",
+  "scope": "Six owned SQL primitive checks per host, not product/platform admission. Source predates C06 descriptor fix; probe does not import C06.",
+  "product_floor": "UNCHANGED >=3.51.3",
+  "observations": [
+    {
+      "artifact_name": "sqlite-contract-macos-latest",
+      "artifact_file_sha256": "8faf3175ede915677e17606a127006085bb2308415319af56f3a69cd6a543d69",
+      "job_url": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49157483527/job/151218294619",
+      "observation": {
+        "format_version": "1.0",
+        "status": "PARTIAL",
+        "primitive_checks": "PASS",
+        "scope": "SQL primitive contract experiment only; not full product or platform admission",
+        "python": "3.14.11",
+        "os": "Darwin",
+        "architecture": "arm64",
+        "sqlite_version": "3.50.4",
+        "sqlite_source_id": "2025-07-30 19:33:53 4d8adfb30e03f9cf27f800a2c1ba3c48fb4ca1b08b0f5ed59a4d5ecbf45e20a3",
+        "compile_options": [
+          "ATOMIC_INTRINSICS=1",
+          "COMPILER=clang-21.0.0",
+          "DEFAULT_AUTOVACUUM",
+          "DEFAULT_CACHE_SIZE=-2000",
+          "DEFAULT_FILE_FORMAT=4",
+          "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+          "DEFAULT_MMAP_SIZE=0",
+          "DEFAULT_PAGE_SIZE=4096",
+          "DEFAULT_PCACHE_INITSZ=20",
+          "DEFAULT_RECURSIVE_TRIGGERS",
+          "DEFAULT_SECTOR_SIZE=4096",
+          "DEFAULT_SYNCHRONOUS=2",
+          "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+          "DEFAULT_WAL_SYNCHRONOUS=2",
+          "DEFAULT_WORKER_THREADS=0",
+          "DIRECT_OVERFLOW_READ",
+          "ENABLE_FTS3",
+          "ENABLE_FTS3_PARENTHESIS",
+          "ENABLE_FTS4",
+          "ENABLE_FTS5",
+          "ENABLE_MATH_FUNCTIONS",
+          "ENABLE_RTREE",
+          "MALLOC_SOFT_LIMIT=1024",
+          "MAX_ATTACHED=10",
+          "MAX_COLUMN=2000",
+          "MAX_COMPOUND_SELECT=500",
+          "MAX_DEFAULT_PAGE_SIZE=8192",
+          "MAX_EXPR_DEPTH=1000",
+          "MAX_FUNCTION_ARG=1000",
+          "MAX_LENGTH=1000000000",
+          "MAX_LIKE_PATTERN_LENGTH=50000",
+          "MAX_MMAP_SIZE=0x7fff0000",
+          "MAX_PAGE_COUNT=0xfffffffe",
+          "MAX_PAGE_SIZE=65536",
+          "MAX_SQL_LENGTH=1000000000",
+          "MAX_TRIGGER_DEPTH=1000",
+          "MAX_VARIABLE_NUMBER=32766",
+          "MAX_VDBE_OP=250000000",
+          "MAX_WORKER_THREADS=8",
+          "MUTEX_PTHREADS",
+          "OMIT_AUTOINIT",
+          "SYSTEM_MALLOC",
+          "TCL",
+          "TEMP_STORE=1",
+          "THREADSAFE=1"
+        ],
+        "schema_sha256": "sha256:62c6b04937385084e0a7bf4c96c1e615cec76b4ffde8fa569319f9ccd4b3a634",
+        "append_sql_sha256": "sha256:0f873523565f7151e9819c9eaf93ed14c9a0ba3877af4515f8ce403db028b56b",
+        "invalidation_sql_sha256": "sha256:2f32b6a7f91c80a6a5447dc683d1985e071f44a54dd99ea87d340e981e7d1e35",
+        "production_state_source_sha256": "sha256:c0473b4d93888e9916d02d97ed2a5b3afcfd53440e693fb005225315c3b76adf",
+        "checks": [
+          {
+            "check": "readback_JSON_and_security_controls",
+            "status": "PASS",
+            "elapsed_ns": 491833
+          },
+          {
+            "check": "successful_nine_table_transactional_DDL",
+            "status": "PASS",
+            "elapsed_ns": 2459375
+          },
+          {
+            "check": "actual_CAS_generation_and_correlated_record_heads",
+            "status": "PASS",
+            "elapsed_ns": 21428250
+          },
+          {
+            "check": "stale_CAS_fence_and_cross_scope_FK_rejections",
+            "status": "PASS",
+            "elapsed_ns": 180458
+          },
+          {
+            "check": "actual_recursive_invalidation_PK_IN_and_NULL_type_negatives",
+            "status": "PASS",
+            "elapsed_ns": 8221916
+          },
+          {
+            "check": "backup_API_integrity_FK_and_immutable_history",
+            "status": "PASS",
+            "elapsed_ns": 1780250
+          }
+        ],
+        "safe_stat_only_exclusion": {
+          "before_child_exit": 5,
+          "after_child_exit": 5,
+          "busy_exit": 5,
+          "status": "HELD",
+          "row_changes": 0,
+          "corruption_claim": "NOT_TESTED_OR_CLAIMED"
+        },
+        "intentional_raw_FD_negative_control": {
+          "before_child_exit": 5,
+          "after_child_exit": 0,
+          "busy_exit": 5,
+          "status": "LOST_LOCK",
+          "row_changes": 0,
+          "corruption_claim": "NOT_TESTED_OR_CLAIMED",
+          "hazard_observation": "REPRODUCED_EXCLUSION_LOSS"
+        },
+        "production_floor": "UNCHANGED >=3.51.3",
+        "production_qualification": "NOT_GRANTED",
+        "known_issue_security_review": "PARTIAL; successful SQL probes are not a security clearance",
+        "WAL": "NOT_ENABLED",
+        "untrusted_SQL_or_DB": "NOT_USED",
+        "system_libraries_modified": false
+      }
+    },
+    {
+      "artifact_name": "sqlite-contract-ubuntu-latest",
+      "artifact_file_sha256": "daa8576f2dce79f6d0b64df6a18bb621609007cd67d6903b41e0adc36b9782e5",
+      "job_url": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49157483527/job/151218295100",
+      "observation": {
+        "format_version": "1.0",
+        "status": "PARTIAL",
+        "primitive_checks": "PASS",
+        "scope": "SQL primitive contract experiment only; not full product or platform admission",
+        "python": "3.14.11",
+        "os": "Linux",
+        "architecture": "x86_64",
+        "sqlite_version": "3.46.1",
+        "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+        "compile_options": [
+          "ALLOW_ROWID_IN_VIEW",
+          "ATOMIC_INTRINSICS=1",
+          "COMPILER=gcc-15.2.0",
+          "DEFAULT_AUTOVACUUM",
+          "DEFAULT_CACHE_SIZE=-2000",
+          "DEFAULT_FILE_FORMAT=4",
+          "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+          "DEFAULT_MMAP_SIZE=0",
+          "DEFAULT_PAGE_SIZE=4096",
+          "DEFAULT_PCACHE_INITSZ=20",
+          "DEFAULT_RECURSIVE_TRIGGERS",
+          "DEFAULT_SECTOR_SIZE=4096",
+          "DEFAULT_SYNCHRONOUS=2",
+          "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+          "DEFAULT_WAL_SYNCHRONOUS=2",
+          "DEFAULT_WORKER_THREADS=0",
+          "DIRECT_OVERFLOW_READ",
+          "ENABLE_COLUMN_METADATA",
+          "ENABLE_DBPAGE_VTAB",
+          "ENABLE_DBSTAT_VTAB",
+          "ENABLE_FTS3",
+          "ENABLE_FTS3_PARENTHESIS",
+          "ENABLE_FTS4",
+          "ENABLE_FTS5",
+          "ENABLE_LOAD_EXTENSION",
+          "ENABLE_MATH_FUNCTIONS",
+          "ENABLE_PREUPDATE_HOOK",
+          "ENABLE_RTREE",
+          "ENABLE_SESSION",
+          "ENABLE_STMTVTAB",
+          "ENABLE_UNLOCK_NOTIFY",
+          "ENABLE_UPDATE_DELETE_LIMIT",
+          "HAVE_ISNAN",
+          "LIKE_DOESNT_MATCH_BLOBS",
+          "MALLOC_SOFT_LIMIT=1024",
+          "MAX_ATTACHED=10",
+          "MAX_COLUMN=2000",
+          "MAX_COMPOUND_SELECT=500",
+          "MAX_DEFAULT_PAGE_SIZE=32768",
+          "MAX_EXPR_DEPTH=1000",
+          "MAX_FUNCTION_ARG=127",
+          "MAX_LENGTH=1000000000",
+          "MAX_LIKE_PATTERN_LENGTH=50000",
+          "MAX_MMAP_SIZE=0x7fff0000",
+          "MAX_PAGE_COUNT=0xfffffffe",
+          "MAX_PAGE_SIZE=65536",
+          "MAX_SCHEMA_RETRY=25",
+          "MAX_SQL_LENGTH=1000000000",
+          "MAX_TRIGGER_DEPTH=1000",
+          "MAX_VARIABLE_NUMBER=250000",
+          "MAX_VDBE_OP=250000000",
+          "MAX_WORKER_THREADS=8",
+          "MUTEX_PTHREADS",
+          "SECURE_DELETE",
+          "SOUNDEX",
+          "SYSTEM_MALLOC",
+          "TEMP_STORE=1",
+          "THREADSAFE=1",
+          "USE_URI"
+        ],
+        "schema_sha256": "sha256:62c6b04937385084e0a7bf4c96c1e615cec76b4ffde8fa569319f9ccd4b3a634",
+        "append_sql_sha256": "sha256:0f873523565f7151e9819c9eaf93ed14c9a0ba3877af4515f8ce403db028b56b",
+        "invalidation_sql_sha256": "sha256:2f32b6a7f91c80a6a5447dc683d1985e071f44a54dd99ea87d340e981e7d1e35",
+        "production_state_source_sha256": "sha256:c0473b4d93888e9916d02d97ed2a5b3afcfd53440e693fb005225315c3b76adf",
+        "checks": [
+          {
+            "check": "readback_JSON_and_security_controls",
+            "status": "PASS",
+            "elapsed_ns": 71548
+          },
+          {
+            "check": "successful_nine_table_transactional_DDL",
+            "status": "PASS",
+            "elapsed_ns": 2909958
+          },
+          {
+            "check": "actual_CAS_generation_and_correlated_record_heads",
+            "status": "PASS",
+            "elapsed_ns": 32247078
+          },
+          {
+            "check": "stale_CAS_fence_and_cross_scope_FK_rejections",
+            "status": "PASS",
+            "elapsed_ns": 196896
+          },
+          {
+            "check": "actual_recursive_invalidation_PK_IN_and_NULL_type_negatives",
+            "status": "PASS",
+            "elapsed_ns": 32838991
+          },
+          {
+            "check": "backup_API_integrity_FK_and_immutable_history",
+            "status": "PASS",
+            "elapsed_ns": 2718900
+          }
+        ],
+        "safe_stat_only_exclusion": {
+          "before_child_exit": 5,
+          "after_child_exit": 5,
+          "busy_exit": 5,
+          "status": "HELD",
+          "row_changes": 0,
+          "corruption_claim": "NOT_TESTED_OR_CLAIMED"
+        },
+        "intentional_raw_FD_negative_control": {
+          "before_child_exit": 5,
+          "after_child_exit": 0,
+          "busy_exit": 5,
+          "status": "LOST_LOCK",
+          "row_changes": 0,
+          "corruption_claim": "NOT_TESTED_OR_CLAIMED",
+          "hazard_observation": "REPRODUCED_EXCLUSION_LOSS"
+        },
+        "production_floor": "UNCHANGED >=3.51.3",
+        "production_qualification": "NOT_GRANTED",
+        "known_issue_security_review": "PARTIAL; successful SQL probes are not a security clearance",
+        "WAL": "NOT_ENABLED",
+        "untrusted_SQL_or_DB": "NOT_USED",
+        "system_libraries_modified": false
+      }
+    },
+    {
+      "artifact_name": "sqlite-contract-windows-latest",
+      "artifact_file_sha256": "d2c3a002d4cb7437cb979644bdc67877447c44a256b8377c00502d5cd6d197b3",
+      "job_url": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49157483527/job/151218294961",
+      "observation": {
+        "format_version": "1.0",
+        "status": "PARTIAL",
+        "primitive_checks": "PASS",
+        "scope": "SQL primitive contract experiment only; not full product or platform admission",
+        "python": "3.14.11",
+        "os": "Windows",
+        "architecture": "AMD64",
+        "sqlite_version": "3.50.4",
+        "sqlite_source_id": "2025-07-30 19:33:53 4d8adfb30e03f9cf27f800a2c1ba3c48fb4ca1b08b0f5ed59a4d5ecbf45e20a3",
+        "compile_options": [
+          "ATOMIC_INTRINSICS=0",
+          "COMPILER=msvc-1944",
+          "DEFAULT_AUTOVACUUM",
+          "DEFAULT_CACHE_SIZE=-2000",
+          "DEFAULT_FILE_FORMAT=4",
+          "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+          "DEFAULT_MMAP_SIZE=0",
+          "DEFAULT_PAGE_SIZE=4096",
+          "DEFAULT_PCACHE_INITSZ=20",
+          "DEFAULT_RECURSIVE_TRIGGERS",
+          "DEFAULT_SECTOR_SIZE=4096",
+          "DEFAULT_SYNCHRONOUS=2",
+          "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+          "DEFAULT_WAL_SYNCHRONOUS=2",
+          "DEFAULT_WORKER_THREADS=0",
+          "DIRECT_OVERFLOW_READ",
+          "ENABLE_FTS3",
+          "ENABLE_FTS4",
+          "ENABLE_FTS5",
+          "ENABLE_MATH_FUNCTIONS",
+          "ENABLE_RTREE",
+          "MALLOC_SOFT_LIMIT=1024",
+          "MAX_ATTACHED=10",
+          "MAX_COLUMN=2000",
+          "MAX_COMPOUND_SELECT=500",
+          "MAX_DEFAULT_PAGE_SIZE=8192",
+          "MAX_EXPR_DEPTH=1000",
+          "MAX_FUNCTION_ARG=1000",
+          "MAX_LENGTH=1000000000",
+          "MAX_LIKE_PATTERN_LENGTH=50000",
+          "MAX_MMAP_SIZE=0x7fff0000",
+          "MAX_PAGE_COUNT=0xfffffffe",
+          "MAX_PAGE_SIZE=65536",
+          "MAX_SQL_LENGTH=1000000000",
+          "MAX_TRIGGER_DEPTH=1000",
+          "MAX_VARIABLE_NUMBER=32766",
+          "MAX_VDBE_OP=250000000",
+          "MAX_WORKER_THREADS=8",
+          "MUTEX_W32",
+          "OMIT_AUTOINIT",
+          "SYSTEM_MALLOC",
+          "TEMP_STORE=1",
+          "THREADSAFE=1"
+        ],
+        "schema_sha256": "sha256:62c6b04937385084e0a7bf4c96c1e615cec76b4ffde8fa569319f9ccd4b3a634",
+        "append_sql_sha256": "sha256:0f873523565f7151e9819c9eaf93ed14c9a0ba3877af4515f8ce403db028b56b",
+        "invalidation_sql_sha256": "sha256:2f32b6a7f91c80a6a5447dc683d1985e071f44a54dd99ea87d340e981e7d1e35",
+        "production_state_source_sha256": "sha256:c0473b4d93888e9916d02d97ed2a5b3afcfd53440e693fb005225315c3b76adf",
+        "checks": [
+          {
+            "check": "readback_JSON_and_security_controls",
+            "status": "PASS",
+            "elapsed_ns": 118700
+          },
+          {
+            "check": "successful_nine_table_transactional_DDL",
+            "status": "PASS",
+            "elapsed_ns": 4621300
+          },
+          {
+            "check": "actual_CAS_generation_and_correlated_record_heads",
+            "status": "PASS",
+            "elapsed_ns": 74036600
+          },
+          {
+            "check": "stale_CAS_fence_and_cross_scope_FK_rejections",
+            "status": "PASS",
+            "elapsed_ns": 525900
+          },
+          {
+            "check": "actual_recursive_invalidation_PK_IN_and_NULL_type_negatives",
+            "status": "PASS",
+            "elapsed_ns": 31624400
+          },
+          {
+            "check": "backup_API_integrity_FK_and_immutable_history",
+            "status": "PASS",
+            "elapsed_ns": 4480000
+          }
+        ],
+        "safe_stat_only_exclusion": {
+          "before_child_exit": 5,
+          "after_child_exit": 5,
+          "busy_exit": 5,
+          "status": "HELD",
+          "row_changes": 0,
+          "corruption_claim": "NOT_TESTED_OR_CLAIMED"
+        },
+        "intentional_raw_FD_negative_control": {
+          "status": "N/A",
+          "reason": "POSIX raw-close hazard not claimed for Windows"
+        },
+        "production_floor": "UNCHANGED >=3.51.3",
+        "production_qualification": "NOT_GRANTED",
+        "known_issue_security_review": "PARTIAL; successful SQL probes are not a security clearance",
+        "WAL": "NOT_ENABLED",
+        "untrusted_SQL_or_DB": "NOT_USED",
+        "system_libraries_modified": false
+      }
+    }
+  ]
+}

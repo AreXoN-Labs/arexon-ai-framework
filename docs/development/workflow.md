@@ -82,3 +82,26 @@ nonapplicable source/runtime tests for a documentation-only stage.
 
 Stage 00 is a foundation proposal, not runtime implementation. Stop after the
 qualification report and owner review. Stage 01 requires a subsequent instruction.
+
+## Product capability progress (from BP04)
+
+After every implementation package, update the87 original planned IDs in
+[the progress register](../reports/capability-progress.csv). Keep implementation
+status separate from functional qualification. Preserve phase assignments and
+unresolved evidence; tests, contracts, components and aliases add no product rows.
+BP01 closes no UCF; candidate package closure still needs the original acceptance
+criteria and the approved integrated qualification gate.
+
+Run `python3 -B tools/check_capability_progress.py --write` after an intentional
+CSV update, inspect the diff, then run it without `--write` to validate all counts,
+percentages and derived documents. An independent review must assess semantic
+status/evidence changes; structural validation does not certify implementation.
+Report counts and percentages for all six statuses overall and for Foundation,
+MVP, Alpha, Beta, RC, Stable and Future in every package report.
+
+Maintain four distinct axes in the same87-ID register: implementation, functional
+qualification, per-platform qualification and ECC parity. Derive ECC associations
+from the existing1644-entry ledger without treating many-to-many links as product
+features. Native SQLite helper experiments do not qualify public product flows or
+the Windows safe filesystem backend. Preserve exact evidence scope and required
+skips independently from green job outcomes.

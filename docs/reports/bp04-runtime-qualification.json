@@ -1,0 +1,294 @@
+{
+  "format_version": "1.0",
+  "observed_utc": "2026-12-13T23:39:23.157001+00:00",
+  "overall_qualification": "PARTIAL",
+  "local_operational_fixture": "PASS within owned offline sandbox; no native vendor/platform certification",
+  "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+  "worktree_scope": "Current source plus reviewed uncommitted maintainer rebuild/research tools and documentation; no publication",
+  "python": "3.14.11",
+  "os": "macOS arm64",
+  "source_sha256": "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+  "source_signature_verification": "NOT_RUN: no installed sigstore/cosign verifier; no implicit verification dependency installed; source SHA rechecked against official release metadata",
+  "artifact": {
+    "wheel_sha256": "4ca94f9b4b2b636ddb22c7e5fa1476ed32e27b31272e2ff9daa1774287e0b531",
+    "wheel_bytes": 69679,
+    "wheel_record_entries_verified": 30,
+    "application_files_match_current_source": 26,
+    "installation": "PASS",
+    "uninstallation": "PASS",
+    "runtime_binary_sha256": "sha256:66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+    "runtime_code_inventory_sha256": "sha256:aa96ffe9941cd0c9cc710950f92d4ee8a01571e6844a3fa7dac9290fa0194da4",
+    "runtime_code_file_count": 7561,
+    "median_startup_ns": 966387500
+  },
+  "suites": {
+    "BP01": {
+      "status": "PASS",
+      "tests": 29,
+      "passed": 29,
+      "failures": 0,
+      "errors": 0,
+      "not_applicable": [],
+      "skipped": []
+    },
+    "BP02": {
+      "status": "PASS",
+      "tests": 29,
+      "passed": 29,
+      "failures": 0,
+      "errors": 0,
+      "not_applicable": [],
+      "skipped": []
+    },
+    "BP03": {
+      "status": "PASS",
+      "tests": 24,
+      "passed": 22,
+      "failures": 0,
+      "errors": 0,
+      "not_applicable": [
+        "N/A: Windows-specific bundle backend denial",
+        "N/A: Windows-specific backend denial"
+      ],
+      "skipped": []
+    },
+    "BP04": {
+      "status": "PASS",
+      "tests": 52,
+      "passed": 51,
+      "failures": 0,
+      "errors": 0,
+      "not_applicable": [
+        "N/A: Windows-specific backend denial"
+      ],
+      "skipped": []
+    }
+  },
+  "maintainer_boundary_tests": {
+    "tests": 3,
+    "passed": 3,
+    "failures": 0,
+    "skipped": 0,
+    "scope": "Foreign source, redirected source, occupied-target preservation; maintainer hostPython3.14.6; separate from BP04 denominator"
+  },
+  "sandbox": {
+    "negative_cases": 12,
+    "status": "PASS",
+    "scope": "Parent/child out-of-Framework user-file read (owned same-UID canary) and ancestor listing denied; runtime/source/outside writes and network denied; four ancestor metadata-only literals admitted",
+    "initial_attempt": "FAIL at Path.resolve metadata; independently reviewed profile correction, original evidence retained",
+    "raw_label_limit": "Raw other_user_read label refers to an owned same-UID canary; no cross-UID execution test is claimed"
+  },
+  "runtime_integrity": {
+    "files_and_links_rechecked": 8426,
+    "changes": 0,
+    "static_native_images_checked": 73,
+    "unexpected_dependency_paths": [],
+    "vendor_authentication": "PARTIAL",
+    "auxiliary_entrypoints": "idle/pydoc/config script shebangs and sysconfig logical build prefix not qualified; absolute bin/python3.14 -I -S only"
+  },
+  "sqlite": {
+    "version": "3.54.0",
+    "source_id": "2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl",
+    "compile_options_sha256": "71d63d9a75885c21c63c7a2cbeab0530690700f9fdb8e31b174fd6a249b2c446",
+    "python_extension_sha256": "sha256:91f7c994271cba752898c58f260e6821dfcfb6be704ed845c0c2a241a0fab446",
+    "default_vfs": "unix",
+    "C_API_matches_binding": "PASS",
+    "provider_basename": "libsqlite3.dylib",
+    "provider_sha256": null,
+    "provider_authentication": "PARTIAL; OS shared-cache image has no independently read file digest",
+    "known_issue_backports": "NOT_INFERRED",
+    "older_profiles": "NOT_ADMITTED; production minimum3.51.3unchanged"
+  },
+  "native_research": {
+    "status": "PARTIAL",
+    "experiment_execution": "PARTIAL",
+    "checks": [
+      {
+        "check": "readback_JSON_and_security_controls",
+        "status": "PASS",
+        "elapsed_ns": 35167
+      },
+      {
+        "check": "successful_nine_table_transactional_DDL",
+        "status": "PASS",
+        "elapsed_ns": 985875
+      },
+      {
+        "check": "actual_CAS_generation_and_correlated_record_heads",
+        "status": "PASS",
+        "elapsed_ns": 11431792
+      },
+      {
+        "check": "stale_CAS_fence_and_cross_scope_FK_rejections",
+        "status": "PASS",
+        "elapsed_ns": 154667
+      },
+      {
+        "check": "actual_recursive_invalidation_PK_IN_and_NULL_type_negatives",
+        "status": "PASS",
+        "elapsed_ns": 4044292
+      },
+      {
+        "check": "backup_API_integrity_FK_and_immutable_history",
+        "status": "PASS",
+        "elapsed_ns": 1066000
+      },
+      {
+        "check": "installed_C06_helper_journal_authorizer_and_FULL",
+        "status": "PASS",
+        "elapsed_ns": 59458
+      },
+      {
+        "check": "external_journal_switch_busy_under_held_read_and_write_transactions",
+        "status": "PASS",
+        "elapsed_ns": 493692542
+      },
+      {
+        "check": "installed_C06_second_connection_close_preserves_writer_exclusion",
+        "status": "PASS",
+        "elapsed_ns": 511376958
+      },
+      {
+        "check": "uncommitted_abrupt_exit_forced_process_termination_rollback_and_committed_exit_durability",
+        "status": "PARTIAL",
+        "elapsed_ns": 44652833
+      },
+      {
+        "check": "two_process_exact_schema_CAS_one_winner_one_conflict",
+        "status": "PASS",
+        "elapsed_ns": 31405250
+      },
+      {
+        "check": "native_backup_restore_exact_rows_integrity_and_mode_under_copy_lock",
+        "status": "PASS",
+        "elapsed_ns": 418030708
+      },
+      {
+        "check": "cancelled_native_backup_raises_and_preserves_source",
+        "status": "PASS",
+        "elapsed_ns": 2867917
+      },
+      {
+        "check": "external_idle_tool_can_switch_WAL_and_C06_helper_refuses_it",
+        "status": "PASS",
+        "elapsed_ns": 19254291
+      }
+    ],
+    "observations": {
+      "abrupt": {
+        "native_recovery": "PASS",
+        "rows": 32,
+        "journal_bytes_before_recovery": 525824,
+        "scope": "Process failure only; hardware/power-loss NOT_RUN; product hot-journal repair NOT_IMPLEMENTED",
+        "termination": "abrupt"
+      },
+      "killed": {
+        "status": "BLOCKED",
+        "termination": "NOT_RUN",
+        "reason": "HOST_PERMISSION_DENIED_PREVIOUSLY",
+        "child_started": false,
+        "native_recovery": "NOT_RUN",
+        "scope": "Required forced-termination evidence remains missing; no retry or self-exit substitute"
+      },
+      "committed": {
+        "native_recovery": "PASS",
+        "rows": 32,
+        "journal_bytes_before_recovery": 0,
+        "scope": "Process failure only; hardware/power-loss NOT_RUN; product hot-journal repair NOT_IMPLEMENTED",
+        "termination": "committed"
+      },
+      "concurrent_CAS": [
+        "WON",
+        "CONFLICT"
+      ],
+      "backup_destination_switch_during_copy": [
+        5
+      ],
+      "external_idle_journal_switch": {
+        "result": "wal",
+        "C06_open": "UNSUPPORTED",
+        "global_WAL_exclusion": "NOT_PROVEN",
+        "reason": "Owned authorizer cannot control other connections/processes; preflight/open boundary requires enforced host exclusion"
+      }
+    },
+    "installation": "PASS",
+    "uninstallation": "PASS",
+    "initial_attempt": "FAIL before checks: missing candidate-builds.json in minimal snapshot; exact fixture added, first result retained; product source unchanged",
+    "scope": "Above-floor diagnostic on owned data; does not qualify older candidates or imply host-wide WAL exclusion",
+    "executed_harness_sha256": "37a22208b992d820fc1669d14a84c446cde4823e3b4b7c879b9e055f542a17c7",
+    "raw_report_generator_limit": "The preserved raw diagnostic report incorrectly labels full_product_flow BLOCKED_BY_UNCHANGED_FLOOR. For this above-floor local control, native helper does not exercise public flows; the separate installed BP04 suite passes. The later generator metadata correction is not attributed to this executed raw artifact."
+  },
+  "optional_missing_modules": [
+    "_gdbm",
+    "_hashlib",
+    "_lzma",
+    "_ssl",
+    "_tkinter",
+    "_zstd"
+  ],
+  "disk": {
+    "before": {
+      "total": 994610155520,
+      "used": 915557355520,
+      "free": 79052800000
+    },
+    "after": {
+      "total": 994610155520,
+      "used": 918424555520,
+      "free": 76185600000
+    },
+    "runtime": {
+      "logical_bytes": 292105960,
+      "allocated_bytes": 310878208,
+      "entries": 8785
+    },
+    "persistent_recovery_sources_and_metadata": {
+      "sources": {
+        "logical_bytes": 24249692,
+        "allocated_bytes": 24252416,
+        "entries": 1
+      },
+      "recovery": {
+        "logical_bytes": 1763409,
+        "allocated_bytes": 1785856,
+        "entries": 8
+      }
+    },
+    "owned_workspace": {
+      "logical_bytes": 270882188,
+      "allocated_bytes": 287821824,
+      "entries": 6930
+    },
+    "scope": "Filesystem free-space change includes concurrent activity; owned sizes measured separately; APFS/shared blocks are not promised reclaimable bytes",
+    "temporary_cleanup": "None automatically performed; built runtime and evidence KEEP, owned workspace held pending review/owner acceptance; test fixture teardown only by existing harness",
+    "policy": "No automatic deletion/TTL enabled; explicit evidence/rollback holds; exact local retention context remains private",
+    "after_build": {
+      "total": 994610155520,
+      "used": 916786155520,
+      "free": 77824000000
+    }
+  },
+  "retention": "Runtime/source/manifests/wheel/reports KEEP with evidence/rollback hold; workspace REGENERABLE after proven build but held; no automatic removal",
+  "independent_review": {
+    "status": "PASS bounded code/evidence/document scope",
+    "reviewer": "Separate read-only AI reviewer",
+    "remaining_actionable_findings": 0,
+    "verified": [
+      "wheel and30RECORD entries",
+      "26application payloads/current source",
+      "73native-image hashes/static dependency paths",
+      "134product case denominators",
+      "both native attempts and blocked termination",
+      "57-to58snapshot fixture-only change",
+      "11canonical/CSV/Markdown matrix rows",
+      "finite publication patterns and whitespace"
+    ],
+    "not_granted": [
+      "human GitHub approval",
+      "source signature/native vendor/rights/platform certification",
+      "BP04 owner acceptance or BP05 authorization"
+    ],
+    "record_provenance": "Author records separate reviewer findings; final document fingerprints retained in private evidence"
+  },
+  "stop_gate": "No BP05, merge, publish, system/Homebrew change or blocked forced-termination retry"
+}

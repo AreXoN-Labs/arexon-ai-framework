@@ -97,8 +97,8 @@ def _verify(source, raw):
         except (UnicodeError,ValueError):raise ContractError('INVALID_INPUT') from None
 
 
-def snapshot(operation, cap, source):
-    """Return only verified Source metadata. Input claims never become grants."""
+def read_file(operation, cap, source):
+    """Verified in-memory FILE bytes for trusted paging; no disk retention/grant."""
     parts=_source(operation,cap,source)
     if source['source_kind']!='FILE' or source['git_provenance'] is not None or source['repository_revision'] is not None:
         raise ContractError('UNSUPPORTED')
@@ -106,6 +106,12 @@ def snapshot(operation, cap, source):
     raw=_read(operation,parts,MAX_SOURCE_BYTES)
     _verify(source,raw)
     operation.require(cap,'source.read',source['locator'],identity(source))
+    return raw
+
+
+def snapshot(operation, cap, source):
+    """Return only verified Source metadata. Input claims never become grants."""
+    read_file(operation,cap,source)
     return source.copy()
 
 

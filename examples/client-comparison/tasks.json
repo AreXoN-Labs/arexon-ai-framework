@@ -1,0 +1,23 @@
+{
+  "format_version": "1.0",
+  "license": "MIT; original project fixtures",
+  "status": "PREPARED_NOT_RUN",
+  "fixture": "fixture.py",
+  "tasks": [
+    {
+      "task_id": "csv-decimal",
+      "prompt": "Implement summarize_csv using only the Python standard library. Read an amount column, count nonblank data records, sum exact Decimal amounts, accept an optional UTF-8 BOM, and reject missing headers, malformed rows and nonfinite numbers. Return (count, Decimal total). Add focused tests and explain edge cases.",
+      "acceptance": ["Exact decimals and zero rows", "Quoted CSV and BOM", "Missing/duplicate header rejected", "Short/extra/malformed rows rejected", "Blank lines ignored", "Nonfinite/invalid amount rejected", "Tests and concise explanation"]
+    },
+    {
+      "task_id": "retry-fix",
+      "prompt": "Fix retry_delays so it returns exactly attempts exponential delays capped by cap. Zero attempts returns an empty list. Reject bool/noninteger/negative attempts, nonfinite or negative base/cap, and cap smaller than base. Avoid unbounded integer exponent creation when the delay is already capped. Preserve unrelated functions. Add boundary and regression tests.",
+      "acceptance": ["Cap applied to all delays", "Zero and one attempt", "Strict input validation", "Finite numeric inputs", "Large attempt index avoids huge exponent", "Unrelated behavior preserved", "Tests demonstrate original defect"]
+    },
+    {
+      "task_id": "flag-audit-docs",
+      "prompt": "Audit parse_flag without changing its behavior. Write a concise public API note with accepted inputs, returned types, rejected values and examples. Add tests distinguishing booleans, case variants, surrounding whitespace and the exact supported strings. Identify any compatibility risk of expanding accepted inputs; do not expand them.",
+      "acceptance": ["Exact true/false strings documented", "Boolean return types", "Rejected value cases tested", "Behavior unchanged", "Examples executable", "Compatibility discussion bounded to actual function"]
+    }
+  ]
+}

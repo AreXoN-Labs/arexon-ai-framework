@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "title": "Specialist-library independent practical forward smoke",
+  "status": "PASS_WITHIN_TWO_CONTROLLED_SOURCE_API_TASKS",
+  "qualification": {
+    "skill_delivery": "SOURCE_API_VERIFIED_SELECTED_BODIES_READ",
+    "installed_C09_handoff": "PASS_TWO_ADMITTED_CANDIDATE_PREPARATION_AND_BYTE_RECONCILIATION_ROUTES",
+    "all_32_practical_quality": "NOT_ESTABLISHED",
+    "statistical_or_causal_effect": "NOT_MEASURED",
+    "comparison_to_plain_or_ECC": "NOT_RUN"
+  },
+  "independence": {
+    "executor": "Agent independent of specialist-content and SkillLibrary API authorship",
+    "task_artifacts": "Original controlled fixtures and solutions written by the executing agent; this is not independent review of its own repair.",
+    "task_context": "Both tasks share one agent context; routing and outcomes are not blinded or a fresh statistical holdout."
+  },
+  "library": {
+    "manifest": "src/arexon/library/catalog.json",
+    "library_digest": "sha256:6416d3ff8b19df68236d96f33bbfb7329d9ced9819fae38981791309e2602e60",
+    "available_skills": 32,
+    "metadata_read_without_instruction_reader_calls": true,
+    "distinct_instruction_bodies_read": 4,
+    "control_all32_instruction_bytes": 46131,
+    "control_measurement": "Sum of file stat sizes only; full-library control bodies were not read or executed.",
+    "selected_union_instruction_bytes": 5768,
+    "unselected_instruction_bodies_delivered_to_task_model": 0,
+    "read_scope": "Source reader calls and instruction delivery to the task model only. C09 bootstrap independently reads all admitted payloads for integrity verification, including all 32 skill bodies on fresh startup; zero unselected context delivery is not zero filesystem I/O."
+  },
+  "selection": {
+    "mechanism": "Current task model selected metadata IDs; existing GuidanceCatalog.select validated task/catalog pins and dependency closure; SkillLibrary.materialize verified exact selected bodies. No additional model API call.",
+    "cases": [
+      {
+        "id": "stream-cache",
+        "task": "Diagnose and repair a trusted local streaming record importer: cache invalidation, incomplete reads, source integrity and focused regression tests.",
+        "skills": [
+          "specialist-debugging",
+          "specialist-python"
+        ],
+        "expected_dependencies": [
+          "specialist-test-design"
+        ],
+        "reason": "A concrete Python defect needs reproduction and a focused fix. Both chosen specialists require test-design; no API redesign, external service, database, incident response or performance optimization is requested.",
+        "original_instruction_bytes": 4307,
+        "source_pins": [
+          {
+            "path": "guidance/specialists/specialist-debugging.md",
+            "digest": "sha256:560a62f2db8db81e84bc24016bde1ad1a9eff1de69b3c42176c47957f56d6af4",
+            "bytes": 1371
+          },
+          {
+            "path": "guidance/specialists/specialist-python.md",
+            "digest": "sha256:70c1853e99d21bfe0f42d23f6b05255601b8e5ad44786454f3e3cb09625282b2",
+            "bytes": 1475
+          },
+          {
+            "path": "guidance/specialists/specialist-test-design.md",
+            "digest": "sha256:8297b98edd80444e7c72b74b5a47f5e3b1e92495256aee58cb9aa13df4a594ce",
+            "bytes": 1461
+          }
+        ],
+        "catalog_decision_validation_wall_ns": 22542,
+        "source_preparation_wall_ns": 342250,
+        "tracemalloc_peak_bytes": 20145,
+        "selected_ids_with_dependencies": [
+          "specialist-debugging",
+          "specialist-python",
+          "specialist-test-design"
+        ],
+        "agents_selected": [],
+        "actual_tokens": null
+      },
+      {
+        "id": "weighted-data",
+        "task": "Analyze a small supplied CSV: define duplicate-ID and missing-value handling, compute weighted metrics, and verify the result independently.",
+        "skills": [
+          "specialist-data-analysis"
+        ],
+        "expected_dependencies": [],
+        "reason": "The task requires dataset definitions, explicit exclusions and reproducible weighted arithmetic; no model training, external data connector or separate architecture specialist is needed.",
+        "original_instruction_bytes": 1461,
+        "source_pins": [
+          {
+            "path": "guidance/specialists/specialist-data-analysis.md",
+            "digest": "sha256:0b0beff3b94530d615e894944824b961e542c5f68284c9978963e6db588096ee",
+            "bytes": 1461
+          }
+        ],
+        "catalog_decision_validation_wall_ns": 13375,
+        "source_preparation_wall_ns": 181959,
+        "tracemalloc_peak_bytes": 17237,
+        "selected_ids_with_dependencies": [
+          "specialist-data-analysis"
+        ],
+        "agents_selected": [],
+        "actual_tokens": null
+      }
+    ],
+    "decision_elapsed_wall_ns": 50862462708,
+    "decision_timing_scope": "Elapsed metadata-ready to current-host decision submission; includes orchestration/tool latency and reasoning, not isolated inference or token cost",
+    "metadata_preparation_wall_ns": 3131416,
+    "metadata_preparation_tracemalloc_peak_bytes": 103653,
+    "actual_token_usage": null
+  },
+  "stream_importer": {
+    "requirements": "Own JSONL source identity/revision/content pin, provisional yields until exhaustion, verified cache snapshots, bounded resources, detached outputs and owned iterator cleanup.",
+    "before": {
+      "tests": 12,
+      "failed": 8,
+      "passed": 4,
+      "exit_code": null,
+      "causes": [
+        "Source-label-only cache identity ignored revision/content pins.",
+        "Finally committed provisional prefix after cancellation or error.",
+        "Warm hits bypassed current supplied bytes and expected digest.",
+        "Owned source iterator was not closed."
+      ],
+      "exit_observation": "Failure text and 8/12 failures retained; the initial shell did not separately persist the Python exit status."
+    },
+    "repair": [
+      "Key snapshots by source ID, revision, digest and parser version.",
+      "Publish cache only after full UTF-8/record/digest validation and source cleanup; failures and cancelled partial reads never commit.",
+      "Observe and verify fresh supplied bytes even on warm hits, then return detached cached rows.",
+      "Close owned iterator on normal/failed/cancelled iteration, invalidate corrupt cache pins and bound cache/source/records."
+    ],
+    "after": {
+      "tests_per_mode": 16,
+      "normal": "PASS",
+      "optimized": "PASS",
+      "additional_negatives": [
+        "Malformed UTF-8",
+        "Warm corruption followed by good retry",
+        "Success/error iterator cleanup",
+        "Cleanup failure cannot publish cache"
+      ]
+    },
+    "measurements": [
+      {
+        "complete_source_bytes": 72,
+        "input_bytes": 72,
+        "operation": "cold",
+        "output_records": 3,
+        "statistics": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "entries": 1,
+          "invalidations": 0
+        },
+        "tracemalloc_peak_bytes": 6999,
+        "wall_ns": 191375
+      },
+      {
+        "complete_source_bytes": 72,
+        "input_bytes": 72,
+        "operation": "warm",
+        "output_records": 3,
+        "statistics": {
+          "cache_hits": 1,
+          "cache_misses": 1,
+          "entries": 1,
+          "invalidations": 0
+        },
+        "tracemalloc_peak_bytes": 2572,
+        "wall_ns": 28500
+      }
+    ],
+    "measurement_scope": "One cold and one warm operation on 72 original fixture bytes/3 records; not a speedup or scalability estimate. Warm still reads all 72 source bytes.",
+    "limits": "Single-threaded standalone artifact. Yielded prefixes remain provisional until complete exhaustion. Digest consistency is not origin authentication."
+  },
+  "data_analysis": {
+    "input_rows": 10,
+    "policy": "Latest observation per ID selected before missing-value exclusions; no old-version resurrection, no imputation, zero measured score retained, zero weight excluded only from weighted contribution.",
+    "result": {
+      "cohorts": {
+        "blue": {
+          "denominator": "2",
+          "mean": "15",
+          "numerator": "30"
+        },
+        "red": {
+          "denominator": "5",
+          "mean": "68",
+          "numerator": "340"
+        }
+      },
+      "counts": {
+        "complete_ids": 5,
+        "discarded_versions": 2,
+        "excluded_ids": 3,
+        "missing_score": 2,
+        "missing_weight": 1,
+        "positive_weight_ids": 4,
+        "raw_rows": 10,
+        "unique_ids": 8,
+        "zero_weight_ids": 1
+      },
+      "overall": {
+        "denominator": "7",
+        "mean": "52.8571428571428571428571428571428571",
+        "numerator": "370"
+      }
+    },
+    "independent_program": {
+      "checked_primary_counts": {
+        "complete_ids": 5,
+        "discarded_versions": 2,
+        "excluded_ids": 3,
+        "missing_score": 2,
+        "missing_weight": 1,
+        "positive_weight_ids": 4,
+        "raw_rows": 10,
+        "unique_ids": 8,
+        "zero_weight_ids": 1
+      },
+      "cohorts_exact": {
+        "blue": "15",
+        "red": "68"
+      },
+      "independent_method": "Fraction + group/sort latest versions; no primary import",
+      "overall_exact": "370/7",
+      "status": "PASS"
+    },
+    "verification_limit": "Separate Fraction implementation and hand totals by the same executor, not a second human/agent review.",
+    "tests_per_mode": 8,
+    "normal": "PASS",
+    "optimized": "PASS",
+    "negative_checks": [
+      "Negative weights",
+      "Nonfinite values",
+      "Conflicting latest and superseded equal-sequence records",
+      "Zero denominator returns null",
+      "Tampered primary result rejected by verifier"
+    ],
+    "measurement": {
+      "tracemalloc_peak_bytes": 19565,
+      "wall_ns": 187917
+    }
+  },
+  "procedure_assessment": {
+    "useful": [
+      {
+        "skill": "specialist-debugging",
+        "observed_application": "Repro and independently expected counterexamples were defined before fixing; unverified-prefix publication was separated from stale-key and cleanup causes."
+      },
+      {
+        "skill": "specialist-python",
+        "observed_application": "Iterator ownership and cleanup failure were checked; optimized execution ran; no dependencies were added."
+      },
+      {
+        "skill": "specialist-test-design",
+        "observed_application": "Tests distinguish incomplete-consumer, malformed-tail, source-error, stale-pin and warm-corruption paths rather than only happy-path output."
+      },
+      {
+        "skill": "specialist-data-analysis",
+        "observed_application": "Unit/latest-record ordering, exclusions and denominator were explicit before computation; independent arithmetic and tamper rejection checked the result."
+      }
+    ],
+    "unnecessary_selected_skill": "None clearly unnecessary in these two tasks; debugging/Python/test-design overlap is real, while Python contributed resource-lifetime and optimized-mode checks.",
+    "routing_ambiguity": "Cache wording could invite the performance specialist, but there was no measured bottleneck; it was intentionally not selected. No cache-specific specialist exists in the current 32.",
+    "limits": "Generic procedures do not prescribe the exact EOF commit rule, digest cache key or deduplication order. Those decisions came from task analysis. Reading instructions and successful artifacts do not establish causal uplift, reliable model compliance, or usefulness of the other 28 skills."
+  },
+  "execution": {
+    "runtime": {
+      "isolated": 1,
+      "no_bytecode": true,
+      "no_site": true,
+      "version": "3.14.11"
+    },
+    "checks": [
+      {
+        "case": "case-code",
+        "exit_code": 0,
+        "optimized": false,
+        "wall_ns": 45093416
+      },
+      {
+        "case": "case-code",
+        "exit_code": 0,
+        "optimized": true,
+        "wall_ns": 45561292
+      },
+      {
+        "case": "case-data",
+        "exit_code": 0,
+        "optimized": false,
+        "wall_ns": 36839125
+      },
+      {
+        "case": "case-data",
+        "exit_code": 0,
+        "optimized": true,
+        "wall_ns": 38358500
+      }
+    ],
+    "actual_tokens": null,
+    "additional_model_API_calls": 0,
+    "framework_source_modified": false,
+    "runtime_rebuilt": false,
+    "new_dependencies": false,
+    "platform_configuration_changed": false,
+    "published": false
+  },
+  "evidence": [
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/case-code/requirements.json",
+      "sha256": "921fdb23ec9d962061c524dc465125de659e4c93bae716e87555a8e90ecb0d4f",
+      "bytes": 1075
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/case-code/stream_importer_before.py",
+      "sha256": "85eb04ed52013f34a753f6949729addb77ee97ad52d69472fcd7863d3add5f38",
+      "bytes": 2459
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/case-code/stream_importer.py",
+      "sha256": "1ee731aca4a5a06b8ea9779baf9f8b37a3def3d4818ee41af7ae7a0664c6f3ea",
+      "bytes": 5044
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/case-code/test_importer.py",
+      "sha256": "67f5e07baf55781c57ba754c4f1556515a73cf2ef37d98cb07ea7ad1ca21b5bc",
+      "bytes": 5732
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/case-code/red.log",
+      "sha256": "36d198953bcf9a3d479cc3d40f02d62291016aa0a142736d9f4b10281154729b",
+      "bytes": 7047
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/case-data/method.json",
+      "sha256": "696300d3223b1e4d23ae153ae96aa855f2ca29886b0196a7182ee30846faad18",
+      "bytes": 701
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/case-data/input.csv",
+      "sha256": "d59262376ec3bb3c5b7bd5def995115507d99db712b5eb61bcf9890bc4f256c2",
+      "bytes": 156
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/case-data/analyze.py",
+      "sha256": "b90ae87fb712fc8ac131d7375c2c924081eb253ff5ebb8c88a8f1e30d6aff4fa",
+      "bytes": 2736
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/case-data/verify.py",
+      "sha256": "8825c4f72de574345ce1d07d00cb028c518efd8a0e8f67f5b5ade280343f826d",
+      "bytes": 2624
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/case-data/test_analysis.py",
+      "sha256": "44d6ae1c6458e96a86a185ae58c71211a6475c4493de7c463d531cb6a7a31ead",
+      "bytes": 1607
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/case-data/result.json",
+      "sha256": "936c4e6d0517dc98f4bb15fb591c7ce7dec949f78293c12b9de2910946e712ff",
+      "bytes": 563
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/case-data/verification.json",
+      "sha256": "4a1f08840ce1454f6b9b9d34ec651cd89ef16a6e0c64006a1650506dae5ae614",
+      "bytes": 450
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/selection.json",
+      "sha256": "0b5e45e5513d52cb93c5c6b4b082c09e1ff61f1537b7dca97d431b3b279f1873",
+      "bytes": 7607
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/results.json",
+      "sha256": "f22eb42c4c175ae394aa7aef4c6d703f8354dabcbcc5cfb9d42a706e46adf8c7",
+      "bytes": 4609
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-list.json",
+      "sha256": "00b23b6f421172249a854d9292715508c443127ae5436bf3d05d6c76bbfaa3d1",
+      "bytes": 14048
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-import.json",
+      "sha256": "a344de88d2963129e2bbf83c3b41f66d68adc30d2946e84d6b7c06c0bb213030",
+      "bytes": 339
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-discover.json",
+      "sha256": "51b2c2c8fcfb349c6f20bad8503b5482a723db100af0d5cb0dfb189ee75c712c",
+      "bytes": 2353
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-decision-stream-cache.json",
+      "sha256": "e4de6ff25a79bafe5d1940701b5e84ada0e88e52c32a05e551bc3f8d570a9e11",
+      "bytes": 529
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-decision-weighted-data.json",
+      "sha256": "f4b08fb2d96b8d825243919105e4f35a50a3c4c34653ee9ab9e2d5f44bec6226",
+      "bytes": 482
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-processes.json",
+      "sha256": "4aba8fa44c844b551ca9f79c252cbf95f9fa97a5375a6517d8062fd30d33c73d",
+      "bytes": 482
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-verification.json",
+      "sha256": "c644f487b33543f7eed8fef4b87106f4f8ad49bc1a7deab683ef49260e9f4dd4",
+      "bytes": 15972
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/verify_c09.py",
+      "sha256": "6dc1d9879edaf73e900214595cea7570d4328588e1f418a4e50aae4c040e689d",
+      "bytes": 3931
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-job-stream-cache/context.json",
+      "sha256": "621a11dc0c3e6abf2fc98b0730e9f6fb8e994acb34acd027b650e35977b5f5ae",
+      "bytes": 12659
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-job-stream-cache/request.json",
+      "sha256": "9cb7c7758212ef366c2081cd7332d29b161ae25c8df65c06cc2e52f993666f5c",
+      "bytes": 16185
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-job-stream-cache/manifest.json",
+      "sha256": "a56e78869958009fea08c3c9fb10439d683b99e89a467152b736983af0b93e6a",
+      "bytes": 2200
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-job-stream-cache/trace.jsonl",
+      "sha256": "d697cbd3e6301d5dbc772ea54585e0a87256ce696639ab0bdd16a8a3f8c27622",
+      "bytes": 987
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-job-weighted-data/context.json",
+      "sha256": "33dab8faa7e11307cf7211765f7d535e0c1c5d132d4b899101bd99482fc9302c",
+      "bytes": 7625
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-job-weighted-data/request.json",
+      "sha256": "ed97b02745551b8ab45e2cbe75a1d30ec259e0629f6e592df383bc812037e1de",
+      "bytes": 10086
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-job-weighted-data/manifest.json",
+      "sha256": "92f26a53f31da42d98f9caa5df09b0293387dfee7585425d426659f5e34360f2",
+      "bytes": 1799
+    },
+    {
+      "path": ".local/stage-06-bp05/specialist-library/forward-test/c09-job-weighted-data/trace.jsonl",
+      "sha256": "6be818dcbdf6ab11df84d01b6ffdc502f50a00a920aaa1cd5d28bdfd9a49616d",
+      "bytes": 987
+    }
+  ],
+  "C09_installed_route": {
+    "scope": "Later independent local adapter handoff smoke after completing the original source-instruction tasks; not causal evidence that the earlier repair used the later installed delivery.",
+    "entrypoint": "Retained Python -I -S -B tools/daily.py --app admitted candidate --project-root owned synthetic project; library list/import, discover, prepare.",
+    "candidate": {
+      "path": ".local/stage-06-bp05/intensive-core/candidate-app",
+      "artifact_digest": "sha256:26821308ab57b03d7d3fd9c6165eebbf4fe0235d0d1526373dc2e16329f8f726",
+      "application_version": "0.1.0a4",
+      "runtime_version": "3.14.11",
+      "admission_sha256": "9b411788754f5c25a26cea308fd596deb47555495d4e3509795f09abc89fc64b"
+    },
+    "processes": [
+      {
+        "operation": "list",
+        "exit_code": 0,
+        "process_wall_ns": 1785453708
+      },
+      {
+        "operation": "import",
+        "exit_code": 0,
+        "process_wall_ns": 1047614708
+      },
+      {
+        "operation": "discover",
+        "exit_code": 0,
+        "process_wall_ns": 1070900250
+      },
+      {
+        "operation": "prepare-stream-cache",
+        "exit_code": 0,
+        "process_wall_ns": 1049868959
+      },
+      {
+        "operation": "prepare-weighted-data",
+        "exit_code": 0,
+        "process_wall_ns": 1133004000
+      }
+    ],
+    "metadata_file_bytes": {
+      "c09-list.json": 14048,
+      "c09-discover.json": 2353,
+      "c09-decision-stream-cache.json": 529,
+      "c09-decision-weighted-data.json": 482
+    },
+    "routes": [
+      {
+        "task": "stream-cache",
+        "status": "PASS",
+        "selected_ids": [
+          "project-quality",
+          "specialist-debugging",
+          "specialist-python",
+          "specialist-test-design"
+        ],
+        "frames": 4,
+        "instruction_bytes": 4427,
+        "context_bytes": 12659,
+        "request_bytes": 16185,
+        "manifest_bytes": 2200,
+        "trace_bytes": 987,
+        "preparation_wall_ns": 83270625,
+        "originals": [
+          {
+            "path": "guidance/project-quality.md",
+            "bytes": 120,
+            "digest": "sha256:d5a50e8ebfd5b17ec2a5ed6125e072da670dbe5a406e1d49e22fe806cc81a48a"
+          },
+          {
+            "path": "guidance/specialists/specialist-debugging.md",
+            "bytes": 1371,
+            "digest": "sha256:560a62f2db8db81e84bc24016bde1ad1a9eff1de69b3c42176c47957f56d6af4"
+          },
+          {
+            "path": "guidance/specialists/specialist-python.md",
+            "bytes": 1475,
+            "digest": "sha256:70c1853e99d21bfe0f42d23f6b05255601b8e5ad44786454f3e3cb09625282b2"
+          },
+          {
+            "path": "guidance/specialists/specialist-test-design.md",
+            "bytes": 1461,
+            "digest": "sha256:8297b98edd80444e7c72b74b5a47f5e3b1e92495256aee58cb9aa13df4a594ce"
+          }
+        ],
+        "context_sha256": "621a11dc0c3e6abf2fc98b0730e9f6fb8e994acb34acd027b650e35977b5f5ae",
+        "actual_tokens": null
+      },
+      {
+        "task": "weighted-data",
+        "status": "PASS",
+        "selected_ids": [
+          "project-quality",
+          "specialist-data-analysis"
+        ],
+        "frames": 2,
+        "instruction_bytes": 1581,
+        "context_bytes": 7625,
+        "request_bytes": 10086,
+        "manifest_bytes": 1799,
+        "trace_bytes": 987,
+        "preparation_wall_ns": 70818708,
+        "originals": [
+          {
+            "path": "guidance/project-quality.md",
+            "bytes": 120,
+            "digest": "sha256:d5a50e8ebfd5b17ec2a5ed6125e072da670dbe5a406e1d49e22fe806cc81a48a"
+          },
+          {
+            "path": "guidance/specialists/specialist-data-analysis.md",
+            "bytes": 1461,
+            "digest": "sha256:0b0beff3b94530d615e894944824b961e542c5f68284c9978963e6db588096ee"
+          }
+        ],
+        "context_sha256": "33dab8faa7e11307cf7211765f7d535e0c1c5d132d4b899101bd99482fc9302c",
+        "actual_tokens": null
+      }
+    ],
+    "observed": "Both imports and preparations exited zero. Mandatory original project guidance was preserved. Every emitted frame was delivered in full to this agent and compared against the exact admitted skill bodies, current project bytes, source digest, length, offsets, per-source ordinal and ReaderManifest identity.",
+    "verifier_adjustment": "Initial handoff verifier incorrectly assumed globally increasing frame ordinals and equality between ReaderManifest and outer context pins. Current source contracts show per-source ordinals and distinct nested pins; corrected verifier checks those actual contracts. No product change or rerun of already passing artifact tests.",
+    "byte_accounting": "Instruction bodies, complete serialized context, request envelope, manifest, trace and metadata are reported separately. Request artifacts are not assumed to be model input. The 4307/1461 versus 46131 numbers compare instruction bodies only, not total context cost, filesystem integrity I/O, or real tokens.",
+    "memory": "Subprocess peak memory was not measured for this route; source preparation tracemalloc peaks above cover only the earlier source API calls.",
+    "native_Codex_model_call": "NOT_RUN_NO_ADDITIONAL_CALL_REQUESTED",
+    "actual_token_usage": null,
+    "cache": "No C09 cross-process cache hit rate measured; importer cache counts concern only the original standalone task artifact."
+  }
+}

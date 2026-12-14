@@ -1,0 +1,772 @@
+{
+  "format_version": "1.0",
+  "status": "PARTIAL",
+  "scope": "Concrete stabilization plan for inherited BP01-BP04 limitations, not new product capabilities or BP05 authorization",
+  "owner_gates": "No unadmitted native effects, PR11 merge or publication. B approved subject to trust/isolation; BP05 only within owner-approved synthetic/offline/FILE/metadata-only authoring scope.",
+  "ordering": "FS-P03 A first; B then C and G; D/E independent after Windows runtime admission; F integrates per-profile dependencies. H/I/J follow actual feature needs, not blanket prerequisites to local development. Earlier R01-R10 retained as historical subscopes.",
+  "resume_prerequisites": {
+    "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+    "recovery_plan": "../development/bp04-runtime-recovery.md",
+    "recovery_state": "OWNER_APPROVED_AND_EXECUTED; persistent runtime and pinned-source recovery records retained; global native/platform qualification remains PARTIAL",
+    "installed_tests": "PASS current local installed fixture: BP0129PASS/BP0229PASS/BP0322PASS+2Windows N/A/BP0451PASS+1Windows N/A; native13PASS+1PARTIAL",
+    "test_inventory": "52BP04cases:51current local required casesPASS+1Windows-only N/A; historical CI46required skips remain separate",
+    "next": "Continue only genuinely unblocked authorized work. B needs newly admitted verifier/isolation evidence; BP05 memory-only authoring has separate report and cannot substitute for FILE/state/native integration qualification.",
+    "native_helper_CI": "Configured for three3.14.11OS cells; execution on local changes outstanding",
+    "preserved_block": "Previously denied forced process termination is not retried; bounded self-exit is not a forced-termination PASS",
+    "restrictions": "No implicit download/install, stale admission reuse, floor change, BP05, merge or publication before required review",
+    "historical_pre_recovery_block": "NOT_RUN: earlier isolated runtime/wheel absent; available CPython3.14.6 below accepted3.14.11floor",
+    "current_result": "../reports/bp04-runtime-qualification.md",
+    "owner_acceptance": "LOCAL_STAGE02_PRODUCT_PASS_ACCEPTED; overall_BP04_PARTIAL_HOLD; FS_P02_PARTIAL_ACCEPTED; PBS_DIRECTION_AND_A_APPROVED; A_TOOLING_EXECUTED; B_ARTIFACTS_NOT_ADMITTED"
+  },
+  "work_items": [
+    {
+      "id": "STAB-01",
+      "title": "SQLite state integrity and exact-build qualification",
+      "limitations": [
+        "FND-L10",
+        "FND-L11"
+      ],
+      "status": "IN_PROGRESS",
+      "first_gate": "BP04 report and owner acceptance, before BP05 persistence",
+      "blocks_foundation": "Full state qualification; independent corrected POSIX core may progress only after owner acceptance",
+      "blocks_platforms": [
+        "Unadmitted Linux/macOS SQLite builds",
+        "Windows state independently blocked"
+      ],
+      "blocks_next_packages": "Persistent BP05-BP07 operations on unadmitted builds; restricted memory-only BP05 authoring authorized; native effects still need exact admission",
+      "blocks_stable": true,
+      "dependencies": [],
+      "deliverable": "Corrected held-snapshot state path, exact native identity/patch/VFS evidence, explicit NOT_ADMITTED decisions and regression reports",
+      "tests": [
+        "Installed C06 journal switch before own DDL and after validation; held create/backup/verify/restore snapshots",
+        "Exact public older-build denial; all required state/lifecycle/recovery tests in each admitted scope",
+        "Native CAS/concurrency, descriptor lifetime, abrupt/forced/committed process exit, backup/restore and cancellation",
+        "Known-issue/backport and enforceable host-exclusion evidence; no blanket WAL-free claim"
+      ],
+      "exit_condition": "No open code integrity blockers; evidence/report accepted. Older profiles remain denied unless separately qualified and finally admitted.",
+      "rollback": "Revert application package only; preserve owned state and unaccepted targets; never replay grants or downgrade schema.",
+      "local_stage02": "OWNER_ACCEPTED_PRODUCT_PASS; full exact-build/native/hosted qualification remains open"
+    },
+    {
+      "id": "STAB-02",
+      "title": "Windows safe source handles and project.resolve",
+      "limitations": [
+        "FND-L06"
+      ],
+      "status": "NOT_STARTED",
+      "first_gate": "Before Windows BP03/BP04 filesystem qualification or BP05 file-backed integration",
+      "blocks_foundation": "Complete Windows filesystem Foundation",
+      "blocks_platforms": [
+        "Windows source/discovery/state; runtime and inert metadata are separate scopes"
+      ],
+      "blocks_next_packages": "Windows BP05 reader/context/source integration; native SQLite PASS alone is insufficient",
+      "blocks_stable": true,
+      "dependencies": [],
+      "deliverable": "Reviewed Win32 handle-based path/reparse/identity backend in existing C02/C03; separate SQLite namespace admission",
+      "tests": [
+        "Actual NTFS handle/reparse/junction/symlink/hardlink/case/race and wrong-volume negatives",
+        "Read bytes through retained handles; no check-then-path-open fallback",
+        "Cross-project roots, project.resolve, source/discovery/bundle/state and install/uninstall regressions"
+      ],
+      "exit_condition": "All applicable positive/negative cases execute on Windows; separate source-handle and SQLite state boundaries reviewed.",
+      "rollback": "Disable unsupported Windows filesystem operations; retain runtime/metadata behavior and user files."
+    },
+    {
+      "id": "STAB-03",
+      "title": "Real Git object acquisition scope",
+      "limitations": [
+        "FND-L07"
+      ],
+      "status": "NOT_STARTED",
+      "first_gate": "Before general Git-backed BP05/MVP use or each added backend claim",
+      "blocks_foundation": "Full general Git source acquisition; bounded FILE/loose-object authoring remains possible",
+      "blocks_platforms": [
+        "Every platform claiming packed/worktree Git sources"
+      ],
+      "blocks_next_packages": "Default reader workflows against common packed repositories",
+      "blocks_stable": true,
+      "dependencies": [],
+      "deliverable": "Qualify an existing C03 backend for bounded packed SHA1/SHA256 repositories; explicitly separate worktree/alternate/remote scope",
+      "tests": [
+        "Actual packed repositories, immutable commit/path/blob/content relation and changed-ref negatives",
+        "Malformed/truncated/delta/object-size/resource limits, hooks/filters/config/fetch not implicitly executed",
+        "Trusted pinned Git subprocess versus independent parser tradeoff reviewed before implementation; no new module or copied code by assumption"
+      ],
+      "exit_condition": "Exact backend/support table and all relevant identity/security tests accepted; unsupported backends still fail closed.",
+      "rollback": "Restore bounded loose-object backend; no repo mutation, hooks or fetch."
+    },
+    {
+      "id": "STAB-04",
+      "title": "Required macOS runtime-cache test",
+      "limitations": [
+        "FND-L02"
+      ],
+      "status": "NOT_STARTED",
+      "first_gate": "Next macOS Foundation security qualification, before claiming the missing BP01 case",
+      "blocks_foundation": "Full macOS Foundation security qualification",
+      "blocks_platforms": [
+        "Hosted macOS required-cache fixture"
+      ],
+      "blocks_next_packages": "Any macOS security claim relying on the missing cache/redirect negative",
+      "blocks_stable": true,
+      "dependencies": [],
+      "deliverable": "Disposable admitted runtime on the actual hosted macOS runner and real cache-canary execution attempt",
+      "tests": [
+        "Relocation/source-build or separately qualified disposable runtime provenance; original SDK remains untouched",
+        "Required stale/valid pyc canary and inherited redirect negatives; prove canary code did not execute",
+        "No replacement of a mandatory skip by N/A or job SUCCESS"
+      ],
+      "exit_condition": "Required existing case executes and passes on the claimed runner; local custom-runtime PASS is separate evidence.",
+      "rollback": "Remove only unchanged owned test app/runtime; retain historical skipped evidence."
+    },
+    {
+      "id": "STAB-05",
+      "title": "Unavailable Python distribution cells",
+      "limitations": [
+        "FND-L01"
+      ],
+      "status": "NOT_STARTED",
+      "first_gate": "Before macOS/Windows Python3.12 or3.13 support is advertised",
+      "blocks_foundation": "Four exact OS/interpreter cells; language compatibility is not binary qualification",
+      "blocks_platforms": [
+        "macOS3.12/3.13",
+        "Windows3.12/3.13"
+      ],
+      "blocks_next_packages": "Those cells only; tested Linux and3.14 scopes can progress independently",
+      "blocks_stable": true,
+      "dependencies": [],
+      "deliverable": "Pinned available vendor assets or a separately approved source-build distribution plan; no older patch fallback",
+      "tests": [
+        "Official artifact availability/digests/source origin and current branch security support",
+        "Full applicable installed product/negative/lifecycle suite per newly available cell",
+        "If no artifact exists, report BLOCKED and decide distribution/support scope before a release"
+      ],
+      "exit_condition": "Each claimed cell has actual qualified artifacts/tests; otherwise preserve an explicit unsupported cell.",
+      "rollback": "Retract only the affected support claim; do not install an older insecure interpreter."
+    },
+    {
+      "id": "STAB-06",
+      "title": "Native runtime, loader and filesystem boundary",
+      "limitations": [
+        "FND-L04",
+        "FND-L09"
+      ],
+      "status": "NOT_STARTED",
+      "first_gate": "Before each native client launch or native state/platform admission, including dependent BP05 use",
+      "blocks_foundation": "Full native trust/isolation and state qualification",
+      "blocks_platforms": [
+        "Any unqualified runtime/native loader/VFS/filesystem"
+      ],
+      "blocks_next_packages": "Native launch and state persistence outside the admitted offline fixture",
+      "blocks_stable": true,
+      "dependencies": [
+        "STAB-01"
+      ],
+      "deliverable": "Exact interpreter/native dependencies/import roots/provider identity, enforced host boundary and supported local filesystem scope",
+      "tests": [
+        "Authenticity/source/build/loader inventory; hashes alone do not authenticate a vendor",
+        "Actual enforced readonly/isolation, environment/import/cache/escape and hostile swap negatives",
+        "Default VFS/provider identity, locking/sync/recovery and namespace-writer exclusion; Markdown is not isolation"
+      ],
+      "exit_condition": "Explicit admission per claimed environment and action; unknown native scope remains denied.",
+      "rollback": "Revoke affected environment admission; preserve state/history and usable independent diagnostics.",
+      "dependency_scope": "STAB-01 required for final native state closure; preliminary R01 source/provider intake is independent and precedes admission of new profiles"
+    },
+    {
+      "id": "STAB-07",
+      "title": "Build and runtime license/supply-chain intake",
+      "limitations": [
+        "FND-L05"
+      ],
+      "status": "IN_PROGRESS",
+      "first_gate": "Before any backend/vendor/runtime redistribution and before release supply-chain acceptance",
+      "blocks_foundation": "Redistributed native/backend artifacts; original pure-Python wheel can progress without those payloads",
+      "blocks_platforms": [
+        "Every bundled or redistributed runtime/backend"
+      ],
+      "blocks_next_packages": "Bundle distribution and external-code reuse; original source implementation remains independent",
+      "blocks_stable": true,
+      "dependencies": [],
+      "deliverable": "Exact per-vendor component/license/notice/source correspondence register; original MIT scope kept separate",
+      "tests": [
+        "Inspect actual setuptools vendors and proposed native/runtime transitive inputs",
+        "Verify product wheel excludes backend/vendors/native runtime",
+        "Resolve attribution/redistribution and update/signature provenance before shipping any bundle"
+      ],
+      "exit_condition": "Relevant rights and notices accepted for the exact distributed payload; no blanket MIT clearance.",
+      "rollback": "Do not distribute unresolved inputs; retain original wheel/source and truthful build-only limits.",
+      "fs_p02_result": "../reports/bp04-fs-p02.json"
+    },
+    {
+      "id": "STAB-08",
+      "title": "Historical Windows DENIED reliability incident",
+      "limitations": [
+        "FND-L03"
+      ],
+      "status": "NOT_STARTED",
+      "first_gate": "Windows Foundation reliability review, before a broad support claim",
+      "blocks_foundation": "Unresolved causal/reliability scope; disappearance is not a root-cause fix",
+      "blocks_platforms": [
+        "Windows initial DENIED incident"
+      ],
+      "blocks_next_packages": "Any Windows reliability assertion that would close the original incident",
+      "blocks_stable": true,
+      "dependencies": [],
+      "deliverable": "Pinned repeated trials and causal diagnostic evidence, or explicit owner-reviewed residual-risk treatment",
+      "tests": [
+        "Repeat the exact original path under recorded runtime/build inputs and bounded redacted diagnostics",
+        "Distinguish causal reproduction/fix from later PASS observations",
+        "Keep original UNKNOWN cause if evidence cannot establish it"
+      ],
+      "exit_condition": "Causal evidence or explicit scoped risk acceptance; never relabel UNKNOWN as fixed.",
+      "rollback": "Keep incident open and narrow support claims; no security bypass."
+    },
+    {
+      "id": "STAB-09",
+      "title": "Declared instruction scope versus native delivery/activation",
+      "limitations": [
+        "FND-L08"
+      ],
+      "status": "NOT_STARTED",
+      "first_gate": "BP05 declared-page delivery acceptance; before any actual-client completeness or extension execution claim",
+      "blocks_foundation": "Native effective-discovery/activation completeness only; inert declared metadata remains a bounded scope",
+      "blocks_platforms": [
+        "Each unqualified AI client/profile/managed override"
+      ],
+      "blocks_next_packages": "Native Smart Reader delivery/receipt claims and later skill/agent activation",
+      "blocks_stable": true,
+      "dependencies": [],
+      "deliverable": "Separate declared transport evidence from actual client discovery/delivery/application; current rights and execution admission only where implemented",
+      "tests": [
+        "Missing/truncated/reordered/changed pages and exact locators; hash is not delivery",
+        "Actual effective profile/session/managed override parameters before completeness; no config-only attestation",
+        "Native rights/ownership/isolation before activation; no global ECC/Codex mutation"
+      ],
+      "exit_condition": "Accept only tested declared/native scopes; future activation remains planned until its own tests.",
+      "rollback": "Invalidate affected delivery/trust receipts; keep source and historical evidence, no global uninstall.",
+      "execution_gate": "PLANNING_ONLY in ETAP03; actual reader delivery implementation requires separate BP05 authorization"
+    }
+  ],
+  "retained_object_gate": "FND-L09 metadata-only backup stays enforced. Full retained objects/hot-journal repair require separate tests before any dependent feature uses them, not automatic BP08 closure.",
+  "stage03": {
+    "status": "FS_P02_PARTIAL_RIGHTS_OPEN",
+    "first_package": "bp04-first-stabilization-package.md",
+    "preservation": "Full8426-file/link runtime and pinned source rechecked; no rebuild/install/backend mutation/deletion. Accepted ETAP02 reports and evidence retained.",
+    "qualification": "PARTIAL/HOLD; all11 limitations open",
+    "steps": [
+      {
+        "id": "R01",
+        "limitations": [
+          "FND-L04"
+        ],
+        "prerequisites": [],
+        "deliverable": "FS-P01 source/provider provenance subset, no full native closure",
+        "execution": "PARTIAL_EXECUTED_INTAKE; crypto bootstrap BLOCKED"
+      },
+      {
+        "id": "R02",
+        "limitations": [
+          "FND-L05"
+        ],
+        "prerequisites": [
+          "R01"
+        ],
+        "deliverable": "Exact selected input rights: build-use before build; redistribution before bundle shipment",
+        "execution": "PARTIAL_EXECUTED_RIGHTS_ACCOUNTING; redistribution not cleared"
+      },
+      {
+        "id": "R03",
+        "limitations": [
+          "FND-L01",
+          "FND-L10"
+        ],
+        "prerequisites": [
+          "R01"
+        ],
+        "deliverable": "Selected per-OS runtime artifacts/profiles; separate approval before build/provider change",
+        "execution": "NOT_RUN_PENDING_PACKAGE_APPROVAL"
+      },
+      {
+        "id": "R04",
+        "limitations": [
+          "FND-L02"
+        ],
+        "prerequisites": [
+          "R03"
+        ],
+        "deliverable": "Required hosted macOS cache test on admitted disposable runtime",
+        "execution": "NOT_RUN_PENDING_PACKAGE_APPROVAL"
+      },
+      {
+        "id": "R05",
+        "limitations": [
+          "FND-L03"
+        ],
+        "prerequisites": [
+          "R03"
+        ],
+        "deliverable": "Pinned Windows bootstrap incident diagnostics, not dependent on safe handles",
+        "execution": "NOT_RUN_PENDING_PACKAGE_APPROVAL"
+      },
+      {
+        "id": "R06",
+        "limitations": [
+          "FND-L06"
+        ],
+        "prerequisites": [
+          "R03"
+        ],
+        "deliverable": "Separately approved Windows retained-handle design/implementation and namespace qualification",
+        "execution": "NOT_RUN_PENDING_PACKAGE_APPROVAL"
+      },
+      {
+        "id": "R07",
+        "limitations": [
+          "FND-L10",
+          "FND-L11",
+          "FND-L04",
+          "FND-L09"
+        ],
+        "prerequisites": [
+          "R03"
+        ],
+        "deliverable": "Per-profile exact product/native/CI qualification; conditional profile edges below",
+        "execution": "NOT_RUN_PENDING_PACKAGE_APPROVAL"
+      },
+      {
+        "id": "R08",
+        "limitations": [
+          "FND-L07"
+        ],
+        "prerequisites": [
+          "R01"
+        ],
+        "deliverable": "Bounded packed-Git design/intake and tests; Windows depends on R06, POSIX independent",
+        "execution": "NOT_RUN_PENDING_PACKAGE_APPROVAL"
+      },
+      {
+        "id": "R09",
+        "limitations": [
+          "FND-L09"
+        ],
+        "prerequisites": [
+          "R07"
+        ],
+        "deliverable": "Separately approved full-object and checkpoint/hot-journal recovery design/qualification",
+        "execution": "NOT_RUN_PENDING_PACKAGE_APPROVAL"
+      },
+      {
+        "id": "R10",
+        "limitations": [
+          "FND-L08"
+        ],
+        "prerequisites": [],
+        "deliverable": "Plan only; implementation requires separate BP05 release and native admission",
+        "execution": "NOT_RUN_PENDING_PACKAGE_APPROVAL"
+      }
+    ],
+    "conditional_edges": [
+      {
+        "step": "R03",
+        "prerequisite": "R02",
+        "scope": "Relevant build-use rights only; unrelated bundle redistribution clearance does not block original source/wheel work"
+      },
+      {
+        "step": "R07",
+        "prerequisite": "R04",
+        "scope": "Hosted macOS full security claim"
+      },
+      {
+        "step": "R07",
+        "prerequisite": "R05",
+        "scope": "Full Windows reliability claim needs causal evidence or explicit scoped residual-risk treatment, never a security waiver"
+      },
+      {
+        "step": "R07",
+        "prerequisite": "R06",
+        "scope": "Windows positive source/state claim"
+      },
+      {
+        "step": "R08",
+        "prerequisite": "R06",
+        "scope": "Windows source support only"
+      }
+    ],
+    "external_execution_gate": "No hosted dispatch/publication authorized. Forced termination remains blocked; no repeat or alternate channel to evade prior denial.",
+    "architecture_decision": "Retain accepted C01-C09/ADR005/016/018 and87-capability register. Evaluate per-OS managed artifact profiles; no runtime/backend/schema/port/language change justified or executed.",
+    "first_package_status": "OWNER_APPROVED_EXECUTED_PARTIAL_CRYPTO_BLOCKED",
+    "research_sources": [
+      "https://www.python.org/downloads/release/python-31216/",
+      "https://www.python.org/downloads/release/python-31318/",
+      "https://www.sqlite.org/download.html",
+      "https://www.sqlite.org/releaselog/3_55_0.html",
+      "https://www.python.org/downloads/metadata/sigstore/",
+      "https://docs.sigstore.dev/cosign/verifying/verify/",
+      "https://github.com/sigstore/cosign/releases/tag/v3.1.6",
+      "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew",
+      "https://git-scm.com/docs/git-cat-file"
+    ],
+    "prerequisite_semantics": "R01 edges require relevant exact inventory/selected-input intake, not complete R01 PASS, Sigstore execution or global Apple authenticity. R02 rights and POSIX R08 design can progress on the accepted bounded fixture if verifier bootstrap is blocked. Newly executed tools/runtime profiles still require their own admission.",
+    "first_package_failure_scope": "Bootstrap failure blocks candidate verifier and dependent cryptographic verification only; independent read-only provider/rights-ledger and preservation work can yield PARTIAL.",
+    "first_package_result": "../reports/bp04-fs-p01.json",
+    "next_owner_package": {
+      "id": "FS-P03",
+      "scope": "Proposed runtime export manifest and unresolved per-file source/notices mapping",
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED"
+    }
+  },
+  "fs_p03": {
+    "status": "A_TOOLING_REPAIR_PASS_INSTALLED_REGRESSION_BLOCKED",
+    "owner_decision": "PBS architecture and A tooling scope accepted; B owner-approved macOSarm64/1024MiB with B0/isolation blocking dependent execution; artifact acceptance requires actual authentication/qualification. Restricted BP05 authoring separately authorized; no native/platform/distribution waiver.",
+    "observed_date": "2026-12-14",
+    "recommendation": "Pinned python-build-standalone CPython3.14.11 GIL install_only_stripped, composed with existing C09; exact release/target/SQLite profile, not ambient system Python. uv is an optional separately admitted acquisition tool, not a mandatory product dependency.",
+    "alternative": "Maintainer-built CPython3.14.11 with privately pinned upstream SQLite, only if ready artifacts fail a demonstrated gate. Users never compile.",
+    "first_implementation": "A executed: see ../reports/bp04-fs-p03-a.json",
+    "repairs": [
+      {
+        "id": "A",
+        "title": "Enforce qualification exit status",
+        "limitations": [
+          "FND-L02",
+          "FND-L10",
+          "FND-L11"
+        ],
+        "dependencies": [],
+        "scope": "Adapt tools/test_bp01.py, tools/test_bp02.py and tools/ci.py; explicit case identities/applicability and fail-closed qualification. Do not change product admissions or turn required skips into N/A.",
+        "done": "Required skip, below-floor provider, missing/duplicate/unexpected case, inconsistent totals, malformed report or unexpected N/A cannot produce successful qualification exit. True declared per-platform N/A remains distinct. Partial evidence is retained before nonzero exit.",
+        "tests": "Behavioral subprocess fixtures: full PASS=0; required skip/PARTIAL/FAIL/missing report!=0; known true N/A=0 only in its declared scope; forged N/A/unknown test/mismatched totals!=0. Run normal and -O. Existing recorded reports are read-only input fixtures, not a product-suite rerun.",
+        "closure": "Closes the false-green tooling defect inside L02/L10/L11. Does not close their missing platform/provider evidence or an entire limitation ID.",
+        "effort_hours": "6-12",
+        "scratch_mib": 20,
+        "status": "EXECUTED_TOOLING_PASS",
+        "evidence": "../reports/bp04-fs-p03-a.json",
+        "installed_regression": "BLOCKED before Python/product start; no workaround"
+      },
+      {
+        "id": "B",
+        "title": "Qualify ready-made POSIX runtime and integrate C09",
+        "limitations": [
+          "FND-L04",
+          "FND-L10",
+          "FND-L11"
+        ],
+        "dependencies": [
+          "A",
+          "Independent authentication of each new artifact before execution"
+        ],
+        "scope": "Compose a pinned PBS3.14.11 GIL runtime with the existing C09 wheel lifecycle; one owned generation per target, no system fallback, no replacement of the preserved runtime. Start macOSarm64 then Linuxx64-glibc. Adapt existing build/lifecycle/native qualification, not a Python build farm.",
+        "done": "Independently authenticated artifact before execution; actual binary SQLite>=3.51.3 with exact source/options/loader/VFS and patch/license records; installed wheel and all applicable BP01-BP04 product cases PASS with zero required skips in that profile. Execute only permitted native cases and retain their exact statuses. A required native BLOCKED case keeps native/profile acceptance and dependent claims HOLD; never relabel the denied kill N/A. A checksum or architecture choice does not authenticate a publisher. Failed authentication stops new binary execution, not independent code work on the preserved bounded fixture.",
+        "tests": "Fresh runtime means full installed BP01-BP04, wheel RECORD/payload/install/uninstall, import/site/cache redirection negatives, real provider/VFS and isolation, concurrent CAS/read/write and descriptor-lifetime tests, metadata backup/restore and permitted crash cases; independent review. Previous kill denial unchanged.",
+        "closure": "Can close L10 for qualified POSIX profiles and L11 code/per-build subset, plus L04 selected-profile subset. Whole IDs stay open while other original scopes remain unresolved.",
+        "effort_hours": "16-32 per target, excluding external trust blockers",
+        "scratch_mib": 1024
+      },
+      {
+        "id": "C",
+        "title": "Execute hosted macOS cache attack",
+        "limitations": [
+          "FND-L02"
+        ],
+        "dependencies": [
+          "A",
+          "B macOS runtime/bootstrap admission for the actual cache-test execution, not full state/crash qualification",
+          "Separate publication/hosted execution approval"
+        ],
+        "scope": "Use an admitted relocatable disposable PBS runtime in the existing BP01 fixture on the actual hosted runner; preserve the real valid-pyc canary and redirect negatives. Do not fabricate cache coverage through a mock.",
+        "done": "Required existing case executes PASS on exact current hosted artifact; canary never executes. No required relocation skip. Any original broader per-case gaps remain recorded.",
+        "tests": "Clean baseline, valid-header malicious cache denied, restored baseline passes, redirect denied; install/uninstall and affected bootstrap regression on runner, independent review.",
+        "closure": "Closes L02 only after hosted execution evidence, not merely a workflow edit or local PASS.",
+        "effort_hours": "4-8 after admitted runtime is available",
+        "scratch_mib": 1024
+      },
+      {
+        "id": "D",
+        "title": "Resolve Windows DENIED incident",
+        "limitations": [
+          "FND-L03"
+        ],
+        "dependencies": [
+          "F0 independently admitted Windows bootstrap runtime (not full F1 state/platform qualification)"
+        ],
+        "scope": "Add bounded stage/reason diagnostics without secrets to existing bootstrap/lifecycle; reproduce using pinned Windows environment and apply causal fix. Do not conflate backend UNAVAILABLE with transient DENIED.",
+        "done": "Causal reproduction and fix with negative regression, or explicit owner-reviewed reliability residual treatment permitted by the original criterion; cause UNKNOWN is never called repaired.",
+        "tests": "Pinned repeated cold/warm install/start/uninstall with exact artifact and error-stage records, diagnostic privacy/denial negatives and independent review.",
+        "closure": "L03, only when its original causal or reviewed residual-treatment criterion is satisfied.",
+        "effort_hours": "8-16 diagnostic timebox; fix estimate after reproduction",
+        "scratch_mib": 128
+      },
+      {
+        "id": "E",
+        "title": "Implement Windows retained-handle backend",
+        "limitations": [
+          "FND-L06"
+        ],
+        "dependencies": [
+          "F0 independently admitted Windows bootstrap runtime (not full F1 state/platform qualification)"
+        ],
+        "scope": "Adapt C02/C03 with retained Win32 directory/file handles, volume/root/file identity and reparse/race checks, reads through handles and deterministic cleanup; separately qualify C06 canonical-path namespace. No pathname fallback.",
+        "done": "Actual Windows positive source/discovery/state flows and hostile NTFS negatives pass; native SQLite admission alone is insufficient.",
+        "tests": "Junction/symlink/reparse/ancestor swap, hardlink, case/volume mismatch, root/project isolation, cancellation/handle cleanup, source/bundle/state and BP01-BP04 installed regression; independent security review.",
+        "closure": "L06 only with both handle implementation and actual Windows qualification.",
+        "effort_hours": "32-64",
+        "scratch_mib": 512
+      },
+      {
+        "id": "F",
+        "title": "Complete claimed runtime/platform profiles",
+        "limitations": [
+          "FND-L01",
+          "FND-L03",
+          "FND-L04",
+          "FND-L06",
+          "FND-L09",
+          "FND-L10",
+          "FND-L11"
+        ],
+        "dependencies": [
+          "A",
+          "B for ready-runtime pattern",
+          "D and E for full Windows; C for hosted macOS",
+          "Separate hosted publication/execution approval"
+        ],
+        "scope": "F0: independent Windows runtime/bootstrap/native identity admission without positive filesystem/state claim. F1: full profile integration after D/E. Extend qualified ready-runtime pattern to Windows and evaluate exact missing3.12/3.13 cells independently. Pin real OS/architecture/filesystem and provider. Do not silently drop promised cells or substitute an older interpreter.",
+        "done": "Each claimed cell has exact admitted artifacts and complete applicable suites; missing cells remain explicitly unsupported/open until implemented or owner accepts a narrower support claim. Such narrowing is disposition, not a fictional qualification PASS.",
+        "tests": "Full installed suites only for each new runtime/build/OS, native import/loader/isolation/VFS, concurrency/integrity/metadata recovery, repository CI and independent review. Forced termination remains BLOCKED until genuinely changed authorized conditions; physical power loss remains NOT_RUN unless actually claimed/tested.",
+        "closure": "Whole L01/L03/L04/L06/L10/L11 only if all their original scopes pass; L09 native subset only. No global closure inferred from a POSIX cell.",
+        "effort_hours": "12-24 per target plus unresolved external evidence",
+        "scratch_mib": 1024
+      },
+      {
+        "id": "G",
+        "title": "Assemble minimal product bundle",
+        "limitations": [
+          "FND-L05"
+        ],
+        "dependencies": [
+          "B selected qualified input; existing FS-P02 inventory"
+        ],
+        "scope": "Adapt C09 to assemble only selected product/runtime members in a new owned generation; omit test data, development tools and pip where lifecycle does not need it. Keep exact licenses for all retained and statically linked components. Extend existing SBOM/notices to the shipped set, not all411process images.",
+        "done": "Functional minimal bundle installs/starts/uninstalls without pip/compiler; selected payload and linked code rights/notices/source duties resolved. No unlicensed retained payload. Original full-runtime ledger remains historical, not deleted.",
+        "tests": "Actual selected bundle full installed regression because payload changed; completeness/loader/import negatives, excluded payload absent, license/notice membership checks, reproducible assembly digests and independent review.",
+        "closure": "L05 for the exact shipped set; unresolved retained full-runtime rights remain explicitly open outside that set. No blanket entire-ID clearance.",
+        "effort_hours": "16-32 plus unresolved rights evidence",
+        "scratch_mib": 512
+      },
+      {
+        "id": "H",
+        "title": "Add ordinary packed Git acquisition",
+        "limitations": [
+          "FND-L07"
+        ],
+        "dependencies": [
+          "Existing C03 source/rights contracts; independent native Git admission if selected",
+          "E only for Windows"
+        ],
+        "scope": "Prefer existing Git raw cat-file plumbing over implementing pack/delta parsing, only after executable/native admission. Closed environment/config and no hooks, filters, textconv, lazy fetch or implicit alternates; enforce commit/tree/path/blob relation and bounded IO. Worktree/alternate/remote support is separately gated.",
+        "done": "Real packed SHA1/SHA256 acquisition works with verified relation, cancellation and resource limits; unimplemented backends remain denied.",
+        "tests": "Packed positive and malformed/delta/oversize/changed-ref/forged-path/config/alternate/hook/filter/network negatives; affected BP02-BP04 regression and independent review.",
+        "closure": "L07 packed subset; full ID only after all original claimed backends qualify or explicit support disposition, never by renaming scope.",
+        "effort_hours": "24-48 packed subset",
+        "scratch_mib": 128
+      },
+      {
+        "id": "I",
+        "title": "Implement full recovery when retained objects are introduced",
+        "limitations": [
+          "FND-L09"
+        ],
+        "dependencies": [
+          "B/F exact state/VFS profile; separate retained-object recovery contract"
+        ],
+        "scope": "Extend C06 metadata recovery with bounded retained-object inventory, digests, staged owned copies, atomic publication and fresh authority epoch. Hot-journal repair and physical power-loss guarantees are separate work; do not unlock current refusals before implementation/tests.",
+        "done": "No missing/extra/corrupt object can yield successful full restore; current rights reevaluated and external effects/grants never replayed. Full L09 requires all original native/crash/recovery criteria, including currently blocked probes.",
+        "tests": "Empty/nonempty object backups; missing/corrupt/extra objects, interrupted copy/publication, revocation, fresh epoch, hot-journal repair only in explicitly admitted fixture, affected full regression and independent review. No retry of denied kill.",
+        "closure": "L09 implemented object subset; native/crash/physical limits explicitly remain until actual evidence exists.",
+        "effort_hours": "32-64 object subset; hot-journal/power-loss separately estimated after contract",
+        "scratch_mib": 256
+      },
+      {
+        "id": "J",
+        "title": "Implement reader delivery in its authorized package",
+        "limitations": [
+          "FND-L08"
+        ],
+        "dependencies": [
+          "Separate BP05 authorization; accepted BP03 contracts",
+          "H only for packed Git; E only for Windows file reads"
+        ],
+        "scope": "Use C03/C04/C05/C08 to implement ordered original-page delivery, real effective-profile attestation per native client and explicit unknown completeness. This is BP05 or later work, not an extra pre-BP05 blocker.",
+        "done": "Actual supported transport/client supplies original pages with ordering/completeness evidence; missing native profile fails closed. Declared metadata never grants execution.",
+        "tests": "Missing/reordered/truncated/changed pages and codepoint boundaries, hash-only-not-delivery, effective managed/session override negatives and actual client fixture; independent review.",
+        "closure": "L08 per genuinely implemented/qualified adapter; remaining native clients/activation stay open.",
+        "effort_hours": "24-48 per first transport, native integration separately bounded",
+        "scratch_mib": 128
+      }
+    ],
+    "gates": {
+      "FND-L01": {
+        "title": "Unavailable Python cells",
+        "bp04_correctness": "No: accepted local3.14 unaffected",
+        "local_development": "No: existing fixture usable",
+        "platform": "Four macOS/Windows3.12/3.13 cells",
+        "public_distribution": "Before advertising those cells",
+        "future_packages": "No dependency for a3.14-only reader",
+        "pre_bp05": "Not a prerequisite for bounded local BP05",
+        "repair_ids": "B,F"
+      },
+      "FND-L02": {
+        "title": "Hosted macOS cache fixture",
+        "bp04_correctness": "No open local failure; hosted mandatory case missing",
+        "local_development": "No: local cache case passed",
+        "platform": "Hosted macOS security",
+        "public_distribution": "Before macOS hosted-qualified claim",
+        "future_packages": "Only consumers relying on that platform claim",
+        "pre_bp05": "Local PASS retained; hosted claim waits for C",
+        "repair_ids": "A,C"
+      },
+      "FND-L03": {
+        "title": "Windows DENIED reliability incident",
+        "bp04_correctness": "Windows reliability unproven; no established cause",
+        "local_development": "No effect on accepted POSIX fixture",
+        "platform": "Windows",
+        "public_distribution": "Before reliable Windows claim",
+        "future_packages": "Windows consumers only",
+        "pre_bp05": "Not a POSIX prerequisite",
+        "repair_ids": "D,F"
+      },
+      "FND-L04": {
+        "title": "Native provenance and host boundary",
+        "bp04_correctness": "Required for each newly admitted native state profile",
+        "local_development": "Existing bounded synthetic fixture usable; new native execution still gated",
+        "platform": "Each exact runtime/loader/OS",
+        "public_distribution": "Authenticity and isolation required for shipped profile",
+        "future_packages": "Every actual native/client action retains admission",
+        "pre_bp05": "No waiver: bounded fixture authoring only; unadmitted native operations denied",
+        "repair_ids": "B,F"
+      },
+      "FND-L05": {
+        "title": "Rights and notices",
+        "bp04_correctness": "No identified original-wheel correctness failure",
+        "local_development": "Original authoring independent; unknown third-party reuse denied",
+        "platform": "Payload-specific, not all OS process images",
+        "public_distribution": "Hard gate for every actually shipped third-party member",
+        "future_packages": "New dependencies require their own rights intake",
+        "pre_bp05": "No blanket prerequisite for original-code local BP05",
+        "repair_ids": "G"
+      },
+      "FND-L06": {
+        "title": "Windows safe handles",
+        "bp04_correctness": "Hard blocker of positive Windows filesystem/state",
+        "local_development": "No POSIX block",
+        "platform": "Windows/NTFS",
+        "public_distribution": "Before Windows filesystem product claim",
+        "future_packages": "Windows file-backed reader needs this backend",
+        "pre_bp05": "Hard prerequisite only for Windows file-backed BP05",
+        "repair_ids": "E,F"
+      },
+      "FND-L07": {
+        "title": "Bounded loose Git only",
+        "bp04_correctness": "No: FILE/bounded loose objects work",
+        "local_development": "No for FILE/loose scope",
+        "platform": "All platforms claiming extended Git support",
+        "public_distribution": "Before general Git support claim",
+        "future_packages": "Packed/worktree/alternate/remote reader scope",
+        "pre_bp05": "Packed Git optional for bounded FILE-first BP05; never claim it works",
+        "repair_ids": "H"
+      },
+      "FND-L08": {
+        "title": "Native instruction delivery",
+        "bp04_correctness": "No: declared inert BP03 metadata works",
+        "local_development": "No for inert declared-scope work",
+        "platform": "Each actual client and effective profile",
+        "public_distribution": "Before corresponding native-adapter claim",
+        "future_packages": "Reader/native delivery belongs to BP05 or later",
+        "pre_bp05": "A BP05 deliverable, not a circular prerequisite to start it",
+        "repair_ids": "J"
+      },
+      "FND-L09": {
+        "title": "Recovery beyond metadata",
+        "bp04_correctness": "Metadata local PASS; native profile and unsupported recovery remain gated",
+        "local_development": "No for accepted metadata-only synthetic fixture",
+        "platform": "Actual VFS/local filesystem only",
+        "public_distribution": "Before advertised object/hot-journal/crash guarantees",
+        "future_packages": "Full retained-object backup before first retained-object feature",
+        "pre_bp05": "Metadata-only BP05 can proceed conditionally; retained objects and repair stay denied",
+        "repair_ids": "B,F,I"
+      },
+      "FND-L10": {
+        "title": "Below-floor hosted SQLite",
+        "bp04_correctness": "Hard blocker on those builds; accepted local3.54 unaffected",
+        "local_development": "No on existing fixture; blocked on below-floor providers",
+        "platform": "Historical hosted Linux/macOS/Windows cells",
+        "public_distribution": "Each shipped provider must meet unchanged floor and exact profile",
+        "future_packages": "Persistence on each new profile requires qualification",
+        "pre_bp05": "Existing local fixture distinct; all new profiles require B/F",
+        "repair_ids": "A,B,F"
+      },
+      "FND-L11": {
+        "title": "Integrity/per-build evidence",
+        "bp04_correctness": "Prior descriptor/snapshot bug fixed; no known open local code failure",
+        "local_development": "Existing accepted regression remains usable",
+        "platform": "Per-build native/hosted/recovery evidence incomplete",
+        "public_distribution": "Before integrity/recovery claim for each new build",
+        "future_packages": "Dependent persistent flows inherit exact profile",
+        "pre_bp05": "No unresolved local integrity defect; new artifact requires affected regressions/review",
+        "repair_ids": "A,B,F"
+      }
+    },
+    "required_test_policy": "Required missing/skipped/unexecuted cases never PASS. Only explicitly enumerated genuine per-platform N/A is admissible. Historical results cannot qualify a changed runtime/payload.",
+    "crypto_policy": "Prior Sigstore bootstrap stays BLOCKED; no retry without new independent admitted trust evidence. PBS recommendation and release hashes do not authenticate artifacts.",
+    "bp05_entry": "Owner granted conditional bounded local BP04 acceptance and restricted BP05 authoring. No FILE/native/state/CLI integration is qualified by memory-only source tests; original operation-specific gates remain.",
+    "review": "INDEPENDENT_REVIEW_REQUESTED; receipt in ignored FS-P03 working evidence; final scope/checks reported separately",
+    "runtime_candidates": {
+      "observed_date": "2026-12-14",
+      "release": "https://github.com/astral-sh/python-build-standalone/releases/tag/20261211",
+      "recipe_commit": "8e4de408f39222dad5101bdc04cf8bab9e8e49b5",
+      "assets": [
+        {
+          "name": "cpython-3.14.11+20261211-aarch64-apple-darwin-install_only_stripped.tar.gz",
+          "compressed_bytes": 24114347,
+          "sha256": "sha256:fc033ff8bcac2d58601590d86883d681631f3482132c143672e7fc3179954c47",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-aarch64-apple-darwin-install_only_stripped.tar.gz"
+        },
+        {
+          "name": "cpython-3.14.11+20261211-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+          "compressed_bytes": 23769276,
+          "sha256": "sha256:5247f95c0eb3fa100b7b74257a224e4a82678c3454f006128c52ddff3ac22b50",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
+        },
+        {
+          "name": "cpython-3.14.11+20261211-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+          "compressed_bytes": 32761523,
+          "sha256": "sha256:aaa35bdf0d0e1319bebdeb87b480c990ad47aecf3d76ac20bcfcb4f482907aaa",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.14.11%2B20261211-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+        }
+      ],
+      "sqlite_recipe": {
+        "_comment": "Remember to update pythonbuild/disttests/ when version changed.",
+        "url": "https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz",
+        "size": 3418982,
+        "sha256": "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8",
+        "version": "3550000",
+        "actual_version": "3.55.0.0",
+        "library_names": [
+          "sqlite3"
+        ],
+        "licenses": [],
+        "license_file": "LICENSE.sqlite.txt",
+        "license_public_domain": true
+      },
+      "admission": "METADATA_ONLY_NOT_DOWNLOADED_NOT_AUTHENTICATED"
+    },
+    "windows_dependency_split": "F0 admits runtime/bootstrap/native inputs only, without positive Windows filesystem/state claim. D/E depend on F0. F1 full Windows profile depends on D/E; F0 does not. Missing authentication/isolation still blocks F0.",
+    "dependency_scope": "B runtime/bootstrap admission is required for C actual cache execution; G may implement assembly/rights independently on admitted selected inputs. Missing state-native evidence does not block unrelated code/ledger work on the preserved bounded fixture, but still blocks full native acceptance and dependent distribution claims. No unadmitted binary executes.",
+    "next_execution_order": "bp04-runtime-package-b.md"
+  },
+  "current_owner_decisions": {
+    "FS_P03_A": "TOOLING_SCOPE_ACCEPTED_PACKAGE_PARTIAL",
+    "FS_P03_B": "AUTHORIZED_MACOS_ARM64_1024MIB; B0_AND_ISOLATION_BLOCKED",
+    "BP04_LOCAL": "CONDITIONALLY_ACCEPTED_BOUNDED_DEPENDENCY",
+    "BP05": "RESTRICTED_AUTHORING_AUTHORIZED_STARTED; no native effects without admission"
+  }
+}

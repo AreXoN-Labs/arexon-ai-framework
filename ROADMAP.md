@@ -1,7 +1,100 @@
 # AreXoN AI Framework — Development Roadmap
 
-Status: BP01 accepted; BP02 accepted; BP03 hierarchy/metadata candidate; overall PARTIAL. No stable framework release,
+Current [DAILY-01](docs/reports/daily-01.md): accepted SM-01 reference preserved;
+repository daily launcher and actual existing-client handoff work, with two real
+project tasks and observed session tokens/model/effort. Whole product qualification
+remains PARTIAL. The87-ID register now has15partially implemented capabilities and
+72not started; none fully verified. All11whole limitations retained. The27comparison
+is independent work; local telemetry supplies an observation route without a new
+server or support response. No publication, PR11 merge or BP06.
+
+
+Current [SM-01 execution](docs/reports/sm-01-local-mvp.md): owner-accepted trusted
+local macOS profile implemented; current candidate actually built/installed,
+BP01–BP04 plus installed BP05 integration pass, and one bounded repository pilot
+has independent output review PASS. Formal BP05/selector quality remains PARTIAL;
+all87capabilities and11open limitations retained. The27matched trials remain
+NOT_RUN at the exposed-client arm-control/settings gap, not an isolation/token or
+other-platform prerequisite. No publication, PR11 merge or BP06. Historical
+source-only/proposed admissions below are superseded in this bounded scope.
+
+
+Status: BP01 accepted; BP02 accepted; BP03 accepted; bounded local BP04 conditionally accepted for restricted BP05 authoring, full qualification PARTIAL/HOLD. FS-P03-A tooling scope accepted/packagePARTIAL; B authorized but verifier/isolation BLOCKED. BP05 supplied-data implementation active for UCF-001/012/052; FILE/state/CLI/native/install qualification pending. No stable framework release,
 qualified AI-client integration or benchmark superiority is claimed.
+
+The owner closed isolation diagnostics BLOCKED and resumed independent BP05 work.
+The latest owner direction requests [SM-01](docs/planning/local-macos-mvp-simplification.md):
+proportional trusted local macOS development/MVP requirements using current platform
+controls, with no second machine/VM or support-response dependency. The explicit
+S1–S8changes are PROPOSED, not applied; owner acceptance precedes amendments or
+new execution. Existing197tests, selector, runtime,87capabilities and11limits remain.
+
+[Authoring11](docs/reports/bp05-authoring-11.md) freezes the accepted hybrid MVP
+candidate and prioritizes actual product readiness. An explicit BP05 C09 payload
+profile retains the BP04 default; a prepared adapter binds hybrid selection to C08
+task/context/page views; supplied counter reconciliation preserves native-token
+UNAVAILABLE. The [controlled real-project pilot](docs/development/macos-pilot.md)
+specifies four execution prerequisites, responsibilities and closing evidence.
+No native pilot or27client trials ran; no selector optimization or BP06.
+
+[Authoring10](docs/reports/bp05-authoring-10.md) separates required role instructions
+from engagement candidates and adds scoped optional Skill decisions without dropping
+mandatory or declared dependencies.180source tests PASS normal/optimized. The new
+sealed36task/40stage actual host-model cohort retains all required Skill/Agent/Source
+groups (47/47,6/6,93/93), but37/40exact stages (92.5%) FAIL the95%target. Independent
+review flags plausible procedural guidance outside the frozen allowed sets; no
+post-outcome regrading or quality PASS. Actual27client trials remain BLOCKED/NOT_RUN:
+native isolation, effective comparable arms, reviewed BP05shipping integration and
+real usage counters are prerequisites. No native advantage or token-saving claim.
+Known09 feedback separately reaches40/40exact with all50/7/97required groups;
+this is not new unseen evidence. A matched36pair NEED_BASED compatibility screen
+finds median latency+0.91%/traced peak+0.032%, within an exploratory10%margin;
+the different SCOPE workload and actual client performance remain unqualified.
+
+[Authoring09](docs/reports/bp05-authoring-09.md) adds need-based optional actor
+assessments, preserved actor Skill closure, separate validated decision reuse and
+explicit partial metadata discovery.168source tests PASS normal/optimized. New
+independent36task/40stage cohort reaches95%exact and100%Skill recall with0extra
+Agents, but misses1requiredreviewer/body. Overall owner quality remains FAIL/package
+PARTIAL. A separate acceptance-only process gate corrects the under-scoped frozen
+aggregate's PASS without altering original evidence or choices. Known08four failures
+now pass as known feedback, not unseen qualification. The [matched real-client
+comparison](docs/development/client-comparison.md) is prepared/NOT_RUN; all87IDs and
+11limits remain, native/client admission and actual tokens unqualified.
+
+[Authoring08](docs/reports/bp05-authoring-08.md) prototypes cooperative hybrid
+selection using the existing task model and deterministic requirement/dependency
+guards. Source150normal/optimized tests and independent18new-boundary tests PASS;
+new independent actual-session36/40evaluation retains100%requiredSkill recall
+but reaches90%exact stages, below95%. Rules score11/40; AI and hybrid36/40 with
+three excess agent bodies. Hybrid adds0dependencies on this cohort; no superiority
+over raw AI is claimed. Overall package PARTIAL; native qualification unchanged.
+[The hybrid guide](docs/development/bp05-hybrid-selection.md) compares alternatives,
+progressive disclosure and full selection-cost limits. No model SDK/API dependency,
+native launch, installed-client qualification or BP06 is introduced.
+[Authoring07](docs/reports/bp05-authoring-07.md) implements clause-local intent and
+domain obligations, explicit required guidance, agent coverage and selector-bound
+cache invalidation. The known regression is24/24 exact under the common stricter
+oracle; the fresh independent36-task cohort remains FAIL at16/40 exact stages with
+12 missing required skill groups. Its93.59% median client-packet reduction does
+not qualify semantic completeness. All87 capabilities and11 foundation limits
+remain; no native integration, full BP05 acceptance or BP06 is claimed.
+[Authoring06](docs/reports/bp05-authoring-06.md) adds staged lexical recommendations,
+explicit multiple inert agents, per-stage traces and measured selection quality on
+pinned public ECC/Superpowers text. Remaining wrong selections/omissions keep quality
+PARTIAL. This does not start BP06 or qualify an installed/native product.
+[Authoring05](docs/reports/bp05-authoring-05.md) extends source selection, safe
+alias coalescing, cache refresh/invalidation, monitoring and metadata pagination.
+Skills validation and inert agent planning work without instruction bytes. Synthetic
+10–500-skill comparisons retain all required instructions/dependencies;93 source
+checks pass normal/-O. [The MVP guide](docs/development/bp05-mvp.md) keeps this
+implementation separate from native qualification. No BP06 or publication.
+
+[BP05 authoring02](docs/reports/bp05-authoring-02.md) supplies prepared pages,
+incremental transcripts, initial Instruction record-edge checks, task preparation
+and metadata validation.35 pure-data methods PASS normal/-O; formal whole-package
+acceptance0/6 original composite criteria. These results do not close platform,
+distribution or native gates, and no new wheel/installed module is qualified.
 
 ## Vision
 
@@ -22,7 +115,7 @@ areas remain below as an unimplemented backlog, rather than approved modules.
 | 03 | Unified Functional Capability Matrix | Accepted / merged PR #5 — qualification remains PARTIAL | Full source accounting; KEEP/IMPROVE/REPLACE/REMOVE/ADD/INTEGRATE/DEFER/RESEARCH decisions, requirements and future benchmark protocol |
 | 04 | System Architecture Design | Accepted / merged PR #6 — qualification remains PARTIAL | Nine logical owners, 22 conceptual ports, 18 ADRs and complete accepted requirement allocations; no runtime qualification |
 | 05 | Technical Specification | Accepted / merged PR #7 — qualification remains PARTIAL | 24 record contracts, 22 typed ports, nine-table state proposal, eight bounded implementation packages and exact 9 Foundation / 8 MVP criteria |
-| 06 | Implementation Foundation | BP01/BP02 accepted / merged PR #8/#9; BP03 candidate; BP04–BP08 NOT_RUN | Actual owned wheel install, runtime CLI, security/lifecycle tests and explicit per-platform evidence |
+| 06 | Implementation Foundation | BP01–BP03 accepted / merged PR #8/#9/#10; BP04 local results accepted, global HOLD; FS-P01 PARTIAL; BP05 bounded source authoring active; BP06–BP08 NOT_RUN | Actual owned wheel install, runtime CLI, security/lifecycle tests and explicit per-platform evidence |
 
 See the [Stage 00 report](docs/reports/stage-00.md),
 [checkpoint](docs/reports/stage-00-checkpoint.md) and
@@ -94,7 +187,7 @@ Track accepted work in GitHub; proposals do not constitute release commitments.
 
 ## Stage 05 implementation readiness proposal
 
-The [specification](docs/specification/stage-05/README.md) retains C01–C09 and all prior allocations. BP01 first delivers a trusted installable CLI with runtime-only diagnostics; BP02–BP04 Foundation, BP05–BP07 MVP and BP08 integrated release qualification follow. No third-party Python runtime dependency is selected. Exact runtime/build/backend/platform intake gates apply before execution/release; future native integration gates do not block independently authored source. This historical specification is now accepted for implementation. BP01 product tests exist; benchmarks and later-package behavior remain NOT_RUN. BP01 owner acceptance authorizes BP02; BP03 is owner-authorized; STOP before BP04 owner acceptance.
+The [specification](docs/specification/stage-05/README.md) retains C01–C09 and all prior allocations. BP01 first delivers a trusted installable CLI with runtime-only diagnostics; BP02–BP04 Foundation, BP05–BP07 MVP and BP08 integrated release qualification follow. No third-party Python runtime dependency is selected. Exact runtime/build/backend/platform intake gates apply before execution/release; future native integration gates do not block independently authored source. This historical specification is now accepted for implementation. BP01 product tests exist; benchmarks and later-package behavior remain NOT_RUN. BP01 owner acceptance authorizes BP02; BP03 is owner-authorized; STOP before BP05 owner acceptance.
 
 ## BP01 actual foundation
 
@@ -114,7 +207,7 @@ BP03 discovery or new runtime dependency. [Report](docs/reports/bp02.md),
 [API scope](docs/development/bp02.md), [persistent limits](docs/reports/foundation-limitations.json)
 and [durable pre-release procedure](docs/development/release-artifacts.md).
 UCF-006/019/053 remain candidates requiring original criteria and BP08; Windows
-source backend and inherited BP01 limits prevent overall PASS. BP03 is owner-authorized; BP04 requires separate acceptance.
+source backend and inherited BP01 limits prevent overall PASS. BP03 is owner-authorized; BP04 is owner-authorized and remains a separate acceptance gate.
 
 
 ## BP03 and Stable gates
@@ -123,7 +216,7 @@ source backend and inherited BP01 limits prevent overall PASS. BP03 is owner-aut
 bundle metadata/dependency/resource-owner pins and stdin skills/agents list/show.
 No native delivery, installation/activation or database. [BP02 closure](docs/reports/bp02-acceptance.md)
 retains all limits. [Persistent release gates](docs/reports/foundation-limitations.json)
-identify package/platform/security impact and removal tests. BP04 remains NOT_RUN.
+identify package/platform/security impact and removal tests. BP04 is implemented within its bounded candidate scope; BP05 bounded supplied-data authoring is active; installed/native qualification remains NOT_RUN.
 
 Before Stable1.0, every valuable ECC behavior requires actual equivalent, verified
 integration, justified tested replacement or explicit accepted exclusion. Preserve
@@ -134,3 +227,78 @@ AreXoN benchmark must pass preregistered quality/completeness/security and telem
 admission with full overhead and uncertainty. [Protocol002 and public fixtures](docs/research/unified-capabilities/benchmark-protocol.json)
 are prepared; all actual benchmark runs remain NOT_RUN. No implementation delay or
 new general research phase is introduced by this future acceptance requirement.
+
+## BP04 acceptance gate
+
+[BP04](docs/reports/bp04.md) delivers private project metadata state, immutable
+CAS/edges, scoped operation/audit journals, unverified rights intake and bounded
+metadata-only backup/isolated restore. [Exact acceptance](docs/reports/bp04-acceptance-matrix.csv)
+tracks UCF-059/067/069 and T06-INTEGRATION-01/T06-RECOVERY-01 without closing full
+native/BP08 capabilities. Project CLI uses an explicit reviewed operator boundary.
+All prior limitations remain; retained objects/hot-journal repair are blocked,
+not omitted. [BP03 closure](docs/reports/bp03-acceptance.md) records normal merge,
+postmerge CI and16verified permanent Pre-release assets.
+
+The1644-row ECC progress ledger distinguishes planned scope, partial implementation,
+package-test evidence, unqualified parity and unaccepted exclusions. Zero runtime
+parity is qualified. Stable1.0 remains blocked by actual equivalents/integrations/
+replacements or owner-accepted exclusions plus the preregistered three-arm benchmark.
+The12public scenarios/protocol are preserved; the full benchmark is NOT_RUN.
+The owner conditionally accepted local BP04 for bounded BP05 source authoring; full native/platform qualification remains withheld.
+
+Hosted BP04 state qualification is BLOCKED by FND-L10: stock Linux SQLite3.46.1
+and macOS/Windows3.50.4 are below the accepted3.51.3 floor. Initially41required BP04 tests
+per cell are skipped, never passed. Local admitted macOS3.54.0 is a separate
+positive fixture; see [platform evidence](docs/reports/bp04-platforms.json).
+Do not delay independent local-core work or weaken native release admission.
+
+Product progress: [87-capability register](docs/reports/capability-progress.md), with separate implementation and functional qualification status. BP04 SQLite compatibility and integrity review remain open; no qualification promotion.
+
+The descriptor-lifetime correction now has46applicable local BP04 regression cases; hosted positive product qualification remains BLOCKED. [SQ-COMPAT-01](docs/development/sqlite-compatibility.md) proposes exact-build compatibility qualification, subject to owner approval; the production floor is unchanged.
+
+At the initial BP04 resume, local8ba2b0f inventoried52tests (51required POSIX cases and1Windows-only denial), including five later journal/snapshot regressions. Historical46-case CI and review did not qualify those changes. The [stabilization plan](docs/planning/foundation-stabilization.md) schedules STAB-01 first and preserves all11durable limitations. Installed tests were NOT_RUN because the earlier admitted runtime/artifacts were absent and the available interpreter was below policy. The later owner-approved recovery and current results follow; BP04 acceptance remains HOLD.
+
+ETAP01 [runtime recovery plan](docs/development/bp04-runtime-recovery.md) was owner-approved and executed. [Current ETAP02](docs/reports/bp04-runtime-qualification.md) has rebuilt3.14.11, full local regression (BP0451PASS+1Windows N/A) and native13PASS+1PARTIAL without retrying forced termination. [All11limitations](docs/reports/foundation-limitations-matrix.md) remain open; historical/native/Windows/rights evidence is not promoted. No BP05, merge or publication.
+
+SQ-COMPAT-01 research/mechanisms/tests are owner-authorized. [Exact-build research](docs/research/sqlite-qualification/README.md) remains NOT_ADMITTED and production minimum3.51.3 is unchanged. BP05 and merge remain stopped; native SQLite and safe Windows filesystem qualification are separate gates. The87-ID register now carries implementation, functional, platform and ECC axes.
+
+INTENSIVE-01 starts 13 bounded subsets from the remaining72 capabilities and ships
+an exact local candidate with automatic current-model project guidance selection.
+See [actual evidence](docs/reports/intensive-01.md) and
+[dependency-ordered packages](docs/planning/functional-packages.csv).
+All87 original IDs and11 foundation limitations remain; generic routing, durable
+replay, full platform support and the matched27 comparison are not qualified.
+
+## Current trusted-local INTENSIVE development
+
+The owner-approved SM-01 local macOS scope supersedes historical authoring stops
+above, while native/platform/distribution qualification remains separate. Completed
+INTENSIVE-01–03 subsets are synchronized on the topic branch. The [combined local
+core](docs/reports/intensive-core.md) qualifies applicable implemented portions of
+04–09 with a physically bundled original32-skill library; package labels do not
+close all assigned capabilities. All87 IDs and11 limitation records remain.
+
+[Combined execution blocks](docs/development/intensive-blocks.md) preserve the
+11-package queue. The next parallel library work targets at least300 distinct
+valuable original skills, specialized agent/procedure/command guidance, explicit
+activation/acceptance metadata and native ECC functional coverage. External skill
+import is optional. No ECC installation or external ECC instruction read is a
+normal-runtime requirement. Catalog presence is not measured skill effectiveness.
+The frozen selector is preserved; the matched27 comparison remains independent.
+No BP06 acceptance, merge to main or official Release is implied.
+
+
+### Native ecosystem and task rules
+
+The trusted local `intelligent-rules` candidate physically delivers360 skills,
+90 role guides,120 task commands,150 rules and40 each of procedures, templates
+and workflows. Actual C09/FILE/SQLite/context/lifecycle checks and preserved prior
+candidates are recorded in [the package report](docs/reports/intelligent-rules.md).
+Mandatory guidance, explicit host choices and dependencies survive preparation;
+recommended guidance uses the existing task model, with a separate bounded
+read-only candidate preview. No ECC installation or additional model API is needed.
+
+This supersedes earlier authoring-count targets without closing full capability
+criteria. All87 IDs/11 limitations remain, full specialist effectiveness and ECC
+parity are unqualified, and27 matched client trials remain separate. BP06, main
+merge and an official Release are not started by this package.

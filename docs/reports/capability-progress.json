@@ -1,0 +1,3200 @@
+{
+  "format_version": "1.1",
+  "package_checkpoint": "DAILY01_TRUSTED_LOCAL_MVP",
+  "product_denominator": 87,
+  "source_catalog_sha256": "a0acae302e14be6fbc5f18995a7d239b8f0818d843d0ae66958520618292077c",
+  "source_ecc_ledger_sha256": "f03ee5e9cd4b41a6d804f365d8b85255972695b97814f00c46bb173bbc211b2f",
+  "excluded_source_ids": {
+    "UCF-087": "Approved REMOVE; upstream-exclusive commercial branding distribution is outside the planned product."
+  },
+  "rounding": "Two decimal places, half up; sums may differ from 100.00 by rounding.",
+  "scope": "Product capability progress only. Structural validation does not qualify behavior; no weighted completion score.",
+  "summary": {
+    "Overall": {
+      "total": 87,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 27,
+          "percent": "31.03"
+        },
+        "IN_PROGRESS": {
+          "count": 54,
+          "percent": "62.07"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 6,
+          "percent": "6.90"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 27,
+          "percent": "31.03"
+        },
+        "PARTIAL": {
+          "count": 57,
+          "percent": "65.52"
+        },
+        "BLOCKED": {
+          "count": 3,
+          "percent": "3.45"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 78,
+            "percent": "89.66"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "3.45"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 27,
+            "percent": "31.03"
+          },
+          "PARTIAL": {
+            "count": 60,
+            "percent": "68.97"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 78,
+            "percent": "89.66"
+          },
+          "PARTIAL": {
+            "count": 3,
+            "percent": "3.45"
+          },
+          "BLOCKED": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 87,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Foundation": {
+      "total": 9,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IN_PROGRESS": {
+          "count": 3,
+          "percent": "33.33"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 6,
+          "percent": "66.67"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 6,
+          "percent": "66.67"
+        },
+        "BLOCKED": {
+          "count": 3,
+          "percent": "33.33"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 9,
+            "percent": "100.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "BLOCKED": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 9,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "MVP": {
+      "total": 8,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IN_PROGRESS": {
+          "count": 8,
+          "percent": "100.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 8,
+          "percent": "100.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 8,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Alpha": {
+      "total": 32,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 5,
+          "percent": "15.63"
+        },
+        "IN_PROGRESS": {
+          "count": 27,
+          "percent": "84.38"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 5,
+          "percent": "15.63"
+        },
+        "PARTIAL": {
+          "count": 27,
+          "percent": "84.38"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 5,
+            "percent": "15.63"
+          },
+          "PARTIAL": {
+            "count": 27,
+            "percent": "84.38"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 32,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Beta": {
+      "total": 24,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 11,
+          "percent": "45.83"
+        },
+        "IN_PROGRESS": {
+          "count": 13,
+          "percent": "54.17"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 11,
+          "percent": "45.83"
+        },
+        "PARTIAL": {
+          "count": 13,
+          "percent": "54.17"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "45.83"
+          },
+          "PARTIAL": {
+            "count": 13,
+            "percent": "54.17"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 24,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "RC": {
+      "total": 2,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 2,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 2,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 2,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Stable": {
+      "total": 1,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 1,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 1,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 1,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Future": {
+      "total": 11,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 8,
+          "percent": "72.73"
+        },
+        "IN_PROGRESS": {
+          "count": 3,
+          "percent": "27.27"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 8,
+          "percent": "72.73"
+        },
+        "PARTIAL": {
+          "count": 3,
+          "percent": "27.27"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "72.73"
+          },
+          "PARTIAL": {
+            "count": 3,
+            "percent": "27.27"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 11,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "capability_id": "UCF-001",
+      "name": "Portable task command interface",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Repository daily launcher reuses accepted C09/FILE/context APIs; explicit guidance preparation and existing Codex task handoff. Session monitor observes actual local Codex input/output/cache/reasoning totals and settings history; no new model API or permissions. INTENSIVE-01 adds task/project-pinned lightweight project catalog selection, dependency closure and original skill/agent instruction pages through the installed candidate; current host model supplies the choice without a separate API. INTENSIVE native rules: Native data domains/type pages and task command contexts are available through the existing local adapter; the intelligent-rules candidate applies task rules during preparation without a separate model API.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Accepted SM-01 baseline preserved.6 actual installed-baseline daily adapter tests and8 telemetry tests PASS; two native Codex repository tasks completed with real reported counters. No generic direct App Server/standalone CLI launch, billing/children/full-capability or27trial qualification. INTENSIVE-01 final candidate:6 daily and6 catalog/FILE/process tests PASS; actual current Codex model selected2skills and read2original pages before completing a repository documentation task. Generic clients/full criteria remain open. New exact840-resource candidate:510 source methods normal/optimized, BP01-BP04 applicable regression,5 BP05 and5 new installed rule tests PASS with0 required SKIP. Content/source integrity is separate from semantic selection and all-resource practical effectiveness.",
+      "last_package": "INTENSIVE-NATIVE-RULES",
+      "evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json;docs/reports/daily-01.md;docs/reports/daily-01.json;docs/development/daily-codex.md;docs/reports/sm-01-local-mvp.md;docs/reports/sm-01-local-mvp.json;docs/reports/bp05-authoring-11.md;docs/reports/bp05-authoring-11.json;docs/development/macos-pilot.md;docs/reports/bp05-authoring-10.md;docs/reports/bp05-authoring-10.json;docs/reports/bp05-authoring-09.md;docs/reports/bp05-authoring-09.json;docs/development/client-comparison.md;docs/reports/bp05-authoring-08.md;docs/reports/bp05-authoring-08.json;docs/development/bp05-hybrid-selection.md;docs/reports/bp05-authoring-07.md;docs/reports/bp05-authoring-07.json;docs/reports/bp05-authoring-07-errors.json;docs/reports/bp05-authoring-06.md;docs/reports/bp05-authoring-06.json;docs/reports/bp05-authoring-05.md;docs/reports/bp05-authoring-05.json;docs/reports/bp05-authoring-04.md;docs/reports/bp05-authoring-04.json;docs/reports/bp05-authoring-03.md;docs/reports/bp05-authoring-03.json;docs/reports/bp05-authoring-02.md;docs/reports/foundation-limitations.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/0/acceptance_criteria",
+      "limitations": "Bounded local adapters only. Explicit MIT guidance profile; state remains optional metadata. Full original acceptance/BP08, generic client use, child billing coverage and matched27benchmark remain incomplete. No token-saving claim. Native rule conflicts require declared edges; lexical applicability and process RAM cache are bounded; no full UCF or ECC parity closure.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "macOS arm64 retained3.14.11 and existing Codex0.177.4 task API/local session observations only.",
+      "platform_evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/daily-01.md",
+      "ecc_source_records": "14",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-002",
+      "name": "IDE workspace integration",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/1/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-003",
+      "name": "Optional graphical agent control",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/2/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "25",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-004",
+      "name": "Provider-neutral model routing",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Registered provider-neutral callbacks and exact model/capability/session binding; no automatic native transport or mandatory API.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/3/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "26",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-005",
+      "name": "Local inference endpoint integration",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/4/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "2",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-006",
+      "name": "Typed tool contracts",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "PARTIAL",
+      "implementation_scope": "Strict record validation and bounded result envelopes",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "BP02",
+      "evidence_paths": "docs/reports/bp02.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/5/acceptance_criteria",
+      "limitations": "Native tool/provider breadth and integrated acceptance remain unqualified.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "PARTIAL",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "PARTIAL",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "39",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-007",
+      "name": "Reversible artifact change sets",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Anchored owned-file before/after plans, no-replace publication, retained originals, explicit rollback and current-byte reconciliation; per-file atomicity only.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/6/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "27",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-008",
+      "name": "Structural source context maps",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Optional bounded Python AST symbol map with digest/line provenance, no code execution; unsupported languages/binary explicit.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-03: reviewed source and actual C09-installed bounded APIs; relevant local regression passed. Full original acceptance, provider/native scope and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-03",
+      "evidence_paths": "docs/reports/intensive-03.md;docs/reports/intensive-03.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/7/acceptance_criteria",
+      "limitations": "Bounded trusted local macOS profile only; no universal semantic truth, live client compaction, full provider billing, durable replay or platform/distribution qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-03.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
+      "platform_evidence_paths": "docs/reports/intensive-03.md",
+      "ecc_source_records": "6",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-009",
+      "name": "Project knowledge retrieval",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Digest-bound cited line excerpts, lexical retrieval and explicit misses over scoped supplied corpus; no semantic model or fabricated answers.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-03: reviewed source and actual C09-installed bounded APIs; relevant local regression passed. Full original acceptance, provider/native scope and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-03",
+      "evidence_paths": "docs/reports/intensive-03.md;docs/reports/intensive-03.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/8/acceptance_criteria",
+      "limitations": "Bounded trusted local macOS profile only; no universal semantic truth, live client compaction, full provider billing, durable replay or platform/distribution qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-03.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
+      "platform_evidence_paths": "docs/reports/intensive-03.md",
+      "ecc_source_records": "137",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-010",
+      "name": "Instruction discovery",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "PARTIAL",
+      "implementation_scope": "Deterministic discovery in declared synthetic adapter fixtures INTENSIVE-01 adds task/project-pinned lightweight project catalog selection, dependency closure and original skill/agent instruction pages through the installed candidate; current host model supplies the choice without a separate API. INTENSIVE native rules: Task rule routing reads known root manifest markers and explicitly supplied path/dependency facts; no arbitrary code execution or whole-library model-context load.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending. INTENSIVE-01 final candidate:6 daily and6 catalog/FILE/process tests PASS; actual current Codex model selected2skills and read2original pages before completing a repository documentation task. Generic clients/full criteria remain open. New exact840-resource candidate:510 source methods normal/optimized, BP01-BP04 applicable regression,5 BP05 and5 new installed rule tests PASS with0 required SKIP. Content/source integrity is separate from semantic selection and all-resource practical effectiveness.",
+      "last_package": "INTENSIVE-NATIVE-RULES",
+      "evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json;docs/reports/bp03.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/9/acceptance_criteria",
+      "limitations": "No native effective-override completeness attestation. Native rule conflicts require declared edges; lexical applicability and process RAM cache are bounded; no full UCF or ECC parity closure.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md",
+      "platform_linux_status": "PARTIAL",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "BLOCKED",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "9",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-011",
+      "name": "Portable skill bundle manifests",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "PARTIAL",
+      "implementation_scope": "32 original MIT specialist procedures and pinned dependency catalog physically included in the admitted wheel; no ECC installation or external skill reads required. INTENSIVE native rules: The exact C09 candidate physically includes360 original skills,90 inert roles,120 task commands,150 rules and40 each of procedures/templates/workflows in eight lossless data assets; no ECC installation.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete. New exact840-resource candidate:510 source methods normal/optimized, BP01-BP04 applicable regression,5 BP05 and5 new installed rule tests PASS with0 required SKIP. Content/source integrity is separate from semantic selection and all-resource practical effectiveness.",
+      "last_package": "INTENSIVE-NATIVE-RULES",
+      "evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md;docs/reports/intensive-core.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json;docs/reports/bp03.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/10/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete. Native rule conflicts require declared edges; lexical applicability and process RAM cache are bounded; no full UCF or ECC parity closure.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md",
+      "platform_linux_status": "PARTIAL",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "PARTIAL",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md",
+      "ecc_source_records": "748",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-012",
+      "name": "Skill metadata validation",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Trusted local operator composes C09 BP05 payload, C02 exact root/source actions, C03 verified FILE bytes, frozen hybrid/HybridCLIHost views and C06 metadata-only Task persistence; no executable agent/skill activation. INTENSIVE-01 adds task/project-pinned lightweight project catalog selection, dependency closure and original skill/agent instruction pages through the installed candidate; current host model supplies the choice without a separate API. INTENSIVE native rules: All150 rules have explicit bounded level/scope/priority metadata; malformed tags/graphs/missing policy and source drift reject; original rights remain declarations reviewed within the package.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "197 reference methods normal/optimized PASS; actual installed BP01-BP04 and5 BP05 fixture cases PASS in trusted macOS scope. Real repository assisted pilot recorded separately. Formal hybrid quality and original composite acceptance remain PARTIAL; actual tokens unavailable;27 matched trials NOT_RUN. INTENSIVE-01 final candidate:6 daily and6 catalog/FILE/process tests PASS; actual current Codex model selected2skills and read2original pages before completing a repository documentation task. Generic clients/full criteria remain open. New exact840-resource candidate:510 source methods normal/optimized, BP01-BP04 applicable regression,5 BP05 and5 new installed rule tests PASS with0 required SKIP. Content/source integrity is separate from semantic selection and all-resource practical effectiveness.",
+      "last_package": "INTENSIVE-NATIVE-RULES",
+      "evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json;docs/reports/sm-01-local-mvp.md;docs/reports/sm-01-local-mvp.json;docs/reports/bp05-authoring-11.md;docs/reports/bp05-authoring-11.json;docs/development/macos-pilot.md;docs/reports/bp05-authoring-10.md;docs/reports/bp05-authoring-10.json;docs/reports/bp05-authoring-09.md;docs/reports/bp05-authoring-09.json;docs/development/client-comparison.md;docs/reports/bp05-authoring-08.md;docs/reports/bp05-authoring-08.json;docs/development/bp05-hybrid-selection.md;docs/reports/bp05-authoring-07.md;docs/reports/bp05-authoring-07.json;docs/reports/bp05-authoring-07-errors.json;docs/reports/bp05-authoring-06.md;docs/reports/bp05-authoring-06.json;docs/reports/bp05-authoring-05.md;docs/reports/bp05-authoring-05.json;docs/reports/bp05-authoring-04.md;docs/reports/bp05-authoring-04.json;docs/reports/bp05-authoring-03.md;docs/reports/bp05-authoring-03.json;docs/reports/bp05-authoring-02.md;docs/reports/foundation-limitations.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/11/acceptance_criteria",
+      "limitations": "Bounded trusted macOS assisted subset; no generic client-use proof, public redistribution, other-platform support or whole-UCF closure. State outside source root; pilot state is a retained temporary namespace. All11 limitations preserved. Native rule conflicts require declared edges; lexical applicability and process RAM cache are bounded; no full UCF or ECC parity closure.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Actual retained3.14.11 macOS arm64 candidate native FILE/SQLite/operator/lifecycle subset; generic client/platform/full capability acceptance remains incomplete.",
+      "platform_evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/sm-01-local-mvp.md",
+      "ecc_source_records": "48",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-013",
+      "name": "On-demand bundle installation",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Explicit requested-only built-in bundle materialization through owned changes; required closure retained, catalog published last and user edits preserved. Current intake is original MIT only. INTENSIVE native rules: Selected resource import preflights existing byte/change limits, preserves user edits and required closures; bodies precede catalog publication. Custom rule definitions remain explicit inert project guidance.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete. New exact840-resource candidate:510 source methods normal/optimized, BP01-BP04 applicable regression,5 BP05 and5 new installed rule tests PASS with0 required SKIP. Content/source integrity is separate from semantic selection and all-resource practical effectiveness.",
+      "last_package": "INTENSIVE-NATIVE-RULES",
+      "evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/12/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete. Native rule conflicts require declared edges; lexical applicability and process RAM cache are bounded; no full UCF or ECC parity closure.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md",
+      "ecc_source_records": "231",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-014",
+      "name": "Reusable task workflow recipes",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Original research/documentation/business/implementation work-item recipes; trusted host supplies actual callbacks and acceptance observations. INTENSIVE native rules: 40 original procedure,40 template and40 multi-step workflow guides provide distinct reusable task structures; guidance counts are not independently executed engine capabilities.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete. New exact840-resource candidate:510 source methods normal/optimized, BP01-BP04 applicable regression,5 BP05 and5 new installed rule tests PASS with0 required SKIP. Content/source integrity is separate from semantic selection and all-resource practical effectiveness.",
+      "last_package": "INTENSIVE-NATIVE-RULES",
+      "evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/13/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete. Native rule conflicts require declared edges; lexical applicability and process RAM cache are bounded; no full UCF or ECC parity closure.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md",
+      "ecc_source_records": "770",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-015",
+      "name": "MCP client connectivity",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/14/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "49",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-016",
+      "name": "MCP server exports",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/15/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "2",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-017",
+      "name": "Tool registry discovery and publisher identity",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/16/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "48",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-018",
+      "name": "Scoped credential lifecycle and authentication integration",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Live host-local synthetic credential/resource references with scope, audience, expiry, rotation and revocation; no real authentication or protocol credential provider.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/17/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "14",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-019",
+      "name": "Permission policy evaluation",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "PARTIAL",
+      "implementation_scope": "Explicit scoped capabilities, host ceiling and default-deny evaluation",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "BP02",
+      "evidence_paths": "docs/reports/bp02.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/18/acceptance_criteria",
+      "limitations": "No native client authority attestation; Windows safe backend unavailable.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "PARTIAL",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "PARTIAL",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "65",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-020",
+      "name": "Sensitive-action human approval",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Exact intent/configuration/resource-bound human-declared approval tickets; expiry/revocation/drift checks; zero platform grants and no proof of human authentication.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/19/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "102",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-021",
+      "name": "OS execution confinement",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/20/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "117",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-022",
+      "name": "Stateful graph workflow execution",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Deterministic bounded DAG coordinator for host-registered trusted in-process callbacks; no durable engine/native task execution.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-01: actual installed inert-module API and source behavior checks. Bounded trusted local scope only; full original acceptance and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-01",
+      "evidence_paths": "docs/reports/intensive-01.md;docs/reports/intensive-01.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/21/acceptance_criteria",
+      "limitations": "Partial original capability only. No durable/native effect replay, hostile callbacks, generic provider execution, public distribution or full platform qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Installed C09 macOS arm64 retained Python3.14.11; in-process data APIs and native catalog listing only.",
+      "platform_evidence_paths": "docs/reports/intensive-01.md",
+      "ecc_source_records": "40",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-023",
+      "name": "Agent delegation with task ownership",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Explicit supplied agent ownership assignments and overlap rejection; no automatic process or external agent launch.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/22/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "77",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-024",
+      "name": "Checkpoint representations and scope",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Checksummed caller-managed memory snapshot with explicit included/excluded state and no durable replay or grants.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-01: actual installed inert-module API and source behavior checks. Bounded trusted local scope only; full original acceptance and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-01",
+      "evidence_paths": "docs/reports/intensive-01.md;docs/reports/intensive-01.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/23/acceptance_criteria",
+      "limitations": "Partial original capability only. No durable/native effect replay, hostile callbacks, generic provider execution, public distribution or full platform qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Installed C09 macOS arm64 retained Python3.14.11; in-process data APIs and native catalog listing only.",
+      "platform_evidence_paths": "docs/reports/intensive-01.md",
+      "ecc_source_records": "10",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-025",
+      "name": "Conversation history persistence",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/24/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "89",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-026",
+      "name": "Semantic memory operations",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Bounded project/scope memory, deterministic lexical retrieval and bounded query cache; no embedding or semantic model.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-01: actual installed inert-module API and source behavior checks. Bounded trusted local scope only; full original acceptance and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-01",
+      "evidence_paths": "docs/reports/intensive-01.md;docs/reports/intensive-01.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/25/acceptance_criteria",
+      "limitations": "Partial original capability only. No durable/native effect replay, hostile callbacks, generic provider execution, public distribution or full platform qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Installed C09 macOS arm64 retained Python3.14.11; in-process data APIs and native catalog listing only.",
+      "platform_evidence_paths": "docs/reports/intensive-01.md",
+      "ecc_source_records": "53",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-027",
+      "name": "Versioned memory synchronization",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/26/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-028",
+      "name": "Conversation compaction",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Conservative history view keeps user/system rules, explicit constraints, citations and tool pairs; originals retained as caller-managed archive bytes; no actual token-saving claim.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-03: reviewed source and actual C09-installed bounded APIs; relevant local regression passed. Full original acceptance, provider/native scope and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-03",
+      "evidence_paths": "docs/reports/intensive-03.md;docs/reports/intensive-03.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/27/acceptance_criteria",
+      "limitations": "Bounded trusted local macOS profile only; no universal semantic truth, live client compaction, full provider billing, durable replay or platform/distribution qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-03.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
+      "platform_evidence_paths": "docs/reports/intensive-03.md",
+      "ecc_source_records": "12",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-029",
+      "name": "Learned prompt compression",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/28/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-030",
+      "name": "Context, request and spend budgets",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Bounded required/optional parent-child request/context/token reservation, exact reconciliation and held unknown usage; no provider-side hard limit.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-02: reviewed source and actual C09-installed bounded APIs; relevant local regression passed. Full original acceptance, provider/native scope and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-02",
+      "evidence_paths": "docs/reports/intensive-02.md;docs/reports/intensive-02.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/29/acceptance_criteria",
+      "limitations": "Bounded trusted local macOS profile only; no universal semantic truth, live client compaction, full provider billing, durable replay or platform/distribution qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-02.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
+      "platform_evidence_paths": "docs/reports/intensive-02.md",
+      "ecc_source_records": "286",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-031",
+      "name": "Usage cost attribution",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Attempt/epoch/event-bound usage ledger, declared overlap handling and versioned integer pricing estimates; actual per-agent native counters remain separate from billing.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-02: reviewed source and actual C09-installed bounded APIs; relevant local regression passed. Full original acceptance, provider/native scope and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-02",
+      "evidence_paths": "docs/reports/intensive-02.md;docs/reports/intensive-02.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/30/acceptance_criteria",
+      "limitations": "Bounded trusted local macOS profile only; no universal semantic truth, live client compaction, full provider billing, durable replay or platform/distribution qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-02.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
+      "platform_evidence_paths": "docs/reports/intensive-02.md",
+      "ecc_source_records": "22",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-032",
+      "name": "Execution tracing and exporters",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Bounded correlated local spans and sanitized opt-in JSONL; daily preparation emits two measured spans, explicit drops/coverage.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-02: reviewed source and actual C09-installed bounded APIs; relevant local regression passed. Full original acceptance, provider/native scope and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-02",
+      "evidence_paths": "docs/reports/intensive-02.md;docs/reports/intensive-02.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/31/acceptance_criteria",
+      "limitations": "Bounded trusted local macOS profile only; no universal semantic truth, live client compaction, full provider billing, durable replay or platform/distribution qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-02.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
+      "platform_evidence_paths": "docs/reports/intensive-02.md",
+      "ecc_source_records": "48",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-033",
+      "name": "Automated case evaluation",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Required case evaluator compares exact actual host-supplied artifact/effect bytes against frozen source/environment pins; incomplete/fabricated PASS never substitutes.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-02: reviewed source and actual C09-installed bounded APIs; relevant local regression passed. Full original acceptance, provider/native scope and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-02",
+      "evidence_paths": "docs/reports/intensive-02.md;docs/reports/intensive-02.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/32/acceptance_criteria",
+      "limitations": "Bounded trusted local macOS profile only; no universal semantic truth, live client compaction, full provider billing, durable replay or platform/distribution qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-02.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
+      "platform_evidence_paths": "docs/reports/intensive-02.md",
+      "ecc_source_records": "289",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-034",
+      "name": "Software patch benchmark adapter",
+      "phase": "RC",
+      "source_milestone": "Release Candidate",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/33/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-035",
+      "name": "Prompt/program optimization",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/34/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "16",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-036",
+      "name": "Offline model and tool test doubles",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Closed offline typed model/tool fixtures deny unknown/live fallbacks at the adapter seam; no process-wide network isolation claim.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-02: reviewed source and actual C09-installed bounded APIs; relevant local regression passed. Full original acceptance, provider/native scope and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-02",
+      "evidence_paths": "docs/reports/intensive-02.md;docs/reports/intensive-02.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/35/acceptance_criteria",
+      "limitations": "Bounded trusted local macOS profile only; no universal semantic truth, live client compaction, full provider billing, durable replay or platform/distribution qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-02.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
+      "platform_evidence_paths": "docs/reports/intensive-02.md",
+      "ecc_source_records": "1",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-037",
+      "name": "Extension and lifecycle hook contracts",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Explicitly enabled ordered trusted callback hooks; JSON cannot import or activate code; cooperative budgets and no ambient service.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/36/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "192",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-038",
+      "name": "Cross-platform distribution",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/37/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "345",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-039",
+      "name": "Structured model outputs",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Bounded complete/streamed structured reply validation for an explicitly closed schema subset; malformed/truncated/unsupported schema paths fail closed.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/38/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "20",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-040",
+      "name": "Execution cancellation",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Cooperative callback/pending-item cancellation; host control exceptions close allocation and terminalize state before rethrow.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-01: actual installed inert-module API and source behavior checks. Bounded trusted local scope only; full original acceptance and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-01",
+      "evidence_paths": "docs/reports/intensive-01.md;docs/reports/intensive-01.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/39/acceptance_criteria",
+      "limitations": "Partial original capability only. No durable/native effect replay, hostile callbacks, generic provider execution, public distribution or full platform qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Installed C09 macOS arm64 retained Python3.14.11; in-process data APIs and native catalog listing only.",
+      "platform_evidence_paths": "docs/reports/intensive-01.md",
+      "ecc_source_records": "39",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-041",
+      "name": "Agent-to-agent interoperability",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/40/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-042",
+      "name": "Client-to-agent interoperability",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Pinned Codex request/response data contracts, exact wire/thread/turn/model checks and session context binding; supplied messages are not actual transport/conformance.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/41/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-043",
+      "name": "Evidence-bound completion gates",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Exact required acceptance checks and optional artifact-bound distinct-reviewer gates; evidence mutation invalidates downstream completion.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-01: actual installed inert-module API and source behavior checks. Bounded trusted local scope only; full original acceptance and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-01",
+      "evidence_paths": "docs/reports/intensive-01.md;docs/reports/intensive-01.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/42/acceptance_criteria",
+      "limitations": "Partial original capability only. No durable/native effect replay, hostile callbacks, generic provider execution, public distribution or full platform qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Installed C09 macOS arm64 retained Python3.14.11; in-process data APIs and native catalog listing only.",
+      "platform_evidence_paths": "docs/reports/intensive-01.md",
+      "ecc_source_records": "102",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-044",
+      "name": "Digest-scoped configuration trust",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Host-local digest-bound configuration trust invalidated by context drift/revocation; discovery never enables configuration.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/43/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "10",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-045",
+      "name": "Sanitized evaluation and report export",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Bounded sanitized JSONL exports complete records and incomplete/cancelled footer; durable file writing remains host responsibility.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-02: reviewed source and actual C09-installed bounded APIs; relevant local regression passed. Full original acceptance, provider/native scope and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-02",
+      "evidence_paths": "docs/reports/intensive-02.md;docs/reports/intensive-02.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/44/acceptance_criteria",
+      "limitations": "Bounded trusted local macOS profile only; no universal semantic truth, live client compaction, full provider billing, durable replay or platform/distribution qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-02.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
+      "platform_evidence_paths": "docs/reports/intensive-02.md",
+      "ecc_source_records": "8",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-046",
+      "name": "Application resource access control",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Project/actor/task/audience-bound live resource reference checks under a separately supplied host ceiling; exports and supplied receipts create no authority.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/45/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-047",
+      "name": "External durable workflow integration",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/46/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-048",
+      "name": "Delegated context filtering",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Recipient-filtered cited context retains mandatory/active constraints or fails; cache hit rechecks current filter; scope metadata is not authority.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-03: reviewed source and actual C09-installed bounded APIs; relevant local regression passed. Full original acceptance, provider/native scope and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-03",
+      "evidence_paths": "docs/reports/intensive-03.md;docs/reports/intensive-03.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/47/acceptance_criteria",
+      "limitations": "Bounded trusted local macOS profile only; no universal semantic truth, live client compaction, full provider billing, durable replay or platform/distribution qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-03.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
+      "platform_evidence_paths": "docs/reports/intensive-03.md",
+      "ecc_source_records": "61",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-049",
+      "name": "Grounding and source-quality evaluation",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/48/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "0",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-050",
+      "name": "Specialist package quality evaluation",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Independent two-task specialist forward smoke with actual code/data outputs, selected dependency closure and original-page delivery; no all-skill outcome parity or statistical benefit established.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/49/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "761",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-051",
+      "name": "Instruction hierarchy resolution",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "PARTIAL",
+      "implementation_scope": "Declared hierarchy resolution and exact source ordering",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "BP03",
+      "evidence_paths": "docs/reports/bp03.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/50/acceptance_criteria",
+      "limitations": "Model delivery/application and native effective precedence not qualified.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "PARTIAL",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "BLOCKED",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "2",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-052",
+      "name": "Smart Reader complete-delivery qualification",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Repository daily launcher reuses accepted C09/FILE/context APIs; explicit guidance preparation and existing Codex task handoff. Session monitor observes actual local Codex input/output/cache/reasoning totals and settings history; no new model API or permissions. INTENSIVE-01 adds task/project-pinned lightweight project catalog selection, dependency closure and original skill/agent instruction pages through the installed candidate; current host model supplies the choice without a separate API. INTENSIVE native rules: Actual installed rule preparation reconstructs original FILE frames and ReaderManifest pins and checks all declared mandatory names; real native-client receipt/compliance remains NOT_RUN.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Accepted SM-01 baseline preserved.6 actual installed-baseline daily adapter tests and8 telemetry tests PASS; two native Codex repository tasks completed with real reported counters. No generic direct App Server/standalone CLI launch, billing/children/full-capability or27trial qualification. INTENSIVE-01 final candidate:6 daily and6 catalog/FILE/process tests PASS; actual current Codex model selected2skills and read2original pages before completing a repository documentation task. Generic clients/full criteria remain open. New exact840-resource candidate:510 source methods normal/optimized, BP01-BP04 applicable regression,5 BP05 and5 new installed rule tests PASS with0 required SKIP. Content/source integrity is separate from semantic selection and all-resource practical effectiveness.",
+      "last_package": "INTENSIVE-NATIVE-RULES",
+      "evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json;docs/reports/daily-01.md;docs/reports/daily-01.json;docs/development/daily-codex.md;docs/reports/sm-01-local-mvp.md;docs/reports/sm-01-local-mvp.json;docs/reports/bp05-authoring-11.md;docs/reports/bp05-authoring-11.json;docs/development/macos-pilot.md;docs/reports/bp05-authoring-10.md;docs/reports/bp05-authoring-10.json;docs/reports/bp05-authoring-09.md;docs/reports/bp05-authoring-09.json;docs/development/client-comparison.md;docs/reports/bp05-authoring-08.md;docs/reports/bp05-authoring-08.json;docs/development/bp05-hybrid-selection.md;docs/reports/bp05-authoring-07.md;docs/reports/bp05-authoring-07.json;docs/reports/bp05-authoring-07-errors.json;docs/reports/bp05-authoring-06.md;docs/reports/bp05-authoring-06.json;docs/reports/bp05-authoring-05.md;docs/reports/bp05-authoring-05.json;docs/reports/bp05-authoring-04.md;docs/reports/bp05-authoring-04.json;docs/reports/bp05-authoring-03.md;docs/reports/bp05-authoring-03.json;docs/reports/bp05-authoring-02.md;docs/reports/foundation-limitations.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/51/acceptance_criteria",
+      "limitations": "Bounded local adapters only. Explicit MIT guidance profile; state remains optional metadata. Full original acceptance/BP08, generic client use, child billing coverage and matched27benchmark remain incomplete. No token-saving claim. Native rule conflicts require declared edges; lexical applicability and process RAM cache are bounded; no full UCF or ECC parity closure.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "macOS arm64 retained3.14.11 and existing Codex0.177.4 task API/local session observations only.",
+      "platform_evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/daily-01.md",
+      "ecc_source_records": "1",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-053",
+      "name": "Immutable source and document snapshots",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "PARTIAL",
+      "implementation_scope": "POSIX no-follow snapshots with exact source and Git loose-object identity",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "BP02",
+      "evidence_paths": "docs/reports/bp02.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/52/acceptance_criteria",
+      "limitations": "Windows safe backend and packed/worktree Git qualification remain blocked.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "PARTIAL",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "BLOCKED",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "32",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-054",
+      "name": "Knowledge and context provenance",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Source/revision/digest, transformation, confidence and parent provenance on retained memory facts; caller claims are not authenticated truth. INTENSIVE native rules: Exact duplicate aliases retain all source identities, mandatory state and dependency union in preparation metadata; agent identities remain distinct.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-01: actual installed inert-module API and source behavior checks. Bounded trusted local scope only; full original acceptance and BP08 remain incomplete. New exact840-resource candidate:510 source methods normal/optimized, BP01-BP04 applicable regression,5 BP05 and5 new installed rule tests PASS with0 required SKIP. Content/source integrity is separate from semantic selection and all-resource practical effectiveness.",
+      "last_package": "INTENSIVE-NATIVE-RULES",
+      "evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/53/acceptance_criteria",
+      "limitations": "Partial original capability only. No durable/native effect replay, hostile callbacks, generic provider execution, public distribution or full platform qualification. Native rule conflicts require declared edges; lexical applicability and process RAM cache are bounded; no full UCF or ECC parity closure.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Installed C09 macOS arm64 retained Python3.14.11; in-process data APIs and native catalog listing only.",
+      "platform_evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md",
+      "ecc_source_records": "258",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-055",
+      "name": "Stale context and evidence invalidation",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Source withdrawal/change and parent changes invalidate dependent facts and query cache; reload checks the supplied current source set. INTENSIVE native rules: The64-entry process RAM rule-decision cache binds selector/policy/catalog/task/facts/manifest hashes and choices; every hit rechecks actual selected source bytes. Cross-CLI reuse is not implemented.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-01: actual installed inert-module API and source behavior checks. Bounded trusted local scope only; full original acceptance and BP08 remain incomplete. New exact840-resource candidate:510 source methods normal/optimized, BP01-BP04 applicable regression,5 BP05 and5 new installed rule tests PASS with0 required SKIP. Content/source integrity is separate from semantic selection and all-resource practical effectiveness.",
+      "last_package": "INTENSIVE-NATIVE-RULES",
+      "evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/54/acceptance_criteria",
+      "limitations": "Partial original capability only. No durable/native effect replay, hostile callbacks, generic provider execution, public distribution or full platform qualification. Native rule conflicts require declared edges; lexical applicability and process RAM cache are bounded; no full UCF or ECC parity closure.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Installed C09 macOS arm64 retained Python3.14.11; in-process data APIs and native catalog listing only.",
+      "platform_evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md",
+      "ecc_source_records": "12",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-056",
+      "name": "Measured versus estimated token telemetry",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Repository daily launcher reuses accepted C09/FILE/context APIs; explicit guidance preparation and existing Codex task handoff. Session monitor observes actual local Codex input/output/cache/reasoning totals and settings history; no new model API or permissions. INTENSIVE-02 observes canonical own-history counters of native children and bounded project-linked trees; unknown overlap is never summed.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Accepted SM-01 baseline preserved.6 actual installed-baseline daily adapter tests and8 telemetry tests PASS; two native Codex repository tasks completed with real reported counters. No generic direct App Server/standalone CLI launch, billing/children/full-capability or27trial qualification.",
+      "last_package": "DAILY-01",
+      "evidence_paths": "docs/reports/intensive-02.md;docs/reports/daily-01.md;docs/reports/daily-01.json;docs/development/daily-codex.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/55/acceptance_criteria",
+      "limitations": "Bounded local adapters only. Explicit MIT guidance profile; state remains optional metadata. Full original acceptance/BP08, generic client use, child billing coverage and matched27benchmark remain incomplete. No token-saving claim.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/daily-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "macOS arm64 retained3.14.11 and existing Codex0.177.4 task API/local session observations only.",
+      "platform_evidence_paths": "docs/reports/daily-01.md",
+      "ecc_source_records": "141",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-057",
+      "name": "Atomic durable checkpoint publication",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Actual CLI composition of existing C06 metadata-only verified snapshots and restore into a fresh unregistered instance; full conversation/object durability and power-loss qualification remain open.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/56/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "27",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-058",
+      "name": "Safe resume and side-effect reconciliation",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Owned journal reconstruction requires fresh host plan admission and exact publication sequence; current-byte reconciliation detects drift and uncertain effects never auto-replay.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/57/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "93",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-059",
+      "name": "Operation evidence journal",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Atomic state records, operation/idempotency and audit observations",
+      "qualification_status": "BLOCKED",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "FS-P03-A",
+      "evidence_paths": "docs/reports/bp04.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md;docs/reports/bp04-fs-p03-a.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/58/acceptance_criteria",
+      "limitations": "Local descriptor/snapshot correction accepted in ETAP02; new qualification gate repaired. Fresh installed-runner regression BLOCKED before execution; hosted/native/full evidence lifecycle remains open.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "BLOCKED",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "BLOCKED",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "92",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-060",
+      "name": "Independent verification and review workflow",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Author/reviewer distinction and declared assurance bound to exact artifact and acceptance digest; does not authenticate real reviewers.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-01: actual installed inert-module API and source behavior checks. Bounded trusted local scope only; full original acceptance and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-01",
+      "evidence_paths": "docs/reports/intensive-01.md;docs/reports/intensive-01.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/59/acceptance_criteria",
+      "limitations": "Partial original capability only. No durable/native effect replay, hostile callbacks, generic provider execution, public distribution or full platform qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Installed C09 macOS arm64 retained Python3.14.11; in-process data APIs and native catalog listing only.",
+      "platform_evidence_paths": "docs/reports/intensive-01.md",
+      "ecc_source_records": "121",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-061",
+      "name": "Critical hook failure contracts",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Critical before-action failures block dispatch; pending resolution, cancellation, timeout and actual BaseException outcomes never become false PASS or blind retry.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/60/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "154",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-062",
+      "name": "Supervised scheduling and background work",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Explicit opt-in cooperative one-shot tick scheduler with pending observation; restored unknown work stays disabled, no daemon or crash-durable execution.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/61/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "22",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-063",
+      "name": "Read-only project and environment diagnostics",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/62/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "62",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-064",
+      "name": "Guided repair with guarded rollback",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/63/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "14",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-065",
+      "name": "Ownership-aware install, uninstall and migration",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Closed96-file local C09 install/uninstall recipe plus non-overwriting built-in skill import; historical recipes retained, migration/update apply not complete. INTENSIVE native rules: New closed intelligent-rules recipe has76 application/data plus5 metadata files, actual local install/uninstall and BP01-BP05 execution; prior recipes/candidates remain available.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete. New exact840-resource candidate:510 source methods normal/optimized, BP01-BP04 applicable regression,5 BP05 and5 new installed rule tests PASS with0 required SKIP. Content/source integrity is separate from semantic selection and all-resource practical effectiveness.",
+      "last_package": "INTENSIVE-NATIVE-RULES",
+      "evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/64/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete. Native rule conflicts require declared edges; lexical applicability and process RAM cache are bounded; no full UCF or ECC parity closure.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md",
+      "ecc_source_records": "327",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-066",
+      "name": "Verified update planning and rollback",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/65/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "4",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-067",
+      "name": "Dependency, license and rights intake",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Historical rights decision/evidence intake with zero imported grants",
+      "qualification_status": "BLOCKED",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "FS-P03-A",
+      "evidence_paths": "docs/reports/bp04.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md;docs/reports/bp04-fs-p03-a.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/66/acceptance_criteria",
+      "limitations": "No full current-rights evaluator or dependency supply-chain clearance.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "BLOCKED",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "BLOCKED",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "288",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-068",
+      "name": "Privacy and publication checks",
+      "phase": "MVP",
+      "source_milestone": "MVP",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Finite exact-byte privacy/canary scan without disclosing matches; not exhaustive detection or automatic publication authorization.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-02: reviewed source and actual C09-installed bounded APIs; relevant local regression passed. Full original acceptance, provider/native scope and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-02",
+      "evidence_paths": "docs/reports/intensive-02.md;docs/reports/intensive-02.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/67/acceptance_criteria",
+      "limitations": "Bounded trusted local macOS profile only; no universal semantic truth, live client compaction, full provider billing, durable replay or platform/distribution qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-02.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
+      "platform_evidence_paths": "docs/reports/intensive-02.md",
+      "ecc_source_records": "70",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-069",
+      "name": "Project-scoped workspace and state management",
+      "phase": "Foundation",
+      "source_milestone": "Foundation",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Private POSIX project SQLite state, isolated metadata backup/restore",
+      "qualification_status": "BLOCKED",
+      "qualification_scope": "Bounded package tests only; full UCF criteria and BP08 integrated confirmation pending.",
+      "last_package": "FS-P03-A",
+      "evidence_paths": "docs/reports/bp04.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md;docs/reports/bp04-fs-p03-a.md",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/68/acceptance_criteria",
+      "limitations": "Windows backend unavailable; SQLite admission decision and full native OS qualification open.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "BLOCKED",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "BLOCKED",
+      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_evidence_paths": "docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "ecc_source_records": "126",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-070",
+      "name": "Task planning, work items and decision records",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Immutable work items, explicit criteria/dependencies, deterministic plan and bounded decision history in memory.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-01: actual installed inert-module API and source behavior checks. Bounded trusted local scope only; full original acceptance and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-01",
+      "evidence_paths": "docs/reports/intensive-01.md;docs/reports/intensive-01.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/69/acceptance_criteria",
+      "limitations": "Partial original capability only. No durable/native effect replay, hostile callbacks, generic provider execution, public distribution or full platform qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Installed C09 macOS arm64 retained Python3.14.11; in-process data APIs and native catalog listing only.",
+      "platform_evidence_paths": "docs/reports/intensive-01.md",
+      "ecc_source_records": "143",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-071",
+      "name": "Bounded loops, concurrency and backpressure",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Lifetime dispatch/resource bounds, bounded artifacts/history/retries and cooperative accounting; no process preemption or provider token cap.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-01: actual installed inert-module API and source behavior checks. Bounded trusted local scope only; full original acceptance and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-01",
+      "evidence_paths": "docs/reports/intensive-01.md;docs/reports/intensive-01.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/70/acceptance_criteria",
+      "limitations": "Partial original capability only. No durable/native effect replay, hostile callbacks, generic provider execution, public distribution or full platform qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Installed C09 macOS arm64 retained Python3.14.11; in-process data APIs and native catalog listing only.",
+      "platform_evidence_paths": "docs/reports/intensive-01.md",
+      "ecc_source_records": "99",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-072",
+      "name": "Terminal multiplexer integration",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/71/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "10",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-073",
+      "name": "Git worktree collaboration integration",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/72/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "19",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-074",
+      "name": "Notification and message connectors",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Live approval-bound notification outbox seam with idempotency and unknown delivery; no actual network/message connector or sending qualification.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/73/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "26",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-075",
+      "name": "Opt-in observation and learned procedure capture",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Explicit opt-in synthetic workflow metadata observation and bounded repeat candidates requiring human review; no real transcript mining or automatic promotion.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE combined local core: reviewed source and exact admitted macOS candidate with applicable installed tests; original complete acceptance/BP08 remains incomplete.",
+      "last_package": "INTENSIVE-CORE/LIB-01",
+      "evidence_paths": "docs/reports/intensive-core.md;docs/reports/intensive-core.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/74/acceptance_criteria",
+      "limitations": "Trusted local SM-01 scope only; declared callbacks/receipts are not real protocol/authentication/delivery qualification. Full original acceptance, supported-platform/distribution and ECC parity remain incomplete.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-core.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
+      "platform_evidence_paths": "docs/reports/intensive-core.md",
+      "ecc_source_records": "55",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-076",
+      "name": "Retention, deletion and derived-data invalidation",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Explicit memory forget/source withdrawal, capacity rejection without silent fact eviction, bounded exports; no deletion of external copies.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-01: actual installed inert-module API and source behavior checks. Bounded trusted local scope only; full original acceptance and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-01",
+      "evidence_paths": "docs/reports/intensive-01.md;docs/reports/intensive-01.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/75/acceptance_criteria",
+      "limitations": "Partial original capability only. No durable/native effect replay, hostile callbacks, generic provider execution, public distribution or full platform qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Installed C09 macOS arm64 retained Python3.14.11; in-process data APIs and native catalog listing only.",
+      "platform_evidence_paths": "docs/reports/intensive-01.md",
+      "ecc_source_records": "80",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-077",
+      "name": "Knowledge graph relationships",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Versioned entities/relations with source/parent provenance and transitive invalidation/deletion; linkage does not authenticate facts.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-03: reviewed source and actual C09-installed bounded APIs; relevant local regression passed. Full original acceptance, provider/native scope and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-03",
+      "evidence_paths": "docs/reports/intensive-03.md;docs/reports/intensive-03.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/76/acceptance_criteria",
+      "limitations": "Bounded trusted local macOS profile only; no universal semantic truth, live client compaction, full provider billing, durable replay or platform/distribution qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-03.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
+      "platform_evidence_paths": "docs/reports/intensive-03.md",
+      "ecc_source_records": "27",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-078",
+      "name": "Remote compute and specialized control-plane brokerage",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/77/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "61",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-079",
+      "name": "Browser and desktop interaction adapters",
+      "phase": "Future",
+      "source_milestone": "Future Extensions",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/78/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "1",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-080",
+      "name": "Multilingual user documentation and discovery metadata",
+      "phase": "Stable",
+      "source_milestone": "Stable 1.0",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/79/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "22",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-081",
+      "name": "Cross-client capability negotiation and conformance",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Native cached model capability negotiation metadata with future IDs/efforts, tri-state support and listing versus invocation separation; generic live client negotiation remains open.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-01: actual installed inert-module API and source behavior checks. Bounded trusted local scope only; full original acceptance and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-01",
+      "evidence_paths": "docs/reports/intensive-01.md;docs/reports/intensive-01.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/80/acceptance_criteria",
+      "limitations": "Partial original capability only. No durable/native effect replay, hostile callbacks, generic provider execution, public distribution or full platform qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Installed C09 macOS arm64 retained Python3.14.11; in-process data APIs and native catalog listing only.",
+      "platform_evidence_paths": "docs/reports/intensive-01.md",
+      "ecc_source_records": "206",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-082",
+      "name": "Instruction deduplication and conflict analysis",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Repository daily launcher reuses accepted C09/FILE/context APIs; explicit guidance preparation and existing Codex task handoff. Session monitor observes actual local Codex input/output/cache/reasoning totals and settings history; no new model API or permissions. INTENSIVE native rules: Exact-byte instruction deduplication retains mandatory/dependency provenance; explicit opposing rule edges fail with diagnostics before import. General natural-language contradiction detection is not implemented.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Accepted SM-01 baseline preserved.6 actual installed-baseline daily adapter tests and8 telemetry tests PASS; two native Codex repository tasks completed with real reported counters. No generic direct App Server/standalone CLI launch, billing/children/full-capability or27trial qualification. New exact840-resource candidate:510 source methods normal/optimized, BP01-BP04 applicable regression,5 BP05 and5 new installed rule tests PASS with0 required SKIP. Content/source integrity is separate from semantic selection and all-resource practical effectiveness.",
+      "last_package": "INTENSIVE-NATIVE-RULES",
+      "evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/daily-01.md;docs/reports/daily-01.json;docs/development/daily-codex.md;docs/reports/sm-01-local-mvp.md;docs/reports/sm-01-local-mvp.json;docs/reports/bp05-authoring-11.md;docs/reports/bp05-authoring-11.json;docs/development/macos-pilot.md;docs/reports/bp05-authoring-10.md;docs/reports/bp05-authoring-10.json;docs/reports/bp05-authoring-09.md;docs/reports/bp05-authoring-09.json;docs/development/client-comparison.md;docs/reports/bp05-authoring-08.md;docs/reports/bp05-authoring-08.json;docs/development/bp05-hybrid-selection.md;docs/reports/bp05-authoring-07.md;docs/reports/bp05-authoring-07.json;docs/reports/bp05-authoring-07-errors.json;docs/reports/bp05-authoring-06.md;docs/reports/bp05-authoring-06.json;docs/reports/bp05-authoring-05.md;docs/reports/bp05-authoring-05.json;docs/reports/foundation-limitations.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/81/acceptance_criteria",
+      "limitations": "Bounded local adapters only. Explicit MIT guidance profile; state remains optional metadata. Full original acceptance/BP08, generic client use, child billing coverage and matched27benchmark remain incomplete. No token-saving claim. Native rule conflicts require declared edges; lexical applicability and process RAM cache are bounded; no full UCF or ECC parity closure.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/daily-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "macOS arm64 retained3.14.11 and existing Codex0.177.4 task API/local session observations only.",
+      "platform_evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/daily-01.md",
+      "ecc_source_records": "30",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-083",
+      "name": "Dependency-compatible package selection",
+      "phase": "Alpha",
+      "source_milestone": "Alpha",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Repository daily launcher reuses accepted C09/FILE/context APIs; explicit guidance preparation and existing Codex task handoff. Session monitor observes actual local Codex input/output/cache/reasoning totals and settings history; no new model API or permissions. INTENSIVE native rules: Task-specific mandatory/recommended/optional routing composes current project mandatory guidance, explicit host choices and transitive dependencies; priority orders compatible rules only and never discards mandatory/conflicting guidance.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "Accepted SM-01 baseline preserved.6 actual installed-baseline daily adapter tests and8 telemetry tests PASS; two native Codex repository tasks completed with real reported counters. No generic direct App Server/standalone CLI launch, billing/children/full-capability or27trial qualification. New exact840-resource candidate:510 source methods normal/optimized, BP01-BP04 applicable regression,5 BP05 and5 new installed rule tests PASS with0 required SKIP. Content/source integrity is separate from semantic selection and all-resource practical effectiveness.",
+      "last_package": "INTENSIVE-NATIVE-RULES",
+      "evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/daily-01.md;docs/reports/daily-01.json;docs/development/daily-codex.md;docs/reports/sm-01-local-mvp.md;docs/reports/sm-01-local-mvp.json;docs/reports/bp05-authoring-11.md;docs/reports/bp05-authoring-11.json;docs/development/macos-pilot.md;docs/reports/bp05-authoring-10.md;docs/reports/bp05-authoring-10.json;docs/reports/bp05-authoring-09.md;docs/reports/bp05-authoring-09.json;docs/development/client-comparison.md;docs/reports/bp05-authoring-08.md;docs/reports/bp05-authoring-08.json;docs/development/bp05-hybrid-selection.md;docs/reports/bp05-authoring-07.md;docs/reports/bp05-authoring-07.json;docs/reports/bp05-authoring-07-errors.json;docs/reports/bp05-authoring-06.md;docs/reports/bp05-authoring-06.json;docs/reports/bp05-authoring-05.md;docs/reports/bp05-authoring-05.json;docs/reports/foundation-limitations.json",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/82/acceptance_criteria",
+      "limitations": "Bounded local adapters only. Explicit MIT guidance profile; state remains optional metadata. Full original acceptance/BP08, generic client use, child billing coverage and matched27benchmark remain incomplete. No token-saving claim. Native rule conflicts require declared edges; lexical applicability and process RAM cache are bounded; no full UCF or ECC parity closure.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/daily-01.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "macOS arm64 retained3.14.11 and existing Codex0.177.4 task API/local session observations only.",
+      "platform_evidence_paths": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/daily-01.md",
+      "ecc_source_records": "230",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-084",
+      "name": "Non-destructive state import and migration",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/83/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "34",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-085",
+      "name": "Execution truth and evidence verification",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "IN_PROGRESS",
+      "implementation_scope": "Independent byte/effect comparisons reject fabricated, stale or altered receipts; fresh acquisition and origin remain host responsibilities.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "INTENSIVE-02: reviewed source and actual C09-installed bounded APIs; relevant local regression passed. Full original acceptance, provider/native scope and BP08 remain incomplete.",
+      "last_package": "INTENSIVE-02",
+      "evidence_paths": "docs/reports/intensive-02.md;docs/reports/intensive-02.json;",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/84/acceptance_criteria",
+      "limitations": "Bounded trusted local macOS profile only; no universal semantic truth, live client compaction, full provider billing, durable replay or platform/distribution qualification.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "docs/reports/intensive-02.md",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "PARTIAL",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
+      "platform_evidence_paths": "docs/reports/intensive-02.md",
+      "ecc_source_records": "43",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-086",
+      "name": "Controlled benchmark experiment orchestration",
+      "phase": "RC",
+      "source_milestone": "Release Candidate",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/85/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "168",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    },
+    {
+      "capability_id": "UCF-088",
+      "name": "Curated host and task profiles",
+      "phase": "Beta",
+      "source_milestone": "Beta",
+      "status": "NOT_STARTED",
+      "implementation_scope": "No product implementation attributed; research/design is not implementation.",
+      "qualification_status": "NOT_RUN",
+      "qualification_scope": "Full original capability acceptance not executed.",
+      "last_package": "",
+      "evidence_paths": "",
+      "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/87/acceptance_criteria",
+      "limitations": "Planned scope; dependencies and acceptance criteria remain as approved.",
+      "acceptance_evidence": "",
+      "independent_review_evidence": "",
+      "platform_linux_status": "NOT_RUN",
+      "platform_macos_status": "NOT_RUN",
+      "platform_windows_status": "NOT_RUN",
+      "platform_scope": "No product/platform qualification executed.",
+      "platform_evidence_paths": "",
+      "ecc_source_records": "372",
+      "ecc_parity_status": "NOT_RUN",
+      "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv"
+    }
+  ]
+}

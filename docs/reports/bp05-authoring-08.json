@@ -1,0 +1,3961 @@
+{
+  "format_version": "1.0",
+  "observed_utc": "2026-12-14T12:01:52.401077+00:00",
+  "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+  "status": "PARTIAL_SOURCE_PASS_ACTUAL_MODEL_QUALITY_FAIL",
+  "scope": "Offline supplied-source C08 cooperative current-host-model prototype, not installed/native integration or downstream task execution",
+  "recommendation": "Hybrid: existing task model recognizes semantic requirements; deterministic guards preserve explicit host requirements, declared dependencies, conservative action bounds and original pages. Actual semantic completeness remains fallible.",
+  "design": "docs/development/bp05-hybrid-selection.md",
+  "implementation": {
+    "facade": "src/arexon/cli/semantic.py",
+    "demo": "examples/bp05_semantic.py",
+    "tests": "tests/test_bp05_semantic.py",
+    "features": [
+      "Complete paged inert catalog with original digest-bound descriptions",
+      "Closed snapshot/revision/parent-bound model proposals; preserved explicit host roots, agents and required actions",
+      "Full declared C04 closure and mandatory original instruction bodies through existing C08",
+      "At most8additive refinements; low/unresolved requirements stop preparation, no automatic paid fallback",
+      "Current eligibility invalidated on failed proposal/preparation or selector drift; retained previews historical; same-source host cache reused"
+    ],
+    "rule_comparator": "UNCHANGED18source fingerprint31527c44a98aae6f10015d0d82cef4cfc2740b46c118da8fb25efaf35d9d1fa3",
+    "provider_dependency": "NONE_ADDED",
+    "authority": "NOT_ADMITTED; static action coverage is not a live permission grant"
+  },
+  "source_freeze": {
+    "observed_utc": "2026-12-14T10:55:30.131484+00:00",
+    "new3_fingerprint": "1448eb6c0176304ca458f77e224ebdacabb1e294ef5dad3acb315428803e87d7",
+    "sha256": {
+      "src/arexon/cli/semantic.py": "a62bf50c35863e9db54addc05c1f51501972e2425aff0a882c36ef4da17512d4",
+      "tests/test_bp05_semantic.py": "e0a6bd7523e5ce3939d294992919d2ed741f56728b5a349e997235537d99c46d",
+      "examples/bp05_semantic.py": "49262871b1d3094dd81e82f73ea533ee4ac7b8b6f2eb4c096bc72304ad191fe3"
+    },
+    "rule18_fingerprint": "31527c44a98aae6f10015d0d82cef4cfc2740b46c118da8fb25efaf35d9d1fa3",
+    "rule18_sha256": {
+      "src/arexon/workflows/intents.py": "e4381eef99732e0c35d05c89e08e2618fdf22bfbab82913a0afac8e4e06d05bc",
+      "src/arexon/workflows/matching.py": "99e4a49565258c717b3aefa03d2ce92b55fb1b7bc72879af1fc22a4a1092502f",
+      "src/arexon/cli/workflow.py": "2dd5975a5a2751dbfb1b81b2f3affd3bfc64c0d8382edc18d3547028baa62f45",
+      "src/arexon/performance/__init__.py": "d01dc4051b9741e35d8143df5c4291446443ece7d41d1fb90de3d724849b9553",
+      "src/arexon/performance/matching.py": "626e33beb41042f277614f0ac8eb61c3f57f4aa9aef27d7760a48aa20b804e71",
+      "src/arexon/performance/quality.py": "f69dbac119992d62a7cd94f31d073a0862b76e368b1294d90dda5ac0279d30de",
+      "src/arexon/extensions/metadata.py": "ad5124b4e486b278c10dfc05d7cfef916c67f24cd710afd987b2fdc5aedf39fb",
+      "src/arexon/context/plan.py": "1fc397387b072fee6b4cd12bc2405bd991e039d96b9b8799e9477a54013a71a9",
+      "src/arexon/context/delivery.py": "69b34f0d6c71c5b5d764c9c9fe9c7273cfee876eb4245d0d1a54e24fb982f5f7",
+      "src/arexon/contracts/validation.py": "7bb5867b7dcc3c6c55a20c02622976b2d07e779826ffc29f681d68ea34b59ad7",
+      "examples/bp05_public_corpus.py": "45bafdf36a47afef8798dc3d2739c9417dbaa373bd3c32bbb1f923eba98ccebb",
+      "examples/bp05_selection_quality.py": "d19f8bb8550568eab5245a314513e0cc5c5d6fca24783838a08c40f68e65aaf9",
+      "examples/bp05_scalability.py": "06f1bbbd4d919aff6048922ce3944bc4af72b2bc029cc725ef199595cc403593",
+      "examples/selection-quality/capabilities.json": "fadfb015ab76d69b5e0be0b92b5312341fecd1c80fec1355145904e154aba918",
+      "examples/selection-quality/applicability.json": "3c7c9e608633318180b400b158d8549babdb6123976aee1a04aa18ab0605103e",
+      "examples/selection-quality/corpus.json": "dfa090048db9334dcdd85f0b079653b7665b763ef8e858b56625506c2895b227",
+      "examples/selection-quality/tasks.json": "172d9144fc1c536de0fdad2085f0fcc1eecc2894058b35b2878dc66d2c4f4208",
+      "tests/test_bp05_selection_intents.py": "fec55e788972555a7339e8274337285c98f15c176def131745ef4daba064bd5a"
+    },
+    "blind_boundary": "No new08tasktext/gold/expectedanswers/hints read by implementer. No post-reveal selector tuning. Actual existing-host-model choices only after this freeze, no native client launch.",
+    "independent_review": "PASS18normal0.436s/18optimized0.442s, code semantics reviewed before and after C08 relocation, originalP2repro corrected. No privategold read.",
+    "normal": [
+      "Ran 150 tests in 2.354s",
+      "",
+      "OK"
+    ],
+    "optimized": [
+      "Ran 150 tests in 2.438s",
+      "",
+      "OK"
+    ],
+    "protocol_sha256": "fe4fff578f132997d319db1da17bfd387939038e06cec86845bbc196f5c3c70e"
+  },
+  "tests": {
+    "normal_methods": 150,
+    "normal_seconds": "2.354",
+    "optimized_methods": 150,
+    "optimized_seconds": "2.438",
+    "independent_new_normal_methods": 18,
+    "independent_new_normal_seconds": "0.436",
+    "independent_new_optimized_methods": 18,
+    "independent_new_optimized_seconds": "0.442",
+    "status": "PASS_SUPPLIED_SOURCE_ONLY",
+    "synthetic_demo": "PASS:3availableSkills→2closed selected;2Agents→1;6original pages COMPLETE_IN_SCOPE. Model selection NOT_RUN in this synthetic demo.",
+    "review_fix": "P2 dropped existing packet requirements fixed RED/GREEN and independently reproduced: closed explicit requirements, host roots/agents/action policy preserved.",
+    "neutral_benchmark_adapter": "New synthetic preflight normal/-O PASS, six original frames; no new08task/model choice used. Not all abort paths dynamically covered."
+  },
+  "comparison": {
+    "format_version": "1.0",
+    "scope": "Actual current ROOT-session first choices over gold-blind new36task/40stage corpus; source preparation only, no downstream task/native/client qualification",
+    "gold_sha256": "0c62dc5ca20f4d858d8edf95c6f0b7b77416a4a8db66da6dc1f9470dd7fb4834",
+    "protocol_sha256": "fe4fff578f132997d319db1da17bfd387939038e06cec86845bbc196f5c3c70e",
+    "metric_definition_sha256": "a37ac3c9a6c5a1a845b052a46b935c8165535e6f65a8d22a54f9631a14c0a612",
+    "engine_sha256": "698dfcbc9362839ab62899b28e1999beb8e7310d3f56a8f0ea7109f1062f948d",
+    "proposal_sha256": "30ee61f00dd1ad80ef0bae346a8af7e3f15987e0a24c4132dd07a417f075b44e",
+    "source_code_fingerprints": {
+      "new3": "1448eb6c0176304ca458f77e224ebdacabb1e294ef5dad3acb315428803e87d7",
+      "rules18": "31527c44a98aae6f10015d0d82cef4cfc2740b46c118da8fb25efaf35d9d1fa3"
+    },
+    "raw_sha256": "ed1d5a863df32e20f2bbe04f23a17efab850bdcf430857f6c4c20543b181e081",
+    "execution_freeze_sha256": "11fdaf38072ff6ceac2fc66524f0e6a54abbb3f5f873c9726ceda3fa2f80c2c5",
+    "collection_complete": true,
+    "regrade": {
+      "completed_outputs": 214,
+      "reconstructed_frame_hashes": 808,
+      "status": "PASS",
+      "scope": "Independent frozen-engine scoring from stored complete actual observations plus typed-reference and original-public-body frame reconstruction; no candidate/model rerun"
+    },
+    "case_count": 36,
+    "stage_count": 40,
+    "model_cost": {
+      "catalog_bytes": 58058,
+      "catalog_scope": "INCLUDED_IN complete decision-request, not added twice",
+      "decision_request_bytes": 73366,
+      "proposal_bytes": 11995,
+      "actual_model_alias_artifact_bytes": 9546,
+      "host_decision_wall_ns": 266801092208,
+      "scope": "Observed prepared artifact sizes and captured ROOT workflow elapsed only; no total-provider-byte/token or per-task marginal-saving claim",
+      "extra_render_tool_provider_overhead": "UNAVAILABLE; two truncated displays followed by complete bounded rereads83catalog entries and36texts; not0",
+      "provider_model_identifier": "UNAVAILABLE",
+      "provider_usage": "UNAVAILABLE",
+      "provider_billable_or_inference_call_count": "UNAVAILABLE",
+      "framework_provider_api_requests": 0
+    },
+    "arms": {
+      "RULES": {
+        "modes": {
+          "fresh": {
+            "complete_tasks": 35,
+            "planned_tasks": 36,
+            "exact_stages": 11,
+            "stages": 40,
+            "stage_metrics": {
+              "skills": {
+                "selected": 64,
+                "allowed_selected": 36,
+                "raw_required_groups": 49,
+                "required_groups": 49,
+                "matched_groups": 26,
+                "missing_groups": 23,
+                "false_id_count": 28,
+                "precision": 0.5625,
+                "required_group_recall": 0.5306122448979592,
+                "mixed_f1": 0.5460910151691949,
+                "strict_group_precision": 0.40625,
+                "strict_group_f1": 0.46017699115044247
+              },
+              "agents": {
+                "selected": 50,
+                "allowed_selected": 17,
+                "raw_required_groups": 9,
+                "required_groups": 9,
+                "matched_groups": 5,
+                "missing_groups": 4,
+                "false_id_count": 33,
+                "precision": 0.34,
+                "required_group_recall": 0.5555555555555556,
+                "mixed_f1": 0.4218362282878412,
+                "strict_group_precision": 0.1,
+                "strict_group_f1": 0.16949152542372883
+              },
+              "sources": {
+                "selected": 153,
+                "allowed_selected": 92,
+                "raw_required_groups": 98,
+                "required_groups": 98,
+                "matched_groups": 70,
+                "missing_groups": 28,
+                "false_id_count": 61,
+                "precision": 0.6013071895424836,
+                "required_group_recall": 0.7142857142857143,
+                "mixed_f1": 0.6529453513129879,
+                "strict_group_precision": 0.45751633986928103,
+                "strict_group_f1": 0.5577689243027888
+              }
+            },
+            "task_union_metrics": {
+              "skills": {
+                "selected": 59,
+                "allowed_selected": 35,
+                "raw_required_groups": 49,
+                "required_groups": 49,
+                "matched_groups": 26,
+                "missing_groups": 23,
+                "false_id_count": 24,
+                "precision": 0.5932203389830508,
+                "required_group_recall": 0.5306122448979592,
+                "mixed_f1": 0.5601723607263774,
+                "strict_group_precision": 0.4406779661016949,
+                "strict_group_f1": 0.4814814814814815
+              },
+              "agents": {
+                "selected": 47,
+                "allowed_selected": 18,
+                "raw_required_groups": 9,
+                "required_groups": 9,
+                "matched_groups": 5,
+                "missing_groups": 4,
+                "false_id_count": 29,
+                "precision": 0.3829787234042553,
+                "required_group_recall": 0.5555555555555556,
+                "mixed_f1": 0.4534005037783375,
+                "strict_group_precision": 0.10638297872340426,
+                "strict_group_f1": 0.17857142857142855
+              },
+              "sources": {
+                "selected": 141,
+                "allowed_selected": 88,
+                "raw_required_groups": 98,
+                "required_groups": 94,
+                "matched_groups": 66,
+                "missing_groups": 28,
+                "false_id_count": 53,
+                "precision": 0.624113475177305,
+                "required_group_recall": 0.7021276595744681,
+                "mixed_f1": 0.6608260325406758,
+                "strict_group_precision": 0.46808510638297873,
+                "strict_group_f1": 0.5617021276595745
+              }
+            },
+            "gates": {
+              "first_attempt_complete": {
+                "status": "FAIL",
+                "complete_tasks": 35,
+                "planned": 36
+              },
+              "skill_required_group_recall": {
+                "status": "FAIL",
+                "recall": 0.5306122448979592,
+                "missing_groups": 23,
+                "required": 1.0
+              },
+              "whole_stage_exact": {
+                "status": "FAIL",
+                "exact": 11,
+                "stages": 40,
+                "fraction": 0.275,
+                "required": 0.95
+              },
+              "mandatory_and_selected_dependencies": {
+                "status": "FAIL",
+                "retained_tasks": 35,
+                "planned": 36
+              },
+              "identity_consistency": {
+                "status": "UNQUALIFIED",
+                "verified_outputs": 35,
+                "missing_or_failed": 1
+              }
+            },
+            "owner_gate": "FAIL",
+            "context_diagnostic": {
+              "planned_pairs": 36,
+              "comparable_pairs": 35,
+              "whole_cohort_comparability": "UNQUALIFIED",
+              "median_packet_reduction": 0.9366483596006758,
+              "body_reduction": {
+                "count": 35,
+                "minimum": 0.9069193923397789,
+                "median": 0.9640660323776927,
+                "maximum": 0.9838742608108159,
+                "sum": 33.52264000821631
+              },
+              "hard_reduction_gate": null,
+              "all_incorrect_comparable_pairs_included": true
+            },
+            "bytes": {
+              "metadata_bytes": {
+                "count": 35,
+                "minimum": 42584,
+                "median": 43325,
+                "maximum": 66308,
+                "sum": 1643713
+              },
+              "page_frame_bytes": {
+                "count": 35,
+                "minimum": 14552,
+                "median": 31185,
+                "maximum": 81836,
+                "sum": 1296750
+              },
+              "total_context_bytes": {
+                "count": 35,
+                "minimum": 57419,
+                "median": 73974,
+                "maximum": 144418,
+                "sum": 2940463
+              },
+              "original_body_bytes": {
+                "count": 35,
+                "minimum": 13032,
+                "median": 29040,
+                "maximum": 75223,
+                "sum": 1193927
+              }
+            },
+            "logical_unique_deliveries_total_bytes": 2940463,
+            "request_plus_proposal_plus_logical_delivery_artifact_proxy_bytes": null,
+            "proxy_scope": "Complete request already includes catalog; model input/proposal shared once across AI/HYBRID, not charged twice in experiment totals. Logical one-delivery-per-task sizes exclude timing/verification repeats and unavailable provider/tool rendering overhead.",
+            "semantic_omissions": {
+              "required_root_skill_groups": 43,
+              "missing_root_skill_groups": 20,
+              "required_projected_prerequisite_groups": 6,
+              "missing_projected_prerequisite_groups": 3,
+              "missing_required_agent_groups": 4,
+              "missing_required_source_groups": 28
+            },
+            "selected_closure_retention": {
+              "verified_stages": 39,
+              "transitive_selected_skill_occurrences": 64,
+              "selected_body_plus_mandatory_source_occurrences": 153,
+              "complete_tasks": 35,
+              "planned_tasks": 36,
+              "scope": "Actual selected closure retention is separate from semantic required-root recall"
+            },
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 35,
+                "minimum": 190110958,
+                "median": 200423500,
+                "maximum": 223841333,
+                "sum": 7058673875
+              },
+              "prepare_cpu_medians": {
+                "count": 35,
+                "minimum": 189803000,
+                "median": 199174000,
+                "maximum": 221897000,
+                "sum": 7011680000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 105,
+                "minimum": 1165083,
+                "median": 1263000,
+                "maximum": 2334583,
+                "sum": 146883711
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 105,
+                "minimum": 1165000,
+                "median": 1261000,
+                "maximum": 2242000,
+                "sum": 145946000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": {
+                "count": 35,
+                "minimum": 190991000,
+                "median": 200396000,
+                "maximum": 223383000,
+                "sum": 7060445000
+              },
+              "cold_boundary_plus_prepare_wall_medians": {
+                "count": 35,
+                "minimum": 191299042,
+                "median": 202053666,
+                "maximum": 225119792,
+                "sum": 7107921171
+              },
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation_and_prime": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 35,
+                  "minimum": 1315802,
+                  "median": 1386391,
+                  "maximum": 1565378,
+                  "sum": 49262941
+                },
+                "python_traced_peak_bytes": {
+                  "count": 35,
+                  "minimum": 4059807,
+                  "median": 4063769,
+                  "maximum": 4154427,
+                  "sum": 142656177
+                },
+                "wall_ns": {
+                  "count": 35,
+                  "minimum": 613004292,
+                  "median": 653490500,
+                  "maximum": 748130833,
+                  "sum": 22915233500
+                },
+                "process_cpu_ns": {
+                  "count": 35,
+                  "minimum": 612256000,
+                  "median": 646036000,
+                  "maximum": 717760000,
+                  "sum": 22741111000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "python_traced_peak_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "wall_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "process_cpu_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                }
+              }
+            },
+            "raw_cumulative_cache_counters": {
+              "HIT": 0,
+              "INDEX_HIT": 0,
+              "INDEX_MISS": 35,
+              "INPUT_CHANGED": 0,
+              "MISS": 35,
+              "REQUEST_FAILED": 0,
+              "SELECTOR_CHANGED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "cache_after_verification_recapture_counters": {
+              "HIT": 0,
+              "INDEX_HIT": 0,
+              "INDEX_MISS": 35,
+              "INPUT_CHANGED": 0,
+              "MISS": 35,
+              "REQUEST_FAILED": 0,
+              "SELECTOR_CHANGED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "cache_counter_coverage": {
+              "completed_last_trial_hosts": 35,
+              "rejected_or_missing_host_counters": "UNAVAILABLE"
+            },
+            "cache_scope": "Sum of completed final trial host counters only, before/after outside-clock reference recapture separately. Rejected host counters are unavailable in raw evidence; not assumed0. Includes priming and metadata requests where applicable; not all operations and not provider cache tokens. No naive hit ratio.",
+            "actual_selection_counts": {
+              "explicit_model_skill_occurrences": 0,
+              "closure_added_skill_occurrences": 0,
+              "resolved_skill_occurrences": 64,
+              "agent_occurrences": 50
+            },
+            "families": {
+              "architecture": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 0
+              },
+              "code-audit": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 3
+              },
+              "data-analysis": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 0
+              },
+              "debugging": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 0
+              },
+              "documentation": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 0
+              },
+              "multi-stage": {
+                "tasks": 4,
+                "stages": 8,
+                "exact_stages": 0
+              },
+              "programming": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 3
+              },
+              "project-management": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 2
+              },
+              "testing": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 3
+              }
+            },
+            "failure_categories": {
+              "stages_with_unallowed_local_selection": 27,
+              "stages_failed_request_source_guard": 27,
+              "stages_missing_required_skill": 20,
+              "stages_missing_required_agent": 4
+            },
+            "failure_category_unit": "Overlapping stage counts with at least one error, not group populations",
+            "failed_or_missing_cases": [
+              {
+                "case_id": "h08-013",
+                "status": "REJECTED_FIRST_ATTEMPT",
+                "phase": "preparation",
+                "reason": "Preparation rejected: INCOMPLETE"
+              }
+            ]
+          },
+          "cached": {
+            "complete_tasks": 35,
+            "planned_tasks": 36,
+            "exact_stages": 11,
+            "stages": 40,
+            "stage_metrics": {
+              "skills": {
+                "selected": 64,
+                "allowed_selected": 36,
+                "raw_required_groups": 49,
+                "required_groups": 49,
+                "matched_groups": 26,
+                "missing_groups": 23,
+                "false_id_count": 28,
+                "precision": 0.5625,
+                "required_group_recall": 0.5306122448979592,
+                "mixed_f1": 0.5460910151691949,
+                "strict_group_precision": 0.40625,
+                "strict_group_f1": 0.46017699115044247
+              },
+              "agents": {
+                "selected": 50,
+                "allowed_selected": 17,
+                "raw_required_groups": 9,
+                "required_groups": 9,
+                "matched_groups": 5,
+                "missing_groups": 4,
+                "false_id_count": 33,
+                "precision": 0.34,
+                "required_group_recall": 0.5555555555555556,
+                "mixed_f1": 0.4218362282878412,
+                "strict_group_precision": 0.1,
+                "strict_group_f1": 0.16949152542372883
+              },
+              "sources": {
+                "selected": 153,
+                "allowed_selected": 92,
+                "raw_required_groups": 98,
+                "required_groups": 98,
+                "matched_groups": 70,
+                "missing_groups": 28,
+                "false_id_count": 61,
+                "precision": 0.6013071895424836,
+                "required_group_recall": 0.7142857142857143,
+                "mixed_f1": 0.6529453513129879,
+                "strict_group_precision": 0.45751633986928103,
+                "strict_group_f1": 0.5577689243027888
+              }
+            },
+            "task_union_metrics": {
+              "skills": {
+                "selected": 59,
+                "allowed_selected": 35,
+                "raw_required_groups": 49,
+                "required_groups": 49,
+                "matched_groups": 26,
+                "missing_groups": 23,
+                "false_id_count": 24,
+                "precision": 0.5932203389830508,
+                "required_group_recall": 0.5306122448979592,
+                "mixed_f1": 0.5601723607263774,
+                "strict_group_precision": 0.4406779661016949,
+                "strict_group_f1": 0.4814814814814815
+              },
+              "agents": {
+                "selected": 47,
+                "allowed_selected": 18,
+                "raw_required_groups": 9,
+                "required_groups": 9,
+                "matched_groups": 5,
+                "missing_groups": 4,
+                "false_id_count": 29,
+                "precision": 0.3829787234042553,
+                "required_group_recall": 0.5555555555555556,
+                "mixed_f1": 0.4534005037783375,
+                "strict_group_precision": 0.10638297872340426,
+                "strict_group_f1": 0.17857142857142855
+              },
+              "sources": {
+                "selected": 141,
+                "allowed_selected": 88,
+                "raw_required_groups": 98,
+                "required_groups": 94,
+                "matched_groups": 66,
+                "missing_groups": 28,
+                "false_id_count": 53,
+                "precision": 0.624113475177305,
+                "required_group_recall": 0.7021276595744681,
+                "mixed_f1": 0.6608260325406758,
+                "strict_group_precision": 0.46808510638297873,
+                "strict_group_f1": 0.5617021276595745
+              }
+            },
+            "gates": {
+              "first_attempt_complete": {
+                "status": "FAIL",
+                "complete_tasks": 35,
+                "planned": 36
+              },
+              "skill_required_group_recall": {
+                "status": "FAIL",
+                "recall": 0.5306122448979592,
+                "missing_groups": 23,
+                "required": 1.0
+              },
+              "whole_stage_exact": {
+                "status": "FAIL",
+                "exact": 11,
+                "stages": 40,
+                "fraction": 0.275,
+                "required": 0.95
+              },
+              "mandatory_and_selected_dependencies": {
+                "status": "FAIL",
+                "retained_tasks": 35,
+                "planned": 36
+              },
+              "identity_consistency": {
+                "status": "UNQUALIFIED",
+                "verified_outputs": 35,
+                "missing_or_failed": 1
+              }
+            },
+            "owner_gate": "FAIL",
+            "context_diagnostic": {
+              "planned_pairs": 36,
+              "comparable_pairs": 35,
+              "whole_cohort_comparability": "UNQUALIFIED",
+              "median_packet_reduction": 0.9366483596006758,
+              "body_reduction": {
+                "count": 35,
+                "minimum": 0.9069193923397789,
+                "median": 0.9640660323776927,
+                "maximum": 0.9838742608108159,
+                "sum": 33.52264000821631
+              },
+              "hard_reduction_gate": null,
+              "all_incorrect_comparable_pairs_included": true
+            },
+            "bytes": {
+              "metadata_bytes": {
+                "count": 35,
+                "minimum": 42584,
+                "median": 43325,
+                "maximum": 66308,
+                "sum": 1643713
+              },
+              "page_frame_bytes": {
+                "count": 35,
+                "minimum": 14552,
+                "median": 31185,
+                "maximum": 81836,
+                "sum": 1296750
+              },
+              "total_context_bytes": {
+                "count": 35,
+                "minimum": 57419,
+                "median": 73974,
+                "maximum": 144418,
+                "sum": 2940463
+              },
+              "original_body_bytes": {
+                "count": 35,
+                "minimum": 13032,
+                "median": 29040,
+                "maximum": 75223,
+                "sum": 1193927
+              }
+            },
+            "logical_unique_deliveries_total_bytes": 2940463,
+            "request_plus_proposal_plus_logical_delivery_artifact_proxy_bytes": null,
+            "proxy_scope": "Complete request already includes catalog; model input/proposal shared once across AI/HYBRID, not charged twice in experiment totals. Logical one-delivery-per-task sizes exclude timing/verification repeats and unavailable provider/tool rendering overhead.",
+            "semantic_omissions": {
+              "required_root_skill_groups": 43,
+              "missing_root_skill_groups": 20,
+              "required_projected_prerequisite_groups": 6,
+              "missing_projected_prerequisite_groups": 3,
+              "missing_required_agent_groups": 4,
+              "missing_required_source_groups": 28
+            },
+            "selected_closure_retention": {
+              "verified_stages": 39,
+              "transitive_selected_skill_occurrences": 64,
+              "selected_body_plus_mandatory_source_occurrences": 153,
+              "complete_tasks": 35,
+              "planned_tasks": 36,
+              "scope": "Actual selected closure retention is separate from semantic required-root recall"
+            },
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 35,
+                "minimum": 30733167,
+                "median": 32920375,
+                "maximum": 38695959,
+                "sum": 1161730714
+              },
+              "prepare_cpu_medians": {
+                "count": 35,
+                "minimum": 30722000,
+                "median": 32689000,
+                "maximum": 38483000,
+                "sum": 1154894000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 105,
+                "minimum": 1169459,
+                "median": 1281542,
+                "maximum": 1837458,
+                "sum": 136751251
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 105,
+                "minimum": 1170000,
+                "median": 1279000,
+                "maximum": 1718000,
+                "sum": 135995000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": "NOT_A_COLD_MEASUREMENT",
+              "cold_boundary_plus_prepare_wall_medians": "NOT_A_COLD_MEASUREMENT",
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation_and_prime": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 35,
+                  "minimum": 162633,
+                  "median": 165092,
+                  "maximum": 240534,
+                  "sum": 6197405
+                },
+                "python_traced_peak_bytes": {
+                  "count": 35,
+                  "minimum": 2159829,
+                  "median": 2160293,
+                  "maximum": 2162763,
+                  "sum": 75618048
+                },
+                "wall_ns": {
+                  "count": 35,
+                  "minimum": 72625625,
+                  "median": 79049125,
+                  "maximum": 95235542,
+                  "sum": 2801394416
+                },
+                "process_cpu_ns": {
+                  "count": 35,
+                  "minimum": 72499000,
+                  "median": 78866000,
+                  "maximum": 93791000,
+                  "sum": 2780312000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 35,
+                  "minimum": 1379746,
+                  "median": 1386901,
+                  "maximum": 1597289,
+                  "sum": 49792929
+                },
+                "python_traced_peak_bytes": {
+                  "count": 35,
+                  "minimum": 4056504,
+                  "median": 4061758,
+                  "maximum": 4152588,
+                  "sum": 142536414
+                },
+                "wall_ns": {
+                  "count": 35,
+                  "minimum": 612691250,
+                  "median": 643650875,
+                  "maximum": 730495500,
+                  "sum": 22900140415
+                },
+                "process_cpu_ns": {
+                  "count": 35,
+                  "minimum": 612045000,
+                  "median": 640150000,
+                  "maximum": 722533000,
+                  "sum": 22725868000
+                }
+              }
+            },
+            "raw_cumulative_cache_counters": {
+              "HIT": 35,
+              "INDEX_HIT": 0,
+              "INDEX_MISS": 35,
+              "INPUT_CHANGED": 0,
+              "MISS": 35,
+              "REQUEST_FAILED": 0,
+              "SELECTOR_CHANGED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "cache_after_verification_recapture_counters": {
+              "HIT": 35,
+              "INDEX_HIT": 0,
+              "INDEX_MISS": 35,
+              "INPUT_CHANGED": 0,
+              "MISS": 35,
+              "REQUEST_FAILED": 0,
+              "SELECTOR_CHANGED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "cache_counter_coverage": {
+              "completed_last_trial_hosts": 35,
+              "rejected_or_missing_host_counters": "UNAVAILABLE"
+            },
+            "cache_scope": "Sum of completed final trial host counters only, before/after outside-clock reference recapture separately. Rejected host counters are unavailable in raw evidence; not assumed0. Includes priming and metadata requests where applicable; not all operations and not provider cache tokens. No naive hit ratio.",
+            "actual_selection_counts": {
+              "explicit_model_skill_occurrences": 0,
+              "closure_added_skill_occurrences": 0,
+              "resolved_skill_occurrences": 64,
+              "agent_occurrences": 50
+            },
+            "families": {
+              "architecture": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 0
+              },
+              "code-audit": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 3
+              },
+              "data-analysis": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 0
+              },
+              "debugging": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 0
+              },
+              "documentation": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 0
+              },
+              "multi-stage": {
+                "tasks": 4,
+                "stages": 8,
+                "exact_stages": 0
+              },
+              "programming": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 3
+              },
+              "project-management": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 2
+              },
+              "testing": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 3
+              }
+            },
+            "failure_categories": {
+              "stages_with_unallowed_local_selection": 27,
+              "stages_failed_request_source_guard": 27,
+              "stages_missing_required_skill": 20,
+              "stages_missing_required_agent": 4
+            },
+            "failure_category_unit": "Overlapping stage counts with at least one error, not group populations",
+            "failed_or_missing_cases": [
+              {
+                "case_id": "h08-013",
+                "status": "NOT_RUN_CANNOT_PRIME",
+                "phase": null,
+                "reason": null
+              }
+            ]
+          }
+        },
+        "cache_equality": {
+          "status": "UNQUALIFIED",
+          "completed_pairs": 35,
+          "planned_pairs": 36,
+          "completed_scope_status": "PASS",
+          "scope": "Actual plan/quality/packet byte equality checked per successful case by driver; no success credit for absent cached output"
+        }
+      },
+      "AI_HOST": {
+        "modes": {
+          "fresh": {
+            "complete_tasks": 36,
+            "planned_tasks": 36,
+            "exact_stages": 36,
+            "stages": 40,
+            "stage_metrics": {
+              "skills": {
+                "selected": 50,
+                "allowed_selected": 50,
+                "raw_required_groups": 49,
+                "required_groups": 49,
+                "matched_groups": 49,
+                "missing_groups": 0,
+                "false_id_count": 0,
+                "precision": 1.0,
+                "required_group_recall": 1.0,
+                "mixed_f1": 1.0,
+                "strict_group_precision": 0.98,
+                "strict_group_f1": 0.98989898989899
+              },
+              "agents": {
+                "selected": 28,
+                "allowed_selected": 25,
+                "raw_required_groups": 9,
+                "required_groups": 9,
+                "matched_groups": 9,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.8928571428571429,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9433962264150945,
+                "strict_group_precision": 0.32142857142857145,
+                "strict_group_f1": 0.4864864864864865
+              },
+              "sources": {
+                "selected": 118,
+                "allowed_selected": 115,
+                "raw_required_groups": 98,
+                "required_groups": 98,
+                "matched_groups": 98,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.9745762711864406,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9871244635193133,
+                "strict_group_precision": 0.8305084745762712,
+                "strict_group_f1": 0.9074074074074074
+              }
+            },
+            "task_union_metrics": {
+              "skills": {
+                "selected": 50,
+                "allowed_selected": 50,
+                "raw_required_groups": 49,
+                "required_groups": 49,
+                "matched_groups": 49,
+                "missing_groups": 0,
+                "false_id_count": 0,
+                "precision": 1.0,
+                "required_group_recall": 1.0,
+                "mixed_f1": 1.0,
+                "strict_group_precision": 0.98,
+                "strict_group_f1": 0.98989898989899
+              },
+              "agents": {
+                "selected": 27,
+                "allowed_selected": 24,
+                "raw_required_groups": 9,
+                "required_groups": 9,
+                "matched_groups": 9,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.8888888888888888,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9411764705882353,
+                "strict_group_precision": 0.3333333333333333,
+                "strict_group_f1": 0.5
+              },
+              "sources": {
+                "selected": 113,
+                "allowed_selected": 110,
+                "raw_required_groups": 98,
+                "required_groups": 94,
+                "matched_groups": 94,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.9734513274336283,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9865470852017937,
+                "strict_group_precision": 0.831858407079646,
+                "strict_group_f1": 0.9082125603864734
+              }
+            },
+            "gates": {
+              "first_attempt_complete": {
+                "status": "PASS",
+                "complete_tasks": 36,
+                "planned": 36
+              },
+              "skill_required_group_recall": {
+                "status": "PASS",
+                "recall": 1.0,
+                "missing_groups": 0,
+                "required": 1.0
+              },
+              "whole_stage_exact": {
+                "status": "FAIL",
+                "exact": 36,
+                "stages": 40,
+                "fraction": 0.9,
+                "required": 0.95
+              },
+              "mandatory_and_selected_dependencies": {
+                "status": "PASS",
+                "retained_tasks": 36,
+                "planned": 36
+              },
+              "identity_consistency": {
+                "status": "PASS",
+                "verified_outputs": 36,
+                "missing_or_failed": 0
+              }
+            },
+            "owner_gate": "FAIL",
+            "context_diagnostic": {
+              "planned_pairs": 36,
+              "comparable_pairs": 36,
+              "whole_cohort_comparability": "QUALIFIED",
+              "median_packet_reduction": 0.9418608634437895,
+              "body_reduction": {
+                "count": 36,
+                "minimum": 0.9252427460777654,
+                "median": 0.9713338753125971,
+                "maximum": 0.9932660932575552,
+                "sum": 34.97423494924822
+              },
+              "hard_reduction_gate": null,
+              "all_incorrect_comparable_pairs_included": true
+            },
+            "bytes": {
+              "metadata_bytes": {
+                "count": 36,
+                "minimum": 27897,
+                "median": 42010.5,
+                "maximum": 55600,
+                "sum": 1536354
+              },
+              "page_frame_bytes": {
+                "count": 36,
+                "minimum": 6396,
+                "median": 25599.0,
+                "maximum": 66215,
+                "sum": 906162
+              },
+              "total_context_bytes": {
+                "count": 36,
+                "minimum": 34844,
+                "median": 67887.5,
+                "maximum": 121815,
+                "sum": 2442516
+              },
+              "original_body_bytes": {
+                "count": 36,
+                "minimum": 5442,
+                "median": 23166.5,
+                "maximum": 60415,
+                "sum": 828971
+              }
+            },
+            "logical_unique_deliveries_total_bytes": 2442516,
+            "request_plus_proposal_plus_logical_delivery_artifact_proxy_bytes": 2527877,
+            "proxy_scope": "Complete request already includes catalog; model input/proposal shared once across AI/HYBRID, not charged twice in experiment totals. Logical one-delivery-per-task sizes exclude timing/verification repeats and unavailable provider/tool rendering overhead.",
+            "semantic_omissions": {
+              "required_root_skill_groups": 43,
+              "missing_root_skill_groups": 0,
+              "required_projected_prerequisite_groups": 6,
+              "missing_projected_prerequisite_groups": 0,
+              "missing_required_agent_groups": 0,
+              "missing_required_source_groups": 0
+            },
+            "selected_closure_retention": {
+              "verified_stages": 40,
+              "transitive_selected_skill_occurrences": 50,
+              "selected_body_plus_mandatory_source_occurrences": 118,
+              "complete_tasks": 36,
+              "planned_tasks": 36,
+              "scope": "Actual selected closure retention is separate from semantic required-root recall"
+            },
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 36,
+                "minimum": 172392542,
+                "median": 181504479.0,
+                "maximum": 198691791,
+                "sum": 6601670626
+              },
+              "prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 172207000,
+                "median": 181142000.0,
+                "maximum": 197866000,
+                "sum": 6580549000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 108,
+                "minimum": 75564833,
+                "median": 80595187.5,
+                "maximum": 91666000,
+                "sum": 8743091585
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 108,
+                "minimum": 75509000,
+                "median": 80361000.0,
+                "maximum": 91434000,
+                "sum": 8714489000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 247716000,
+                "median": 260387500.0,
+                "maximum": 286360000,
+                "sum": 9471494000
+              },
+              "cold_boundary_plus_prepare_wall_medians": {
+                "count": 36,
+                "minimum": 247957375,
+                "median": 261189583.5,
+                "maximum": 287394916,
+                "sum": 9502492424
+              },
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation_and_prime": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 1364035,
+                  "median": 1538176.5,
+                  "maximum": 1630231,
+                  "sum": 55012671
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 4516807,
+                  "median": 4524905.0,
+                  "maximum": 4577206,
+                  "sum": 163060621
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 820231792,
+                  "median": 859923937.5,
+                  "maximum": 929048417,
+                  "sum": 31092935836
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 819306000,
+                  "median": 856470000.0,
+                  "maximum": 925138000,
+                  "sum": 30968666000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "python_traced_peak_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "wall_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "process_cpu_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                }
+              }
+            },
+            "raw_cumulative_cache_counters": {
+              "HIT": 0,
+              "INDEX_HIT": 0,
+              "INDEX_MISS": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 36,
+              "REQUEST_FAILED": 0,
+              "SELECTOR_CHANGED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "cache_after_verification_recapture_counters": {
+              "HIT": 36,
+              "INDEX_HIT": 0,
+              "INDEX_MISS": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 36,
+              "REQUEST_FAILED": 0,
+              "SELECTOR_CHANGED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "cache_counter_coverage": {
+              "completed_last_trial_hosts": 36,
+              "rejected_or_missing_host_counters": "NOT_APPLICABLE"
+            },
+            "cache_scope": "Sum of completed final trial host counters only, before/after outside-clock reference recapture separately. Rejected host counters are unavailable in raw evidence; not assumed0. Includes priming and metadata requests where applicable; not all operations and not provider cache tokens. No naive hit ratio.",
+            "actual_selection_counts": {
+              "explicit_model_skill_occurrences": 50,
+              "closure_added_skill_occurrences": 0,
+              "resolved_skill_occurrences": 50,
+              "agent_occurrences": 28
+            },
+            "families": {
+              "architecture": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "code-audit": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "data-analysis": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "debugging": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "documentation": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 2
+              },
+              "multi-stage": {
+                "tasks": 4,
+                "stages": 8,
+                "exact_stages": 6
+              },
+              "programming": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "project-management": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "testing": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              }
+            },
+            "failure_categories": {
+              "stages_with_unallowed_local_selection": 3,
+              "stages_failed_request_source_guard": 4,
+              "locally_exact_stages_failed_request_source_guard": 1
+            },
+            "failure_category_unit": "Overlapping stage counts with at least one error, not group populations",
+            "failed_or_missing_cases": []
+          },
+          "cached": {
+            "complete_tasks": 36,
+            "planned_tasks": 36,
+            "exact_stages": 36,
+            "stages": 40,
+            "stage_metrics": {
+              "skills": {
+                "selected": 50,
+                "allowed_selected": 50,
+                "raw_required_groups": 49,
+                "required_groups": 49,
+                "matched_groups": 49,
+                "missing_groups": 0,
+                "false_id_count": 0,
+                "precision": 1.0,
+                "required_group_recall": 1.0,
+                "mixed_f1": 1.0,
+                "strict_group_precision": 0.98,
+                "strict_group_f1": 0.98989898989899
+              },
+              "agents": {
+                "selected": 28,
+                "allowed_selected": 25,
+                "raw_required_groups": 9,
+                "required_groups": 9,
+                "matched_groups": 9,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.8928571428571429,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9433962264150945,
+                "strict_group_precision": 0.32142857142857145,
+                "strict_group_f1": 0.4864864864864865
+              },
+              "sources": {
+                "selected": 118,
+                "allowed_selected": 115,
+                "raw_required_groups": 98,
+                "required_groups": 98,
+                "matched_groups": 98,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.9745762711864406,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9871244635193133,
+                "strict_group_precision": 0.8305084745762712,
+                "strict_group_f1": 0.9074074074074074
+              }
+            },
+            "task_union_metrics": {
+              "skills": {
+                "selected": 50,
+                "allowed_selected": 50,
+                "raw_required_groups": 49,
+                "required_groups": 49,
+                "matched_groups": 49,
+                "missing_groups": 0,
+                "false_id_count": 0,
+                "precision": 1.0,
+                "required_group_recall": 1.0,
+                "mixed_f1": 1.0,
+                "strict_group_precision": 0.98,
+                "strict_group_f1": 0.98989898989899
+              },
+              "agents": {
+                "selected": 27,
+                "allowed_selected": 24,
+                "raw_required_groups": 9,
+                "required_groups": 9,
+                "matched_groups": 9,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.8888888888888888,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9411764705882353,
+                "strict_group_precision": 0.3333333333333333,
+                "strict_group_f1": 0.5
+              },
+              "sources": {
+                "selected": 113,
+                "allowed_selected": 110,
+                "raw_required_groups": 98,
+                "required_groups": 94,
+                "matched_groups": 94,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.9734513274336283,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9865470852017937,
+                "strict_group_precision": 0.831858407079646,
+                "strict_group_f1": 0.9082125603864734
+              }
+            },
+            "gates": {
+              "first_attempt_complete": {
+                "status": "PASS",
+                "complete_tasks": 36,
+                "planned": 36
+              },
+              "skill_required_group_recall": {
+                "status": "PASS",
+                "recall": 1.0,
+                "missing_groups": 0,
+                "required": 1.0
+              },
+              "whole_stage_exact": {
+                "status": "FAIL",
+                "exact": 36,
+                "stages": 40,
+                "fraction": 0.9,
+                "required": 0.95
+              },
+              "mandatory_and_selected_dependencies": {
+                "status": "PASS",
+                "retained_tasks": 36,
+                "planned": 36
+              },
+              "identity_consistency": {
+                "status": "PASS",
+                "verified_outputs": 36,
+                "missing_or_failed": 0
+              }
+            },
+            "owner_gate": "FAIL",
+            "context_diagnostic": {
+              "planned_pairs": 36,
+              "comparable_pairs": 36,
+              "whole_cohort_comparability": "QUALIFIED",
+              "median_packet_reduction": 0.9418608634437895,
+              "body_reduction": {
+                "count": 36,
+                "minimum": 0.9252427460777654,
+                "median": 0.9713338753125971,
+                "maximum": 0.9932660932575552,
+                "sum": 34.97423494924822
+              },
+              "hard_reduction_gate": null,
+              "all_incorrect_comparable_pairs_included": true
+            },
+            "bytes": {
+              "metadata_bytes": {
+                "count": 36,
+                "minimum": 27897,
+                "median": 42010.5,
+                "maximum": 55600,
+                "sum": 1536354
+              },
+              "page_frame_bytes": {
+                "count": 36,
+                "minimum": 6396,
+                "median": 25599.0,
+                "maximum": 66215,
+                "sum": 906162
+              },
+              "total_context_bytes": {
+                "count": 36,
+                "minimum": 34844,
+                "median": 67887.5,
+                "maximum": 121815,
+                "sum": 2442516
+              },
+              "original_body_bytes": {
+                "count": 36,
+                "minimum": 5442,
+                "median": 23166.5,
+                "maximum": 60415,
+                "sum": 828971
+              }
+            },
+            "logical_unique_deliveries_total_bytes": 2442516,
+            "request_plus_proposal_plus_logical_delivery_artifact_proxy_bytes": 2527877,
+            "proxy_scope": "Complete request already includes catalog; model input/proposal shared once across AI/HYBRID, not charged twice in experiment totals. Logical one-delivery-per-task sizes exclude timing/verification repeats and unavailable provider/tool rendering overhead.",
+            "semantic_omissions": {
+              "required_root_skill_groups": 43,
+              "missing_root_skill_groups": 0,
+              "required_projected_prerequisite_groups": 6,
+              "missing_projected_prerequisite_groups": 0,
+              "missing_required_agent_groups": 0,
+              "missing_required_source_groups": 0
+            },
+            "selected_closure_retention": {
+              "verified_stages": 40,
+              "transitive_selected_skill_occurrences": 50,
+              "selected_body_plus_mandatory_source_occurrences": 118,
+              "complete_tasks": 36,
+              "planned_tasks": 36,
+              "scope": "Actual selected closure retention is separate from semantic required-root recall"
+            },
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 36,
+                "minimum": 40772583,
+                "median": 44800292.0,
+                "maximum": 52172042,
+                "sum": 1614796834
+              },
+              "prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 40738000,
+                "median": 44717500.0,
+                "maximum": 51512000,
+                "sum": 1608847000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 108,
+                "minimum": 74950459,
+                "median": 81120021.5,
+                "maximum": 95491417,
+                "sum": 8804670133
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 108,
+                "minimum": 74890000,
+                "median": 80545000.0,
+                "maximum": 94715000,
+                "sum": 8769325000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": "NOT_A_COLD_MEASUREMENT",
+              "cold_boundary_plus_prepare_wall_medians": "NOT_A_COLD_MEASUREMENT",
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation_and_prime": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 107395,
+                  "median": 143702.5,
+                  "maximum": 179342,
+                  "sum": 5239857
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 2233031,
+                  "median": 2234069.0,
+                  "maximum": 2235622,
+                  "sum": 80427271
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 92656500,
+                  "median": 101573916.5,
+                  "maximum": 116498583,
+                  "sum": 3717696876
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 92588000,
+                  "median": 101213000.0,
+                  "maximum": 114905000,
+                  "sum": 3695002000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 1375352,
+                  "median": 1537911.0,
+                  "maximum": 1638018,
+                  "sum": 55170146
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 4460489,
+                  "median": 4524454.5,
+                  "maximum": 4554686,
+                  "sum": 162931037
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 809499208,
+                  "median": 855739333.0,
+                  "maximum": 926075875,
+                  "sum": 30963492374
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 808679000,
+                  "median": 853080000.0,
+                  "maximum": 919455000,
+                  "sum": 30860264000
+                }
+              }
+            },
+            "raw_cumulative_cache_counters": {
+              "HIT": 36,
+              "INDEX_HIT": 0,
+              "INDEX_MISS": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 36,
+              "REQUEST_FAILED": 0,
+              "SELECTOR_CHANGED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "cache_after_verification_recapture_counters": {
+              "HIT": 72,
+              "INDEX_HIT": 0,
+              "INDEX_MISS": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 36,
+              "REQUEST_FAILED": 0,
+              "SELECTOR_CHANGED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "cache_counter_coverage": {
+              "completed_last_trial_hosts": 36,
+              "rejected_or_missing_host_counters": "NOT_APPLICABLE"
+            },
+            "cache_scope": "Sum of completed final trial host counters only, before/after outside-clock reference recapture separately. Rejected host counters are unavailable in raw evidence; not assumed0. Includes priming and metadata requests where applicable; not all operations and not provider cache tokens. No naive hit ratio.",
+            "actual_selection_counts": {
+              "explicit_model_skill_occurrences": 50,
+              "closure_added_skill_occurrences": 0,
+              "resolved_skill_occurrences": 50,
+              "agent_occurrences": 28
+            },
+            "families": {
+              "architecture": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "code-audit": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "data-analysis": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "debugging": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "documentation": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 2
+              },
+              "multi-stage": {
+                "tasks": 4,
+                "stages": 8,
+                "exact_stages": 6
+              },
+              "programming": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "project-management": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "testing": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              }
+            },
+            "failure_categories": {
+              "stages_with_unallowed_local_selection": 3,
+              "stages_failed_request_source_guard": 4,
+              "locally_exact_stages_failed_request_source_guard": 1
+            },
+            "failure_category_unit": "Overlapping stage counts with at least one error, not group populations",
+            "failed_or_missing_cases": []
+          }
+        },
+        "cache_equality": {
+          "status": "PASS",
+          "completed_pairs": 36,
+          "planned_pairs": 36,
+          "completed_scope_status": "PASS",
+          "scope": "Actual plan/quality/packet byte equality checked per successful case by driver; no success credit for absent cached output"
+        }
+      },
+      "HYBRID": {
+        "modes": {
+          "fresh": {
+            "complete_tasks": 36,
+            "planned_tasks": 36,
+            "exact_stages": 36,
+            "stages": 40,
+            "stage_metrics": {
+              "skills": {
+                "selected": 50,
+                "allowed_selected": 50,
+                "raw_required_groups": 49,
+                "required_groups": 49,
+                "matched_groups": 49,
+                "missing_groups": 0,
+                "false_id_count": 0,
+                "precision": 1.0,
+                "required_group_recall": 1.0,
+                "mixed_f1": 1.0,
+                "strict_group_precision": 0.98,
+                "strict_group_f1": 0.98989898989899
+              },
+              "agents": {
+                "selected": 28,
+                "allowed_selected": 25,
+                "raw_required_groups": 9,
+                "required_groups": 9,
+                "matched_groups": 9,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.8928571428571429,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9433962264150945,
+                "strict_group_precision": 0.32142857142857145,
+                "strict_group_f1": 0.4864864864864865
+              },
+              "sources": {
+                "selected": 118,
+                "allowed_selected": 115,
+                "raw_required_groups": 98,
+                "required_groups": 98,
+                "matched_groups": 98,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.9745762711864406,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9871244635193133,
+                "strict_group_precision": 0.8305084745762712,
+                "strict_group_f1": 0.9074074074074074
+              }
+            },
+            "task_union_metrics": {
+              "skills": {
+                "selected": 50,
+                "allowed_selected": 50,
+                "raw_required_groups": 49,
+                "required_groups": 49,
+                "matched_groups": 49,
+                "missing_groups": 0,
+                "false_id_count": 0,
+                "precision": 1.0,
+                "required_group_recall": 1.0,
+                "mixed_f1": 1.0,
+                "strict_group_precision": 0.98,
+                "strict_group_f1": 0.98989898989899
+              },
+              "agents": {
+                "selected": 27,
+                "allowed_selected": 24,
+                "raw_required_groups": 9,
+                "required_groups": 9,
+                "matched_groups": 9,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.8888888888888888,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9411764705882353,
+                "strict_group_precision": 0.3333333333333333,
+                "strict_group_f1": 0.5
+              },
+              "sources": {
+                "selected": 113,
+                "allowed_selected": 110,
+                "raw_required_groups": 98,
+                "required_groups": 94,
+                "matched_groups": 94,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.9734513274336283,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9865470852017937,
+                "strict_group_precision": 0.831858407079646,
+                "strict_group_f1": 0.9082125603864734
+              }
+            },
+            "gates": {
+              "first_attempt_complete": {
+                "status": "PASS",
+                "complete_tasks": 36,
+                "planned": 36
+              },
+              "skill_required_group_recall": {
+                "status": "PASS",
+                "recall": 1.0,
+                "missing_groups": 0,
+                "required": 1.0
+              },
+              "whole_stage_exact": {
+                "status": "FAIL",
+                "exact": 36,
+                "stages": 40,
+                "fraction": 0.9,
+                "required": 0.95
+              },
+              "mandatory_and_selected_dependencies": {
+                "status": "PASS",
+                "retained_tasks": 36,
+                "planned": 36
+              },
+              "identity_consistency": {
+                "status": "PASS",
+                "verified_outputs": 36,
+                "missing_or_failed": 0
+              }
+            },
+            "owner_gate": "FAIL",
+            "context_diagnostic": {
+              "planned_pairs": 36,
+              "comparable_pairs": 36,
+              "whole_cohort_comparability": "QUALIFIED",
+              "median_packet_reduction": 0.9418608634437895,
+              "body_reduction": {
+                "count": 36,
+                "minimum": 0.9252427460777654,
+                "median": 0.9713338753125971,
+                "maximum": 0.9932660932575552,
+                "sum": 34.97423494924822
+              },
+              "hard_reduction_gate": null,
+              "all_incorrect_comparable_pairs_included": true
+            },
+            "bytes": {
+              "metadata_bytes": {
+                "count": 36,
+                "minimum": 27897,
+                "median": 42010.5,
+                "maximum": 55600,
+                "sum": 1536354
+              },
+              "page_frame_bytes": {
+                "count": 36,
+                "minimum": 6396,
+                "median": 25599.0,
+                "maximum": 66215,
+                "sum": 906162
+              },
+              "total_context_bytes": {
+                "count": 36,
+                "minimum": 34844,
+                "median": 67887.5,
+                "maximum": 121815,
+                "sum": 2442516
+              },
+              "original_body_bytes": {
+                "count": 36,
+                "minimum": 5442,
+                "median": 23166.5,
+                "maximum": 60415,
+                "sum": 828971
+              }
+            },
+            "logical_unique_deliveries_total_bytes": 2442516,
+            "request_plus_proposal_plus_logical_delivery_artifact_proxy_bytes": 2527877,
+            "proxy_scope": "Complete request already includes catalog; model input/proposal shared once across AI/HYBRID, not charged twice in experiment totals. Logical one-delivery-per-task sizes exclude timing/verification repeats and unavailable provider/tool rendering overhead.",
+            "semantic_omissions": {
+              "required_root_skill_groups": 43,
+              "missing_root_skill_groups": 0,
+              "required_projected_prerequisite_groups": 6,
+              "missing_projected_prerequisite_groups": 0,
+              "missing_required_agent_groups": 0,
+              "missing_required_source_groups": 0
+            },
+            "selected_closure_retention": {
+              "verified_stages": 40,
+              "transitive_selected_skill_occurrences": 50,
+              "selected_body_plus_mandatory_source_occurrences": 118,
+              "complete_tasks": 36,
+              "planned_tasks": 36,
+              "scope": "Actual selected closure retention is separate from semantic required-root recall"
+            },
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 36,
+                "minimum": 173074959,
+                "median": 185902041.5,
+                "maximum": 209988042,
+                "sum": 6751395044
+              },
+              "prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 172913000,
+                "median": 185160500.0,
+                "maximum": 206825000,
+                "sum": 6724170000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 108,
+                "minimum": 74536541,
+                "median": 81617604.5,
+                "maximum": 102718917,
+                "sum": 8885377375
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 108,
+                "minimum": 74465000,
+                "median": 81344500.0,
+                "maximum": 99813000,
+                "sum": 8845425000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 252304000,
+                "median": 266325000.0,
+                "maximum": 306638000,
+                "sum": 9672992000
+              },
+              "cold_boundary_plus_prepare_wall_medians": {
+                "count": 36,
+                "minimum": 252549043,
+                "median": 267125584.0,
+                "maximum": 312706959,
+                "sum": 9713101549
+              },
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation_and_prime": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 1373437,
+                  "median": 1538583.0,
+                  "maximum": 1635622,
+                  "sum": 55265934
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 4516735,
+                  "median": 4525192.0,
+                  "maximum": 4572519,
+                  "sum": 163063176
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 818350500,
+                  "median": 871483562.5,
+                  "maximum": 922783750,
+                  "sum": 31484042043
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 815574000,
+                  "median": 869322500.0,
+                  "maximum": 919178000,
+                  "sum": 31346675000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "python_traced_peak_bytes": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "wall_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                },
+                "process_cpu_ns": {
+                  "count": 0,
+                  "minimum": null,
+                  "median": null,
+                  "maximum": null,
+                  "sum": 0
+                }
+              }
+            },
+            "raw_cumulative_cache_counters": {
+              "HIT": 0,
+              "INDEX_HIT": 0,
+              "INDEX_MISS": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 36,
+              "REQUEST_FAILED": 0,
+              "SELECTOR_CHANGED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "cache_after_verification_recapture_counters": {
+              "HIT": 36,
+              "INDEX_HIT": 0,
+              "INDEX_MISS": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 36,
+              "REQUEST_FAILED": 0,
+              "SELECTOR_CHANGED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "cache_counter_coverage": {
+              "completed_last_trial_hosts": 36,
+              "rejected_or_missing_host_counters": "NOT_APPLICABLE"
+            },
+            "cache_scope": "Sum of completed final trial host counters only, before/after outside-clock reference recapture separately. Rejected host counters are unavailable in raw evidence; not assumed0. Includes priming and metadata requests where applicable; not all operations and not provider cache tokens. No naive hit ratio.",
+            "actual_selection_counts": {
+              "explicit_model_skill_occurrences": 50,
+              "closure_added_skill_occurrences": 0,
+              "resolved_skill_occurrences": 50,
+              "agent_occurrences": 28
+            },
+            "families": {
+              "architecture": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "code-audit": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "data-analysis": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "debugging": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "documentation": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 2
+              },
+              "multi-stage": {
+                "tasks": 4,
+                "stages": 8,
+                "exact_stages": 6
+              },
+              "programming": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "project-management": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "testing": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              }
+            },
+            "failure_categories": {
+              "stages_with_unallowed_local_selection": 3,
+              "stages_failed_request_source_guard": 4,
+              "locally_exact_stages_failed_request_source_guard": 1
+            },
+            "failure_category_unit": "Overlapping stage counts with at least one error, not group populations",
+            "failed_or_missing_cases": []
+          },
+          "cached": {
+            "complete_tasks": 36,
+            "planned_tasks": 36,
+            "exact_stages": 36,
+            "stages": 40,
+            "stage_metrics": {
+              "skills": {
+                "selected": 50,
+                "allowed_selected": 50,
+                "raw_required_groups": 49,
+                "required_groups": 49,
+                "matched_groups": 49,
+                "missing_groups": 0,
+                "false_id_count": 0,
+                "precision": 1.0,
+                "required_group_recall": 1.0,
+                "mixed_f1": 1.0,
+                "strict_group_precision": 0.98,
+                "strict_group_f1": 0.98989898989899
+              },
+              "agents": {
+                "selected": 28,
+                "allowed_selected": 25,
+                "raw_required_groups": 9,
+                "required_groups": 9,
+                "matched_groups": 9,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.8928571428571429,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9433962264150945,
+                "strict_group_precision": 0.32142857142857145,
+                "strict_group_f1": 0.4864864864864865
+              },
+              "sources": {
+                "selected": 118,
+                "allowed_selected": 115,
+                "raw_required_groups": 98,
+                "required_groups": 98,
+                "matched_groups": 98,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.9745762711864406,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9871244635193133,
+                "strict_group_precision": 0.8305084745762712,
+                "strict_group_f1": 0.9074074074074074
+              }
+            },
+            "task_union_metrics": {
+              "skills": {
+                "selected": 50,
+                "allowed_selected": 50,
+                "raw_required_groups": 49,
+                "required_groups": 49,
+                "matched_groups": 49,
+                "missing_groups": 0,
+                "false_id_count": 0,
+                "precision": 1.0,
+                "required_group_recall": 1.0,
+                "mixed_f1": 1.0,
+                "strict_group_precision": 0.98,
+                "strict_group_f1": 0.98989898989899
+              },
+              "agents": {
+                "selected": 27,
+                "allowed_selected": 24,
+                "raw_required_groups": 9,
+                "required_groups": 9,
+                "matched_groups": 9,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.8888888888888888,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9411764705882353,
+                "strict_group_precision": 0.3333333333333333,
+                "strict_group_f1": 0.5
+              },
+              "sources": {
+                "selected": 113,
+                "allowed_selected": 110,
+                "raw_required_groups": 98,
+                "required_groups": 94,
+                "matched_groups": 94,
+                "missing_groups": 0,
+                "false_id_count": 3,
+                "precision": 0.9734513274336283,
+                "required_group_recall": 1.0,
+                "mixed_f1": 0.9865470852017937,
+                "strict_group_precision": 0.831858407079646,
+                "strict_group_f1": 0.9082125603864734
+              }
+            },
+            "gates": {
+              "first_attempt_complete": {
+                "status": "PASS",
+                "complete_tasks": 36,
+                "planned": 36
+              },
+              "skill_required_group_recall": {
+                "status": "PASS",
+                "recall": 1.0,
+                "missing_groups": 0,
+                "required": 1.0
+              },
+              "whole_stage_exact": {
+                "status": "FAIL",
+                "exact": 36,
+                "stages": 40,
+                "fraction": 0.9,
+                "required": 0.95
+              },
+              "mandatory_and_selected_dependencies": {
+                "status": "PASS",
+                "retained_tasks": 36,
+                "planned": 36
+              },
+              "identity_consistency": {
+                "status": "PASS",
+                "verified_outputs": 36,
+                "missing_or_failed": 0
+              }
+            },
+            "owner_gate": "FAIL",
+            "context_diagnostic": {
+              "planned_pairs": 36,
+              "comparable_pairs": 36,
+              "whole_cohort_comparability": "QUALIFIED",
+              "median_packet_reduction": 0.9418608634437895,
+              "body_reduction": {
+                "count": 36,
+                "minimum": 0.9252427460777654,
+                "median": 0.9713338753125971,
+                "maximum": 0.9932660932575552,
+                "sum": 34.97423494924822
+              },
+              "hard_reduction_gate": null,
+              "all_incorrect_comparable_pairs_included": true
+            },
+            "bytes": {
+              "metadata_bytes": {
+                "count": 36,
+                "minimum": 27897,
+                "median": 42010.5,
+                "maximum": 55600,
+                "sum": 1536354
+              },
+              "page_frame_bytes": {
+                "count": 36,
+                "minimum": 6396,
+                "median": 25599.0,
+                "maximum": 66215,
+                "sum": 906162
+              },
+              "total_context_bytes": {
+                "count": 36,
+                "minimum": 34844,
+                "median": 67887.5,
+                "maximum": 121815,
+                "sum": 2442516
+              },
+              "original_body_bytes": {
+                "count": 36,
+                "minimum": 5442,
+                "median": 23166.5,
+                "maximum": 60415,
+                "sum": 828971
+              }
+            },
+            "logical_unique_deliveries_total_bytes": 2442516,
+            "request_plus_proposal_plus_logical_delivery_artifact_proxy_bytes": 2527877,
+            "proxy_scope": "Complete request already includes catalog; model input/proposal shared once across AI/HYBRID, not charged twice in experiment totals. Logical one-delivery-per-task sizes exclude timing/verification repeats and unavailable provider/tool rendering overhead.",
+            "semantic_omissions": {
+              "required_root_skill_groups": 43,
+              "missing_root_skill_groups": 0,
+              "required_projected_prerequisite_groups": 6,
+              "missing_projected_prerequisite_groups": 0,
+              "missing_required_agent_groups": 0,
+              "missing_required_source_groups": 0
+            },
+            "selected_closure_retention": {
+              "verified_stages": 40,
+              "transitive_selected_skill_occurrences": 50,
+              "selected_body_plus_mandatory_source_occurrences": 118,
+              "complete_tasks": 36,
+              "planned_tasks": 36,
+              "scope": "Actual selected closure retention is separate from semantic required-root recall"
+            },
+            "timing": {
+              "prepare_wall_medians": {
+                "count": 36,
+                "minimum": 41375917,
+                "median": 44645333.5,
+                "maximum": 50303292,
+                "sum": 1620660668
+              },
+              "prepare_cpu_medians": {
+                "count": 36,
+                "minimum": 41306000,
+                "median": 44566000.0,
+                "maximum": 49760000,
+                "sum": 1614559000
+              },
+              "boundary_setup_wall_trials": {
+                "count": 108,
+                "minimum": 76202875,
+                "median": 81439770.5,
+                "maximum": 101509709,
+                "sum": 8883016998
+              },
+              "boundary_setup_cpu_trials": {
+                "count": 108,
+                "minimum": 76152000,
+                "median": 81144500.0,
+                "maximum": 99386000,
+                "sum": 8842212000
+              },
+              "cold_boundary_plus_prepare_cpu_medians": "NOT_A_COLD_MEASUREMENT",
+              "cold_boundary_plus_prepare_wall_medians": "NOT_A_COLD_MEASUREMENT",
+              "trials_per_completed_task": 3,
+              "scope": "Source preparation only; fixture setup excluded; Session/proposal or WorkflowHost boundary setup recorded separately. No timing-equivalence or significance claim"
+            },
+            "allocation_and_prime": {
+              "separate_traced_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 107969,
+                  "median": 143788.5,
+                  "maximum": 179217,
+                  "sum": 5251808
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 2233298,
+                  "median": 2234084.0,
+                  "maximum": 2235034,
+                  "sum": 80427443
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 94179916,
+                  "median": 102950833.0,
+                  "maximum": 120561833,
+                  "sum": 3730791332
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 93616000,
+                  "median": 102579000.0,
+                  "maximum": 119701000,
+                  "sum": 3716135000
+                }
+              },
+              "separate_cache_prime_sample": {
+                "python_traced_current_bytes": {
+                  "count": 36,
+                  "minimum": 1390572,
+                  "median": 1537890.5,
+                  "maximum": 1630823,
+                  "sum": 55428048
+                },
+                "python_traced_peak_bytes": {
+                  "count": 36,
+                  "minimum": 4518566,
+                  "median": 4524545.5,
+                  "maximum": 4590286,
+                  "sum": 163092158
+                },
+                "wall_ns": {
+                  "count": 36,
+                  "minimum": 813493166,
+                  "median": 862236104.0,
+                  "maximum": 998145458,
+                  "sum": 31296643707
+                },
+                "process_cpu_ns": {
+                  "count": 36,
+                  "minimum": 812588000,
+                  "median": 859600000.0,
+                  "maximum": 991152000,
+                  "sum": 31162921000
+                }
+              }
+            },
+            "raw_cumulative_cache_counters": {
+              "HIT": 36,
+              "INDEX_HIT": 0,
+              "INDEX_MISS": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 36,
+              "REQUEST_FAILED": 0,
+              "SELECTOR_CHANGED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "cache_after_verification_recapture_counters": {
+              "HIT": 72,
+              "INDEX_HIT": 0,
+              "INDEX_MISS": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 36,
+              "REQUEST_FAILED": 0,
+              "SELECTOR_CHANGED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "cache_counter_coverage": {
+              "completed_last_trial_hosts": 36,
+              "rejected_or_missing_host_counters": "NOT_APPLICABLE"
+            },
+            "cache_scope": "Sum of completed final trial host counters only, before/after outside-clock reference recapture separately. Rejected host counters are unavailable in raw evidence; not assumed0. Includes priming and metadata requests where applicable; not all operations and not provider cache tokens. No naive hit ratio.",
+            "actual_selection_counts": {
+              "explicit_model_skill_occurrences": 50,
+              "closure_added_skill_occurrences": 0,
+              "resolved_skill_occurrences": 50,
+              "agent_occurrences": 28
+            },
+            "families": {
+              "architecture": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "code-audit": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "data-analysis": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "debugging": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "documentation": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 2
+              },
+              "multi-stage": {
+                "tasks": 4,
+                "stages": 8,
+                "exact_stages": 6
+              },
+              "programming": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "project-management": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              },
+              "testing": {
+                "tasks": 4,
+                "stages": 4,
+                "exact_stages": 4
+              }
+            },
+            "failure_categories": {
+              "stages_with_unallowed_local_selection": 3,
+              "stages_failed_request_source_guard": 4,
+              "locally_exact_stages_failed_request_source_guard": 1
+            },
+            "failure_category_unit": "Overlapping stage counts with at least one error, not group populations",
+            "failed_or_missing_cases": []
+          }
+        },
+        "cache_equality": {
+          "status": "PASS",
+          "completed_pairs": 36,
+          "planned_pairs": 36,
+          "completed_scope_status": "PASS",
+          "scope": "Actual plan/quality/packet byte equality checked per successful case by driver; no success credit for absent cached output"
+        }
+      }
+    },
+    "limitations": [
+      "Prior authoring07 evaluator knowledge and broad existing ROOT conversation context disclosed; not isolated inference",
+      "Current ROOT actual selection is cooperatively attested; JSON does not authenticate provider execution",
+      "AI/HYBRID32explicit serialization versus unchanged RULES legacy retrieval hints; no matched-budget/root-semantics claim",
+      "One immutable model choice set reused across AI/HYBRID; no feedback refinement",
+      "Byte reduction diagnostic, no90percent hard gate or token estimate",
+      "Python traced allocations are not RSS/native heap; pre-existing corpus excluded",
+      "Cached setup-plus-warm-prepare arithmetic excludes priming and is not a cold end-to-end measurement; report prepare and prime separately",
+      "Finite independently reviewed gold is a source-selection oracle, not task-execution or population-wide correctness proof"
+    ],
+    "full_reference": {
+      "status": "COMPLETE",
+      "metadata_bytes": 293102,
+      "frame_bytes": 874571,
+      "total_bytes": 1167673,
+      "body_bytes": 808149,
+      "samples": [
+        {
+          "boundary_setup_wall_ns": 1133500,
+          "boundary_setup_process_cpu_ns": 1134000,
+          "prepare_wall_ns": 429935125,
+          "prepare_process_cpu_ns": 427562000,
+          "total_cold_boundary_plus_prepare_wall_ns": 431068625,
+          "total_cold_boundary_plus_prepare_process_cpu_ns": 428696000,
+          "cache_before_timed_prepare": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 0,
+            "INPUT_CHANGED": 0,
+            "MISS": 0,
+            "REQUEST_FAILED": 0,
+            "SELECTOR_CHANGED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "cache_after_timed_prepare": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 0,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SELECTOR_CHANGED": 0,
+            "SOURCES_CHANGED": 0
+          }
+        },
+        {
+          "boundary_setup_wall_ns": 1085875,
+          "boundary_setup_process_cpu_ns": 1085000,
+          "prepare_wall_ns": 418667875,
+          "prepare_process_cpu_ns": 417683000,
+          "total_cold_boundary_plus_prepare_wall_ns": 419753750,
+          "total_cold_boundary_plus_prepare_process_cpu_ns": 418768000,
+          "cache_before_timed_prepare": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 0,
+            "INPUT_CHANGED": 0,
+            "MISS": 0,
+            "REQUEST_FAILED": 0,
+            "SELECTOR_CHANGED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "cache_after_timed_prepare": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 0,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SELECTOR_CHANGED": 0,
+            "SOURCES_CHANGED": 0
+          }
+        },
+        {
+          "boundary_setup_wall_ns": 1048334,
+          "boundary_setup_process_cpu_ns": 1048000,
+          "prepare_wall_ns": 420856584,
+          "prepare_process_cpu_ns": 419927000,
+          "total_cold_boundary_plus_prepare_wall_ns": 421904918,
+          "total_cold_boundary_plus_prepare_process_cpu_ns": 420975000,
+          "cache_before_timed_prepare": {
+            "HIT": 0,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 0,
+            "INPUT_CHANGED": 0,
+            "MISS": 0,
+            "REQUEST_FAILED": 0,
+            "SELECTOR_CHANGED": 0,
+            "SOURCES_CHANGED": 0
+          },
+          "cache_after_timed_prepare": {
+            "HIT": 1,
+            "INDEX_HIT": 0,
+            "INDEX_MISS": 0,
+            "INPUT_CHANGED": 0,
+            "MISS": 1,
+            "REQUEST_FAILED": 0,
+            "SELECTOR_CHANGED": 0,
+            "SOURCES_CHANGED": 0
+          }
+        }
+      ],
+      "allocation": {
+        "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+        "operation": "authoring08.prepare",
+        "process_cpu_ns": 1345804000,
+        "python_traced_current_bytes": 2121464,
+        "python_traced_peak_bytes": 4839805,
+        "status": "OK",
+        "timing_with_tracing": true,
+        "tracing_observation": "Start/end states only; changes between observations are not detected",
+        "wall_ns": 1352776334
+      },
+      "scope": "One task-invariant all-eligible reference preparation,3trials; no repeated model decision"
+    }
+  },
+  "actual_model_capture": {
+    "start": {
+      "utc": "2026-12-14T11:29:56.308103+00:00",
+      "monotonic_ns": 42666988028875,
+      "kind": "First actual root model input reveal, current host session; not provider inference timer"
+    },
+    "end_utc": "2026-12-14T11:34:23.110633+00:00",
+    "end_monotonic_ns": 42933789121083,
+    "elapsed_ns": 266801092208,
+    "proposal_sha256": "30ee61f00dd1ad80ef0bae346a8af7e3f15987e0a24c4132dd07a417f075b44e",
+    "proposal_bytes": 11995,
+    "alias_choice_bytes": 9546,
+    "scope": "Actual current ROOT session model choice, first capture; exact-alias serialization only. Includes tool/reading/serialization overhead, not pure inference. No provider API/native client launched; exact provider identity/usage/call count UNAVAILABLE. Two input displays truncated before bounded rereads; all36tasktexts and all83complete descriptions/prerequisites read before this capture; no gold/expected sets or outcomes seen; no selector/gold edits."
+  },
+  "actual_model_scope": {
+    "status": "EXECUTED_CURRENT_ROOT_SESSION_COOPERATIVE_CHOICES",
+    "provider_authentication": "NOT_ESTABLISHED_BY_JSON",
+    "automated_native_product_model_adapter": "NOT_RUN",
+    "confidence": "HIGH is a fixed transport field in benchmark shim, not a measured model confidence/calibration result; LOW/unresolved stops tested separately with synthetic data.",
+    "prior_context": "Existing ROOT conversation and earlier benchmark knowledge; new tasks/gold unseen during implementation. Procedural shared-filesystem separation, not independent technical isolation.",
+    "refinement": "No model/selector/gold/proposal change or rerun after outcomes; actual choices made once and shared across AI/HYBRID."
+  },
+  "four_failed_stages": [
+    {
+      "case_id": "h08-022",
+      "stage_id": "phase-1",
+      "extra_agent": "ecc/agent/doc-updater",
+      "cause": "Project-documentation role overextended to skill discovery-metadata editing; writing-skills already covered the task.",
+      "extra_original_source_bytes": 4376,
+      "extra_frame_bytes": 4883
+    },
+    {
+      "case_id": "h08-023",
+      "stage_id": "phase-1",
+      "extra_agent": "ecc/agent/doc-updater",
+      "cause": "Project-documentation role overextended to changed-skill quality review; stocktake guidance covered the requested scope.",
+      "extra_original_source_bytes": 4376,
+      "extra_frame_bytes": 4883
+    },
+    {
+      "case_id": "h08-035",
+      "stage_id": "phase-1",
+      "extra_agent": "ecc/agent/code-explorer",
+      "cause": "Investigation assignment was confused with executing code exploration; dispatch guidance was sufficient.",
+      "extra_original_source_bytes": 2585,
+      "extra_frame_bytes": 3054
+    },
+    {
+      "case_id": "h08-035",
+      "stage_id": "phase-2",
+      "extra_agent": null,
+      "cause": "Locally exact; prior stage extra Source fails the unchanged whole-request Source guard.",
+      "extra_original_source_bytes": 0,
+      "extra_frame_bytes": 0
+    }
+  ],
+  "failed_stage_totals": {
+    "false_agent_occurrences": 3,
+    "false_source_occurrences": 3,
+    "original_body_bytes": 11337,
+    "canonical_frame_bytes": 12820,
+    "whole_stage_failures": 4,
+    "missing_required_skill_groups": 0,
+    "missing_required_agent_groups": 0,
+    "missing_required_source_groups": 0
+  },
+  "causal_limits": "Role relevance/scope and task-phase interpretation, not lost dependency closure, authority grants or original-byte integrity. All50explicitSkill occurrences were already closed; HYBRID added0Skill occurrences, so no measured quality superiority over raw AI on this cohort.",
+  "capability_progress": {
+    "product_denominator": 87,
+    "summary": {
+      "Overall": {
+        "total": 87,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 73,
+            "percent": "83.91"
+          },
+          "IN_PROGRESS": {
+            "count": 8,
+            "percent": "9.20"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 73,
+            "percent": "83.91"
+          },
+          "PARTIAL": {
+            "count": 11,
+            "percent": "12.64"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "3.45"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 6,
+              "percent": "6.90"
+            },
+            "BLOCKED": {
+              "count": 3,
+              "percent": "3.45"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 9,
+              "percent": "10.34"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 3,
+              "percent": "3.45"
+            },
+            "BLOCKED": {
+              "count": 6,
+              "percent": "6.90"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 87,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Foundation": {
+        "total": 9,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 6,
+              "percent": "66.67"
+            },
+            "BLOCKED": {
+              "count": 3,
+              "percent": "33.33"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 9,
+              "percent": "100.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 3,
+              "percent": "33.33"
+            },
+            "BLOCKED": {
+              "count": 6,
+              "percent": "66.67"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 9,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "MVP": {
+        "total": 8,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 5,
+            "percent": "62.50"
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": "37.50"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 5,
+            "percent": "62.50"
+          },
+          "PARTIAL": {
+            "count": 3,
+            "percent": "37.50"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Alpha": {
+        "total": 32,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 30,
+            "percent": "93.75"
+          },
+          "IN_PROGRESS": {
+            "count": 2,
+            "percent": "6.25"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 30,
+            "percent": "93.75"
+          },
+          "PARTIAL": {
+            "count": 2,
+            "percent": "6.25"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Beta": {
+        "total": 24,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "RC": {
+        "total": 2,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Stable": {
+        "total": 1,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Future": {
+        "total": 11,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      }
+    },
+    "changed_rows": [
+      "UCF-001",
+      "UCF-012",
+      "UCF-052",
+      "UCF-082",
+      "UCF-083"
+    ],
+    "status_phase_platform_or_ecc_promotions": 0,
+    "ecc_parity": "All87NOT_RUN; structural accounting not functional parity"
+  },
+  "BP05_original_composite_acceptance": {
+    "total": 6,
+    "full_pass": 0,
+    "partial": 6,
+    "code_completion_percent": null,
+    "reason": "Native/installed/integrated original gates unchanged; finite source/model selection evidence is not original full-package closure"
+  },
+  "foundation": {
+    "open_count": 11,
+    "canonical_files_unchanged": true,
+    "items": {
+      "FND-L01": "BLOCKED",
+      "FND-L02": "PARTIAL",
+      "FND-L03": "PARTIAL",
+      "FND-L04": "PARTIAL",
+      "FND-L05": "PARTIAL",
+      "FND-L06": "BLOCKED",
+      "FND-L07": "PARTIAL",
+      "FND-L08": "PARTIAL",
+      "FND-L09": "PARTIAL",
+      "FND-L10": "BLOCKED",
+      "FND-L11": "PARTIAL"
+    },
+    "Seatbelt": "BLOCKED; no retry",
+    "FS_P03_B": "BLOCKED; no retry",
+    "runtime_sources_manifest_wheel_bootstrap_state_integrity": "PASS unchanged six protected reference hashes",
+    "C09_installed_allowlist": "UNCHANGED; new facade is source-only"
+  },
+  "independent_review": {
+    "source": {
+      "observed_utc": "2026-12-14T10:56:12.714896+00:00",
+      "source_fingerprint": "1448eb6c0176304ca458f77e224ebdacabb1e294ef5dad3acb315428803e87d7",
+      "reviewer": "Independent gold-blind source reviewer",
+      "status": "PASS_BOUNDED_SOURCE",
+      "tests": {
+        "normal": 18,
+        "optimized": 18,
+        "normal_seconds": "0.436",
+        "optimized_seconds": "0.442"
+      },
+      "findings": [
+        {
+          "severity": "P2",
+          "cause": "Explicit packet requirements dropped by original prototype",
+          "resolution": "Closed explicit2.0 shape; mandatory host roots/agents preserved, actions checked against hostallowlist and coveredbundle, carriedintoC08",
+          "status": "FIXED_RED_GREEN_AND_INDEPENDENT_REPRO"
+        }
+      ],
+      "C08_placement": "Relocated facade; only import/patch strings changed in tests/example; behavior unchanged independentlyretested",
+      "limits": "Source/data only; no sealedtask/gold/outcomes read; no realmodelquality/native/client qualification or billedusage claim"
+    },
+    "gold_and_protocol": "PASS before outcomes, separate source/novelty reviewer; final gold0c62dc5ca20f4d858d8edf95c6f0b7b77416a4a8db66da6dc1f9470dd7fb4834",
+    "offline_actual_regrade": {
+      "observed_utc": "2026-12-14T12:00:46.032585+00:00",
+      "status": "PASS_BOUNDED_INDEPENDENT_OFFLINE_REGRADE_AND_FINAL_DERIVED_DELTA",
+      "owner_quality_goal": "FAIL90%exact<95%",
+      "reviewer": "Independent gold/evaluation reviewer, distinct from implementer and evaluator author",
+      "basis": "Reviewer final messages/tool transcripts; no separate reviewer log; not a human GitHub approval",
+      "verified": {
+        "events": 111,
+        "arm_case_records": 108,
+        "complete_fresh_cached_outputs": 214,
+        "reconstructed_frame_hashes": 808,
+        "typed_reference_links": 39622,
+        "instruction_manifest_pins": 734,
+        "full_reference_sources": 84,
+        "full_reference_body_bytes": 808149,
+        "full_reference_packet_bytes": 1167673,
+        "required_root_groups": 43,
+        "required_prerequisite_groups": 6
+      },
+      "method": "Independent bitset maximum1:1matcher and rebuilt required/allowed sets from frozen gold; original-public-body frame/manifest reconstruction; no candidate/model rerun",
+      "primary_review": "Earlier686de672 aggregate reconstructed byte-for-byte from final52271fc2 by removing only documented additive fields/scope corrections; primary metrics unchanged",
+      "final_delta": "New root/prerequisite/closure counts, setup/totalCPU, cache-after-recapture coverage checked from existing raw, without repeated full regrade",
+      "artifact_sha256": {
+        "aggregate-08.json": "52271fc2dd461e683a37a82c3a5b7474973c02e90bdc4dccb58cb27351513872",
+        "score_08.py": "bcf9ff6afc2e9c316f03377e18781d242444761ce273c8f05056cd76537f8284",
+        "derivation-receipt-08.json": "b10e73c24b99d9cbe880eaf78350b99ab676ec283369f526b3dca1d991744eac",
+        "raw-run-08.ndjson": "ed1d5a863df32e20f2bbe04f23a17efab850bdcf430857f6c4c20543b181e081",
+        "completion-receipt-08.json": "a3e4ea82b7a85b0bdf36bbf965e58c370e133ab7093157e0d14d697fa20ed7b3"
+      },
+      "limits": [
+        "Procedural shared-filesystem separation and broad ROOT context, not isolated inference",
+        "No native/platform/provideridentity/token/rights/generalization qualification",
+        "JSON kind alone does not authenticate AI; actual ROOT first choices preserved as cooperative session observation",
+        "Cached timing excludes prime and is not cold end-to-end; fixedHIGH is transport data only"
+      ]
+    },
+    "final_public_report": {
+      "status": "PASS_BOUNDED_PUBLIC_REPORT_SOURCE_PRESERVATION",
+      "reviewed30_fingerprint": "7625a2bdb72dcbf20c3b0a8420bb386a21872a4f26c2afb2e5138b8658a23c00",
+      "tool_receipt": "b8d87b",
+      "scope": "Public aggregates arithmetic/claim boundaries, 87/11/C09 and source preservation,30links/limitedpatterns; prior18normal/-O tests reused; not native/full-quality qualification",
+      "pre_receipt_report_sha256": {
+        "docs/reports/bp05-authoring-08.md": "c797a65f0a827b8649d1ff7fe0e0e9c9f023f4da8fd4f3db9f000d2197300734",
+        "docs/reports/bp05-authoring-08.json": "5eec4e4e8da388304cd4b0a699badc372e13db44c7512bb6513f91d4fc5cad11"
+      },
+      "finalization": "Only these two reports receive receipt/check metadata and CommonMark editorial spaces after review; final2hashes recorded externally. No source, corpus, model, gold, register or other public-document change."
+    }
+  },
+  "checks": {
+    "integrity": {
+      "observed_utc": "2026-12-14T11:44:53.036924+00:00",
+      "checks": {
+        "src/arexon/cli/semantic.py": true,
+        "tests/test_bp05_semantic.py": true,
+        "examples/bp05_semantic.py": true,
+        "src/arexon/workflows/intents.py": true,
+        "src/arexon/workflows/matching.py": true,
+        "src/arexon/cli/workflow.py": true,
+        "src/arexon/performance/__init__.py": true,
+        "src/arexon/performance/matching.py": true,
+        "src/arexon/performance/quality.py": true,
+        "src/arexon/extensions/metadata.py": true,
+        "src/arexon/context/plan.py": true,
+        "src/arexon/context/delivery.py": true,
+        "src/arexon/contracts/validation.py": true,
+        "examples/bp05_public_corpus.py": true,
+        "examples/bp05_selection_quality.py": true,
+        "examples/bp05_scalability.py": true,
+        "examples/selection-quality/capabilities.json": true,
+        "examples/selection-quality/applicability.json": true,
+        "examples/selection-quality/corpus.json": true,
+        "examples/selection-quality/tasks.json": true,
+        "tests/test_bp05_selection_intents.py": true,
+        "docs/reports/foundation-limitations.json": true,
+        "docs/reports/foundation-limitations-matrix.csv": true,
+        "docs/reports/foundation-limitations-matrix.md": true,
+        "tools/lifecycle.py": true,
+        "protected_reference_1": true,
+        "protected_reference_2": true,
+        "protected_reference_3": true,
+        "protected_reference_4": true,
+        "protected_reference_5": true,
+        "protected_reference_6": true,
+        "model-proposal-08.json": true
+      },
+      "all_pass": true,
+      "register_changes": [
+        {
+          "id": "UCF-001",
+          "fields": [
+            "implementation_scope",
+            "qualification_scope",
+            "last_package",
+            "evidence_paths"
+          ]
+        },
+        {
+          "id": "UCF-012",
+          "fields": [
+            "implementation_scope",
+            "qualification_scope",
+            "last_package",
+            "evidence_paths"
+          ]
+        },
+        {
+          "id": "UCF-052",
+          "fields": [
+            "implementation_scope",
+            "qualification_scope",
+            "last_package",
+            "evidence_paths"
+          ]
+        },
+        {
+          "id": "UCF-082",
+          "fields": [
+            "implementation_scope",
+            "qualification_scope",
+            "last_package",
+            "evidence_paths"
+          ]
+        },
+        {
+          "id": "UCF-083",
+          "fields": [
+            "implementation_scope",
+            "qualification_scope",
+            "last_package",
+            "evidence_paths"
+          ]
+        }
+      ],
+      "foundation_count": 11,
+      "after_free_bytes": 62259200000,
+      "own_logical_evidence_bytes": 10648466,
+      "retention": "KEEP: source/gold/raw/model/provenance/rollback evidence; no deletions or full repository/runtime/environment copies; free-space movement includes unrelated host activity"
+    },
+    "links_scan_diff_workflows": {
+      "observed_utc": "2026-12-14T11:53:13.236030+00:00",
+      "paths_checked": 30,
+      "relative_links": "PASS",
+      "missing_links": 0,
+      "bounded_public_pattern_scan": "PASS; zero personal path/credential patterns in selected files, not a publication/security certification",
+      "frozen_new3_and_old18": "UNCHANGED",
+      "git_diff_check": "PASS",
+      "documentation_security_workflow_payloads": "PASS source assertions only",
+      "capability_validator": "PASS87; no status/phase/platform/ECC changes",
+      "repository_validation_yaml": "NOT_RUN: PyYAML absent; no install",
+      "hosted_CI": "NOT_RUN: publication prohibited",
+      "HEAD": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+      "branch": "feat/bp04-project-state-journal-rights",
+      "after_free_bytes": 62259200000,
+      "own_logical_evidence_bytes": 10750211,
+      "retention": "KEEP raw/gold/model/source/legal/rollback evidence; no deletions or full repository/runtime/environment copies; free-space deltas include unrelated host activity"
+    },
+    "repository_validation_yaml": "NOT_RUN: PyYAML absent, no installation",
+    "hosted_CI": "NOT_RUN: no publication",
+    "native_FILE_SQLite_installed_CLI_client": "NOT_RUN: blocked/unfinished qualification not retried"
+  },
+  "evidence_sha256": {
+    "source-freeze.json": "d2c082654511050becd7013e9a2a8619185eb0d3926c853900b7a091dbba3ff4",
+    "code-review.json": "8d82cde992c2db37c914d7d2ffaf86d54b701bb571f8a40afbe32d0f4bb04686",
+    "normal-final.log": "42ea90396f6dc193135f7a9344fc1f88dd460a0b30f5406bca9306eb7d91e248",
+    "optimized-final.log": "21daa17fd0f7ba8896c6d665024fa73a85c4bc109c8082480cd66f2aa5912134",
+    "demo.json": "317caafa213dc9e60f97d17bb5b821906044410c9aeb6c147e4f18d8592881ef",
+    "model-read-start.json": "f0720ede92c92617643c1327d115c3d8ba3eb0bc4b17d3202189d5e2d532388b",
+    "actual-model-alias-choices.json": "cf6d4c95a02b168a62dc33ad15eb5445faf7e2d094d2480a3048052685f0e884",
+    "capture_model_choices.py": "0a116cafedee19a089ab83f403501b2413df866887640d0bac00304bfeb31a15",
+    "model-capture.json": "fe49f5121a0c9d23c6a78044cb2f7f2fad056f9675fc3e3b02d62b594382ed81",
+    "integrity-after-benchmark.json": "28775a74d215d806d4521593eaf3bc79332fde46b6bff9bce054d5037f7d9dfe",
+    "holdout/model-proposal-08.json": "30ee61f00dd1ad80ef0bae346a8af7e3f15987e0a24c4132dd07a417f075b44e",
+    "holdout/completion-receipt-08.json": "a3e4ea82b7a85b0bdf36bbf965e58c370e133ab7093157e0d14d697fa20ed7b3",
+    "holdout/aggregate-08.json": "52271fc2dd461e683a37a82c3a5b7474973c02e90bdc4dccb58cb27351513872",
+    "holdout/reveal-manifest-08.json": "2ef6a2f471646f3a8dbe181dbfc7afad688269ae4d54b27a28c0cad965bd1bef",
+    "independent-regrade-review.json": "7139b32f297520d1cd5ec77bf65228ee6fecb760034c5b93cefa0069a554927d",
+    "final-independent-report-review.json": "9c6203ebfe2530b310991050d28cbdc0787c23c1608140659b51ac482abaf5f4",
+    "final-checks.json": "dea7b0ebd49d7938f892694539089011bacf468e2a99b1fbdd9e9300b8be88ce",
+    "holdout/score_08.py": "bcf9ff6afc2e9c316f03377e18781d242444761ce273c8f05056cd76537f8284",
+    "holdout/derivation-receipt-08.json": "b10e73c24b99d9cbe880eaf78350b99ab676ec283369f526b3dca1d991744eac",
+    "holdout/result-review-08.json": "3b689b53c0ad5e66714a2b2b0dc95d24cf9edb12f93a3b552e280b83f5792535",
+    "holdout/report-08.md": "51721aa28d3a54042a118f1492bfd230a15211d2e5188f75fb5e0d95588630e3",
+    "holdout/aggregate-08-compact-sanitized.json": "53dc43041c94c074ff2408b0ecb28ff641d181ac674775ea108371e05bf08356"
+  },
+  "next_technical_work": "Improve auxiliary-agent purpose/phase fit: require a distinct task-supported contribution and permit no auxiliary agent when selected skill procedure suffices. Preserve host-mandatory agents; do not filter agents using these revealed expected sets. Test any future change on a genuinely new independent cohort, keeping this one as regression.",
+  "disk": {
+    "before_free_bytes": 62668800000,
+    "after_free_bytes": 62259200000,
+    "own_logical_evidence_bytes_at_observation": 10883997,
+    "retention": "KEEP source, original licensed corpus references, frozen gold/model/raw/receipts/legal/rollback evidence; no deletions, full repository/environment/runtime copies or dependency installs. Free-space movement includes unrelated host activity and is not attributed to this slice. Small source/evidence work only; no large-write admission."
+  }
+}

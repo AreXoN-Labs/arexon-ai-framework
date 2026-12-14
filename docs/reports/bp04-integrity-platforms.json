@@ -1,0 +1,301 @@
+{
+  "format_version": "1.0",
+  "source_commit": "63fba63440c46684f7d76cc700f58e6a9e2f3b5a",
+  "product_ci": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49158276426",
+  "job_result": "SUCCESS all5",
+  "qualification": "PARTIAL",
+  "state_qualification": "BLOCKED: every cell skips46 mandatory positive/negative state cases; Windows also lacks safe backend",
+  "source_identity_scope": "All26application payload files byte-equal source; metadata/RECORD hashes verified. Pure Python tag is not platform admission.",
+  "cells": [
+    {
+      "artifact": "bp04-macos-latest-3.14.11",
+      "job_url": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49158276426/job/151220860961",
+      "job_conclusion": "success",
+      "qualification": "PARTIAL",
+      "BP04_positive_qualification": "BLOCKED",
+      "python": "3.14.11",
+      "os": "Darwin",
+      "architecture": "arm64",
+      "sqlite_version": "3.50.4",
+      "sqlite_source_id": "2025-07-30 19:33:53 4d8adfb30e03f9cf27f800a2c1ba3c48fb4ca1b08b0f5ed59a4d5ecbf45e20a3",
+      "sqlite_compile_options_digest": "sha256:1d2d71d81ae536fb7588ac6a751de9683dd5fb9c198c3136d516d5f6c5fe1f07",
+      "wheel_sha256": "sha256:4140973f750ae79d25489c861df89e3a34caaa4ef6841b34097b06fc02db0ab3",
+      "wheel_bytes": 69477,
+      "application_files_match_source": 26,
+      "RECORD": "PASS",
+      "report_sha256": "sha256:8e3b77ccfea315cee4a422f50dd46fde64dd4103a9ff03686f8a8044d164c66d",
+      "suites": {
+        "BP01": {
+          "tests": 29,
+          "passed": 28,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 0,
+          "skipped": 1,
+          "status": "PARTIAL"
+        },
+        "BP02": {
+          "tests": 29,
+          "passed": 29,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 0,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        "BP03": {
+          "tests": 24,
+          "passed": 22,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 2,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        "BP04": {
+          "tests": 47,
+          "passed": 0,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 1,
+          "skipped": 46,
+          "status": "PARTIAL"
+        }
+      },
+      "installation": "PASS",
+      "uninstallation": "PASS"
+    },
+    {
+      "artifact": "bp04-ubuntu-latest-3.12.16",
+      "job_url": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49158276426/job/151220860886",
+      "job_conclusion": "success",
+      "qualification": "PARTIAL",
+      "BP04_positive_qualification": "BLOCKED",
+      "python": "3.12.16",
+      "os": "Linux",
+      "architecture": "x86_64",
+      "sqlite_version": "3.46.1",
+      "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+      "sqlite_compile_options_digest": "sha256:55c2bdd44f02f98d6993d4a1f878f6f6772dc8abb11c8a8e0edb481208fd1de8",
+      "wheel_sha256": "sha256:4140973f750ae79d25489c861df89e3a34caaa4ef6841b34097b06fc02db0ab3",
+      "wheel_bytes": 69477,
+      "application_files_match_source": 26,
+      "RECORD": "PASS",
+      "report_sha256": "sha256:31677fa65a83f2a58e31dfef69973dfa92886012ea4c9d3c273dea52e4561bb0",
+      "suites": {
+        "BP01": {
+          "tests": 29,
+          "passed": 29,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 0,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        "BP02": {
+          "tests": 29,
+          "passed": 29,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 0,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        "BP03": {
+          "tests": 24,
+          "passed": 22,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 2,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        "BP04": {
+          "tests": 47,
+          "passed": 0,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 1,
+          "skipped": 46,
+          "status": "PARTIAL"
+        }
+      },
+      "installation": "PASS",
+      "uninstallation": "PASS"
+    },
+    {
+      "artifact": "bp04-ubuntu-latest-3.13.18",
+      "job_url": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49158276426/job/151220861013",
+      "job_conclusion": "success",
+      "qualification": "PARTIAL",
+      "BP04_positive_qualification": "BLOCKED",
+      "python": "3.13.18",
+      "os": "Linux",
+      "architecture": "x86_64",
+      "sqlite_version": "3.46.1",
+      "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+      "sqlite_compile_options_digest": "sha256:55c2bdd44f02f98d6993d4a1f878f6f6772dc8abb11c8a8e0edb481208fd1de8",
+      "wheel_sha256": "sha256:4140973f750ae79d25489c861df89e3a34caaa4ef6841b34097b06fc02db0ab3",
+      "wheel_bytes": 69477,
+      "application_files_match_source": 26,
+      "RECORD": "PASS",
+      "report_sha256": "sha256:d20f0a6a3bdea897f3d7aa5c37f9ae1a9d4cb4fa544c295399fba0fa23e51cc2",
+      "suites": {
+        "BP01": {
+          "tests": 29,
+          "passed": 29,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 0,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        "BP02": {
+          "tests": 29,
+          "passed": 29,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 0,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        "BP03": {
+          "tests": 24,
+          "passed": 22,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 2,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        "BP04": {
+          "tests": 47,
+          "passed": 0,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 1,
+          "skipped": 46,
+          "status": "PARTIAL"
+        }
+      },
+      "installation": "PASS",
+      "uninstallation": "PASS"
+    },
+    {
+      "artifact": "bp04-ubuntu-latest-3.14.11",
+      "job_url": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49158276426/job/151220860963",
+      "job_conclusion": "success",
+      "qualification": "PARTIAL",
+      "BP04_positive_qualification": "BLOCKED",
+      "python": "3.14.11",
+      "os": "Linux",
+      "architecture": "x86_64",
+      "sqlite_version": "3.46.1",
+      "sqlite_source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+      "sqlite_compile_options_digest": "sha256:55c2bdd44f02f98d6993d4a1f878f6f6772dc8abb11c8a8e0edb481208fd1de8",
+      "wheel_sha256": "sha256:4140973f750ae79d25489c861df89e3a34caaa4ef6841b34097b06fc02db0ab3",
+      "wheel_bytes": 69477,
+      "application_files_match_source": 26,
+      "RECORD": "PASS",
+      "report_sha256": "sha256:b7b19754a929d3348ef6563e6a03173ee6ea0ed75d3ee24d3122d1c8ee163ae8",
+      "suites": {
+        "BP01": {
+          "tests": 29,
+          "passed": 29,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 0,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        "BP02": {
+          "tests": 29,
+          "passed": 29,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 0,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        "BP03": {
+          "tests": 24,
+          "passed": 22,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 2,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        "BP04": {
+          "tests": 47,
+          "passed": 0,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 1,
+          "skipped": 46,
+          "status": "PARTIAL"
+        }
+      },
+      "installation": "PASS",
+      "uninstallation": "PASS"
+    },
+    {
+      "artifact": "bp04-windows-latest-3.14.11",
+      "job_url": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49158276426/job/151220861144",
+      "job_conclusion": "success",
+      "qualification": "PARTIAL",
+      "BP04_positive_qualification": "BLOCKED",
+      "python": "3.14.11",
+      "os": "Windows",
+      "architecture": "AMD64",
+      "sqlite_version": "3.50.4",
+      "sqlite_source_id": "2025-07-30 19:33:53 4d8adfb30e03f9cf27f800a2c1ba3c48fb4ca1b08b0f5ed59a4d5ecbf45e20a3",
+      "sqlite_compile_options_digest": "sha256:9fd71eec42de55e07668ddf04c87116c1d8c11f668693731e1ad97435eb27b8d",
+      "wheel_sha256": "sha256:5cc50d89d05d6d34159a64745d51278f00fc61867cab1e1c3766feda3ff7d189",
+      "wheel_bytes": 69359,
+      "application_files_match_source": 26,
+      "RECORD": "PASS",
+      "report_sha256": "sha256:1875ad3f7ada28e0addb28e318271976becca88c64150d0ec78255fdb13607ca",
+      "suites": {
+        "BP01": {
+          "tests": 29,
+          "passed": 28,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 1,
+          "skipped": 0,
+          "status": "PASS"
+        },
+        "BP02": {
+          "tests": 29,
+          "passed": 19,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 0,
+          "skipped": 10,
+          "status": "PARTIAL"
+        },
+        "BP03": {
+          "tests": 24,
+          "passed": 9,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 0,
+          "skipped": 15,
+          "status": "PARTIAL"
+        },
+        "BP04": {
+          "tests": 47,
+          "passed": 1,
+          "failures": 0,
+          "errors": 0,
+          "not_applicable": 0,
+          "skipped": 46,
+          "status": "PARTIAL"
+        }
+      },
+      "installation": "PASS",
+      "uninstallation": "PASS"
+    }
+  ]
+}

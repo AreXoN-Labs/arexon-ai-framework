@@ -1,0 +1,127 @@
+{
+  "format_version": "1.0",
+  "scope": "Seven known authoring06 error stages, original18 regression gold unchanged. No sealed benchmark answers used.",
+  "stages": [
+    {
+      "stage": "code-audit-02.s1",
+      "categories": [
+        "classification",
+        "semantic matching",
+        "priority"
+      ],
+      "cause": "A generic evidence word matched research metadata and the flat ranking filled a second optional root without a requested research purpose.",
+      "wrong_skills": [
+        "ecc/research-ops"
+      ],
+      "missing_skills": [],
+      "extra_task_union_sources": 1,
+      "fix": "Positive security-purpose obligation; no weak optional padding; metadata-purpose/domain ranking separate from output-format requests."
+    },
+    {
+      "stage": "data-analysis-02.s1",
+      "categories": [
+        "metadata",
+        "semantic matching",
+        "classification"
+      ],
+      "cause": "Schema/contract vocabulary overlapped database migration metadata. Flattened compound applicability tokens such as expand-contract made an incidental contract term eligible without a migration request.",
+      "wrong_skills": [
+        "ecc/database-migrations"
+      ],
+      "missing_skills": [],
+      "extra_task_union_sources": 1,
+      "fix": "Separate ML/data-contract and migration purposes plus positive domain/scope evidence; full inert descriptions remain independently pinned."
+    },
+    {
+      "stage": "documentation-02.s1",
+      "categories": [
+        "classification",
+        "priority"
+      ],
+      "cause": "Documentation history was mistaken for a Git workflow purpose and a weak second root was loaded.",
+      "wrong_skills": [
+        "ecc/git-workflow"
+      ],
+      "missing_skills": [],
+      "extra_task_union_sources": 1,
+      "fix": "Clause-local documentation purpose; Git operations need positive branching/commit/rebase/conflict evidence. Optional budget does not force filling slots."
+    },
+    {
+      "stage": "project-management-02.s1",
+      "categories": [
+        "semantic matching",
+        "metadata",
+        "priority"
+      ],
+      "cause": "Generic item/plan vocabulary matched a structured-text extraction guide despite a triage request.",
+      "wrong_skills": [
+        "ecc/regex-vs-llm-structured-text"
+      ],
+      "missing_skills": [],
+      "extra_task_union_sources": 1,
+      "fix": "Project-management versus parsing purpose distinction; bounded fallback is marked uncertain instead of claiming semantic completeness."
+    },
+    {
+      "stage": "multi-stage-01.s4",
+      "categories": [
+        "classification",
+        "priority"
+      ],
+      "cause": "Generic project vocabulary inserted project-flow guidance into a documentation stage. Its body was already allowed by an earlier stage, so this wrong stage choice added no unallowed task-union Source.",
+      "wrong_skills": [
+        "ecc/project-flow-ops"
+      ],
+      "missing_skills": [],
+      "extra_task_union_sources": 0,
+      "fix": "Preserve caller stage and per-clause purpose/domain traces; evaluate stage choices separately from unique task-union delivered bodies."
+    },
+    {
+      "stage": "multi-stage-02.s1",
+      "categories": [
+        "semantic matching",
+        "metadata",
+        "priority"
+      ],
+      "cause": "Generic feature language favored product requirements and ideation over the concrete engineering-plan procedure; no explicit purpose-coverage obligation existed.",
+      "wrong_skills": [
+        "ecc/product-capability"
+      ],
+      "missing_skills": [
+        "sp/writing-plans"
+      ],
+      "missing_sources": [
+        "sp/writing-plans"
+      ],
+      "extra_task_union_sources": 1,
+      "fix": "Distinct planning versus requirements/ideation purposes and clause-local precedence, explicit mandatory IDs, no instruction truncation."
+    },
+    {
+      "stage": "multi-stage-02.s2",
+      "categories": [
+        "multiple intents",
+        "priority",
+        "dependency activation"
+      ],
+      "cause": "A strong FastAPI hit set the global relative-score floor and suppressed the weaker independent pytest requirement. The TDD dependency was never reached because its Python-testing root was omitted; graph closure itself was correct.",
+      "wrong_skills": [],
+      "missing_skills": [
+        "ecc/python-testing",
+        "ecc/tdd-workflow"
+      ],
+      "missing_sources": [
+        "ecc/python-testing",
+        "ecc/tdd-workflow"
+      ],
+      "extra_task_union_sources": 0,
+      "fix": "Separate implementation/testing obligations before optional budget; full transitive closure and mandatory Source descriptors/bytes; distinct procedures survive shared vocabulary."
+    }
+  ],
+  "totals": {
+    "wrong_skills": 6,
+    "missing_skills": 3,
+    "missing_instruction_sources": 3,
+    "extra_task_union_source_loads": 5
+  },
+  "dependency_finding": "No independent graph traversal or byte transport defect found in these seven stages. Missing instruction Sources followed missing root/dependency selection, while declared selected-root closure remained intact.",
+  "evidence": "docs/reports/bp05-authoring-06.json;examples/selection-quality/tasks.json;tests/test_bp05_selection_intents.py"
+}

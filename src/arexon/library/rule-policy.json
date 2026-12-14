@@ -1,0 +1,2198 @@
+{
+  "format_version": "1.0",
+  "rules": [
+    {
+      "conflicts": [],
+      "id": "rule-accessible-name-purpose",
+      "intents": [
+        "frontend",
+        "code",
+        "review"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-agent-file-ownership-contract",
+      "intents": [
+        "agents"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-api-error-category-stability",
+      "intents": [
+        "api",
+        "backend"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-archive-duplicate-shadowing",
+      "intents": [
+        "security"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-artifact-identity-promotion",
+      "intents": [
+        "devops"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-avoid-eager-materialization",
+      "intents": [
+        "performance"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-batching-total-latency",
+      "intents": [
+        "performance"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-benchmark-warm-cold-separation",
+      "intents": [
+        "performance"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-boundary-type-validation",
+      "intents": [
+        "code",
+        "test",
+        "security"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-c-string-length-contract",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-cache-hit-verification-cost",
+      "intents": [
+        "performance"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-cache-key-completeness",
+      "intents": [
+        "code",
+        "performance"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-cancellation-propagation",
+      "intents": [
+        "code",
+        "backend"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-capability-interface-split",
+      "intents": [
+        "architecture",
+        "refactor"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-changelog-user-outcome",
+      "intents": [
+        "documentation"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-cleanup-after-assertion",
+      "intents": [
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-clock-control-seam",
+      "intents": [
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-complexity-scale-sentinel",
+      "intents": [
+        "performance"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-concurrent-state-invariants",
+      "intents": [
+        "code",
+        "performance"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-configuration-single-resolution",
+      "intents": [
+        "architecture",
+        "refactor"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-container-signal-owner",
+      "intents": [
+        "devops"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "docker"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-cpp-container-view-invalidation",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "cpp"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-cpp-narrowing-at-interface",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "cpp"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-cpp-noexcept-truthfulness",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "cpp"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-cpp-rule-of-zero-owner",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "cpp"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-credential-reference-only",
+      "intents": [
+        "security"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-crypto-purpose-separation",
+      "intents": [
+        "security"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-css-overflow-content-access",
+      "intents": [
+        "frontend",
+        "code",
+        "review"
+      ],
+      "languages": [
+        "css"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-database-constraint-authority",
+      "intents": [
+        "database"
+      ],
+      "languages": [
+        "sql"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-database-cursor-lifetime",
+      "intents": [
+        "database"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-database-snapshot-meaning",
+      "intents": [
+        "database"
+      ],
+      "languages": [
+        "sql"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-delegation-value-test",
+      "intents": [
+        "agents"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-dependency-change-scope",
+      "intents": [
+        "code",
+        "devops"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-dependency-direction",
+      "intents": [
+        "architecture",
+        "refactor"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-deprecation-migration-example",
+      "intents": [
+        "documentation"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-diagram-claim-scope",
+      "intents": [
+        "documentation"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-dictionary-prototype-boundary",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-domain-io-separation",
+      "intents": [
+        "architecture",
+        "refactor"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-dotnet-culture-invariant-wire",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "csharp"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "dotnet"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-dotnet-disposable-lifetime",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "csharp"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "dotnet"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-dotnet-valuetask-consumption",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "csharp"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "dotnet"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-dto-domain-separation",
+      "intents": [
+        "architecture",
+        "refactor"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-error-cause-preservation",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-esm-singleton-import-boundary",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "node"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-example-version-binding",
+      "intents": [
+        "documentation"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-extension-contract-admission",
+      "intents": [
+        "architecture",
+        "refactor"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-failure-domain-boundary",
+      "intents": [
+        "architecture",
+        "refactor"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-fault-injection-boundary",
+      "intents": [
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-ffi-callback-retention",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "rust",
+        "csharp"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-fixture-owned-namespace",
+      "intents": [
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-fixture-version-binding",
+      "intents": [
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-form-current-submission-state",
+      "intents": [
+        "frontend",
+        "code",
+        "review"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-frontend-server-client-module",
+      "intents": [
+        "frontend",
+        "code",
+        "review"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "react",
+        "nextjs"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-generated-file-preservation",
+      "intents": [
+        "code",
+        "documentation"
+      ],
+      "languages": [],
+      "level": "MANDATORY",
+      "priority": 995,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-go-channel-close-owner",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "go"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-go-context-value-scope",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "go"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-go-defer-loop-release",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "go"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-go-http-drain-bound",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "go"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-go-loop-capture-contract",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "go"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-go-map-output-order",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "go"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-go-slice-backing-alias",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "go"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-go-typed-nil-result",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "go"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-graphql-null-error-propagation",
+      "intents": [
+        "api",
+        "backend"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-html-output-context-encoding",
+      "intents": [],
+      "languages": [
+        "html"
+      ],
+      "level": "MANDATORY",
+      "priority": 900,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-http-conditional-update-version",
+      "intents": [
+        "api",
+        "backend"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-http-cursor-filter-binding",
+      "intents": [
+        "api",
+        "backend"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-http-response-commit-point",
+      "intents": [
+        "api",
+        "backend"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-http-retry-body-replay",
+      "intents": [
+        "api",
+        "backend"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-idempotent-effect-identity",
+      "intents": [
+        "backend",
+        "agents"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-illegal-state-transition",
+      "intents": [
+        "architecture",
+        "refactor"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-infrastructure-plan-exactness",
+      "intents": [
+        "devops"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "terraform"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-java-equality-hash-stability",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "java"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-java-executor-rejection-contract",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "java"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-java-interrupt-restore",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "java"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-java-stream-single-use",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "java"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-javascript-integer-identity",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-kotlin-cold-flow-collection",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "kotlin"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-measure-hotpath-before-change",
+      "intents": [
+        "performance"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-measurement-unit-separation",
+      "intents": [
+        "performance",
+        "database"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-metric-cardinality-bound",
+      "intents": [
+        "performance"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-migration-coexisting-readers",
+      "intents": [
+        "database"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-model-listing-invocation-separation",
+      "intents": [
+        "agents"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-mutation-discrimination",
+      "intents": [
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-node-buffer-view-ownership",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "node"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-numeric-range-safety",
+      "intents": [
+        "code",
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-output-completion-status",
+      "intents": [],
+      "languages": [],
+      "level": "MANDATORY",
+      "priority": 990,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-parameter-case-accounting",
+      "intents": [
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-parser-resource-limits",
+      "intents": [
+        "security"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-path-scope-containment",
+      "intents": [],
+      "languages": [],
+      "level": "MANDATORY",
+      "priority": 998,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-permission-not-inferred",
+      "intents": [],
+      "languages": [],
+      "level": "MANDATORY",
+      "priority": 1000,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-postgres-lock-order",
+      "intents": [
+        "database"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "postgres"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-privacy-export-minimum",
+      "intents": [
+        "security"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-promise-rejection-ownership",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-property-domain-definition",
+      "intents": [
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-protobuf-field-number-reservation",
+      "intents": [
+        "api",
+        "backend"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-public-api-compatibility",
+      "intents": [
+        "api",
+        "refactor"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-public-example-scope",
+      "intents": [
+        "documentation"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-python-contextvar-reset",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "python"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-python-dataclass-equality-identity",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "python"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-python-decimal-context-boundary",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "python"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-python-exception-group-handling",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "python"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-python-finally-return-suppression",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "python"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-python-import-side-effects",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "python"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-python-iterator-single-pass",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "python"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-python-mutable-default-isolation",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "python"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-python-regex-input-work",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "python"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-python-relative-path-owner",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "python"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-query-plan-representativeness",
+      "intents": [
+        "database",
+        "performance"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-react-controlled-value-owner",
+      "intents": [
+        "frontend",
+        "code",
+        "review"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "react"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-react-effect-external-purpose",
+      "intents": [
+        "frontend",
+        "code",
+        "review"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "react"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-react-list-domain-identity",
+      "intents": [
+        "frontend",
+        "code",
+        "review"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "react"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-readiness-liveness-separation",
+      "intents": [
+        "devops"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "kubernetes"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-real-integration-seam",
+      "intents": [
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-reference-link-base",
+      "intents": [
+        "documentation"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-regex-lastindex-lifecycle",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-required-context-before-compression",
+      "intents": [
+        "agents"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-resource-owner-cleanup",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-retained-versus-peak-memory",
+      "intents": [
+        "performance"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-rust-fallible-drop-boundary",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "rust"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-rust-feature-isolation",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "rust"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-rust-iterator-sizehint-trust",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "rust"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-rust-pinning-move-boundary",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "rust"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-rust-poisoned-lock-policy",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "rust"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-rust-repr-layout-contract",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "rust"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-rust-send-sync-evidence",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "rust"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-rust-unsafe-invariant-ledger",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "rust"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-secret-redaction-boundary",
+      "intents": [],
+      "languages": [],
+      "level": "MANDATORY",
+      "priority": 999,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-serialization-version-boundary",
+      "intents": [
+        "code",
+        "api",
+        "database"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-server-authorization-boundary",
+      "intents": [
+        "security"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-shell-argument-data-boundary",
+      "intents": [],
+      "languages": [
+        "shell"
+      ],
+      "level": "MANDATORY",
+      "priority": 900,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-signature-payload-binding",
+      "intents": [
+        "security"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-snapshot-contract-scope",
+      "intents": [
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-specific-failure-assertion",
+      "intents": [
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-sql-distinct-grain",
+      "intents": [
+        "database"
+      ],
+      "languages": [
+        "sql"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-sql-outerjoin-filter-placement",
+      "intents": [
+        "database"
+      ],
+      "languages": [
+        "sql"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-sql-parameter-data-boundary",
+      "intents": [],
+      "languages": [
+        "sql"
+      ],
+      "level": "MANDATORY",
+      "priority": 900,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-sqlite-backup-consistency",
+      "intents": [
+        "database"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "sqlite"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-sqlite-checkpoint-reader-age",
+      "intents": [
+        "database"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "sqlite"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-temporal-coupling-visibility",
+      "intents": [
+        "architecture",
+        "refactor"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-test-oracle-independence",
+      "intents": [
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-test-order-independence",
+      "intents": [
+        "test"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-timezone-explicitness",
+      "intents": [
+        "code",
+        "database"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 650,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-transaction-owner-boundary",
+      "intents": [
+        "architecture",
+        "refactor"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-typescript-exhaustive-variants",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-typescript-indexed-access-presence",
+      "intents": [
+        "code",
+        "review"
+      ],
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-unsupported-capability-failclosed",
+      "intents": [
+        "security"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-upload-completion-publication",
+      "intents": [
+        "api",
+        "backend"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-url-redirect-destination",
+      "intents": [
+        "security"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    },
+    {
+      "conflicts": [],
+      "id": "rule-vue-prop-change-request",
+      "intents": [
+        "frontend",
+        "code",
+        "review"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 750,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": [
+        "vue"
+      ]
+    },
+    {
+      "conflicts": [],
+      "id": "rule-xml-external-resolution",
+      "intents": [
+        "security"
+      ],
+      "languages": [],
+      "level": "RECOMMENDED",
+      "priority": 600,
+      "requires": [],
+      "source": "BUNDLED",
+      "technologies": []
+    }
+  ]
+}

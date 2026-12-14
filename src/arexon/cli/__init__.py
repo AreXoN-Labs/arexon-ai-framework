@@ -9,12 +9,16 @@ Usage: arexon [--format human|json|jsonl] [--profile PROFILE] COMMAND
        arexon --version
        arexon --help
 Commands: doctor runtime, status runtime, update inspect
+Admitted operator only: init plan/apply, doctor/status project, task decision
 Metadata: skills/agents list --input -; skills/agents show --id ID --input -
+Explicit supplied-data WorkflowHost: task prepare/show/handoff, status task,
+context recommend/plan/show, read page, skills validate, agents plan
+(source adapter only; no installed admission).
 Profiles: ECO, BALANCED, QUALITY, DEEP AUDIT (same mandatory BP01 checks)
-Later project, reader, skill, agent, token and update-apply commands are unsupported.
+Installed reader pages, skill activation, agent running, tokens and update-apply remain unsupported.
 Use the installed absolute interpreter -I -S bootstrap vector; no global alias is installed.
 '''
-FUTURE = {'init','read','verify','checkpoint','resume','skills','agents','tokens','config','task'}
+FUTURE = {'init','read','verify','checkpoint','resume','skills','agents','tokens','config','task','context'}
 
 
 def parse(arguments):
@@ -34,7 +38,7 @@ def parse(arguments):
     return options, args
 
 
-def result_for(args, observation):
+def result_for(args, observation, project_host=None, *, workflow_host=None, workflow_stream=None):
     if args == ['--help'] or not args:
         return envelope('cli.help'), HELP
     if args == ['--version']:
@@ -45,6 +49,13 @@ def result_for(args, observation):
         return envelope(name, runtime=observation), text
     if args == ['update','inspect']:
         return envelope('update.inspect', runtime=observation), f'Installed version: {__version__}. Offline inspection only; automatic updates are unsupported.'
+    if len(args)>=2 and (tuple(args[:2]) in (('init','plan'),('init','apply'),('doctor','project'),('status','project'),('task','decision'))):
+        if project_host is None:raise ContractError('DENIED')
+        return project_host.run(args,sys.stdin.buffer)
+    if len(args)>=2 and tuple(args[:2]) in (('task','prepare'),('task','show'),('status','task'),('context','recommend'),('context','plan'),('context','show'),('task','handoff'),('read','page'),('skills','validate'),('agents','plan')):
+        if workflow_host is None:
+            return envelope('workflow.dispatch','UNSUPPORTED',message='Supplied workflow requires an explicitly provided host; installed admission is pending.'),None
+        return workflow_host.run(args,sys.stdin.buffer if workflow_stream is None else workflow_stream)
     if len(args)>=2 and args[0] in ('skills','agents') and args[1] in ('list','show'):
         from arexon.cli.metadata import inspect
         return inspect(args,sys.stdin.buffer)
@@ -53,7 +64,7 @@ def result_for(args, observation):
     return envelope('cli.parse', 'INVALID_INPUT', message='Invalid command or arguments.', remedy='Use --help; global options precede the command.'), None
 
 
-def main(arguments=None):
+def main(arguments=None, *, project_host=None, workflow_host=None):
     arguments = sys.argv[1:] if arguments is None else arguments
     fallback_format = 'json' if any(a in ('json','jsonl') for a in arguments) else 'human'
     try:
@@ -61,15 +72,18 @@ def main(arguments=None):
         fallback_format = options['format']
         from arexon.installation import observe_runtime
         observation = observe_runtime()
-        value, human = result_for(args, observation)
+        value, human = result_for(args, observation, project_host,workflow_host=workflow_host)
     except ContractError as error:
-        value,human=envelope('metadata.inspect',error.code,message='Metadata inspection rejected in the stated scope.',remedy='Use explicit --input - with strict inert metadata; project paths and activation remain unavailable.'),None
+        value,human=envelope('cli.operation',error.code,message='Operation rejected in the stated scope.',remedy='Use the reviewed operator entry for project state; strict input, current scope and backend are required.'),None
+    except OSError:
+        value,human=envelope('cli.operation','UNAVAILABLE',message='Owned resource unavailable; no implicit initialization or repair.'),None
     except ValueError:
         value, human = envelope('cli.parse', 'INVALID_INPUT', message='Invalid command or arguments.', remedy='Use --help; do not repeat incompatible flags.'), None
     except KeyboardInterrupt:
-        value, human = envelope('cli.run', 'CANCELLED', message='Operation cancelled; no project state was changed.'), None
+        value, human = envelope('cli.run', 'CANCELLED', message='Operation cancelled; inspect project effects before any retry.' if project_host is not None else 'Operation cancelled; no project state was changed.'), None
     except Exception:
         value, human = envelope('cli.run', 'FAILED', message='Runtime inspection failed; details were withheld.'), None
+    if project_host is not None and value['outcome']!='OK':value['scope']='BP04 operator request; effects may require inspection, no automatic replay or rollback claim'
     try:
         if fallback_format in ('json','jsonl'):
             sys.stdout.buffer.write(encode(value))

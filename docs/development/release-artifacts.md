@@ -16,7 +16,7 @@ publisher authentication is promised by a checksum.
    `gh run download RUN --name ARTIFACT --dir NEW_OWNED_DIRECTORY`. Record run, job,
    artifact IDs, OS, architecture, interpreter and source SHA. Hash every file.
 3. For each cell, require the original wheel name, version and SHA256 to match its
-   `bp01-result.json` or `bp02-result.json`. Inspect actual wheel payload/RECORD,
+   `bp01-result.json` or the named package result JSON. Inspect actual wheel payload/RECORD,
    licenses and sanitized reports; a report's digest is not independent provenance.
    Exclude receipts, paths, build logs, CPython, backend/vendors and credentials.
 4. Store the unchanged original wheel plus sanitized reports in a per-cell ZIP.
@@ -39,5 +39,5 @@ publisher authentication is promised by a checksum.
 
 Future accepted versions repeat this procedure. Publication is an externally
 performed maintainer action, not an automatic framework update or grant.
-The current BP02 candidate remains in PR artifacts until owner acceptance; only
-accepted BP01 is released by this task.
+Accepted BP01–BP03 are archived in their explicit Pre-releases. BP04 remains a
+PR candidate until owner acceptance; no alpha4 release is implied.

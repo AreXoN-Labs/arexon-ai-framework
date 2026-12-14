@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arexon-ai-framework"
-version = "0.1.0a3"
+version = "0.1.0a4"
 description = "A local foundation for reliable AI-assisted work"
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
@@ -35,3 +35,5 @@ namespaces = false
 
 [tool.setuptools.package-data]
 "arexon.contracts" = ["*.json"]
+"arexon.state" = ["*.sql"]
+"arexon.library" = ["catalog.json", "skills/*/SKILL.md", "catalog-v2.json", "bundles/*.json", "project-quality.md", "rule-policy.json"]
