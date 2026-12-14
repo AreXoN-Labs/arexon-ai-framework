@@ -6,7 +6,7 @@
   "baseline": {
     "accepted": "INTENSIVE-01",
     "accepted_report": "docs/reports/intensive-01.json",
-    "progress_source": "docs/reports/capability-progress.csv",
+    "progress_source": "https://github.com/AreXoN-Labs/arexon-ai-framework/blob/7e0322d5104fb8c9291ff57e5bc1022fd10c988e/docs/reports/capability-progress.csv",
     "progress_sha256": "a355f2d772fce84a01c36fe9f93a8166d8577ad37dcb84dfd8ac57e67f1199b1",
     "local_codex_version": "0.177.4",
     "official_docs_scope": "Current official documentation; not backported proof of every local-version capability",
@@ -133,7 +133,9 @@
         "scope": "Actual native code task via existing Framework catalog/prepare; text workflow only, not billing or all model capabilities"
       }
     ],
-    "qualification_limits": "Source normal/optimized tests and installed bounded probes are separate. No per-API grade increased from installation metadata. Full native, multi-platform and distribution qualification remains incomplete."
+    "qualification_limits": "Source normal/optimized tests and installed bounded probes are separate. No per-API grade increased from installation metadata. Full native, multi-platform and distribution qualification remains incomplete.",
+    "snapshot_commit": "7e0322d5104fb8c9291ff57e5bc1022fd10c988e",
+    "snapshot_scope": "Functional snapshot through INTENSIVE-03; subsequent combined blocks and specialist library are excluded from these scores."
   },
   "rubric": {
     "scores": {
@@ -10147,8 +10149,9 @@
     },
     {
       "role": "registry",
-      "path": "docs/reports/capability-progress.csv",
-      "sha256": "a355f2d772fce84a01c36fe9f93a8166d8577ad37dcb84dfd8ac57e67f1199b1"
+      "path": "https://github.com/AreXoN-Labs/arexon-ai-framework/blob/7e0322d5104fb8c9291ff57e5bc1022fd10c988e/docs/reports/capability-progress.csv",
+      "sha256": "a355f2d772fce84a01c36fe9f93a8166d8577ad37dcb84dfd8ac57e67f1199b1",
+      "revision": "7e0322d5104fb8c9291ff57e5bc1022fd10c988e"
     },
     {
       "role": "architecture",

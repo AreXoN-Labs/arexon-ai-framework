@@ -36,3 +36,4 @@ namespaces = false
 [tool.setuptools.package-data]
 "arexon.contracts" = ["*.json"]
 "arexon.state" = ["*.sql"]
+"arexon.library" = ["catalog.json", "skills/*/SKILL.md"]

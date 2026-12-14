@@ -343,3 +343,22 @@ Current-client automatic task completed with actual reported counters and observ
 [Report](intensive-01.md), [all87 statuses](capability-progress.md),
 [original72 execution queue](../planning/functional-packages.csv).
 No publication, PR11 merge, platform permission change or blocked-operation retry.
+
+## Current continuation: combined local INTENSIVE core / LIB-01
+
+The reviewed historical BP05/SM-01/INTENSIVE01–03 scope was committed and pushed as
+`7e0322d5104fb8c9291ff57e5bc1022fd10c988e`; PR11 remains draft, no merge/release.
+Current local96-file candidate includes32original bundled skills,455source methods
+normal/optimized PASS, applicable installed BP01–BP05,6new integration and19prior
+adapter methods PASS. Initial host CLI profile failure remains retained; BP01only
+was rerun after its exact parser fix on the same wheel. All11limits remain.
+The current register is27NOT_STARTED/54IN_PROGRESS/6PARTIAL with no full closures.
+See [exact scope/evidence](intensive-core.md). Root used current-model selection,
+mandatory/transitive guidance and all8original instruction frames for integration.
+Next: final report/registry review and reviewed package synchronization, while two
+independent author groups build new original specialist content. At least300skills
+and a broader agent/procedure/command library are now owner-authorized; raw drafts
+are excluded from the completed32-skill candidate and its publication. No ECC
+runtime dependency, blocked-operation retry, BP06, main merge or official Release.
+
+Recorded UTC: `2026-12-14T20:25:53.025249+00:00`. Last observed local/remote topic head: `7e0322d5104fb8c9291ff57e5bc1022fd10c988e`; subsequent package is a reviewed working tree until its next commit. No active heavy qualification process remains.

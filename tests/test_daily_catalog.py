@@ -16,6 +16,11 @@ class DailyCatalogTests(unittest.TestCase):
   cls.app=Path(os.environ['AREXON_BASELINE_APP']);d.admit(cls.app)
  def setUp(self):
   self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.base=Path(self.temp.name).resolve();self.root=self.base/'source';self.root.mkdir();shutil.copytree(ROOT/'guidance',self.root/'guidance')
+  # This is the original four-entry regression fixture. Installed-library growth
+  # has its own integration cases and must not silently change this test's input.
+  manifest=self.root/'guidance/catalog.json';value=json.loads(manifest.read_bytes())
+  value['entries']=[r for r in value['entries'] if r['id'] in {'project-quality','implementation','verification','independent-review'}]
+  manifest.write_text(json.dumps(value))
  def choice(self,c,task='Implement code and independently review it'):
   from arexon.extensions.catalog import task_digest
   return dict(catalog_digest=c.digest,task_digest=task_digest(task),skills=['implementation'],agents=['independent-review'],confidence='HIGH',reason='Implement code and independently review it')

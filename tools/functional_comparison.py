@@ -166,7 +166,9 @@ def render(data,stats):
     document = document.replace('<section id="overview">', '<section id="overview">'+provenance, 1)
     document = document.replace('<section id="categories">', implementation_note+installed+cohorts+'<section id="categories">', 1)
     document = document.replace('<h3>Partial AreXoN additions</h3>', unknown_section+'<h3>Partial AreXoN additions</h3>', 1)
-    document = document.replace('<section id="method">', '<section id="method">'+visual_limit, 1)
+    snapshot = data.get('baseline', {}).get('snapshot_scope')
+    snapshot_note = '<p class="muted">'+esc(snapshot)+'</p>' if snapshot else ''
+    document = document.replace('<section id="method">', '<section id="method">'+visual_limit+snapshot_note, 1)
     return document
 
 
@@ -177,6 +179,7 @@ def markdown(data, stats):
         return f"{value['lower']:.2f}–{value['upper']:.2f}; {mean} ({value['known']}/{value['features']})"
     lines = ['# Functional comparison — Codex, ECC and AreXoN', '',
         'Status: PARTIAL evidence-scoped implementation comparison. This is not the 27-trial performance benchmark.', '',
+        data.get('baseline', {}).get('snapshot_scope', 'Evidence scope is recorded in the machine-readable baseline.'), '',
         'A = native Codex; B = the same Codex + ECC; C = the same Codex + AreXoN. '
         'Future C is conditional on completion of all 87 original capabilities. '
         'Each row has one shared scope and equal weight. Inheritance uses MAX, never addition.', '',

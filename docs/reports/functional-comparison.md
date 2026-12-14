@@ -2,6 +2,8 @@
 
 Status: PARTIAL evidence-scoped implementation comparison. This is not the 27-trial performance benchmark.
 
+Functional snapshot through INTENSIVE-03; subsequent combined blocks and specialist library are excluded from these scores.
+
 A = native Codex; B = the same Codex + ECC; C = the same Codex + AreXoN. Future C is conditional on completion of all 87 original capabilities. Each row has one shared scope and equal weight. Inheritance uses MAX, never addition.
 
 ECC snapshot: **v2.2.3**, commit `c05b2d6614f62f6db0047669aa4eefb223d478f9`. Native evidence uses current official documentation captured on 14 December 2026; it does not certify local CLI v0.177.4, account entitlements or every client surface.

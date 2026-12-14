@@ -1344,5 +1344,6 @@
   "current_decision": "B approved/blocked; local BP04 conditionally accepted; restricted BP05 authoring approved/started. All11original statuses/criteria retained.",
   "intensive_01": "Owner-authorized functional implementation and parallel work; all11 limitations retained. Current-client catalog selection is separate from unexecuted matched27trials.",
   "intensive-02": "Bounded trusted-local candidate and APIs checked; all11 original limitations retained, no blocked operation retried.",
-  "intensive-03": "Bounded trusted-local candidate and APIs checked; all11 original limitations retained, no blocked operation retried."
+  "intensive-03": "Bounded trusted-local candidate and APIs checked; all11 original limitations retained, no blocked operation retried.",
+  "intensive-core": "Actual trusted-local96-file candidate qualified applicable FILE/SQLite/metadata recovery/owned bundle import; all11 original limitation records retained. This does not close full backup/native protocol/authentication/distribution or blocked isolation/runtime provenance."
 }

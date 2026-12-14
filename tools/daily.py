@@ -194,11 +194,34 @@ def auto_handoff(root,task):
  if len(prompt.encode())>1000:raise ValueError('Task too large for native bootstrap; use prepare directly')
  return dict(prompt=prompt,title='AreXoN '+task[:48],model='INHERIT_CURRENT',provider_api_calls=0,mode='HOST_MODEL_CATALOG_SELECTION')
 
+def specialist_library(app):
+ """Only data shipped in the C09-admitted artifact; no external discovery."""
+ from arexon.library import SkillLibrary
+ base='arexon/library/'
+ return SkillLibrary(read_project_bytes(app,base+'catalog.json'),lambda path:read_project_bytes(app,base+path,16384))
+
+def import_specialists(app,root,selected):
+ """Explicit project import; existing rules and user edits remain owned by them."""
+ from arexon.workflows.operations import OwnedChanges
+ root=Path(root).absolute();catalog=project_catalog(root)
+ existing=read_project_bytes(root,'guidance/catalog.json')
+ files={row['path']:read_project_bytes(root,row['path']) for row in catalog.rows()}
+ changes,observation=specialist_library(app).import_changes(existing,files,selected)
+ if not changes:return dict(status='UNCHANGED',**observation)
+ directory=root/'guidance/specialists'
+ if directory.is_symlink():raise ValueError('Linked specialist directory')
+ directory.mkdir(mode=0o700,exist_ok=True)
+ with OwnedChanges(str(root),'specialist-library') as manager:
+  plan=manager.plan('import-'+uuid.uuid4().hex,changes,publication_order=[change.path for change in changes]);result=manager.apply(plan)
+ return dict(status=result['status'],operation_id=result['operation_id'],**observation)
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--app',type=Path);p.add_argument('--project-root',type=Path,default=Path.cwd())
  sub=p.add_subparsers(dest='command',required=True)
  for name in ('prepare','codex'):
   q=sub.add_parser(name);q.add_argument('task');q.add_argument('--instruction',action='append');q.add_argument('--selection',type=Path);q.add_argument('--output',type=Path);q.add_argument('--state-parent',type=Path);q.add_argument('--guidance-license',choices=('MIT',))
+ q=sub.add_parser('state');q.add_argument('operation',choices=('init','inspect','checkpoint','verify','restore','operation'));q.add_argument('--state-dir',type=Path,required=True);q.add_argument('--snapshot',type=Path);q.add_argument('--destination',type=Path);q.add_argument('--operation-id')
+ q=sub.add_parser('library');q.add_argument('operation',choices=('list','import'));q.add_argument('--skill',action='append')
  q=sub.add_parser('observe-tree');q.add_argument('--thread',required=True);q.add_argument('--session-log',type=Path,required=True);q.add_argument('--log-root',type=Path,default=Path.home()/'.codex/sessions');q.add_argument('--output',type=Path,required=True)
  q=sub.add_parser('observe');q.add_argument('--thread',required=True);q.add_argument('--session-log',type=Path,required=True);q.add_argument('--job',type=Path,required=True);q.add_argument('--output',type=Path)
  sub.add_parser('status');sub.add_parser('models');sub.add_parser('discover');q=sub.add_parser('auto');q.add_argument('task')
@@ -229,6 +252,31 @@ def main():
   config=REPO/'.local/arexon/config.json';app=args.app or (Path(json.loads(config.read_bytes())['app']) if config.exists() else None)
   if app is None:raise ValueError('Supply --app or local .local/arexon/config.json')
   app=admit(app)
+  if args.command=='library':
+   if not (app/'arexon/library/__init__.py').is_file():raise ValueError('Library not shipped in this admitted profile')
+   if args.operation=='list':
+    if args.skill:raise ValueError('Selection applies only to explicit import')
+    result=specialist_library(app).catalog()
+   else:result=import_specialists(app,args.project_root,args.skill)
+   print(json.dumps(result,indent=2));return 0 if result.get('status') in (None,'APPLIED','UNCHANGED') else 2
+  if args.command=='state':
+   if not (app/'arexon/cli/recovery.py').is_file():raise ValueError('Recovery not shipped in this admitted profile')
+   from arexon.cli.recovery import ProjectRecovery
+   host=ProjectRecovery(args.project_root,args.state_dir,_catalog_project(args.project_root.absolute()))
+   if args.operation=='init':result=host.initialize()
+   elif args.operation=='inspect':result=host.inspect()
+   elif args.operation=='operation':result=host.operation_status(args.operation_id)
+   elif args.operation=='checkpoint':
+    if args.destination is None:raise ValueError('Absent checkpoint destination required')
+    result=host.checkpoint(args.destination)
+   else:
+    if args.snapshot is None:raise ValueError('Explicit snapshot required')
+    manifest=host.read_manifest(args.snapshot)
+    if args.operation=='verify':result={'verified':host.verify_snapshot(args.snapshot,manifest),'scope':'OWNED_METADATA_ONLY'}
+    else:
+     if args.destination is None:raise ValueError('Absent restore destination required')
+     result=host.restore_snapshot(args.snapshot,manifest,args.destination)
+   print(json.dumps(result,indent=2));return 0
   if args.command in ('knowledge','map') and not (app/'arexon/context/retrieval.py').is_file():raise ValueError('Feature not shipped in this admitted profile')
   if args.command=='compact' and not (app/'arexon/context/compaction.py').is_file():raise ValueError('Feature not shipped in this admitted profile')
   if args.command=='knowledge':

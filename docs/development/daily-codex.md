@@ -32,6 +32,40 @@ reviewed typed workflow operator. The initial core metadata profile accepts MIT
 only: declare it for actually applicable guidance; do not relabel vendor material.
 Unknown/non-MIT intake remains unsupported by this entry. No resources execute.
 
+## Built-in specialist skills
+
+The `intensive-core` candidate physically contains32original English specialist
+procedures, their pinned catalog and the Framework MIT license. ECC installation,
+checkout, services and private shared skill libraries are not runtime requirements.
+The293canonical ECC skills are reference inventory, not shipped ECC payload.
+
+```sh
+./arexon library list
+./arexon library import --skill specialist-python --skill specialist-debugging
+./arexon discover
+```
+
+Here `library import` materializes selected **built-in** instructions into the
+project's existing `guidance/` catalog, including required skill dependencies. It
+does not download/import ECC. Existing mandatory project rules remain mandatory;
+user edits and conflicting IDs/paths are preserved. The importer publishes new
+instruction bodies before the updated catalog. A failed operation remains partial
+and requires inspection; no blind replay or cross-file atomicity is promised.
+
+Subsequent task preparation uses the current host model and existing catalog/page
+flow. Only the selected closure enters the prepared instruction context. C09 still
+reads all installed payload files to verify integrity; selective context does not
+mean zero filesystem reads of unused bundle files. Performance records include
+selected IDs, instruction/context bytes and preparation time; actual token usage
+requires observed client counters.
+
+The standalone product direction keeps original and legally adapted skills inside
+the distributable Framework. Any future adapted expression must carry its exact
+component license, author/source/revision and required notices; it cannot be
+relabelled as original MIT. External skill import remains optional and separately
+qualified; the current entry supports original MIT guidance only. The initial32
+procedures are content candidates, not proven parity with all ECC specialist work.
+
 State is optional: `--state-parent` names an existing private0700directory outside
 the source root. The launcher reserves the absent job output before persistence
 and retains a state-effects journal. Confirmed partial metadata is inspectable

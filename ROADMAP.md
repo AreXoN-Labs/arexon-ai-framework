@@ -268,3 +268,21 @@ See [actual evidence](docs/reports/intensive-01.md) and
 [dependency-ordered packages](docs/planning/functional-packages.csv).
 All87 original IDs and11 foundation limitations remain; generic routing, durable
 replay, full platform support and the matched27 comparison are not qualified.
+
+## Current trusted-local INTENSIVE development
+
+The owner-approved SM-01 local macOS scope supersedes historical authoring stops
+above, while native/platform/distribution qualification remains separate. Completed
+INTENSIVE-01–03 subsets are synchronized on the topic branch. The [combined local
+core](docs/reports/intensive-core.md) qualifies applicable implemented portions of
+04–09 with a physically bundled original32-skill library; package labels do not
+close all assigned capabilities. All87 IDs and11 limitation records remain.
+
+[Combined execution blocks](docs/development/intensive-blocks.md) preserve the
+11-package queue. The next parallel library work targets at least300 distinct
+valuable original skills, specialized agent/procedure/command guidance, explicit
+activation/acceptance metadata and native ECC functional coverage. External skill
+import is optional. No ECC installation or external ECC instruction read is a
+normal-runtime requirement. Catalog presence is not measured skill effectiveness.
+The frozen selector is preserved; the matched27 comparison remains independent.
+No BP06 acceptance, merge to main or official Release is implied.

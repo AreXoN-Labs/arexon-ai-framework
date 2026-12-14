@@ -1,42 +1,76 @@
 {
-  "format_version": "1.0",
-  "license_expression": "MIT",
   "entries": [
     {
+      "description": "Preserve project boundaries, exact evidence, and mandatory task acceptance.",
       "id": "project-quality",
       "kind": "SKILL",
+      "mandatory": true,
       "path": "guidance/project-quality.md",
-      "description": "Preserve project boundaries, exact evidence, and mandatory task acceptance.",
-      "requires": [],
-      "mandatory": true
+      "requires": []
     },
     {
+      "description": "Implement or repair trusted project code using existing architecture and focused regression tests.",
       "id": "implementation",
       "kind": "SKILL",
+      "mandatory": false,
       "path": "guidance/implementation.md",
-      "description": "Implement or repair trusted project code using existing architecture and focused regression tests.",
       "requires": [
         "verification"
-      ],
-      "mandatory": false
+      ]
     },
     {
+      "description": "Test behavior, negative cases and regressions; distinguish executed checks from unknown evidence.",
       "id": "verification",
       "kind": "SKILL",
+      "mandatory": false,
       "path": "guidance/verification.md",
-      "description": "Test behavior, negative cases and regressions; distinguish executed checks from unknown evidence.",
-      "requires": [],
-      "mandatory": false
+      "requires": []
     },
     {
+      "description": "Independently review substantive changes for correctness and regressions; require a distinct reviewer.",
       "id": "independent-review",
       "kind": "AGENT",
+      "mandatory": false,
       "path": "guidance/independent-review.md",
-      "description": "Independently review substantive changes for correctness and regressions; require a distinct reviewer.",
       "requires": [
         "verification"
-      ],
-      "mandatory": false
+      ]
+    },
+    {
+      "description": "Review the exact Git change and ownership context before integration, without publishing or merging implicitly.",
+      "id": "specialist-git-review",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/specialists/specialist-git-review.md",
+      "requires": []
+    },
+    {
+      "description": "Inventory exact supplied components and identify license evidence, notices and unresolved distribution obligations.",
+      "id": "specialist-license-intake",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/specialists/specialist-license-intake.md",
+      "requires": []
+    },
+    {
+      "description": "Implement and review Python behavior, data boundaries, resource lifetimes and packaging within an existing project.",
+      "id": "specialist-python",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/specialists/specialist-python.md",
+      "requires": [
+        "specialist-test-design"
+      ]
+    },
+    {
+      "description": "Design discriminating acceptance, regression and failure tests for a concrete observable behavior.",
+      "id": "specialist-test-design",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/specialists/specialist-test-design.md",
+      "requires": []
     }
-  ]
+  ],
+  "format_version": "1.0",
+  "license_expression": "MIT"
 }

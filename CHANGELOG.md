@@ -8,6 +8,17 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- INTENSIVE-02/03 add scoped usage budgets, case evaluation, traces, cited project
+  retrieval, structural Python context maps and conservative history compaction.
+  Their exact local candidates and independent reviews are recorded separately.
+- Combined local INTENSIVE core adds scoped live approval/reference tickets,
+  owned reversible file operations, metadata recovery commands, registered model
+  host contracts and opt-in cooperative automation. The wheel includes 32 original
+  MIT specialist skills; ECC installation is not required. Real local source,
+  lifecycle, FILE/SQLite and bundle delivery results remain bounded by SM-01.
+- Functional Codex/ECC/AreXoN HTML/CSV/JSON comparison with UNKNOWN-preserving
+  bounds and an immutable INTENSIVE-03 baseline; it is not a performance benchmark.
+
 - INTENSIVE-01 adds task-bound project catalog guidance, original agent pages, bounded project memory with provenance/invalidation, deterministic trusted workflows with review/cancellation/resource controls, and future-model capability descriptors. New exact mvp-next candidate retains BP04/BP05 payload compatibility; installed and source regression evidence is recorded separately. No runtime rebuild or platform change.
 
 - DAILY-01 repository launcher for typed guidance preparation, existing Codex task handoff and bounded local session monitoring. Reuses the accepted SM-01 wheel/runtime with no rebuild or new dependency. Two actual native Codex repository tasks completed with reported input/output/cache/reasoning counters and observed model/effort settings; child cost/billing remains unknown.6 daily adapter and8 telemetry methods PASS. UCF-056 gains scoped IN_PROGRESS/PARTIAL attribution; all87IDs/11whole limitations retained.27matched trials remain separately NOT_RUN; no permission/global configuration change or publication.
