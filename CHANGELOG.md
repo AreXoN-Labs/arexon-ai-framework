@@ -8,6 +8,16 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- Native local ecosystem:360 original skills,90 role guides,120 task commands,
+  150 rules and40 each of procedures/templates/workflows in eight lossless data
+  assets. New closed C09 profile retains previous candidates and has no ECC or
+  additional runtime dependency.
+- Task-scoped rule levels, declared conflict/dependency checks, exact instruction
+  deduplication, freshly source-verified RAM decision cache and explicit user/project
+  rules. Preparation preserves mandatory guidance and actual host-model choices;
+  broad recommendation previews are not automatically loaded after the real pilot
+  exposed unrelated guidance. Functional comparison retains UNKNOWN/parity limits.
+
 - INTENSIVE-02/03 add scoped usage budgets, case evaluation, traces, cited project
   retrieval, structural Python context maps and conservative history compaction.
   Their exact local candidates and independent reviews are recorded separately.

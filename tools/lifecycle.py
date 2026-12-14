@@ -61,6 +61,16 @@ INTENSIVE_CORE_APP_FILES = INTENSIVE03_APP_FILES | frozenset({
 }) | frozenset("arexon/library/skills/" + key + "/SKILL.md" for key in SPECIALIST_IDS)
 
 
+NATIVE_LIBRARY_APP_FILES = (INTENSIVE_CORE_APP_FILES - frozenset({
+    "arexon/library/catalog.json",
+}) - frozenset("arexon/library/skills/" + key + "/SKILL.md" for key in SPECIALIST_IDS)) | frozenset({
+    "arexon/library/packed.py", "arexon/library/catalog-v2.json",
+    "arexon/library/project-quality.md",
+}) | frozenset("arexon/library/bundles/part-" + str(index).zfill(2) + ".json" for index in range(8))
+
+
+INTELLIGENT_RULES_APP_FILES = NATIVE_LIBRARY_APP_FILES | frozenset({'arexon/library/rule_management.py','arexon/library/rule-policy.json'})
+
 def payload_files(profile='bp04'):
     """Explicit candidate recipe, not runtime/native/distribution admission.
 
@@ -73,6 +83,8 @@ def payload_files(profile='bp04'):
     if profile == 'intensive-02': return INTENSIVE02_APP_FILES
     if profile == 'intensive-03': return INTENSIVE03_APP_FILES
     if profile == 'intensive-core': return INTENSIVE_CORE_APP_FILES
+    if profile == 'native-library': return NATIVE_LIBRARY_APP_FILES
+    if profile == 'intelligent-rules': return INTELLIGENT_RULES_APP_FILES
     raise ValueError('Unknown payload profile')
 
 
@@ -195,7 +207,7 @@ def validate_uninstall_plan(root, receipt, admission):
             or admission['format_version']!='1.0' or admission['wheel_digest']!=receipt['artifact_digest']):
         raise ValueError('Invalid admission')
     payload=admission['payload'];runtime=admission['runtime']
-    if (type(payload) is not dict or set(payload) not in (EXPECTED_FILES, BP05_APP_FILES | META_FILES, MVP_NEXT_APP_FILES | META_FILES, INTENSIVE02_APP_FILES | META_FILES, INTENSIVE03_APP_FILES | META_FILES, INTENSIVE_CORE_APP_FILES | META_FILES) or any(not hash_value(v) for v in payload.values())
+    if (type(payload) is not dict or set(payload) not in (EXPECTED_FILES, BP05_APP_FILES | META_FILES, MVP_NEXT_APP_FILES | META_FILES, INTENSIVE02_APP_FILES | META_FILES, INTENSIVE03_APP_FILES | META_FILES, INTENSIVE_CORE_APP_FILES | META_FILES, NATIVE_LIBRARY_APP_FILES | META_FILES, INTELLIGENT_RULES_APP_FILES | META_FILES) or any(not hash_value(v) for v in payload.values())
             or type(runtime) is not dict or runtime.get('executable_digest')!=receipt['runtime_artifact_digest']
             or runtime.get('python_version')!=receipt['runtime_version'] or payload['arexon_bootstrap.py']!=receipt['bootstrap_digest']):
         raise ValueError('Receipt/admission disagreement')
@@ -267,7 +279,7 @@ def main():
     parser=Parser(description='BP01 owned wheel lifecycle; requires trusted -I -S startup')
     sub=parser.add_subparsers(dest='operation',required=True)
     ins=sub.add_parser('install');ins.add_argument('--wheel',type=Path,required=True);ins.add_argument('--target',required=True);ins.add_argument('--sha256',required=True)
-    ins.add_argument('--payload-profile', choices=('bp04','bp05','mvp-next','intensive-02','intensive-03','intensive-core'), default='bp04')
+    ins.add_argument('--payload-profile', choices=('bp04','bp05','mvp-next','intensive-02','intensive-03','intensive-core','native-library','intelligent-rules'), default='bp04')
     rem=sub.add_parser('uninstall');rem.add_argument('--target',required=True)
     try:
         if not (sys.flags.isolated and sys.flags.no_site):raise ValueError('Isolated startup required')

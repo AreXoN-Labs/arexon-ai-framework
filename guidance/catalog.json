@@ -69,6 +69,134 @@
       "mandatory": false,
       "path": "guidance/specialists/specialist-test-design.md",
       "requires": []
+    },
+    {
+      "description": "Preserve actionable error causes across subsystem boundaries.",
+      "id": "rule-error-cause-preservation",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-error-cause-preservation.md",
+      "requires": []
+    },
+    {
+      "description": "Retain host callback state until the foreign owner releases it.",
+      "id": "rule-ffi-callback-retention",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-ffi-callback-retention.md",
+      "requires": []
+    },
+    {
+      "description": "Report completion from observed required work rather than a convenient status label.",
+      "id": "rule-output-completion-status",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-output-completion-status.md",
+      "requires": []
+    },
+    {
+      "description": "Keep filesystem operations inside their admitted resource scope.",
+      "id": "rule-path-scope-containment",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-path-scope-containment.md",
+      "requires": []
+    },
+    {
+      "description": "Separate descriptive data from authority to perform effects.",
+      "id": "rule-permission-not-inferred",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-permission-not-inferred.md",
+      "requires": []
+    },
+    {
+      "description": "Reset request context using the matching ContextVar token.",
+      "id": "rule-python-contextvar-reset",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-python-contextvar-reset.md",
+      "requires": []
+    },
+    {
+      "description": "Choose dataclass equality and hashing from actual identity.",
+      "id": "rule-python-dataclass-equality-identity",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-python-dataclass-equality-identity.md",
+      "requires": []
+    },
+    {
+      "description": "Keep Decimal precision and rounding local to the intended calculation.",
+      "id": "rule-python-decimal-context-boundary",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-python-decimal-context-boundary.md",
+      "requires": []
+    },
+    {
+      "description": "Handle concurrent Python failures without discarding unmatched errors.",
+      "id": "rule-python-exception-group-handling",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-python-exception-group-handling.md",
+      "requires": []
+    },
+    {
+      "description": "Do not suppress Python failures by returning from finally.",
+      "id": "rule-python-finally-return-suppression",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-python-finally-return-suppression.md",
+      "requires": []
+    },
+    {
+      "description": "Keep module import separate from application effects.",
+      "id": "rule-python-import-side-effects",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-python-import-side-effects.md",
+      "requires": []
+    },
+    {
+      "description": "Respect single-pass Python iterator consumption.",
+      "id": "rule-python-iterator-single-pass",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-python-iterator-single-pass.md",
+      "requires": []
+    },
+    {
+      "description": "Keep per-call mutable defaults independent.",
+      "id": "rule-python-mutable-default-isolation",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-python-mutable-default-isolation.md",
+      "requires": []
+    },
+    {
+      "description": "Check Python regular-expression work on a failing input.",
+      "id": "rule-python-regex-input-work",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-python-regex-input-work.md",
+      "requires": []
+    },
+    {
+      "description": "Resolve Python resources from their declared owner, not incidental cwd.",
+      "id": "rule-python-relative-path-owner",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-python-relative-path-owner.md",
+      "requires": []
+    },
+    {
+      "description": "Keep sensitive values out of diagnostics and exported evidence.",
+      "id": "rule-secret-redaction-boundary",
+      "kind": "SKILL",
+      "mandatory": false,
+      "path": "guidance/rules/rule-secret-redaction-boundary.md",
+      "requires": []
     }
   ],
   "format_version": "1.0",

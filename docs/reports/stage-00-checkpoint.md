@@ -362,3 +362,31 @@ are excluded from the completed32-skill candidate and its publication. No ECC
 runtime dependency, blocked-operation retry, BP06, main merge or official Release.
 
 Recorded UTC: `2026-12-14T20:25:53.025249+00:00`. Last observed local/remote topic head: `7e0322d5104fb8c9291ff57e5bc1022fd10c988e`; subsequent package is a reviewed working tree until its next commit. No active heavy qualification process remains.
+
+
+## Native ecosystem and task-rule integration
+
+The owner-authorized local INTENSIVE package now physically ships360 skills,
+90 inert role guides,120 task commands,150 rules and40 each of procedures,
+templates and workflows. The exact intelligent-rules wheel is
+`d9c002e1a0fac15a2d4e677d14bbb091de757886903f893316d14ad2f6516e9e`;
+the retained runtime and previous32/654 candidates remain unchanged. Current
+local default points to this admitted profile, with its previous config preserved.
+
+510 source methods pass normal/optimized with no required SKIP. Fresh applicable
+BP01–BP04,5 installed BP05 and5 final rule integration tests pass. Source/code/
+artifact/test independent AI reviews are scoped PASS; whole package remains
+PARTIAL. A real repository preparation pilot exposed irrelevant broad rule
+suggestions; the reviewed host adapter now prepares all mandatory/dependent and
+explicit current-model choices, while read-only candidate previews stay advisory.
+The final8 original frames were read in the active task, without a claim of
+native-client compliance or matched27-trial quality/token superiority.
+
+All87 capability IDs/statuses and11 limitation identities/statuses remain;
+[the package report](intelligent-rules.md) and [functional comparison](functional-comparison.html)
+keep implementation, delivery, semantic effectiveness, platform and distribution
+qualification separate. No Seatbelt/PBS retry, platform configuration change,
+BP06, main merge or official Release occurred. Publication is owner-authorized
+on the existing topic branch after exact-byte privacy and independent review.
+
+Recorded UTC: `2026-12-14T22:23:47.583668+00:00`. Last observed local/remote topic head: `ce9d988e752a709ae2654e64c555d5cb9402784e`; this entry precedes its own next commit. No active heavy qualification process remains.

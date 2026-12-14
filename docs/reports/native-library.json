@@ -1,0 +1,111 @@
+{
+  "package": "Native ecosystem / INTENSIVE library integration",
+  "status": "PARTIAL",
+  "recorded_utc": "2026-12-14T21:50:43.724208+00:00",
+  "base_commit": "ce9d988e752a709ae2654e64c555d5cb9402784e",
+  "scope": "SM-01 trusted local macOS; original inert bundled guidance and installed FILE/context/state/lifecycle paths",
+  "artifact": {
+    "profile": "native-library",
+    "sha256": "3961b989fca4f7e656acfc23ed878292e67a3354f859b03df3ae92053bb3832a",
+    "bytes": 663524,
+    "app_files": 74,
+    "metadata_files": 5,
+    "logical_installed_bytes": 2581375,
+    "runtime_dependencies": 0,
+    "ECC_installation_required": false
+  },
+  "content": {
+    "SKILL": 360,
+    "AGENT": 90,
+    "COMMAND": 120,
+    "PROCEDURE": 24,
+    "RULE": 20,
+    "TEMPLATE": 20,
+    "WORKFLOW": 20
+  },
+  "source_manifest_sha256": "3179f4c8a268cd27397207dc21477864e132d398162baf4cdb44255486befde1",
+  "library_digest": "sha256:6dda85066d8d3e98da0d711252e2aefbcb62528190f0d418e23561a2d4e0191e",
+  "instruction_bytes": 1179793,
+  "generated_data_bytes": 1823129,
+  "source_tests": {
+    "normal": 483,
+    "optimized": 483,
+    "required_skips": 0
+  },
+  "installed_tests": {
+    "BP01": "29PASS",
+    "BP02": "29PASS",
+    "BP03": "22PASS+2PREDEFINED_WINDOWS_NA",
+    "BP04": "51PASS+1PREDEFINED_WINDOWS_NA_ALL52_IDS",
+    "BP05": "5PASS",
+    "new_native": 9,
+    "prior_adapters": 19,
+    "required_skips": 0
+  },
+  "measurements": {
+    "fresh_startup_repeats": 7,
+    "median_startup_ns": 886799709,
+    "max_RSS_bytes": 30474240,
+    "native_suite_wall_seconds": 34.882,
+    "BP05_wall_seconds": 20.308,
+    "actual_model_tokens": null,
+    "performance_comparison": "NOT_RUN; uncontrolled caches, different artifacts and no matched treatment"
+  },
+  "independent_review": {
+    "status": "PASS_SCOPED_AI_REVIEW",
+    "scope": "All654 source texts; exact wheel/RECORD/install and nine-test logic/log; no outstanding P1/P2",
+    "effectiveness": "NOT_QUALIFIED; illustrative counterexamples are not all-resource task trials"
+  },
+  "evidence": {
+    "source_normal": {
+      "locator": ".local/stage-06-bp05/native-library/source.log",
+      "sha256": "49ef89646f7be48e037c3ee6ecf258f20ee44952551a6c2c168d7473aef3180b",
+      "bytes": 659
+    },
+    "source_optimized": {
+      "locator": ".local/stage-06-bp05/native-library/source-optimized.log",
+      "sha256": "8b0424ee9cac0c66a8615df46212fc07bbf1dc81848857e0b255fcce74b298f4",
+      "bytes": 659
+    },
+    "qualification": {
+      "locator": ".local/stage-06-bp05/native-library/candidate-run/artifacts/qualification-result.json",
+      "sha256": "7a396ff4d419d49db079989ab56ae60e3e3925a7c7202aa3c17e0de0f050f8d8",
+      "bytes": 893
+    },
+    "native_installed": {
+      "locator": ".local/stage-06-bp05/native-library/native-installed.log",
+      "sha256": "8e83c6221fc4178c15b3fdf9680e33c583aff279cbfa17c61393da543061e55a",
+      "bytes": 1640
+    },
+    "BP05": {
+      "locator": ".local/stage-06-bp05/native-library/bp05-tests.json",
+      "sha256": "13828599a607b9f73459130d7a225c2c81bcdd493ab27b39d13db2c4c6c923ec",
+      "bytes": 1546
+    },
+    "prior_adapters": {
+      "locator": ".local/stage-06-bp05/native-library/prior-adapters.json",
+      "sha256": "16fc9a7eb4f69a55e2bc161fc67c0352304abff3a093ad0bf9e4bc54725f7d0c",
+      "bytes": 485
+    }
+  },
+  "limits": [
+    "Source review and physically bundled counts do not prove ECC parity or specialist outcome quality.",
+    "Commands prepare contexts; they are not120 native Codex slash commands. Agents are inert role guidance, not90 executed processes.",
+    "Eight lossless data assets preserve C09 count/byte limits; C09 hashes the entire payload even when model context is selective.",
+    "The known-path audit guard supports only its tested path, not universal monitoring.",
+    "No actual AI choice, native App Server conformance, matched27client trials, token savings, public distribution or Linux/Windows qualification established.",
+    "Seatbelt/PBS restrictions unchanged; existing working runtime and prior candidates retained."
+  ],
+  "next_authorized_target": {
+    "SKILL": 360,
+    "AGENT": 90,
+    "COMMAND": 120,
+    "RULE": 150,
+    "PROCEDURE": 40,
+    "TEMPLATE": 40,
+    "WORKFLOW": 40,
+    "status": "IN_PROGRESS_NOT_QUALIFIED"
+  },
+  "original_capabilities": 87,
+  "foundation_limitations": 11
+}

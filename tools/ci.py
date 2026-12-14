@@ -187,7 +187,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work-dir',type=Path,required=True)
     parser.add_argument('--backend-wheel',type=Path)
-    parser.add_argument('--payload-profile',choices=('bp04','bp05','mvp-next','intensive-02','intensive-03','intensive-core'),default='bp04')
+    parser.add_argument('--payload-profile',choices=('bp04','bp05','mvp-next','intensive-02','intensive-03','intensive-core','native-library','intelligent-rules'),default='bp04')
     parser.add_argument('--qualification-profile',choices=qualification.PROFILES,default=qualification.PROFILE)
     args=parser.parse_args();work=args.work_dir.resolve()
     work.parent.mkdir(parents=True,exist_ok=True);work.mkdir(mode=0o700)

@@ -1,0 +1,185 @@
+{
+  "package": "INTENSIVE native rules and ecosystem",
+  "status": "PARTIAL",
+  "recorded_utc": "2026-12-14T22:14:44.823048+00:00",
+  "base_commit": "ce9d988e752a709ae2654e64c555d5cb9402784e",
+  "scope": "SM-01 trusted local macOS; actual original bundled data and local C09/FILE/SQLite/context paths only",
+  "artifact": {
+    "profile": "intelligent-rules",
+    "sha256": "d9c002e1a0fac15a2d4e677d14bbb091de757886903f893316d14ad2f6516e9e",
+    "bytes": 770648,
+    "app_files": 76,
+    "metadata_files": 5,
+    "runtime_dependencies": 0,
+    "ECC_installation_required": false
+  },
+  "content": {
+    "SKILL": 360,
+    "AGENT": 90,
+    "COMMAND": 120,
+    "RULE": 150,
+    "PROCEDURE": 40,
+    "TEMPLATE": 40,
+    "WORKFLOW": 40,
+    "total": 840
+  },
+  "policy": {
+    "MANDATORY": 8,
+    "RECOMMENDED": 142,
+    "OPTIONAL": 0,
+    "optional_level_supported": true,
+    "mandatory_global": 4,
+    "semantic_comprehension": "NOT_QUALIFIED",
+    "conflict_detection": "EXPLICIT_DECLARED_EDGES_ONLY",
+    "cache": "64 PROCESS_RAM selections, selected source bytes freshly rechecked; no persistent cross-CLI decision cache",
+    "recommended_preparation": "0 automatic broad recommendations; explicit current task-model choices and dependencies retained",
+    "recommended_preview": "Up to12 advisory roots via rules; not a semantic applicability verdict"
+  },
+  "source_tests": {
+    "normal": 510,
+    "optimized": 510,
+    "required_skips": 0
+  },
+  "installed_tests": {
+    "BP01": "29PASS",
+    "BP02": "29PASS",
+    "BP03": "22PASS+2PREDEFINED_WINDOWS_NA",
+    "BP04": "51PASS+1PREDEFINED_WINDOWS_NA_ALL52_IDS",
+    "BP05": "5PASS",
+    "new_rules": 5,
+    "required_skips": 0,
+    "CLI_diagnostic_delta": "1PASS_TARGETED_RERUN_AFTER_HOST_JSON_DIAGNOSTIC_CHANGE_SAME_WHEEL"
+  },
+  "previous_baseline": {
+    "report": "docs/reports/native-library.json",
+    "resources": 654,
+    "wheel_sha256": "3961b989fca4f7e656acfc23ed878292e67a3354f859b03df3ae92053bb3832a",
+    "new_native_tests": 9,
+    "prior_adapters": 19,
+    "preserved": true,
+    "qualification": "HISTORICAL_EXACT_ARTIFACT_NOT_NEW840_EVIDENCE"
+  },
+  "measurements": {
+    "fresh_startup_repeats": 7,
+    "median_startup_ns": 892364292,
+    "BP05_wall_seconds": 18.856,
+    "new_rules_suite_wall_seconds": 7.831,
+    "rule_cache_repeats": 11,
+    "rule_first_miss_ns": 111944042,
+    "rule_hit_median_ns": 60351333,
+    "selected_instructions": 17,
+    "selected_instruction_bytes": 23620,
+    "python_traced_peak_bytes": 2114719,
+    "process_max_RSS_bytes": 42762240,
+    "timing_with_tracing": true,
+    "actual_model_tokens": null,
+    "model_API_calls": 0,
+    "comparative_task_performance": "NOT_RUN",
+    "CLI_diagnostic_delta_wall_seconds": 2.751,
+    "rule_cache_measurement_scope": "READ_ONLY_RECOMMENDATION_PREVIEW_NOT_FINAL_TASK_CONTEXT"
+  },
+  "qualification": {
+    "local_product": "PASS_STATED_INSTALLED_PATHS_ONLY",
+    "prepared_original_frames": "PASS",
+    "native_client_receipt": "NOT_RUN",
+    "instruction_use_compliance": "NOT_RUN",
+    "semantic_selection_quality": "PARTIAL_PREVIOUS_FROZEN_BASELINE_UNCHANGED",
+    "all_resource_effectiveness": "UNKNOWN",
+    "Linux": "NOT_RUN",
+    "Windows": "NOT_RUN",
+    "public_distribution": "NOT_RUN",
+    "matched_27_client_trials": "NOT_RUN"
+  },
+  "independent_review": {
+    "code": "PASS_SCOPED_AI_REVIEW",
+    "closed_code_P2": 5,
+    "additional_policy_P2": "RESOLVED_LANGUAGE_ONLY_INPUT_BOUNDARY_REQUIREMENTS_AND_PARENT_INTENTS",
+    "source_130_rules": "PASS_FULL_TEXT_SCOPE_130_RULES_AND_150_POLICY_ROWS",
+    "source_56_process_resources": "PASS_FULL_TEXT_SCOPE",
+    "installed_test_logic": "PASS_FINAL_RECHECK_ALL_TWO_FINDINGS_CLOSED_PLUS_CLI_DIAGNOSTIC_DELTA",
+    "human_GitHub_approval": false,
+    "source_130_receipt_sha256": "cf0d809bfc3783003025d51a77749112b580b8dafdb6d782ee13a4e0c7f6a765",
+    "source_56_body_map_sha256": "56b4492cbfaca435a21e0a9bc1c7bd8b5f94d4b628f64fd3ba1bf21deca07f6c",
+    "registry": "PASS_SCOPED_87_IDS_STATUSES_AND_11_LIMITATIONS",
+    "host_pilot_delta": "PASS_SEPARATE_REVIEW_DEFAULT_RECOMMENDATIONS_ZERO_MANDATORY_AND_EXPLICIT_CHOICES_RETAINED"
+  },
+  "evidence": {
+    "source_normal": {
+      "locator": ".local/stage-06-bp05/intelligent-rules/source-pilot-final.log",
+      "sha256": "c673741ecefc2b14295cdeedab2a7e59f04736362e551e909394654a2214b7c3",
+      "bytes": 686
+    },
+    "source_optimized": {
+      "locator": ".local/stage-06-bp05/intelligent-rules/source-pilot-optimized.log",
+      "sha256": "7f35f2ca690a2208f8d9f359a906ac7b3e6f41af234715505527e47a59d1d4fa",
+      "bytes": 686
+    },
+    "qualification": {
+      "locator": ".local/stage-06-bp05/intelligent-rules/candidate-run/artifacts/qualification-result.json",
+      "sha256": "f43cd6d53eb3b54d120d07f14d3edda6d42b971ce9a827ab52e075fcd50c5b54",
+      "bytes": 896
+    },
+    "installed_rules": {
+      "locator": ".local/stage-06-bp05/intelligent-rules/installed-rules.log",
+      "sha256": "acab6379763b9f1b91cda949ec3cac69cc759a7645b267f0769f8bceb1182af8",
+      "bytes": 916
+    },
+    "BP05": {
+      "locator": ".local/stage-06-bp05/intelligent-rules/bp05-tests.json",
+      "sha256": "46e4987802747fcad51fa8ee3aa81c031c4bea6ebed963382358935ea432b066",
+      "bytes": 1549
+    },
+    "performance": {
+      "locator": ".local/stage-06-bp05/intelligent-rules/rule-performance.json",
+      "sha256": "a99e567e7c6e79c822c92753145cc68f989281d9a6eb7dede13f0b29f14c1f60",
+      "bytes": 8860
+    },
+    "CLI_diagnostic_delta": {
+      "locator": ".local/stage-06-bp05/intelligent-rules/conflict-diagnostic.log",
+      "sha256": "8534e39b7a0a2d2b9eaa79121db46d6ef8d823f89749c2c837bf66f44e649615",
+      "bytes": 259
+    },
+    "installed_rules_final": {
+      "locator": ".local/stage-06-bp05/intelligent-rules/installed-rules-final.log",
+      "sha256": "f7d4f7a36477ad2417c4a49082afd241c2fc15ca8f2b94b95847f861c72a5901",
+      "bytes": 916
+    }
+  },
+  "source_pins": {
+    "src/arexon/library/source-manifest.json": "ade039e60ed00b3246b2eb5878d49f354922e1e831b55a4b7212eaddd3c321b6",
+    "src/arexon/library/catalog-v2.json": "5518fa3930b9efc1e98041527a4e5652585a8dd6b466068cc47f743980fb97f7",
+    "src/arexon/library/rule-policy.json": "a4f8dc9a4e2b21012c82e2a911e51783564c9c795b3da830a897ca59aaccc4b0",
+    "src/arexon/library/rule_management.py": "c6ec626dca96bb9b465415c3760de95b24c147ab28ba401ffc0a4d0a1758de63",
+    "tools/daily.py": "8eabea61c7595cd24f462c866d6516faa702e30450eae19512a77931af16dd50",
+    "tests/test_rules_installed.py": "e3b7725a6dfda5d29358a413e597b7e16e4632eb6177780eaa22ac3029689a75"
+  },
+  "original87_balance": {
+    "IN_PROGRESS": 54,
+    "NOT_STARTED": 27,
+    "PARTIAL": 6
+  },
+  "foundation_limitations": 11,
+  "limits": [
+    "Lexical applicability is not a general semantic model. Unknown language/technology retains mandatory guidance conservatively.",
+    "Conflicts require declared metadata; contradictory natural-language prose is not generally detected.",
+    "No840-task outcome/parity, token saving or speed superiority proof. Commands and roles are inert guidance.",
+    "A valid rule set exceeding existing delivery/import ceilings fails before import, with no silent trimming.",
+    "Monitor samples and cache are process-local and bounded; no cross-process decision-cache reuse is claimed.",
+    "Existing runtime and prior candidates retained; Seatbelt/PBS restrictions unchanged."
+  ],
+  "self_use_pilot": {
+    "task": "Repository publication review and final checks",
+    "same_task_and_explicit_skill_choices": true,
+    "first_advisory_instructions": 20,
+    "first_instruction_bytes": 26588,
+    "first_context_bytes": 58816,
+    "final_instructions": 8,
+    "final_instruction_bytes": 11616,
+    "final_context_bytes": 28952,
+    "all_final_frames_read_in_active_task": true,
+    "context_sha256": "776057d6701e53676a37c603993621df93a9ee2f2a9d3a9d89458f24ffa63cf5",
+    "model_tokens": null,
+    "semantic_quality": "NO_STATISTICAL_OR_GENERAL_QUALITY_CLAIM",
+    "finding": "Broad recommendations included unused FFI/Decimal guidance; prepare now uses all mandatory and actual host choices, while read-only candidates remain advisory"
+  }
+}

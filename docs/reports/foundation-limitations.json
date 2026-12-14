@@ -1104,7 +1104,7 @@
         "fs_p01": "Current Apple3.54.0 identity/defaultunix/options and411loaded images observed; stock hosted below-floor builds remain NOT_ADMITTED. Ready bundle names/digests are availability-only; actual SQLite binary contents not qualified.",
         "fs_p02": "No repair/admission in this limitation scope. FS-P02 read-only rights accounting preserves this open gate and accepted prior evidence."
       },
-      "required_solution": "Select exact reproducible per-OS runtime/provider profiles, source/build/authenticity/rights/VFS/filesystem evidence; all applicable BP04 and BP01–BP03 checks with zero mandatory skips. Floor3.51.3 unchanged.",
+      "required_solution": "Select exact reproducible per-OS runtime/provider profiles, source/build/authenticity/rights/VFS/filesystem evidence; all applicable BP04 and BP01\u2013BP03 checks with zero mandatory skips. Floor3.51.3 unchanged.",
       "stage03": {
         "initial_status": "BLOCKED",
         "final_status": "BLOCKED",
@@ -1118,7 +1118,7 @@
         ],
         "bp04_relation": "DIRECT: exact hosted/provider BP04 qualification. Local above-floor state PASS does not admit stock below-floor profiles.",
         "dependency_step": "R03",
-        "proposed_solution": "Select exact reproducible per-OS runtime/provider profiles, source/build/authenticity/rights/VFS/filesystem evidence; all applicable BP04 and BP01–BP03 checks with zero mandatory skips. Floor3.51.3 unchanged.",
+        "proposed_solution": "Select exact reproducible per-OS runtime/provider profiles, source/build/authenticity/rights/VFS/filesystem evidence; all applicable BP04 and BP01\u2013BP03 checks with zero mandatory skips. Floor3.51.3 unchanged.",
         "work_performed": "Local Apple3.54.0 and hosted3.46.1/3.50.4 results retained. Current upstream download availability is not a qualified Python binding. FS-P01: Current Apple3.54.0 identity/defaultunix/options and411loaded images observed; stock hosted below-floor builds remain NOT_ADMITTED. Ready bundle names/digests are availability-only; actual SQLite binary contents not qualified.",
         "tests": "FS-P01 preservation/provider/boundary checks as scoped in bp04-fs-p01.json; prior ETAP02 retained. No new platform/product/stress execution; crypto cases BLOCKED.",
         "evidence": [
@@ -1313,7 +1313,7 @@
       "sm_01_local": {
         "scope": "Owner-accepted trusted local DEV/MVP on macOS arm64 only",
         "applicability": "EXACT_LOCAL_CANDIDATE_TESTS_PASS_BROADER_OPEN",
-        "result": "Current exact BP05 artifact installed/uninstalled and BP01–BP04/BP05 native fixture tests pass. No other build/platform/public/native-client qualification follows.",
+        "result": "Current exact BP05 artifact installed/uninstalled and BP01\u2013BP04/BP05 native fixture tests pass. No other build/platform/public/native-client qualification follows.",
         "evidence": "sm-01-local-mvp.md",
         "global_status_unchanged": "PARTIAL",
         "platform_controls": "UNCHANGED",
@@ -1345,5 +1345,23 @@
   "intensive_01": "Owner-authorized functional implementation and parallel work; all11 limitations retained. Current-client catalog selection is separate from unexecuted matched27trials.",
   "intensive-02": "Bounded trusted-local candidate and APIs checked; all11 original limitations retained, no blocked operation retried.",
   "intensive-03": "Bounded trusted-local candidate and APIs checked; all11 original limitations retained, no blocked operation retried.",
-  "intensive-core": "Actual trusted-local96-file candidate qualified applicable FILE/SQLite/metadata recovery/owned bundle import; all11 original limitation records retained. This does not close full backup/native protocol/authentication/distribution or blocked isolation/runtime provenance."
+  "intensive-core": "Actual trusted-local96-file candidate qualified applicable FILE/SQLite/metadata recovery/owned bundle import; all11 original limitation records retained. This does not close full backup/native protocol/authentication/distribution or blocked isolation/runtime provenance.",
+  "intelligent-rules": {
+    "status": "PARTIAL",
+    "scope": "SM-01 trusted local macOS native ecosystem/rule preparation",
+    "local_product": "PASS_STATED_INSTALLED_PATHS_ONLY",
+    "resources": 840,
+    "runtime_rebuilt": false,
+    "platform_controls": "UNCHANGED",
+    "all_11_item_statuses": "RETAINED",
+    "evidence": [
+      "docs/reports/intelligent-rules.md",
+      "docs/reports/intelligent-rules.json"
+    ],
+    "remaining": [
+      "Seatbelt and FS-P03-B remain separately BLOCKED with no retries.",
+      "All-resource effectiveness/ECC parity/native-client use and27 matched trials are not qualified.",
+      "No Linux/Windows/public-distribution acceptance is implied by local results."
+    ]
+  }
 }

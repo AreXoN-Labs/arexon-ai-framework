@@ -28,6 +28,32 @@ def _json(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2).encode() + b'\n'
 
 
+def _original_frontmatter(raw, row):
+    """Closed original-bundle header subset, not a general external YAML loader.
+
+    Legacy original32 bodies omit the optional license header; their reviewed MIT
+    declaration remains in the bundle and repository license. An explicit contrary
+    license, duplicate field or different identity/purpose cannot be concealed by
+    recomputing hashes. This consistency check does not authenticate authorship.
+    """
+    text = raw.decode('utf-8',errors='strict')
+    _need('\0' not in text and text.startswith('---\n') and '\n---\n' in text[4:])
+    header = text[4:].split('\n---\n',1)[0]
+    _need(len(header.encode()) <= 4096)
+    fields = {}
+    for line in header.splitlines():
+        _need(': ' in line)
+        key,value = line.split(': ',1)
+        _need(key in {'name','description','license'} and key not in fields)
+        if value.startswith('"'):
+            value = strict_json(value.encode())
+        _need(type(value) is str and bool(value))
+        fields[key] = value
+    _need({'name','description'} <= set(fields))
+    _need(fields['name'] == row['id'] and fields['description'] == row['description'])
+    _need(fields.get('license','MIT') == 'MIT')
+
+
 class SkillLibrary:
     """Immutable metadata with dependency closure and selected-byte verification.
 
@@ -87,10 +113,7 @@ class SkillLibrary:
             row = self._table[key]
             raw = self._reader(row['path'])
             _need(type(raw) is bytes and 0 < len(raw) <= 16384 and _digest(raw) == row['digest'])
-            text = raw.decode('utf-8', errors='strict')
-            _need('\0' not in text and text.startswith('---\n') and '\n---\n' in text[4:])
-            front = text[4:].split('\n---\n', 1)[0].splitlines()
-            _need('name: ' + key in front)  # License is the closed, reviewed bundle declaration.
+            _original_frontmatter(raw,row)
             bodies['guidance/specialists/' + key + '.md'] = raw
         _need(sum(map(len, bodies.values())) <= 262144)
         rows = [row for row in self._catalog.rows() if row['id'] in closure]
@@ -108,16 +131,19 @@ class SkillLibrary:
         publish the catalog last; its default lexical order is unsuitable here.
         Multi-file atomicity is not claimed.
         """
-        _need(type(existing_manifest) is bytes and len(existing_manifest) <= 262144 and type(existing_files) is dict)
+        _need(type(existing_manifest) is bytes and len(existing_manifest) <= 1048576 and type(existing_files) is dict)
         previous = strict_json(existing_manifest)
         _need(type(previous) is dict and set(previous) == {'format_version', 'license_expression', 'entries'})
         _need(previous['format_version'] == '1.0' and previous['license_expression'] == 'MIT')
         entries = previous['entries']
-        _need(type(entries) is list and 1 <= len(entries) <= 256)
+        _need(type(entries) is list and 1 <= len(entries) <= 1024)
         fields = {'id', 'kind', 'path', 'description', 'requires', 'mandatory'}
         _need(all(type(row) is dict and set(row) == fields for row in entries))
         _need(all(type(row['path']) is str for row in entries))
         _need(all(row['path'] in existing_files and type(existing_files[row['path']]) is bytes for row in entries))
+        _need(all(0 < len(existing_files[row['path']]) <= 1048576 for row in entries))
+        existing_bytes=sum(len(existing_files[row['path']]) for row in entries)
+        _need(existing_bytes <= 4*1048576)
         prior = GuidanceCatalog([dict(row, digest=_digest(existing_files[row['path']])) for row in entries], project='import-target')
         prior_rows = {row['id']: row for row in prior.rows()}
         prior_paths = {row['path'].casefold() for row in prior_rows.values()}
@@ -131,9 +157,14 @@ class SkillLibrary:
             _need(path.casefold() not in prior_paths and path not in existing_files)
             changes.append(Change(path, None, bundle['bodies'][path]))
             entries.append({field: deepcopy(row[field]) for field in fields})
-        _need(len(entries) <= 256)
+        _need(len(entries) <= 1024)
         if changes:
-            changes.append(Change('guidance/catalog.json', existing_manifest, _json(previous)))
+            _need(existing_bytes+sum(len(change.after) for change in changes) <= 4*1048576)
+            manifest=_json(previous)
+            if len(manifest)>1048576:
+                manifest=json.dumps(previous,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()+b'\n'
+            _need(len(manifest)<=1048576)
+            changes.append(Change('guidance/catalog.json', existing_manifest, manifest))
         _need(len(changes) <= 32)  # Existing transaction bound; import large bundles in explicit batches.
         return tuple(changes), dict(bundle['observations'], library_digest=self.digest,
                                     changed_files=len(changes), imported=len(changes)-1 if changes else 0)

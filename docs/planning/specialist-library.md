@@ -1,4 +1,4 @@
-# Original specialist library
+# Original native resource library
 
 Scope: independently authored MIT skills for the existing Framework library and explicit project import. No global installation, executable upstream bundle, hook, observer or additional model call is enabled by this plan.
 
@@ -8,7 +8,9 @@ Scope: independently authored MIT skills for the existing Framework library and 
 
 Inventory coverage is complete for this pinned 1027-path set. Current full-text/semantic review is **NOT_RUN**: the historical ECC checkout is no longer available, and no replacement was downloaded. The pre-existing audit/metadata, source hashes and immutable public locators remain available. Translation fidelity, external examples/assets, scripts, services and per-skill task behavior remain unqualified. Missing source bodies do not block independently designed original instruction authoring.
 
-## First 20 original skills
+Current delivered local candidate:360 skills,90 inert agent roles,120 task commands,150 rules and40 each of procedures/templates/workflows. All840 bodies are physically included in eight data assets with no ECC installation. [Current evidence](../reports/intelligent-rules.md) separates local integrity/context execution from unknown all-resource effectiveness and ECC parity. [Task rules](../development/native-rules.md) preserve mandatory guidance automatically and let the existing host model choose recommended guidance.
+
+## Historical first 20 original skills
 
 Names below identify the current authoring targets, not accepted implementation status. Every entry needs useful task-specific inputs, outputs, failure/stop conditions, relevant negative fixtures and an independent review; this is ordinary existing project quality work, not a new approval gate.
 
@@ -47,7 +49,7 @@ Important distinctions: ECC `benchmark-methodology` concerns competitive profile
 
 Original AreXoN text remains MIT; record `adapted=false` only when no upstream expression was copied. If actual copying/adaptation is later proposed, review the exact component/body, preserve applicable copyright/license/NOTICE and modified-file obligations, and resolve additional attribution/asset/service terms. A reference pin, root license, hash or original-equivalent disposition is not source-copy clearance. Private paths, global configuration and private host/project rules are excluded from public artifacts.
 
-## Authorized expansion to at least 300 native skills
+## Historical initial expansion to at least 300 native skills
 
 The product is independent of ECC: all original or legally adapted skill bodies,
 activation metadata, dependencies, completion criteria, origins and required
@@ -78,3 +80,19 @@ procedures use existing task/host contracts. The [293-row native coverage matrix
 tracks concrete body presence separately from demonstrated ECC-equivalent outcomes.
 It retains every canonical ECC skill while the1027-path source map preserves
 aliases, adapters and translations. This matrix does not assert comparative quality.
+
+## Current expanded scope
+
+The owner-expanded360/90/120/150/40/40/40 library is delivered under the closed
+`intelligent-rules` local recipe (76 application/data plus5 metadata files).
+Historical32- and654-resource candidates remain unchanged. The bounded packer
+retains all exact original Markdown bodies and reviewed activation, acceptance,
+dependency and provenance metadata. External imports remain optional.
+
+The [all-category association matrix](../reports/native-ecosystem-coverage.md)
+retains every1644 audited ECC identity, including122 rule records. All current
+parity outcomes remain UNKNOWN; metadata correspondences and resource counts do
+not prove equivalence.150 original rules cover distinct programming and delivery
+risks; procedural instructions, forms and composed workflows remain distinct
+resource types rather than extra87-capability rows. Source reviews do not qualify
+every specialist task outcome.

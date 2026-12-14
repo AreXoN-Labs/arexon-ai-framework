@@ -286,3 +286,19 @@ import is optional. No ECC installation or external ECC instruction read is a
 normal-runtime requirement. Catalog presence is not measured skill effectiveness.
 The frozen selector is preserved; the matched27 comparison remains independent.
 No BP06 acceptance, merge to main or official Release is implied.
+
+
+### Native ecosystem and task rules
+
+The trusted local `intelligent-rules` candidate physically delivers360 skills,
+90 role guides,120 task commands,150 rules and40 each of procedures, templates
+and workflows. Actual C09/FILE/SQLite/context/lifecycle checks and preserved prior
+candidates are recorded in [the package report](docs/reports/intelligent-rules.md).
+Mandatory guidance, explicit host choices and dependencies survive preparation;
+recommended guidance uses the existing task model, with a separate bounded
+read-only candidate preview. No ECC installation or additional model API is needed.
+
+This supersedes earlier authoring-count targets without closing full capability
+criteria. All87 IDs/11 limitations remain, full specialist effectiveness and ECC
+parity are unqualified, and27 matched client trials remain separate. BP06, main
+merge and an official Release are not started by this package.

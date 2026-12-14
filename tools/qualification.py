@@ -120,7 +120,7 @@ def assess(report, suite, platform=None):
     if report.get('profile') == LOCAL_PROFILE:
         import platform as host_platform
         need(platform == 'darwin' and sys.platform == 'darwin', 'Local macOS profile requires macOS')
-        need(report.get('payload_profile') in ('bp05','mvp-next','intensive-02','intensive-03','intensive-core'), 'Local profile requires an explicit approved product recipe')
+        need(report.get('payload_profile') in ('bp05','mvp-next','intensive-02','intensive-03','intensive-core','native-library','intelligent-rules'), 'Local profile requires an explicit approved product recipe')
         need(report.get('local_admission') == local_admission() and host_platform.machine() == 'arm64',
              'Missing trusted local admission or unsupported architecture')
     need(report.get('platform') == platform, 'Wrong report platform')
@@ -179,9 +179,9 @@ def validate(report, suite, platform=None):
 def admit_profile(profile, payload_profile):
     """Reject an inapplicable local execution request before product IO."""
     import platform
-    if profile not in PROFILES or payload_profile not in ('bp04','bp05','mvp-next','intensive-02','intensive-03','intensive-core'):
+    if profile not in PROFILES or payload_profile not in ('bp04','bp05','mvp-next','intensive-02','intensive-03','intensive-core','native-library','intelligent-rules'):
         raise ValueError('Unknown qualification/payload profile')
-    if profile == LOCAL_PROFILE and (sys.platform != 'darwin' or platform.machine() != 'arm64' or payload_profile not in ('bp05','mvp-next','intensive-02','intensive-03','intensive-core')):
+    if profile == LOCAL_PROFILE and (sys.platform != 'darwin' or platform.machine() != 'arm64' or payload_profile not in ('bp05','mvp-next','intensive-02','intensive-03','intensive-core','native-library','intelligent-rules')):
         raise ValueError('Trusted local profile requires macOS arm64 BP05')
 
 

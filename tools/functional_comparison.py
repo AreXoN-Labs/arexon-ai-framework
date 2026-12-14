@@ -7,11 +7,13 @@ figures are neither benchmarks nor percentages of code, speed, quality or tokens
 import argparse
 import csv
 import html
+import hashlib
 import io
 import json
+import re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-ARMS={'A':('native',),'B':('native','ecc_added'),'C':('native','arexon_added'),'Future C':('native','target_arexon')}
+ARMS={'A':('native',),'B':('native','ecc_added'),'C':('native','arexon_added'),'Future C':('native','arexon_added','target_arexon')}
 
 def _need(condition):
     if not condition:raise ValueError('Invalid functional comparison data')
@@ -24,6 +26,10 @@ def validate(data):
         seen.add(row['id']);_need(type(row.get('ucf_ids')) is list);ucfs+=row['ucf_ids']
         if row['ucf_ids']:_need(row['ucf_ids']==[row['id']])
         _need(all(type(row.get(k)) is str and row[k] for k in ('name','category','common_scope')))
+        if row.get('assessment_axis')=='GUIDANCE_ARTIFACT_SCOPE_ONLY':
+            _need(row.get('content_outcomes')=='UNKNOWN')
+            _need(type(row.get('native_content_ids')) is list and all(type(v) is str for v in row['native_content_ids']))
+            if row['arexon_added']['score'] is not None:_need(bool(row['native_content_ids']))
         for field in ('native','ecc_added','arexon_added','target_arexon'):
             item=row.get(field);_need(type(item) is dict);score=item.get('score')
             _need(score is None or (type(score) is int and score in (0,25,50,75,100)))
@@ -44,6 +50,55 @@ def validate(data):
                     resolved=(ROOT/path).resolve();_need(resolved.is_relative_to(ROOT) and resolved.is_file())
     expected={'UCF-'+str(n).zfill(3) for n in range(1,87)}|{'UCF-088'}
     _need(len(ucfs)==87 and set(ucfs)==expected)
+    snapshot=data.get('canonical_snapshot')
+    if snapshot is not None:
+        _need(type(snapshot) is dict and type(snapshot.get('source_revision')) is str)
+        _need(re.fullmatch(r'[0-9a-f]{40}',snapshot['source_revision']) is not None)
+        _need(snapshot.get('path')=='docs/reports/capability-progress.csv')
+        _need(snapshot.get('locator')=='https://github.com/AreXoN-Labs/arexon-ai-framework/blob/'
+              +snapshot['source_revision']+'/'+snapshot['path'])
+        for row in data['rows']:
+            if not row['ucf_ids']:continue
+            item=row['arexon_added']
+            _need(item.get('canonical_snapshot_revision')==snapshot['source_revision'])
+            _need(item.get('canonical_progress_status') in ('NOT_STARTED','IN_PROGRESS','PARTIAL','IMPLEMENTED','VERIFIED','BLOCKED'))
+            _need(item.get('canonical_qualification',{}).get('source_revision')==snapshot['source_revision'])
+            for pin in item.get('source_pins',[]):
+                _need(pin.get('observation_scope')=='HISTORICAL_INTENSIVE03_IMMUTABLE_GIT_BYTES_NOT_CURRENT_840_SOURCE')
+                _need(type(pin.get('source_revision')) is str and '/blob/'+pin['source_revision']+'/' in pin.get('locator',''))
+    association=data.get('ecosystem_association_scope')
+    if association is not None:
+        _need(type(association) is dict and association.get('matrix')=='docs/reports/native-ecosystem-coverage.csv')
+        matrix_hash=hashlib.sha256((ROOT/association['matrix']).read_bytes()).hexdigest()
+        _need(data.get('source_matrix_sha256')==association.get('input_sha256')==matrix_hash)
+    delivery=data.get('current_native_delivery')
+    if delivery is not None:
+        _need(type(delivery) is dict and delivery.get('effectiveness')=='UNKNOWN_ALL_CONTENT_OUTCOMES')
+        inventory=delivery.get('inventory');_need(type(inventory) is dict)
+        _need(set(inventory)=={'SKILL','AGENT','COMMAND','PROCEDURE','RULE','TEMPLATE','WORKFLOW'})
+        _need(all(type(n) is int and n>=0 for n in inventory.values()))
+        _need(sum(inventory.values())==delivery.get('entries'))
+        _need(type(delivery.get('wheel_sha256')) is str and re.fullmatch(r'[0-9a-f]{64}',delivery['wheel_sha256']) is not None)
+        _need(delivery.get('count_interpretation')=='SOURCE_ARTIFACT_COUNTS_NOT_UNIQUE_FUNCTIONS_OR_QUALITY_PERCENTAGES')
+        future=data.get('planned_native_expansion');_need(type(future) is dict)
+        planned=future.get('status')=='PLANNED_NOT_QUALIFIED' and future.get('rule_engine')=='PLANNED_NOT_RUN'
+        observed=future.get('status')=='BOUNDED_DELIVERY_OBSERVED_OUTCOMES_UNKNOWN' and future.get('rule_engine')=='BOUNDED_RULE_PREPARATION_INSTALLED_OUTCOMES_UNKNOWN'
+        _need(planned or observed)
+        if observed:
+            subset=data.get('native_rule_manager_subset',{})
+            _need(subset.get('status')=='PARTIAL_BOUNDED_INSTALLED_FLOW' and subset.get('score_effect')=='NONE')
+            _need(subset.get('evidence_report')=='docs/reports/intelligent-rules.json')
+            _need(subset.get('wheel_sha256')==delivery['wheel_sha256'])
+            _need(delivery.get('entries')==future.get('entries') and delivery['inventory']==future['inventory'])
+        _need(type(future.get('inventory')) is dict and set(future['inventory'])==set(inventory))
+        _need(all(type(n) is int and n>=0 for n in future['inventory'].values()))
+        _need(sum(future['inventory'].values())==future.get('entries'))
+        source=data.get('current_native_source_inventory')
+        if source is not None:
+            _need(type(source) is dict and type(source.get('inventory')) is dict and set(source['inventory'])==set(inventory))
+            _need(all(type(n) is int and n>=0 for n in source['inventory'].values()) and sum(source['inventory'].values())==source.get('entries'))
+            _need(source.get('status') in ('SOURCE_DATA_ASSEMBLED_CURRENT_C09_NOT_RECORDED','SOURCE_DATA_ASSEMBLED_WITH_SEPARATE_INSTALLED_EVIDENCE'))
+            _need(source.get('effectiveness')=='UNKNOWN_ALL_CONTENT_OUTCOMES')
     return data
 
 
@@ -63,7 +118,62 @@ def summarize(rows,arm):
 
 def compute(data):
     rows=data['rows'];categories=sorted({r['category'] for r in rows})
-    return dict(whole={a:summarize(rows,a) for a in ARMS},core87={a:summarize([r for r in rows if r['ucf_ids']],a) for a in ARMS},extras={a:summarize([r for r in rows if not r['ucf_ids']],a) for a in ARMS},categories={c:{a:summarize([r for r in rows if r['category']==c],a) for a in ARMS} for c in categories})
+    result=dict(whole={a:summarize(rows,a) for a in ARMS},core87={a:summarize([r for r in rows if r['ucf_ids']],a) for a in ARMS},extras={a:summarize([r for r in rows if not r['ucf_ids']],a) for a in ARMS},categories={c:{a:summarize([r for r in rows if r['category']==c],a) for a in ARMS} for c in categories})
+    if 'current_native_delivery' in data:
+        result['current_native_delivery']=data['current_native_delivery']
+        result['planned_native_expansion']=data['planned_native_expansion']
+        result['ecosystem_association_scope']=data['ecosystem_association_scope']
+        result['methodology_version']=data['methodology_version']
+        result['canonical_snapshot']=data.get('canonical_snapshot')
+        result['current_native_source_inventory']=data.get('current_native_source_inventory')
+        result['historical_native_delivery']=data.get('historical_native_delivery',[])
+        result['native_rule_manager_subset']=data.get('native_rule_manager_subset')
+    return result
+
+def proven_exclusives(rows):
+    """Unknowns and implicit zero ratings never establish positive absence."""
+    result={}
+    for field in ('native','ecc_added','arexon_added'):
+        others=[f for f in ('native','ecc_added','arexon_added') if f!=field]
+        result[field]=[r['name'] for r in rows if (r[field]['score'] or 0)>0
+            and all(r[f]['score']==0 and r[f].get('absence_established') is True
+                    and r[f].get('evidence') for f in others)]
+    return result
+
+def inventory_text(data):
+    """Inventory is an independent axis and never feeds ordinal arithmetic."""
+    d=data.get('current_native_delivery')
+    if not d:return ''
+    future=data['planned_native_expansion'];scope=data['ecosystem_association_scope']
+    counts=', '.join(str(n)+' '+kind.lower() for kind,n in d['inventory'].items())
+    source=data.get('current_native_source_inventory',{})
+    source_note=(f"Current source inventory: {source['entries']} artifacts, {source['status']}. "
+        "This source observation is separate from the installed reference. ") if source.get('entries')!=d['entries'] and source else ''
+    expansion='Planned expansion' if future['status']=='PLANNED_NOT_QUALIFIED' else 'Recorded expansion'
+    return (source_note+f"Recorded native delivery: {d['entries']} source artifacts ({counts}). "
+        f"Exact wheel sha256:{d['wheel_sha256']}. Qualification covers integrity and installed flows only; "
+        "effectiveness of all content remains UNKNOWN. "
+        +d['observed_checks']+' '
+        +f"{expansion}: {future['entries']} artifacts; {future['status']}. "
+        +f"Intelligent rule preparation: {future['rule_engine']}. Neither artifact counts nor this observation change the ordinal scores. "
+        +f"The reused ECC matrix retains {scope['ecc_ledger_records']} source records and {scope['canonical_skills']} canonical skills; "
+        +f"{scope['source_map_paths']} skill-source paths and {d['entries']} native artifacts are different denominators. "
+        "Associations are not functional parity, unique-feature counts, or a quality percentage.")
+
+def rule_mechanism_text(data):
+    if not data.get('native_rule_manager_subset'):return ''
+    return ('One additional bounded mechanism is observed: task-scoped inert rule preparation. '
+        'It preserves mandatory project guidance, declared dependencies/conflicts and exact-content aliases; '
+        'rechecks selected bytes on process-RAM cache hits; and preflights imports before effects. '
+        'Prepared context keeps all applicable mandatory guidance and dependencies; recommendations require '
+        'an explicit choice by the current host model. The read-only candidate plan is advisory. '
+        'Five installed checks passed on the exact intelligent-rules wheel. Lexical applicability is not '
+        'semantic AI understanding, declared-edge conflict checks are not general prose contradiction detection, '
+        'and prepared frames are not native client receipt or instruction-use compliance. '
+        'This is one scoped observation linked to existing UCF areas; no new UCF, ordinal point, or all-resource '
+        'quality claim is added. Process timing and RSS samples are observations of the read-only '
+        'recommendation preview with tracing enabled. The final single prepared-context pilot is '
+        'reported separately; neither observation is a matched speed, token-saving or quality comparison.')
 
 def esc(value):return html.escape(str(value),quote=True)
 
@@ -74,7 +184,12 @@ def evidence(item):
     for source in item['evidence']:
         href=source if source.startswith('https://') else '../../'+source
         links.append('<a href="'+esc(href)+'">'+esc(source)+'</a>')
-    return '<p>'+esc(item.get('basis','; '.join(item.get('assumptions',[]))))+'</p><p class="muted">'+esc(item.get('qualification',''))+'</p><ul>'+''.join('<li>'+a+'</li>' for a in links)+'</ul>'
+    canonical=''
+    if item.get('canonical_snapshot_revision'):
+        canonical=('<p class="muted">Canonical register at '+esc(item['canonical_snapshot_revision'])+': '
+            +esc(item['canonical_progress_status'])+'; original qualification '
+            +esc(item['canonical_qualification']['status'])+'. This is separate from the bounded comparison score.</p>')
+    return '<p>'+esc(item.get('basis','; '.join(item.get('assumptions',[]))))+'</p><p class="muted">'+esc(item.get('qualification',''))+'</p>'+canonical+'<ul>'+''.join('<li>'+a+'</li>' for a in links)+'</ul>'
 
 def render(data,stats):
     rows=data['rows'];category_charts=[];category_rows=[]
@@ -93,6 +208,8 @@ def render(data,stats):
             text=text+('*' if v['score'] is not None and v['partial_evidence'] else '')
             scores.append('<td class="number">'+prefix+text+'</td>')
         details='<details><summary>Scope, evidence and limits</summary><p>'+esc(row['common_scope'])+'</p>'
+        if row.get('assessment_axis')=='GUIDANCE_ARTIFACT_SCOPE_ONLY':
+            details+='<p><strong>Guidance availability axis; specialist outcomes UNKNOWN.</strong> Representative native entries: '+esc(', '.join(row.get('native_content_ids',[])) or 'No sufficient specialized-scope evidence assigned.')+'</p>'
         for key,title in [('native','Native Codex'),('ecc_added','ECC addition'),('arexon_added','AreXoN addition'),('target_arexon','Planned AreXoN')]:details+='<h4>'+title+' · '+label(row[key]['score'])+'</h4>'+evidence(row[key])
         details+='<p>'+esc(row.get('notes',''))+'</p></details>'
         search=esc((row['id']+' '+row['name']+' '+row['category']+' '+row['common_scope']).lower())
@@ -100,10 +217,7 @@ def render(data,stats):
     overview=[]
     for arm,value in stats['whole'].items():overview.append('<tr><th scope="row">'+esc(arm)+'</th>'+f'<td>{value["lower"]:.1f}–{value["upper"]:.1f}%</td><td>'+('UNKNOWN' if value['known_mean'] is None else f'{value["known_mean"]:.1f}%')+f'</td><td>{value["known"]}/{value["features"]}</td><td>{value["unknown"]}</td><td>{value["complete"]}</td></tr>')
     missing=[r for r in rows if r['arexon_added']['score']==0];partial=[r for r in rows if r['arexon_added']['score'] in (25,50,75)]
-    exclusives={}
-    for field in ('native','ecc_added','arexon_added'):
-        other=[f for f in ('native','ecc_added','arexon_added') if f!=field]
-        exclusives[field]=[r['name'] for r in rows if (r[field]['score'] or 0)>0 and all(r[f]['score']==0 for f in other)]
+    exclusives=proven_exclusives(rows)
     unique='<ul>'+''.join('<li><strong>'+esc(k)+'</strong>: '+(esc('; '.join(v)) if v else 'No exclusive function established by positive absence evidence in both other components.')+'</li>' for k,v in exclusives.items())+'</ul>'
     crosswalk=data.get('native_feature_crosswalk',[])
     cross='<pre>'+esc(json.dumps(crosswalk,indent=2,ensure_ascii=False))+'</pre>' if crosswalk else '<p>Native features are mapped to the common rows; no extra duplicate weight.</p>'
@@ -145,6 +259,17 @@ def render(data,stats):
         'normal/optimized, installed BP01–BP05 and 4 new CLI checks. '
         'Installation evidence does not automatically raise functional scores or qualify every API. '
         'Both packages remain PARTIAL; final exact-artifact review is separate.</p>')
+    if data.get('current_native_delivery'):
+        current_report='intelligent-rules.json' if data.get('native_rule_manager_subset') else 'native-library.json'
+        installed=('<section id="native-delivery"><h2>Delivered native artifacts and planned expansion</h2>'
+            '<p>'+esc(inventory_text(data))+'</p><p><a href="'+current_report+'">Exact current delivery evidence</a> · '
+            '<a href="native-library.json">Historical 654-entry delivery</a> · '
+            '<a href="native-ecosystem-coverage.md">All-category ECC associations</a> · '
+            '<a href="native-ecosystem-coverage.csv">1644-row source matrix</a></p>'
+            '<p>'+esc(rule_mechanism_text(data))+'</p>'
+            '<p>Ordinal scores below assess the declared common scopes. Content rows assess bounded '
+            'guidance availability, not an executing engine or successful specialist outcomes. '
+            'Artifact counts and bounded rule-preparation observations contribute no automatic ordinal credit.</p></section>')
     cohorts = ('<h3>Core mechanisms and extra content/interaction scopes</h3>'
         '<p>Inspect these cohorts separately: adding narrower content rows changes the overall denominator. '
         'Each cell shows bounds; scored-only mean (scored/all).</p><div class="table-scroll" '
@@ -159,16 +284,25 @@ def render(data,stats):
                         +f'<small>{mean} ({value["known"]}/{value["features"]})</small></td>')
         cohorts += '</tr>'
     cohorts += '</tbody></table></div>'
-    visual_limit = ('<p class="note"><strong>Verification boundary:</strong> static HTML structure, '
-        'local links, sampled text contrast and JavaScript syntax were checked. Browser rendering, '
-        'keyboard interaction and mobile layout are NOT_RUN because the browser host was unavailable. '
-        'Static checks do not qualify those interactive behaviors.</p>')
+    visual_limit = ('<p class="note"><strong>Verification boundary:</strong> generator arithmetic and '
+        'output structure checks are separate from browser rendering, keyboard interaction, and mobile '
+        'layout, which remain NOT_RUN for this revision. Earlier static contrast and syntax checks '
+        'have historical scope and do not qualify new interactive behavior.</p>')
     document = document.replace('<section id="overview">', '<section id="overview">'+provenance, 1)
-    document = document.replace('<section id="categories">', implementation_note+installed+cohorts+'<section id="categories">', 1)
+    if data.get('current_native_delivery'):
+        document=document.replace('<section id="overview">',installed+'<section id="overview">',1)
+        document=document.replace('<nav aria-label="Report sections">','<nav aria-label="Report sections"><a href="#native-delivery">Native delivery</a>',1)
+        document=document.replace('<section id="categories">',implementation_note+cohorts+'<section id="categories">',1)
+    else:
+        document=document.replace('<section id="categories">',implementation_note+installed+cohorts+'<section id="categories">',1)
     document = document.replace('<h3>Partial AreXoN additions</h3>', unknown_section+'<h3>Partial AreXoN additions</h3>', 1)
     snapshot = data.get('baseline', {}).get('snapshot_scope')
     snapshot_note = '<p class="muted">'+esc(snapshot)+'</p>' if snapshot else ''
     document = document.replace('<section id="method">', '<section id="method">'+visual_limit+snapshot_note, 1)
+    if data.get('current_native_delivery'):
+        document=document.replace('no established additional AreXoN coverage.',
+            'insufficient additional scope evidence; other content rows now identify bounded installed guidance.')
+        document=document.replace('Ordinal scores below assess', 'Methodology '+esc(data['methodology_version'])+'. Ordinal scores below assess')
     return document
 
 
@@ -192,6 +326,20 @@ def markdown(data, stats):
         'from runtime mechanisms.', '',
         '| Configuration | Bounds | Scored-only mean | Scored/all | UNKNOWN |',
         '| --- | ---: | ---: | ---: | ---: |']
+    if data.get('current_native_delivery'):
+        lines[2:2]=['Methodology '+data['methodology_version']+' · evidence snapshot '+data['evidence_snapshot_date']+'.', '',
+            inventory_text(data), '',
+            '[Exact native-library evidence](native-library.json) · [All-category association report](native-ecosystem-coverage.md) · '
+            '[1644-row source matrix](native-ecosystem-coverage.csv)', '',
+            'The historical INTENSIVE-03 score snapshot remains in the JSON history. Current ordinal judgments '
+            'use explicit bounded implementation evidence; no artifact count is converted into a functional score.', '']
+        if data.get('native_rule_manager_subset'):
+            lines[2:2]=[rule_mechanism_text(data), '', '[Current 840-entry evidence](intelligent-rules.json) · [Historical 654-entry evidence](native-library.json)', '']
+        if data.get('canonical_snapshot'):
+            snapshot=data['canonical_snapshot']
+            lines[2:2]=['Canonical status/qualification is pinned to [`'+snapshot['source_revision']+'`]('+snapshot['locator']+'). '
+                'The register retains 27 NOT_STARTED, 54 IN_PROGRESS and 6 PARTIAL; these statuses are independent of ordinal scope ratings. '
+                'Earlier 03 source pins identify immutable historical bytes, never current 840-entry working files.', '']
     for arm, value in stats['whole'].items():
         mean = 'UNKNOWN' if value['known_mean'] is None else f"{value['known_mean']:.2f}"
         lines.append(f"| {arm} | {value['lower']:.2f}–{value['upper']:.2f} | {mean} | {value['known']}/{value['features']} | {value['unknown']} |")
@@ -227,11 +375,7 @@ def markdown(data, stats):
         'native activation and task quality are not inferred. AreXoN supplies tested local '
         'typed integrity, context/state/evidence and coordination subsets; platform, distribution '
         'and remaining functional scope are incomplete.', '']
-    unique = []
-    for field in ('native','ecc_added','arexon_added'):
-        others = [name for name in ('native','ecc_added','arexon_added') if name != field]
-        unique += [field+': '+r['id'] for r in data['rows']
-                   if (r[field]['score'] or 0) > 0 and all(r[name]['score'] == 0 for name in others)]
+    unique=[field+': '+name for field,names in proven_exclusives(data['rows']).items() for name in names]
     lines += ['**Proven exclusivity:** '+('; '.join(unique) if unique else
         'none established by positive absence evidence in both other components. UNKNOWN cannot prove uniqueness.'), '',
         '**Conditional target:** Future C assumes all original 87 scopes reach their declared '
@@ -243,7 +387,21 @@ def markdown(data, stats):
         '[Interactive report](functional-comparison.html) · [Raw cells](functional-comparison.json) · '
         '[CSV with bounds and qualifications](functional-comparison.csv) · '
         '[Calculated summaries](functional-comparison-summary.json)', '']
-    return '\n'.join(lines)
+    text='\n'.join(lines)
+    if data.get('current_native_delivery'):
+        start=text.index('**Actual installed evidence:**')
+        end=text.index('**AreXoN additions explicitly absent',start)
+        current_report='intelligent-rules.json' if data.get('native_rule_manager_subset') else 'native-library.json'
+        text=text[:start]+('**Current installed evidence:** the exact wheel and observed checks are recorded above '
+            'and in ['+current_report+']('+current_report+'). They qualify integrity and bounded installed '
+            'flows, with all-content outcomes UNKNOWN. Earlier INTENSIVE-02/03 receipts remain historical.\n\n')+text[end:]
+        text=text.replace('The 17 extra topic/interaction additions are also UNKNOWN.',
+            'Extra rows distinguish bounded guidance presence from unknown complete topic scope and specialist outcomes.')
+        text=text.replace('and mobile layout (browser host unavailable). Static HTML/links/contrast and generator '
+            'tests are separately recorded, and do not replace those checks.',
+            'and mobile layout for this revision. Generator and structure checks are separate from historical '
+            'contrast or browser evidence and do not replace those checks.')
+    return text
 
 def csv_cell(value):
     # Spreadsheet quoting alone does not neutralize formulas in textual cells.
@@ -258,13 +416,21 @@ def write(data,directory):
     (directory/'functional-comparison.md').write_text(markdown(data,stats))
     with (directory/'functional-comparison.csv').open('w',newline='') as f:
         extra_headers=[key for arm in ARMS for key in (arm+'_lower',arm+'_upper',arm+'_qualification')]
-        w=csv.writer(f,lineterminator='\n');w.writerow(['id','category','feature','common_scope','A','B','C','ECC_added','Arexon_added','Future_C',*extra_headers,'basis_native','basis_ecc','basis_arexon'])
+        w=csv.writer(f,lineterminator='\n');w.writerow(['id','category','feature','common_scope','A','B','C','ECC_added','Arexon_added','Future_C',*extra_headers,
+            'assessment_axis','native_content_ids','installed_content_outcomes','current_native_artifacts','planned_artifacts','rule_engine_status',
+            'canonical_status','canonical_qualification','canonical_revision',
+            'basis_native','basis_ecc','basis_arexon'])
         for r in data['rows']:
             flattened=[]
             for arm, fields in ARMS.items():
                 value=combined(r,arm)
                 flattened += [value['lower'],value['upper'],' | '.join(r[field].get('qualification','UNSPECIFIED') for field in fields)]
-            w.writerow([csv_cell(v) for v in [r['id'],r['category'],r['name'],r['common_scope'],*[label(combined(r,a)['score']) for a in ('A','B','C')],label(r['ecc_added']['score']),label(r['arexon_added']['score']),label(combined(r,'Future C')['score']),*flattened,r['native']['basis'],r['ecc_added']['basis'],r['arexon_added']['basis']]])
+            w.writerow([csv_cell(v) for v in [r['id'],r['category'],r['name'],r['common_scope'],*[label(combined(r,a)['score']) for a in ('A','B','C')],label(r['ecc_added']['score']),label(r['arexon_added']['score']),label(combined(r,'Future C')['score']),*flattened,
+                r.get('assessment_axis','BOUNDED_COMMON_FUNCTION_SCOPE'),';'.join(r.get('native_content_ids',[])),r.get('content_outcomes','NOT_APPLICABLE'),
+                data.get('current_native_delivery',{}).get('entries','UNKNOWN'),data.get('planned_native_expansion',{}).get('entries','UNKNOWN'),
+                data.get('planned_native_expansion',{}).get('rule_engine','UNKNOWN'),
+                r['arexon_added'].get('canonical_progress_status','NOT_APPLICABLE'),r['arexon_added'].get('canonical_qualification',{}).get('status','NOT_APPLICABLE'),
+                r['arexon_added'].get('canonical_snapshot_revision','NOT_APPLICABLE'),r['native']['basis'],r['ecc_added']['basis'],r['arexon_added']['basis']]])
     return stats
 
 if __name__=='__main__':

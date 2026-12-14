@@ -20,19 +20,19 @@
     },
     "C": {
       "features": 104,
-      "known": 82,
-      "unknown": 22,
-      "known_mean": 70.43,
-      "lower": 55.53,
+      "known": 93,
+      "unknown": 11,
+      "known_mean": 70.16,
+      "lower": 62.74,
       "upper": 100.0,
       "complete": 20
     },
     "Future C": {
       "features": 104,
-      "known": 90,
-      "unknown": 14,
-      "known_mean": 100.0,
-      "lower": 86.54,
+      "known": 101,
+      "unknown": 3,
+      "known_mean": 95.79,
+      "lower": 93.03,
       "upper": 100.0,
       "complete": 90
     }
@@ -60,8 +60,8 @@
       "features": 87,
       "known": 79,
       "unknown": 8,
-      "known_mean": 69.3,
-      "lower": 62.93,
+      "known_mean": 70.25,
+      "lower": 63.79,
       "upper": 100.0,
       "complete": 17
     },
@@ -96,19 +96,19 @@
     },
     "C": {
       "features": 17,
-      "known": 3,
-      "unknown": 14,
-      "known_mean": 100.0,
-      "lower": 17.65,
+      "known": 14,
+      "unknown": 3,
+      "known_mean": 69.64,
+      "lower": 57.35,
       "upper": 100.0,
       "complete": 3
     },
     "Future C": {
       "features": 17,
-      "known": 3,
-      "unknown": 14,
-      "known_mean": 100.0,
-      "lower": 17.65,
+      "known": 14,
+      "unknown": 3,
+      "known_mean": 69.64,
+      "lower": 57.35,
       "upper": 100.0,
       "complete": 3
     }
@@ -441,8 +441,8 @@
         "features": 11,
         "known": 11,
         "unknown": 0,
-        "known_mean": 61.36,
-        "lower": 61.36,
+        "known_mean": 65.91,
+        "lower": 65.91,
         "upper": 100.0,
         "complete": 1
       },
@@ -479,8 +479,8 @@
         "features": 12,
         "known": 12,
         "unknown": 0,
-        "known_mean": 68.75,
-        "lower": 68.75,
+        "known_mean": 70.83,
+        "lower": 70.83,
         "upper": 100.0,
         "complete": 2
       },
@@ -515,22 +515,255 @@
       },
       "C": {
         "features": 14,
-        "known": 0,
-        "unknown": 14,
-        "known_mean": null,
-        "lower": 0.0,
+        "known": 11,
+        "unknown": 3,
+        "known_mean": 61.36,
+        "lower": 48.21,
         "upper": 100.0,
         "complete": 0
       },
       "Future C": {
         "features": 14,
-        "known": 0,
-        "unknown": 14,
-        "known_mean": null,
-        "lower": 0.0,
+        "known": 11,
+        "unknown": 3,
+        "known_mean": 61.36,
+        "lower": 48.21,
         "upper": 100.0,
         "complete": 0
       }
     }
+  },
+  "current_native_delivery": {
+    "entries": 840,
+    "inventory": {
+      "SKILL": 360,
+      "AGENT": 90,
+      "COMMAND": 120,
+      "PROCEDURE": 40,
+      "RULE": 150,
+      "TEMPLATE": 40,
+      "WORKFLOW": 40
+    },
+    "wheel_sha256": "d9c002e1a0fac15a2d4e677d14bbb091de757886903f893316d14ad2f6516e9e",
+    "manifest_sha256": "ade039e60ed00b3246b2eb5878d49f354922e1e831b55a4b7212eaddd3c321b6",
+    "status": "INSTALLED_INTEGRITY_AND_BOUNDED_FLOW_CHECKS_PASS",
+    "effectiveness": "UNKNOWN_ALL_CONTENT_OUTCOMES",
+    "count_interpretation": "SOURCE_ARTIFACT_COUNTS_NOT_UNIQUE_FUNCTIONS_OR_QUALITY_PERCENTAGES",
+    "observed_checks": "Exact 840-entry evidence from the parent report: 510 source tests normal and optimized, 0 required skips; fresh BP01\u2013BP04 pipeline PASS with all 52 BP04 IDs accounted for; BP05 5/5 PASS, 18.856s; new installed rule checks 5/5 PASS, 7.831s. The comparison author did not rerun these installed suites.",
+    "evidence": [
+      "docs/reports/intelligent-rules.json",
+      "src/arexon/library/source-manifest.json"
+    ],
+    "report_sha256": "7158e30dd74b6865c2b7bba492ba33d39a23c38c23ae696df8445e1b0af2f62d",
+    "report_hash_scope": "Frozen public report including scoped independent review receipts.",
+    "qualification": "Trusted local macOS integrity and stated installed-flow scope only. All 840 content outcomes, semantic selection quality, native client receipt/use, ECC parity, Linux/Windows and public distribution remain unqualified.",
+    "independent_scope_review": {
+      "code": "PASS_SCOPED_AI_REVIEW",
+      "closed_code_P2": 5,
+      "additional_policy_P2": "RESOLVED_LANGUAGE_ONLY_INPUT_BOUNDARY_REQUIREMENTS_AND_PARENT_INTENTS",
+      "source_130_rules": "PASS_FULL_TEXT_SCOPE_130_RULES_AND_150_POLICY_ROWS",
+      "source_56_process_resources": "PASS_FULL_TEXT_SCOPE",
+      "installed_test_logic": "PASS_FINAL_RECHECK_ALL_TWO_FINDINGS_CLOSED_PLUS_CLI_DIAGNOSTIC_DELTA",
+      "human_GitHub_approval": false,
+      "source_130_receipt_sha256": "cf0d809bfc3783003025d51a77749112b580b8dafdb6d782ee13a4e0c7f6a765",
+      "source_56_body_map_sha256": "56b4492cbfaca435a21e0a9bc1c7bd8b5f94d4b628f64fd3ba1bf21deca07f6c",
+      "registry": "PASS_SCOPED_87_IDS_STATUSES_AND_11_LIMITATIONS",
+      "host_pilot_delta": "PASS_SEPARATE_REVIEW_DEFAULT_RECOMMENDATIONS_ZERO_MANDATORY_AND_EXPLICIT_CHOICES_RETAINED"
+    }
+  },
+  "planned_native_expansion": {
+    "entries": 840,
+    "inventory": {
+      "SKILL": 360,
+      "AGENT": 90,
+      "COMMAND": 120,
+      "PROCEDURE": 40,
+      "RULE": 150,
+      "TEMPLATE": 40,
+      "WORKFLOW": 40
+    },
+    "status": "BOUNDED_DELIVERY_OBSERVED_OUTCOMES_UNKNOWN",
+    "rule_engine": "BOUNDED_RULE_PREPARATION_INSTALLED_OUTCOMES_UNKNOWN",
+    "score_effect": "NONE",
+    "scope": "The 840 source-artifact target now has exact-wheel integrity and bounded installed-flow evidence. This does not meet full original 87 acceptance or qualify all content outcomes."
+  },
+  "ecosystem_association_scope": {
+    "ecc_ledger_records": 1644,
+    "canonical_skills": 293,
+    "source_map_paths": 1035,
+    "ecc_source_paths": 1027,
+    "other_source_paths": 8,
+    "native_artifacts": 840,
+    "native_parity": "UNKNOWN",
+    "existing_parity_ledger": "NOT_RUN",
+    "semantic_assessment": "BOUNDED_CANDIDATES_AND_EXPLICIT_UNKNOWN_NOT_FUNCTIONAL_EQUIVALENCE",
+    "matrix": "docs/reports/native-ecosystem-coverage.csv",
+    "summary": "docs/reports/native-ecosystem-coverage-summary.json",
+    "input_sha256": "02c14de0a9a7ceb031372c4c47ddf102cd6481f83328bb848cbc63126469a0b3",
+    "delivery_snapshot": "Historical 654-entry source associations and source-manifest pins retained. Current 840-entry integrity/installed-flow evidence is intelligent-rules.json. New 186 entries remain unassessed; semantic/parity judgments are unchanged.",
+    "native_candidate_ids": 192,
+    "unassigned_ids": 648,
+    "new_unassessed_ids": 186,
+    "association_snapshot_artifacts": 654
+  },
+  "methodology_version": "2.0",
+  "canonical_snapshot": {
+    "source_revision": "ce9d988e752a709ae2654e64c555d5cb9402784e",
+    "path": "docs/reports/capability-progress.csv",
+    "sha256": "6094b189d11033b0a6e37115c8d468ca31eb891fec40bd1dde32b829e3289c6d",
+    "locator": "https://github.com/AreXoN-Labs/arexon-ai-framework/blob/ce9d988e752a709ae2654e64c555d5cb9402784e/docs/reports/capability-progress.csv",
+    "status_counts": {
+      "IN_PROGRESS": 54,
+      "NOT_STARTED": 27,
+      "PARTIAL": 6
+    },
+    "scope": "Pinned original87 canonical register; independent of ordinal common-scope scores, source-artifact counts, and unqualified840 work."
+  },
+  "current_native_source_inventory": {
+    "entries": 840,
+    "inventory": {
+      "AGENT": 90,
+      "COMMAND": 120,
+      "PROCEDURE": 40,
+      "RULE": 150,
+      "SKILL": 360,
+      "TEMPLATE": 40,
+      "WORKFLOW": 40
+    },
+    "status": "SOURCE_DATA_ASSEMBLED_WITH_SEPARATE_INSTALLED_EVIDENCE",
+    "source_manifest_sha256": "ade039e60ed00b3246b2eb5878d49f354922e1e831b55a4b7212eaddd3c321b6",
+    "rule_policy_sha256": "a4f8dc9a4e2b21012c82e2a911e51783564c9c795b3da830a897ca59aaccc4b0",
+    "effectiveness": "UNKNOWN_ALL_CONTENT_OUTCOMES"
+  },
+  "historical_native_delivery": [
+    {
+      "entries": 654,
+      "inventory": {
+        "SKILL": 360,
+        "AGENT": 90,
+        "COMMAND": 120,
+        "PROCEDURE": 24,
+        "RULE": 20,
+        "TEMPLATE": 20,
+        "WORKFLOW": 20
+      },
+      "wheel_sha256": "3961b989fca4f7e656acfc23ed878292e67a3354f859b03df3ae92053bb3832a",
+      "manifest_sha256": "3179f4c8a268cd27397207dc21477864e132d398162baf4cdb44255486befde1",
+      "status": "INSTALLED_INTEGRITY_AND_BOUNDED_FLOW_CHECKS_PASS",
+      "effectiveness": "UNKNOWN_ALL_CONTENT_OUTCOMES",
+      "count_interpretation": "SOURCE_ARTIFACT_COUNTS_NOT_UNIQUE_FUNCTIONS_OR_QUALITY_PERCENTAGES",
+      "observed_checks": "Exact 654-artifact candidate integration evidence from the parent: 483 source tests normal and optimized; 9 installed native-library tests PASS; BP04 all 52 original cases accounted for; BP05 5/5 PASS, 0 SKIP, 20.308 s; prior adapters 19/19 PASS. These observations were not rerun by the comparison author.",
+      "evidence": [
+        "docs/reports/native-library.json",
+        "docs/reports/native-library.md",
+        "src/arexon/library/source-manifest.json"
+      ],
+      "qualification": "Trusted local macOS integrity and installed-flow scope only. No all-skill, all-agent, all-command effectiveness, native protocol parity, or platform-wide qualification.",
+      "report_sha256": "dc7008368487b759cd482e8ab140c7c4855fba77f3272def3bf80608f62ad748",
+      "independent_scope_review": {
+        "status": "PASS_SCOPED_AI_REVIEW",
+        "scope": "All654 source texts; exact wheel/RECORD/install and nine-test logic/log; no outstanding P1/P2",
+        "effectiveness": "NOT_QUALIFIED; illustrative counterexamples are not all-resource task trials"
+      }
+    }
+  ],
+  "native_rule_manager_subset": {
+    "id": "NATIVE-DESIGN-008",
+    "name": "Task-scoped inert rule preparation",
+    "related_capabilities": [
+      "UCF-012",
+      "UCF-082",
+      "UCF-083"
+    ],
+    "status": "PARTIAL_BOUNDED_INSTALLED_FLOW",
+    "scope": "Preserve mandatory current-project and selected guidance, transitive dependencies, explicit levels/priorities and declared conflicts; fold exact SKILL content without merging AGENT identities; preflight context/import bounds before effects; reverify task/fact/policy/source-bound selections in process RAM.",
+    "code": [
+      "src/arexon/library/rule_management.py",
+      "tools/daily.py"
+    ],
+    "evidence_report": "docs/reports/intelligent-rules.json",
+    "report_sha256": "7158e30dd74b6865c2b7bba492ba33d39a23c38c23ae696df8445e1b0af2f62d",
+    "report_hash_scope": "Frozen public report including scoped independent review receipts; exact artifact and execution limits remain separate from content outcomes.",
+    "wheel_sha256": "d9c002e1a0fac15a2d4e677d14bbb091de757886903f893316d14ad2f6516e9e",
+    "installed_rule_checks": 5,
+    "source_tests": {
+      "normal": 510,
+      "optimized": 510,
+      "required_skips": 0
+    },
+    "observed_process_samples": {
+      "fresh_startup_repeats": 7,
+      "median_startup_ns": 892364292,
+      "BP05_wall_seconds": 18.856,
+      "new_rules_suite_wall_seconds": 7.831,
+      "rule_cache_repeats": 11,
+      "rule_first_miss_ns": 111944042,
+      "rule_hit_median_ns": 60351333,
+      "selected_instructions": 17,
+      "selected_instruction_bytes": 23620,
+      "python_traced_peak_bytes": 2114719,
+      "process_max_RSS_bytes": 42762240,
+      "timing_with_tracing": true,
+      "actual_model_tokens": null,
+      "model_API_calls": 0,
+      "comparative_task_performance": "NOT_RUN",
+      "CLI_diagnostic_delta_wall_seconds": 2.751,
+      "rule_cache_measurement_scope": "READ_ONLY_RECOMMENDATION_PREVIEW_NOT_FINAL_TASK_CONTEXT"
+    },
+    "semantic_comprehension": "NOT_QUALIFIED",
+    "conflict_scope": "DECLARED_METADATA_EDGES_ONLY",
+    "client_receipt": "NOT_RUN",
+    "instruction_use_compliance": "NOT_RUN",
+    "cache_scope": "PROCESS_RAM_REVERIFIED_SELECTED_BYTES_NOT_CROSS_CLI",
+    "score_effect": "NONE",
+    "parity_status": "UNKNOWN",
+    "comparative_absence_evidence": "UNKNOWN_NO_POSITIVE_UPSTREAM_ABSENCE_PROOF",
+    "assessment": "ASSESSED_NATIVE_DESIGN_SCOPE_NOT_PROVEN_ECC_EXCLUSIVITY",
+    "limits": [
+      "Lexical applicability is not a general semantic model. Unknown language/technology retains mandatory guidance conservatively.",
+      "Conflicts require declared metadata; contradictory natural-language prose is not generally detected.",
+      "No840-task outcome/parity, token saving or speed superiority proof. Commands and roles are inert guidance.",
+      "A valid rule set exceeding existing delivery/import ceilings fails before import, with no silent trimming.",
+      "Monitor samples and cache are process-local and bounded; no cross-process decision-cache reuse is claimed.",
+      "Existing runtime and prior candidates retained; Seatbelt/PBS restrictions unchanged."
+    ],
+    "independent_review": {
+      "code": "PASS_SCOPED_AI_REVIEW",
+      "closed_code_P2": 5,
+      "additional_policy_P2": "RESOLVED_LANGUAGE_ONLY_INPUT_BOUNDARY_REQUIREMENTS_AND_PARENT_INTENTS",
+      "source_130_rules": "PASS_FULL_TEXT_SCOPE_130_RULES_AND_150_POLICY_ROWS",
+      "source_56_process_resources": "PASS_FULL_TEXT_SCOPE",
+      "installed_test_logic": "PASS_FINAL_RECHECK_ALL_TWO_FINDINGS_CLOSED_PLUS_CLI_DIAGNOSTIC_DELTA",
+      "human_GitHub_approval": false,
+      "source_130_receipt_sha256": "cf0d809bfc3783003025d51a77749112b580b8dafdb6d782ee13a4e0c7f6a765",
+      "source_56_body_map_sha256": "56b4492cbfaca435a21e0a9bc1c7bd8b5f94d4b628f64fd3ba1bf21deca07f6c",
+      "registry": "PASS_SCOPED_87_IDS_STATUSES_AND_11_LIMITATIONS",
+      "host_pilot_delta": "PASS_SEPARATE_REVIEW_DEFAULT_RECOMMENDATIONS_ZERO_MANDATORY_AND_EXPLICIT_CHOICES_RETAINED"
+    },
+    "source_pins": {
+      "src/arexon/library/source-manifest.json": "ade039e60ed00b3246b2eb5878d49f354922e1e831b55a4b7212eaddd3c321b6",
+      "src/arexon/library/catalog-v2.json": "5518fa3930b9efc1e98041527a4e5652585a8dd6b466068cc47f743980fb97f7",
+      "src/arexon/library/rule-policy.json": "a4f8dc9a4e2b21012c82e2a911e51783564c9c795b3da830a897ca59aaccc4b0",
+      "src/arexon/library/rule_management.py": "c6ec626dca96bb9b465415c3760de95b24c147ab28ba401ffc0a4d0a1758de63",
+      "tools/daily.py": "8eabea61c7595cd24f462c866d6516faa702e30450eae19512a77931af16dd50",
+      "tests/test_rules_installed.py": "e3b7725a6dfda5d29358a413e597b7e16e4632eb6177780eaa22ac3029689a75"
+    },
+    "self_use_pilot": {
+      "task": "Repository publication review and final checks",
+      "same_task_and_explicit_skill_choices": true,
+      "first_advisory_instructions": 20,
+      "first_instruction_bytes": 26588,
+      "first_context_bytes": 58816,
+      "final_instructions": 8,
+      "final_instruction_bytes": 11616,
+      "final_context_bytes": 28952,
+      "all_final_frames_read_in_active_task": true,
+      "context_sha256": "776057d6701e53676a37c603993621df93a9ee2f2a9d3a9d89458f24ffa63cf5",
+      "model_tokens": null,
+      "semantic_quality": "NO_STATISTICAL_OR_GENERAL_QUALITY_CLAIM",
+      "finding": "Broad recommendations included unused FFI/Decimal guidance; prepare now uses all mandatory and actual host choices, while read-only candidates remain advisory"
+    },
+    "measurement_scope": "Process samples are the read-only recommendation preview; final prepared-context pilot is separately recorded and is not a matched benchmark.",
+    "recommendation_scope": "Prepared context contains all applicable mandatory guidance and dependencies plus recommendations explicitly chosen by the current host model. Read-only candidate plans are advisory."
   }
 }

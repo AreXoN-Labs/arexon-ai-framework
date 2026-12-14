@@ -120,6 +120,18 @@ class SpecialistLibraryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.library().materialize(['specialist-python'])
 
+    def test_explicit_license_or_duplicate_identity_cannot_contradict_legacy_metadata(self):
+        for mutation in ('license','duplicate'):
+            self.setUp()
+            row = self.rows[1]
+            raw = self.bodies[row['path']]
+            if mutation == 'license': raw = raw.replace(b'license: MIT',b'license: GPL-3.0-only')
+            else: raw = raw.replace(b'name: specialist-python',b'name: specialist-python\nname: agent-other')
+            self.bodies[row['path']] = raw
+            row['digest'] = 'sha256:' + hashlib.sha256(raw).hexdigest()
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                self.library().materialize(['specialist-python'])
+
     def test_partial_body_publication_keeps_original_catalog_until_last(self):
         changes, _ = self.library().import_changes(self.raw_existing, self.files, ['specialist-python'])
         with tempfile.TemporaryDirectory() as temp:
@@ -185,6 +197,33 @@ class SpecialistLibraryTests(unittest.TestCase):
                     manager.plan('ordered', changes, recovery=True)
                 plan = manager.plan('ordered', changes, recovery=True, publication_order=order)
                 self.assertEqual(manager.reconcile(plan)['status'], 'APPLIED')
+
+    def test_import_passes_256_entries_but_preserves_the_1024_and_byte_bounds(self):
+        def existing(count):
+            entries=[dict(id='existing-'+str(index),kind='SKILL',path='guidance/existing-'+str(index)+'.md',description='Existing project guidance',requires=[],mandatory=index==0) for index in range(count)]
+            return json.dumps(dict(format_version='1.0',license_expression='MIT',entries=entries)).encode(),{row['path']:b'Preserve this rule' for row in entries}
+        raw,files=existing(256)
+        changes,_=self.library().import_changes(raw,files,['specialist-testing'])
+        self.assertEqual(len(json.loads(changes[-1].after)['entries']),257)
+        raw,files=existing(1024)
+        with self.assertRaises(ValueError):self.library().import_changes(raw,files,['specialist-testing'])
+        raw,files=existing(1);files['guidance/existing-0.md']=b'R'*300000
+        self.assertTrue(self.library().import_changes(raw,files,['specialist-testing'])[0])
+        files['guidance/existing-0.md']=b'R'*1048577
+        with self.assertRaises(ValueError):self.library().import_changes(raw,files,['specialist-testing'])
+
+    def test_import_never_publishes_manifest_or_guidance_exceeding_existing_reader_caps(self):
+        entries=[dict(id='existing-'+str(index),kind='SKILL',path='guidance/existing-'+str(index)+'.md',description='R'*800,requires=[],mandatory=index==0) for index in range(1000)]
+        raw=json.dumps(dict(format_version='1.0',license_expression='MIT',entries=entries),separators=(',',':')).encode()
+        self.assertLessEqual(len(raw),1048576)
+        files={row['path']:b'R' for row in entries}
+        changes,_=self.library().import_changes(raw,files,['specialist-testing'])
+        self.assertLessEqual(len(changes[-1].after),1048576)
+        self.assertEqual(len(json.loads(changes[-1].after)['entries']),1001)
+        entries=entries[:4]
+        raw=json.dumps(dict(format_version='1.0',license_expression='MIT',entries=entries)).encode()
+        files={row['path']:b'R'*1048576 for row in entries}
+        with self.assertRaises(ValueError):self.library().import_changes(raw,files,['specialist-testing'])
 
 
 if __name__ == '__main__':
