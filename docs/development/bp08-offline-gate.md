@@ -13,7 +13,30 @@ Run from the repository root with the retained SM-01 macOS interpreter:
 python3.14 -I -S -B -m unittest discover -s tests -p test_bp08_offline_gate.py -v
 ```
 
-Invoke the absolute path for the admitted CPython 3.14.11 executable. The
-verified scope is an in-process fixture with temporary owned files. Durable
-task-state mutation, CLI integration, installation and removal of this slice,
-distribution, hosted CI and other platform cells require their own evidence.
+Invoke the absolute path for the admitted CPython 3.14.11 executable.
+
+## Installed macOS slice
+
+The `local-assurance` payload uses the retained `intelligent-rules` sources
+and adds the verification gate, publication preview and profile planner.
+The C09 build tool consumes the previously admitted setuptools wheel and
+verifies the exact payload. Install into a new owned path with the same
+interpreter and invoke `tools/test_assurance_installed.py --app APP` with
+`-I -S -B`. The test runner admits the app through the trusted bootstrap
+and checks that the new modules resolve inside it.
+
+For the local macOS arm64 run from the exact proposed public sources, wheel SHA-256
+`d2131170ff29367c1c33c188144a7f47723f4fee96734418cf88644abf43f896`
+identified a 775,466-byte artifact. The admitted app passed all 15 installed
+scenarios. One fixture runner process, including bootstrap and its checks,
+took 1.031 seconds elapsed, 0.647 seconds user CPU, 0.381 seconds system CPU,
+and 37,158,912 bytes peak RSS using Darwin `wait4`. Ownership-aware removal
+then removed 84 planned files, with no files retained. The interpreter and
+the other installed candidates were outside that removal plan.
+
+The initial test runner exposed an isolated-mode import error. The initial
+uninstall was rejected because its allowlist did not include the new profile.
+The corrected runner and shared install/uninstall profile definitions produced
+the installed results above. Durable task-state mutation, the integrated
+verification CLI, public distribution, and other platform cells still require
+their own evidence.
