@@ -6,6 +6,13 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+### Changed
+
+- The macOS daily launcher requests one read-only, task-scoped LIGHT, SMART or
+  DEEP support packet. Required rule bodies and explicit preparation remain
+  available. The [efficiency repair](docs/reports/execution-efficiency.md)
+  records the accepted benchmark baseline and the follow-up comparison.
+
 ### Added
 
 - Native local ecosystem:360 original skills,90 role guides,120 task commands,
