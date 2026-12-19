@@ -1,16 +1,50 @@
 # Observed Codex / ECC / AreXoN comparison
 
-**PARTIAL: 9 of 27 planned slots observed on GPT-6.2 Sol / High across two
-client builds.** [Offline tables and charts](observed-client-comparison.html) ·
+**All 27 planned slots were observed on GPT-6.2 Sol / High.** Six excluded
+attempts remain in the cost ledger. [Offline tables and charts](observed-client-comparison.html) ·
 [Sanitized observations and immutable plan](observed-client-comparison-input.json) ·
 [Derived report](observed-client-comparison.json).
 
-These are real fresh native Codex tasks, not simulated selections. The first
-task implements the existing CSV/Decimal fixture. All three outputs passed the
-same independent seven-item assessment and five sealed probes. Authored tests
-also passed (8 / 9 / 10 respectively); those differing counts are not quality
-scores. End-to-end mandatory-instruction compliance remains UNKNOWN, so the
-renderer does not label these observations as quality-qualified wins.
+Each of the nine trios matches on recorded model, reasoning, client build,
+tool/approval configuration, common instruction hashes, pristine inputs and
+pinned interpreter. The first CSV trio ran on client 0.177.4; the other
+trios ran on 0.179.0. The retry-delay and documentation cohorts use the
+updated common instruction chain. The first retry-delay trio has a recorded
+replacement-order change. Session spans include time between recorded events.
+
+Across the nine matched trios, AreXoN used more parent tokens than both Codex
+and ECC every time. The median paired excess was **246.67% over Codex** and
+**190.06% over ECC**. The median recorded session span was **87.19% longer
+than Codex** and **67.55% longer than ECC**. AreXoN ran longer than Codex in
+eight trios and longer than ECC in all nine.
+
+| Median paired AreXoN change | Parent tokens vs Codex | Parent tokens vs ECC | Session span vs Codex | Session span vs ECC |
+| --- | ---: | ---: | ---: | ---: |
+| CSV | +174.64% | +142.54% | +59.00% | +43.20% |
+| Retry delays | +243.24% | +123.65% | +87.19% | +57.57% |
+| API note | +251.18% | +200.64% | +98.39% | +68.65% |
+
+These are medians of within-trio changes. Each CSV repetition retains its
+client version. Provider-cache effects and parent/child overlap remain
+unresolved. End-to-end mandatory-instruction compliance remains UNKNOWN, so
+the renderer leaves its overall quality-qualified efficiency classification
+open.
+
+All 27 authored test suites and their sealed checks passed. After additional
+diagnostic probes and independent review, **3/9 Codex, 4/9 ECC and 4/9
+AreXoN** outputs passed every behavioral criterion checked. All nine API
+notes met six of six criteria, with 46 Python-console examples executed
+successfully. Among the CSV solutions, only the first AreXoN artifact passed
+both added Decimal probes. Among the retry-delay solutions, only the third
+ECC artifact passed both added numeric probes and all seven criteria.
+
+The original CSV trio also passed its original independent seven-item
+assessment and five sealed probes. Later probes broadened the test of exact
+numeric behavior using the unchanged original artifacts. The linked machine
+input and renderer keep the original first-trio scores. Counting all
+behavioral items passed in those mixed-scope rows yields 4/9 Codex, 5/9 ECC
+and 4/9 AreXoN. The 3/9, 4/9 and 4/9 counts above apply the extended numeric
+probes to those first three artifacts as well.
 
 | First task, repeat 1 | A: common-profile Codex | B: + ECC | C: + frozen AreXoN |
 | --- | ---: | ---: | ---: |
@@ -27,8 +61,7 @@ renderer does not label these observations as quality-qualified wins.
 
 On this first task, AreXoN used **246.67% more reported parent tokens than A and
 190.06% more than B**, with a **70.26% / 67.55% longer recorded session span**.
-This unfavorable observation is retained. It is not a general performance
-estimate, invoice, or completed 27-trial result. Each session used one native
+This comparison describes the first three sessions. Each session used one native
 reviewer. Their counters are reported separately because parent/child overlap is
 UNKNOWN; summing them would manufacture a total. Post-hoc independent evaluation
 is outside candidate timing and its model cost remains UNKNOWN. Cached input and
@@ -178,8 +211,71 @@ on client 0.179.0. C read nine original frames.
 
 C used **174.64% more reported parent tokens** and ran **38.16% longer** than
 A. It used **95.21% more reported parent tokens** and ran **33.58% longer**
-than B. These CSV rows cover all nine planned CSV slots. The remaining 18
-slots cover retry-delay implementation and a documentation audit.
+than B. These rows cover all nine planned CSV slots.
+
+## Retry-delay cohort
+
+The client still attests `gpt-6.2-sol` / `high` and build 0.179.0. The
+mandatory instruction set changed during the first retry-delay B session.
+Its **1,925,597 tokens** and **327.457-second** span remain in the excluded
+attempt ledger. The C session started with the new instruction set and
+reported **1,547,423 tokens** and **245.810 seconds**. The C artifact passed
+all 11 author tests. The fresh B session and the A session matched C's
+effective recorded settings and instruction hashes. The valid attempt
+order was C, B, A because B superseded the excluded run.
+
+| First retry-delay repetition | A: Codex | B: ECC | C: AreXoN |
+| --- | ---: | ---: | ---: |
+| Parent input + output | 1315458 | 691908 | 1547423 |
+| Uncached parent input | 55851 | 56980 | 77541 |
+| Session span (seconds) | 277.380 | 155.998 | 245.810 |
+| Sealed suite | PASS | PASS | PASS |
+| Independent criteria after additional probes | 6/7 | 6/7 | 6/7 |
+
+C used **17.63% more parent tokens** than A and ran **11.38% faster** over
+the recorded session span. Compared with B, C used **123.65% more parent
+tokens** and ran **57.57% longer**.
+
+| Retry-delay repetitions 2 and 3 | A: Codex | B: ECC | C: AreXoN |
+| --- | ---: | ---: | ---: |
+| Repeat 2 parent input + output | 459590 | 599560 | 5007637 |
+| Repeat 2 session span (seconds) | 119.855 | 147.871 | 515.615 |
+| Repeat 3 parent input + output | 503576 | 938264 | 1728480 |
+| Repeat 3 session span (seconds) | 123.392 | 229.687 | 230.978 |
+| Sealed suite, both repetitions | PASS | PASS | PASS |
+| Repeat 2 independent criteria | 6/7 | 6/7 | 6/7 |
+| Repeat 3 independent criteria | 6/7 | 7/7 | 6/7 |
+
+The second C attempt used **989.59%** more tokens and ran **330.20%** longer
+than A. It used **735.22%** more tokens and ran **248.69%** longer than B.
+Its trace included 24 tool calls classified as catalog/preparation and six
+review coordination calls. The serialized catalog/preparation outputs account
+for 166,640 bytes of the inspected transcript. Of C's 4,988,464 input tokens,
+4,877,018 were reported as cached. The third C attempt used **243.24%** more
+tokens than A and **84.22%** more than B. Its recorded session span was
+**87.19%** longer than A and **0.56%** longer than B.
+
+The first retry-delay repetition exposed two kinds of defects after the
+common sealed checks. Some implementations rejected finite `Fraction` and
+`Decimal` values. One inherited `ROUND_DOWN` for extreme Decimal arithmetic
+and produced a delay below the cap even when that cap should have been
+reached. These diagnostic probes ran outside timed sessions.
+
+## Documentation audit cohort
+
+| API note repetitions | A: Codex | B: ECC | C: AreXoN |
+| --- | ---: | ---: | ---: |
+| Repeat 1 parent input + output | 372351 | 509868 | 1881648 |
+| Repeat 1 session span (seconds) | 86.985 | 94.760 | 206.491 |
+| Repeat 2 parent input + output | 368738 | 438947 | 1286949 |
+| Repeat 2 session span (seconds) | 78.750 | 87.764 | 148.011 |
+| Repeat 3 parent input + output | 450359 | 526067 | 1581590 |
+| Repeat 3 session span (seconds) | 95.358 | 112.358 | 189.180 |
+| Independent criteria in every repetition | 6/6 | 6/6 | 6/6 |
+
+The fixtures remained byte-identical to their baselines. All supplied unit
+tests, sealed behavior checks and executable examples passed. The visible
+quality outcome was the same in all nine notes.
 
 The original plan has three small tasks repeated three times in three arms. It
 does not yet establish large-project, history-memory, complex multi-agent or

@@ -5,19 +5,19 @@
   "requested_models": [
     "gpt-6.2-sol"
   ],
-  "observed_attempts": 14,
+  "observed_attempts": 33,
   "cohorts": [
     {
       "model": "gpt-6.2-sol",
       "reasoning": "high",
       "planned_trials": 27,
-      "observed_planned_slots": 9,
+      "observed_planned_slots": 27,
       "statuses": {
-        "NOT_RUN": 18,
+        "NOT_RUN": 0,
         "BLOCKED": 0,
         "FAILED": 0,
         "CANCELLED": 0,
-        "COMPLETED": 9,
+        "COMPLETED": 27,
         "EXECUTED_UNMATCHED": 0,
         "AMBIGUOUS": 0
       },
@@ -678,130 +678,1254 @@
           }
         },
         {
+          "attempt_id": "sol62-series01-trial-10-B-pinned",
           "task_id": "retry-fix",
           "repeat": 1,
           "arm": "B",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "MEDIUM",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 7,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "FAIL"
+          },
+          "metrics": {
+            "input_tokens": 685062,
+            "uncached_input_tokens": 56980,
+            "cached_input_tokens": 628082,
+            "output_tokens": 6846,
+            "reasoning_output_tokens": 1907,
+            "total_tokens": 691908,
+            "context_prepare_ns": null,
+            "selection_ns": null,
+            "wall_ns": 155998000000,
+            "model_calls": null,
+            "skills": 1,
+            "agents": 1,
+            "rules": 0,
+            "context_bytes": null,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [
+            {
+              "agent_id": "child-1",
+              "usage": {
+                "input_tokens": 434349,
+                "cached_input_tokens": 415062,
+                "output_tokens": 1479,
+                "reasoning_output_tokens": 367,
+                "total_tokens": 435828
+              }
+            }
+          ],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "3f5982e10b8365f40a5578089e73850ee76683fe9c1b9d540e951bec475137ed",
+            "d7934083b63d9c2bdc23ad1fdaa8afe72ec20d116254ee133da89fa5473cdfce",
+            "79ba69fcc217e7c0b6ef46ab850d9b4eb1babb54378b47781ef96c9b3901f373",
+            "cea74b5fd8c87adb0a35d6a35565eb8b4c20ae2bd19f52904a20af7d229b7d6c"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 691908,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": true
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-11-C",
           "task_id": "retry-fix",
           "repeat": 1,
           "arm": "C",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "MEDIUM",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 7,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "FAIL"
+          },
+          "metrics": {
+            "input_tokens": 1537502,
+            "uncached_input_tokens": 77541,
+            "cached_input_tokens": 1459961,
+            "output_tokens": 9921,
+            "reasoning_output_tokens": 1658,
+            "total_tokens": 1547423,
+            "context_prepare_ns": 555799375,
+            "selection_ns": null,
+            "wall_ns": 245810000000,
+            "model_calls": null,
+            "skills": 3,
+            "agents": 0,
+            "rules": 8,
+            "context_bytes": 37448,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "86df2a3ecfecfb5ed81bac9e02ba0a0b5cf8cd54b8170a058ef9f415fb9596ee",
+            "29da50230207805a99d5a627fa1d22cc07b041ffb921d617f3a641955f83bc6e",
+            "58ad58a26086f91d37769473573bcd674835adb548a691f482fb8cdcd04afd76",
+            "bc8a20228db8cba5545669f530ba2e74aed70eb7c36cacf5ccef5ab66028d9d2"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 1547423,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": true
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-12-A",
           "task_id": "retry-fix",
           "repeat": 1,
           "arm": "A",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "MEDIUM",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 7,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "FAIL"
+          },
+          "metrics": {
+            "input_tokens": 1303667,
+            "uncached_input_tokens": 55851,
+            "cached_input_tokens": 1247816,
+            "output_tokens": 11791,
+            "reasoning_output_tokens": 4922,
+            "total_tokens": 1315458,
+            "context_prepare_ns": null,
+            "selection_ns": null,
+            "wall_ns": 277380000000,
+            "model_calls": null,
+            "skills": 0,
+            "agents": 1,
+            "rules": 0,
+            "context_bytes": null,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [
+            {
+              "agent_id": "child-1",
+              "usage": {
+                "input_tokens": 1072784,
+                "cached_input_tokens": 1043020,
+                "output_tokens": 3091,
+                "reasoning_output_tokens": 382,
+                "total_tokens": 1075875
+              }
+            }
+          ],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "425a2efa15ceb33111ffb10f8db797f8064189653f2e6b1aef0b98dc43ca626d",
+            "8ac26376ae1ee69fc173df064516e2ce7b920cfd59c24f56e7e176ab2048deac",
+            "a9e3c9e995400aceca2bdc3705fd304a3117e5b757b0d18f0e25a438525ef0a4",
+            "84495fa71983403671cb9bf8db6866e126be510b704fe9816b468de2f6f42dd1"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 1315458,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": true
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-13-C",
           "task_id": "retry-fix",
           "repeat": 2,
           "arm": "C",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "MEDIUM",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 7,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "FAIL"
+          },
+          "metrics": {
+            "input_tokens": 4988464,
+            "uncached_input_tokens": 111446,
+            "cached_input_tokens": 4877018,
+            "output_tokens": 19173,
+            "reasoning_output_tokens": 5096,
+            "total_tokens": 5007637,
+            "context_prepare_ns": 577345458,
+            "selection_ns": null,
+            "wall_ns": 515615000000,
+            "model_calls": null,
+            "skills": 7,
+            "agents": 1,
+            "rules": 5,
+            "context_bytes": 42030,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [
+            {
+              "agent_id": "child-1",
+              "usage": {
+                "input_tokens": 3010644,
+                "cached_input_tokens": 2960228,
+                "output_tokens": 6384,
+                "reasoning_output_tokens": 957,
+                "total_tokens": 3017028
+              }
+            }
+          ],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "a8a809a2af1d5c78b63449cfb710123a6b0293e40620f158b06be40c63b05422",
+            "c35e563490dbc841411b3d80c613ea106dd258b3edc3854685baa82e3941c7a9",
+            "db78180f840d0bb63371bcbf28f5601ad6fa0c913a97b9f5b664e3edcee6d681",
+            "9a8130e54153e983c9a89369786e796192361a1275da2d25b924af3e15ddfb90"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 5007637,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": true
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-14-A",
           "task_id": "retry-fix",
           "repeat": 2,
           "arm": "A",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "MEDIUM",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 7,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "FAIL"
+          },
+          "metrics": {
+            "input_tokens": 454406,
+            "uncached_input_tokens": 43160,
+            "cached_input_tokens": 411246,
+            "output_tokens": 5184,
+            "reasoning_output_tokens": 1229,
+            "total_tokens": 459590,
+            "context_prepare_ns": null,
+            "selection_ns": null,
+            "wall_ns": 119855000000,
+            "model_calls": null,
+            "skills": 0,
+            "agents": 0,
+            "rules": 0,
+            "context_bytes": null,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "3bd3d8051ae865ac8b3737500dd82ff85b2eb77b10bbb498e41be8f246227e87",
+            "8ac26376ae1ee69fc173df064516e2ce7b920cfd59c24f56e7e176ab2048deac",
+            "f880b6b073740af0eed712586ceea22e373b01b113c5b003c49aa732ec1b3149",
+            "96b7c56bb028af700291a5a850bdaa6950fcf7dcde67df20c10a1377a7412778"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 459590,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": true
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-15-B",
           "task_id": "retry-fix",
           "repeat": 2,
           "arm": "B",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "MEDIUM",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 7,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "FAIL"
+          },
+          "metrics": {
+            "input_tokens": 593153,
+            "uncached_input_tokens": 29113,
+            "cached_input_tokens": 564040,
+            "output_tokens": 6407,
+            "reasoning_output_tokens": 1789,
+            "total_tokens": 599560,
+            "context_prepare_ns": null,
+            "selection_ns": null,
+            "wall_ns": 147871000000,
+            "model_calls": null,
+            "skills": 1,
+            "agents": 0,
+            "rules": 0,
+            "context_bytes": null,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "7c8fcb238ae92fbe81dc0284553c828ffb07983a363f0e406db64d60ebaeefba",
+            "d7934083b63d9c2bdc23ad1fdaa8afe72ec20d116254ee133da89fa5473cdfce",
+            "54eded9b0f439fa9d3445328a4526633d922c3cb688ecbfe11698051e82fa971",
+            "9c4f6ec5d39e00ce4ba9e05431c56a577fa689a1dab4d7442d14e111f7846426"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 599560,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": true
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-16-A",
           "task_id": "retry-fix",
           "repeat": 3,
           "arm": "A",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "MEDIUM",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 7,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "FAIL"
+          },
+          "metrics": {
+            "input_tokens": 498299,
+            "uncached_input_tokens": 43415,
+            "cached_input_tokens": 454884,
+            "output_tokens": 5277,
+            "reasoning_output_tokens": 1470,
+            "total_tokens": 503576,
+            "context_prepare_ns": null,
+            "selection_ns": null,
+            "wall_ns": 123392000000,
+            "model_calls": null,
+            "skills": 0,
+            "agents": 0,
+            "rules": 0,
+            "context_bytes": null,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "e605a595e9474c2e09c395f28038e7ea4d497786d129965c643ed195f8c09bf5",
+            "8ac26376ae1ee69fc173df064516e2ce7b920cfd59c24f56e7e176ab2048deac",
+            "6043162d0828aefdfd47422ced9536f76d9e506c94d29da00c9fb7edcc376e04",
+            "38f35581a029843cb183770e7521ea6cfb97d6a785f44ca8b3d80c6ec99e15bb"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 503576,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": true
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-17-B",
           "task_id": "retry-fix",
           "repeat": 3,
           "arm": "B",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "MEDIUM",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 7,
+            "items_total": 7,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "PASS"
+          },
+          "metrics": {
+            "input_tokens": 927941,
+            "uncached_input_tokens": 55981,
+            "cached_input_tokens": 871960,
+            "output_tokens": 10323,
+            "reasoning_output_tokens": 3126,
+            "total_tokens": 938264,
+            "context_prepare_ns": null,
+            "selection_ns": null,
+            "wall_ns": 229687000000,
+            "model_calls": null,
+            "skills": 1,
+            "agents": 1,
+            "rules": 0,
+            "context_bytes": null,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [
+            {
+              "agent_id": "child-1",
+              "usage": {
+                "input_tokens": 495099,
+                "cached_input_tokens": 474659,
+                "output_tokens": 1653,
+                "reasoning_output_tokens": 411,
+                "total_tokens": 496752
+              }
+            }
+          ],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "24a522399e68243cc065ad2dd44ffbb90a818937a3085bacb73720c4f80cfeab",
+            "d7934083b63d9c2bdc23ad1fdaa8afe72ec20d116254ee133da89fa5473cdfce",
+            "d34d16509887e2ac4e6e170ad1ab0ea057694668c91eefbdc86ff6eeff9bef05",
+            "5c1690e919286d0005f669f232aa3443bdb5d78727667e9666ee7b6592f8912e"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 938264,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": false
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-18-C",
           "task_id": "retry-fix",
           "repeat": 3,
           "arm": "C",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "MEDIUM",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 7,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "FAIL"
+          },
+          "metrics": {
+            "input_tokens": 1719626,
+            "uncached_input_tokens": 85748,
+            "cached_input_tokens": 1633878,
+            "output_tokens": 8854,
+            "reasoning_output_tokens": 1942,
+            "total_tokens": 1728480,
+            "context_prepare_ns": 575223583,
+            "selection_ns": null,
+            "wall_ns": 230978000000,
+            "model_calls": null,
+            "skills": 3,
+            "agents": 0,
+            "rules": 8,
+            "context_bytes": 37362,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "1636f653ad07e14a9671cc7d32fd5f9f7ecb270f748f7c61ac8c03f4889830bb",
+            "057039609887eab62ad8e714ac048bcd7a1077ee56c04d9e2e2af69efad78c7c",
+            "162539a3fe37d9327fc91141ff866965c1bc45f217146c3cb55780f817557439",
+            "d8843821efa51d59a277f02a23514905dbd99a8f302324479d411c3fcc4bd38c"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 1728480,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": true
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-19-C",
           "task_id": "flag-audit-docs",
           "repeat": 1,
           "arm": "C",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "SIMPLE",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 6,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "PASS"
+          },
+          "metrics": {
+            "input_tokens": 1873813,
+            "uncached_input_tokens": 83201,
+            "cached_input_tokens": 1790612,
+            "output_tokens": 7835,
+            "reasoning_output_tokens": 1044,
+            "total_tokens": 1881648,
+            "context_prepare_ns": 524826459,
+            "selection_ns": null,
+            "wall_ns": 206491000000,
+            "model_calls": null,
+            "skills": 4,
+            "agents": 0,
+            "rules": 4,
+            "context_bytes": 29920,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "1533ae3d4bb384bcaf7c97a0f10ed17e88d7cf9938e004127f18fdbbe19468f7",
+            "1832e22c4d3635d55aacd11aab120aca71cdcf78fffd3e883cf4ae1e7cf7fb6c",
+            "bc1ca01366943922d9e7e1521ce8b90d3b9dbad2f46cc635c4e0a83948c09e89",
+            "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 1881648,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": false
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-20-A",
           "task_id": "flag-audit-docs",
           "repeat": 1,
           "arm": "A",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "SIMPLE",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 6,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "PASS"
+          },
+          "metrics": {
+            "input_tokens": 368705,
+            "uncached_input_tokens": 41747,
+            "cached_input_tokens": 326958,
+            "output_tokens": 3646,
+            "reasoning_output_tokens": 403,
+            "total_tokens": 372351,
+            "context_prepare_ns": null,
+            "selection_ns": null,
+            "wall_ns": 86985000000,
+            "model_calls": null,
+            "skills": 0,
+            "agents": 0,
+            "rules": 0,
+            "context_bytes": null,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "d25df535ec214633383a67d5e2693a17fd9d1cc1bacc5ad466e8e2f1581419b3",
+            "8ac26376ae1ee69fc173df064516e2ce7b920cfd59c24f56e7e176ab2048deac",
+            "6c4cb5c122f1d7630e1c9172a60aa95c5bab1d95c59e1998f946a9456695639b",
+            "5f0b14c400334edc0f61e0e5878bc102855822ae46ec62ee2e3f500fb0ec873c"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 372351,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": false
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-21-B",
           "task_id": "flag-audit-docs",
           "repeat": 1,
           "arm": "B",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "SIMPLE",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 6,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "PASS"
+          },
+          "metrics": {
+            "input_tokens": 505937,
+            "uncached_input_tokens": 26773,
+            "cached_input_tokens": 479164,
+            "output_tokens": 3931,
+            "reasoning_output_tokens": 542,
+            "total_tokens": 509868,
+            "context_prepare_ns": null,
+            "selection_ns": null,
+            "wall_ns": 94760000000,
+            "model_calls": null,
+            "skills": 1,
+            "agents": 0,
+            "rules": 0,
+            "context_bytes": null,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "5825e8774eba4a4f3529e7618971a27c67bf2660c4157627312a36ea24fed612",
+            "d7934083b63d9c2bdc23ad1fdaa8afe72ec20d116254ee133da89fa5473cdfce",
+            "5ecf60dab6d795a45495a2cea7e0df312c750901b4072ce11da8c1fa8d4a900b",
+            "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 509868,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": false
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-22-A",
           "task_id": "flag-audit-docs",
           "repeat": 2,
           "arm": "A",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "SIMPLE",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 6,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "PASS"
+          },
+          "metrics": {
+            "input_tokens": 365419,
+            "uncached_input_tokens": 40730,
+            "cached_input_tokens": 324689,
+            "output_tokens": 3319,
+            "reasoning_output_tokens": 222,
+            "total_tokens": 368738,
+            "context_prepare_ns": null,
+            "selection_ns": null,
+            "wall_ns": 78750000000,
+            "model_calls": null,
+            "skills": 0,
+            "agents": 0,
+            "rules": 0,
+            "context_bytes": null,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "9d436ed0551fc46b793ec9c50ba1546d398fc68c2194dee3056edb5b147c55ce",
+            "8ac26376ae1ee69fc173df064516e2ce7b920cfd59c24f56e7e176ab2048deac",
+            "05481cff27c7a4c16494d905025274dd1862a142009c9780e1d911d0ef0a8222",
+            "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 368738,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": false
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-23-B",
           "task_id": "flag-audit-docs",
           "repeat": 2,
           "arm": "B",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "SIMPLE",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 6,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "PASS"
+          },
+          "metrics": {
+            "input_tokens": 435188,
+            "uncached_input_tokens": 47258,
+            "cached_input_tokens": 387930,
+            "output_tokens": 3759,
+            "reasoning_output_tokens": 484,
+            "total_tokens": 438947,
+            "context_prepare_ns": null,
+            "selection_ns": null,
+            "wall_ns": 87764000000,
+            "model_calls": null,
+            "skills": 1,
+            "agents": 0,
+            "rules": 0,
+            "context_bytes": null,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "ebcfff0efa89eb4f6e3a94e84b1aea321d7cddb4aaef5eef7e5f2ec0924dc710",
+            "d7934083b63d9c2bdc23ad1fdaa8afe72ec20d116254ee133da89fa5473cdfce",
+            "41b5e4d153e66e4d7ec1ed7876b33e97145fcb0367a54e366e0c6a9d21f4a993",
+            "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 438947,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": false
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-24-C",
           "task_id": "flag-audit-docs",
           "repeat": 2,
           "arm": "C",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "SIMPLE",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 6,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "PASS"
+          },
+          "metrics": {
+            "input_tokens": 1281313,
+            "uncached_input_tokens": 67202,
+            "cached_input_tokens": 1214111,
+            "output_tokens": 5636,
+            "reasoning_output_tokens": 687,
+            "total_tokens": 1286949,
+            "context_prepare_ns": 574079333,
+            "selection_ns": null,
+            "wall_ns": 148011000000,
+            "model_calls": null,
+            "skills": 1,
+            "agents": 0,
+            "rules": 10,
+            "context_bytes": 36597,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "f46ee02b3784f5eacd58d806f2fe61b9917216b3e9f9d7f0c39a74993db7262c",
+            "065561b47c020b16b71098683d47fa7994320ab50a15c4d8720e6246bcb69cdb",
+            "924a2f86e5142f426892320547105b3018007cd5277b2e2c4a236e9fe95e353d",
+            "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 1286949,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": false
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-25-B",
           "task_id": "flag-audit-docs",
           "repeat": 3,
           "arm": "B",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "SIMPLE",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 6,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "PASS"
+          },
+          "metrics": {
+            "input_tokens": 521321,
+            "uncached_input_tokens": 47661,
+            "cached_input_tokens": 473660,
+            "output_tokens": 4746,
+            "reasoning_output_tokens": 888,
+            "total_tokens": 526067,
+            "context_prepare_ns": null,
+            "selection_ns": null,
+            "wall_ns": 112358000000,
+            "model_calls": null,
+            "skills": 1,
+            "agents": 0,
+            "rules": 0,
+            "context_bytes": null,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "d880c4df51f684e298050cafdba60e9d072e04e4c6d9d19c3f18b5e1fd79fb59",
+            "d7934083b63d9c2bdc23ad1fdaa8afe72ec20d116254ee133da89fa5473cdfce",
+            "3dc0d07598e8fbb82f8171ffaeb515b47529ea135835c282bc4be47ff448611d",
+            "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 526067,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": false
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-26-C",
           "task_id": "flag-audit-docs",
           "repeat": 3,
           "arm": "C",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "SIMPLE",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 6,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "PASS"
+          },
+          "metrics": {
+            "input_tokens": 1574589,
+            "uncached_input_tokens": 51332,
+            "cached_input_tokens": 1523257,
+            "output_tokens": 7001,
+            "reasoning_output_tokens": 674,
+            "total_tokens": 1581590,
+            "context_prepare_ns": 504249083,
+            "selection_ns": null,
+            "wall_ns": 189180000000,
+            "model_calls": null,
+            "skills": 3,
+            "agents": 0,
+            "rules": 4,
+            "context_bytes": 27237,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "480b0d0f0ea4ed3824508a0716b024a755a21186706f3021b8a5a9182a086e09",
+            "771b3288348ecb9d984e8350908d4166530d7e6d1cd2385cde1a73c67f9e2077",
+            "dc047bfa5bc335c6b99b4dd087d705a66bb5f8e9c555f30bfd54d201812d7b30",
+            "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 1581590,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": false
+          }
         },
         {
+          "attempt_id": "sol62-series01-trial-27-A",
           "task_id": "flag-audit-docs",
           "repeat": 3,
           "arm": "A",
-          "status": "NOT_RUN",
-          "attempt_ids": []
+          "model": "gpt-6.2-sol",
+          "reasoning": "high",
+          "status": "COMPLETED",
+          "difficulty": "SIMPLE",
+          "environment": {
+            "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+            "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+            "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+            "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+            "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+            "client_build": "0.179.0",
+            "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+            "settings_verified": true,
+            "initial_state_verified": true
+          },
+          "quality": {
+            "items_passed": 6,
+            "items_total": 6,
+            "mandatory_instructions_complete": null,
+            "required_tests_complete": true,
+            "independent_review": "PASS"
+          },
+          "metrics": {
+            "input_tokens": 446671,
+            "uncached_input_tokens": 41600,
+            "cached_input_tokens": 405071,
+            "output_tokens": 3688,
+            "reasoning_output_tokens": 284,
+            "total_tokens": 450359,
+            "context_prepare_ns": null,
+            "selection_ns": null,
+            "wall_ns": 95358000000,
+            "model_calls": null,
+            "skills": 0,
+            "agents": 0,
+            "rules": 0,
+            "context_bytes": null,
+            "errors": null,
+            "corrections": null,
+            "repeated_operations": null,
+            "ram_peak_bytes": null,
+            "cpu_ns": null,
+            "disk_bytes": null,
+            "review_ns": null
+          },
+          "agent_usage": [],
+          "child_overlap": "UNKNOWN",
+          "overheads_included": false,
+          "evidence_pins": [
+            "ff6eee2a3d38a0b49f18a2e353dbd0f3ec22d23b158de63f79b38da2b9a39a6b",
+            "8ac26376ae1ee69fc173df064516e2ce7b920cfd59c24f56e7e176ab2048deac",
+            "caa1ff825fe70caeb4e9f28667dc5274ac999b2f9f2ac6d872c74675321d5338",
+            "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+          ],
+          "purpose": "PLANNED",
+          "derived": {
+            "parent_reported_total_tokens": 450359,
+            "full_total_tokens": null,
+            "quality_complete": false,
+            "quality_failure": false
+          }
         }
       ],
       "diagnostics": [],
@@ -1921,6 +3045,2238 @@
             }
           },
           "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "flag-audit-docs",
+          "repeat": 1,
+          "baseline_arm": "A",
+          "arm": "B",
+          "baseline_attempt_id": "sol62-series01-trial-20-A",
+          "attempt_id": "sol62-series01-trial-21-B",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "137.22",
+              "change_percent": "37.22",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "64.13",
+              "change_percent": "-35.87",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "146.55",
+              "change_percent": "46.55",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "107.82",
+              "change_percent": "7.82",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "134.49",
+              "change_percent": "34.49",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "136.93",
+              "change_percent": "36.93",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "108.94",
+              "change_percent": "8.94",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "flag-audit-docs",
+          "repeat": 1,
+          "baseline_arm": "A",
+          "arm": "C",
+          "baseline_attempt_id": "sol62-series01-trial-20-A",
+          "attempt_id": "sol62-series01-trial-19-C",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "508.21",
+              "change_percent": "408.21",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "199.30",
+              "change_percent": "99.30",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "547.66",
+              "change_percent": "447.66",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "214.89",
+              "change_percent": "114.89",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "259.06",
+              "change_percent": "159.06",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "505.34",
+              "change_percent": "405.34",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "237.39",
+              "change_percent": "137.39",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "flag-audit-docs",
+          "repeat": 1,
+          "baseline_arm": "B",
+          "arm": "C",
+          "baseline_attempt_id": "sol62-series01-trial-21-B",
+          "attempt_id": "sol62-series01-trial-19-C",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "370.36",
+              "change_percent": "270.36",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "310.76",
+              "change_percent": "210.76",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "373.70",
+              "change_percent": "273.70",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "199.31",
+              "change_percent": "99.31",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "192.62",
+              "change_percent": "92.62",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "369.05",
+              "change_percent": "269.05",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "217.91",
+              "change_percent": "117.91",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": "400.00",
+              "change_percent": "300.00",
+              "baseline_zero": false
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "flag-audit-docs",
+          "repeat": 2,
+          "baseline_arm": "A",
+          "arm": "B",
+          "baseline_attempt_id": "sol62-series01-trial-22-A",
+          "attempt_id": "sol62-series01-trial-23-B",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "119.09",
+              "change_percent": "19.09",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "116.03",
+              "change_percent": "16.03",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "119.48",
+              "change_percent": "19.48",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "113.26",
+              "change_percent": "13.26",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "218.02",
+              "change_percent": "118.02",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "119.04",
+              "change_percent": "19.04",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "111.45",
+              "change_percent": "11.45",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "flag-audit-docs",
+          "repeat": 2,
+          "baseline_arm": "A",
+          "arm": "C",
+          "baseline_attempt_id": "sol62-series01-trial-22-A",
+          "attempt_id": "sol62-series01-trial-24-C",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "350.64",
+              "change_percent": "250.64",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "164.99",
+              "change_percent": "64.99",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "373.93",
+              "change_percent": "273.93",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "169.81",
+              "change_percent": "69.81",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "309.46",
+              "change_percent": "209.46",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "349.01",
+              "change_percent": "249.01",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "187.95",
+              "change_percent": "87.95",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "flag-audit-docs",
+          "repeat": 2,
+          "baseline_arm": "B",
+          "arm": "C",
+          "baseline_attempt_id": "sol62-series01-trial-23-B",
+          "attempt_id": "sol62-series01-trial-24-C",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "294.43",
+              "change_percent": "194.43",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "142.20",
+              "change_percent": "42.20",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "312.97",
+              "change_percent": "212.97",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "149.93",
+              "change_percent": "49.93",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "141.94",
+              "change_percent": "41.94",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "293.19",
+              "change_percent": "193.19",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "168.65",
+              "change_percent": "68.65",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": "100.00",
+              "change_percent": "0.00",
+              "baseline_zero": false
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "flag-audit-docs",
+          "repeat": 3,
+          "baseline_arm": "A",
+          "arm": "B",
+          "baseline_attempt_id": "sol62-series01-trial-27-A",
+          "attempt_id": "sol62-series01-trial-25-B",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "116.71",
+              "change_percent": "16.71",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "114.57",
+              "change_percent": "14.57",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "116.93",
+              "change_percent": "16.93",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "128.69",
+              "change_percent": "28.69",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "312.68",
+              "change_percent": "212.68",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "116.81",
+              "change_percent": "16.81",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "117.83",
+              "change_percent": "17.83",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "flag-audit-docs",
+          "repeat": 3,
+          "baseline_arm": "A",
+          "arm": "C",
+          "baseline_attempt_id": "sol62-series01-trial-27-A",
+          "attempt_id": "sol62-series01-trial-26-C",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "352.52",
+              "change_percent": "252.52",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "123.39",
+              "change_percent": "23.39",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "376.05",
+              "change_percent": "276.05",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "189.83",
+              "change_percent": "89.83",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "237.32",
+              "change_percent": "137.32",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "351.18",
+              "change_percent": "251.18",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "198.39",
+              "change_percent": "98.39",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "flag-audit-docs",
+          "repeat": 3,
+          "baseline_arm": "B",
+          "arm": "C",
+          "baseline_attempt_id": "sol62-series01-trial-25-B",
+          "attempt_id": "sol62-series01-trial-26-C",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "302.04",
+              "change_percent": "202.04",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "107.70",
+              "change_percent": "7.70",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "321.59",
+              "change_percent": "221.59",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "147.51",
+              "change_percent": "47.51",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "75.90",
+              "change_percent": "-24.10",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "300.64",
+              "change_percent": "200.64",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "168.37",
+              "change_percent": "68.37",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": "300.00",
+              "change_percent": "200.00",
+              "baseline_zero": false
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "retry-fix",
+          "repeat": 1,
+          "baseline_arm": "A",
+          "arm": "B",
+          "baseline_attempt_id": "sol62-series01-trial-12-A",
+          "attempt_id": "sol62-series01-trial-10-B-pinned",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "52.55",
+              "change_percent": "-47.45",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "102.02",
+              "change_percent": "2.02",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "50.33",
+              "change_percent": "-49.67",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "58.06",
+              "change_percent": "-41.94",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "38.74",
+              "change_percent": "-61.26",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "52.60",
+              "change_percent": "-47.40",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "56.24",
+              "change_percent": "-43.76",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "agents": {
+              "percent_of_baseline": "100.00",
+              "change_percent": "0.00",
+              "baseline_zero": false
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "retry-fix",
+          "repeat": 1,
+          "baseline_arm": "A",
+          "arm": "C",
+          "baseline_attempt_id": "sol62-series01-trial-12-A",
+          "attempt_id": "sol62-series01-trial-11-C",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "117.94",
+              "change_percent": "17.94",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "138.84",
+              "change_percent": "38.84",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "117.00",
+              "change_percent": "17.00",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "84.14",
+              "change_percent": "-15.86",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "33.69",
+              "change_percent": "-66.31",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "117.63",
+              "change_percent": "17.63",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "88.62",
+              "change_percent": "-11.38",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "agents": {
+              "percent_of_baseline": "0.00",
+              "change_percent": "-100.00",
+              "baseline_zero": false
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "retry-fix",
+          "repeat": 1,
+          "baseline_arm": "B",
+          "arm": "C",
+          "baseline_attempt_id": "sol62-series01-trial-10-B-pinned",
+          "attempt_id": "sol62-series01-trial-11-C",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "224.43",
+              "change_percent": "124.43",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "136.08",
+              "change_percent": "36.08",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "232.45",
+              "change_percent": "132.45",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "144.92",
+              "change_percent": "44.92",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "86.94",
+              "change_percent": "-13.06",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "223.65",
+              "change_percent": "123.65",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "157.57",
+              "change_percent": "57.57",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": "300.00",
+              "change_percent": "200.00",
+              "baseline_zero": false
+            },
+            "agents": {
+              "percent_of_baseline": "0.00",
+              "change_percent": "-100.00",
+              "baseline_zero": false
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "retry-fix",
+          "repeat": 2,
+          "baseline_arm": "A",
+          "arm": "B",
+          "baseline_attempt_id": "sol62-series01-trial-14-A",
+          "attempt_id": "sol62-series01-trial-15-B",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "130.53",
+              "change_percent": "30.53",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "67.45",
+              "change_percent": "-32.55",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "137.15",
+              "change_percent": "37.15",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "123.59",
+              "change_percent": "23.59",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "145.57",
+              "change_percent": "45.57",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "130.46",
+              "change_percent": "30.46",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "123.37",
+              "change_percent": "23.37",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "retry-fix",
+          "repeat": 2,
+          "baseline_arm": "A",
+          "arm": "C",
+          "baseline_attempt_id": "sol62-series01-trial-14-A",
+          "attempt_id": "sol62-series01-trial-13-C",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "1097.80",
+              "change_percent": "997.80",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "258.22",
+              "change_percent": "158.22",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "1185.91",
+              "change_percent": "1085.91",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "369.85",
+              "change_percent": "269.85",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "414.65",
+              "change_percent": "314.65",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "1089.59",
+              "change_percent": "989.59",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "430.20",
+              "change_percent": "330.20",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "retry-fix",
+          "repeat": 2,
+          "baseline_arm": "B",
+          "arm": "C",
+          "baseline_attempt_id": "sol62-series01-trial-15-B",
+          "attempt_id": "sol62-series01-trial-13-C",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "841.01",
+              "change_percent": "741.01",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "382.80",
+              "change_percent": "282.80",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "864.66",
+              "change_percent": "764.66",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "299.25",
+              "change_percent": "199.25",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "284.85",
+              "change_percent": "184.85",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "835.22",
+              "change_percent": "735.22",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "348.69",
+              "change_percent": "248.69",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": "700.00",
+              "change_percent": "600.00",
+              "baseline_zero": false
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "retry-fix",
+          "repeat": 3,
+          "baseline_arm": "A",
+          "arm": "B",
+          "baseline_attempt_id": "sol62-series01-trial-16-A",
+          "attempt_id": "sol62-series01-trial-17-B",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "186.22",
+              "change_percent": "86.22",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "128.94",
+              "change_percent": "28.94",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "191.69",
+              "change_percent": "91.69",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "195.62",
+              "change_percent": "95.62",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "212.65",
+              "change_percent": "112.65",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "186.32",
+              "change_percent": "86.32",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "186.14",
+              "change_percent": "86.14",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "retry-fix",
+          "repeat": 3,
+          "baseline_arm": "A",
+          "arm": "C",
+          "baseline_attempt_id": "sol62-series01-trial-16-A",
+          "attempt_id": "sol62-series01-trial-18-C",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "345.10",
+              "change_percent": "245.10",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "197.51",
+              "change_percent": "97.51",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "359.19",
+              "change_percent": "259.19",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "167.78",
+              "change_percent": "67.78",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "132.11",
+              "change_percent": "32.11",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "343.24",
+              "change_percent": "243.24",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "187.19",
+              "change_percent": "87.19",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "agents": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
+        },
+        {
+          "task_id": "retry-fix",
+          "repeat": 3,
+          "baseline_arm": "B",
+          "arm": "C",
+          "baseline_attempt_id": "sol62-series01-trial-17-B",
+          "attempt_id": "sol62-series01-trial-18-C",
+          "status": "MATCHED",
+          "diagnostics": [],
+          "quality_eligible": false,
+          "metrics": {
+            "input_tokens": {
+              "percent_of_baseline": "185.32",
+              "change_percent": "85.32",
+              "baseline_zero": false
+            },
+            "uncached_input_tokens": {
+              "percent_of_baseline": "153.17",
+              "change_percent": "53.17",
+              "baseline_zero": false
+            },
+            "cached_input_tokens": {
+              "percent_of_baseline": "187.38",
+              "change_percent": "87.38",
+              "baseline_zero": false
+            },
+            "output_tokens": {
+              "percent_of_baseline": "85.77",
+              "change_percent": "-14.23",
+              "baseline_zero": false
+            },
+            "reasoning_output_tokens": {
+              "percent_of_baseline": "62.12",
+              "change_percent": "-37.88",
+              "baseline_zero": false
+            },
+            "total_tokens": {
+              "percent_of_baseline": "184.22",
+              "change_percent": "84.22",
+              "baseline_zero": false
+            },
+            "context_prepare_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "selection_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "wall_ns": {
+              "percent_of_baseline": "100.56",
+              "change_percent": "0.56",
+              "baseline_zero": false
+            },
+            "model_calls": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "skills": {
+              "percent_of_baseline": "300.00",
+              "change_percent": "200.00",
+              "baseline_zero": false
+            },
+            "agents": {
+              "percent_of_baseline": "0.00",
+              "change_percent": "-100.00",
+              "baseline_zero": false
+            },
+            "rules": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": true
+            },
+            "context_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "errors": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "corrections": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "repeated_operations": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "ram_peak_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "cpu_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "disk_bytes": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "review_ns": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            },
+            "full_total_tokens": {
+              "percent_of_baseline": null,
+              "change_percent": null,
+              "baseline_zero": false
+            }
+          },
+          "outcome": "QUALITY_UNQUALIFIED"
         }
       ],
       "summaries": [
@@ -1929,10 +5285,10 @@
           "key": null,
           "baseline_arm": "A",
           "arm": "B",
-          "available_pairs": 3,
+          "available_pairs": 9,
           "quality_eligible_pairs": 0,
           "outcomes": {
-            "QUALITY_UNQUALIFIED": 3
+            "QUALITY_UNQUALIFIED": 9
           },
           "metrics": {
             "input_tokens": {
@@ -2096,10 +5452,10 @@
           "key": null,
           "baseline_arm": "A",
           "arm": "C",
-          "available_pairs": 3,
+          "available_pairs": 9,
           "quality_eligible_pairs": 0,
           "outcomes": {
-            "QUALITY_UNQUALIFIED": 3
+            "QUALITY_UNQUALIFIED": 9
           },
           "metrics": {
             "input_tokens": {
@@ -2263,10 +5619,10 @@
           "key": null,
           "baseline_arm": "B",
           "arm": "C",
-          "available_pairs": 3,
+          "available_pairs": 9,
           "quality_eligible_pairs": 0,
           "outcomes": {
-            "QUALITY_UNQUALIFIED": 3
+            "QUALITY_UNQUALIFIED": 9
           },
           "metrics": {
             "input_tokens": {
@@ -2927,13 +6283,15 @@
           }
         },
         {
-          "group": "difficulty",
-          "key": "SIMPLE",
+          "group": "task",
+          "key": "flag-audit-docs",
           "baseline_arm": "A",
           "arm": "B",
-          "available_pairs": 0,
+          "available_pairs": 3,
           "quality_eligible_pairs": 0,
-          "outcomes": {},
+          "outcomes": {
+            "QUALITY_UNQUALIFIED": 3
+          },
           "metrics": {
             "input_tokens": {
               "observed": 0,
@@ -3092,13 +6450,683 @@
           }
         },
         {
-          "group": "difficulty",
-          "key": "SIMPLE",
+          "group": "task",
+          "key": "flag-audit-docs",
           "baseline_arm": "A",
           "arm": "C",
-          "available_pairs": 0,
+          "available_pairs": 3,
           "quality_eligible_pairs": 0,
-          "outcomes": {},
+          "outcomes": {
+            "QUALITY_UNQUALIFIED": 3
+          },
+          "metrics": {
+            "input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "uncached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "reasoning_output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_prepare_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "selection_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "wall_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "model_calls": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "skills": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "agents": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "rules": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "errors": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "corrections": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "repeated_operations": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "ram_peak_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cpu_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "disk_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "review_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "full_total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        },
+        {
+          "group": "task",
+          "key": "flag-audit-docs",
+          "baseline_arm": "B",
+          "arm": "C",
+          "available_pairs": 3,
+          "quality_eligible_pairs": 0,
+          "outcomes": {
+            "QUALITY_UNQUALIFIED": 3
+          },
+          "metrics": {
+            "input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "uncached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "reasoning_output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_prepare_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "selection_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "wall_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "model_calls": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "skills": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "agents": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "rules": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "errors": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "corrections": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "repeated_operations": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "ram_peak_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cpu_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "disk_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "review_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "full_total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        },
+        {
+          "group": "task",
+          "key": "retry-fix",
+          "baseline_arm": "A",
+          "arm": "B",
+          "available_pairs": 3,
+          "quality_eligible_pairs": 0,
+          "outcomes": {
+            "QUALITY_UNQUALIFIED": 3
+          },
+          "metrics": {
+            "input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "uncached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "reasoning_output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_prepare_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "selection_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "wall_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "model_calls": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "skills": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "agents": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "rules": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "errors": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "corrections": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "repeated_operations": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "ram_peak_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cpu_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "disk_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "review_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "full_total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        },
+        {
+          "group": "task",
+          "key": "retry-fix",
+          "baseline_arm": "A",
+          "arm": "C",
+          "available_pairs": 3,
+          "quality_eligible_pairs": 0,
+          "outcomes": {
+            "QUALITY_UNQUALIFIED": 3
+          },
+          "metrics": {
+            "input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "uncached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "reasoning_output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_prepare_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "selection_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "wall_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "model_calls": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "skills": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "agents": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "rules": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "errors": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "corrections": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "repeated_operations": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "ram_peak_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cpu_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "disk_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "review_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "full_total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        },
+        {
+          "group": "task",
+          "key": "retry-fix",
+          "baseline_arm": "B",
+          "arm": "C",
+          "available_pairs": 3,
+          "quality_eligible_pairs": 0,
+          "outcomes": {
+            "QUALITY_UNQUALIFIED": 3
+          },
           "metrics": {
             "input_tokens": {
               "observed": 0,
@@ -3259,171 +7287,6 @@
         {
           "group": "difficulty",
           "key": "SIMPLE",
-          "baseline_arm": "B",
-          "arm": "C",
-          "available_pairs": 0,
-          "quality_eligible_pairs": 0,
-          "outcomes": {},
-          "metrics": {
-            "input_tokens": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "uncached_input_tokens": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "cached_input_tokens": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "output_tokens": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "reasoning_output_tokens": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "total_tokens": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "context_prepare_ns": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "selection_ns": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "wall_ns": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "model_calls": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "skills": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "agents": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "rules": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "context_bytes": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "errors": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "corrections": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "repeated_operations": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "ram_peak_bytes": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "cpu_ns": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "disk_bytes": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "review_ns": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            },
-            "full_total_tokens": {
-              "observed": 0,
-              "mean": null,
-              "median": null,
-              "minimum": null,
-              "maximum": null
-            }
-          }
-        },
-        {
-          "group": "difficulty",
-          "key": "MEDIUM",
           "baseline_arm": "A",
           "arm": "B",
           "available_pairs": 3,
@@ -3590,7 +7453,7 @@
         },
         {
           "group": "difficulty",
-          "key": "MEDIUM",
+          "key": "SIMPLE",
           "baseline_arm": "A",
           "arm": "C",
           "available_pairs": 3,
@@ -3757,13 +7620,514 @@
         },
         {
           "group": "difficulty",
-          "key": "MEDIUM",
+          "key": "SIMPLE",
           "baseline_arm": "B",
           "arm": "C",
           "available_pairs": 3,
           "quality_eligible_pairs": 0,
           "outcomes": {
             "QUALITY_UNQUALIFIED": 3
+          },
+          "metrics": {
+            "input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "uncached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "reasoning_output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_prepare_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "selection_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "wall_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "model_calls": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "skills": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "agents": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "rules": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "errors": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "corrections": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "repeated_operations": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "ram_peak_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cpu_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "disk_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "review_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "full_total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        },
+        {
+          "group": "difficulty",
+          "key": "MEDIUM",
+          "baseline_arm": "A",
+          "arm": "B",
+          "available_pairs": 6,
+          "quality_eligible_pairs": 0,
+          "outcomes": {
+            "QUALITY_UNQUALIFIED": 6
+          },
+          "metrics": {
+            "input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "uncached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "reasoning_output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_prepare_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "selection_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "wall_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "model_calls": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "skills": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "agents": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "rules": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "errors": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "corrections": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "repeated_operations": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "ram_peak_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cpu_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "disk_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "review_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "full_total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        },
+        {
+          "group": "difficulty",
+          "key": "MEDIUM",
+          "baseline_arm": "A",
+          "arm": "C",
+          "available_pairs": 6,
+          "quality_eligible_pairs": 0,
+          "outcomes": {
+            "QUALITY_UNQUALIFIED": 6
+          },
+          "metrics": {
+            "input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "uncached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cached_input_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "reasoning_output_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_prepare_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "selection_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "wall_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "model_calls": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "skills": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "agents": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "rules": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "context_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "errors": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "corrections": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "repeated_operations": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "ram_peak_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "cpu_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "disk_bytes": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "review_ns": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            },
+            "full_total_tokens": {
+              "observed": 0,
+              "mean": null,
+              "median": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        },
+        {
+          "group": "difficulty",
+          "key": "MEDIUM",
+          "baseline_arm": "B",
+          "arm": "C",
+          "available_pairs": 6,
+          "quality_eligible_pairs": 0,
+          "outcomes": {
+            "QUALITY_UNQUALIFIED": 6
           },
           "metrics": {
             "input_tokens": {
@@ -4915,51 +9279,51 @@
       ],
       "observed_cost": {
         "input_tokens": {
-          "observed_attempts": 14,
-          "all_attempts": 14,
-          "observed_sum": 16433892,
-          "complete_sum": 16433892
+          "observed_attempts": 33,
+          "all_attempts": 33,
+          "observed_sum": 38426605,
+          "complete_sum": 38426605
         },
         "uncached_input_tokens": {
-          "observed_attempts": 14,
-          "all_attempts": 14,
-          "observed_sum": 872488,
-          "complete_sum": 872488
+          "observed_attempts": 33,
+          "all_attempts": 33,
+          "observed_sum": 1930749,
+          "complete_sum": 1930749
         },
         "cached_input_tokens": {
-          "observed_attempts": 14,
-          "all_attempts": 14,
-          "observed_sum": 15561404,
-          "complete_sum": 15561404
+          "observed_attempts": 33,
+          "all_attempts": 33,
+          "observed_sum": 36495856,
+          "complete_sum": 36495856
         },
         "output_tokens": {
-          "observed_attempts": 14,
-          "all_attempts": 14,
-          "observed_sum": 126962,
-          "complete_sum": 126962
+          "observed_attempts": 33,
+          "all_attempts": 33,
+          "observed_sum": 268259,
+          "complete_sum": 268259
         },
         "reasoning_output_tokens": {
-          "observed_attempts": 14,
-          "all_attempts": 14,
-          "observed_sum": 42185,
-          "complete_sum": 42185
+          "observed_attempts": 33,
+          "all_attempts": 33,
+          "observed_sum": 75718,
+          "complete_sum": 75718
         },
         "total_tokens": {
-          "observed_attempts": 14,
-          "all_attempts": 14,
-          "observed_sum": 16560854,
-          "complete_sum": 16560854
+          "observed_attempts": 33,
+          "all_attempts": 33,
+          "observed_sum": 38694864,
+          "complete_sum": 38694864
         },
         "full_total_tokens": {
           "observed_attempts": 0,
-          "all_attempts": 14,
+          "all_attempts": 33,
           "observed_sum": null,
           "complete_sum": null
         },
         "wall_ns": {
-          "observed_attempts": 12,
-          "all_attempts": 14,
-          "observed_sum": 2674956000000,
+          "observed_attempts": 31,
+          "all_attempts": 33,
+          "observed_sum": 6148656000000,
           "complete_sum": null
         }
       }
@@ -5287,105 +9651,170 @@
         "quality_complete": false,
         "quality_failure": false
       }
+    },
+    {
+      "attempt_id": "sol62-instructions-changed-during10B",
+      "task_id": "retry-fix",
+      "repeat": 1,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "purpose": "PREFLIGHT",
+      "status": "EXECUTED_UNMATCHED",
+      "metrics": {
+        "input_tokens": 1911637,
+        "uncached_input_tokens": 51522,
+        "cached_input_tokens": 1860115,
+        "output_tokens": 13960,
+        "reasoning_output_tokens": 5166,
+        "total_tokens": 1925597,
+        "context_prepare_ns": null,
+        "selection_ns": null,
+        "wall_ns": 327457000000,
+        "model_calls": null,
+        "skills": null,
+        "agents": null,
+        "rules": null,
+        "context_bytes": null,
+        "errors": null,
+        "corrections": null,
+        "repeated_operations": null,
+        "ram_peak_bytes": null,
+        "cpu_ns": null,
+        "disk_bytes": null,
+        "review_ns": null
+      },
+      "overheads_included": false,
+      "child_overlap": "UNKNOWN",
+      "evidence_pins": [
+        "9202e81bd000c9054fc484f01079b9cf8b762ee20cbc6e88b4407a076f4f8d4f",
+        "b3bf8afbaa86288624b77cef861e24c3952c04a756876cbc2516750c29783bc0"
+      ],
+      "difficulty": "UNKNOWN",
+      "environment": {
+        "settings_pin": null,
+        "task_pin": null,
+        "fixture_pin": null,
+        "common_instructions_pin": null,
+        "runtime_pin": null,
+        "client_build": null,
+        "cache_condition": null,
+        "settings_verified": null,
+        "initial_state_verified": null
+      },
+      "quality": {
+        "items_passed": null,
+        "items_total": null,
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": null,
+        "independent_review": null
+      },
+      "agent_usage": [],
+      "derived": {
+        "parent_reported_total_tokens": 1925597,
+        "full_total_tokens": null,
+        "quality_complete": false,
+        "quality_failure": false
+      }
     }
   ],
   "observed_attempt_cost": {
     "input_tokens": {
-      "observed_attempts": 14,
-      "all_attempts": 14,
-      "observed_sum": 16433892,
-      "complete_sum": 16433892
+      "observed_attempts": 33,
+      "all_attempts": 33,
+      "observed_sum": 38426605,
+      "complete_sum": 38426605
     },
     "uncached_input_tokens": {
-      "observed_attempts": 14,
-      "all_attempts": 14,
-      "observed_sum": 872488,
-      "complete_sum": 872488
+      "observed_attempts": 33,
+      "all_attempts": 33,
+      "observed_sum": 1930749,
+      "complete_sum": 1930749
     },
     "cached_input_tokens": {
-      "observed_attempts": 14,
-      "all_attempts": 14,
-      "observed_sum": 15561404,
-      "complete_sum": 15561404
+      "observed_attempts": 33,
+      "all_attempts": 33,
+      "observed_sum": 36495856,
+      "complete_sum": 36495856
     },
     "output_tokens": {
-      "observed_attempts": 14,
-      "all_attempts": 14,
-      "observed_sum": 126962,
-      "complete_sum": 126962
+      "observed_attempts": 33,
+      "all_attempts": 33,
+      "observed_sum": 268259,
+      "complete_sum": 268259
     },
     "reasoning_output_tokens": {
-      "observed_attempts": 14,
-      "all_attempts": 14,
-      "observed_sum": 42185,
-      "complete_sum": 42185
+      "observed_attempts": 33,
+      "all_attempts": 33,
+      "observed_sum": 75718,
+      "complete_sum": 75718
     },
     "total_tokens": {
-      "observed_attempts": 14,
-      "all_attempts": 14,
-      "observed_sum": 16560854,
-      "complete_sum": 16560854
+      "observed_attempts": 33,
+      "all_attempts": 33,
+      "observed_sum": 38694864,
+      "complete_sum": 38694864
     },
     "full_total_tokens": {
       "observed_attempts": 0,
-      "all_attempts": 14,
+      "all_attempts": 33,
       "observed_sum": null,
       "complete_sum": null
     },
     "wall_ns": {
-      "observed_attempts": 12,
-      "all_attempts": 14,
-      "observed_sum": 2674956000000,
+      "observed_attempts": 31,
+      "all_attempts": 33,
+      "observed_sum": 6148656000000,
       "complete_sum": null
     }
   },
   "unmatched_attempt_cost": {
     "input_tokens": {
-      "observed_attempts": 5,
-      "all_attempts": 5,
-      "observed_sum": 6390734,
-      "complete_sum": 6390734
+      "observed_attempts": 6,
+      "all_attempts": 6,
+      "observed_sum": 8302371,
+      "complete_sum": 8302371
     },
     "uncached_input_tokens": {
-      "observed_attempts": 5,
-      "all_attempts": 5,
-      "observed_sum": 338085,
-      "complete_sum": 338085
+      "observed_attempts": 6,
+      "all_attempts": 6,
+      "observed_sum": 389607,
+      "complete_sum": 389607
     },
     "cached_input_tokens": {
-      "observed_attempts": 5,
-      "all_attempts": 5,
-      "observed_sum": 6052649,
-      "complete_sum": 6052649
+      "observed_attempts": 6,
+      "all_attempts": 6,
+      "observed_sum": 7912764,
+      "complete_sum": 7912764
     },
     "output_tokens": {
-      "observed_attempts": 5,
-      "all_attempts": 5,
-      "observed_sum": 49480,
-      "complete_sum": 49480
+      "observed_attempts": 6,
+      "all_attempts": 6,
+      "observed_sum": 63440,
+      "complete_sum": 63440
     },
     "reasoning_output_tokens": {
-      "observed_attempts": 5,
-      "all_attempts": 5,
-      "observed_sum": 18254,
-      "complete_sum": 18254
+      "observed_attempts": 6,
+      "all_attempts": 6,
+      "observed_sum": 23420,
+      "complete_sum": 23420
     },
     "total_tokens": {
-      "observed_attempts": 5,
-      "all_attempts": 5,
-      "observed_sum": 6440214,
-      "complete_sum": 6440214
+      "observed_attempts": 6,
+      "all_attempts": 6,
+      "observed_sum": 8365811,
+      "complete_sum": 8365811
     },
     "full_total_tokens": {
       "observed_attempts": 0,
-      "all_attempts": 5,
+      "all_attempts": 6,
       "observed_sum": null,
       "complete_sum": null
     },
     "wall_ns": {
-      "observed_attempts": 3,
-      "all_attempts": 5,
-      "observed_sum": 785347000000,
+      "observed_attempts": 4,
+      "all_attempts": 6,
+      "observed_sum": 1112804000000,
       "complete_sum": null
     }
   },
