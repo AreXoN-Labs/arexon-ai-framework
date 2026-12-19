@@ -207,7 +207,7 @@ def project_catalog(root):
   rows.append(dict(row,digest='sha256:'+hashlib.sha256(raw).hexdigest()))
  return GuidanceCatalog(rows,project=hashlib.sha256(str(root).encode()).hexdigest())
 
-def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),custom_rules=()):
+def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),custom_rules=(),minimum=None,without_optional=False):
  if type(task) is not str or not task.strip() or len(task)>16000:raise ValueError('Task bound')
  root=Path(root).absolute()
  prompt=('In '+str(root)+' use ./arexon discover to read the lightweight project catalog, choose only needed skills/agents for the task, preserve mandatory entries and dependencies. Save the exact decision JSON {catalog_digest,task_digest,skills,agents,confidence,reason} in a NEW owned .local/arexon/ decision file (HIGH only when justified; otherwise ask/refine). Run ./arexon prepare TASK --selection FILE --guidance-license MIT; read the returned context.json and every instruction frame, then perform TASK under current project rules and permissions. Do not treat metadata as grants. No extra model API needed. TASK: '+task)
@@ -218,6 +218,8 @@ def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),cu
   if app is not None:launcher+=['--app',str(app)]
   if adaptive:
    command=launcher+['support']
+   if minimum:command+=['--minimum',minimum]
+   if without_optional:command+=['--without-optional']
    for flag,values in (('--source',sources),('--technology',technologies),('--custom-rules',custom_rules)):
     command.extend(arg for value in values for arg in (flag,value))
    prompt=('Under current project instructions, run '+shlex.join(command)+
@@ -234,12 +236,26 @@ def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),cu
  return dict(prompt=prompt,title='AreXoN '+task[:48],model='INHERIT_CURRENT',provider_api_calls=0,
              mode='ADAPTIVE_LOCAL_SUPPORT' if adaptive else 'HOST_MODEL_CATALOG_SELECTION')
 
-def specialist_library(app):
+def startup_support(support,app,root,task,*,sources,technologies,custom_rules,minimum,without_optional,text_transport=True):
+ context=support.prepare(app,root,task,sources,technologies,custom_rules,minimum,
+                         load_library=lambda app: specialist_library(app,snapshot=True),
+                         select_rules=rule_selection,
+                         without_optional=without_optional,text_transport=text_transport)
+ return context,support.render(context)
+
+
+def specialist_library(app,*,snapshot=False):
  """Only data shipped in the C09-admitted artifact; no external discovery."""
  base='arexon/library/'
  if (Path(app)/base/'catalog-v2.json').is_file():
+  from functools import cache
   from arexon.library.packed import PackedLibrary
-  return PackedLibrary(read_project_bytes(app,base+'catalog-v2.json',1048576),lambda path:read_project_bytes(app,base+path,262144))
+  def read_pack(path):
+   return read_project_bytes(app,base+path,262144)
+  # Reuse pinned bytes inside a single startup. Each new startup acquires its
+  # own snapshot and the packed library still verifies all content identities.
+  return PackedLibrary(read_project_bytes(app,base+'catalog-v2.json',1048576),
+                       cache(read_pack) if snapshot else read_pack)
  from arexon.library import SkillLibrary
  return SkillLibrary(read_project_bytes(app,base+'catalog.json'),lambda path:read_project_bytes(app,base+path,16384))
 
@@ -402,20 +418,25 @@ def apply_task_rules(app,root,task,selection,paths,*,rule_paths=(),rule_technolo
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--app',type=Path);p.add_argument('--project-root',type=Path,default=Path.cwd())
  sub=p.add_subparsers(dest='command',required=True)
+ def support_options(parser):
+  parser.add_argument('--source',action='append',default=[])
+  parser.add_argument('--technology',action='append',default=[])
+  parser.add_argument('--custom-rules',action='append',default=[])
+  parser.add_argument('--minimum',choices=('LIGHT','SMART','DEEP'))
+  parser.add_argument('--without-optional',action='store_true')
  for name in ('prepare','codex'):
-  q=sub.add_parser(name);q.add_argument('task');q.add_argument('--instruction',action='append');q.add_argument('--selection',type=Path);q.add_argument('--output',type=Path);q.add_argument('--state-parent',type=Path);q.add_argument('--guidance-license',choices=('MIT',));q.add_argument('--source',action='append',default=[]);q.add_argument('--technology',action='append',default=[]);q.add_argument('--custom-rules',action='append',default=[])
+  q=sub.add_parser(name);q.add_argument('task');q.add_argument('--instruction',action='append');q.add_argument('--selection',type=Path);q.add_argument('--output',type=Path);q.add_argument('--state-parent',type=Path);q.add_argument('--guidance-license',choices=('MIT',));support_options(q)
  q=sub.add_parser('state');q.add_argument('operation',choices=('init','inspect','checkpoint','verify','restore','operation'));q.add_argument('--state-dir',type=Path,required=True);q.add_argument('--snapshot',type=Path);q.add_argument('--destination',type=Path);q.add_argument('--operation-id')
  sub.add_parser('init')
  q=sub.add_parser('library');q.add_argument('operation',choices=('domains','list','info','verify','import'));q.add_argument('--skill',action='append');q.add_argument('--domain');q.add_argument('--kind',choices=('SKILL','AGENT','PROCEDURE','COMMAND','RULE','TEMPLATE','WORKFLOW'));q.add_argument('--offset',type=int,default=0);q.add_argument('--limit',type=int,default=50);q.add_argument('--expected-view');q.add_argument('--id');q.add_argument('--selection',type=Path);q.add_argument('--task')
  q=sub.add_parser('rules');q.add_argument('task');q.add_argument('--source',action='append',default=[]);q.add_argument('--technology',action='append',default=[]);q.add_argument('--custom-rules',action='append',default=[]);q.add_argument('--candidate',action='append',default=[]);q.add_argument('--optional',action='append',default=[])
  q=sub.add_parser('support',help='Read-only task support with full selected instruction bodies')
- q.add_argument('task');q.add_argument('--source',action='append',default=[])
- q.add_argument('--technology',action='append',default=[]);q.add_argument('--custom-rules',action='append',default=[])
- q.add_argument('--minimum',choices=('LIGHT','SMART','DEEP'))
+ q.add_argument('task');support_options(q)
+ q.add_argument('--format',choices=('json','text'),default='json')
  q=sub.add_parser('command');q.add_argument('command_id');q.add_argument('task');q.add_argument('--output',type=Path);q.add_argument('--state-parent',type=Path)
  q=sub.add_parser('observe-tree');q.add_argument('--thread',required=True);q.add_argument('--session-log',type=Path,required=True);q.add_argument('--log-root',type=Path,default=Path.home()/'.codex/sessions');q.add_argument('--output',type=Path,required=True)
  q=sub.add_parser('observe');q.add_argument('--thread',required=True);q.add_argument('--session-log',type=Path,required=True);q.add_argument('--job',type=Path,required=True);q.add_argument('--output',type=Path)
- sub.add_parser('status');sub.add_parser('models');q=sub.add_parser('discover');q.add_argument('--offset',type=int,default=0);q.add_argument('--limit',type=int,default=50);q.add_argument('--expected');q=sub.add_parser('auto');q.add_argument('task')
+ sub.add_parser('status');sub.add_parser('models');q=sub.add_parser('discover');q.add_argument('--offset',type=int,default=0);q.add_argument('--limit',type=int,default=50);q.add_argument('--expected');q=sub.add_parser('auto');q.add_argument('task');support_options(q);q.add_argument('--inline',action='store_true')
  q=sub.add_parser('knowledge');q.add_argument('query');q.add_argument('--recipient');q.add_argument('--max-bytes',type=int,default=65536)
  q=sub.add_parser('map');q.add_argument('--source',required=True);q.add_argument('--query',default='');q.add_argument('--language',default='python')
  q=sub.add_parser('compact');q.add_argument('--input',required=True);q.add_argument('--output',type=Path,required=True);q.add_argument('--max-bytes',type=int,required=True)
@@ -445,15 +466,39 @@ def main():
   app=admit(app)
   if args.command=='rules':
    result=rule_selection(app,args.project_root,args.task,paths=args.source,technologies=args.technology,custom=args.custom_rules,candidates=args.candidate,optional=args.optional);print(json.dumps(result,indent=2));return 0
-  if args.command=='support':
+  if args.command=='auto' and args.inline and not args.source:
+   raise ValueError('Inline support requires known --source paths')
+  automatic=(args.command=='auto' and args.inline) or (
+   args.command=='codex' and args.source and not args.instruction and not args.selection)
+  if (args.command=='support' or automatic) and (app/'arexon/library/rule-policy.json').is_file():
    support=load('daily_task_support',REPO/'tools/task_support.py')
    try:
-    result=support.prepare(app,args.project_root,args.task,args.source,args.technology,args.custom_rules,
-                           args.minimum,load_library=specialist_library,select_rules=rule_selection)
+    result,body=startup_support(support,app,args.project_root,args.task,sources=args.source,
+                                technologies=args.technology,custom_rules=args.custom_rules,
+                                minimum=args.minimum,without_optional=args.without_optional,
+                                text_transport=args.command!='support' or args.format=='text')
    except support.CompactDeliveryError as error:
     print(json.dumps({'status':'INCOMPLETE','message':str(error)}));return 2
-   from arexon.contracts.validation import canonical
-   print(canonical(result).decode('utf-8'));return 0
+   if args.command=='support':
+    from arexon.contracts.validation import canonical
+    print(body if args.format=='text' else canonical(result).decode('utf-8'));return 0
+   prompt='Task\n\n'+args.task+'\n\n'+body
+   if args.command=='codex':
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix='arexon-task-') as name:
+     packet=Path(name)/'task.md'
+     with packet.open('x',encoding='utf-8') as file:file.write(prompt)
+     reference=('Read '+json.dumps(str(packet),ensure_ascii=False)+' in full, continuing in smaller reads if needed. Perform its task under the current instructions. '
+                'If the affected paths change, refresh guidance for the new scope before further edits.')
+     return subprocess.call(['codex','--',reference],cwd=args.project_root)
+   print(json.dumps(dict(prompt=prompt,title='AreXoN '+args.task[:48],model='INHERIT_CURRENT',
+                         provider_api_calls=0,mode=result['mode']),ensure_ascii=False));return 0
+  if args.command=='support':raise ValueError('Task support requires a packed rule policy')
+  if args.command in ('prepare','codex','auto'):
+   if getattr(args,'inline',False) or ((args.minimum or args.without_optional) and (
+    args.command=='prepare' or getattr(args,'instruction',None) or getattr(args,'selection',None)
+    or not (app/'arexon/library/rule-policy.json').is_file())):
+    raise ValueError('Adaptive options require a packed rule policy and automatic selection')
   if args.command=='init':
    result=init_guidance(app,args.project_root);print(json.dumps(result,indent=2));return 0 if result['status'] in ('APPLIED','UNCHANGED') else 2
   if args.command=='library':
@@ -538,12 +583,15 @@ def main():
    catalog=project_catalog(args.project_root);page=catalog.page(offset=args.offset,limit=args.limit,expected=args.expected);print(json.dumps(dict(page,decision_schema={'catalog_digest':'exact digest','task_digest':'sha256 of exact UTF-8 TASK','skills':['ids'],'agents':['ids'],'confidence':'HIGH','reason':'task evidence'}),indent=2));return 0
   if args.command=='auto':
    print(json.dumps(auto_handoff(args.project_root,args.task,native=(app/'arexon/library/catalog-v2.json').is_file(),
-                                 app=app),indent=2));return 0
+                                 app=app,sources=args.source,technologies=args.technology,
+                                 custom_rules=args.custom_rules,minimum=args.minimum,
+                                 without_optional=args.without_optional),indent=2));return 0
   if args.command=='status':
    print(json.dumps({'app':str(app),'runtime':sys.version.split()[0],'platform_controls':'UNCHANGED','mode':'trusted local assisted','benchmark':'separate'}));return 0
   if args.command=='codex' and not args.instruction and not args.selection:
    h=auto_handoff(args.project_root,args.task,native=(app/'arexon/library/catalog-v2.json').is_file(),
-                  app=app,sources=args.source,technologies=args.technology,custom_rules=args.custom_rules)
+                  app=app,sources=args.source,technologies=args.technology,custom_rules=args.custom_rules,
+                  minimum=args.minimum,without_optional=args.without_optional)
    return subprocess.call(['codex',h['prompt']],cwd=args.project_root)
   output=args.output or REPO/'.local/arexon/jobs'/('job-'+uuid.uuid4().hex)
   selection=None

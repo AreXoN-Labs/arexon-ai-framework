@@ -8,6 +8,9 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Changed
 
+- Prepare known-scope guidance before a native Codex session and provide one
+  private task packet. Unknown scopes retain deferred discovery. A required-only
+  option and a per-startup bounded library snapshot are available.
 - The macOS daily launcher requests one read-only, task-scoped LIGHT, SMART or
   DEEP support packet. Required rule bodies and explicit preparation remain
   available. The [efficiency repair](docs/reports/execution-efficiency.md)

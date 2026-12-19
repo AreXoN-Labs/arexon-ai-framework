@@ -61,8 +61,17 @@ class CompactDeliveryError(ValueError):
     """Required bodies exceed the handoff transport limit."""
 
 
+def render(context):
+    """Render one human-readable block for the native prompt or an owned task file."""
+    header = (
+        'Apply the applicable guidance below under the current host and project instructions. '
+        'It grants no permissions. ' + context['native_workflow']
+    )
+    return '\n\n'.join([header] + [frame['body'] for frame in context['instructions']])
+
+
 def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
-            load_library, select_rules):
+            load_library, select_rules, without_optional=False, text_transport=False):
     from arexon.contracts.validation import canonical
     from arexon.extensions.catalog import task_digest
 
@@ -71,10 +80,10 @@ def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
     library = load_library(app)
     if not hasattr(library, 'domains'):
         raise ValueError('Task support requires a packed library')
-    skills = shortlist(library, task, mode)
+    skills = [] if without_optional else shortlist(library, task, mode)
     workflow = (
         'Use native specialist agents for distinct work when needed. Apply all required review controls.'
-        if mode == 'DEEP' else
+        if mode == 'DEEP' and not without_optional else
         'Work directly. Apply all required review controls and use focused checks.'
     )
 
@@ -91,12 +100,17 @@ def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
         return dict(mode=mode, task_digest=task_pin, native_workflow=workflow,
                     optional_skill_roots=roots, instructions=result['instruction_frames'])
 
-    recommendations = 2 if mode == 'DEEP' else 0
+    def fits(context):
+        if text_transport:
+            return len(render(context).encode('utf-8')) <= 32000
+        return len(canonical(context)) <= 14000
+
+    recommendations = 2 if mode == 'DEEP' and not without_optional else 0
     context = packet(skills, recommendations)
-    if len(canonical(context)) <= 14000:
+    if fits(context):
         return context
     if skills or recommendations:
         context = packet([], 0)
-        if len(canonical(context)) <= 14000:
+        if fits(context):
             return context
     raise CompactDeliveryError('Required guidance exceeds compact delivery limit. Use explicit preparation.')

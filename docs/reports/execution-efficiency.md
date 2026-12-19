@@ -144,3 +144,55 @@ controls intact. Treat gains from three small tasks as preliminary.
 | retry_delays | 3 | A | 13 | 0 | 0 | 60,852 |
 | retry_delays | 3 | B | 19 | 2 | 1 | 85,361 |
 | retry_delays | 3 | C | 28 | 16 | 0 | 219,297 |
+
+## Pre-session revision
+
+The previous compact candidate still asked the model to run a selection command
+and consume JSON after the turn began. In the archived closure pilot, it remained
+more costly than ECC on the two comparable branches. CSV used 125.72% more
+parent tokens and 68.89% more time at equal quality. For retry delays the figures
+were 72.23% and 79.75%, with a result of 7/7 versus 6/7 after extended probes.
+The parse-flag branch lacked a complete comparable trio. Those observations
+stay separate from the new comparison.
+
+The new revision prepares a known scope outside the model session, passes a
+private task file to the native client, and includes each selected original
+body once. The normal short bootstrap for unknown scope discovers paths before
+selection. A change of scope calls for a fresh selection. The required-only
+option skips optional search and recommendations. The packed reader reuses an
+asset once per startup and the cache expires with that preparation. No tool
+observer, additional service or passive-monitor polling is installed. Existing
+native session evidence is read after the turn completed.
+
+The frozen catalog contains 360 skills, 150 rules, 120 commands, 90 agent
+definitions and 40 each of procedures, templates and workflows. All 840 entries
+and their bodies are retained. The immutable catalog has no exact duplicate
+stored body digests. Similar-purpose entries remain independently available
+for explicit use. The operational change consolidates catalog search, task
+selection, verified retrieval and exact-identity delivery in the startup path.
+No workflow or procedure is automatically executed by this path. Explicit
+verification and specialist roles remain subject to current project rules.
+
+| External reference | Decision for the existing library |
+| --- | --- |
+| [Ponytail](https://github.com/DietrichGebert/ponytail) | **IMPROVE** the existing dispatch. Match scope, reuse native behavior and keep required checks. **ADD** the pre-session handoff and required-only option at the interface level. **SKIP** extra orchestration. |
+| [Matt Pocock Skills](https://github.com/mattpocock/skills) | **KEEP** scoped debugging, domain modeling and targeted tests. **MERGE** repeated launch-time selection and verification instructions through one delivery path. |
+| [Hallmark](https://github.com/nutlope/hallmark) | **KEEP** specialist visual accessibility and hierarchy on demand. **SKIP** a general UI review requirement. |
+| [Anatomy Agent Skill](https://github.com/Anatomy-Skill/Anatomy-Agent-Skill) | **KEEP** the existing diagram and export procedures. **SKIP** a new drawing kit for this workload. |
+| [Everything Skills](https://github.com/findscripter/everything-skills) | **IMPROVE** progressive disclosure using the existing packed catalog. **SKIP** bulk intake and copying per-source licensed bodies. |
+| [Impeccable](https://github.com/pbakaus/impeccable) | **KEEP** deterministic verification as a pattern and existing domain-specific checks. **SKIP** an additional UI dependency. |
+| [Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill) | **KEEP** evidence-linked independent defensive verification where required. **SKIP** the full audit pipeline as a default task step. |
+
+All implementation is original and imports no source assets. The preceding
+license review remains applicable. Recorded root invocations and serialized
+output volumes can support statements about work performed. API accounting
+does not identify the token share of an individual operation, and child overlap
+and provider cache effects remain unresolved.
+
+The controlled run uses the production renderer on identical fixtures before
+the client is launched. The Codex App receives a task file containing the
+rendered guidance in the optimized arm. Local preparation is separately timed
+and is added to that arm's session duration in the comparison. The normal CLI
+launcher is checked with a subprocess stand-in. This run measures the rendering
+and task-file strategy on the actual native client, with no claim of separate
+qualification for every invocation surface or all 840 resources.

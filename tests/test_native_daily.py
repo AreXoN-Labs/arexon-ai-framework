@@ -124,4 +124,75 @@ class NativeSourceHelpers(unittest.TestCase):
                             load_library=daily.specialist_library, select_rules=too_large)
 
 
+    def test_native_launch_receives_task_and_required_bodies_once(self):
+        from unittest.mock import patch
+
+        task = 'Fix the SQLite WAL contention during writes.'
+        required = daily.rule_selection(self.app, self.root, task, paths=['app.py'], recommendations=0,
+                                        include_bodies=True)['instruction_frames']
+        args = ['arexon', '--app', str(self.app), '--project-root', str(self.root),
+                'codex', '--source', 'app.py', '--without-optional', '--', task]
+        def inspect_launch(argv, *, cwd):
+            self.assertEqual(argv[:2], ['codex', '--'])
+            self.assertEqual(cwd, self.root)
+            self.assertNotIn(task, argv[2])
+            filename, _ = json.JSONDecoder().raw_decode(argv[2].removeprefix('Read '))
+            packet = Path(filename)
+            self.assertEqual(packet.parent.stat().st_mode & 0o777, 0o700)
+            body = packet.read_text()
+            self.assertEqual(body.count(task), 1)
+            for frame in required:
+                self.assertEqual(body.count(frame['body']), 1)
+            self.assertNotIn('SQLite WAL contention troubleshooting', body)
+            return 0
+
+        with patch.object(daily.sys, 'argv', args), patch.object(daily, 'admit', return_value=self.app):
+            with patch.object(daily.subprocess, 'call', side_effect=inspect_launch) as launch:
+                self.assertEqual(daily.main(), 0)
+        launch.assert_called_once()
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_unspecified_paths_defer_and_short_auto_keeps_its_contract(self):
+        import contextlib
+        import io
+        from unittest.mock import patch
+
+        task = 'Fix the query.'
+        args = ['arexon', '--app', str(self.app), '--project-root', str(self.root)]
+        options = ['--minimum', 'SMART', '--without-optional', '--', task]
+        with patch.object(daily, 'admit', return_value=self.app):
+            with patch.object(daily.sys, 'argv', args + ['codex'] + options):
+                with patch.object(daily.subprocess, 'call', return_value=0) as launch:
+                    self.assertEqual(daily.main(), 0)
+                    native_prompt = launch.call_args.args[0][1]
+            with patch.object(daily.sys, 'argv', args + ['auto'] + options):
+                with contextlib.redirect_stdout(io.StringIO()) as capture:
+                    self.assertEqual(daily.main(), 0)
+        exported = json.loads(capture.getvalue())['prompt']
+        self.assertEqual(exported, native_prompt)
+        self.assertLessEqual(len(exported.encode()), 1000)
+        self.assertIn('support --minimum SMART --without-optional', exported)
+        self.assertIn('Add any known --source paths', exported)
+
+    def test_startup_snapshot_rereads_packs_only_for_new_requests(self):
+        from collections import Counter
+        from unittest.mock import patch
+
+        support = daily.load('test_startup_snapshot', ROOT/'tools/task_support.py')
+        with patch.object(daily, 'read_project_bytes', wraps=daily.read_project_bytes) as read:
+            def startup():
+                return daily.startup_support(support, self.app, self.root,
+                    'Write a small Python function.', sources=['app.py'],
+                    technologies=[], custom_rules=[], minimum=None, without_optional=False)
+
+            first = startup()
+            reads = Counter(call.args[1] for call in read.call_args_list if '/bundles/' in call.args[1])
+            self.assertTrue(reads)
+            self.assertEqual(set(reads.values()), {1})
+            second = startup()
+            twice = Counter(call.args[1] for call in read.call_args_list if '/bundles/' in call.args[1])
+            self.assertEqual(twice, reads + reads)
+        self.assertEqual(first, second)
+
+
 if __name__=='__main__':unittest.main()

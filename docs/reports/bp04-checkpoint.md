@@ -1,7 +1,8 @@
 # BP04 continuity checkpoint
 
 The owner accepted the 27-trial performance baseline and paused BP06–BP08
-expansion and library growth. See the [efficiency repair](execution-efficiency.md)
+expansion and library growth. The repair now tests pre-session preparation, the
+required-only option and the native task-file handoff. See the [efficiency repair](execution-efficiency.md)
 for the current work, measured scope and remaining checks.
 
 ## Current — independent BP05 implementation resumed

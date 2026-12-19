@@ -9,29 +9,39 @@ platform permissions, mandatory project instructions and SM-01 remain effective.
 ./arexon codex "Implement the current project task"
 ```
 
-The last command starts the installed Codex CLI. With a packed library and rule
-policy, the bootstrap asks for a single local support packet and leaves task
-execution to native Codex. The same packet is available directly.
+With a packed rule policy and explicit source paths, the launcher prepares
+the task locally before starting the ordinary Codex client.
 
 ```sh
-./arexon support --source src/package/parser.py -- "Fix parsing of an empty field"
+./arexon codex --source src/package/parser.py -- "Fix parsing of an empty field"
+./arexon codex --source src/package/parser.py --without-optional -- "Correct a typo"
+./arexon support --source src/package/parser.py --format text -- "Fix parsing of an empty field"
 ```
 
-LIGHT includes applicable mandatory guidance. SMART looks for one specific
-existing skill. DEEP permits up to three skill roots, selective recommendations
-and native specialists as needed. The routing heuristic uses the task and
-supplied paths. `--minimum DEEP` raises the level for an unusual task.
-The JSON contains the selected original bodies with their identities. The
-command does not write project files or launch a model. Codex still applies
-all project instructions, review requirements and host permissions.
+The client gets one path and reads the task and selected original bodies from
+a private temporary directory. If its tool truncates the file, read through
+the end in smaller parts before working. The launcher owns the file until the
+client returns. Without established paths the deferred handoff lets Codex
+identify them before selection. Refresh guidance when the task or affected
+paths change. The supported options retain all applicable mandatory rules and
+their dependencies.
 
-The compact packet drops optional guidance first when it exceeds its byte
-limit. An `INCOMPLETE` response means mandatory bodies need the explicit
-preparation flow below. Read that output in full before working. Older retained
-applications continue to use their existing catalog handoff.
+LIGHT includes mandatory guidance. SMART considers one specific existing skill.
+DEEP allows up to three skill roots, selective recommendations and native
+specialists as needed. The heuristic uses the task and supplied paths.
+`--minimum DEEP` raises the level. `--without-optional` suppresses optional
+additions. It preserves applicable required controls. An exact identity gets
+one delivery. Within a startup, the immutable library reader reuses verified
+asset bytes. Each new preparation revalidates the inputs it needs.
 
-For the current client task, `./arexon auto "TASK"` emits the same bootstrap
-without launching a process. `./arexon discover` exposes descriptors, not bodies.
+If optional guidance exceeds the transport budget, compact delivery tries
+required guidance alone. An `INCOMPLETE` outcome directs the user to explicit
+preparation below. Previous retained applications keep their compatible
+handoff. There are no additional providers, services or monitoring hooks.
+
+For the current client task, `./arexon auto "TASK"` emits the bounded deferred
+bootstrap without launching a process. Trusted transports that support the full
+payload can request `auto --inline --source PATH -- "TASK"` explicitly. `./arexon discover` exposes descriptors, not bodies.
 The host reads only original MIT project guidance declared in
 `guidance/catalog.json`, within the fixed `guidance/` root. This is a small project
 catalog, not automatic support for arbitrary external skill libraries.
