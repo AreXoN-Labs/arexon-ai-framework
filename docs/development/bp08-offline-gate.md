@@ -42,6 +42,10 @@ verification CLI, public distribution, and other platform cells still require
 their own evidence.
 
 The subsequent trusted `verify evaluate` adapter passed the expanded
-19-scenario source suite in normal and optimized modes. The installed
-measurement above predates that adapter. Its exact wheel integration remains
-unmeasured.
+19-scenario source suite in normal and optimized modes. At `89a79605` the
+exact proposed sources also built and installed the 776,573-byte wheel
+SHA-256 `60bb10e6305fbff8619728ad9c2d82c06c23ee2d65a1339ee279937f7ccd4121`.
+All 19 installed scenarios passed. The runner measured 1.108 seconds elapsed,
+0.669 seconds user CPU, 0.433 seconds system CPU and 37,699,584 bytes
+peak RSS. The new installation was retained. Owned-file removal was verified
+with the earlier artifact recorded above.
