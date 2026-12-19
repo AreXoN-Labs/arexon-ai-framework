@@ -222,10 +222,11 @@ def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),cu
    if without_optional:command+=['--without-optional']
    for flag,values in (('--source',sources),('--technology',technologies),('--custom-rules',custom_rules)):
     command.extend(arg for value in values for arg in (flag,value))
+   command+=['--format','text']
    prompt=('Under current project instructions, run '+shlex.join(command)+
            ' once. Add any known --source paths, then -- and the exact task as one argument. '
-           'Allow 6000 output tokens and read the complete JSON and every body before working. '
-           'If support cannot deliver the required context, use explicit preparation before proceeding.\n\n'+task)
+           'Allow 6000 output tokens and read every full original body. '
+           'If any required body is missing or truncated, use explicit preparation before work.\n\n'+task)
   else:
    prompt=('Use '+shlex.join(launcher)+' for each AreXoN operation. Run init, then inspect library domains and '
            'relevant library list results. Save {catalog_digest,task_digest,skills,agents,confidence,reason}, '

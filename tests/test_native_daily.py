@@ -48,7 +48,7 @@ class NativeSourceHelpers(unittest.TestCase):
         self.assertEqual(result['provider_api_calls'],0)
         self.assertEqual(result['model'],'INHERIT_CURRENT')
         self.assertEqual(result['mode'],'ADAPTIVE_LOCAL_SUPPORT')
-        self.assertIn(' support once',result['prompt'])
+        self.assertIn(' support --format text once',result['prompt'])
         self.assertNotIn('library import',result['prompt'])
         self.assertLessEqual(len(result['prompt'].encode()),1000)
 
@@ -171,7 +171,9 @@ class NativeSourceHelpers(unittest.TestCase):
         exported = json.loads(capture.getvalue())['prompt']
         self.assertEqual(exported, native_prompt)
         self.assertLessEqual(len(exported.encode()), 1000)
-        self.assertIn('support --minimum SMART --without-optional', exported)
+        self.assertIn('support --minimum SMART --without-optional --format text', exported)
+        self.assertIn('read every full original body', exported)
+        self.assertIn('missing or truncated, use explicit preparation', exported)
         self.assertIn('Add any known --source paths', exported)
 
     def test_startup_snapshot_rereads_packs_only_for_new_requests(self):

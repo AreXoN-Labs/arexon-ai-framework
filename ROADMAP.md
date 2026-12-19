@@ -2,8 +2,9 @@
 
 Execution efficiency is the current Stage 06 priority. The owner accepted
 the 27 observations as the comparison baseline and paused further BP06–BP08
-functionality and library growth. The next comparison measures pre-session selection
-with one task packet. See the [repair and benchmark evidence](docs/reports/execution-efficiency.md).
+functionality and library growth. The first efficiency repair and follow-up
+measurements are complete. Keep simplifying native-first execution. Token parity
+with ECC remains unverified. See the [repair and benchmark evidence](docs/reports/execution-efficiency.md).
 
 Current [DAILY-01](docs/reports/daily-01.md): accepted SM-01 reference preserved;
 repository daily launcher and actual existing-client handoff work, with two real

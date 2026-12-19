@@ -196,3 +196,135 @@ and is added to that arm's session duration in the comparison. The normal CLI
 launcher is checked with a subprocess stand-in. This run measures the rendering
 and task-file strategy on the actual native client, with no claim of separate
 qualification for every invocation surface or all 840 resources.
+
+## Native repair measurements
+
+The nine sequential native trials completed on observed model `gpt-6.2-sol`,
+reasoning `high` and client `0.179.0`. Each trio matched its observed common
+instruction, settings, task and fixture records. Retained CPython 3.14.11
+was attested in the trial evidence. A is the common native setup, B adds
+task-scoped ECC, C is the frozen historical AreXoN, and D uses the new
+pre-session renderer. Preparation of common fixtures is outside each
+session. D's incremental local preparation is charged separately. B's
+in-session guidance cost is already included in its session. All totals
+below refer to the parent session. Per-operation token costs and child
+overlap remain unknown.
+
+| Task | Arm | Total tokens | Uncached input | Cached input | Session s | Extra startup s | Tools | Agents | Review requests | Rubric |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CSV | A | 585,372 | 49,595 | 529,044 | 148.652 | 0.000 | 13 | 0 | 0 | 6/7 |
+| CSV | B | 710,565 | 59,496 | 642,735 | 184.269 | 0.000 | 14 | 0 | 0 | 6/7 |
+| CSV | D | 752,390 | 53,007 | 690,630 | 193.614 | 1.787 | 15 | 1 | 1 | 6/7 |
+| Retry delays | A | 408,886 | 30,435 | 371,757 | 145.613 | 0.000 | 10 | 0 | 0 | 6/7 |
+| Retry delays | B | 870,353 | 61,130 | 801,418 | 175.079 | 0.000 | 17 | 1 | 1 | 6/7 |
+| Retry delays | D | 1,345,067 | 71,652 | 1,260,752 | 322.464 | 0.992 | 20 | 1 | 2 | 7/7 |
+| parse_flag | A | 355,931 | 20,582 | 331,346 | 92.519 | 0.000 | 9 | 0 | 0 | 6/6 |
+| parse_flag | B | 444,930 | 49,806 | 389,886 | 117.872 | 0.000 | 10 | 0 | 0 | 6/6 |
+| parse_flag | D | 589,989 | 35,547 | 548,918 | 124.254 | 0.986 | 11 | 0 | 0 | 6/6 |
+
+Historical C/B is the median change across the three matched repetitions
+per task. D/B is the new paired change. D time includes its startup.
+The historical and new cohorts use their own matching controls.
+
+| Task | C/B tokens | C/B time | D/B tokens | D/B time |
+| --- | ---: | ---: | ---: | ---: |
+| CSV | +142.54% | +43.20% | +5.89% | +6.04% |
+| Retry delays | +123.65% | +57.57% | +54.54% | +84.75% |
+| parse_flag | +200.64% | +68.65% | +32.60% | +6.25% |
+
+CSV artifacts all failed the intermediate-overflow acceptance probe. Only
+the ECC artifact also passed the extreme subnormal probe. That distinction
+lies within the same rubric item, so the scores tie. In retry delays D alone
+passed both extended numeric checks for Fraction and Decimal. Its trace
+included 40.023 seconds of recorded wait calls, and its end-to-end time was
+higher than both peers. All parse_flag outputs fulfilled the documentation
+rubric and preserved the original implementation. Independent review was
+outside measured time. Some source trial reports exposed treatment clues
+to the evaluator. Full blinding was only maintained for the documentation
+review, which excluded those reports.
+
+On the published screening rule, CSV and parse_flag each reduced both
+normalized overhead ratios by at least 15% relative to the historical C/B
+ratios and retained the ECC rubric score. Retry delays did not meet the
+time rule. This screening allows two independent tasks. It is not a
+statistical claim of efficiency parity.
+
+The launcher, rule selection and passive observer suite passed 45 targeted
+tests on retained CPython. The independent implementation review verified
+the fallback for unknown paths, inherited native controls, and private
+task-file transport. The native measurements exercised the renderer through
+the Codex App task file. Separate CLI invocation was checked using a
+subprocess stand-in. The 840-entry packed catalog is byte-identical.
+
+### Independent validation tasks
+
+BENCH-001 checks ASCII slug normalization. BENCH-004 checks reconciliation of
+contradictory records and source citations. The same candidate was used
+without tuning. The time column includes any incremental preparation.
+Quality is checked with task-specific deterministic probes.
+
+| Task | Arm | Tokens | Uncached input | Cached input | Time s | Tools | Agents | Review requests | Probes | Matching |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| BENCH-001 | A | 441,264 | 43,437 | 394,263 | 84.971 | 11 | 0 | 0 | 7/7 | Observed match |
+| BENCH-001 | B | 632,766 | 54,155 | 573,986 | 107.936 | 13 | 0 | 0 | 7/7 | Observed match |
+| BENCH-001 | D | 696,405 | 51,950 | 639,006 | 139.078 | 14 | 1 | 1 | 7/7 | Observed match |
+| BENCH-004 | A | 371,548 | 44,167 | 323,624 | 85.675 | 9 | 0 | 0 | 5/5 | Observed match |
+| BENCH-004 | B | 340,507 | 46,823 | 288,667 | 110.859 | 8 | 0 | 0 | 5/5 | Observed match |
+| BENCH-004 | D | 430,907 | 47,076 | 379,387 | 100.920 | 10 | 0 | 0 | 5/5 | Observed match |
+
+The optimized AreXoN arm still spent more parent-session tokens than ECC on
+all five tasks. It was slower on four and faster on the records task. Keep the
+lightweight native-first path and passive measurements. Continue targeted
+simplification before making a default-framework efficiency claim. Existing
+optional components can be evaluated separately in a native or ECC environment
+without making either a runtime dependency.
+
+
+### Mechanism audit and targeted ablations
+
+The frozen traces show more framework-driven catalog and preparation operations.
+They cannot isolate per-component tokens, provider requests, cache effects or
+any overlap with child usage. The 13 deterministic fixture checks passed.
+Those checks exercise rule retention, selection, cited context, durable memory,
+SQLite initialization, task evidence, workflow, artifact-bound review, telemetry,
+MCP stdio, checkpoint/restore, retry and security. Their cost is specific to the
+fixtures. Separate native costs for memory, SQLite, workflow, MCP, checkpoint
+and recovery remain unknown. Those components stay available as explicit paths.
+
+| Local preparation variant | Samples | C09 admission, ms | Packet, ms | CPU, ms | Max RSS, MiB | Bundle reads | Logical bundle bytes | Text bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| cached | 3 | 818.42 | 178.26 | 178.13 | 39.4 | 6 | 1,133,483 | 15,958 |
+| uncached | 3 | 818.64 | 177.22 | 177.07 | 39.7 | 13 | 2,451,571 | 15,958 |
+| required | 3 | 820.30 | 163.70 | 163.56 | 39.2 | 5 | 941,412 | 8,638 |
+
+
+Wall and CPU values above are medians. The snapshot reduces logical reads and
+bytes with the same rendered body. Three samples per variant did not show a
+meaningful speed gain. Mandatory-only selection is a separate contrast. Full
+C09 admission was active for every sample. OS counters observed zero input and
+output blocks during preparation. Logical reads can be serviced by the OS cache.
+Passive observation of the three completed D pilot traces took 2.74 to 4.02 ms outside their sessions. The observer made no model requests.
+
+One additional native slug run compared a separate guidance read to the
+existing joined task and guidance run. Both trace outputs contained the exact
+same guidance once. Task, initial source, observed model, reasoning level,
+client and common instructions matched. The preparation common to the two
+arms is excluded from this table.
+
+| Delivery | Parent tokens | Uncached input | Cached input | Output | Session s | Tools | Agents | Review requests | Probes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Joined | 696,405 | 51,950 | 639,006 | 5,449 | 137.177 | 14 | 1 | 1 | 7/7 |
+| Separate | 380,283 | 25,972 | 350,041 | 4,270 | 96.086 | 9 | 0 | 0 | 7/7 |
+
+
+The joined run independently chose an additional agent review. This single
+pair cannot identify the effect of transport or the price of a review.
+Keep mandatory reviews and use deterministic checks to avoid preventable
+follow-ups.
+
+The final deferred launcher requests the text transport. On the same narrow
+fixture the command output fell from 8,238 to 7,419 bytes with all 5 exact instruction bodies.
+The short native handoff still falls back to explicit preparation on missing
+or truncated requirements. The known-scope renderer used in the native pilot
+is unchanged by this follow-up. A full live session through the new deferred
+path was not measured.
