@@ -8,6 +8,9 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- Local BP06 evidence verification, BP07 publication preview and optional profile
+  planning, plus a BP08 offline source integration scenario.
+
 - Native local ecosystem:360 original skills,90 role guides,120 task commands,
   150 rules and40 each of procedures/templates/workflows in eight lossless data
   assets. New closed C09 profile retains previous candidates and has no ECC or
