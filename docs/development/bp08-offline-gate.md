@@ -25,7 +25,7 @@ interpreter and invoke `tools/test_assurance_installed.py --app APP` with
 `-I -S -B`. The test runner admits the app through the trusted bootstrap
 and checks that the new modules resolve inside it.
 
-For the local macOS arm64 run from the exact proposed public sources, wheel SHA-256
+For the first local macOS arm64 candidate, tested at `4b5fe170`, wheel SHA-256
 `d2131170ff29367c1c33c188144a7f47723f4fee96734418cf88644abf43f896`
 identified a 775,466-byte artifact. The admitted app passed all 15 installed
 scenarios. One fixture runner process, including bootstrap and its checks,
@@ -40,3 +40,8 @@ The corrected runner and shared install/uninstall profile definitions produced
 the installed results above. Durable task-state mutation, the integrated
 verification CLI, public distribution, and other platform cells still require
 their own evidence.
+
+The subsequent trusted `verify evaluate` adapter passed the expanded
+19-scenario source suite in normal and optimized modes. The installed
+measurement above predates that adapter. Its exact wheel integration remains
+unmeasured.

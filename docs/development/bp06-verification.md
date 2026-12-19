@@ -17,6 +17,13 @@ assurance and serialized receipt data. `ELIGIBLE` describes this one observed
 scope. A state adapter still needs authority and a current generation check for
 the eventual task transition.
 
+The trusted C08 host can expose `verify evaluate --task ID` through
+`VerificationCLIHost`. The host resolves current task data and the live
+review ticket. The command accepts only an exact task ID and returns a
+scoped outcome. The human-readable output includes the evidence digest
+when available. Evaluation performs no state transition. A standalone
+client without a verification host reports the command as unsupported.
+
 Configuration trust uses the existing admission service and binds the canonical
 source digest, content digest and exact capability set. A changed configuration
 requires fresh admission. The repository's platform controls and accepted SM-01

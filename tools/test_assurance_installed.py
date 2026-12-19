@@ -10,7 +10,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSURANCE_MODULES = (
-    "arexon.context.profiles", "arexon.policies.publication", "arexon.verification",
+    "arexon.cli.verification", "arexon.context.profiles",
+    "arexon.policies.publication", "arexon.verification",
 )
 
 

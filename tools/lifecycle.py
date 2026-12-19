@@ -71,7 +71,7 @@ NATIVE_LIBRARY_APP_FILES = (INTENSIVE_CORE_APP_FILES - frozenset({
 
 INTELLIGENT_RULES_APP_FILES = NATIVE_LIBRARY_APP_FILES | frozenset({'arexon/library/rule_management.py','arexon/library/rule-policy.json'})
 LOCAL_ASSURANCE_APP_FILES = INTELLIGENT_RULES_APP_FILES | frozenset({
-    'arexon/context/profiles.py', 'arexon/policies/publication.py',
+    'arexon/cli/verification.py', 'arexon/context/profiles.py', 'arexon/policies/publication.py',
     'arexon/verification/__init__.py',
 })
 _PAYLOAD_PROFILES = {

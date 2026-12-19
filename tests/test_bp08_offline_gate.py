@@ -5,6 +5,8 @@ import unittest
 
 from test_bp05_mvp import fixture
 
+from arexon.cli import result_for
+from arexon.cli.verification import VerificationCLIHost
 from arexon.cli.workflow import WorkflowHost
 from arexon.contracts.validation import ContractError, canonical, identity
 from arexon.policies.admission import TrustedAdmissionHost, intent_key
@@ -80,6 +82,11 @@ class OfflineGateSliceTests(unittest.TestCase):
             verdict = gate.evaluate(current, review=review)
             self.assertEqual(verdict["status"], "ELIGIBLE")
             self.assertEqual(list(verdict["checks"].values()), ["PASS"])
+            verification = VerificationCLIHost(lambda _: (current, gate, review))
+            args = ["verify", "evaluate", "--task", baseline["record_id"]]
+            response, summary = result_for(args, None, verification_host=verification)
+            self.assertEqual(response["outcome"], "OK")
+            self.assertIn(verdict["evidence_digest"], summary)
 
             path.write_bytes(b"Changed acceptance file")
             with self.assertRaises(ContractError) as changed:
