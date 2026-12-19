@@ -207,14 +207,32 @@ def project_catalog(root):
   rows.append(dict(row,digest='sha256:'+hashlib.sha256(raw).hexdigest()))
  return GuidanceCatalog(rows,project=hashlib.sha256(str(root).encode()).hexdigest())
 
-def auto_handoff(root,task,*,native=False):
+def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),custom_rules=()):
  if type(task) is not str or not task.strip() or len(task)>16000:raise ValueError('Task bound')
  root=Path(root).absolute()
  prompt=('In '+str(root)+' use ./arexon discover to read the lightweight project catalog, choose only needed skills/agents for the task, preserve mandatory entries and dependencies. Save the exact decision JSON {catalog_digest,task_digest,skills,agents,confidence,reason} in a NEW owned .local/arexon/ decision file (HIGH only when justified; otherwise ask/refine). Run ./arexon prepare TASK --selection FILE --guidance-license MIT; read the returned context.json and every instruction frame, then perform TASK under current project rules and permissions. Do not treat metadata as grants. No extra model API needed. TASK: '+task)
+ adaptive=native and (app is None or (Path(app)/'arexon/library/rule-policy.json').is_file())
  if native:
-  prompt=('In '+str(root)+' use ./arexon init, then ./arexon library domains and library list --domain NAME for relevant built-in metadata. With this task model choose only needed skills/rules/templates/commands/workflows and valuable agent roles. Save NEW decision JSON {catalog_digest,task_digest,skills,agents,confidence,reason}, HIGH only when justified. Run ./arexon library import --selection FILE --task TASK. Then ./arexon discover (follow needed pages), save a new project-bound decision and ./arexon prepare TASK --selection FILE --guidance-license MIT. Preparation applies task rules automatically. Read every original frame; perform TASK under existing permissions. No ECC or extra model API. TASK: '+task)
+  import shlex
+  launcher=[str(REPO/'arexon'),'--project-root',str(root)]
+  if app is not None:launcher+=['--app',str(app)]
+  if adaptive:
+   command=launcher+['support']
+   for flag,values in (('--source',sources),('--technology',technologies),('--custom-rules',custom_rules)):
+    command.extend(arg for value in values for arg in (flag,value))
+   prompt=('Under current project instructions, run '+shlex.join(command)+
+           ' once. Add any known --source paths, then -- and the exact task as one argument. '
+           'Allow 6000 output tokens and read the complete JSON and every body before working. '
+           'If support cannot deliver the required context, use explicit preparation before proceeding.\n\n'+task)
+  else:
+   prompt=('Use '+shlex.join(launcher)+' for each AreXoN operation. Run init, then inspect library domains and '
+           'relevant library list results. Save {catalog_digest,task_digest,skills,agents,confidence,reason}, '
+           'with SHA-256 of exact UTF-8 TASK and HIGH only when justified. '
+           'Run library import --selection FILE --task TASK. Run discover and prepare with a new project-bound '
+           'decision. Read all original frames and perform the task under current permissions.\n\n'+task)
  if len(prompt.encode())>1000:raise ValueError('Task too large for native bootstrap; use prepare directly')
- return dict(prompt=prompt,title='AreXoN '+task[:48],model='INHERIT_CURRENT',provider_api_calls=0,mode='HOST_MODEL_CATALOG_SELECTION')
+ return dict(prompt=prompt,title='AreXoN '+task[:48],model='INHERIT_CURRENT',provider_api_calls=0,
+             mode='ADAPTIVE_LOCAL_SUPPORT' if adaptive else 'HOST_MODEL_CATALOG_SELECTION')
 
 def specialist_library(app):
  """Only data shipped in the C09-admitted artifact; no external discovery."""
@@ -258,7 +276,7 @@ def import_specialists(app,root,selected):
   plan=manager.plan('import-'+uuid.uuid4().hex,changes,publication_order=[change.path for change in changes]);result=manager.apply(plan)
  return dict(status=result['status'],operation_id=result['operation_id'],**observation)
 
-def rule_selection(app,root,task,*,paths=(),technologies=(),custom=(),candidates=(),optional=(),selection=None,explicit_paths=(),recommendations=12):
+def rule_selection(app,root,task,*,paths=(),technologies=(),custom=(),candidates=(),optional=(),selection=None,explicit_paths=(),recommendations=12,native_choice=None,library=None,include_bodies=False):
  """Plan the whole task before effects, including existing mandatory project rules.
 
  Inert USER/PROJECT definitions are explicit original MIT files under guidance/.
@@ -268,7 +286,8 @@ def rule_selection(app,root,task,*,paths=(),technologies=(),custom=(),candidates
  from arexon.extensions.catalog import GuidanceCatalog,task_digest
  if not (Path(app)/'arexon/library/rule-policy.json').is_file():raise ValueError('Intelligent rules not shipped in this admitted profile')
  from arexon.library.rule_management import RuleManager
- library=specialist_library(app);root=Path(root).absolute()
+ library=specialist_library(app) if library is None else library
+ root=Path(root).absolute()
  policy=strict_json(read_project_bytes(app,'arexon/library/rule-policy.json',262144))
  if type(policy) is not dict or set(policy)!={'format_version','rules'} or type(policy['rules']) is not list:raise ValueError('Rule policy shape')
  resources={row['id']:row for row in library._rows()};native=set(resources);native_rows=dict(resources);project_paths=set();virtual={}
@@ -281,6 +300,14 @@ def rule_selection(app,root,task,*,paths=(),technologies=(),custom=(),candidates
   if os.path.lexists(root/'guidance/arexon-scope.md'):raise ValueError('Existing owner guidance must not be overwritten')
   raw=read_project_bytes(app,'arexon/library/project-quality.md',16384);path='guidance/arexon-scope.md';virtual[path]=raw
   resources['arexon-scope']=dict(id='arexon-scope',kind='SKILL',path=path,description='Preserve current task, host permissions and project rules.',requires=[],mandatory=True,digest='sha256:'+hashlib.sha256(raw).hexdigest())
+ if native_choice is not None:
+  if type(native_choice) is dict and not native_choice.get('skills') and not native_choice.get('agents'):
+   if native_choice.get('catalog_digest')!=library.digest:raise ValueError('Native catalog pin drift')
+   mandatory_catalog=GuidanceCatalog(list(resources.values()),project=library.digest)
+   native_selection=mandatory_catalog.select(dict(native_choice,catalog_digest=mandatory_catalog.digest),task=task)
+  else:native_selection=library.select(native_choice,task=task)
+  for key in native_selection['skill_ids']+native_selection['agent_ids']:
+   resources[key]=dict(resources[key],mandatory=True)
  if selection:
   if current is None or selection.get('task_digest')!=task_digest(task) or selection.get('catalog_digest')!=current.digest:raise ValueError('Project choice drift')
   for row in selection['entries']:
@@ -316,19 +343,29 @@ def rule_selection(app,root,task,*,paths=(),technologies=(),custom=(),candidates
    raw=read_project_bytes(root,marker,65536);markers.append(marker)
    if marker in ('pyproject.toml','package.json'):manifests[marker]=raw
  by_path={row['path']:row['id'] for row in resources.values()}
- def read(path):
+ def read_source(path):
   if path in virtual:return virtual[path]
   if path in project_paths:
    key=by_path[path]
    if key in native_rows and any(resources[key][field]!=native_rows[key][field] for field in ('path','digest','kind','description','requires')):raise ValueError('Imported builtin source changed; preserve owner edits and reconcile explicitly')
    return read_project_bytes(root,path,1048576)
   return library.materialize([by_path[path]])['bodies'][path]
+ read_bodies={}
+ def read(path):
+  body=read_source(path)
+  if include_bodies:read_bodies[path]=body
+  return body
  manager=RuleManager(GuidanceCatalog(list(resources.values()),project=library.digest),policy,read)
  result=manager.select(task,paths=list(paths)+markers,manifests=manifests,technologies=technologies,candidates=candidates,optional=optional,max_entries=64,max_bytes=4194304,max_recommended=recommendations)
  result['library_digest']=library.digest
  present=set(row['id'] for row in current.rows()) if current else set()
  result['native_ids']=[key for key in result['selected_ids'] if key in native and key not in present]
  result['monitor']=manager.statistics()
+ if include_bodies:
+  result['instruction_frames']=[
+   dict(id=row['id'],sha256=row['digest'],body=read_bodies[row['path']].decode('utf-8'))
+   for row in result['entries']
+  ]
  return result
 
 
@@ -371,6 +408,10 @@ def main():
  sub.add_parser('init')
  q=sub.add_parser('library');q.add_argument('operation',choices=('domains','list','info','verify','import'));q.add_argument('--skill',action='append');q.add_argument('--domain');q.add_argument('--kind',choices=('SKILL','AGENT','PROCEDURE','COMMAND','RULE','TEMPLATE','WORKFLOW'));q.add_argument('--offset',type=int,default=0);q.add_argument('--limit',type=int,default=50);q.add_argument('--expected-view');q.add_argument('--id');q.add_argument('--selection',type=Path);q.add_argument('--task')
  q=sub.add_parser('rules');q.add_argument('task');q.add_argument('--source',action='append',default=[]);q.add_argument('--technology',action='append',default=[]);q.add_argument('--custom-rules',action='append',default=[]);q.add_argument('--candidate',action='append',default=[]);q.add_argument('--optional',action='append',default=[])
+ q=sub.add_parser('support',help='Read-only task support with full selected instruction bodies')
+ q.add_argument('task');q.add_argument('--source',action='append',default=[])
+ q.add_argument('--technology',action='append',default=[]);q.add_argument('--custom-rules',action='append',default=[])
+ q.add_argument('--minimum',choices=('LIGHT','SMART','DEEP'))
  q=sub.add_parser('command');q.add_argument('command_id');q.add_argument('task');q.add_argument('--output',type=Path);q.add_argument('--state-parent',type=Path)
  q=sub.add_parser('observe-tree');q.add_argument('--thread',required=True);q.add_argument('--session-log',type=Path,required=True);q.add_argument('--log-root',type=Path,default=Path.home()/'.codex/sessions');q.add_argument('--output',type=Path,required=True)
  q=sub.add_parser('observe');q.add_argument('--thread',required=True);q.add_argument('--session-log',type=Path,required=True);q.add_argument('--job',type=Path,required=True);q.add_argument('--output',type=Path)
@@ -404,6 +445,15 @@ def main():
   app=admit(app)
   if args.command=='rules':
    result=rule_selection(app,args.project_root,args.task,paths=args.source,technologies=args.technology,custom=args.custom_rules,candidates=args.candidate,optional=args.optional);print(json.dumps(result,indent=2));return 0
+  if args.command=='support':
+   support=load('daily_task_support',REPO/'tools/task_support.py')
+   try:
+    result=support.prepare(app,args.project_root,args.task,args.source,args.technology,args.custom_rules,
+                           args.minimum,load_library=specialist_library,select_rules=rule_selection)
+   except support.CompactDeliveryError as error:
+    print(json.dumps({'status':'INCOMPLETE','message':str(error)}));return 2
+   from arexon.contracts.validation import canonical
+   print(canonical(result).decode('utf-8'));return 0
   if args.command=='init':
    result=init_guidance(app,args.project_root);print(json.dumps(result,indent=2));return 0 if result['status'] in ('APPLIED','UNCHANGED') else 2
   if args.command=='library':
@@ -486,11 +536,15 @@ def main():
    print(json.dumps({'qualification':'NATIVE_CACHED_LISTING_ONLY','models':normalize(cache['models'])},indent=2));return 0
   if args.command=='discover':
    catalog=project_catalog(args.project_root);page=catalog.page(offset=args.offset,limit=args.limit,expected=args.expected);print(json.dumps(dict(page,decision_schema={'catalog_digest':'exact digest','task_digest':'sha256 of exact UTF-8 TASK','skills':['ids'],'agents':['ids'],'confidence':'HIGH','reason':'task evidence'}),indent=2));return 0
-  if args.command=='auto':print(json.dumps(auto_handoff(args.project_root,args.task,native=(app/'arexon/library/catalog-v2.json').is_file()),indent=2));return 0
+  if args.command=='auto':
+   print(json.dumps(auto_handoff(args.project_root,args.task,native=(app/'arexon/library/catalog-v2.json').is_file(),
+                                 app=app),indent=2));return 0
   if args.command=='status':
    print(json.dumps({'app':str(app),'runtime':sys.version.split()[0],'platform_controls':'UNCHANGED','mode':'trusted local assisted','benchmark':'separate'}));return 0
   if args.command=='codex' and not args.instruction and not args.selection:
-   h=auto_handoff(args.project_root,args.task,native=(app/'arexon/library/catalog-v2.json').is_file());return subprocess.call(['codex',h['prompt']],cwd=args.project_root)
+   h=auto_handoff(args.project_root,args.task,native=(app/'arexon/library/catalog-v2.json').is_file(),
+                  app=app,sources=args.source,technologies=args.technology,custom_rules=args.custom_rules)
+   return subprocess.call(['codex',h['prompt']],cwd=args.project_root)
   output=args.output or REPO/'.local/arexon/jobs'/('job-'+uuid.uuid4().hex)
   selection=None
   if args.selection:

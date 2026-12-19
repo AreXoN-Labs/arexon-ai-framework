@@ -1,6 +1,7 @@
 """SOURCE adapter integration; C09-installed qualification is a separate suite."""
 import importlib.util
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -46,8 +47,9 @@ class NativeSourceHelpers(unittest.TestCase):
         result=daily.auto_handoff(self.root,'Verify the native bundled library using the qualified local entry.',native=True)
         self.assertEqual(result['provider_api_calls'],0)
         self.assertEqual(result['model'],'INHERIT_CURRENT')
-        self.assertIn('library domains',result['prompt'])
-        self.assertIn('library import --selection',result['prompt'])
+        self.assertEqual(result['mode'],'ADAPTIVE_LOCAL_SUPPORT')
+        self.assertIn(' support once',result['prompt'])
+        self.assertNotIn('library import',result['prompt'])
         self.assertLessEqual(len(result['prompt'].encode()),1000)
 
     def test_native_library_facade_uses_fixed_local_data_and_no_source_tree_body_lookup(self):
@@ -56,6 +58,70 @@ class NativeSourceHelpers(unittest.TestCase):
         library.materialize(['specialist-python'])
         self.assertGreater(library.statistics()['asset_reads'],0)
         self.assertEqual(library.describe('specialist-python')['entry']['origin'],'ORIGINAL')
+
+    def test_support_uses_existing_mandatory_bodies_without_project_writes(self):
+        support = daily.load('test_daily_support', ROOT/'tools/task_support.py')
+        task = 'Correct a typo in the API reference without changing behavior.'
+        expected = daily.rule_selection(self.app, self.root, task, paths=['api.py'],
+                                        recommendations=0)
+        context = support.prepare(self.app, self.root, task, ['api.py'], [], [], None,
+                                  load_library=daily.specialist_library,
+                                  select_rules=daily.rule_selection)
+        self.assertEqual(context['mode'], 'LIGHT')
+        self.assertEqual(context['optional_skill_roots'], [])
+        self.assertEqual([frame['id'] for frame in context['instructions']],
+                         expected['delivery_ids'])
+        for frame in context['instructions']:
+            self.assertEqual(frame['sha256'],
+                             'sha256:'+hashlib.sha256(frame['body'].encode()).hexdigest())
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_support_escalates_scope_and_avoids_generic_specialists(self):
+        support = daily.load('test_daily_support', ROOT/'tools/task_support.py')
+        self.assertEqual(support.route('Read-only review of a production incident', []), 'DEEP')
+        self.assertEqual(support.route('Fix the date parser and test boundary inputs', []), 'SMART')
+        self.assertEqual(support.route('Diagnose data corruption without changing behavior', []), 'SMART')
+        self.assertEqual(support.route('Refactor the event adapter across services',
+                                       [f'service-{i}/core.py' for i in range(5)]), 'DEEP')
+        self.assertEqual(support.route('Correct a typo', [], minimum='DEEP'), 'DEEP')
+        library = daily.specialist_library(self.app)
+        self.assertEqual(support.shortlist(library, 'Fix the function and add a test', 'SMART'), [])
+        self.assertIn('specialist-sqlite-wal-contention',
+                      support.shortlist(library, 'Investigate SQLite WAL contention', 'SMART'))
+
+    def test_auto_pins_selected_installation_and_retains_legacy_packed_handoff(self):
+        explicit = daily.auto_handoff(self.root, 'Review project guidance.', native=True, app=self.app,
+                                      sources=['nested/a b.py'], technologies=['node'],
+                                      custom_rules=['guidance/project-rules.json'])
+        import shlex
+        self.assertIn('--app '+shlex.quote(str(self.app))+' support', explicit['prompt'])
+        self.assertIn("--source 'nested/a b.py' --technology node --custom-rules", explicit['prompt'])
+        old = daily.auto_handoff(self.root, 'Review project guidance.', native=True, app=self.root)
+        self.assertEqual(old['mode'], 'HOST_MODEL_CATALOG_SELECTION')
+        self.assertIn('library import --selection FILE --task TASK', old['prompt'])
+
+    def test_deep_keeps_required_packet_when_advisory_guidance_overflows(self):
+        support = daily.load('test_daily_support_limit', ROOT/'tools/task_support.py')
+        task = 'Review the PostgreSQL schema migration'
+        calls = []
+
+        def select(*args, recommendations, **kwargs):
+            calls.append(recommendations)
+            body = 'a' * 14001 if recommendations else 'complete required body'
+            return {'instruction_frames': [{'id': 'required', 'body': body}]}
+
+        result = support.prepare(self.app, self.root, task, ['schema.sql'], [], [], None,
+                                 load_library=daily.specialist_library, select_rules=select)
+        self.assertEqual(calls, [2, 0])
+        self.assertEqual(result['mode'], 'DEEP')
+        self.assertEqual(result['instructions'], [{'id':'required','body':'complete required body'}])
+
+        def too_large(*args, **kwargs):
+            return {'instruction_frames': [{'id': 'required', 'body': 'a' * 14001}]}
+
+        with self.assertRaises(support.CompactDeliveryError):
+            support.prepare(self.app, self.root, task, [], [], [], None,
+                            load_library=daily.specialist_library, select_rules=too_large)
 
 
 if __name__=='__main__':unittest.main()

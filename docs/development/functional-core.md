@@ -9,12 +9,26 @@ platform permissions, mandatory project instructions and SM-01 remain effective.
 ./arexon codex "Implement the current project task"
 ```
 
-The last command starts the ordinary installed Codex CLI with an automatic task
-bootstrap. The running model reads a lightweight catalog, chooses guidance, asks
-AreXoN to prepare the original pages, and performs the task. This CLI launch is
-implemented; the observed automated route uses the existing Codex task API.
-Neither route installs hooks, overrides permissions or requires a separate AI API.
-Selection tokens remain part of the task cost.
+The last command starts the installed Codex CLI. With a packed library and rule
+policy, the bootstrap asks for a single local support packet and leaves task
+execution to native Codex. The same packet is available directly.
+
+```sh
+./arexon support --source src/package/parser.py -- "Fix parsing of an empty field"
+```
+
+LIGHT includes applicable mandatory guidance. SMART looks for one specific
+existing skill. DEEP permits up to three skill roots, selective recommendations
+and native specialists as needed. The routing heuristic uses the task and
+supplied paths. `--minimum DEEP` raises the level for an unusual task.
+The JSON contains the selected original bodies with their identities. The
+command does not write project files or launch a model. Codex still applies
+all project instructions, review requirements and host permissions.
+
+The compact packet drops optional guidance first when it exceeds its byte
+limit. An `INCOMPLETE` response means mandatory bodies need the explicit
+preparation flow below. Read that output in full before working. Older retained
+applications continue to use their existing catalog handoff.
 
 For the current client task, `./arexon auto "TASK"` emits the same bootstrap
 without launching a process. `./arexon discover` exposes descriptors, not bodies.
