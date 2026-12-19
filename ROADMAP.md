@@ -1,5 +1,11 @@
 # AreXoN AI Framework — Development Roadmap
 
+The [verification slice](docs/development/bp06-verification.md),
+[publication preview](docs/development/bp07-publication-preview.md) and
+[offline gate scenario](docs/development/bp08-offline-gate.md) advance BP06–BP08
+in the accepted SM-01 macOS scope. Formal package and platform qualification
+remain open.
+
 Current [DAILY-01](docs/reports/daily-01.md): accepted SM-01 reference preserved;
 repository daily launcher and actual existing-client handoff work, with two real
 project tasks and observed session tokens/model/effort. Whole product qualification

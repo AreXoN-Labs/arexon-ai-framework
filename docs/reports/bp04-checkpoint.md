@@ -1,5 +1,10 @@
 # BP04 continuity checkpoint
 
+The follow-on BP06–BP08 source work covers current task evidence, independent
+review, scoped publication preview and a bounded offline gate scenario. The
+[scenario notes](../development/bp08-offline-gate.md) record the source-level
+scope and the remaining CLI, durable state and installed qualification work.
+
 ## Current — independent BP05 implementation resumed
 
 Owner accepted the diagnostic results and closed that stage BLOCKED: no repeat
