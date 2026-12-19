@@ -1,0 +1,37 @@
+# Local task verification
+
+`arexon.verification.TaskGate` rechecks an observed task against its archived
+acceptance baseline and the current exact bytes of every declared subject. It
+evaluates the three built-in checks defined in the [CLI specification](../specification/stage-05/cli-specification.md).
+The trusted host supplies its attested author identity, the current mandatory
+instruction evidence and the read operation. A read returns the current
+record revision together with the bytes. Missing observations leave the task
+incomplete.
+
+The host can request a scoped review intent after the checks pass. An independent
+operator approves the intent through the existing
+`TrustedAdmissionHost` connected when the gate is constructed. A fresh ticket
+must bind the same observed task revision, subjects,
+instruction evidence and configuration. The gate rejects self-review, declared
+assurance and serialized receipt data. `ELIGIBLE` describes this one observed
+scope. A state adapter still needs authority and a current generation check for
+the eventual task transition.
+
+Configuration trust uses the existing admission service and binds the canonical
+source digest, content digest and exact capability set. A changed configuration
+requires fresh admission. The repository's platform controls and accepted SM-01
+macOS scope apply to the caller.
+
+## Procedures
+
+These are original procedures for the operator. Each uses the existing exact
+source and result review boundary.
+
+| Procedure | Required inputs | Output and evidence | Stop condition |
+| --- | --- | --- | --- |
+| Research | A question, scope, source rights and dated sources | Findings linked to source revisions, evidence gaps and independent review of the final findings | A material claim lacks verification or the source cannot be admitted |
+| Documentation | Audience, target source revision, supplied scope and expected behavior | Documentation with verified examples, checked references and independent review of the exact output | Evidence conflicts with a stated behavior or a required example cannot be verified |
+| Business analysis | Decision, measurement units, dated inputs, assumptions and constraints | Reproducible calculations, assumptions, sensitivity results and independent review of the decision material | A missing input, incompatible unit or unverified assumption can change the conclusion |
+
+This source-level slice covers the gate. The persistent CLI verification flow
+and integrated clean-install evidence are tracked with BP06 and BP08.

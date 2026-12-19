@@ -12,9 +12,16 @@ def _need(value,code='INVALID_INPUT'):
 
 def prepare_task(task,acceptance,subjects,*,contracts):
     """Validate a draft and references without evaluating checks, grants or source IO."""
+    prepared = validate_task_baseline(task, acceptance, subjects, contracts=contracts)
+    _need(prepared['task']['revision'] == 1, 'DENIED')
+    return prepared
+
+
+def validate_task_baseline(task, acceptance, subjects, *, contracts):
+    """Validate metadata for an immutable acceptance baseline."""
     _need(type(contracts) is SuppliedContracts)
     task=contracts.record(task,'Task');acceptance=contracts.sidecar(acceptance,'AcceptancePlan')
-    _need(task['state']=='PLANNED' and task['revision']==1 and task['acceptance_baseline_revision']==1,'DENIED')
+    _need(task['state']=='PLANNED' and task['revision']==task['acceptance_baseline_revision'],'DENIED')
     _need(task['owner']['assurance']=='SELF_DECLARED' and task['owner']['role'] in ('USER','AUTHOR'),'DENIED')
     _need(not task['prerequisite_ids'],'INCOMPLETE')  # No imported VERIFIED prerequisite grants eligibility.
     _need(type(subjects) is list and len(subjects)<=1000)
@@ -37,7 +44,7 @@ def prepare_task(task,acceptance,subjects,*,contracts):
         _need(set(source['parent_source_ids'])<=set(source_ids),'INCOMPLETE')
         selected.append({k:source[k] for k in ('record_id','revision','digest')})
     _acyclic({key:by_id[key]['parent_source_ids'] for key in source_ids})
-    _need(acceptance['task_id']==task['record_id'] and acceptance['task_revision']==1,'DRIFT')
+    _need(acceptance['task_id']==task['record_id'] and acceptance['task_revision']==task['revision'],'DRIFT')
     _need(acceptance['source_set_digest']==identity(selected),'DRIFT')
     ids=[c['check_id'] for c in acceptance['checks']]
     _need(len(ids)==len(set(ids)) and len(task['acceptance_ids'])==len(set(task['acceptance_ids'])) and set(ids)==set(task['acceptance_ids']),'INCOMPLETE')
@@ -47,6 +54,7 @@ def prepare_task(task,acceptance,subjects,*,contracts):
         kind=criterion['kind']
         _need(subject['record_type']==('Artifact' if kind=='ARTIFACT_SHA256_EQUALS' else 'Source'))
         if subject['record_type']=='Source':_need(subject['record_id'] in source_ids,'INCOMPLETE')
+        else:_need(subject['ownership']=='OWNED','DENIED')
         if kind=='UTF8_LITERAL_PRESENT':
             _need(criterion['literal'] is not None and criterion['expected_digest'] is None)
             _need(subject['encoding']=='UTF-8','UNSUPPORTED')
