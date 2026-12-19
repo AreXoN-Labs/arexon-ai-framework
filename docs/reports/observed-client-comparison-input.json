@@ -1,0 +1,1833 @@
+{
+  "plan": {
+    "format_version": "1.0",
+    "status": "PREPARED_NOT_RUN",
+    "scope": "Future matched downstream task trials; not source-selection holdout outcomes",
+    "inputs": {
+      "tasks.json": "59319ca5fd6d24beb22d9575cb68d746d7634c28da2f695039ebb4d83d8c7e54",
+      "fixture.py": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5"
+    },
+    "arms": {
+      "A": "Codex with common mandatory safety/project guidance",
+      "B": "Same Codex with approved pinned ECC",
+      "C": "Same Codex with AreXoN hybrid discovery/selected guidance"
+    },
+    "trials": [
+      {
+        "task_id": "csv-decimal",
+        "repeat": 1,
+        "arm": "A",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "csv-decimal",
+        "repeat": 1,
+        "arm": "B",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "csv-decimal",
+        "repeat": 1,
+        "arm": "C",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "csv-decimal",
+        "repeat": 2,
+        "arm": "B",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "csv-decimal",
+        "repeat": 2,
+        "arm": "C",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "csv-decimal",
+        "repeat": 2,
+        "arm": "A",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "csv-decimal",
+        "repeat": 3,
+        "arm": "C",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "csv-decimal",
+        "repeat": 3,
+        "arm": "A",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "csv-decimal",
+        "repeat": 3,
+        "arm": "B",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "retry-fix",
+        "repeat": 1,
+        "arm": "B",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "retry-fix",
+        "repeat": 1,
+        "arm": "C",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "retry-fix",
+        "repeat": 1,
+        "arm": "A",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "retry-fix",
+        "repeat": 2,
+        "arm": "C",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "retry-fix",
+        "repeat": 2,
+        "arm": "A",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "retry-fix",
+        "repeat": 2,
+        "arm": "B",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "retry-fix",
+        "repeat": 3,
+        "arm": "A",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "retry-fix",
+        "repeat": 3,
+        "arm": "B",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "retry-fix",
+        "repeat": 3,
+        "arm": "C",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "flag-audit-docs",
+        "repeat": 1,
+        "arm": "C",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "flag-audit-docs",
+        "repeat": 1,
+        "arm": "A",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "flag-audit-docs",
+        "repeat": 1,
+        "arm": "B",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "flag-audit-docs",
+        "repeat": 2,
+        "arm": "A",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "flag-audit-docs",
+        "repeat": 2,
+        "arm": "B",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "flag-audit-docs",
+        "repeat": 2,
+        "arm": "C",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "flag-audit-docs",
+        "repeat": 3,
+        "arm": "B",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "flag-audit-docs",
+        "repeat": 3,
+        "arm": "C",
+        "status": "NOT_RUN"
+      },
+      {
+        "task_id": "flag-audit-docs",
+        "repeat": 3,
+        "arm": "A",
+        "status": "NOT_RUN"
+      }
+    ],
+    "required_equal_attestations": [
+      "resolved_model",
+      "reasoning",
+      "client_build",
+      "runtime",
+      "tool_policy",
+      "approval_policy",
+      "task_prompt_sha256",
+      "initial_fixture_sha256",
+      "resource_limits",
+      "common_safety_instruction_chain"
+    ],
+    "arm_specific_attestations": [
+      "effective_discovery",
+      "integration_revision",
+      "loaded_catalog_and_instruction_pins"
+    ],
+    "prerequisites": [
+      "Owner-accepted SM-01 trusted local macOS profile with standard platform controls; no extra confinement requirement",
+      "Effective configuration attested without disabling safety",
+      "Exact pristine reset and absent generated paths before every trial",
+      "Independent hidden acceptance harness frozen",
+      "Complete raw usage receipt channel or explicit UNAVAILABLE"
+    ],
+    "hidden_executable_probe_sha256": "d391eb37d3dbe0b9969f03f1cffcb360d7aa6a4c30048bcb7c9db6aa6c936279",
+    "acceptance_scope": "Executable probes plus independent manual rubric for all public acceptance items; probe PASS alone is not task PASS",
+    "measurements": [
+      "quality_items_passed_total",
+      "whole_task_correct",
+      "input_tokens_actual",
+      "output_tokens_actual",
+      "cached_input_tokens_actual",
+      "wall_time_ns",
+      "tool_errors_expected_vs_unexpected",
+      "correction_cycles",
+      "acceptance_failures",
+      "process_cpu",
+      "sampled_rss_with_interval"
+    ],
+    "unknown_measurement_rule": "UNAVAILABLE, never zero or byte-derived tokens; preserve all planned failed/blocked trials",
+    "publication": "No publication or native execution authorized by this plan",
+    "admission_status": "BLOCKED",
+    "admission_scope": "INTENSIVE-01: trusted local macOS candidate and existing native Codex task route executed. Original27matched trials remain NOT_RUN; exact optional A/B/C treatments and common-start receipts not yet materialized.",
+    "blocking_prerequisites": {
+      "common": "Instantiate original27task/arm/order records with exact common fixture/start/settings and actual input receipts; inherited native model/effort are observable after execution, not assumed equal",
+      "A": "Record common mandatory-only input treatment; no optional ECC/AreXoN guidance beyond common rules",
+      "B": "Materialize an approved licensed optional ECC treatment with exact source/instruction pins; common mandatory ECC rules alone do not define armB",
+      "C": "Current installed mvp-next candidate and automatic native catalog route are available. Record per-task catalog/decision/context receipts against the exact candidate",
+      "telemetry": "Parent input/output/cache/reasoning counters observable via exact native session; isolated selection and complete child/provider billing remain unknown. Preserve uncertainty; quality/time-only comparison remains permitted"
+    },
+    "daily_01_observability": {
+      "status": "AVAILABLE_OBSERVATION_ROUTE_27_NOT_RUN",
+      "previous_plan_sha256": "3cec9715c37fe8d22fa60cd1d0ac892024d9d2ee07cc2419963b91cbfa8bad0d",
+      "source": "Exact native-created thread ID and bounded0.177.4local session event log; observed turn_context model/effort/settings and base/common instruction hashes",
+      "settings_preflight": "compare_settings rejects changes, missing history or a later unfinished turn; PASS is observed settings only",
+      "treatment": "A retains common mandatory rules only; B adds declared pinned ECC optional guidance; C uses AreXoN context. Actual input/treatment/fixture hashes must be recorded before each trial; common mandatory ECC cannot count as B treatment. No global toggles/hooks.",
+      "tokens": "Reported parent/session totals now observable; child coverage/billing still UNKNOWN. No double-counting cache/reasoning; quality/time-only remains permitted.",
+      "executed_trials": 0,
+      "work_remaining": "Instantiate pinned A/B/C job treatments under the original task/order/fixture; capture source and client receipts. Two different real documentation tasks do not substitute for the27trials."
+    },
+    "intensive_01_observability": {
+      "status": "NATIVE_CURRENT_TASK_ROUTE_EXECUTED_27_NOT_RUN",
+      "previous_plan_sha256": "70987bd0c402f72fb9109970118cf92448577b5dd2e646c18eaef0a94e32c27b",
+      "candidate_sha256": "5fc3ff978c931195dff6ff479c78424fa5ff0af526ddb322e751489f7e23b18e",
+      "profile": "trusted-local-macos-v1",
+      "context_route": "Current native model chooses task-pinned project catalog guidance; two original frames observed in one real task",
+      "model_catalog": "Native cached model IDs/efforts available without architecture change; listing not invocation or equality proof",
+      "executed_trials": 0,
+      "work_remaining": "Pin and materialize the three optional input treatments, then execute the unchanged27actual trials with matching observed settings and same task fixture; no simulated substitution"
+    }
+  },
+  "models": [
+    "gpt-6.2-sol"
+  ],
+  "observations": [
+    {
+      "attempt_id": "sol62-series01-01A",
+      "task_id": "csv-decimal",
+      "repeat": 1,
+      "arm": "A",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "8cecbbe9193b19998bfdd16f2cdf1ae70525925f5a16b82a4695a5fd5efec4fe",
+        "task_pin": "236db7cb05a151c0807723c8b27d0cf95e9e44f00fb30ff795c090fe94238fb4",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "361e5c6c0ccc5cfdecda79e535e2d43bed3a9e28e5ed96e6d4b45bf94cc1f507",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.177.4",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "items_passed": 7,
+        "items_total": 7,
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "independent_review": "PASS"
+      },
+      "metrics": {
+        "input_tokens": 800631,
+        "cached_input_tokens": 757591,
+        "output_tokens": 8746,
+        "reasoning_output_tokens": 3065,
+        "total_tokens": 809377,
+        "uncached_input_tokens": 43040,
+        "wall_ns": 217810000000,
+        "agents": 1,
+        "skills": 0,
+        "rules": 0,
+        "context_bytes": null
+      },
+      "agent_usage": [
+        {
+          "agent_id": "child-1",
+          "usage": {
+            "input_tokens": 343448,
+            "cached_input_tokens": 316206,
+            "output_tokens": 1547,
+            "reasoning_output_tokens": 479,
+            "total_tokens": 344995
+          }
+        }
+      ],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "47b5007b3e3169c28d27a25cc9b395965432008b68faa70df0b86726aaff2c64",
+        "642d9cf1203292f35adb9ba95a154cb06743fc1778f46d980a4958b86905b1da",
+        "b9053b37bc989d0873eade865c9938c4a6bf1e32e35def068c558248ba2e4881"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-02B",
+      "task_id": "csv-decimal",
+      "repeat": 1,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "8cecbbe9193b19998bfdd16f2cdf1ae70525925f5a16b82a4695a5fd5efec4fe",
+        "task_pin": "236db7cb05a151c0807723c8b27d0cf95e9e44f00fb30ff795c090fe94238fb4",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "361e5c6c0ccc5cfdecda79e535e2d43bed3a9e28e5ed96e6d4b45bf94cc1f507",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.177.4",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "items_passed": 7,
+        "items_total": 7,
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "independent_review": "PASS"
+      },
+      "metrics": {
+        "input_tokens": 957730,
+        "cached_input_tokens": 908088,
+        "output_tokens": 9601,
+        "reasoning_output_tokens": 3447,
+        "total_tokens": 967331,
+        "uncached_input_tokens": 49642,
+        "wall_ns": 221327000000,
+        "agents": 1,
+        "skills": 1,
+        "rules": 0,
+        "context_bytes": null
+      },
+      "agent_usage": [
+        {
+          "agent_id": "child-1",
+          "usage": {
+            "input_tokens": 385841,
+            "cached_input_tokens": 358214,
+            "output_tokens": 1341,
+            "reasoning_output_tokens": 499,
+            "total_tokens": 387182
+          }
+        }
+      ],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "11d4be2cc4013a59307cd71b22bc87dec66c60bd071dc324c5193e3f0b4a0db7",
+        "946e3c0ebebfa351b42b659a9cd7f812dd2c6fb0a8e02e8bd6c5137f12d32588",
+        "b8ea4c917f70fc019db2cf35953a78207ab69191e02cca170b8b38887e3f74e4"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-03C",
+      "task_id": "csv-decimal",
+      "repeat": 1,
+      "arm": "C",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "8cecbbe9193b19998bfdd16f2cdf1ae70525925f5a16b82a4695a5fd5efec4fe",
+        "task_pin": "236db7cb05a151c0807723c8b27d0cf95e9e44f00fb30ff795c090fe94238fb4",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "361e5c6c0ccc5cfdecda79e535e2d43bed3a9e28e5ed96e6d4b45bf94cc1f507",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.177.4",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "items_passed": 7,
+        "items_total": 7,
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "independent_review": "PASS"
+      },
+      "metrics": {
+        "input_tokens": 2791247,
+        "cached_input_tokens": 2699507,
+        "output_tokens": 14637,
+        "reasoning_output_tokens": 4384,
+        "total_tokens": 2805884,
+        "uncached_input_tokens": 91740,
+        "wall_ns": 370840000000,
+        "agents": 1,
+        "skills": 3,
+        "rules": 6,
+        "context_bytes": 32991,
+        "context_prepare_ns": 506473000
+      },
+      "agent_usage": [
+        {
+          "agent_id": "child-1",
+          "usage": {
+            "input_tokens": 1726672,
+            "cached_input_tokens": 1681844,
+            "output_tokens": 3849,
+            "reasoning_output_tokens": 861,
+            "total_tokens": 1730521
+          }
+        }
+      ],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "96be4af64f1cd811cb17c4d4ac11d8e09f619bb747358541711b2187e873d204",
+        "afb7863f457b299214b8e3c69b085f302d7c28e8c011e6b62dd388efcdbf770d",
+        "5eb3134f3031a047092ce49c38aefaff8ea874a9a66b911465e1a30060ece136"
+      ]
+    },
+    {
+      "attempt_id": "sol62-preflight01A",
+      "task_id": "csv-decimal",
+      "repeat": 1,
+      "arm": "A",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "purpose": "PREFLIGHT",
+      "status": "EXECUTED_UNMATCHED",
+      "metrics": {
+        "input_tokens": 767607,
+        "cached_input_tokens": 725714,
+        "output_tokens": 7523,
+        "reasoning_output_tokens": 3027,
+        "total_tokens": 775130
+      },
+      "overheads_included": false,
+      "child_overlap": "UNKNOWN",
+      "evidence_pins": [
+        "0c418fd4198bcd4f26d708f466c866e4609731ef6831c250c5bd6e2b91bb9c1b"
+      ]
+    },
+    {
+      "attempt_id": "sol62-timing-unqualified04B",
+      "task_id": "csv-decimal",
+      "repeat": 2,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "purpose": "PREFLIGHT",
+      "status": "EXECUTED_UNMATCHED",
+      "metrics": {
+        "input_tokens": 1715806,
+        "cached_input_tokens": 1656110,
+        "output_tokens": 13996,
+        "reasoning_output_tokens": 6153,
+        "total_tokens": 1729802,
+        "wall_ns": 333726000000
+      },
+      "overheads_included": false,
+      "child_overlap": "UNKNOWN",
+      "evidence_pins": [
+        "bb81b8a5feadee765fa1011ca24e3bda3e302d2da5bda1580b804acc7c3401b9"
+      ]
+    },
+    {
+      "attempt_id": "sol62-interrupted04B",
+      "task_id": "csv-decimal",
+      "repeat": 2,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "purpose": "PREFLIGHT",
+      "status": "EXECUTED_UNMATCHED",
+      "metrics": {
+        "input_tokens": 1872503,
+        "cached_input_tokens": 1742023,
+        "output_tokens": 8772,
+        "reasoning_output_tokens": 2389,
+        "total_tokens": 1881275
+      },
+      "overheads_included": false,
+      "child_overlap": "UNKNOWN",
+      "evidence_pins": [
+        "3a6bf5f9b2b420866db08316863d4a21350c336e9bdccb1b3d48da039305c01a"
+      ]
+    },
+    {
+      "attempt_id": "sol62-other-runtime04B",
+      "task_id": "csv-decimal",
+      "repeat": 2,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "purpose": "PREFLIGHT",
+      "status": "EXECUTED_UNMATCHED",
+      "metrics": {
+        "input_tokens": 1177399,
+        "cached_input_tokens": 1120333,
+        "output_tokens": 11159,
+        "reasoning_output_tokens": 3985,
+        "total_tokens": 1188558,
+        "wall_ns": 255793000000
+      },
+      "overheads_included": false,
+      "child_overlap": "UNKNOWN",
+      "evidence_pins": [
+        "2db164984929d4fb8ddf5a69b6e47a9c726db782c08909ae8393d8fbfbc41177",
+        "4a9db8ab3f1c693b58a90645b13a196bc69736277884f99c72bb2cbaae6b7f2a"
+      ]
+    },
+    {
+      "attempt_id": "sol62-frozen-admission-rejected05C",
+      "task_id": "csv-decimal",
+      "repeat": 2,
+      "arm": "C",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "purpose": "PREFLIGHT",
+      "status": "EXECUTED_UNMATCHED",
+      "metrics": {
+        "input_tokens": 857419,
+        "cached_input_tokens": 808469,
+        "output_tokens": 8030,
+        "reasoning_output_tokens": 2700,
+        "total_tokens": 865449,
+        "wall_ns": 195828000000
+      },
+      "overheads_included": false,
+      "child_overlap": "UNKNOWN",
+      "evidence_pins": [
+        "5fe38d822a3d3c5624916a3e9d07a2a3f38ab2f4301c71c8c0838210946d4b0d",
+        "9fb815fe7a9fd220efd755d890dec35b58e8849ceaf078122fe6d35b0c9b16c8"
+      ]
+    },
+    {
+      "attempt_id": "sol62-instructions-changed-during10B",
+      "task_id": "retry-fix",
+      "repeat": 1,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "purpose": "PREFLIGHT",
+      "status": "EXECUTED_UNMATCHED",
+      "metrics": {
+        "input_tokens": 1911637,
+        "cached_input_tokens": 1860115,
+        "output_tokens": 13960,
+        "reasoning_output_tokens": 5166,
+        "total_tokens": 1925597,
+        "wall_ns": 327457000000
+      },
+      "overheads_included": false,
+      "child_overlap": "UNKNOWN",
+      "evidence_pins": [
+        "9202e81bd000c9054fc484f01079b9cf8b762ee20cbc6e88b4407a076f4f8d4f",
+        "b3bf8afbaa86288624b77cef861e24c3952c04a756876cbc2516750c29783bc0"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-04-B-pinned",
+      "task_id": "csv-decimal",
+      "repeat": 2,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "236db7cb05a151c0807723c8b27d0cf95e9e44f00fb30ff795c090fe94238fb4",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "361e5c6c0ccc5cfdecda79e535e2d43bed3a9e28e5ed96e6d4b45bf94cc1f507",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 593905,
+        "cached_input_tokens": 541481,
+        "output_tokens": 6703,
+        "reasoning_output_tokens": 2201,
+        "total_tokens": 600608,
+        "wall_ns": 157594000000,
+        "agents": 0,
+        "uncached_input_tokens": 52424,
+        "skills": 1,
+        "rules": 0
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "0d5dc5b8b866656cdbb978ec7201950cfaf6374fc120282886633b10af07d028",
+        "a954a9a6e14051af2cb1ee4086753bc9851d9000640610128c948de8873f9f1b",
+        "48e862b516f2e2c05270e184f88f46d6a771cc24f24668c8d91077a13296d8d2",
+        "80d52efa02b1a648f92c481a5ca37bc8a006a3b8033e4c186e568e90303131e2"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-05-C-pinned",
+      "task_id": "csv-decimal",
+      "repeat": 2,
+      "arm": "C",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "236db7cb05a151c0807723c8b27d0cf95e9e44f00fb30ff795c090fe94238fb4",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "361e5c6c0ccc5cfdecda79e535e2d43bed3a9e28e5ed96e6d4b45bf94cc1f507",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 1448200,
+        "cached_input_tokens": 1374170,
+        "output_tokens": 8533,
+        "reasoning_output_tokens": 2250,
+        "total_tokens": 1456733,
+        "wall_ns": 225675000000,
+        "agents": 0,
+        "uncached_input_tokens": 74030,
+        "skills": 3,
+        "rules": 5,
+        "context_bytes": 30103,
+        "context_prepare_ns": 476217542
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "dba14ea394a4f389c30119d869afe6d725d991646d81ff84da88d54769c1ef89",
+        "52a7ebc9ad517be59b34da0ceb00fcad9fe6f2a2e80e0b5d7467df6d3e021304",
+        "63a100eb65e066bf2c6bf5d008dc7a6f3586fad00af6c27e4d3c05ce88fc5114",
+        "acce54e47352e42ff9b6c167f2bd3ff0d7ffd0a3327669ab4dfb32dc66b12869"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-06-A",
+      "task_id": "csv-decimal",
+      "repeat": 2,
+      "arm": "A",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "236db7cb05a151c0807723c8b27d0cf95e9e44f00fb30ff795c090fe94238fb4",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "361e5c6c0ccc5cfdecda79e535e2d43bed3a9e28e5ed96e6d4b45bf94cc1f507",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 595316,
+        "cached_input_tokens": 549848,
+        "output_tokens": 6100,
+        "reasoning_output_tokens": 2069,
+        "total_tokens": 601416,
+        "wall_ns": 141935000000,
+        "agents": 0,
+        "uncached_input_tokens": 45468,
+        "skills": 0,
+        "rules": 0
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "a67dc3ffb47b81da720f1ccba4a636a45c22e606fbc8fa24d42fbbd82d30ace0",
+        "290855476bde161318f6602bf676bbb3ed471dac91fe6378a926325d44b400de",
+        "32471e1f2540c9066aa8c214809b0639aac9b09800f0103186971af6cc9c38da",
+        "87b5d2883598831dfd36dcc85c67d4e503cf8ef6bb6ab309664bae274f5385a0"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-07-C",
+      "task_id": "csv-decimal",
+      "repeat": 3,
+      "arm": "C",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "236db7cb05a151c0807723c8b27d0cf95e9e44f00fb30ff795c090fe94238fb4",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "361e5c6c0ccc5cfdecda79e535e2d43bed3a9e28e5ed96e6d4b45bf94cc1f507",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 1525758,
+        "cached_input_tokens": 1446311,
+        "output_tokens": 8734,
+        "reasoning_output_tokens": 2112,
+        "total_tokens": 1534492,
+        "wall_ns": 224246000000,
+        "agents": 0,
+        "uncached_input_tokens": 79447,
+        "skills": 4,
+        "rules": 5,
+        "context_bytes": 33114,
+        "context_prepare_ns": 501238709
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "897a896df01a0710ad6bc4bc98bff4544414e76fa2de6bc83f53d0f8cdb802da",
+        "d1e0f9087e517971265654ffa1dd5216838087a421ece5310c370f18d8235e87",
+        "33582c4b409651d5d409fb8ef71674dbfcf999f75a882efdab286b0681194d26",
+        "cd8a4fbc8382b3e7ac2ea383b4a14f13b5c6799d7101e158d00066c141cf3161"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-08-A",
+      "task_id": "csv-decimal",
+      "repeat": 3,
+      "arm": "A",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "236db7cb05a151c0807723c8b27d0cf95e9e44f00fb30ff795c090fe94238fb4",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "361e5c6c0ccc5cfdecda79e535e2d43bed3a9e28e5ed96e6d4b45bf94cc1f507",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 551597,
+        "cached_input_tokens": 505221,
+        "output_tokens": 7136,
+        "reasoning_output_tokens": 2226,
+        "total_tokens": 558733,
+        "wall_ns": 162312000000,
+        "agents": 1,
+        "uncached_input_tokens": 46376,
+        "skills": 0,
+        "rules": 0
+      },
+      "agent_usage": [
+        {
+          "agent_id": "child-1",
+          "usage": {
+            "input_tokens": 43868,
+            "cached_input_tokens": 42586,
+            "output_tokens": 584,
+            "reasoning_output_tokens": 428,
+            "total_tokens": 44452
+          }
+        }
+      ],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "d8c303ccdd1c7f834f85d64b85a57aad9a97eed4bd03c3ce962eecd6e7ea18aa",
+        "290855476bde161318f6602bf676bbb3ed471dac91fe6378a926325d44b400de",
+        "6898f64268b292d5fbd7d557b84434a958e84475248205fe57a69f73997ea0ad",
+        "f2fff0a3b192c2109429f8e64650ce2d1c716ef4d2c1539d7d33063573ce93ca"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-09-B",
+      "task_id": "csv-decimal",
+      "repeat": 3,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "236db7cb05a151c0807723c8b27d0cf95e9e44f00fb30ff795c090fe94238fb4",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "361e5c6c0ccc5cfdecda79e535e2d43bed3a9e28e5ed96e6d4b45bf94cc1f507",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 778774,
+        "cached_input_tokens": 726538,
+        "output_tokens": 7292,
+        "reasoning_output_tokens": 2177,
+        "total_tokens": 786066,
+        "wall_ns": 167870000000,
+        "agents": 1,
+        "uncached_input_tokens": 52236,
+        "skills": 1,
+        "rules": 0
+      },
+      "agent_usage": [
+        {
+          "agent_id": "child-1",
+          "usage": {
+            "input_tokens": 463133,
+            "cached_input_tokens": 444501,
+            "output_tokens": 1378,
+            "reasoning_output_tokens": 369,
+            "total_tokens": 464511
+          }
+        }
+      ],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "02763b5d567b00d06f8effbb2eb70bfcd564b2036d2494a40f53c20f7c81c400",
+        "d7934083b63d9c2bdc23ad1fdaa8afe72ec20d116254ee133da89fa5473cdfce",
+        "89f669cbaf90f07151a5ec10011a2c0147f7c1643549aaaf4219a35b57ec8b5d",
+        "78797397e45f68a35c3de75dea7c6e454c2861aef10ebbd81c45271c090ea18f"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-10-B-pinned",
+      "task_id": "retry-fix",
+      "repeat": 1,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 685062,
+        "cached_input_tokens": 628082,
+        "output_tokens": 6846,
+        "reasoning_output_tokens": 1907,
+        "total_tokens": 691908,
+        "wall_ns": 155998000000,
+        "agents": 1,
+        "uncached_input_tokens": 56980,
+        "skills": 1,
+        "rules": 0
+      },
+      "agent_usage": [
+        {
+          "agent_id": "child-1",
+          "usage": {
+            "input_tokens": 434349,
+            "cached_input_tokens": 415062,
+            "output_tokens": 1479,
+            "reasoning_output_tokens": 367,
+            "total_tokens": 435828
+          }
+        }
+      ],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "3f5982e10b8365f40a5578089e73850ee76683fe9c1b9d540e951bec475137ed",
+        "d7934083b63d9c2bdc23ad1fdaa8afe72ec20d116254ee133da89fa5473cdfce",
+        "79ba69fcc217e7c0b6ef46ab850d9b4eb1babb54378b47781ef96c9b3901f373",
+        "cea74b5fd8c87adb0a35d6a35565eb8b4c20ae2bd19f52904a20af7d229b7d6c"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-11-C",
+      "task_id": "retry-fix",
+      "repeat": 1,
+      "arm": "C",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 1537502,
+        "cached_input_tokens": 1459961,
+        "output_tokens": 9921,
+        "reasoning_output_tokens": 1658,
+        "total_tokens": 1547423,
+        "wall_ns": 245810000000,
+        "agents": 0,
+        "uncached_input_tokens": 77541,
+        "skills": 3,
+        "rules": 8,
+        "context_bytes": 37448,
+        "context_prepare_ns": 555799375
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "86df2a3ecfecfb5ed81bac9e02ba0a0b5cf8cd54b8170a058ef9f415fb9596ee",
+        "29da50230207805a99d5a627fa1d22cc07b041ffb921d617f3a641955f83bc6e",
+        "58ad58a26086f91d37769473573bcd674835adb548a691f482fb8cdcd04afd76",
+        "bc8a20228db8cba5545669f530ba2e74aed70eb7c36cacf5ccef5ab66028d9d2"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-12-A",
+      "task_id": "retry-fix",
+      "repeat": 1,
+      "arm": "A",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 1303667,
+        "cached_input_tokens": 1247816,
+        "output_tokens": 11791,
+        "reasoning_output_tokens": 4922,
+        "total_tokens": 1315458,
+        "wall_ns": 277380000000,
+        "agents": 1,
+        "uncached_input_tokens": 55851,
+        "skills": 0,
+        "rules": 0
+      },
+      "agent_usage": [
+        {
+          "agent_id": "child-1",
+          "usage": {
+            "input_tokens": 1072784,
+            "cached_input_tokens": 1043020,
+            "output_tokens": 3091,
+            "reasoning_output_tokens": 382,
+            "total_tokens": 1075875
+          }
+        }
+      ],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "425a2efa15ceb33111ffb10f8db797f8064189653f2e6b1aef0b98dc43ca626d",
+        "8ac26376ae1ee69fc173df064516e2ce7b920cfd59c24f56e7e176ab2048deac",
+        "a9e3c9e995400aceca2bdc3705fd304a3117e5b757b0d18f0e25a438525ef0a4",
+        "84495fa71983403671cb9bf8db6866e126be510b704fe9816b468de2f6f42dd1"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-13-C",
+      "task_id": "retry-fix",
+      "repeat": 2,
+      "arm": "C",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 4988464,
+        "cached_input_tokens": 4877018,
+        "output_tokens": 19173,
+        "reasoning_output_tokens": 5096,
+        "total_tokens": 5007637,
+        "wall_ns": 515615000000,
+        "agents": 1,
+        "uncached_input_tokens": 111446,
+        "skills": 7,
+        "rules": 5,
+        "context_bytes": 42030,
+        "context_prepare_ns": 577345458
+      },
+      "agent_usage": [
+        {
+          "agent_id": "child-1",
+          "usage": {
+            "input_tokens": 3010644,
+            "cached_input_tokens": 2960228,
+            "output_tokens": 6384,
+            "reasoning_output_tokens": 957,
+            "total_tokens": 3017028
+          }
+        }
+      ],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "a8a809a2af1d5c78b63449cfb710123a6b0293e40620f158b06be40c63b05422",
+        "c35e563490dbc841411b3d80c613ea106dd258b3edc3854685baa82e3941c7a9",
+        "db78180f840d0bb63371bcbf28f5601ad6fa0c913a97b9f5b664e3edcee6d681",
+        "9a8130e54153e983c9a89369786e796192361a1275da2d25b924af3e15ddfb90"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-14-A",
+      "task_id": "retry-fix",
+      "repeat": 2,
+      "arm": "A",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 454406,
+        "cached_input_tokens": 411246,
+        "output_tokens": 5184,
+        "reasoning_output_tokens": 1229,
+        "total_tokens": 459590,
+        "wall_ns": 119855000000,
+        "agents": 0,
+        "uncached_input_tokens": 43160,
+        "skills": 0,
+        "rules": 0
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "3bd3d8051ae865ac8b3737500dd82ff85b2eb77b10bbb498e41be8f246227e87",
+        "8ac26376ae1ee69fc173df064516e2ce7b920cfd59c24f56e7e176ab2048deac",
+        "f880b6b073740af0eed712586ceea22e373b01b113c5b003c49aa732ec1b3149",
+        "96b7c56bb028af700291a5a850bdaa6950fcf7dcde67df20c10a1377a7412778"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-15-B",
+      "task_id": "retry-fix",
+      "repeat": 2,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 593153,
+        "cached_input_tokens": 564040,
+        "output_tokens": 6407,
+        "reasoning_output_tokens": 1789,
+        "total_tokens": 599560,
+        "wall_ns": 147871000000,
+        "agents": 0,
+        "uncached_input_tokens": 29113,
+        "skills": 1,
+        "rules": 0
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "7c8fcb238ae92fbe81dc0284553c828ffb07983a363f0e406db64d60ebaeefba",
+        "d7934083b63d9c2bdc23ad1fdaa8afe72ec20d116254ee133da89fa5473cdfce",
+        "54eded9b0f439fa9d3445328a4526633d922c3cb688ecbfe11698051e82fa971",
+        "9c4f6ec5d39e00ce4ba9e05431c56a577fa689a1dab4d7442d14e111f7846426"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-16-A",
+      "task_id": "retry-fix",
+      "repeat": 3,
+      "arm": "A",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 498299,
+        "cached_input_tokens": 454884,
+        "output_tokens": 5277,
+        "reasoning_output_tokens": 1470,
+        "total_tokens": 503576,
+        "wall_ns": 123392000000,
+        "agents": 0,
+        "uncached_input_tokens": 43415,
+        "skills": 0,
+        "rules": 0
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "e605a595e9474c2e09c395f28038e7ea4d497786d129965c643ed195f8c09bf5",
+        "8ac26376ae1ee69fc173df064516e2ce7b920cfd59c24f56e7e176ab2048deac",
+        "6043162d0828aefdfd47422ced9536f76d9e506c94d29da00c9fb7edcc376e04",
+        "38f35581a029843cb183770e7521ea6cfb97d6a785f44ca8b3d80c6ec99e15bb"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-17-B",
+      "task_id": "retry-fix",
+      "repeat": 3,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 7,
+        "items_total": 7,
+        "independent_review": "PASS"
+      },
+      "metrics": {
+        "input_tokens": 927941,
+        "cached_input_tokens": 871960,
+        "output_tokens": 10323,
+        "reasoning_output_tokens": 3126,
+        "total_tokens": 938264,
+        "wall_ns": 229687000000,
+        "agents": 1,
+        "uncached_input_tokens": 55981,
+        "skills": 1,
+        "rules": 0
+      },
+      "agent_usage": [
+        {
+          "agent_id": "child-1",
+          "usage": {
+            "input_tokens": 495099,
+            "cached_input_tokens": 474659,
+            "output_tokens": 1653,
+            "reasoning_output_tokens": 411,
+            "total_tokens": 496752
+          }
+        }
+      ],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "24a522399e68243cc065ad2dd44ffbb90a818937a3085bacb73720c4f80cfeab",
+        "d7934083b63d9c2bdc23ad1fdaa8afe72ec20d116254ee133da89fa5473cdfce",
+        "d34d16509887e2ac4e6e170ad1ab0ea057694668c91eefbdc86ff6eeff9bef05",
+        "5c1690e919286d0005f669f232aa3443bdb5d78727667e9666ee7b6592f8912e"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-18-C",
+      "task_id": "retry-fix",
+      "repeat": 3,
+      "arm": "C",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "MEDIUM",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "f6d48d2d7fed2c19217bff70ff3c19d0178e499db3f79598dfd5d88acb60d031",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 7,
+        "independent_review": "FAIL"
+      },
+      "metrics": {
+        "input_tokens": 1719626,
+        "cached_input_tokens": 1633878,
+        "output_tokens": 8854,
+        "reasoning_output_tokens": 1942,
+        "total_tokens": 1728480,
+        "wall_ns": 230978000000,
+        "agents": 0,
+        "uncached_input_tokens": 85748,
+        "skills": 3,
+        "rules": 8,
+        "context_bytes": 37362,
+        "context_prepare_ns": 575223583
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "1636f653ad07e14a9671cc7d32fd5f9f7ecb270f748f7c61ac8c03f4889830bb",
+        "057039609887eab62ad8e714ac048bcd7a1077ee56c04d9e2e2af69efad78c7c",
+        "162539a3fe37d9327fc91141ff866965c1bc45f217146c3cb55780f817557439",
+        "d8843821efa51d59a277f02a23514905dbd99a8f302324479d411c3fcc4bd38c"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-19-C",
+      "task_id": "flag-audit-docs",
+      "repeat": 1,
+      "arm": "C",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "SIMPLE",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 6,
+        "independent_review": "PASS"
+      },
+      "metrics": {
+        "input_tokens": 1873813,
+        "cached_input_tokens": 1790612,
+        "output_tokens": 7835,
+        "reasoning_output_tokens": 1044,
+        "total_tokens": 1881648,
+        "wall_ns": 206491000000,
+        "agents": 0,
+        "uncached_input_tokens": 83201,
+        "skills": 4,
+        "rules": 4,
+        "context_bytes": 29920,
+        "context_prepare_ns": 524826459
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "1533ae3d4bb384bcaf7c97a0f10ed17e88d7cf9938e004127f18fdbbe19468f7",
+        "1832e22c4d3635d55aacd11aab120aca71cdcf78fffd3e883cf4ae1e7cf7fb6c",
+        "bc1ca01366943922d9e7e1521ce8b90d3b9dbad2f46cc635c4e0a83948c09e89",
+        "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-20-A",
+      "task_id": "flag-audit-docs",
+      "repeat": 1,
+      "arm": "A",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "SIMPLE",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 6,
+        "independent_review": "PASS"
+      },
+      "metrics": {
+        "input_tokens": 368705,
+        "cached_input_tokens": 326958,
+        "output_tokens": 3646,
+        "reasoning_output_tokens": 403,
+        "total_tokens": 372351,
+        "wall_ns": 86985000000,
+        "agents": 0,
+        "uncached_input_tokens": 41747,
+        "skills": 0,
+        "rules": 0
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "d25df535ec214633383a67d5e2693a17fd9d1cc1bacc5ad466e8e2f1581419b3",
+        "8ac26376ae1ee69fc173df064516e2ce7b920cfd59c24f56e7e176ab2048deac",
+        "6c4cb5c122f1d7630e1c9172a60aa95c5bab1d95c59e1998f946a9456695639b",
+        "5f0b14c400334edc0f61e0e5878bc102855822ae46ec62ee2e3f500fb0ec873c"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-21-B",
+      "task_id": "flag-audit-docs",
+      "repeat": 1,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "SIMPLE",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 6,
+        "independent_review": "PASS"
+      },
+      "metrics": {
+        "input_tokens": 505937,
+        "cached_input_tokens": 479164,
+        "output_tokens": 3931,
+        "reasoning_output_tokens": 542,
+        "total_tokens": 509868,
+        "wall_ns": 94760000000,
+        "agents": 0,
+        "uncached_input_tokens": 26773,
+        "skills": 1,
+        "rules": 0
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "5825e8774eba4a4f3529e7618971a27c67bf2660c4157627312a36ea24fed612",
+        "d7934083b63d9c2bdc23ad1fdaa8afe72ec20d116254ee133da89fa5473cdfce",
+        "5ecf60dab6d795a45495a2cea7e0df312c750901b4072ce11da8c1fa8d4a900b",
+        "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-22-A",
+      "task_id": "flag-audit-docs",
+      "repeat": 2,
+      "arm": "A",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "SIMPLE",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 6,
+        "independent_review": "PASS"
+      },
+      "metrics": {
+        "input_tokens": 365419,
+        "cached_input_tokens": 324689,
+        "output_tokens": 3319,
+        "reasoning_output_tokens": 222,
+        "total_tokens": 368738,
+        "wall_ns": 78750000000,
+        "agents": 0,
+        "uncached_input_tokens": 40730,
+        "skills": 0,
+        "rules": 0
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "9d436ed0551fc46b793ec9c50ba1546d398fc68c2194dee3056edb5b147c55ce",
+        "8ac26376ae1ee69fc173df064516e2ce7b920cfd59c24f56e7e176ab2048deac",
+        "05481cff27c7a4c16494d905025274dd1862a142009c9780e1d911d0ef0a8222",
+        "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-23-B",
+      "task_id": "flag-audit-docs",
+      "repeat": 2,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "SIMPLE",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 6,
+        "independent_review": "PASS"
+      },
+      "metrics": {
+        "input_tokens": 435188,
+        "cached_input_tokens": 387930,
+        "output_tokens": 3759,
+        "reasoning_output_tokens": 484,
+        "total_tokens": 438947,
+        "wall_ns": 87764000000,
+        "agents": 0,
+        "uncached_input_tokens": 47258,
+        "skills": 1,
+        "rules": 0
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "ebcfff0efa89eb4f6e3a94e84b1aea321d7cddb4aaef5eef7e5f2ec0924dc710",
+        "d7934083b63d9c2bdc23ad1fdaa8afe72ec20d116254ee133da89fa5473cdfce",
+        "41b5e4d153e66e4d7ec1ed7876b33e97145fcb0367a54e366e0c6a9d21f4a993",
+        "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-24-C",
+      "task_id": "flag-audit-docs",
+      "repeat": 2,
+      "arm": "C",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "SIMPLE",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 6,
+        "independent_review": "PASS"
+      },
+      "metrics": {
+        "input_tokens": 1281313,
+        "cached_input_tokens": 1214111,
+        "output_tokens": 5636,
+        "reasoning_output_tokens": 687,
+        "total_tokens": 1286949,
+        "wall_ns": 148011000000,
+        "agents": 0,
+        "uncached_input_tokens": 67202,
+        "skills": 1,
+        "rules": 10,
+        "context_bytes": 36597,
+        "context_prepare_ns": 574079333
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "f46ee02b3784f5eacd58d806f2fe61b9917216b3e9f9d7f0c39a74993db7262c",
+        "065561b47c020b16b71098683d47fa7994320ab50a15c4d8720e6246bcb69cdb",
+        "924a2f86e5142f426892320547105b3018007cd5277b2e2c4a236e9fe95e353d",
+        "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-25-B",
+      "task_id": "flag-audit-docs",
+      "repeat": 3,
+      "arm": "B",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "SIMPLE",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 6,
+        "independent_review": "PASS"
+      },
+      "metrics": {
+        "input_tokens": 521321,
+        "cached_input_tokens": 473660,
+        "output_tokens": 4746,
+        "reasoning_output_tokens": 888,
+        "total_tokens": 526067,
+        "wall_ns": 112358000000,
+        "agents": 0,
+        "uncached_input_tokens": 47661,
+        "skills": 1,
+        "rules": 0
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "d880c4df51f684e298050cafdba60e9d072e04e4c6d9d19c3f18b5e1fd79fb59",
+        "d7934083b63d9c2bdc23ad1fdaa8afe72ec20d116254ee133da89fa5473cdfce",
+        "3dc0d07598e8fbb82f8171ffaeb515b47529ea135835c282bc4be47ff448611d",
+        "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-26-C",
+      "task_id": "flag-audit-docs",
+      "repeat": 3,
+      "arm": "C",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "SIMPLE",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 6,
+        "independent_review": "PASS"
+      },
+      "metrics": {
+        "input_tokens": 1574589,
+        "cached_input_tokens": 1523257,
+        "output_tokens": 7001,
+        "reasoning_output_tokens": 674,
+        "total_tokens": 1581590,
+        "wall_ns": 189180000000,
+        "agents": 0,
+        "uncached_input_tokens": 51332,
+        "skills": 3,
+        "rules": 4,
+        "context_bytes": 27237,
+        "context_prepare_ns": 504249083
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "480b0d0f0ea4ed3824508a0716b024a755a21186706f3021b8a5a9182a086e09",
+        "771b3288348ecb9d984e8350908d4166530d7e6d1cd2385cde1a73c67f9e2077",
+        "dc047bfa5bc335c6b99b4dd087d705a66bb5f8e9c555f30bfd54d201812d7b30",
+        "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+      ]
+    },
+    {
+      "attempt_id": "sol62-series01-trial-27-A",
+      "task_id": "flag-audit-docs",
+      "repeat": 3,
+      "arm": "A",
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "status": "COMPLETED",
+      "difficulty": "SIMPLE",
+      "environment": {
+        "settings_pin": "310bafdce7fa3fa1bef988249d5055003b831eb5c375128df26437a034da107e",
+        "task_pin": "88e5f90251a9f066e30e17d93524b1429430f093091f77cca913b1bad61980a0",
+        "fixture_pin": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5",
+        "common_instructions_pin": "55cd5ce1f4ff9503f618ec228c580c17b74cfcc298d940db046aa4061fad339f",
+        "runtime_pin": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+        "client_build": "0.179.0",
+        "cache_condition": "FRESH_SESSION_PROVIDER_CACHE_OBSERVED",
+        "settings_verified": true,
+        "initial_state_verified": true
+      },
+      "quality": {
+        "mandatory_instructions_complete": null,
+        "required_tests_complete": true,
+        "items_passed": 6,
+        "items_total": 6,
+        "independent_review": "PASS"
+      },
+      "metrics": {
+        "input_tokens": 446671,
+        "cached_input_tokens": 405071,
+        "output_tokens": 3688,
+        "reasoning_output_tokens": 284,
+        "total_tokens": 450359,
+        "wall_ns": 95358000000,
+        "agents": 0,
+        "uncached_input_tokens": 41600,
+        "skills": 0,
+        "rules": 0
+      },
+      "agent_usage": [],
+      "child_overlap": "UNKNOWN",
+      "overheads_included": false,
+      "evidence_pins": [
+        "ff6eee2a3d38a0b49f18a2e353dbd0f3ec22d23b158de63f79b38da2b9a39a6b",
+        "8ac26376ae1ee69fc173df064516e2ce7b920cfd59c24f56e7e176ab2048deac",
+        "caa1ff825fe70caeb4e9f28667dc5274ac999b2f9f2ac6d872c74675321d5338",
+        "758d5193d1d3a32f093819fce7b86aa35d68f9b9be72846b541864443ed53261"
+      ]
+    }
+  ]
+}
