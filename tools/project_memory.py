@@ -71,6 +71,7 @@ def main(argv, adapter):
     sub = parser.add_subparsers(dest='operation',required=True)
     seed = sub.add_parser('remember');seed.add_argument('facts',type=Path)
     lookup = sub.add_parser('search');lookup.add_argument('query')
+    lookup.add_argument('--relevant',action='store_true',help='Check the cited sources of lexical matches only')
     recall = sub.add_parser('recall');recall.add_argument('entry_ids',nargs='+')
     sub.add_parser('checkpoints')
     restore = sub.add_parser('restore');restore.add_argument('--expected-digest',required=True)
@@ -84,12 +85,13 @@ def main(argv, adapter):
         memory=open_memory(adapter,args.project_root,args.state_dir,args.source,load=False)
         recall_method = 'recall' if args.operation!='recall' or len(args.entry_ids)==1 else 'recall_many'
         required = {'recall':recall_method,'checkpoints':'checkpoints','restore':'checkpoints'}
+        if args.operation=='search' and args.relevant:required['search']='search_relevant'
         if args.operation in required and not hasattr(memory,required[args.operation]):
             raise ValueError('This memory operation requires a newer admitted payload')
         if args.operation=='remember':
             result=remember(memory,args.facts)
         elif args.operation=='search':
-            result=search(memory,args.query,args.source)
+            result=memory.search_relevant(args.query) if args.relevant else search(memory,args.query,args.source)
         elif args.operation=='recall':
             result=memory.recall(args.entry_ids[0]) if recall_method=='recall' else memory.recall_many(args.entry_ids)
         elif args.operation=='restore':

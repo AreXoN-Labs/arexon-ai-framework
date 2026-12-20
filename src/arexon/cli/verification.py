@@ -37,7 +37,8 @@ class VerificationCLIHost:
                       else self._ledger.verify_task(task_id, gate, ticket))
             summary = "Durable metadata recorded for " + result["record_id"] + "."
             value = envelope("verify." + command)
-            value.update(project_id=task["project_id"], scope="Trusted local task metadata write")
+            value.update(project_id=task["project_id"], scope="Trusted local task metadata write",
+                         record_refs=[result["record_id"]])
             return value, summary
         observed = gate.evaluate(task, review=ticket)
         status = observed["status"]

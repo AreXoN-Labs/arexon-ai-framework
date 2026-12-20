@@ -300,12 +300,8 @@ class WorkspaceMemory:
         return self._recall_result([] if entry is None else [entry], citations,
                                    invalidated, 'EXACT_FACT_ID')
 
-    def recall_many(self, entry_ids):
-        """Read up to eight fact IDs from one stored snapshot on a fresh handle."""
-        require(not self._loaded, 'CONFLICT batch recall requires a fresh read-only handle')
-        require(type(entry_ids) in (tuple, list) and 1 <= len(entry_ids) <= 8
-                and all(type(key) is str for key in entry_ids)
-                and len(set(entry_ids)) == len(entry_ids), 'INVALID_INPUT distinct recall IDs')
+    def _read_only_snapshot(self):
+        require(not self._loaded, 'CONFLICT a fresh read-only memory handle is required')
         current, previous = self._state_bytes()
         if current is None:
             require(previous is None, 'INCOMPLETE previous generation requires explicit restore')
@@ -314,19 +310,43 @@ class WorkspaceMemory:
             memory, references, _ = self._decode(current)
         if previous is not None:
             self._decode(previous, require_ceiling=False)
+        return (current, previous), memory, references
+
+    def _observed_source_issues(self, entries, references):
+        expected = {pin['source_id']: pin for entry in entries if entry is not None for pin in entry['sources']}
+        if not expected:
+            return {}
+        selected = {key: references[key] for key in expected}
+        observed = {pin['source_id']: pin for pin in self._pins(selected, expected, allow_missing=True)}
+        return {key: dict(path=references[key], status='MISSING' if key not in observed else 'CHANGED')
+                for key in expected if observed.get(key) != expected[key]}
+
+    def search_relevant(self, query, *, limit=10):
+        """Read only the cited lineage of matching facts from one stored generation."""
+        state, memory, references = self._read_only_snapshot()
+        require(type(limit) is int and 1 <= limit <= memory._max_entries, 'INVALID_INPUT result limit')
+        matches = memory.search(query, limit=memory._max_entries, **self._access)['entries']
+        issues = self._observed_source_issues(matches, references)
+        require(self._state_bytes() == state, 'CONFLICT memory edited during search')
+        current, stale = [], []
+        for entry in matches:
+            if any(pin['source_id'] in issues for pin in entry['sources']):
+                stale.append(entry['entry_id'])
+            elif len(current) < limit:
+                current.append(entry)
+        cited = {pin['source_id']: references[pin['source_id']] for entry in current for pin in entry['sources']}
+        return dict(self._recall_result(current, cited, sorted(stale), 'DETERMINISTIC_LEXICAL'),
+                    cache_hit=False, source_scope='MATCHED_CITATIONS_CHECKED')
+
+    def recall_many(self, entry_ids):
+        """Read up to eight fact IDs from one stored snapshot on a fresh handle."""
+        require(type(entry_ids) in (tuple, list) and 1 <= len(entry_ids) <= 8
+                and all(type(key) is str for key in entry_ids)
+                and len(set(entry_ids)) == len(entry_ids), 'INVALID_INPUT distinct recall IDs')
+        state, memory, references = self._read_only_snapshot()
         entries = {key: memory.get(key, **self._access) for key in entry_ids}
-        expected = {pin['source_id']: pin for entry in entries.values() if entry is not None
-                    for pin in entry['sources']}
-        issues = {}
-        if expected:
-            selected = {key: references[key] for key in expected}
-            observed = {pin['source_id']: pin
-                        for pin in self._pins(selected, expected, allow_missing=True)}
-            issues = {key: dict(path=references[key],
-                                status='MISSING' if key not in observed else 'CHANGED')
-                      for key in expected if observed.get(key) != expected[key]}
-        require(self._state_bytes() == (current, previous),
-                'CONFLICT memory edited during recall')
+        issues = self._observed_source_issues(entries.values(), references)
+        require(self._state_bytes() == state, 'CONFLICT memory edited during recall')
 
         results, surviving, citations, invalidated = [], [], {}, []
         for key, entry in entries.items():

@@ -72,6 +72,15 @@ and retains a state-effects journal. Confirmed partial metadata is inspectable
 on failure. Without that option, preparation creates no SQLite state. Completed
 model work does not automatically change the product Task from PLANNED.
 
+## Selective cited memory search
+
+Use `project-memory search QUERY --relevant` with the existing explicit
+project, private state and source-ceiling options. Enabled native memory tools
+expose the same behavior as `search_relevant`. The query ranks stored facts
+locally, rechecks the cited sources for lexical matches, and returns only facts
+current in the same generation. It reports invalidated matching facts. The
+existing search still checks the full remembered scope.
+
 ## Read-only native task execution
 
 ```sh
@@ -148,6 +157,22 @@ extra treatment. The prepared27trial order/tasks remain unchanged; no superiorit
 or whole-token-cost claim follows from the two real documentation tasks.
 
 ## Project-local Codex MCP and passive rollups
+
+A passive registry capture accepts a private JSON object mapping project IDs
+to absolute working roots. A nested session is associated with its most
+specific registered root. Discovery includes projects with disabled
+integration and keeps unrelated bodies outside the parser.
+
+```sh
+./arexon monitor --project-roots PROJECT_ROOTS.json --headers-only
+./arexon monitor --project-roots PROJECT_ROOTS.json --since 2026-12-20 --until 2026-12-20
+```
+
+Choose `--project ID` to narrow the report after registry attribution.
+Header inventory and bounded per-session metrics are separate. A missing
+retained log, unknown session role or an exhausted capture budget remains
+visible as a scope limit. Partial rollups withhold exact-looking totals.
+
 
 Tool replies carry the AreXoN result schema version in MCP `_meta` when it
 fits the configured byte budget. The text, structured tool payload, validation

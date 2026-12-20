@@ -217,7 +217,7 @@ class SessionMonitor:
     if p.get('id')!=self.thread:raise ValueError('Foreign session')
     parent = p.get('parent_thread_id')
     source = p.get('source')
-    role = ('child' if p.get('thread_source')=='guardian_review' or isinstance(parent,str) or isinstance(source,dict) and 'subagent' in source
+    role = ('child' if p.get('thread_source') in ('guardian_review','subagent') or isinstance(parent,str) or isinstance(source,dict) and 'subagent' in source
             else 'root' if 'parent_thread_id' in p and parent is None or
                 p.get('thread_source')=='user' and isinstance(source,str) and source in ('exec','cli','vscode','appServer')
             else None)
@@ -342,6 +342,18 @@ def _open_beneath(root,relative):
  finally:os.close(current)
 
 
+def read_native_header(fd,max_bytes=2097152):
+ import os
+ # Admit the native scope before any buffered or read-ahead body access.
+ header=bytearray()
+ while len(header)<max_bytes:
+  byte=os.read(fd,1)
+  if not byte:break
+  header.extend(byte)
+  if byte==b'\n':return bytes(header)
+ raise ValueError('Incomplete canonical header')
+
+
 def _observe_descriptor(fd,thread_id,*,context=None,max_bytes=32*1024*1024,reserve=None,admit_header=None,metrics_only=False,job_turn=None):
  from pathlib import Path
  import stat,os
@@ -353,15 +365,9 @@ def _observe_descriptor(fd,thread_id,*,context=None,max_bytes=32*1024*1024,reser
   if reserve is not None:reserve(info.st_size)
   remaining=info.st_size
   if admit_header is not None:
-   # Read precisely the canonical header before permitting buffered body reads.
-   header=bytearray()
-   while remaining and len(header)<2097153:
-    byte=os.read(fd,1)
-    if not byte:raise ValueError('Missing canonical header')
-    header.extend(byte);remaining-=1
-    if byte==b'\n':break
-   if not header.endswith(b'\n'):raise ValueError('Incomplete canonical header')
-   admitted=strict(bytes(header));admit_header(admitted);digest.update(header);observer.accept(bytes(header))
+   header=read_native_header(fd,min(remaining,2097152))
+   remaining-=len(header)
+   admit_header(strict(header));digest.update(header);observer.accept(header)
   with os.fdopen(fd,'rb',closefd=False) as stream:
    while remaining:
     raw=stream.readline(min(2097153,remaining))

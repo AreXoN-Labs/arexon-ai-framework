@@ -34,7 +34,7 @@ import zipfile
 
 WHEEL = Path(os.environ['AREXON_TEST_WHEEL']).resolve() if os.environ.get('AREXON_TEST_WHEEL') else None
 PAYLOAD_PROFILE = os.environ.get('AREXON_TEST_PAYLOAD','bp04')
-APP_VERSION = {'alpha-local': '0.1.0a5', 'daily-local': '0.1.0a8'}.get(PAYLOAD_PROFILE, '0.1.0a4')
+APP_VERSION = {'alpha-local': '0.1.0a5', 'daily-local': '0.1.0a9'}.get(PAYLOAD_PROFILE, '0.1.0a4')
 TEMP_ROOT = Path(os.environ.get('AREXON_TEST_TEMP') or tempfile.gettempdir()).resolve()
 
 

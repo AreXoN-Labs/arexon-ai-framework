@@ -1,0 +1,173 @@
+"""Registry-scoped native sessions, without loading a framework profile."""
+import importlib.util
+import json
+import os
+from datetime import date
+from pathlib import Path
+import tempfile
+import unittest
+
+TOOLS = Path(__file__).resolve().parents[1] / 'tools'
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, TOOLS / (name + '.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+monitor, observer = load('monitor_report'), load('session_monitor')
+
+
+class RegisteredMonitorTests(unittest.TestCase):
+    def setUp(self):
+        owned = tempfile.TemporaryDirectory()
+        self.addCleanup(owned.cleanup)
+        self.logs = Path(owned.name).resolve()
+        self.parent = self.logs / 'workspace'
+        self.child = self.parent / 'component'
+        self.other = self.logs / 'inactive'
+        self.projects = {'parent': self.parent, 'component': self.child, 'inactive': self.other}
+
+    def write(self, number, cwd, *, day='2026/12/20', stamp='2026-12-20T01:00:00Z',
+              source='exec', thread_source='user', parent=None):
+        thread = '01234567-0123-4567-89ab-' + f'{number:012d}'
+        folder = self.logs / day
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / ('rollout-2026-12-20T01-00-00-' + thread + '.jsonl')
+        events = [
+            ('session_meta', dict(id=thread, cwd=str(cwd), source=source,
+                                  thread_source=thread_source, parent_thread_id=parent)),
+            ('event_msg', dict(type='task_started', turn_id='turn')),
+            ('event_msg', dict(type='token_count', info={'total_token_usage': dict(
+                input_tokens=8, cached_input_tokens=0, output_tokens=4,
+                reasoning_output_tokens=0, total_tokens=12)})),
+            ('event_msg', dict(type='task_complete', turn_id='turn', duration_ms=0)),
+        ]
+        path.write_text(''.join(json.dumps(dict(timestamp=stamp, type=kind, payload=payload)) + '\n'
+                                for kind, payload in events))
+        return thread
+
+    def inspect(self, **args):
+        return monitor.inspect_registered_logs(self.projects, log_root=self.logs, observer=observer,
+                                              since=date(2026, 12, 20), until=date(2026, 12, 20), **args)
+
+    def test_inactive_project_nested_roots_and_native_origins_are_visible(self):
+        code = self.write(1, self.other / 'subdir')
+        root = self.write(2, self.parent, source='cli')
+        child = self.write(3, self.child / 'src', source='vscode')
+        review = self.write(4, self.child, source={'subagent': 'review'},
+                            thread_source='guardian_review', parent=child)
+        self.write(5, self.parent.with_name('workspace-other'))
+        report = self.inspect()
+        rows = {x['session']: x for x in report['sessions']}
+        self.assertEqual(set(rows), {code, root, child, review})
+        self.assertEqual(rows[code]['project'], str(self.other))
+        self.assertEqual(rows[child]['project'], str(self.child))
+        self.assertEqual(rows[review]['role'], 'child')
+        self.assertEqual(rows[code]['cached_input_tokens'], 0)
+        self.assertEqual(sum(m['metrics']['total_tokens']['value'] for m in report['projects']), 36)
+        self.assertEqual(report['coverage']['projects'], {
+            'parent': dict(matched=1, reported=1),
+            'component': dict(matched=2, reported=2),
+            'inactive': dict(matched=1, reported=1),
+        })
+        only_parent = self.inspect(project_id='parent')
+        self.assertEqual([x['session'] for x in only_parent['sessions']], [root])
+
+    def test_utc_window_handles_neighbor_directory_and_reports_empty_scope(self):
+        thread = self.write(1, self.parent, day='2026/12/19')
+        self.write(2, self.parent, stamp='2026-12-21T00:00:00Z')
+        report = self.inspect()
+        self.assertEqual([x['session'] for x in report['sessions']], [thread])
+        self.assertEqual(report['coverage']['projects']['inactive'], dict(matched=0, reported=0))
+
+    def test_duplicate_identity_is_withheld_and_budget_omissions_are_visible(self):
+        from unittest.mock import patch
+        original = self.write(1, self.parent)
+        self.write(1, self.parent, day='2026/12/19')
+        self.write(2, self.parent)
+        self.write(3, self.other)
+        with patch.object(monitor, '_MAX_LOGS', 1):
+            report = self.inspect()
+        self.assertEqual(len(report['sessions']), 1)
+        self.assertEqual({row['status'] for row in report['failures']},
+                         {'DUPLICATE_SESSION_ID', 'RECENT_SESSIONS_LIMIT'})
+        self.assertNotIn(original, [row['session'] for row in report['sessions']])
+        self.assertEqual(sum(p['matched'] for p in report['coverage']['projects'].values()), 3)
+        self.assertEqual(report['coverage']['status'], 'PARTIAL')
+
+    def test_coverage_inventory_leaves_session_bodies_unread(self):
+        from unittest.mock import patch
+        self.write(1, self.other)
+        self.write(2, self.other.with_name('outside'))
+        header_bytes = 0
+        for path in self.logs.glob('*/*/*/rollout-*.jsonl'):
+            with path.open('rb') as f:
+                header_bytes += len(f.readline())
+        with (patch.object(observer, '_observe_descriptor', side_effect=AssertionError('Session body opened')),
+              patch.object(os, 'read', wraps=os.read) as physical_reads):
+            report = self.inspect(headers_only=True)
+        self.assertEqual(physical_reads.call_count, header_bytes)
+        self.assertTrue(all(call.args[1] == 1 for call in physical_reads.call_args_list))
+        self.assertEqual(report['coverage']['projects']['inactive'], dict(matched=1, reported=0))
+        self.assertTrue(report['coverage']['headers_only'])
+        self.assertEqual(report['bytes_read_budget_used'], 0)
+        self.assertEqual(report['sessions'], [])
+
+    def test_explicit_child_and_earlier_body_timestamp_cannot_change_narrow_totals(self):
+        root = self.write(1, self.parent)
+        child = self.write(2, self.parent, thread_source='subagent')
+        path, = self.logs.glob(f'*/*/*/*{root}.jsonl')
+        lines = path.read_text().splitlines()
+        event = json.loads(lines[1])
+        event['timestamp'] = '2026-12-19T23:59:59Z'
+        lines[1] = json.dumps(event)
+        path.write_text('\n'.join(lines)+'\n')
+        report = self.inspect()
+        rows = {x['session']: x for x in report['sessions']}
+        self.assertEqual(rows[root]['day'], '2026-12-20')
+        self.assertEqual(rows[child]['role'], 'child')
+        self.assertEqual(report['projects'][0]['metrics']['total_tokens']['value'], 12)
+
+    def test_unknown_roles_leave_aggregates_uncertain(self):
+        self.write(1, self.parent)
+        path = self.logs / '2026/12/20'
+        unknown = self.write(2, self.parent, source='future', thread_source='future')
+        file, = path.glob(f'*{unknown}.jsonl')
+        lines = file.read_text().splitlines()
+        meta=json.loads(lines[0])
+        del meta['payload']['parent_thread_id']
+        lines[0]=json.dumps(meta)
+        file.write_text('\n'.join(lines)+'\n')
+        report = self.inspect()
+        self.assertEqual(report['coverage']['status'], 'PARTIAL')
+        self.assertEqual(report['coverage']['unknown_roles'], 1)
+        self.assertNotIn(str(self.parent), report['scanned_projects'])
+        self.assertIsNone(report['projects'][0]['metrics']['total_tokens']['value'])
+
+    def test_scope_is_revalidated_before_reading_session_body(self):
+        from unittest.mock import patch
+        thread = self.write(1, self.parent)
+        path, = self.logs.glob('*/*/*/rollout-*.jsonl')
+        native_open = observer._open_beneath
+        openings = 0
+
+        def replace_before_open(root, relative):
+            nonlocal openings
+            openings += 1
+            if openings == 2:
+                self.write(1, self.parent.with_name('unregistered'))
+                self.assertTrue(path.is_file())
+            return native_open(root, relative)
+
+        with patch.object(observer, '_open_beneath', side_effect=replace_before_open):
+            report = self.inspect()
+        self.assertEqual(report['sessions'], [])
+        self.assertEqual(report['failures'], [dict(session=thread, status='ValueError')])
+        self.assertEqual(report['coverage']['status'], 'PARTIAL')
+
+
+if __name__ == '__main__':
+    unittest.main()

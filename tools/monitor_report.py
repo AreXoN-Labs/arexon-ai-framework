@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import sys
 
 
@@ -20,10 +21,13 @@ _LABELS = ('Total tokens', 'Uncached input', 'Cached input', 'Output tokens', 'R
 _ROLLOUT = re.compile(r'rollout-.*-([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})\.jsonl')
 _MAX_LOGS = 100
 _MAX_BYTES = 64 * 1024 * 1024
+_MAX_HEADERS = 4096
+_MAX_HEADER_BYTES = 2 * 1024 * 1024
+_MAX_DISCOVERY_BYTES = 16 * 1024 * 1024
 
 
-def inspect_logs(paths, *, log_root, observer, since=None, until=None):
-    if not 1 <= len(paths) <= _MAX_LOGS:
+def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_bindings=None):
+    if len(paths) > _MAX_LOGS or not paths and project_bindings is None:
         raise ValueError(f'Select 1–{_MAX_LOGS} session logs')
     if since and until and since > until:
         raise ValueError('Start date must not follow end date')
@@ -49,9 +53,15 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None):
             raise ValueError('Duplicate session ID in input')
         seen.add(thread)
         relative = path.relative_to(root) if path.is_absolute() else path
+        binding = None if project_bindings is None else project_bindings[thread]
+        def admit_header(row):
+            _, cwd, day, _ = _project_header(row, thread)
+            if (cwd, day) != binding[1:]:
+                raise ValueError('Registered session changed before observation')
         try:
             descriptor = observer._open_beneath(root, relative)
-            result = observer._observe_descriptor(descriptor, thread, reserve=reserve, metrics_only=True)
+            result = observer._observe_descriptor(descriptor, thread, reserve=reserve, metrics_only=True,
+                                                  admit_header=admit_header if binding is not None else None)
         except (OSError, ValueError, UnicodeError, KeyError) as error:
             failures.append(dict(session=thread, status=type(error).__name__))
             continue
@@ -61,7 +71,7 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None):
         if not identity or started is None:
             failures.append(dict(session=thread, status='UNKNOWN_SESSION_IDENTITY'))
             continue
-        day = datetime.fromtimestamp(started/1_000_000,timezone.utc).date()
+        day = binding[2] if binding is not None else datetime.fromtimestamp(started/1_000_000,timezone.utc).date()
         if (since and day < since) or (until and day > until):
             continue
         current = result['status']=='OBSERVED' and result['complete_snapshot'] and result['completed_event_observed']
@@ -70,7 +80,7 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None):
         operations = result['observed_operations'] if current else {}
         context = result.get('context') or {}
         span = result.get('session_record_wall_ns') if current else None
-        sessions[thread] = dict(session=thread, project=identity, day=day.isoformat(),
+        sessions[thread] = dict(session=thread, project=identity if binding is None else binding[0], day=day.isoformat(),
                                 role=result['session_role'] or 'UNKNOWN',
                                 status='OBSERVED' if current else 'PARTIAL',
                                 kind=result.get('session_kind'),
@@ -92,6 +102,136 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None):
                 capture=dict(since=since.isoformat() if since else None, until=until.isoformat() if until else None,
                              generated_utc=datetime.now(timezone.utc).isoformat(timespec='seconds')),
                 scope='Native local logs, totals by UTC session start, root sessions only in rollups')
+
+
+def _project_header(row, expected_thread):
+    payload = row.get('payload') if type(row) is dict and row.get('type') == 'session_meta' else None
+    if type(payload) is not dict or payload.get('id') != expected_thread:
+        raise ValueError('Unconfirmed session header')
+    cwd, timestamp = payload.get('cwd'), row.get('timestamp')
+    if (type(cwd) is not str or not Path(cwd).is_absolute() or '..' in Path(cwd).parts
+            or '\0' in cwd or type(timestamp) is not str or not 1 <= len(timestamp) <= 64):
+        raise ValueError('Invalid native session scope')
+    started = datetime.fromisoformat(timestamp.replace('Z', '+00:00'))
+    if started.tzinfo is None:
+        raise ValueError('Native session time requires a timezone')
+    source = payload.get('source')
+    auxiliary = (payload.get('thread_source') in ('guardian_review', 'subagent')
+                 or isinstance(payload.get('parent_thread_id'), str)
+                 or isinstance(source, dict) and 'subagent' in source)
+    return started, cwd, started.astimezone(timezone.utc).date(), auxiliary
+
+
+def inspect_registered_logs(project_roots, *, log_root, observer, since=None, until=None, project_id=None, headers_only=False):
+    """Discover canonical native headers for all registered roots independently of activation."""
+    if type(project_roots) is not dict or not 1 <= len(project_roots) <= 256:
+        raise ValueError('Supply 1–256 registered project roots')
+    roots = {}
+    for key, path in project_roots.items():
+        if type(key) is not str or re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',key) is None or not isinstance(path,(str,Path)):
+            raise ValueError('Invalid registered project entry')
+        path = Path(path)
+        if (not path.is_absolute() or len(path.parts) < 2 or '..' in path.parts
+                or '\0' in str(path) or path in roots):
+            raise ValueError('Invalid or duplicate project identity')
+        roots[path] = key
+    if project_id is not None and project_id not in project_roots:
+        raise ValueError('Unknown registered project')
+    if since and until and since > until:
+        raise ValueError('Start date must not follow end date')
+    matched = {key: set() for key in project_roots if project_id is None or key == project_id}
+    root = Path(log_root).absolute()
+    if not root.is_dir():
+        raise ValueError('Native log directory is unavailable')
+    candidates, seen_ids, duplicate_ids = {}, set(), set()
+    headers = header_bytes = unknown_headers = 0
+    truncated = False
+    for path in root.glob('[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]/rollout-*.jsonl'):
+        relative = path.relative_to(root)
+        try:
+            folder_day = date(*map(int, relative.parts[:3]))
+        except ValueError:
+            continue
+        # The filename directories use local dates; the report uses UTC.
+        if (since and (since-folder_day).days>1) or (until and (folder_day-until).days>1):
+            continue
+        parsed = _ROLLOUT.fullmatch(path.name)
+        if parsed is None:
+            continue
+        if headers == _MAX_HEADERS or header_bytes == _MAX_DISCOVERY_BYTES:
+            truncated = True
+            break
+        headers += 1
+        thread = parsed[1]
+        try:
+            fd=observer._open_beneath(root,relative)
+            info=None
+            try:
+                info=os.fstat(fd)
+                if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                    raise ValueError('Untrusted session file')
+                available=min(info.st_size,_MAX_HEADER_BYTES,_MAX_DISCOVERY_BYTES-header_bytes)
+                raw=observer.read_native_header(fd,available)
+            finally:
+                try:
+                    if info is not None and stat.S_ISREG(info.st_mode):
+                        header_bytes+=os.lseek(fd,0,os.SEEK_CUR)
+                finally:
+                    os.close(fd)
+            started, cwd, day, auxiliary = _project_header(observer.strict(raw), thread)
+        except (OSError, ValueError, UnicodeError, KeyError):
+            unknown_headers += 1
+            continue
+        if (since and day < since) or (until and day > until):
+            continue
+        if thread in seen_ids:
+            duplicate_ids.add(thread)
+        seen_ids.add(thread)
+        location = Path(cwd)
+        project = next((p for p in (location, *location.parents) if p in roots), None)
+        if project is None:
+            continue
+        key = roots[project]
+        if key in matched:
+            matched[key].add(thread)
+        candidates.setdefault(thread, (key, path, (str(project), cwd, day), started, auxiliary))
+
+    selected = [(thread, item) for thread, item in candidates.items() if thread not in duplicate_ids and item[0] in matched]
+    selected.sort(key=lambda pair: (not pair[1][4], pair[1][3], pair[0]), reverse=True)
+    chosen = [] if headers_only else selected[:_MAX_LOGS]
+    report = inspect_logs([item[1] for _,item in chosen], log_root=root, observer=observer,
+                          since=since, until=until, project_bindings={thread:item[2] for thread,item in chosen})
+    failures = report['failures']
+    failures.extend(dict(session=thread, status='DUPLICATE_SESSION_ID') for thread in sorted(duplicate_ids)
+                    if any(thread in threads for threads in matched.values()))
+    if not headers_only:
+        failures.extend(dict(session=thread, status='RECENT_SESSIONS_LIMIT') for thread,_ in selected[_MAX_LOGS:])
+    reported = defaultdict(int)
+    uncertain_roles = set()
+    for row in report['sessions']:
+        key=roots[Path(row['project'])]
+        reported[key] += 1
+        if row['role']=='UNKNOWN':
+            uncertain_roles.add(key)
+    counts={key:dict(matched=len(ids),reported=reported[key]) for key,ids in matched.items()}
+    partial_rows=sum(row['status']=='PARTIAL' for row in report['sessions'])
+    inventory_complete=not (headers_only or truncated or unknown_headers)
+    covered={str(root) for root,key in roots.items() if inventory_complete and key in counts
+             and counts[key]['matched']==counts[key]['reported'] and key not in uncertain_roles}
+    report['scanned_projects']=sorted(covered)
+    report['project_profiles']=[dict(id=key,project=str(root)) for root,key in roots.items() if key in matched]
+    metrics_incomplete=not headers_only and (len(covered)!=len(matched) or partial_rows)
+    report['coverage']=dict(status='PARTIAL' if truncated or unknown_headers or failures or metrics_incomplete else 'OBSERVED',
+                            headers_only=headers_only,headers=headers,header_bytes=header_bytes,
+                            unknown_headers=unknown_headers,discovery_limit_reached=truncated,
+                            partial_rows=partial_rows,unknown_roles=report['unknown_roles'],projects=counts)
+    for group in report['projects']:
+        if group['group'] not in covered:
+            for metric in group['metrics'].values():metric['value']=None
+    if len(covered)!=len(matched):
+        for group in report['periods']:
+            for metric in group['metrics'].values():metric['value']=None
+    return report
 
 
 def framework_capabilities(path):
@@ -205,7 +345,11 @@ def main(argv=None):
     observer = importlib.util.module_from_spec(spec); spec.loader.exec_module(observer)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--log-root', type=Path, default=Path.home()/'.codex/sessions')
-    parser.add_argument('--session-log', type=Path, action='append', required=True)
+    inputs=parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--session-log', type=Path, action='append')
+    inputs.add_argument('--project-roots', type=Path, help='Private JSON object mapping project IDs to absolute roots')
+    parser.add_argument('--project', help='Registered project ID to report')
+    parser.add_argument('--headers-only', action='store_true', help='Inventory registered session headers without reading metrics')
     parser.add_argument('--since', type=date.fromisoformat)
     parser.add_argument('--until', type=date.fromisoformat)
     parser.add_argument('--html', type=Path)
@@ -213,16 +357,31 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.refresh and args.html is None:
         parser.error('--refresh requires --html')
+    if (args.project is not None or args.headers_only) and args.project_roots is None:
+        parser.error('--project and --headers-only require --project-roots')
+    if args.headers_only and args.html:
+        parser.error('--headers-only produces a JSON inventory')
     try:
-        report = inspect_logs(args.session_log, log_root=args.log_root, observer=observer,
-                              since=args.since, until=args.until)
+        if args.project_roots is None:
+            report=inspect_logs(args.session_log, log_root=args.log_root, observer=observer,
+                                since=args.since, until=args.until)
+        else:
+            descriptor=os.open(args.project_roots,os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            with os.fdopen(descriptor,'rb') as stream:
+                info=os.fstat(stream.fileno())
+                if not stat.S_ISREG(info.st_mode) or info.st_size>1024*1024:
+                    raise ValueError('Expected a bounded project roots file')
+                roots=observer.strict(stream.read(1024*1024+1))
+            report=inspect_registered_logs(roots, log_root=args.log_root, observer=observer,
+                                           since=args.since, until=args.until, project_id=args.project,
+                                           headers_only=args.headers_only)
         if args.html:
             write_html(args.html, report, refresh=args.refresh)
         else:
             print(json.dumps(report,indent=2))
     except (ValueError, OSError) as error:
         parser.error(str(error))
-    return 2 if report['failures'] else 0
+    return 2 if report['failures'] or report.get('coverage', {}).get('status')=='PARTIAL' else 0
 
 
 if __name__ == '__main__':

@@ -133,6 +133,54 @@ class WorkspaceMemoryTests(unittest.TestCase):
         loaded = self.open(**options)
         self.assert_code('CONFLICT', lambda: loaded.recall_many(['operator']))
 
+    def test_relevant_search_skips_unrelated_sources_and_fills_stale_matches(self):
+        from arexon.context import workspace_memory
+        (self.root / 'archive.md').write_bytes(b'Independent archive')
+        options = self.options | {'source_paths': ['code.py', 'notes.md', 'archive.md']}
+        writer = self.open(**options)
+        writer.remember('preferred', 'Deployment decision first', paths=['code.py'])
+        writer.remember('fallback', 'Deployment detail', paths=['notes.md'])
+        writer.remember('also-safe', 'Deployment note', paths=['notes.md'])
+        writer.remember('unrelated', 'Archive policy', paths=['archive.md'])
+        writer.save()
+        stored = (self.state / 'memory.json').read_bytes()
+        (self.root / 'code.py').write_bytes(b'VALUE = 2\n')
+        fresh = WorkspaceMemory(self.project, self.root, self.state, **options)
+        with patch.object(workspace_memory, '_read', wraps=workspace_memory._read) as observed:
+            result = fresh.search_relevant('deployment decision', limit=2)
+        paths = ['/'.join(call.args[1]) for call in observed.call_args_list]
+        self.assertCountEqual(paths, ['code.py','notes.md'])
+        self.assertEqual([row['entry_id'] for row in result['entries']], ['also-safe', 'fallback'])
+        self.assertEqual(result['invalidated_entry_ids'], ['preferred'])
+        self.assertEqual(result['source_scope'], 'MATCHED_CITATIONS_CHECKED')
+        self.assertEqual((self.state / 'memory.json').read_bytes(), stored)
+        with patch.object(workspace_memory, '_read', wraps=workspace_memory._read) as observed:
+            empty = fresh.search_relevant('no lexical match')
+        self.assertEqual(empty['entries'], [])
+        observed.assert_not_called()
+
+    def test_relevant_search_rejects_concurrent_fact_withdrawal(self):
+        from arexon.context import workspace_memory
+        writer = self.open()
+        self.remember(writer)
+        writer.save()
+        fresh = WorkspaceMemory(self.project, self.root, self.state, **self.options)
+        read = workspace_memory._read
+        withdrawn = False
+
+        def change_generation(*args, **kwargs):
+            nonlocal withdrawn
+            result = read(*args, **kwargs)
+            if not withdrawn:
+                withdrawn = True
+                self.assertEqual(writer.forget('fact'), ['fact'])
+                writer.save()
+            return result
+
+        with patch.object(workspace_memory, '_read', side_effect=change_generation):
+            self.assert_code('CONFLICT', lambda: fresh.search_relevant('VALUE'))
+        self.assertEqual(fresh.search_relevant('VALUE')['entries'], [])
+
     def test_first_lazy_search_rechecks_each_source_once_but_later_search_is_fresh(self):
         memory = self.open()
         self.remember(memory)

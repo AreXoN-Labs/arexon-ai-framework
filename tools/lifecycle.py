@@ -21,8 +21,8 @@ import zipfile
 REPO = Path(__file__).resolve().parents[1]
 VERSION = '0.1.0a4'  # Preserved recipes and receipts.
 ALPHA_VERSION = '0.1.0a5'
-DAILY_VERSION = '0.1.0a8'
-PREVIOUS_DAILY_VERSIONS = ('0.1.0a7', '0.1.0a6')
+DAILY_VERSION = '0.1.0a9'
+PREVIOUS_DAILY_VERSIONS = ('0.1.0a8', '0.1.0a7', '0.1.0a6')
 DIST = 'arexon_ai_framework-0.1.0a4.dist-info'
 APP_FILES = {'arexon_bootstrap.py','arexon/__init__.py','arexon/cli/__init__.py',
              'arexon/installation/__init__.py','arexon/contracts/__init__.py',

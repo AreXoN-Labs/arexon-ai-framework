@@ -63,7 +63,7 @@ class DurableTaskStateTests(unittest.TestCase):
             issuer = object()
             gate = TaskGate(
                 task, packet['acceptance'], packet['subjects'], contracts=setup['contracts'],
-                read_subject=lambda record: (1, raw_by_id[record['record_id']]),
+                read_subject=lambda record: (1, raw_by_id[record['record_id']]) if record['record_id'] in raw_by_id else None,
                 observe_instructions=lambda record: identity('observed original pages'),
                 verify_review=lambda ticket, intent: admission.check_approval(ticket, intent),
                 author_id=task['owner']['actor_id'], actor_id=ACTOR,
@@ -85,12 +85,21 @@ class DurableTaskStateTests(unittest.TestCase):
             validate_record(value)
             self.assertEqual(value['outcome'], 'OK')
             historical = ledger.record_review(key, gate, ticket)
+            self.assertEqual(value['record_refs'][0], historical['record_id'])
             self.assertTrue(ledger.record_review(key, gate, ticket)['replayed'])
             fresh_host = TaskLedger(project_root, state, project)
             record = fresh_host.get_record(historical['record_id'])
             self.assertEqual(record['freshness'], 'UNVERIFIED')
             with self.assertRaises(ContractError):
                 fresh_host.verify_task(key, gate, record)
+            unavailable = raw_by_id.pop(task['acceptance_artifact_id'])
+            refusal, _ = result_for(['verify', 'evaluate', '--task', key], None,
+                                    verification_host=host)
+            self.assertEqual(refusal['outcome'], 'INCOMPLETE')
+            with self.assertRaises(ContractError):
+                result_for(['verify', 'complete', '--task', key], None, verification_host=host)
+            self.assertEqual(fresh_host.get_record(key)['state'], 'OBSERVED')
+            self.assertEqual(unavailable, acceptance)
             raw_by_id[task['acceptance_artifact_id']] = b'changed artifact'
             with self.assertRaises(ContractError):
                 fresh_host.verify_task(key, gate, ticket)
@@ -101,6 +110,7 @@ class DurableTaskStateTests(unittest.TestCase):
                                   verification_host=host)
             validate_record(value)
             self.assertEqual(value['outcome'], 'OK')
+            self.assertEqual(value['record_refs'][0], key)
             self.assertEqual(fresh_host.get_record(key)['state'], 'VERIFIED')
             self.assertEqual(fresh_host.get_record(key)['revision'], 4)
             self.assertEqual(fresh_host.get_record(historical['record_id']), record)

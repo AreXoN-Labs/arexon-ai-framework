@@ -90,6 +90,36 @@ class AutomationInstalledTests(unittest.TestCase):
         self.call(again,'arexon_memory',dict(operation='forget',entry_id='source-fact',sources=['note.md']))
         self.assertNotIn('source-fact',json.dumps(self.call(again,'arexon_memory',dict(operation='search',query='synthetic',sources=['note.md']))))
 
+    def test_relevant_memory_search_qualifies_matching_sources_after_restart(self):
+        peer=self.root/'peer.md'
+        peer.write_text('The independent policy.')
+        sources=['note.md','peer.md']
+        private=self.root/'.arexon-session'
+        private.mkdir(mode=0o700)
+        state=private/'memory';state.mkdir(mode=0o700)
+        from arexon.cli.local import ACTOR,CONFIG,POLICY
+        from arexon.context.workspace_memory import WorkspaceMemory
+        from arexon.contracts.validation import identity
+        project=self.daily._catalog_project(self.root)
+        memory=WorkspaceMemory(project,self.root,state,owner=ACTOR,source_paths=sources,
+            permission_scope=identity(dict(project=project['project_id'],purpose='explicit-workspace-facts-v1',
+                                           policy=POLICY,owner=ACTOR)),
+            actor=ACTOR,policy_digest=POLICY,config_digest=CONFIG)
+        memory.remember('unrelated','An archive record',paths=['note.md'])
+        memory.remember('independent','Deployment policy is local',paths=['peer.md'])
+        memory.save()
+        client=self.connect()
+        (self.root/'note.md').write_bytes(b'Changed unrelated owned source.')
+        found=self.call(client,'arexon_memory',dict(operation='search_relevant',query='deployment',sources=sources))
+        self.assertEqual([row['entry_id'] for row in found['entries']], ['independent'])
+        self.assertEqual(found['source_scope'], 'MATCHED_CITATIONS_CHECKED')
+        self.assertEqual(found['invalidated_entry_ids'], [])
+        self.assertEqual(set(found['cited_sources'].values()), {'peer.md'})
+        peer.write_text('Changed independent policy')
+        stale=self.call(client,'arexon_memory',dict(operation='search_relevant',query='deployment',sources=sources))
+        self.assertEqual(stale['entries'], [])
+        self.assertEqual(stale['invalidated_entry_ids'], ['independent'])
+
     def test_batch_memory_returns_shared_source_provenance_and_per_fact_status(self):
         client=self.connect()
         peer=self.root/'peer.md'

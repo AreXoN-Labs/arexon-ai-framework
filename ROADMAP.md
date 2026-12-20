@@ -1,5 +1,10 @@
 # AreXoN AI Framework — Development Roadmap
 
+The [0.1.0a9 local candidate](docs/reports/sm01-local-qualification.md#local-a9-candidate)
+qualifies registry-scoped passive observation and optional cited search in an
+isolated macOS installation. Central daily use remains on the accepted a8.
+The next local work continues qualification of the remaining scoped criteria.
+
 The [0.1.0a8 local candidate](docs/reports/sm01-local-qualification.md#local-alpha-010a8)
 groups source-checked decision recall and records remaining criteria for all 18
 core capabilities. The controlled central installation now uses a8. The

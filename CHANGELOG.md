@@ -6,6 +6,14 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Prepare the isolated macOS 0.1.0a9 candidate with a retained a8 rollback path.
+- Include native sessions from registered projects with inactive integration and
+  attribute nested directories by their most specific registered root.
+- Withhold full Dashboard totals when the native registry capture is incomplete.
+- Add optional lexical search that rechecks cited sources of matching project
+  facts and preserves the existing whole-memory freshness check.
+- Link successful task verification responses to their durable record IDs.
+
 - Add opt-in read-only native task execution with a digest-bound process exit
   receipt and separate observation of native terminal events.
 - Use native instruction and user-text provenance in job observations. Record

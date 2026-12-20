@@ -152,19 +152,21 @@ function show(value, key) {
   if (key.endsWith("_ms")) return fmt.format(value / 1000) + " s";
   return fmt.format(value);
 }
-function cellMetric(rows, key) {
+function cellMetric(rows, key, scopeKnown = true) {
+  if (!scopeKnown) return "UNKNOWN";
   if (key === "cache") return show(ratio(total(rows,"cached_input_tokens"), total(rows,"uncached_input_tokens")),key);
   const known = rows.filter(row => row[key] != null).length;
   return known < rows.length ? "UNKNOWN (" + known + "/" + rows.length + ")" : show(total(rows,key),key);
 }
-function activity(rows) {
+function activity(rows, scopeKnown = true) {
   const known = rows.filter(row => row.arexon_mcp_calls != null);
   const count = known.reduce((n,row) => n + row.arexon_mcp_calls,0);
   if (!known.length) return "UNKNOWN";
-  if (known.length === rows.length) return count ? tr("Observed") + " · " + fmt.format(count) : "0";
+  if (scopeKnown && known.length === rows.length) return count ? tr("Observed") + " · " + fmt.format(count) : "0";
   return count ? "≥" + fmt.format(count) + " · " + tr("Partial counters") : "UNKNOWN";
 }
 function sessionsCount(rows, scopeKnown) {
+  if (report.coverage && !scopeKnown) return rows.length ? "≥" + fmt.format(rows.length) : "UNKNOWN";
   return rows.length || scopeKnown ? fmt.format(rows.length) : "UNKNOWN";
 }
 function table(container, headers, rows) {
@@ -192,8 +194,8 @@ function bucket(day, scale) {
   }
   return day;
 }
-function chart(groups) {
-  const known = groups.map(([key,rows]) => [key,tokenFields.map(field => total(rows,field))]);
+function chart(groups, scopeKnown) {
+  const known = groups.map(([key,rows]) => [key,tokenFields.map(field => scopeKnown ? total(rows,field) : null)]);
   const max = Math.max(1,...known.map(([,v]) => v.every(n => n != null) ? v.reduce((a,b) => a+b,0) : 0));
   const fragment = document.createDocumentFragment();
   for (const [label,values] of known) {
@@ -222,12 +224,14 @@ function update() {
                  (!until || (firstDay && lastDay && until >= firstDay && until <= lastDay));
   const unknownRole = key => accepted.some(row => row.role === "UNKNOWN" && (!key || row.project === key));
   const covered = key => !invalid && inside && report.failures.length === 0 && scanned.has(key) && !unknownRole(key);
-  const allCovered = selected ? covered(selected) : scanned.size > 0 && !invalid && inside &&
-    !report.failures.length && !unknownRole();
+  const allCovered = selected ? covered(selected) : projects.length > 0 && projects.every(covered);
+  const metricsCovered = !report.coverage || allCovered;
+  const countIssues = report.failures.length + (report.coverage?.unknown_headers || 0) +
+    (report.coverage?.discovery_limit_reached ? 1 : 0);
   node("scope").textContent = invalid ? tr("From must be on or before Through.") :
-    `${tr("Main sessions")}: ${sessionsCount(roots,allCovered)} · ${tr("Auxiliary or unknown")}: ${sessionsCount(accepted.filter(s=>s.role!=="root"),allCovered)} · ${tr("Log issues")}: ${report.failures.length}`;
+    `${tr("Main sessions")}: ${sessionsCount(roots,allCovered)} · ${tr("Auxiliary or unknown")}: ${sessionsCount(accepted.filter(s=>s.role!=="root"),allCovered)} · ${tr("Log issues")}: ${countIssues}`;
   const cards = [["Observed sessions",sessionsCount(roots,allCovered)], ...[0,1,2,3,4,6,7].map(i => {
-    const [key,title] = metrics[i]; return [title,cellMetric(roots,key)];
+    const [key,title] = metrics[i]; return [title,cellMetric(roots,key,metricsCovered)];
   })];
   node("kpis").replaceChildren(...cards.map(([label,value]) => {
     const card = el("dl"); card.className = "kpi"; card.append(el("dt",tr(label)),el("dd",value)); return card;
@@ -239,15 +243,15 @@ function update() {
     time.get(key).push(row);
   }
   const grouped = [...time].sort(([a],[b]) => a.localeCompare(b));
-  chart(grouped);
+  chart(grouped,metricsCovered);
   const headings = metrics.map(([,title]) => title);
-  const values = rows => metrics.map(([key]) => cellMetric(rows,key));
+  const values = (rows,scopeKnown) => metrics.map(([key]) => cellMetric(rows,key,scopeKnown));
   table("periods",[scale === "week" ? "Week from" : scale === "month" ? "Month" : "UTC day","Sessions",...headings],
-        grouped.map(([key,rows]) => [key,fmt.format(rows.length),...values(rows)]));
+        grouped.map(([key,rows]) => [key,sessionsCount(rows,allCovered),...values(rows,metricsCovered)]));
   table("projects",["Project","Availability","MCP activity","Sessions",...headings],
         projects.filter(key => !selected || selected === key).map(key => {
           const rows = roots.filter(row => row.project === key);
-          return [name(key),tr(roster.get(key)?.availability || "UNKNOWN"),activity(rows),sessionsCount(rows,covered(key)),...values(rows)];
+          return [name(key),tr(roster.get(key)?.availability || "UNKNOWN"),activity(rows,!report.coverage || covered(key)),sessionsCount(rows,covered(key)),...values(rows,!report.coverage || covered(key))];
         }));
   const auxiliary = accepted.filter(s => s.role !== "root");
   const detailed = rows => rows.map(s => [name(s.project),s.session,s.day,tr(s.kind || s.role),tr(s.status),show(s.models),show(s.reasoning),show(s.skills),
@@ -273,11 +277,11 @@ function update() {
       const row=roster.get(key) || {}, records=accepted.filter(s => s.project===key);
       const projectRoots=records.filter(s => s.role==="root");
       return [name(key),key,tr(row.availability || "UNKNOWN"),row.version || "UNKNOWN",
-        tr(row.memory || "UNKNOWN"),last(records),sessionsCount(projectRoots,covered(key)),activity(projectRoots)];
+        tr(row.memory || "UNKNOWN"),last(records),sessionsCount(projectRoots,covered(key)),activity(projectRoots,!report.coverage || covered(key))];
     }));
   table("skills",["Project","Session","AreXoN skills"],accepted.map(s=>[name(s.project),s.session,show(s.skills)]));
   table("memory",["Project","Project memory","Memory"],managed.map(key=>[name(key),
-    tr(roster.get(key)?.memory || "UNKNOWN"),cellMetric(roots.filter(s=>s.project===key),"memory_calls")]));
+    tr(roster.get(key)?.memory || "UNKNOWN"),cellMetric(roots.filter(s=>s.project===key),"memory_calls",!report.coverage || covered(key))]));
   const framework=report.framework || {};
   const release = framework.update || {};
   const compatible = release.installed_version_checked === framework.version;

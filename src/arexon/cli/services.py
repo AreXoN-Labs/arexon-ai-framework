@@ -113,7 +113,7 @@ class ProjectServices:
         from arexon.cli.local import ACTOR,POLICY,CONFIG
         ctx.check_cancelled();sources=args.get('sources',[])
         operation=args['operation']
-        needed={'search':['query'],'recall':['entry_id'],'recall_many':['entry_ids'],
+        needed={'search':['query'],'search_relevant':['query'],'recall':['entry_id'],'recall_many':['entry_ids'],
                 'remember':['entry_id','text'],'forget':['entry_id']}
         if operation not in needed or any(key not in args for key in needed[operation]):raise ValueError('Missing operation-specific memory fields')
         if type(sources) is not list or not 1<=len(sources)<=64:raise ValueError('Explicit current source ceiling required')
@@ -122,11 +122,12 @@ class ProjectServices:
         memory=WorkspaceMemory(project,self.root,state,owner=ACTOR,permission_scope=scope,source_paths=sources,actor=ACTOR,policy_digest=POLICY,config_digest=CONFIG)
         if operation=='search':return memory.search(args['query'],limit=args.get('limit',5))
         if operation=='recall':return memory.recall(args['entry_id'])
-        if operation=='recall_many':
-            result=memory.recall_many(args['entry_ids'])
+        if operation in ('recall_many','search_relevant'):
+            result=(memory.recall_many(args['entry_ids']) if operation=='recall_many'
+                    else memory.search_relevant(args['query'],limit=args.get('limit',5)))
             if len(canonical(tool_result(result))) > DEFAULT_MAX_WIRE_BYTES - 2048:
                 return dict(status='RESPONSE_TOO_LARGE', entries=[],
-                            remedy='Request fewer decision IDs or use the owner CLI.')
+                            remedy='Request fewer results or use the owner CLI.')
             return result
         if operation=='remember':
             memory.remember(args['entry_id'],args['text'],paths=sources,parents=args.get('parents',[]));result=memory.save()
@@ -142,5 +143,5 @@ class ProjectServices:
         return MCPServer(tools,[],client_id='local-codex-project',allowed_tools=[t.name for t in tools],instructions=INSTRUCTIONS)
 
     def memory_tool(self):
-        memory=_object(dict(operation=dict(type='string',enum=['search','recall','recall_many','remember','forget']),sources=_list(width=1024),query=_text(4096),entry_id=_text(128),entry_ids=_list(8),text=_text(65536),parents=_list(),limit=dict(type='integer',minimum=1,maximum=20)),['operation','sources'])
+        memory=_object(dict(operation=dict(type='string',enum=['search','search_relevant','recall','recall_many','remember','forget']),sources=_list(width=1024),query=_text(4096),entry_id=_text(128),entry_ids=_list(8),text=_text(65536),parents=_list(),limit=dict(type='integer',minimum=1,maximum=20)),['operation','sources'])
         return RegisteredTool('arexon_memory', 'Store, search, recall by one or more exact IDs or forget explicit facts with current project sources.', memory, self.memory)
