@@ -31,7 +31,7 @@ class RegisteredMonitorTests(unittest.TestCase):
         self.projects = {'parent': self.parent, 'component': self.child, 'inactive': self.other}
 
     def write(self, number, cwd, *, day='2026/12/20', stamp='2026-12-20T01:00:00Z',
-              source='exec', thread_source='user', parent=None):
+              source='exec', thread_source='user', parent=None, completed_items=(), additional_events=()):
         thread = '01234567-0123-4567-89ab-' + f'{number:012d}'
         folder = self.logs / day
         folder.mkdir(parents=True, exist_ok=True)
@@ -43,6 +43,8 @@ class RegisteredMonitorTests(unittest.TestCase):
             ('event_msg', dict(type='token_count', info={'total_token_usage': dict(
                 input_tokens=8, cached_input_tokens=0, output_tokens=4,
                 reasoning_output_tokens=0, total_tokens=12)})),
+            *additional_events,
+            *(('event_msg', dict(type='item_completed', item=item)) for item in completed_items),
             ('event_msg', dict(type='task_complete', turn_id='turn', duration_ms=0)),
         ]
         path.write_text(''.join(json.dumps(dict(timestamp=stamp, type=kind, payload=payload)) + '\n'
@@ -75,6 +77,45 @@ class RegisteredMonitorTests(unittest.TestCase):
         })
         only_parent = self.inspect(project_id='parent')
         self.assertEqual([x['session'] for x in only_parent['sessions']], [root])
+
+    def test_arexon_use_requires_native_outcome_and_keeps_unknown_separate(self):
+        def call(status, *, server='arexon_lite', is_error=False):
+            return dict(type='McpToolCall', server=server, tool='arexon_support', id='call',
+                        status=status, result=dict(content=[], isError=is_error))
+
+        success = call('completed')
+        success['result']['content'] = [dict(type='text', text='AreXoN Lite SMART · optional skills: python')]
+        partial = dict(success, result=None)
+        passed = self.write(1, self.other, completed_items=[success, success, partial])
+        failed = self.write(2, self.other, completed_items=[call('completed', is_error=True)])
+        unknown = self.write(3, self.other, completed_items=[call('completed', server='other')])
+        conflict = self.write(4, self.other, completed_items=[success, call('failed')])
+        self.write(5, self.other, source={'subagent': 'review'}, parent=passed,
+                   completed_items=[call('completed')])
+        pending = self.write(6, self.other, completed_items=[call('completed', server='other')],
+                             additional_events=[('event_msg', dict(type='item_started', item=call('inProgress')))])
+        request = self.write(7, self.other, completed_items=[call('completed', server='other')],
+                             additional_events=[('response_item', dict(type='function_call', call_id='model-id',
+                                                                      name='mcp__arexon_lite__arexon_support'))])
+        report = self.inspect()
+        rows = {row['session']: row for row in report['sessions']}
+        self.assertEqual(rows[passed]['arexon_mcp_calls'], 1)
+        self.assertEqual(rows[passed]['arexon_use'], 'SUCCESS_OBSERVED')
+        self.assertEqual(rows[passed]['skills'], ['python'])
+        self.assertEqual(rows[failed]['arexon_use'], 'FAILURE_OBSERVED')
+        self.assertIsNone(rows[unknown]['arexon_mcp_calls'])
+        self.assertEqual(rows[unknown]['arexon_use'], 'NO_CALL_OBSERVED')
+        self.assertEqual(rows[conflict]['arexon_use'], 'OUTCOME_UNKNOWN')
+        self.assertIsNone(rows[conflict]['skills'])
+        self.assertEqual(rows[pending]['arexon_use'], 'OUTCOME_UNKNOWN')
+        self.assertEqual(rows[request]['arexon_use'], 'OUTCOME_UNKNOWN')
+        self.assertIsNone(rows[pending]['arexon_mcp_calls'])
+        self.assertIsNone(rows[request]['arexon_mcp_calls'])
+        cohorts = {row['group']: row for row in report['arexon_usage']}
+        self.assertEqual(set(cohorts), {'SUCCESS_OBSERVED', 'FAILURE_OBSERVED',
+                                       'NO_CALL_OBSERVED', 'OUTCOME_UNKNOWN'})
+        self.assertEqual(cohorts['SUCCESS_OBSERVED']['metrics']['total_tokens']['value'], 12)
+        self.assertEqual(cohorts['SUCCESS_OBSERVED']['sessions'], 1)
 
     def test_utc_window_handles_neighbor_directory_and_reports_empty_scope(self):
         thread = self.write(1, self.parent, day='2026/12/19')

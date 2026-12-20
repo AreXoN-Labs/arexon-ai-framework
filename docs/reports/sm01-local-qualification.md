@@ -33,7 +33,7 @@ qualify the stated observations. All 18 formal register entries remain PARTIAL.
 | **UCF-056** Token telemetry. Report measured input/output/cache with provenance and preserve unknown or estimated values. | The registry observer assigns native log sessions by canonical header and nested project scope regardless of integration state. Auxiliary, partial and unknown scopes retain separate treatment. | Provider billing attribution and native records not retained on the MacBook remain unobserved. | A full local header audit and a bounded UTC-day metrics capture ran without a model. |
 | **UCF-059** Operation journal. Record task, action, result, environment and limits with digest-linked evidence and separate states. | Managed-operation IDs, exact before/after pins and pending effects remain visible. Successful verification CLI results now reference the persisted review or task record. | General evidence export across optional operations remains open. | Durable review, cancellation and scoped journal regressions cover the stated local operations. |
 | **UCF-060** Independent review. Record distinct authorship/review, exact version and loss of approval on drift. | An archived review retains distinct scoped identities and remains historical after reopen. Missing or changed evidence prevents completion; an eligible operator receipt points to the durable task record. | Use of real owner and independent reviewer identities remains a distinct live qualification. | The a9 verification fixture uses synthetic host-attested identities and a real isolated store. |
-| **UCF-065** Lifecycle. Plan owned changes before apply; reject unsafe paths and preserve unrelated files across install, rollback and uninstall. | Exact lifecycle tests install a9 over a8 in an isolated configuration, exercise rollback, and preserve the original installation. Existing a8 remains the daily installation. | Public signing, official runtime redistribution and broader system deployment have separate evidence. | BP01 29/29 and update/rollback 20/20 on the retained macOS arm64 runtime. |
+| **UCF-065** Lifecycle. Plan owned changes before apply; reject unsafe paths and preserve unrelated files across install, rollback and uninstall. | Exact lifecycle tests install a9 over a8 in an isolated configuration, exercise rollback, and preserve the original installation. The controlled central a9 install retains a prepared exact a8 rollback. | Public signing, official runtime redistribution and broader system deployment have separate evidence. | BP01 29/29 and update/rollback 20/20 on the retained macOS arm64 runtime. |
 | **UCF-067** Rights intake. Record exact artifacts, notices and boundaries; pending rights block reuse. | Checked MIT original inventory, 840 pinned resources and separate authenticated vendor intake. | External resources, data, models and redistribution rights need their own approvals and evidence. | Admitted local bundle verified. Third-party rights and redistribution stay open. |
 | **UCF-068** Privacy. Scan exact outgoing bytes and history without exposing suspected values and state the detector limits. | Complete local Git content/history checks, synthetic fixtures, bounded literal-path partitioning and manual publication review. | Coverage for destinations and formats not represented by the tested local Git path. | BP07 and repeat exact outgoing reviews qualify this publication path. The scanner has finite coverage. |
 | **UCF-069** Workspace and state. Isolate canonical projects, evidence, configuration and memory. | Registry-bound observation, scoped cited memory and digest-bound recovery preserve independent project state. The a9 owner CLI rejected reading another project’s memory and a8 reopened the original facts. | Wider project pilots and interactive same-thread recovery remain separate. | The isolated a8/a9 round trip preserved memory bytes. Existing registry and recovery regressions cover the stated roots. |
@@ -254,7 +254,7 @@ The daily-local development wheel is pinned at
 `sha256:3187c473010e2f159fcb08f1c275f23819340f0036a19dab4e195f9e23d46a54`.
 It was built and installed in isolated local state on retained CPython
 3.14.11 for macOS arm64. Its admitted original inventory is 840 resources.
-The central installation remains the previously accepted a8 artifact.
+The controlled switch to a9 is recorded below.
 
 - The registry pass examined the native headers for all 31 registered roots.
   In the retained-window snapshot it examined 563 headers, matching 474
@@ -287,6 +287,31 @@ The central installation remains the previously accepted a8 artifact.
 
 Local candidate preparation does not extend public macOS distribution,
 cross-platform qualification, or resolve all 18 formal capabilities.
+
+## Central a9 and passive usage
+
+The controlled C09 switch selected the pinned a9 wheel. The 31 registered
+profiles retained their settings and the enabled profile reported a9. The
+admitted library still has 840 entries. The existing launcher and cited memory
+matched their pre-switch snapshots. A read-only native App Server connected both
+tools, verified a cited result and opened a new native thread when the optional
+server was unavailable. The App Server checks requested zero model turns.
+The live rollback plan verified both the current a9 and exact a8 destination.
+The previous isolated a8-to-a9-to-a8 run exercised the full lifecycle.
+
+The passive observer separates successful terminal results, failures, unresolved
+attempts and absent observations for the native `arexon_lite` endpoint. Current
+profile settings provide no historical evidence. Root-session cohorts report
+whole-session counters. Auxiliary records stay separate, and timing or token
+differences between cohorts establish no performance effect. The monitor has
+no additional model calls or background service.
+
+The historical discrepancy was a calendar-boundary and capture-time difference.
+In the first capture, 60 matching files sat in the local date directory, ten
+started on the preceding UTC date, and 50 matched the Dashboard date. One new
+session brought the later capture to 51. All 51 matching UTC session IDs were
+reported. This check compares fixed captures, so the refreshed Dashboard may
+show a different count.
 
 ## Optional local order
 

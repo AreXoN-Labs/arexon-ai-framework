@@ -133,7 +133,9 @@ class SessionMonitor:
   self.samples=0;self.events=0;self.tests=[];self.errors=[];self.corrections=[];self.invalid=False;self.meta=False;self.completed=False
   self.session_role=None;self.session_kind=None
   self.tool_calls=set();self.observed_memory_calls=set();self.review_requests=set()
-  self.support_skills=None;self.mcp_calls=set();self.native_memory_calls=set()
+  self.support_skills={};self.mcp_calls=set();self.native_memory_calls=set()
+  self.completed_items_observed=False;self.mcp_success_ids=set();self.mcp_failure_ids=set()
+  self.mcp_started_ids=set();self.mcp_request_observed=False
   self.completed_turns=set();self.completed_turn_ms={};self.anonymous_completion=False;self.conflicting_duration=False
   self.first_pin=None;self.last_pin=None;self.models=set();self.turns=set();self.first_time=None;self.last_time=None;self.prompt_pins=set();self.instruction_pins=set();self.setting_pins=[];self.efforts=set();self.session_identity=None;self.children=set();self.own_start=None;self.own_started=False;self.last_ordinal=None
  def accept(self,raw):
@@ -182,6 +184,8 @@ class SessionMonitor:
     if type(call_id) is str and 0<len(call_id)<=256:
      self.tool_calls.add(call_id)
      name=p.get('name')
+     if name in ('mcp__arexon_lite__arexon_support','mcp__arexon_lite__arexon_memory'):
+      self.mcp_request_observed=True
      if type(name) is str and (name=='arexon_memory' or name.endswith('__arexon_memory')):
       self.observed_memory_calls.add(call_id)
      if type(name) is str and (name=='spawn_agent' or name.endswith('__spawn_agent')):
@@ -191,23 +195,36 @@ class SessionMonitor:
        except (ValueError, RecursionError): role=None
        if type(role) is dict and role.get('agent_type') in ('arexon_reviewer','reviewer'):
         self.review_requests.add(call_id)
+   if kind=='event_msg' and p.get('type')=='item_started':
+    item=p.get('item')
+    if type(item) is dict and item.get('type')=='McpToolCall' and item.get('server')=='arexon_lite':
+     item_id=item.get('id')
+     if type(item_id) is str and 0<len(item_id)<=256:self.mcp_started_ids.add(item_id)
    if kind=='event_msg' and p.get('type')=='item_completed':
     item=p.get('item',{})
+    if type(item) is dict and type(item.get('type')) is str:
+     self.completed_items_observed=True
     if type(item) is dict and item.get('type')=='McpToolCall' and item.get('server')=='arexon_lite':
      item_id=item.get('id'); tool=item.get('tool')
      if type(item_id) is str and 0<len(item_id)<=256:
       self.mcp_calls.add(item_id)
       if tool=='arexon_memory': self.native_memory_calls.add(item_id)
       result=item.get('result')
-      if tool=='arexon_support' and item.get('status')=='completed' and type(result) is dict and result.get('isError') is not True:
+      status=item.get('status')
+      error=result.get('isError',False) if type(result) is dict else None
+      if status=='failed' or error is True:
+       self.mcp_failure_ids.add(item_id)
+      success=status=='completed' and error is False and type(result.get('content')) is list
+      if success:self.mcp_success_ids.add(item_id)
+      if tool=='arexon_support' and success:
        content=result.get('content')
        if type(content) is list and len(content)==1 and type(content[0]) is dict:
         text=content[0].get('text')
         if type(text) is str:
          match=re.fullmatch(r'AreXoN Lite (?:LIGHT|SMART|DEEP) · optional skills: (none|[a-z0-9,-]+(?: [a-z0-9,-]+)*)',text.partition('\n')[0])
          if match:
-          if self.support_skills is None:self.support_skills=set()
-          if match[1]!='none':self.support_skills.update(match[1].split(', '))
+          skills=set() if match[1]=='none' else set(match[1].split(', '))
+          if self.support_skills.setdefault(item_id,skills)!=skills:self.support_skills[item_id]=None
     if type(item) is dict and item.get('type')=='SubAgentActivity' and item.get('kind')=='started':
      child=item.get('agent_thread_id')
      if type(child) is not str or re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',child) is None or child==self.thread:raise ValueError('Invalid native child identity')
@@ -290,13 +307,25 @@ class SessionMonitor:
   if type(label) is not str or not 0<len(label)<=128 or len(target)>=1000:raise ValueError('Invalid observation')
   target.append(label)
  def report(self):
+  if self.mcp_success_ids-self.mcp_failure_ids:
+   arexon_use='SUCCESS_OBSERVED'
+  elif self.mcp_started_ids-self.mcp_calls or self.mcp_request_observed and not self.mcp_calls:
+   arexon_use='OUTCOME_UNKNOWN'
+  elif self.mcp_calls and self.mcp_failure_ids-self.mcp_success_ids == self.mcp_calls:
+   arexon_use='FAILURE_OBSERVED'
+  elif self.mcp_calls:
+   arexon_use='OUTCOME_UNKNOWN'
+  else:
+   arexon_use='NO_CALL_OBSERVED' if self.completed_items_observed else 'UNKNOWN'
+  selected_skills=[skills for item_id,skills in self.support_skills.items()
+                   if skills is not None and item_id not in self.mcp_failure_ids]
   return dict(thread_id=self.thread,status='INVALIDATED' if self.invalid else 'INCOMPLETE_OWN_HISTORY' if self.own_start is not None and not self.own_started else 'OBSERVED' if self.meta else 'UNCONFIRMED_SESSION',usage=None if self.invalid else self.usage,
    history_scope='CANONICAL_HEADER_AND_OWN_ORDINAL_RANGE' if self.own_start is not None else 'DECLARED_SESSION_RECORDS',own_history_start_ordinal=self.own_start,session_identity=self.session_identity,session_role=self.session_role,session_kind=self.session_kind,observed_child_ids=sorted(self.children),usage_scope='CODEX_REPORTED_SESSION_TOTAL',usage_samples=self.samples,completed_tasks=None if self.anonymous_completion else len(self.completed_turns) or None,
    completed_task_wall_ms=sum(self.completed_turn_ms.values()) if not (self.anonymous_completion or self.conflicting_duration) and self.completed_turns and self.completed_turns==self.completed_turn_ms.keys() else None,usage_source='Owner-local Codex session event records; no provider cryptographic/billing attestation',
    observed_operations=dict(tool_calls=len(self.tool_calls) or None,
                             memory_calls=len(self.native_memory_calls or self.observed_memory_calls) or None,
-                            arexon_mcp_calls=len(self.mcp_calls) or None,
-                            arexon_selected_skills=None if self.support_skills is None else sorted(self.support_skills),
+                            arexon_mcp_calls=len(self.mcp_calls) or None,arexon_use=arexon_use,
+                            arexon_selected_skills=sorted(set().union(*selected_skills)) if selected_skills else None,
                             review_requests=len(self.review_requests) or None),
    cache_accounting='cached_input subset of input; reasoning subset of output; neither added to totals',child_usage='UNKNOWN',model_history=sorted(self.models),
    settings=self.settings,setting_history_sha256=list(self.setting_pins),effort_history=sorted(self.efforts),settings_scope='Observed session_meta/turn_context records; no guarantee of provider-side reroute reporting',user_prompt_sha256=sorted(self.prompt_pins),instruction_message_sha256=sorted(self.instruction_pins),completed_event_observed=self.completed,context=self.context_info,monitor_wall_ns=time.monotonic_ns()-self.start,

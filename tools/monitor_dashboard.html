@@ -119,6 +119,10 @@ const PL = {
   "Library resources":"Zasoby biblioteki","Local registry":"Lokalny rejestr","Recorded scope":"Zakres obserwacji",
   "main":"główna","subagent":"podagent","codex-auto-review":"codex-auto-review (recenzja)","child":"pomocnicza","root":"główna","PARTIAL":"CZĘŚCIOWA","OBSERVED":"ZAOBSERWOWANA",
   "Open the local project manager to change integration. This report only displays records.":"Aby włączyć lub wyłączyć integrację, otwórz lokalny menedżer. Ten raport tylko wyświetla dane.",
+  "Successful call observed":"Udane wywołanie potwierdzone",
+  "Only failed calls observed":"Potwierdzono tylko nieudane wywołania",
+  "Call outcome unknown":"Wynik wywołania nieznany",
+  "No call observed":"Brak wywołania w logu",
   "Auxiliary counters are shown per session. They are never added to main-session totals.":"Liczniki pomocnicze są dostępne osobno dla każdej sesji. Sumy główne ich nie obejmują."
 };
 const methodology = {
@@ -164,6 +168,17 @@ function activity(rows, scopeKnown = true) {
   if (!known.length) return "UNKNOWN";
   if (scopeKnown && known.length === rows.length) return count ? tr("Observed") + " · " + fmt.format(count) : "0";
   return count ? "≥" + fmt.format(count) + " · " + tr("Partial counters") : "UNKNOWN";
+}
+function sessionActivity(row) {
+  const labels = {
+    SUCCESS_OBSERVED: "Successful call observed",
+    FAILURE_OBSERVED: "Only failed calls observed",
+    OUTCOME_UNKNOWN: "Call outcome unknown",
+    NO_CALL_OBSERVED: "No call observed"
+  };
+  if (!row.arexon_use) return show(row.arexon_mcp_calls,"arexon_mcp_calls");
+  const label = tr(labels[row.arexon_use] || "UNKNOWN");
+  return row.arexon_mcp_calls == null ? label : show(row.arexon_mcp_calls,"arexon_mcp_calls") + " · " + label;
 }
 function sessionsCount(rows, scopeKnown) {
   if (report.coverage && !scopeKnown) return rows.length ? "≥" + fmt.format(rows.length) : "UNKNOWN";
@@ -255,7 +270,8 @@ function update() {
         }));
   const auxiliary = accepted.filter(s => s.role !== "root");
   const detailed = rows => rows.map(s => [name(s.project),s.session,s.day,tr(s.kind || s.role),tr(s.status),show(s.models),show(s.reasoning),show(s.skills),
-    ...metrics.map(([key]) => show(key === "cache" ? ratio(s.cached_input_tokens,s.uncached_input_tokens) : s[key],key))]);
+    ...metrics.map(([key]) => key === "arexon_mcp_calls" ? sessionActivity(s) :
+      show(key === "cache" ? ratio(s.cached_input_tokens,s.uncached_input_tokens) : s[key],key))]);
   const headers = ["Project","Session","UTC start","Role","Status","Model","Reasoning","AreXoN skills",...headings];
   table("sessions",headers,detailed(roots));
   table("auxiliary",headers,detailed(auxiliary));

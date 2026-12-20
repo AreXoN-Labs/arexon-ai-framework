@@ -6,7 +6,9 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
-- Prepare the isolated macOS 0.1.0a9 candidate with a retained a8 rollback path.
+- Qualify the controlled macOS 0.1.0a9 upgrade and retain the a8 rollback path.
+- Distinguish successful, failed and unresolved native AreXoN MCP activity in
+  the passive monitor. Historic availability remains unknown without direct evidence.
 - Include native sessions from registered projects with inactive integration and
   attribute nested directories by their most specific registered root.
 - Withhold full Dashboard totals when the native registry capture is incomplete.

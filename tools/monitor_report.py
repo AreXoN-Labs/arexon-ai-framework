@@ -94,10 +94,14 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
                                 tasks=result.get('completed_tasks') if current else None,
                                 task_wall_ms=result.get('completed_task_wall_ms') if current else None,
                                 tool_calls=operations.get('tool_calls'),arexon_mcp_calls=operations.get('arexon_mcp_calls'),
+                                arexon_use=operations.get('arexon_use','UNKNOWN'),
                                 agents=(len(result['observed_child_ids']) or None) if current else None,
                                 review_requests=operations.get('review_requests'), memory_calls=operations.get('memory_calls'))
     rows = sorted(sessions.values(), key=lambda row: (row['day'],row['project'],row['session']))
     return dict(sessions=rows, failures=failures, unknown_roles=sum(row['role']=='UNKNOWN' for row in rows), projects=rollup(rows, 'project'), periods=rollup(rows, 'day'),
+                arexon_usage=rollup(rows, 'arexon_use'),
+                arexon_usage_scope=('Descriptive grouping by observed arexon_lite MCP evidence in root-session logs. '
+                                    'No observed call leaves historical availability unknown. Session totals include all work.'),
                 bytes_read_budget_used=_MAX_BYTES-budget,
                 capture=dict(since=since.isoformat() if since else None, until=until.isoformat() if until else None,
                              generated_utc=datetime.now(timezone.utc).isoformat(timespec='seconds')),

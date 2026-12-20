@@ -2,7 +2,9 @@
 
 The [0.1.0a9 local candidate](docs/reports/sm01-local-qualification.md#local-a9-candidate)
 qualifies registry-scoped passive observation and optional cited search in an
-isolated macOS installation. Central daily use remains on the accepted a8.
+isolated macOS installation. The controlled central installation now uses a9.
+The [central check](docs/reports/sm01-local-qualification.md#central-a9-and-passive-usage)
+covers profile compatibility, native fallback and interpretation of the log window.
 The next local work continues qualification of the remaining scoped criteria.
 
 The [0.1.0a8 local candidate](docs/reports/sm01-local-qualification.md#local-alpha-010a8)
