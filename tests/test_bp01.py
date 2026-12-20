@@ -239,7 +239,12 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(plan['artifact_digest'],pin)
         self.assertEqual(plan['installation'],'NOT_RUN')
         self.assertFalse(self.target.exists())
-        receipt=self.installed();self.assertEqual(receipt['record_type'],'InstallReceipt')
+        result=call([REPO/'tools/lifecycle.py','install','--wheel',WHEEL,'--target',self.target,
+                     '--sha256',pin,'--payload-profile',PAYLOAD_PROFILE,'--verify-startup'])
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        verified=json.loads(result.stdout)
+        self.assertEqual((verified['state'],verified['startup']),('INSTALLED','VERIFIED'))
+        receipt=verified['receipt']; self.assertEqual(receipt['record_type'],'InstallReceipt')
         self.assertEqual(receipt['lifecycle_state'],'APPLIED')
         self.assertTrue((self.target/'arexon_bootstrap.py').is_file())
         sibling=self.root/'unrelated';sibling.write_text('keep')

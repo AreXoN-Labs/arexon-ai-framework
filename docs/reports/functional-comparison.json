@@ -2217,9 +2217,10 @@
           "docs/reports/daily-codex-qualification.md",
           "docs/reports/local-alpha-qualification.md",
           "docs/development/functional-core.md",
-          "src/arexon/cli/__init__.py"
+          "src/arexon/cli/__init__.py",
+          "docs/user/claude-mcp-pilot.md"
         ],
-        "basis": "AreXoN exports a compact support tool and separately opt-in cited memory via existing local stdio.",
+        "basis": "AreXoN exports a compact support tool and separately opt-in cited memory via existing local stdio. An isolated guidance-only Claude MCP pilot has native connection and removal evidence. Model-driven tool use remains unqualified.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "NOT_STARTED",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -5108,7 +5109,7 @@
           "docs/reports/intensive-01.md",
           "docs/planning/lite-public-delivery.md"
         ],
-        "basis": "Public intake verifies the official PSF installer and a pinned AreXoN wheel against an independently trusted manifest signer. The shared read-only lifecycle preflight exposes wheel and runtime observations for future platform wrappers.",
+        "basis": "Public intake verifies the official PSF installer and a pinned AreXoN wheel against an independently trusted manifest signer. The shared read-only lifecycle preflight exposes wheel and runtime observations for future platform wrappers. The shared installer can verify startup of a fresh owned target and return its receipt.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "canonical_progress_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -5743,7 +5744,7 @@
           "src/arexon/workflows/engine.py",
           "docs/development/bp06-verification.md"
         ],
-        "basis": "Existing exact deterministic gates, trusted review and SQLite generation-bound task completion remain available. The reviewed UCF-043 follow-up distinguishes unrun, blocked and partial observations with the same nonzero incomplete result. A confirmed failure retains priority when another subject is missing.",
+        "basis": "Existing exact deterministic gates, trusted review and SQLite generation-bound task completion remain available. The reviewed UCF-043 follow-up distinguishes unrun, blocked and partial observations with the same nonzero incomplete result. A confirmed failure retains priority when another subject is missing. A pinned owner and independent review trial is prepared and remains NOT_RUN.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -7975,9 +7976,10 @@
           "docs/reports/intensive-01.md",
           "docs/reports/intensive-01.json",
           "docs/reports/capability-progress.csv",
-          "src/arexon/workflows/engine.py"
+          "src/arexon/workflows/engine.py",
+          "docs/development/bp06-verification.md"
         ],
-        "basis": "Independent review and durable historical VerificationResult remain in the trusted local host.",
+        "basis": "Independent review and durable historical VerificationResult remain in the trusted local host. A live-owner and separately identified reviewer trial awaits real approval and execution.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -8622,9 +8624,10 @@
           "docs/reports/intensive-core.json",
           "docs/reports/native-library.json",
           "docs/reports/native-ecosystem-coverage.md",
-          "docs/reports/public-status.md"
+          "docs/reports/public-status.md",
+          "docs/user-guide/installation.md"
         ],
-        "basis": "Exact daily-local C09 application and prior a5 installation remain individually selectable. Local project configuration has explicit enable, status and disable. A read-only preflight checks the exact wheel and runtime before a separately authorized install. The isolated development candidate retained the a9 rollback.",
+        "basis": "Exact daily-local C09 application and prior a5 installation remain individually selectable. Local project configuration has explicit enable, status and disable. A read-only preflight checks the exact wheel and runtime before a separately authorized install. The isolated development candidate retained the a9 rollback. Fresh installation can optionally verify CLI startup using the same check as the existing updater.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "canonical_progress_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -10780,9 +10783,10 @@
           "docs/reports/intensive-01.md",
           "docs/reports/intensive-01.json",
           "docs/reports/capability-progress.csv",
-          "src/arexon/context/plan.py"
+          "src/arexon/context/plan.py",
+          "docs/reports/lite-efficiency-evidence.md"
         ],
-        "basis": "Repository daily launcher reuses accepted C09/FILE/context APIs; explicit guidance preparation and existing Codex task handoff. Session monitor observes actual local Codex input/output/cache/reasoning totals and settings history; no new model API or permissions.",
+        "basis": "Repository daily launcher reuses accepted C09/FILE/context APIs; explicit guidance preparation and existing Codex task handoff. Session monitor observes actual local Codex input/output/cache/reasoning totals and settings history; no new model API or permissions. Bounded rule preparation reuses one project catalog metadata snapshot while preserving source checks.",
         "qualification": "ACCEPTED_INSTALLED_LOCAL_SUBSET",
         "implementation_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL",
@@ -11309,7 +11313,7 @@
           "docs/reports/observed-client-comparison.md",
           "docs/planning/lite-pre-release-benchmark.md"
         ],
-        "basis": "The accepted 27-trial native baseline contains nine matched Codex/ECC/AreXoN trios and six excluded attempts. The observer and settings comparison supply reusable instrumentation. General-purpose trial scheduling, arm materialization and complete provider/child cost attribution remain partial. The five-scenario pre-release comparison protocol is planned and has not run.",
+        "basis": "The accepted 27-trial native baseline contains nine matched Codex/ECC/AreXoN trios and six excluded attempts. The observer and settings comparison supply reusable instrumentation. General-purpose trial scheduling, arm materialization and complete provider/child cost attribution remain partial. The five-scenario pre-release comparison protocol is planned and has not run. The pre-release protocol separates a three-session pilot from the 18-session qualification pass. Neither has run.",
         "qualification": "ACCEPTED_27_TRIAL_BASELINE_PARTIAL_GENERAL_ORCHESTRATION",
         "canonical_progress_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",

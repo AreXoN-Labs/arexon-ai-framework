@@ -65,3 +65,29 @@ for the first scenario and a cumulative 18 million observed parent tokens or
 child charges have no reliable fixed cap from these counters alone. Record the
 agreed budget before any run and stop to review at a checkpoint. Do not spend
 more model time solely to fill a missing metric.
+
+## Lower-cost pilot and full qualification pass
+
+- **Pilot:** use the defect-repair scenario with one new fixture and all three
+  arms, three primary sessions total. Time preparation and cleanup in each
+  arm, preserve the fixed outcome rubric, and record a memory access as zero
+  only when non-use is observed. On the historical reference this is about
+  **2.52 million parent tokens and 7 min 9 s** of metered work. Proposed review
+  stops are completion of all three arms, 3 million observed parent tokens, or
+  15 minutes wall time, whichever comes first. This screens correctness and
+  instrumentation and leaves continuity and general speed unqualified.
+- **Full qualification pass:** retain the five scenarios and 18 primary
+  sessions above. Reuse an approved pilot triad only if it was prospectively
+  registered in the same fixed protocol and the pinned artifacts, inputs,
+  native settings and rubric still match. In that case run 15 remaining
+  sessions, with a historical planning reference of about **12.6 million
+  additional parent tokens and 36 metered minutes**. Otherwise replace the
+  triad for full comparable coverage. Report setup, child work, memory,
+  reviews, retries and grading as separately observed scopes. Independent
+  repeats are required for broader comparative claims.
+
+Before either paid stage, use zero-model checks for fixture checksums, oracle
+behavior, process startup, telemetry parsing and permission/transport setup.
+Re-use those verified preparations across arms without changing the user
+context or silently waiving per-arm setup costs. Both model stages remain
+**NOT_RUN** and require separate authorization.

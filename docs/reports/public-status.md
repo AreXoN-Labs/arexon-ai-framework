@@ -40,6 +40,11 @@ App Server transport checks. Configured availability alone does not demonstrate
 use. Effective instruction coverage for unobserved configurations and desktop
 GUI qualification remain open. [Daily Codex integration](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/development/daily-codex.md) · [Local project guide](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/user/codex-project.md)
 
+A separate [Claude Code MCP pilot](../user/claude-mcp-pilot.md) observed an
+isolated native connection and removal on macOS, with no login or model turn.
+A local stdio fixture exercised the scoped tool call. Native model-driven usage
+and shared memory remain unqualified.
+
 ## Capability register and qualification
 
 The [87-capability research catalog](../research/unified-capabilities/unified-capability-catalog.md)

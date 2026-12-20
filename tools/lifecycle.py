@@ -17,6 +17,7 @@ import json
 import re
 from pathlib import Path
 import stat
+import subprocess
 import zipfile
 
 REPO = Path(__file__).resolve().parents[1]
@@ -227,6 +228,18 @@ def preflight(wheel, target, expected, *, profile='bp04'):
             'platform_qualification': 'NOT_RUN'}
 
 
+def verify_startup(app, version):
+    """Use a fresh isolated process to observe the installed CLI version."""
+    result = subprocess.run([sys.executable, '-I', '-S', '-B',
+                             str(app / 'arexon_bootstrap.py'), '--format', 'json', '--version'],
+                            stdin=subprocess.DEVNULL, capture_output=True, timeout=30, check=False)
+    if result.returncode != 0 or len(result.stdout) > 32768:
+        raise ValueError('Installed CLI startup failed')
+    observed = json.loads(result.stdout)
+    if observed['runtime_observation']['application_version'] != version:
+        raise ValueError('Installed CLI version differs from the receipt')
+
+
 def install(wheel, target, expected, *, profile='bp04'):
     payload_files(profile)  # Reject unknown scope before runtime inspection or IO.
     bootstrap=load_bootstrap()
@@ -375,6 +388,8 @@ def main():
         command.add_argument('--target', required=True)
         command.add_argument('--sha256', required=True)
         command.add_argument('--payload-profile', choices=tuple(_PAYLOAD_PROFILES), default='bp04')
+        if action == 'install':
+            command.add_argument('--verify-startup', action='store_true')
     rem=sub.add_parser('uninstall');rem.add_argument('--target',required=True)
     read_only = False
     try:
@@ -386,6 +401,13 @@ def main():
         else:
             operation = preflight if args.operation == 'preflight' else install
             value = operation(args.wheel, args.target, args.sha256, profile=args.payload_profile)
+            if not read_only and args.verify_startup:
+                try:
+                    verify_startup(Path(args.target).absolute(), value['application_version'])
+                except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
+                    value = {'state': 'INCOMPLETE', 'startup': 'NOT_VERIFIED', 'receipt': value}
+                else:
+                    value = {'state': 'INSTALLED', 'startup': 'VERIFIED', 'receipt': value}
         output(value)
         return 6 if value.get('state')=='INCOMPLETE' else 0
     except (ValueError,OSError,KeyError,TypeError,zipfile.BadZipFile,csv.Error,UnicodeError,RecursionError):

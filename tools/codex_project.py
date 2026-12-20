@@ -201,9 +201,11 @@ def support_paths(root, sources):
     return paths
 
 
-def lite_server(adapter, app, root, *, memory=False, authorize=None):
+def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilot=False):
     from arexon.cli.mcp import MCPServer, RegisteredTool
     from arexon.cli.services import ProjectServices
+    if claude_pilot and (memory or authorize is not None):
+        raise ValueError('The Claude pilot can expose only scoped guidance')
     support = adapter.load('codex_project_support', adapter.REPO/'tools/task_support.py')
 
     def guide(args, ctx):
@@ -212,6 +214,7 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None):
         result, body = adapter.startup_support(
             support, app, root, args['task'], sources=paths, technologies=(), custom_rules=(),
             minimum=args.get('minimum'), without_optional=args.get('without_optional', False),
+            claude_pilot=claude_pilot,
         )
         ctx.check_cancelled()
         selected = ', '.join(result['optional_skill_roots']) or 'none'
@@ -239,5 +242,10 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None):
                     'changes. Codex executes the task using its existing permissions. Use project memory only when '
                     'explicitly needed and enabled; cite current project sources. If optional AreXoN support is '
                     'unavailable, continue using native Codex and applicable mandatory project rules.')
-    return MCPServer(tools, [], client_id='codex-lite-project', allowed_tools=[tool.name for tool in tools],
+    if claude_pilot:
+        instructions = ('Follow native project instructions. Request one arexon_support packet for the known task and '
+                        'paths when it helps. Claude Code runs tasks under its own permissions. Continue natively if '
+                        'the optional support is unavailable.')
+    client_id = 'claude-lite-pilot' if claude_pilot else 'codex-lite-project'
+    return MCPServer(tools, [], client_id=client_id, allowed_tools=[tool.name for tool in tools],
                      authorize=authorize,instructions=instructions)

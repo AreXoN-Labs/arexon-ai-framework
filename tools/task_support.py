@@ -118,7 +118,8 @@ def verify_received_packet(context, received):
 
 
 def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
-            load_library, select_rules, without_optional=False, text_transport=False, expanded=False, with_receipt=False):
+            load_library, select_rules, without_optional=False, text_transport=False, expanded=False, with_receipt=False,
+            claude_pilot=False):
     from arexon.contracts.validation import canonical
     from arexon.extensions.catalog import task_digest
 
@@ -132,6 +133,8 @@ def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
         'Work in Codex and verify with focused local checks. Use native skills when relevant. '
         'Follow required review rules. Delegate only for distinct work with a concrete need.'
     )
+    if claude_pilot:
+        workflow = 'Work in Claude Code under its existing permissions. Follow required project checks and reviews.'
     if expanded and mode == 'DEEP' and not without_optional:
         workflow += ' Use native specialist agents for distinct work when needed.'
 

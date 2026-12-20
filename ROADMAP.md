@@ -13,7 +13,9 @@ platform installers still need authenticated runtime and lifecycle checks.
 The Codex-first work proceeds independently of the read-only
 [multi-client assessment](docs/architecture/multi-client-readiness.md).
 The [pre-release benchmark protocol](docs/planning/lite-pre-release-benchmark.md)
-awaits a separately approved run.
+awaits a separately approved run. The [guidance-only Claude MCP pilot](docs/user/claude-mcp-pilot.md)
+has bounded local transport evidence. Model-driven use and shared memory are
+separate gates and do not precede the Codex-first public package.
 
 ## Vision
 

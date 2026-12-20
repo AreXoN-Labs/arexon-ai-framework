@@ -6,6 +6,13 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Reuse one project catalog metadata snapshot during bounded rule selection.
+- Add scoped, guidance-only MCP startup for an isolated Claude Code pilot.
+- Let a fresh install verify CLI startup and retain an owned receipt on failure.
+  Candidate updates use the same startup check.
+- Record the owner-review trial scope, platform signing choices and a
+  three-arm screening budget for the pre-release comparison.
+
 - Copy only metadata in the selected guidance dependency closure and validate
   dependency membership directly against the catalog index.
 - Add read-only lifecycle preflight for an explicit wheel, trusted runtime and

@@ -63,3 +63,27 @@ describes independent enrollment as a future boundary.
       pre-release and its tag.
 
 [Published-package lifecycle](../user-guide/installation.md) · [Local Lite guide](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/user/quickstart.md) · [Development and release workflow](../development/workflow.md)
+
+## Clean installation rehearsal and publisher choice
+
+Exercise preflight, `install --verify-startup`, the exact bootstrap, optional
+project registration, candidate update/rollback, and owned uninstall from an
+empty user configuration and an absent application target. Check with an
+unrelated canary and an optional cited-memory fixture. Verify that rollback
+restores the original pointer and retains both versions and memory. Verify
+separately that an untrusted artifact or bad digest is rejected before install.
+A clean user home on an existing Mac validates only this isolated lifecycle.
+Public qualification still needs a clean supported OS image without a preinstalled
+AreXoN runtime and the authenticated platform wrapper.
+
+| Publisher and trust path | Costs and prerequisites | Boundary |
+| --- | --- | --- |
+| Apple Developer ID Installer under a verified individual or organization | Apple Developer Program lists USD 99/year, with regional variation. Verify enrollment identity, choose the public publisher name, use the Installer certificate, notarize and validate on a clean macOS system. | Native Gatekeeper/package trust. The upstream Python Software Foundation signature stays separate. [Apple program enrollment](https://developer.apple.com/help/account/membership/program-enrollment/) · [Developer ID](https://developer.apple.com/help/account/certificates/create-developer-id-certificates/) · [Notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) |
+| Windows Public Trust Authenticode using Azure Artifact Signing | Microsoft lists USD 9.99/month for Basic before regional charges. Confirm region and publisher eligibility, official identity validation and a controlled release workflow. A traditional CA-issued code-signing certificate is another option with provider-specific costs. | Sign the Windows wrapper and validate the native trust chain. SmartScreen reputation is an independent result. [Microsoft signing options](https://learn.microsoft.com/windows/apps/package-and-deploy/code-signing-options) · [Azure pricing](https://azure.microsoft.com/en-us/products/artifact-signing/) |
+| Detached manifest with an independently distributed OpenSSH public key | Existing verification approach supports an explicit signer and namespace. There is no CA subscription in this design. Budget for secure custody, separate key distribution, revocation and rotation. | Suitable for a controlled channel that already trusts the pinned key. It does not satisfy native Apple or Windows signing. |
+| Sigstore OIDC or a signed distribution repository for Linux and manifest provenance | OIDC requires a release identity with an exact issuer/workflow binding, bundle verification and an available trusted verifier. The open-source option does not require the project to buy a signing certificate. Hosted services, CI, distro signing and key custody can carry separate costs. | Portable artifact provenance or distribution-specific repository trust. Neither creates native `.pkg` or `.msi` signatures. [Sigstore signing](https://docs.sigstore.dev/cosign/signing/signing_with_blobs/) · [Sigstore verification](https://docs.sigstore.dev/cosign/verifying/verify/) |
+
+Decide the publisher identity and trust path before creating credentials or
+submitting artifacts. For Codex-first macOS distribution, prefer the native
+Developer ID Installer path if the owner accepts the membership and public
+identity. Keep a separate manifest trust decision for non-platform artifacts.

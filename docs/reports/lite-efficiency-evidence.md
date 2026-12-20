@@ -74,3 +74,12 @@ preparation overhead and source verification. Cache tokens belong to input
 totals. Child and review ledgers can overlap, so sum only demonstrably
 disjoint counters. If a stricter control is unavailable, keep the smaller
 defensible claim.
+
+In a separate 50-entry project catalog fixture, four alternating batches of
+8 rule selections used the same installed library and interpreter. After the
+change, two redundant project metadata snapshots were removed. The measured
+copy count across the row lists containing project metadata fell from 1,040
+to 940. The exact instruction packet digest was unchanged. Batch medians
+ranged from 121.61–125.78 ms before and 121.29–122.39 ms after. These short
+ranges overlap. File integrity checks and selected-body revalidation were
+retained, and model usage was outside the experiment.
