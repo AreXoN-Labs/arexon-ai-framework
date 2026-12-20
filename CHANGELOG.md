@@ -10,8 +10,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 - Add scoped, guidance-only MCP startup for an isolated Claude Code pilot.
 - Let a fresh install verify CLI startup and retain an owned receipt on failure.
   Candidate updates use the same startup check.
-- Record the owner-review trial scope, platform signing choices and a
-  three-arm screening budget for the pre-release comparison.
+- Verify the isolated owner-attested task completion and stale-file refusal
+  on a pinned macOS development build. Keep broader qualification separate.
+- Record platform signing choices and a three-arm screening budget for the
+  pre-release comparison.
 
 - Copy only metadata in the selected guidance dependency closure and validate
   dependency membership directly against the catalog index.

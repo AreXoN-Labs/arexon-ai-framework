@@ -5744,7 +5744,7 @@
           "src/arexon/workflows/engine.py",
           "docs/development/bp06-verification.md"
         ],
-        "basis": "Existing exact deterministic gates, trusted review and SQLite generation-bound task completion remain available. The reviewed UCF-043 follow-up distinguishes unrun, blocked and partial observations with the same nonzero incomplete result. A confirmed failure retains priority when another subject is missing. A pinned owner and independent review trial is prepared and remains NOT_RUN.",
+        "basis": "Existing exact deterministic gates, trusted review and SQLite generation-bound task completion remain available. The reviewed UCF-043 follow-up distinguishes unrun, blocked and partial observations with the same nonzero incomplete result. A confirmed failure retains priority when another subject is missing. A pinned owner and independent review trial is prepared and remains NOT_RUN. The pinned development build rejected a changed working copy with DRIFT and no state write, then reached VERIFIED and retained the linked review after reopening.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -7979,7 +7979,7 @@
           "src/arexon/workflows/engine.py",
           "docs/development/bp06-verification.md"
         ],
-        "basis": "Independent review and durable historical VerificationResult remain in the trusted local host. A live-owner and separately identified reviewer trial awaits real approval and execution.",
+        "basis": "Independent review and durable historical VerificationResult remain in the trusted local host. A live-owner and separately identified reviewer trial awaits real approval and execution. The development trial used a genuine operator decision distinct from task authorship, preserved one human review and rejected completion on file drift.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",

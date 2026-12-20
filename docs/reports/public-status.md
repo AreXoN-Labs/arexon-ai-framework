@@ -69,6 +69,11 @@ capabilities remains PARTIAL. The [local qualification report](https://github.co
 lists observed entry points and unresolved criteria. Public Lite distribution,
 publisher signing and broader platform qualification require separate evidence.
 
+The [isolated owner-attested trial](sm01-local-qualification.md#isolated-owner-attested-task-trial) on the development
+build from `f4cfce8` confirmed a stale-file refusal without a state write,
+then one durable `VERIFIED` transition with a linked human review. The
+trial leaves the wider UCF-043 and UCF-060 statuses at PARTIAL.
+
 ## Tests and performance
 
 - **Published BP03 smoke.** Verified the released macOS archive against the tag's

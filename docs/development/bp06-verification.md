@@ -68,7 +68,9 @@ historical review records never confer current authority.
 Reopening the state namespace preserves the record. A new process must obtain
 fresh host admission and reacquire external observations. The stand-alone CLI
 has no observer/reviewer integration. Use the exact host interface when your
-client can supply those observations and the independent review.
+client can supply those observations and the independent review. The
+[isolated owner-attested trial](../reports/sm01-local-qualification.md#isolated-owner-attested-task-trial)
+exercises the trusted-host path on a pinned development build.
 
 ## Proposed isolated owner and review trial
 
