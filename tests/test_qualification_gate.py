@@ -157,7 +157,8 @@ runtime={'python_version':'3.14.11','implementation':'cpython','executable_diges
 lifecycle=types.SimpleNamespace(load_bootstrap=lambda:types.SimpleNamespace(fingerprint=lambda:runtime),install=install,uninstall=uninstall,APP_FILES={'arexon/__init__.py'},payload_files=lambda profile:{'arexon/__init__.py'},VERSION='fixture-only')
 def build(*args):
     if mode=='build-error':raise RuntimeError('Harness build error')
-    return {'wheel':str(work/'fixture.whl'),'sha256':'fixture','bytes':12}
+    return {'wheel':str(work/'fixture.whl'),'sha256':'fixture','bytes':12,
+            'version':'fixture-only','source_revision':None,'source_fingerprint':'fixture-source'}
 builder=types.SimpleNamespace(build=build,clean_environment=lambda *a:os.environ.copy())
 def load(name):return builder if name=='build' else lifecycle
 def measure(*a):
@@ -242,6 +243,9 @@ class AggregateExitTests(unittest.TestCase):
         self.assertEqual(process.returncode,0,process.stderr.decode())
         self.assertEqual(report['status'],'PASS')
         self.assertEqual(report['qualification']['distribution'],'NOT_RUN')
+        self.assertIsNone(report['package_source_revision'])
+        self.assertEqual(report['build_input_fingerprint'], 'fixture-source')
+        self.assertEqual(report['package_version'], 'fixture-only')
         self.assertEqual(len([s for s in retained if s.endswith('-tests.json')]),4)
 
     def test_forged_incomplete_and_failed_reports_exit_nonzero(self):
