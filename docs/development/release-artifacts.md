@@ -193,8 +193,9 @@ digest comes from the authenticated release manifest or the closed test receipt.
 ```
 
 The Apple Installer wizard targets the current user's home directory and stages
-the same files, with no executable package scripts. Its Finish page gives the
-path to the staged commands. Opening that staged setup is a separate step,
+the same files in a versioned directory directly under that home, with no
+executable package scripts. Its Finish page gives the path to the staged commands.
+The component BOM is checked against that exact leaf and file list. Opening that staged setup is a separate step,
 including the existing vendor dependency and project consent flow. The native
 wrapper neither selects an active version nor removes existing application data.
 A locally assembled unsigned PKG remains an engineering artifact. Verify
@@ -207,7 +208,9 @@ and Terminal routes remain the public path without an Apple membership.
 The same builder can stage an inert rehearsal archive inside a versioned test
 folder. Pass a new `--lab-id` chosen for the test. The resulting wizard title
 identifies the isolated lab. Its package receipt has a different identifier
-from the ordinary setup. It deposits only `REHEARSAL.zip` and `LAB.txt`.
+from the ordinary setup. It deposits only `REHEARSAL.zip` and `LAB.txt` in a
+fresh leaf directly under the home directory. Verify the leaf is absent before
+installation. Shared parent directories are outside its BOM.
 The package includes no installation scripts and cannot select a live
 application, configure Codex or invoke a system dependency installer.
 Apple Installer maintains its own normal transaction log and lab receipt.

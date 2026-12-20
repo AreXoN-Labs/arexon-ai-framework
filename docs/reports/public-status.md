@@ -124,6 +124,24 @@ preserves the original layout and rechecks the signatures. A first installation
 on a clean macOS guest remains NOT_RUN. Windows and Linux installer qualification
 also remains open.
 
+## Dedicated guided macOS arm64 uninstaller
+
+At `f3d8b047eb5f`, the retained macOS arm64 CPython 3.14.11 ran 47
+focused uninstall, delivery and project-memory tests. The built ZIP and
+the user-home native setup and LAB component BOMs passed the packaging checks.
+An isolated HOME and CODEX_HOME exercised the installed uninstall helper with
+the extracted setup relocated. The rehearsal covered preview, refusal under an
+active installation usage lock, standard removal, reinstall and memory recall,
+a digest mismatch refusal, authorized project-data removal, and an update
+from the older ZIP followed by rollback and standard removal. The isolated test
+used its own synthetic project and did not invoke the native graphical wizard.
+
+The graphical prompt is an installed macOS entry for the same guided lifecycle.
+The native macOS GUI transaction, removal of Apple staging receipts, clean OS
+qualification, macOS Intel, Windows and Linux remain open for distribution.
+Guided installation uses process-scoped MCP. Shared dependencies and native
+client history remain outside the uninstaller's removal scope.
+
 ## Foundation and qualification packages
 
 | Package | Observed delivery and limits |

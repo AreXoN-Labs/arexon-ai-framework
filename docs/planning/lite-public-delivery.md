@@ -72,6 +72,25 @@ platform installers, signing credentials or system packages are supplied by
 preflight. The [cross-client installation design](../architecture/multi-client-readiness.md)
 describes independent enrollment as a future boundary.
 
+### Uninstall across platforms
+
+Every deliverable must install a separate uninstall entry that remains available
+after deleting the download. The OS adapter owns entry registration and removal,
+graphical prompts where available, and the platform receipt. The shared lifecycle
+owns the verified application file scope, progress and result. Preview the
+installed version and precise removal scope. Standard removal keeps configuration,
+memory and user data. Data deletion requires a second, scope-bound confirmation.
+Keep native clients, shared dependencies and unrelated project files. Block only
+removal of an installation referenced by a live operation.
+
+Windows needs an installed GUI entry and ownership of its Installer or
+Apps & Features registration. Linux needs a locally installed command and preview;
+desktop integration is optional where available. Each target requires a real
+isolated native test covering standard removal, separately confirmed data removal,
+active use, unrelated files, managed MCP settings, receipts and reinstall with
+retained memory. The macOS arm64 guided path and native PKG staging receipts
+have independent verification requirements.
+
 ## Release gate
 
 - [ ] Select the exact Alpha source revision and checked artifact. Confirm the
