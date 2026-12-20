@@ -10,11 +10,14 @@ Codex installations in place.
 
 ## Before you start
 
-Use an Apple silicon Mac. Install the supported Codex CLI from
-[its official channel](https://developers.openai.com/codex/cli/) if you want to
-enable a project. Sign in through Codex before the first task. AreXoN uses
-the installed client and its own security and sign-in controls. Codex is optional
-for installing the framework and browsing the available tooling.
+Use an Apple silicon Mac. Setup offers Lite on its own or Lite with optional
+Codex integration. If Codex is available in the invoking process, setup reuses
+it. If Codex is missing and you explicitly agree, setup downloads the pinned
+OpenAI disk image, verifies its SHA-256, Developer ID and Apple notarization,
+and installs the terminal binaries and required helpers into the private Lite
+state. It leaves the optional voice resources out. The project manager uses
+that copy only when the native client is unavailable. Sign in through Codex before
+the first task. See the [official Codex guide](https://developers.openai.com/codex/cli/).
 
 Obtain the release tag and the publisher's `allowed_signers` file from an
 independent authenticated channel. The file identifies the approved key under the
@@ -37,7 +40,9 @@ sh /path/to/verified/install_lite.sh RELEASE_TAG verify /path/to/AreXoN-Lite-mac
 ```
 
 Extract the verified ZIP and open **INSTALL.command**. Choose a Codex project
-folder or press Return to skip. If asked to install Python, the command confirms
+folder or press Return to skip. If the Codex CLI is missing, choose whether to
+download the verified terminal components. Setup prints the version, progress
+and completion status. If asked to install Python, the command confirms
 the original package's checksum and signature before showing the consent prompt.
 Choose **Python Framework** only in the vendor's Customize screen, finish setup
 and quit Installer. Follow macOS trust controls. A system or organization trust refusal stops that

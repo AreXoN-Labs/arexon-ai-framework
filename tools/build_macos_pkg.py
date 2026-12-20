@@ -19,6 +19,7 @@ import macos_delivery as delivery
 
 ROOT = 'AreXoN Lite macOS arm64'
 SETUP = Path('Library/Application Support/AreXoN Lite Setup')
+LAB = Path('Library/Application Support/AreXoN Lite PKG Lab')
 IDENTIFIER = 'org.arexon.lite.setup'
 COMMANDS = {'INSTALL.command', 'UPDATE.command', 'ROLLBACK.command', 'UNINSTALL.command'}
 
@@ -69,9 +70,10 @@ def archive_contents(source, pin):
     return contents, manifest
 
 
-def distribution(version):
+def distribution(version, identifier=IDENTIFIER, *, lab=False):
     doc = XML.Element('installer-gui-script', minSpecVersion='2')
-    XML.SubElement(doc, 'title').text = f'AreXoN Lite Setup {version}'
+    title = 'AreXoN Lite Isolated PKG Lab' if lab else 'AreXoN Lite Setup'
+    XML.SubElement(doc, 'title').text = f'{title} {version}'
     XML.SubElement(doc, 'options', {'hostArchitectures': 'arm64', 'customize': 'never',
                                     'allow-external-scripts': 'false'})
     XML.SubElement(doc, 'domains', {'enable_anywhere': 'false', 'enable_currentUserHome': 'true',
@@ -88,13 +90,13 @@ def distribution(version):
         XML.SubElement(doc, page, {'file': page + '.txt', 'mime-type': 'text/plain'})
     choices = XML.SubElement(doc, 'choices-outline')
     XML.SubElement(choices, 'line', choice='setup')
-    choice = XML.SubElement(doc, 'choice', id='setup', title='AreXoN Lite Setup Files')
-    XML.SubElement(choice, 'pkg-ref', id=IDENTIFIER)
-    XML.SubElement(doc, 'pkg-ref', id=IDENTIFIER).text = 'setup.pkg'
+    choice = XML.SubElement(doc, 'choice', id='setup', title=title+' Files')
+    XML.SubElement(choice, 'pkg-ref', id=identifier)
+    XML.SubElement(doc, 'pkg-ref', id=identifier).text = 'setup.pkg'
     return XML.tostring(doc, encoding='utf-8', xml_declaration=True)
 
 
-def build(source, pin, output):
+def build(source, pin, output, lab_id=None):
     if sys.platform != 'darwin':
         raise ValueError('The native builder requires macOS')
     contents, manifest = archive_contents(source, pin)
@@ -103,45 +105,74 @@ def build(source, pin, output):
         raise ValueError('Choose a new PKG output path')
     delivery.storage(destination.parent, 256 * 1024**2)
     version = manifest['version']
+    if lab_id is not None and not re.fullmatch(r'[a-z0-9][a-z0-9-]{5,39}', lab_id):
+        raise ValueError('Use a distinct lowercase lab identifier')
+    setup_path = LAB/lab_id/version if lab_id else SETUP/version
+    identifier = f'{IDENTIFIER}.lab.{lab_id}' if lab_id else IDENTIFIER
     with tempfile.TemporaryDirectory(prefix='arexon-native-', dir=destination.parent) as temp:
         work = Path(temp)
         payload = work/'root'
-        setup = payload/SETUP/version
-        for name, data in contents.items():
-            target = setup/name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            delivery.write_new(target, data, 0o755 if name in COMMANDS else 0o644)
+        setup = payload/setup_path
         resources = work/'resources'
         resources.mkdir()
-        (resources/'welcome.txt').write_text(
-            'This native Installer places the complete AreXoN Lite setup in your home folder.\n'
-            'It leaves active AreXoN and Codex installations alone.\n', encoding='utf-8')
-        (resources/'readme.txt').write_text(
-            'Setup includes the full 840-resource library. After this wizard, open INSTALL.command\n'
-            'for a first install or UPDATE.command for an existing guided installation. Setup checks\n'
-            'Python and SQLite, obtains Python from its publisher when needed, and offers optional\n'
-            'Codex project registration. Memory and the Dashboard remain available in the manager.\n', encoding='utf-8')
         (resources/'license.txt').write_bytes(contents['LICENSE'])
-        (resources/'conclusion.txt').write_text(
-            'Setup files are ready. Open Finder > Go > Go to Folder and enter:\n\n'
-            f'~/{SETUP}/{version}\n\n'
-            'Open INSTALL.command or UPDATE.command. ROLLBACK.command and UNINSTALL.command use '
-            'the same owned lifecycle and preserve project records.\n', encoding='utf-8')
+        if lab_id:
+            setup.mkdir(parents=True)
+            inert = delivery.read(source,128 * 1024**2)
+            if delivery.digest(inert) != pin:
+                raise ValueError('The ZIP changed before assembly')
+            delivery.write_new(setup/'REHEARSAL.zip',inert,0o644)
+            delivery.write_new(setup/'LAB.txt',(
+                f'Isolated staging test {lab_id} for {version}.\n'
+                f'REHEARSAL.zip SHA-256 {pin.removeprefix("sha256:")}\n'
+                'The archive is inert. Use the separate lab procedure with private HOME and CODEX_HOME.\n'
+            ).encode(),0o644)
+            (resources/'welcome.txt').write_text(
+                'This isolated probe writes only an inert ZIP and a note below its own lab folder.\n'
+                'It contains no scripts. It does not activate AreXoN Lite or configure Codex.\n',
+                encoding='utf-8')
+            (resources/'readme.txt').write_text(
+                f'Native staging target: ~/{setup_path}\n'
+                'Continue only if this visible lab identifier is the one you decided to test.\n',
+                encoding='utf-8')
+            (resources/'conclusion.txt').write_text(
+                f'Lab staging is complete at ~/{setup_path}. Leave the ZIP unopened.\n'
+                'Follow the supplied isolated activation test after verifying that folder.\n',
+                encoding='utf-8')
+        else:
+            for name, data in contents.items():
+                target = setup/name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                delivery.write_new(target,data,0o755 if name in COMMANDS else 0o644)
+            (resources/'welcome.txt').write_text(
+                'This native Installer places the complete AreXoN Lite setup in your home folder.\n'
+                'It leaves active AreXoN and Codex installations alone.\n', encoding='utf-8')
+            (resources/'readme.txt').write_text(
+                'Setup includes the full 840-resource library. After this wizard, open INSTALL.command\n'
+                'for a first install or UPDATE.command for an existing guided installation. Setup checks\n'
+                'Python and SQLite, obtains Python from its publisher when needed, and offers optional\n'
+                'Codex project registration. Memory and the Dashboard remain available in the manager.\n',
+                encoding='utf-8')
+            (resources/'conclusion.txt').write_text(
+                'Setup files are ready. Open Finder > Go > Go to Folder and enter:\n\n'
+                f'~/{setup_path}\n\n'
+                'Open INSTALL.command or UPDATE.command. ROLLBACK.command and UNINSTALL.command use '
+                'the same owned lifecycle and preserve project records.\n', encoding='utf-8')
         definition = work/'Distribution.xml'
-        definition.write_bytes(distribution(version))
+        definition.write_bytes(distribution(version,identifier,lab=bool(lab_id)))
         native_version = re.match(r'^\d+\.\d+\.\d+', version)
         if native_version is None:
             raise ValueError('The application version has no native package version')
-        subprocess.run(['/usr/bin/pkgbuild', '--root', str(payload), '--identifier', IDENTIFIER,
+        subprocess.run(['/usr/bin/pkgbuild', '--root', str(payload), '--identifier', identifier,
                         '--install-location', '/', '--version', native_version.group(), str(work/'setup.pkg')],
                        check=True, stdout=sys.stderr, timeout=60)
         subprocess.run(['/usr/bin/productbuild', '--distribution', str(definition), '--resources',
                         str(resources), '--package-path', str(work), str(destination)],
                        check=True, stdout=sys.stderr, timeout=60)
     native = delivery.read(destination, 128 * 1024**2)
-    return dict(status='UNSIGNED_NATIVE_SETUP', version=version, source_revision=manifest['source'],
+    return dict(status='UNSIGNED_NATIVE_LAB' if lab_id else 'UNSIGNED_NATIVE_SETUP', version=version, source_revision=manifest['source'],
                 zip_sha256=pin, pkg_sha256=delivery.digest(native), pkg_bytes=len(native),
-                target='CURRENT_USER_HOME', setup_directory=str(SETUP/version))
+                target='CURRENT_USER_HOME', setup_directory=str(setup_path), package_identifier=identifier)
 
 
 def main():
@@ -149,9 +180,10 @@ def main():
     parser.add_argument('--archive', type=Path, required=True)
     parser.add_argument('--sha256', required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--lab-id',help='Stage an inert test archive under a separate user-home lab ID')
     args = parser.parse_args()
     try:
-        result = build(args.archive, 'sha256:'+args.sha256, args.output)
+        result = build(args.archive,'sha256:'+args.sha256,args.output,args.lab_id)
     except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile, subprocess.SubprocessError) as error:
         parser.exit(2, f'macOS native setup: {error}\n')
     print(json.dumps(result, indent=2))

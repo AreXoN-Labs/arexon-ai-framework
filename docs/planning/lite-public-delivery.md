@@ -44,7 +44,17 @@ owns target and tool detection, official dependency acquisition, the privilege
 prompt and runtime/filesystem probes. Client setup owns native client discovery,
 explicit project consent and configuration scoped to the launched process.
 Reuse these boundaries for Windows and Linux after the macOS arm64 gate.
-Only the macOS arm64 target is selected by the current bootstrap.
+Only the macOS arm64 target is selected by the current bootstrap. Windows and
+Linux delivery should consume the same closed wheel manifest and lifecycle,
+with platform-specific path ownership, native runtime and dependency checks.
+The hosted BP04 results do not qualify a Windows or Linux public installer.
+
+An APP can host a richer wizard but the executable still needs an accepted
+identity on the target Mac. A DMG is a carrier and can itself be assessed. It
+does not transfer trust to an unsigned inner app or installer. The existing
+PKG wizard serves as the optional graphical staging route. The independently
+authenticated ZIP and Terminal routes carry the shared installation flow.
+See [Apple packaging guidance](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution).
 
 Use the [development installer preflight](../user-guide/installation.md#development-lite-preflight)
 from each future wrapper after the wrapper authenticates its artifacts. Keep

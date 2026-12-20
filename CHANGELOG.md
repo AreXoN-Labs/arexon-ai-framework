@@ -6,6 +6,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Offer optional Codex terminal setup from the pinned notarized OpenAI disk
+  image, scoped to user-owned Lite storage. Add an inert, separately receipted
+  native PKG lab mode for testing the graphical wizard.
+
 - Build an unsigned native macOS arm64 Installer wizard from the verified
   download-first ZIP. Stage the identical user-home setup files without
   changing the active application or native client settings.

@@ -61,6 +61,18 @@ if [ "$#" -eq 0 ] && [ -t 0 ]; then
     fi
 fi
 
+if [ -t 0 ] && ! command -v codex >/dev/null 2>&1; then
+    requested=no
+    for option in "$@"; do
+        if [ "$option" = --with-codex ]; then requested=yes; fi
+    done
+    if [ "$requested" = no ]; then
+        printf '%s' 'Codex CLI was not found. Download verified OpenAI terminal components? [y/N] '
+        IFS= read -r reply || reply=n
+        case "$reply" in y|Y) set -- "$@" --with-codex ;; esac
+    fi
+fi
+
 check_space() {
     available=$(/bin/df -Pk "$1" | /usr/bin/awk 'NR == 2 {print $4}')
     case "$available" in ''|*[!0-9]*) exit 2 ;; esac
