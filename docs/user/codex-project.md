@@ -10,8 +10,18 @@ Memory is an explicit opt-in and uses the existing source-cited project store.
 
 ## Connect one project
 
-1. Install the exact reviewed candidate with the
-   [local installation procedure](quickstart.md). Set `AREXON_APP` to that app.
+1. Use the already admitted CPython 3.14.11 interpreter and install the
+   exact `0.1.0a6` wheel in a new owned path from the reviewed checkout. Set
+   `AREXON_WHEEL` to the artifact and `AREXON_WHEEL_SHA256` to the
+   `sha256:` value in the [daily qualification record](../reports/daily-codex-qualification.md).
+   This profile is `daily-local`. The accepted a5 application can stay installed.
+
+   ```sh
+   "$AREXON_PYTHON" -I -S -B tools/lifecycle.py install \
+     --wheel "$AREXON_WHEEL" --sha256 "$AREXON_WHEEL_SHA256" \
+     --target "$AREXON_APP" --payload-profile daily-local
+   export AREXON_PYTHON
+   ```
 2. In your project's local Git exclusions, keep the generated configuration
    and its recovery journal private. Exclude `.codex/config.toml` and the
    `.codex/.arexon-operations/` directory. When enabling memory, also exclude
@@ -28,8 +38,8 @@ Memory is an explicit opt-in and uses the existing source-cited project store.
 ```
 
 Pass `--memory` on `project enable` if needed. The default exposes only guidance.
-In Codex, open the folder as a local project, use its normal trust flow and start
-or reopen a local task. Run `/mcp` to confirm `arexon_lite` is connected. The
+In the interactive Codex CLI, open the folder, use its normal trust flow and
+start a new local task. Run `/mcp` to confirm `arexon_lite` is connected. The
 operator command checks local files and reports client observation separately.
 Client versions, workspace policy and trust determine actual availability.
 

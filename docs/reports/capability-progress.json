@@ -16,8 +16,8 @@
     "DEFERRED": 32
   },
   "practical_counts": {
-    "OBSERVED_BOUNDARY": 13,
-    "HISTORICAL_BOUNDED": 53,
+    "OBSERVED_BOUNDARY": 15,
+    "HISTORICAL_BOUNDED": 51,
     "UNKNOWN": 21
   },
   "summary": {
@@ -1127,7 +1127,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "Project-scoped Codex MCP server and bounded plain-text guidance. Codex owns task execution. Absolute source paths are normalized inside the existing project ceiling.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "Native App Server negotiated and called the tool. A console run exposed absolute-path handling; the existing read-only workflow and exact source gates were retained.",
+      "qualification_scope": "Native project registration, App Server direct calls and interactive Codex CLI 0.179.0 passed for the exact bounded read-only fixture. The repeated prompt used MCP, read the source and produced 42.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json;docs/reports/daily-01.md;docs/reports/daily-01.json;docs/development/daily-codex.md;docs/reports/sm-01-local-mvp.md;docs/reports/sm-01-local-mvp.json;docs/reports/bp05-authoring-11.md;docs/reports/bp05-authoring-11.json;docs/development/macos-pilot.md;docs/reports/bp05-authoring-10.md;docs/reports/bp05-authoring-10.json;docs/reports/bp05-authoring-09.md;docs/reports/bp05-authoring-09.json;docs/development/client-comparison.md;docs/reports/bp05-authoring-08.md;docs/reports/bp05-authoring-08.json;docs/development/bp05-hybrid-selection.md;docs/reports/bp05-authoring-07.md;docs/reports/bp05-authoring-07.json;docs/reports/bp05-authoring-07-errors.json;docs/reports/bp05-authoring-06.md;docs/reports/bp05-authoring-06.json;docs/reports/bp05-authoring-05.md;docs/reports/bp05-authoring-05.json;docs/reports/bp05-authoring-04.md;docs/reports/bp05-authoring-04.json;docs/reports/bp05-authoring-03.md;docs/reports/bp05-authoring-03.json;docs/reports/bp05-authoring-02.md;docs/reports/foundation-limitations.json",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/0/acceptance_criteria",
@@ -1370,7 +1370,7 @@
       "status": "PARTIAL",
       "implementation_scope": "Codex discovers AGENTS.md and native skills under its own rules. AreXoN resolves the local project and selects only relevant framework guidance within the admitted scope.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "Native trust and project MCP registration are distinct from source discovery. The local selector and exact paths have deterministic checks.",
+      "qualification_scope": "Native Codex loaded the trusted project MCP configuration verified by server status and a successful interactive tool call. Native inherited skill and AGENTS discovery is separate from the AreXoN guidance selection.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json;docs/reports/bp03.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/9/acceptance_criteria",
@@ -1387,7 +1387,7 @@
       "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv",
       "alpha_scope": "SM01_CORE",
       "codex_inheritance": "NATIVE_BOUNDED",
-      "practical_effectiveness": "HISTORICAL_BOUNDED"
+      "practical_effectiveness": "OBSERVED_BOUNDARY"
     },
     {
       "capability_id": "UCF-011",
@@ -1505,7 +1505,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "Codex is the native local stdio MCP client. The existing AreXoN stdio client remains available for explicitly scoped tools.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "Native App Server negotiated and used the AreXoN service in a single explicitly scoped thread.",
+      "qualification_scope": "Native App Server negotiated and used the AreXoN service, then the interactive CLI used the same project-local connection. The test covered local stdio.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/14/acceptance_criteria",
@@ -1532,7 +1532,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "AreXoN exports a compact support tool and separately opt-in cited memory via existing local stdio.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "Native discovery and a model-free call to each callback succeeded. Large context response capacity now derives page length from encoded bytes.",
+      "qualification_scope": "Native App Server discovery and model-free callbacks succeeded. The interactive CLI also executed the text tool successfully after normalizing the absolute project path.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/15/acceptance_criteria",
@@ -2504,7 +2504,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "The default support route returns a single scoped text body. The optional original-frame tool preserves exact data and now pages by encoded wire size.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "Native compact text arrived as one response; the large-frame regression continued without dropping frames.",
+      "qualification_scope": "The successful interactive native MCP response contained one 7,582-byte LIGHT text body, all expected markers and no duplicated structured envelope. The large-frame regression preserved completion by paging.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json;docs/reports/daily-01.md;docs/reports/daily-01.json;docs/development/daily-codex.md;docs/reports/sm-01-local-mvp.md;docs/reports/sm-01-local-mvp.json;docs/reports/bp05-authoring-11.md;docs/reports/bp05-authoring-11.json;docs/development/macos-pilot.md;docs/reports/bp05-authoring-10.md;docs/reports/bp05-authoring-10.json;docs/reports/bp05-authoring-09.md;docs/reports/bp05-authoring-09.json;docs/development/client-comparison.md;docs/reports/bp05-authoring-08.md;docs/reports/bp05-authoring-08.json;docs/development/bp05-hybrid-selection.md;docs/reports/bp05-authoring-07.md;docs/reports/bp05-authoring-07.json;docs/reports/bp05-authoring-07-errors.json;docs/reports/bp05-authoring-06.md;docs/reports/bp05-authoring-06.json;docs/reports/bp05-authoring-05.md;docs/reports/bp05-authoring-05.json;docs/reports/bp05-authoring-04.md;docs/reports/bp05-authoring-04.json;docs/reports/bp05-authoring-03.md;docs/reports/bp05-authoring-03.json;docs/reports/bp05-authoring-02.md;docs/reports/foundation-limitations.json",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/51/acceptance_criteria",
@@ -2612,7 +2612,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "The passive monitor aggregates native snapshots by project and UTC start date with visible unknowns and without copying logs.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "Observed Codex counters and tool calls come from native records. Child and unknown-role sessions stay outside root rollups.",
+      "qualification_scope": "Actual interactive CLI 0.179.0 yielded 218,886 parent-session tokens and 51.391 seconds for the bounded fixture. The monitor recorded native tool events and omitted unknown measurements from numerical aggregation.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intensive-02.md;docs/reports/daily-01.md;docs/reports/daily-01.json;docs/development/daily-codex.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/55/acceptance_criteria",
@@ -2855,7 +2855,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "Exact daily-local C09 application and prior a5 installation remain individually selectable. Local project configuration has explicit enable, status and disable.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "Observed wheel C09 startup and previous exact a5 lifecycle qualification remain separate.",
+      "qualification_scope": "Installed a6 passed local lifecycle regression; verified a5-to-a6 switch, fresh bootstrap, exact rollback and removal of the staged copy.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md;docs/reports/intensive-core.json",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/64/acceptance_criteria",
@@ -2882,7 +2882,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "The existing offline updater checks an admitted new profile and retains the previous candidate for rollback.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "A separate signed manifest path can verify exact release bytes before the existing updater is invoked.",
+      "qualification_scope": "Actual a5-to-a6 update completed in a side-by-side installation. Exact rollback restored the prior app selection, and a synthetic signature test exercised the local verifier.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/65/acceptance_criteria",
@@ -2899,7 +2899,7 @@
       "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv",
       "alpha_scope": "OPTIONAL_LOCAL",
       "codex_inheritance": "NATIVE_BOUNDED",
-      "practical_effectiveness": "HISTORICAL_BOUNDED"
+      "practical_effectiveness": "OBSERVED_BOUNDARY"
     },
     {
       "capability_id": "UCF-067",

@@ -6,6 +6,16 @@ registration, on-demand monitoring and preparation of the public macOS intake.
 See the [desktop connection guide](../user/codex-project.md), [monitoring
 reference](../development/daily-codex.md) and [distribution intake](../development/release-artifacts.md).
 
+## Exact local wheel
+
+`arexon_ai_framework-0.1.0a6-py3-none-any.whl`, recipe `daily-local`, is 810,019
+bytes with zero added runtime dependencies. The MacBook used retained CPython
+3.14.11 for the product tests. The exact wheel pin is:
+
+```text
+sha256:8ff5bf198d303e1912eefbb093ed5fb9b7ac17c37e584e6acf63dd27cf6af3c9
+```
+
 ## Observed local boundaries
 
 - Codex 0.179.0 App Server initialized natively, negotiated stdio MCP and called
@@ -19,8 +29,15 @@ reference](../development/daily-codex.md) and [distribution intake](../developme
   `42` using its ordinary file read. Exact bytes confirmed both test files were
   preserved. The adapter now accepts in-project absolute paths and rejects
   external and duplicate paths. The original CLI failure remains part of the evidence.
-- A separate App Server model task and assistant-owned TUI task reached a native
-  approval request. No approval was accepted for either probe. The GUI check was
+- The owner's `Retry-AreXoN` console test passed on 0.179.0 with GPT-6.1-Sol
+  at High reasoning. The native log recorded `arexon_lite.arexon_support` as
+  completed with one 7,582-byte LIGHT packet and its ending marker. The tool
+  recorded 132 ms and the turn ended in 51.391 s at 08:47:02 UTC. Codex read
+  the expected source and returned `42`. SHA-256 confirmed both fixture files
+  matched their initial bytes. This is one functional qualification, separate
+  from performance comparisons and implicit invocation on other tasks.
+- Separate assistant-owned probes reached a native approval request. These probes
+  were not used as successful acceptance evidence. The GUI check was
   explicitly deferred by the owner in favor of the interactive CLI.
 - The passive report reads explicit native rollouts and attributes only the
   observed model, reasoning, tokens, time and tool/role events. It keeps missing
@@ -31,6 +48,24 @@ reference](../development/daily-codex.md) and [distribution intake](../developme
   prevent qualifying it from a loose extracted directory. The working local
   runtime was retained. Public-vendor runtime execution, production signing
   identity and other platforms remain pending.
+
+## Release and regression evidence
+
+- Exact a6 installed regressions: BP01 29, BP02 29, BP03 22, BP04 51 and BP05 5
+  passed. The three Windows-only cases were not applicable. Installed assurance
+  added 22 passes and automation added five. The focused changed-scope suite
+  passed 51 tests in both normal and optimized modes.
+- The accepted a5 app upgraded side by side to a6, fresh startup reported the
+  intended version, rollback restored identical configuration bytes, and
+  uninstall removed 92 owned files from the staged copy. Both retained apps
+  stayed available independently.
+- The OpenSSH verifier accepted an exact a6 wheel with a valid synthetic
+  manifest signature and rejected modified manifest bytes. Production publisher
+  authenticity still needs the owner's separately trusted release key.
+- The passive monitor observed 218,886 native session tokens for the successful
+  interactive check. This included 43,725 uncached input tokens, 174,049 cached
+  input and 1,112 output. It observed five model tool requests and one AreXoN
+  MCP callback. The counters describe this one smoke, not a benchmark cohort.
 
 ## Independent PR #18 review
 
