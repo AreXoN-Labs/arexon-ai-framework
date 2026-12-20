@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """macOS arm64 guided intake using the existing daily-local lifecycle."""
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
 import fcntl
 import hashlib
 import importlib.util
@@ -41,7 +41,14 @@ root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 runtime=/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14
 /usr/bin/codesign --verify --strict --all-architectures \
     '-R=anchor apple generic and certificate leaf[subject.OU] = "BMM5U3QVKW"' "$runtime"
-exec "$runtime" -I -S -B "$root/uninstall.py" --state-dir "$root" uninstall --interactive
+helper="$root/uninstall-@SHA256@.py"
+[ -f "$helper" ] && [ ! -L "$helper" ] || exit 2
+observed=$(/usr/bin/shasum -a 256 "$helper")
+[ "${observed%% *}" = '@SHA256@' ] || {
+    printf '%s\\n' 'The AreXoN uninstall helper differs from the installed copy.' >&2
+    exit 2
+}
+exec "$runtime" -I -S -B "$helper" --state-dir "$root" uninstall --interactive
 '''
 UNINSTALL_DIALOG = '''
 on run argv
@@ -118,8 +125,9 @@ def storage(directory, peak_bytes=96 * 1024**2):
 
 
 @contextmanager
-def lifecycle_lock(home, *, shared=False):
-    fd = os.open(home/'lifecycle.lock', os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+def lifecycle_lock(home, *, usage=False, shared=False):
+    name = 'uninstall-usage.lock' if usage else 'lifecycle.lock'
+    fd = os.open(home/name, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
     with os.fdopen(fd, 'rb') as stream:
         info = os.fstat(stream.fileno())
         if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
@@ -241,8 +249,6 @@ def install_shortcut(home, from_adapter):
     shortcuts = (
         ('launch.py', entrypoint, 0o600),
         ('AreXoN Lite.command', LAUNCHER, 0o700),
-        ('uninstall.py', entrypoint, 0o600),
-        ('Uninstall AreXoN Lite.command', UNINSTALLER, 0o700),
     )
     for name, body, mode in shortcuts:
         target = home/name
@@ -251,6 +257,41 @@ def install_shortcut(home, from_adapter):
             write_new(target, body, mode)
         else:
             read(target, 1024*1024, private=True)
+
+    sha = digest(entrypoint).removeprefix('sha256:')
+    helper = home/f'uninstall-{sha}.py'
+    launcher = home/'Uninstall AreXoN Lite.command'
+    command = UNINSTALLER.replace(b'@SHA256@', sha.encode())
+    if os.path.lexists(launcher):
+        current = read(launcher, 32*1024, private=True)
+        for release in private_directory(home/'versions').iterdir():
+            if not re.fullmatch(r'[a-f0-9]{64}', release.name):
+                continue
+            private_directory(release)
+            manifest = document(release/'delivery.json', private=True)
+            pin = manifest['adapter']['tools/macos_delivery.py']
+            if not PIN.fullmatch(pin):
+                raise ValueError('Unrecognized helper receipt')
+            old_sha = pin.removeprefix('sha256:')
+            if current == UNINSTALLER.replace(b'@SHA256@', old_sha.encode()):
+                break
+        else:
+            raise ValueError('Found a modified uninstall shortcut. Authenticate and use the ZIP command.')
+    if not os.path.lexists(helper):
+        write_new(helper, entrypoint)
+    if read(helper, 1024*1024, private=True) != entrypoint:
+        raise ValueError('Uninstall helper differs from the admitted adapter')
+    if not os.path.lexists(launcher):
+        write_new(launcher, command, 0o700)
+    elif current != command:
+        temporary = home/('.uninstall-shortcut-'+uuid.uuid4().hex)
+        try:
+            write_new(temporary, command, 0o700)
+            if read(launcher, 32*1024, private=True) != current:
+                raise ValueError('Uninstall shortcut changed while preparing update')
+            os.replace(temporary, launcher)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def adapter_guard(adapter, manifest, pointer_name):
@@ -357,6 +398,13 @@ def removal_plan(home):
         app = release/'app'
         if os.path.lexists(app):
             app_release(home, app)
+            lifecycle = module(release/'adapter/tools/lifecycle.py')
+            receipt = document(app/'.arexon-receipt.json', private=True)
+            admission = document(app/'.arexon-admission.json', private=True)
+            for change in lifecycle.validate_uninstall_plan(app, receipt, admission):
+                path = app/change['relative_path']
+                if path.parent.resolve(strict=False) != path.parent:
+                    raise ValueError('Redirected owned payload ancestor. No removal performed.')
             releases.append((app, manifest['version']))
     return selected, releases
 
@@ -375,10 +423,11 @@ def require_idle_installation(home):
     # installation paths rather than unrelated or plain Codex processes.
     listing = subprocess.check_output(['/bin/ps', '-axww', '-o', 'pid=,command='],
                                       timeout=5, text=True, errors='surrogateescape')
-    markers = (str(home/'versions') + '/', str(home/'launch.py'), str(home/'clients') + '/')
+    markers = (str(home/'versions') + '/', str(home/'launch.py'))
     for row in listing.splitlines():
         fields = row.split(maxsplit=1)
         if (len(fields) == 2 and fields[0] != str(os.getpid())
+                and not (fields[1].endswith(' plain') or fields[1].endswith(' --plain'))
                 and any(marker in fields[1] for marker in markers)):
             raise ValueError('Close sessions using this AreXoN installation and retry. No processes were stopped.')
 
@@ -416,7 +465,8 @@ def owned_data(home):
         body = read(path, limit, private=True)
         if path.lstat().st_nlink != 1 or not recognise(body):
             raise ValueError(f'Cannot verify ownership of {path.relative_to(home)}. Use standard uninstall.')
-        files[path] = (len(body), digest(body))
+        info = path.lstat()
+        files[path] = (len(body), digest(body), info.st_dev, info.st_ino)
 
     registry = home/'projects.json'
     add(registry, 262144, is_guided_registry)
@@ -450,19 +500,41 @@ def owned_data(home):
     return files
 
 
+def data_plan_pin(home, files):
+    return digest(encoded({str(path.relative_to(home)): record for path, record in files.items()}))
+
+
 def purge_data(home, files):
     if owned_data(home) != files:
         raise ValueError('Data changed after preview. Run the uninstaller again.')
-    directories = set()
-    for path in files:
-        path.unlink()
-        for parent in path.parents:
-            if parent == home:
-                break
-            directories.add(parent)
-    for path in sorted(directories, key=lambda item: (-len(item.parts), str(item))):
-        if not any(path.iterdir()):
-            path.rmdir()
+    flags = os.O_DIRECTORY | os.O_NOFOLLOW
+    root = os.open(home, flags)
+    try:
+        for path, expected in files.items():
+            parents = path.relative_to(home).parts[:-1]
+            with ExitStack() as opened:
+                directory = root
+                for name in parents:
+                    directory = os.open(name, flags, dir_fd=directory)
+                    opened.callback(os.close, directory)
+                    info = os.fstat(directory)
+                    if info.st_uid != os.getuid() or info.st_mode & 0o077:
+                        raise ValueError('Data directory ownership changed during removal.')
+                fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+                with os.fdopen(fd, 'rb') as stream:
+                    info = os.fstat(stream.fileno())
+                    size, pin, device, inode = expected
+                    current = os.stat(path.name, dir_fd=directory, follow_symlinks=False)
+                    if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
+                            or info.st_mode & 0o077 or info.st_nlink != 1
+                            or (info.st_size, info.st_dev, info.st_ino) != (size, device, inode)
+                            or digest(stream.read(size + 1)) != pin
+                            or (current.st_dev, current.st_ino, current.st_mtime_ns, current.st_ctime_ns)
+                            != (device, inode, info.st_mtime_ns, info.st_ctime_ns)):
+                        raise ValueError('A data file changed during removal. Reopen the preview.')
+                    os.unlink(path.name, dir_fd=directory)
+    finally:
+        os.close(root)
     print(f'Removed {len(files)} identified project-data files from this Lite installation.')
 
 
@@ -481,7 +553,7 @@ def remove_manager_shortcut(home, releases):
 
 
 def uninstall(home, *, expected=None, data=None):
-    with lifecycle_lock(home):
+    with lifecycle_lock(home), lifecycle_lock(home, usage=True):
         require_idle_installation(home)
         plan = removal_plan(home)
         if expected is not None and expected != plan:
@@ -563,7 +635,10 @@ def projects(home, args):
         raise ValueError('Choose a project manager command')
     if args[0]=='add' and any(a=='--mode' or a.startswith('--mode=') for a in args[1:]):
         raise ValueError('This installer uses process-scoped project configuration')
-    with lifecycle_lock(home, shared=True):
+    if args[0] == 'launch' and '--plain' in args[1:]:
+        app, adapter, _ = active(home)
+        return run_adapter(adapter,['projects','--registry',str(home/'projects.json'),'--app',str(app),*args])
+    with lifecycle_lock(home, usage=True, shared=True):
         app, adapter, _ = active(home)
         return run_adapter(adapter,['projects','--registry',str(home/'projects.json'),'--app',str(app),*args])
 
@@ -659,7 +734,7 @@ def menu(home):
         projects(home,['list'])
         return projects(home,['launch',input('Project ID: ').strip()])
     elif choice=='3':
-        with lifecycle_lock(home, shared=True):
+        with lifecycle_lock(home, usage=True, shared=True):
             code=dashboard(home,[])
         report=home/'Performance Dashboard.html'
         if report.is_file():
@@ -695,6 +770,7 @@ def main():
     selection.add_argument('--interactive', action='store_true')
     selection.add_argument('--data-preview', action='store_true')
     selection.add_argument('--confirm-data-removal', choices=(PURGE_CONFIRMATION,))
+    uninstall_command.add_argument('--data-plan-sha256')
     for operation in ('project','memory','dashboard'):
         sub.add_parser(operation).add_argument('arguments',nargs=argparse.REMAINDER)
     sub.add_parser('plain')
@@ -732,18 +808,22 @@ def main():
                 forward = args.arguments[1:] if args.arguments[:1] == ['--'] else args.arguments
                 if args.operation == 'project':
                     return projects(home, forward)
-                with lifecycle_lock(home, shared=True):
+                with lifecycle_lock(home, usage=True, shared=True):
                     return {'memory':memory,'dashboard':dashboard}[args.operation](home,forward)
             if args.operation == 'rollback':
                 rollback(home)
             elif args.preview or args.data_preview:
                 print(preview_removal(home, removal_plan(home)))
                 if args.data_preview:
+                    data = owned_data(home)
                     print('Project-data files eligible for separate removal:')
-                    for path in sorted(owned_data(home)):
+                    for path in sorted(data):
                         print(path.relative_to(home))
+                    print(data_plan_pin(home, data))
             elif args.confirm_data_removal:
                 plan, data = removal_plan(home), owned_data(home)
+                if args.data_plan_sha256 != data_plan_pin(home, data):
+                    raise ValueError('A matching --data-plan-sha256 from uninstall --data-preview is required.')
                 uninstall(home, expected=plan, data=data)
             else:
                 uninstall_flow(home, interactive=args.interactive)

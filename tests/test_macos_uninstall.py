@@ -27,11 +27,11 @@ class UninstallTests(unittest.TestCase):
         (adapter / 'tools/macos_delivery.py').write_bytes(SOURCE.read_bytes())
         delivery.install_shortcut(self.home, adapter)
         (adapter / 'tools/macos_delivery.py').unlink()
-        self.assertEqual((self.home / 'uninstall.py').read_bytes(), SOURCE.read_bytes())
+        self.assertEqual(next(self.home.glob('uninstall-*.py')).read_bytes(), SOURCE.read_bytes())
         self.assertIn(b'uninstall --interactive', (self.home / 'Uninstall AreXoN Lite.command').read_bytes())
 
     def test_shared_usage_prevents_any_removal(self):
-        with delivery.lifecycle_lock(self.home, shared=True):
+        with delivery.lifecycle_lock(self.home, usage=True, shared=True):
             with self.assertRaisesRegex(ValueError, 'Another AreXoN operation'):
                 delivery.uninstall(self.home)
 
