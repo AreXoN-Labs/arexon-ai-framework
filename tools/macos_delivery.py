@@ -500,16 +500,27 @@ def owned_data(home):
     return files
 
 
-def data_plan_pin(home, files):
-    return digest(encoded({str(path.relative_to(home)): record for path, record in files.items()}))
+def data_plan_pin(home, plan, files):
+    selected, releases = plan
+    root = home.stat()
+    scope = dict(home=str(home), device=root.st_dev, inode=root.st_ino,
+                 selected=(str(selected[0].relative_to(home)), selected[1]) if selected else None,
+                 applications=[(str(app.relative_to(home)), version) for app, version in releases],
+                 data={str(path.relative_to(home)): record for path, record in files.items()})
+    return digest(encoded(scope))
 
 
 def purge_data(home, files):
     if owned_data(home) != files:
         raise ValueError('Data changed after preview. Run the uninstaller again.')
     flags = os.O_DIRECTORY | os.O_NOFOLLOW
+    current_root = home.lstat()
     root = os.open(home, flags)
     try:
+        observed_root = os.fstat(root)
+        if (observed_root.st_uid != os.getuid() or observed_root.st_mode & 0o077
+                or (observed_root.st_dev, observed_root.st_ino) != (current_root.st_dev, current_root.st_ino)):
+            raise ValueError('Installation directory changed. Run the uninstaller again.')
         for path, expected in files.items():
             parents = path.relative_to(home).parts[:-1]
             with ExitStack() as opened:
@@ -524,13 +535,14 @@ def purge_data(home, files):
                 with os.fdopen(fd, 'rb') as stream:
                     info = os.fstat(stream.fileno())
                     size, pin, device, inode = expected
-                    current = os.stat(path.name, dir_fd=directory, follow_symlinks=False)
                     if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
                             or info.st_mode & 0o077 or info.st_nlink != 1
                             or (info.st_size, info.st_dev, info.st_ino) != (size, device, inode)
-                            or digest(stream.read(size + 1)) != pin
-                            or (current.st_dev, current.st_ino, current.st_mtime_ns, current.st_ctime_ns)
-                            != (device, inode, info.st_mtime_ns, info.st_ctime_ns)):
+                            or digest(stream.read(size + 1)) != pin):
+                        raise ValueError('A data file changed during removal. Reopen the preview.')
+                    current = os.stat(path.name, dir_fd=directory, follow_symlinks=False)
+                    if (current.st_dev, current.st_ino, current.st_mtime_ns, current.st_ctime_ns) != (
+                            device, inode, info.st_mtime_ns, info.st_ctime_ns):
                         raise ValueError('A data file changed during removal. Reopen the preview.')
                     os.unlink(path.name, dir_fd=directory)
     finally:
@@ -813,16 +825,17 @@ def main():
             if args.operation == 'rollback':
                 rollback(home)
             elif args.preview or args.data_preview:
-                print(preview_removal(home, removal_plan(home)))
+                plan = removal_plan(home)
+                print(preview_removal(home, plan))
                 if args.data_preview:
                     data = owned_data(home)
                     print('Project-data files eligible for separate removal:')
                     for path in sorted(data):
                         print(path.relative_to(home))
-                    print(data_plan_pin(home, data))
+                    print(data_plan_pin(home, plan, data))
             elif args.confirm_data_removal:
                 plan, data = removal_plan(home), owned_data(home)
-                if args.data_plan_sha256 != data_plan_pin(home, data):
+                if args.data_plan_sha256 != data_plan_pin(home, plan, data):
                     raise ValueError('A matching --data-plan-sha256 from uninstall --data-preview is required.')
                 uninstall(home, expected=plan, data=data)
             else:

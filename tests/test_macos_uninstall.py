@@ -72,6 +72,15 @@ class UninstallTests(unittest.TestCase):
             delivery.purge_data(self.home, planned)
         self.assertEqual(memory.read_bytes(), snapshot)
 
+    def test_data_preview_pin_is_bound_to_home_and_active_release(self):
+        other = self.root / 'other'
+        other.mkdir(mode=0o700)
+        app = self.home / 'versions/known-install/app'
+        self.assertNotEqual(delivery.data_plan_pin(self.home, (None, []), {}),
+                            delivery.data_plan_pin(other, (None, []), {}))
+        self.assertNotEqual(delivery.data_plan_pin(self.home, (None, []), {}),
+                            delivery.data_plan_pin(self.home, ((app, '1.0'), [(app, '1.0')]), {}))
+
     def test_second_confirmation_required_for_data(self):
         plan = (None, [])
         with (patch.object(delivery, 'removal_plan', return_value=plan),

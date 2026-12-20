@@ -108,7 +108,8 @@ def build(source, pin, output, lab_id=None):
     if lab_id is not None and not re.fullmatch(r'[a-z0-9][a-z0-9-]{5,39}', lab_id):
         raise ValueError('Use a distinct lowercase lab identifier')
     setup_path = Path(f'{LAB} {lab_id} {version}' if lab_id else f'{SETUP} {version}')
-    identifier = f'{IDENTIFIER}.lab.{lab_id}' if lab_id else IDENTIFIER
+    identifier = (f'{IDENTIFIER}.lab.{lab_id}' if lab_id
+                  else f'{IDENTIFIER}.mac-arm64.g{manifest["source"][:12]}')
     with tempfile.TemporaryDirectory(prefix='arexon-native-', dir=destination.parent) as temp:
         work = Path(temp)
         payload = work/'root'
