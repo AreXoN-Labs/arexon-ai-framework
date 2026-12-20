@@ -179,3 +179,24 @@ can approve key creation, actual signing and release publication.
 This path requires no Apple Developer Program account. The separate PSF package
 retains its native Apple trust. Gatekeeper remains enabled. A standalone signed
 and notarized PKG remains an optional downstream packaging choice.
+
+### Native graphical setup wrapper
+
+Build the native PKG from an exact already-verified download-first ZIP, whose
+digest comes from the authenticated release manifest or the closed test receipt.
+
+```sh
+"$RETAINED_PYTHON" -I -S -B tools/build_macos_pkg.py \
+  --archive /absolute/path/to/AreXoN-Lite-macOS-arm64.zip \
+  --sha256 VERIFIED_ZIP_SHA256 \
+  --output /absolute/path/to/AreXoN-Lite-macOS-arm64.pkg
+```
+
+The Apple Installer wizard targets the current user's home directory and stages
+the same files, with no executable package scripts. Its Finish page gives the
+path to the staged commands. Opening that staged setup is a separate step,
+including the existing vendor dependency and project consent flow. The native
+wrapper neither selects an active version nor removes existing application data.
+A locally assembled unsigned PKG remains an engineering artifact. Verify
+Gatekeeper for the exact artifact before opening it. The authenticated ZIP
+and Terminal routes remain the public path without an Apple membership.

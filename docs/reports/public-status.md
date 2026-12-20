@@ -85,6 +85,22 @@ Codex CLI 0.179.0 confirmed the effective profile. The separate test home was
 signed out of Codex. The model-backed task and full test on a clean macOS
 guest remain NOT_RUN.
 
+## Native macOS arm64 setup wrapper
+
+Apple `pkgbuild` and `productbuild` wrapped the exact closed-test ZIP into a
+native Installer wizard. The package targets the current user's home and stages
+the same 25 files, including its 840-resource wheel. Expansion confirmed
+byte-for-byte identity, four executable launchers, the 30 GiB volume guard,
+native wizard pages and absence of executable package scripts. Apple's
+Installer parsed the product and its selected user-home setup choice.
+
+The native wizard stages the same setup commands. Activation, verified runtime
+acquisition and optional Codex setup run in the shared user-space installer
+after the wizard. Native Gatekeeper assessment of the unsigned PKG returned
+`no usable signature`. The native GUI installation transaction is NOT_RUN.
+ZIP and Terminal remain the planned channels without paid Apple membership.
+See the [wrapper build procedure](../development/release-artifacts.md#native-graphical-setup-wrapper).
+
 ## Foundation and qualification packages
 
 | Package | Observed delivery and limits |

@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
+import zipfile
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -109,6 +110,20 @@ class LocalDeliveryTests(unittest.TestCase):
                 self.assertIn(message, result.stderr)
                 self.assertNotIn('Downloading', result.stdout)
                 self.assertEqual(list(self.directory.iterdir()), [])
+
+    def test_native_pkg_rejects_archive_digest_and_paths(self):
+        wrapper = tool('build_macos_pkg')
+        archive = self.directory/'fixture.zip'
+        with zipfile.ZipFile(archive, 'w') as zip:
+            entry = zipfile.ZipInfo(wrapper.ROOT+'/../unowned.txt')
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            zip.writestr(entry, 'synthetic data')
+        with self.assertRaisesRegex(ValueError, 'verified SHA-256'):
+            wrapper.archive_contents(archive, 'sha256:'+'1'*64)
+        with self.assertRaisesRegex(ValueError, 'Unsupported archive entry'):
+            wrapper.archive_contents(archive, wrapper.delivery.digest(archive.read_bytes()))
+        self.assertEqual(list(self.directory.iterdir()), [archive])
 
     def test_runtime_choices_only_select_the_standard_framework(self):
         release=tool('macos_release')

@@ -84,7 +84,8 @@ guided ZIP and authenticated one-command Terminal intake. Both use the same
 per-user lifecycle and obtain pinned Python directly from its publisher.
 Project registration, cited memory and the dashboard remain optional.
 See the [delivery checklist](docs/planning/lite-public-delivery.md) for trusted
-publisher setup and current qualification.
+publisher setup and current qualification. A separate [native PKG wrapper](docs/development/release-artifacts.md#native-graphical-setup-wrapper)
+packages the same setup files for graphical installation trials.
 
 ## Architecture and evidence
 
