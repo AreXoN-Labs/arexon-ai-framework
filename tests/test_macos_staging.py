@@ -87,11 +87,12 @@ class StagingCleanupTests(unittest.TestCase):
     def test_exclusive_move_preserves_existing_destination(self):
         existing = self.home/'already-here'
         existing.mkdir()
-        (existing/'marker.txt').write_text('keep')
+        original_identity = existing.stat().st_ino
         with self.assertRaises(FileExistsError):
             release._exclusive_move(self.root, existing)
         self.assertTrue(self.root.is_dir())
-        self.assertEqual((existing/'marker.txt').read_text(), 'keep')
+        self.assertEqual(existing.stat().st_ino, original_identity)
+        self.assertEqual(list(existing.iterdir()), [])
 
     def test_unconfirmed_forget_preserves_recoverable_copy(self):
         record = release.register_staging(self.root, self.manifest)
