@@ -12,6 +12,14 @@ _SUMMARY = {
     "FAIL": ("FAILED", "At least one required task check failed."),
 }
 
+_INCOMPLETE = {
+    "TASK_NOT_OBSERVED": ("NOT_RUN", "Checks require an observed task revision."),
+    "TASK_BLOCKED": ("BLOCKED", "The recorded task is blocked."),
+    "SUBJECT_UNAVAILABLE": ("BLOCKED", "A required verification subject is unavailable."),
+    "INSTRUCTIONS_UNOBSERVED": ("PARTIAL", "Current mandatory instruction evidence is unavailable."),
+    "REVIEW_REQUIRED": ("PARTIAL", "A current independent review is required."),
+}
+
 
 class VerificationCLIHost:
     """Run a local gate using task state, evidence, and a ticket from the host."""
@@ -44,6 +52,11 @@ class VerificationCLIHost:
         status = observed["status"]
         require(status in _SUMMARY, "INVALID_INPUT gate status")
         outcome, message = _SUMMARY[status]
+        check_status = None
+        if status == "INCOMPLETE":
+            check_status, message = _INCOMPLETE.get(observed.get("reason"), ("BLOCKED", message))
+            if check_status == "PARTIAL" and not observed.get("checks"):
+                check_status = "BLOCKED"
         digest = observed.get("evidence_digest")
         if digest is not None:
             require(type(digest) is str and re.fullmatch(r"sha256:[0-9a-f]{64}", digest),
@@ -55,4 +68,8 @@ class VerificationCLIHost:
         )
         value.update(project_id=task["project_id"],
                      scope="Trusted local task evidence evaluation")
+        if check_status is not None:
+            value["check_status"] = check_status
+            value["diagnostics"][0]["status"] = check_status
+            message = f"{check_status}. {message}"
         return value, message

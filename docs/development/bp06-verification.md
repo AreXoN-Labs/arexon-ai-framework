@@ -24,6 +24,12 @@ scoped outcome. The human-readable output includes the evidence digest
 when available. Evaluation performs no state transition. A standalone
 client without a verification host reports the command as unsupported.
 
+The operator sees `NOT_RUN` before an observed task revision, `BLOCKED` when
+the task or a required subject is unavailable, and `PARTIAL` when completed
+checks still need instruction or independent review evidence. An observed
+required failure remains `FAIL` when another subject is missing. Incomplete
+observations retain the nonzero `INCOMPLETE` exit and cannot authorize completion.
+
 Configuration trust uses the existing admission service and binds the canonical
 source digest, content digest and exact capability set. A changed configuration
 requires fresh admission. The repository's platform controls and accepted SM-01

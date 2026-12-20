@@ -59,17 +59,23 @@ class TaskGate:
         lifecycle = {"state", "revision", "created_at"}
         require(all(current[key] == value for key, value in self._baseline.items()
                     if key not in lifecycle), "DRIFT task baseline")
+        require(current["revision"] >= self._baseline["revision"], "DRIFT older task revision")
+        if current["state"] in {"PLANNED", "STARTED", "CLAIMED", "BLOCKED"}:
+            reason = "TASK_BLOCKED" if current["state"] == "BLOCKED" else "TASK_NOT_OBSERVED"
+            return {"status": "INCOMPLETE", "reason": reason, "checks": {}}
         require(current["state"] == "OBSERVED" and current["revision"] > self._baseline["revision"],
                 "INCOMPLETE task observation")
 
         checks = {}
+        missing_subject = False
         for subject_id, subject in self._subjects.items():
             try:
                 observed = self._read_subject(strict_json(canonical(subject)))
             except OSError:
                 observed = None
             if observed is None:
-                return {"status": "INCOMPLETE", "reason": "SUBJECT_UNAVAILABLE", "checks": checks}
+                missing_subject = True
+                continue
             require(type(observed) is tuple and len(observed) == 2,
                     "INVALID_INPUT subject observation")
             revision, raw = observed
@@ -91,6 +97,8 @@ class TaskGate:
 
         if "FAIL" in checks.values():
             return {"status": "FAIL", "reason": "REQUIRED_CHECK_FAILED", "checks": checks}
+        if missing_subject:
+            return {"status": "INCOMPLETE", "reason": "SUBJECT_UNAVAILABLE", "checks": checks}
         coverage = self._observe_instructions(current)
         if coverage is None:
             return {"status": "INCOMPLETE", "reason": "INSTRUCTIONS_UNOBSERVED", "checks": checks}

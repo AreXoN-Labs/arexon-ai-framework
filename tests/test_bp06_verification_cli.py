@@ -51,6 +51,28 @@ class VerificationCLIHostTests(unittest.TestCase):
                 self.assertEqual(value["outcome"], outcome)
                 validate_record(value)
 
+    def test_incomplete_states_distinguish_execution_and_evidence_coverage(self):
+        task = {"record_id": self.task_id, "project_id": "prj-" + "b" * 32}
+        gate = Mock()
+        host = VerificationCLIHost(lambda _: (task, gate, None))
+        for reason, checks, expected in (
+            ("TASK_NOT_OBSERVED", {}, "NOT_RUN"),
+            ("TASK_BLOCKED", {}, "BLOCKED"),
+            ("SUBJECT_UNAVAILABLE", {"one": "PASS"}, "BLOCKED"),
+            ("INSTRUCTIONS_UNOBSERVED", {"one": "PASS"}, "PARTIAL"),
+            ("REVIEW_REQUIRED", {"one": "PASS"}, "PARTIAL"),
+            ("REVIEW_REQUIRED", {}, "BLOCKED"),
+        ):
+            with self.subTest(reason=reason, checks=checks):
+                gate.evaluate.return_value = {"status": "INCOMPLETE", "reason": reason, "checks": checks}
+                value, message = result_for(self.arguments, None, verification_host=host)
+                self.assertEqual(value["outcome"], "INCOMPLETE")
+                self.assertNotEqual(value["exit_code"], 0)
+                self.assertEqual(value["check_status"], expected)
+                self.assertEqual(value["diagnostics"][0]["status"], expected)
+                self.assertTrue(message.startswith(expected + '. '))
+                validate_record(value)
+
     def test_returned_task_must_match_requested_identity(self):
         task = {"record_id": "tsk-" + "0" * 32}
         gate = Mock()

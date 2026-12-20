@@ -13,6 +13,8 @@ The format follows the principles of Keep a Changelog. The project intends to us
   only the fresh fact bodies selected for a bounded lexical response.
 - Add explicit local NTFS source snapshots and inventory to trusted Windows
   operations. Keep separate source and state grants and the existing daily host scope.
+- Report checks that have not run, blocked subjects, and partial evidence
+  separately from a confirmed required failure in trusted task verification.
 - Identify Lite development wheels as `0.1.0a10.dev0` with a local source label.
   Keep a9 as a retained rollback target. Record the exact Git revision when the
   copied build inputs match the tree, plus source and wheel fingerprints.
