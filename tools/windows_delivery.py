@@ -65,7 +65,7 @@ def operate(args):
     control = root/'active.json'
     if args.operation == 'inspect':
         return update_candidate.inspect(control)
-    if args.operation != 'inspect' and (root/'inactive.json').exists():
+    if os.path.lexists(root/'inactive.json'):
         raise ValueError('A partial removal needs explicit reconciliation before maintenance')
     if args.operation == 'uninstall':
         if not control.exists():

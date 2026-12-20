@@ -74,6 +74,13 @@ Settings UI are separate acceptance tests. [Windows move semantics](https://lear
 .\Setup.ps1 -Action Rollback
 ```
 
+The Installed Apps version describes the setup that registered the entry.
+The lifecycle selector records the active application version after rollback.
+If registration was interrupted or the entry changed, normal maintenance
+preserves that entry. Explicit recovery with the retained `Uninstall.ps1`,
+`-Action Uninstall -PayloadOnly -Gui`, confirms removal of the verified
+application while preserving the entry for reconciliation.
+
 The previous flat Windows candidate can be adopted by Update when its actual
 owned application and the current runtime pass C09 admission. The maintenance
 entry is retained outside the downloaded package. Hosted syntax, EXE

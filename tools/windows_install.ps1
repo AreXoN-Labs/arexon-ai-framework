@@ -2,6 +2,7 @@ param(
     [ValidateSet('Preflight','Install','Update','Rollback','Uninstall')][string] $Action = 'Preflight',
     [string] $Python,
     [switch] $ConfirmRemoval,
+    [switch] $PayloadOnly,
     [switch] $Gui
 )
 Set-StrictMode -Version Latest
@@ -14,6 +15,7 @@ trap {
     Write-Error -ErrorAction Continue $_
     exit 2
 }
+if ($PayloadOnly -and $Action -ne 'Uninstall') { throw 'Payload-only recovery is available for removal.' }
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT -or
     $env:PROCESSOR_ARCHITECTURE -ne 'AMD64' -or $PSVersionTable.PSEdition -ne 'Desktop') {
     throw 'Use this candidate on native Windows x64.'
@@ -107,7 +109,7 @@ $required = @('LICENSE','src/arexon_bootstrap.py','src/arexon/contracts/__init__
               'tools/task_support.py','tools/project_registry.py','tools/project_memory.py',
               'tools/windows_candidate.py','tools/windows_delivery.py')
 $registryPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\AreXoN.Lite'
-$systemPowerShell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+$systemPowerShell = Join-Path ([Environment]::SystemDirectory) 'WindowsPowerShell\v1.0\powershell.exe'
 
 $registration = Join-Path $state 'windows-apps-entry.json'
 $registrySubkey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\AreXoN.Lite'
@@ -129,7 +131,9 @@ function Assert-RegistrationOwner {
             throw 'The Windows Apps entry differs from its owned record.'
         }
         foreach ($name in $expected) {
-            if ($null -eq $record.PSObject.Properties[$name] -or $key.GetValue($name) -cne $record.$name) {
+            if ($null -eq $record.PSObject.Properties[$name] -or $name -cnotin @($key.GetValueNames()) -or
+                $key.GetValueKind($name) -ne [Microsoft.Win32.RegistryValueKind]::String -or
+                $key.GetValue($name,$null,[Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames) -cne $record.$name) {
                 throw 'The Windows Apps entry differs from its owned record.'
             }
         }
@@ -225,13 +229,15 @@ Assert-PlainPath $lockPath
 $lock = [IO.File]::Open($lockPath,'OpenOrCreate','ReadWrite','None')
 
 try {
-    Assert-RegistrationOwner
+    if (!$PayloadOnly) { Assert-RegistrationOwner }
     if ($Action -eq 'Uninstall') {
         Write-Output "Owned application scope: $state"
         if ($Gui -and !$ConfirmRemoval) {
             Add-Type -AssemblyName System.Windows.Forms
+            $message = 'Remove the AreXoN Lite application and keep project data and configuration?'
+            if ($PayloadOnly) { $message += ' The Windows Settings entry will be kept for manual reconciliation.' }
             $choice = [Windows.Forms.MessageBox]::Show(
-                'Remove the AreXoN Lite application and keep project data and configuration?',
+                $message,
                 'AreXoN Lite setup', [Windows.Forms.MessageBoxButtons]::OKCancel,
                 [Windows.Forms.MessageBoxIcon]::Question, [Windows.Forms.MessageBoxDefaultButton]::Button2)
             if ($choice -ne [Windows.Forms.DialogResult]::OK) { return }
@@ -245,10 +251,16 @@ try {
         }).Count) { throw 'Close sessions using this installation before removing it.' }
         $retained = Verified-Manifest $PSScriptRoot
         Run-Delivery $PSScriptRoot @('uninstall')
-        Assert-RegistrationOwner
-        if (Test-Path -LiteralPath $registryPath) { Remove-Item -LiteralPath $registryPath }
-        if (Test-Path -LiteralPath $registration) { Remove-Item -LiteralPath $registration }
-        if ($Gui) { [void][Windows.Forms.MessageBox]::Show('AreXoN Lite was removed. Project data and configuration were kept.', 'AreXoN Lite setup') }
+        $finished = 'AreXoN Lite was removed. Project data and configuration were kept.'
+        if ($PayloadOnly) {
+            $finished += ' The Windows Settings entry was kept for manual reconciliation.'
+            Write-Output $finished
+        } else {
+            Assert-RegistrationOwner
+            if (Test-Path -LiteralPath $registryPath) { Remove-Item -LiteralPath $registryPath }
+            if (Test-Path -LiteralPath $registration) { Remove-Item -LiteralPath $registration }
+        }
+        if ($Gui) { [void][Windows.Forms.MessageBox]::Show($finished, 'AreXoN Lite setup') }
     } elseif ($Action -eq 'Rollback') {
         $retained = Verified-Manifest $PSScriptRoot
         Run-Delivery $PSScriptRoot @('rollback')
