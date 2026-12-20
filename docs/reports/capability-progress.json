@@ -2857,7 +2857,7 @@
       "qualification_status": "PARTIAL",
       "qualification_scope": "An exact isolated macOS a9 wheel passed BP01 and the a8 update and rollback matrix, including denied or partial effects. The central a9 switch verified profiles and existing memory; the retained a8 remains the exact prepared rollback destination.",
       "last_package": "DAILY-CODEX-LOCAL",
-      "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md;docs/reports/intensive-core.json;docs/reports/public-status.md;docs/user-guide/installation.md;docs/reports/public-status.md",
+      "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md;docs/reports/intensive-core.json;docs/reports/public-status.md;docs/user-guide/installation.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/64/acceptance_criteria",
       "limitations": "Public system runtime installation and graphical client registration are not covered by this local install.",
       "acceptance_evidence": "docs/reports/sm01-local-qualification.md",

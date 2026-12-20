@@ -5107,9 +5107,10 @@
           "tools/lifecycle.py",
           "src/arexon_bootstrap.py",
           "docs/reports/intensive-01.md",
-          "docs/planning/lite-public-delivery.md"
+          "docs/planning/lite-public-delivery.md",
+          "docs/reports/public-status.md#guided-macos-arm64-delivery"
         ],
-        "basis": "Public intake verifies the official PSF installer and a pinned AreXoN wheel against an independently trusted manifest signer. The shared read-only lifecycle preflight exposes wheel and runtime observations for future platform wrappers. The shared installer can verify startup of a fresh owned target and return its receipt.",
+        "basis": "Public intake verifies the official PSF installer and a pinned AreXoN wheel against an independently trusted manifest signer. The shared read-only lifecycle preflight exposes wheel and runtime observations for future platform wrappers. The shared installer can verify startup of a fresh owned target and return its receipt. The guided macOS arm64 archive passed an isolated-user-home rehearsal. Clean-system validation and authenticated public distribution remain open.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "canonical_progress_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -8625,9 +8626,10 @@
           "docs/reports/native-library.json",
           "docs/reports/native-ecosystem-coverage.md",
           "docs/reports/public-status.md",
-          "docs/user-guide/installation.md"
+          "docs/user-guide/installation.md",
+          "docs/reports/public-status.md#guided-macos-arm64-delivery"
         ],
-        "basis": "Exact daily-local C09 application and prior a5 installation remain individually selectable. Local project configuration has explicit enable, status and disable. A read-only preflight checks the exact wheel and runtime before a separately authorized install. The isolated development candidate retained the a9 rollback. Fresh installation can optionally verify CLI startup using the same check as the existing updater.",
+        "basis": "Exact daily-local C09 application and prior a5 installation remain individually selectable. Local project configuration has explicit enable, status and disable. A read-only preflight checks the exact wheel and runtime before a separately authorized install. The isolated development candidate retained the a9 rollback. Fresh installation can optionally verify CLI startup using the same check as the existing updater. The guided archive rehearsed owned install, update, rollback and uninstall with retained user data on macOS arm64.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "canonical_progress_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
