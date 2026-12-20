@@ -143,6 +143,32 @@ A clean user home on an existing Mac validates only this isolated lifecycle.
 Public qualification still needs a clean supported OS image without a preinstalled
 AreXoN runtime and the authenticated platform wrapper.
 
+### Graphical arm64 qualification
+
+Use the exact qualification set containing the candidate PKG, its matching ZIP,
+the earlier versioned ZIP used as a rollback fixture, operator instructions and
+SHA-256 manifests. The product archives contain the setup and uninstall entry
+points. Do not use the isolated LAB package as a product or rollback fixture.
+
+Keep the following observations separate from the existing terminal acceptance
+and disposable-home dialog rehearsal.
+
+| Step | Evidence to retain |
+| --- | --- |
+| Product PKG in Finder | Staging completion, matching receipts and payload, and the advertised user-home boundary. |
+| Guided setup | Entry opened from Finder, verified native PSF runtime when required, application startup and preserved unrelated files. Record every prompt that still relies on Terminal. |
+| Dedicated uninstall after download removal | Finder opens the installed uninstall entry after both downloads and the staged copy are made unavailable. Standard removal keeps configuration and memory. Reinstall reads the same saved fact. |
+| Data removal | Second confirmation and preservation on cancellation. Confirmed removal erases only recognized app data. Separately verify removal of owned staging files and receipts when claiming full distribution removal. |
+| Update and rollback | Candidate promotion and restoration of the earlier exact wheel, followed by checks of configuration, memory and unrelated files. |
+
+A Finder wizard followed by setup prompts in Terminal does not satisfy the
+goal of an entirely graphical flow. A clean guest rehearsal must record which
+interactions actually use graphical controls. Installer development for the
+remaining platform wrappers follows the arm64 qualification gate with their
+own native test environments.
+
+### Publisher and trust options
+
 | Publisher and trust path | Costs and prerequisites | Boundary |
 | --- | --- | --- |
 | Apple Developer ID Installer under a verified individual or organization | An optional future addition. Apple Developer Program lists USD 99/year, with regional variation. Verify enrollment identity, choose the public publisher name, use the Installer certificate, notarize and validate on a clean macOS system. | Native Gatekeeper/package trust. The upstream Python Software Foundation signature stays separate. [Apple program enrollment](https://developer.apple.com/help/account/membership/program-enrollment/) · [Developer ID](https://developer.apple.com/help/account/certificates/create-developer-id-certificates/) · [Notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) |
