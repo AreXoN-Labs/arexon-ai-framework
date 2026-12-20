@@ -214,6 +214,14 @@ class ProjectMemory:
                     retrieval='DETERMINISTIC_LEXICAL', current_authority='NOT_ADMITTED',
                     client_delivery='UNKNOWN', native_token_usage=None)
 
+    def _source_pins(self, *, project_id, current_scope):
+        self._access(project_id, current_scope)
+        return {key: pin.copy() for key, pin in self._sources.items()}
+
+    def _referenced_sources(self, *, project_id, current_scope):
+        self._access(project_id, current_scope)
+        return {pin['source_id'] for entry in self._entries.values() for pin in entry['sources']}
+
     def statistics(self, *, project_id, current_scope):
         self._access(project_id, current_scope)
         return dict(entries=len(self._entries), sources=len(self._sources),

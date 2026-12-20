@@ -188,7 +188,7 @@ class WorkspaceMemory:
 
     def _refresh_memory(self, memory, references):
         self._drop_unused(memory, references)
-        old = {row['source_id']: row for row in strict_json(memory.snapshot(**self._access))['payload']['sources']}
+        old = memory._source_pins(**self._access)
         removed = set()
         pins = self._pins(references, old, allow_missing=True)
         for source_id in sorted(references.keys() - {pin['source_id'] for pin in pins}):
@@ -201,8 +201,7 @@ class WorkspaceMemory:
         return sorted(removed)
 
     def _drop_unused(self, memory, references):
-        entries = strict_json(memory.snapshot(**self._access))['payload']['entries']
-        used = {pin['source_id'] for entry in entries for pin in entry['sources']}
+        used = memory._referenced_sources(**self._access)
         for key in sorted(set(references) - used):
             memory.withdraw_source(key, **self._access)
             references.pop(key)

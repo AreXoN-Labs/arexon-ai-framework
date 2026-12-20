@@ -38,6 +38,19 @@ The host supplies live roots, actor, policy, configuration and source-path ceili
 saved JSON never supplies authority. Owner labels are self-declarations, not proof
 of a human identity. Current platform controls remain in force.
 
+## In-memory refresh cost
+
+A refresh reads and revalidates the same cited files and lineage as before. It
+gets source pins and referenced source IDs from the scoped in-memory records.
+Serializing the full snapshot is reserved for reporting and durable publication.
+
+A local synthetic check used 128 explicit facts across two unchanged files on
+macOS arm64 with CPython 3.14.11. Each of four alternating runs timed 12 warm
+refreshes with a monotonic wall clock. The two baseline medians were 37.66 and
+37.71 ms, with 36 full serializations per run. The two changed medians were 1.31
+and 1.69 ms, with zero full serializations per run. These figures are for the
+fixture. The check made no model requests and recorded no token counts.
+
 ## Public interface
 
 `WorkspaceMemory.open(project, root, state_root, *, owner, permission_scope,
