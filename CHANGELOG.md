@@ -6,6 +6,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Build an unsigned native macOS arm64 Installer wizard from the verified
+  download-first ZIP. Stage the identical user-home setup files without
+  changing the active application or native client settings.
+
 - Prepare the four macOS arm64 ZIP commands and authenticated Terminal intake
   around one owned lifecycle. Fetch the pinned PSF package directly by default
   and keep the exact inclusion option for private rehearsal.
