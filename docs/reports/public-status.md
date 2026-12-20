@@ -195,7 +195,14 @@ history remains outside the uninstaller's removal scope.
 
 The preserved ARM qualification kit has no clean-machine result. The full
 macOS arm64 Installer transaction on a clean system is **NOT_RUN**. This does
-not gate preparation and cross-assembly of the separate platform artifacts.
+not gate preparation and cross-assembly of the separate platform artifacts. At `d0664aa7908f`, the five archive targets and
+two native macOS PKGs passed assembly and integrity verification. Each archive
+carried the same wheel with 840 unique resources. Native setup consent scripts
+compiled, and the changed target-aware ARM manifest passed isolated install,
+startup and standard removal with the retained runtime. The cleanup tests
+cover an existing empty destination and loss of the receipt utility response
+after the receipt changes. That evidence uses a synthetic receipt backend and
+a real exclusive macOS rename.
 
 The macOS setup commands now collect installation, optional project selection,
 optional supported Codex acquisition, vendor Python installation and rollback
