@@ -93,6 +93,30 @@ jobs:
       - name: Verify actual interpreter, build and test installed BP04 and BP01-BP03 regressions
         shell: bash
         run: '"$BP04_PYTHON" -I -S tools/ci.py --work-dir .local/bp01-ci --backend-wheel "$BP04_BUILD_BACKEND"'
+      - name: Exercise the Linux x64 ZIP and retained uninstaller
+        if: runner.os == 'Linux' && matrix.python == '3.14.11'
+        shell: bash
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/arexon-linux-installer"
+          "$BP04_PYTHON" -I -S -B -c 'import shutil,sys; sys.exit(0 if shutil.disk_usage(sys.argv[1]).free >= 30*1024**3 + 128*1024**2 else 1)' "$RUNNER_TEMP" || {
+            echo 'NOT_RUN: packaging would breach the hosted storage floor.'
+            exit 0
+          }
+          umask 077
+          mkdir "$out" "$out/home"
+          export HOME="$out/home" AREXON_PYTHON="$BP04_PYTHON"
+          "$BP04_PYTHON" -I -S -B tools/build.py --backend-wheel "$BP04_BUILD_BACKEND" --work-dir "$out/build" --payload-profile daily-local > "$out/build.json"
+          "$BP04_PYTHON" -I -S -B tools/build_macos_delivery.py --artifact "$out/build.json" --platform linux --architecture x86_64 --output "$out/setup.zip"
+          "$BP04_PYTHON" -I -S -B -m zipfile -e "$out/setup.zip" "$out/intake"
+          setup="$out/intake/AreXoN Lite Linux x86_64/setup.sh"
+          sh "$setup" install
+          state="$HOME/.local/share/arexon-lite"
+          printf '%s\n' 'preserve the user state' > "$state/user-canary.txt"
+          "$state/uninstall-lite" --preview
+          "$state/uninstall-lite" --confirm
+          test "$(cat "$state/user-canary.txt")" = 'preserve the user state'
+          echo 'PASS: Linux x64 ZIP installation and retained uninstaller preserved user state.'
       - name: Research exact SQLite native helpers without product admission
         if: matrix.python == '3.14.11'
         shell: bash

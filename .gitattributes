@@ -20,3 +20,11 @@ docs/specification/stage-05/sql/append-record.sql text eol=lf
 
 # Exact embedded third-party notice bytes must retain their original whitespace.
 docs/legal/fs-p02-license-texts.txt -whitespace
+
+# Installer ZIP assembly binds the bytes of these inputs to Git on every host.
+/tools/windows_install.ps1 text eol=lf
+/tools/linux_install.sh text eol=lf
+/tools/macos_install.command text eol=lf
+/tools/monitor_dashboard.html text eol=lf
+/docs/user-guide/*lite-delivery.md text eol=lf
+/docs/legal/macos-lite-delivery-notices.md text eol=lf
