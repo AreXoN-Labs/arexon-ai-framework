@@ -72,7 +72,7 @@ client can supply those observations and the independent review. The
 [isolated owner-attested trial](../reports/sm01-local-qualification.md#isolated-owner-attested-task-trial)
 exercises the trusted-host path on a pinned development build.
 
-## Proposed isolated owner and review trial
+## Isolated owner and review trial procedure
 
 Use the reviewed `f4cfce839df1f8954ab880334959714d855d05e8` source and admitted
 daily-local wheel with SHA-256
@@ -85,12 +85,12 @@ that explicit decision in the trusted host before creating any ticket.
 
 Assign an independent operator distinct from the artifact author. They check
 the original bytes, observed result, current authority and exact scoped review
-intent. Use the existing host to record one verified review and request one
-eligible completion. Reopen the store to check the retained record. Use a copy
-of the fixture for the negative case. Change the subject after attestation,
-then expect the stale review to fail before a completion state transition.
-Preserve both observations and the exact operation IDs. This trial authorizes
-only the isolated database and fixture, with no central configuration,
-network publication, model use, or authority escalation. Separate the actual
-owner decision from the human review attestation required by the trusted host.
-This procedure records neither decision and confers no qualification by itself.
+intent. Record one human review through the trusted host. Change the working
+copy after attestation while the task is still `OBSERVED`. Check for `DRIFT`
+and an unchanged database. Restore the exact bytes, request one eligible
+completion and reopen the store to check the terminal task and the retained
+review. Preserve both observations and the exact operation evidence. The
+approved scope covers the isolated database and fixture, with no central
+configuration, network publication, model use, or authority escalation.
+Retain the owner's operation consent and the independent human review as
+separate records. The procedure requires both decisions before completion.

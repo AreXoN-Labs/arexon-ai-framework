@@ -121,8 +121,8 @@ trial leaves the wider UCF-043 and UCF-060 statuses at PARTIAL.
   elapsed time from 268.5–271.6 ms to 28.6–30.3 ms with 128 matching facts,
   two cited reads and equivalent result bounds. Task verification now exposes
   distinct not-run, blocked and partial outcomes while retaining the nonzero
-  incomplete result. Owner-attested live qualification and any whole-task token
-  or elapsed-time benefit remain unobserved. [Cited memory](../development/workspace-memory.md#search-and-reload-cost) · [Task verification](../development/bp06-verification.md)
+  incomplete result. The isolated owner-attested trial covers local task
+  verification. Its whole-task token and elapsed-time impact was unmeasured. [Cited memory](../development/workspace-memory.md#search-and-reload-cost) · [Task verification](../development/bp06-verification.md)
 - **Historical comparisons.** The native comparison observed the 27 planned
   Codex, ECC and AreXoN trial slots under the recorded client configuration. The
   report records excluded observations and measurement limitations. These
