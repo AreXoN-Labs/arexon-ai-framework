@@ -89,5 +89,6 @@ of the fixture for the negative case. Change the subject after attestation,
 then expect the stale review to fail before a completion state transition.
 Preserve both observations and the exact operation IDs. This trial authorizes
 only the isolated database and fixture, with no central configuration,
-network publication, model use, or authority escalation. The run stays
-NOT_RUN pending the actual owner decision and review participation.
+network publication, model use, or authority escalation. Separate the actual
+owner decision from the human review attestation required by the trusted host.
+This procedure records neither decision and confers no qualification by itself.

@@ -18,17 +18,21 @@ keys, account tokens, production configuration, or MCP servers. The operating
 system and any managed policy still apply.
 
 ```sh
-export HOME="$PILOT_HOME"
-export CLAUDE_CONFIG_DIR="$PILOT_HOME/.claude"
-export DISABLE_AUTOUPDATER=1
-export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
-cd "$PILOT_PROJECT"
-"$CLAUDE" mcp add --transport stdio --scope local arexon-lite-pilot -- \
-  "$PYTHON" -I -S -B "$AREXON_DAILY" --app "$AREXON_APP" \
-  --project-root "$PILOT_PROJECT" mcp-lite --claude-pilot
-"$CLAUDE" mcp list
-"$CLAUDE" mcp remove arexon-lite-pilot --scope local
-"$CLAUDE" mcp list
+(
+  cd "${PILOT_PROJECT:?Choose the isolated project}" || exit
+  pilot_claude() {
+    env -i HOME="${PILOT_HOME:?Choose the private home}" \
+      CLAUDE_CONFIG_DIR="$PILOT_HOME/.claude" PATH=/usr/bin:/bin \
+      DISABLE_AUTOUPDATER=1 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
+      "$CLAUDE" "$@"
+  }
+  pilot_claude mcp add --transport stdio --scope local arexon-lite-pilot -- \
+    "$PYTHON" -I -S -B "$AREXON_DAILY" --app "$AREXON_APP" \
+    --project-root "$PILOT_PROJECT" mcp-lite --claude-pilot || exit
+  pilot_claude mcp list
+  pilot_claude mcp remove arexon-lite-pilot --scope local || exit
+  pilot_claude mcp list
+)
 ```
 
 The observed CLI was Claude Code 2.1.296 on macOS arm64. Its list command
