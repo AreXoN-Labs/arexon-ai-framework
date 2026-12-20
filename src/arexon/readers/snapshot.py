@@ -19,22 +19,31 @@ def _unchanged(info):
     return (info.st_dev,info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns,info.st_nlink)
 
 
-def _exact_entry(directory, name):
+class _MissingEntry(FileNotFoundError):
+    """The exact locator is absent under the held directory."""
+
+
+def _exact_entry(directory, name, *, allow_missing=False):
     with os.scandir(directory) as entries:
         for index, entry in enumerate(entries):
             if index >= 16384:raise ContractError('INCOMPLETE')
             if entry.name == name:return
+    if allow_missing:
+        try:
+            os.stat(name, dir_fd=directory, follow_symlinks=False)
+        except FileNotFoundError:
+            raise _MissingEntry(_unchanged(os.fstat(directory)), name) from None
     raise ContractError('DENIED')
 
 
-def _open(operation, parts):
+def _open(operation, parts, *, allow_missing=False):
     fd=os.dup(operation._root_fd)
     try:
         for part in parts[:-1]:
-            _exact_entry(fd,part)
+            _exact_entry(fd,part,allow_missing=allow_missing)
             child=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)
             os.close(fd);fd=child
-        _exact_entry(fd,parts[-1])
+        _exact_entry(fd,parts[-1],allow_missing=allow_missing)
         file=os.open(parts[-1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=fd)
         return fd,file
     except BaseException:
@@ -42,12 +51,26 @@ def _open(operation, parts):
         raise
 
 
-def _read(operation, parts, limit):
+def _read(operation, parts, limit, *, allow_missing=False):
     """Return bounded same-opened bytes; no public retention or callback of raw data."""
     parent=file=None
     try:
         operation.check_current()
-        parent,file=_open(operation,parts)
+        try:
+            parent,file=_open(operation,parts,allow_missing=allow_missing)
+        except _MissingEntry as first:
+            # A detached ancestor could still appear empty on an open descriptor.
+            # Rewalk before treating absence as a current source observation.
+            try:
+                parent,file=_open(operation,parts,allow_missing=True)
+            except _MissingEntry as second:
+                if first.args!=second.args:raise ContractError('DRIFT') from None
+            else:
+                raise ContractError('DRIFT')
+            root_info=os.stat(operation._root,follow_symlinks=False)
+            if (root_info.st_dev,root_info.st_ino)!=operation._root_identity:raise ContractError('DRIFT')
+            operation.check_current()
+            return None
         before=os.fstat(file)
         if not stat.S_ISREG(before.st_mode) or before.st_nlink!=1:raise ContractError('DENIED')
         if before.st_size>limit:raise ContractError('INCOMPLETE')

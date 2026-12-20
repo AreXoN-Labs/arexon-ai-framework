@@ -164,7 +164,7 @@ class WorkspaceMemory:
                 'INCOMPLETE memory source references')
         return memory, references, payload['generation']
 
-    def _pins(self, references, old):
+    def _pins(self, references, old, *, allow_missing=False):
         keys = []
         for source_id, path in sorted(references.items()):
             require(path in self._ceiling and source_id == _source_id(path), 'DENIED source ceiling')
@@ -174,8 +174,10 @@ class WorkspaceMemory:
             require(operation._root_identity == self._source_root_id, 'DENIED source root changed')
             for key, (source_id, path) in zip(keys, sorted(references.items())):
                 cap = operation.authorize(*key); operation.require(cap, *key)
-                raw = _read(operation, portable_path(path), _SOURCE_LIMIT)
+                raw = _read(operation, portable_path(path), _SOURCE_LIMIT, allow_missing=allow_missing)
                 operation.require(cap, *key)
+                if raw is None:
+                    continue
                 total += len(raw)
                 require(total <= _SOURCE_LIMIT, 'INCOMPLETE cited source bytes')
                 digest = _digest(raw); previous = old.get(source_id)
@@ -188,8 +190,13 @@ class WorkspaceMemory:
         self._drop_unused(memory, references)
         old = {row['source_id']: row for row in strict_json(memory.snapshot(**self._access))['payload']['sources']}
         removed = set()
-        for pin in self._pins(references, old):
-            removed.update(memory.set_source(pin, **self._access))
+        pins = self._pins(references, old, allow_missing=True)
+        for source_id in sorted(references.keys() - {pin['source_id'] for pin in pins}):
+            removed.update(memory.withdraw_source(source_id, **self._access))
+            references.pop(source_id)
+        for pin in pins:
+            if pin['source_id'] in references:
+                removed.update(memory.set_source(pin, **self._access))
         self._drop_unused(memory, references)
         return sorted(removed)
 
@@ -310,9 +317,10 @@ class WorkspaceMemory:
         return raw
 
     def save(self):
-        self.refresh()
+        invalidated = self.refresh()
         if self._observed is not None and self._encoded(self._generation) == self._observed:
-            return dict(status='UNCHANGED', generation=self._generation, digest=_digest(self._observed))
+            return dict(status='UNCHANGED', generation=self._generation, digest=_digest(self._observed),
+                        invalidated_entry_ids=invalidated)
         require(self._generation < 9007199254740991, 'INCOMPLETE generation limit')
         raw = self._encoded(self._generation + 1)
         changes = []
@@ -343,7 +351,7 @@ class WorkspaceMemory:
         return dict(status='SAVED', generation=self._generation, digest=_digest(raw),
                     previous_available=self._previous is not None,
                     atomicity='PER_FILE_ONLY_CURRENT_PUBLISHED_LAST', power_loss_qualification='NOT_RUN',
-                    journal_retention=cleanup, operation_id=operation_id)
+                    journal_retention=cleanup, operation_id=operation_id, invalidated_entry_ids=invalidated)
 
     @staticmethod
     def _prune_completed(manager, operation_id, receipt):
@@ -380,21 +388,33 @@ class WorkspaceMemory:
         finally:
             os.close(base)
 
-    def restore_previous(self):
+    def checkpoints(self):
+        """Read exact snapshot identities without consuming their facts or altering state."""
+        current, previous = self._state_bytes()
+        return dict(current=None if current is None else dict(
+                        generation=self._decode(current)[2], digest=_digest(current)),
+                    previous=None if previous is None else dict(
+                        generation=self._decode(previous)[2], digest=_digest(previous)),
+                    scope='EXACT_LOCAL_MEMORY_SNAPSHOTS', grants_restored=False)
+
+    def restore_previous(self, *, expected_digest=None):
         """Explicitly republish a fresh-validated previous snapshot as a new generation."""
         current, previous = self._state_bytes()
         require(previous is not None, 'UNAVAILABLE previous memory generation')
+        if expected_digest is not None:
+            require(_digest(previous) == expected_digest, 'CONFLICT previous memory checkpoint changed')
         if self._loaded:
             require(current == self._observed and previous == self._previous, 'CONFLICT memory edited since opening')
         current_generation = self._decode(current, require_ceiling=False)[2] if current is not None else 0
         memory, references, old_generation = self._decode(previous)
-        self._refresh_memory(memory, references)
+        invalidated = self._refresh_memory(memory, references)
         self._memory, self._references = memory, references
         self._observed, self._previous = current, previous
         self._generation, self._loaded = max(current_generation, old_generation), True
         result = self.save()
         return dict(result, restored_from_generation=old_generation, grants_restored=False,
-                    external_effects='NOT_REPLAYED')
+                    external_effects='NOT_REPLAYED',
+                    invalidated_entry_ids=sorted(set(invalidated) | set(result['invalidated_entry_ids'])))
 
     def statistics(self):
         removed = self.refresh()

@@ -6,6 +6,14 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Prepare the local 0.1.0a7 candidate with source-scoped memory invalidation
+  when a cited file disappears. Preserve independent facts and add an explicit
+  digest-pinned memory checkpoint restore.
+- Abstain when equally supported specialists compete for the last slot in
+  the Lite packet. Continue delivering mandatory guidance.
+- Keep exact a6 artifact intake and prior-installation rollback available.
+
+
 - Keep native Codex available when optional Lite setup fails. Require a
   verifiable clean mode when reopening an existing native conversation and
   revoke further calls after an owner disables a session profile.

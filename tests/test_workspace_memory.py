@@ -76,6 +76,62 @@ class WorkspaceMemoryTests(unittest.TestCase):
         fresh.save()
         self.assertEqual([x['entry_id'] for x in self.open().search('recovery')['entries']], ['safe'])
 
+    def test_deleted_source_suppresses_only_affected_facts_without_writing(self):
+        memory = self.open()
+        self.remember(memory, 'base', 'Base code fact')
+        memory.remember('derived', 'Derived fact', paths=['notes.md'], parents=['base'])
+        memory.remember('safe', 'Independent recovery note', paths=['notes.md'])
+        memory.save()
+        stored = (self.state / 'memory.json').read_bytes()
+        (self.root / 'code.py').unlink()
+        observed = self.open().search('recovery')
+        self.assertEqual([x['entry_id'] for x in observed['entries']], ['safe'])
+        self.assertEqual(observed['invalidated_entry_ids'], ['base', 'derived'])
+        self.assertEqual((self.state / 'memory.json').read_bytes(), stored)
+        with self.assertRaises(ValueError):
+            self.remember(self.open())
+
+    def test_detached_ancestor_cannot_be_reported_as_a_missing_source(self):
+        from arexon.readers import snapshot as reader
+        folder = self.root / 'nested'
+        folder.mkdir()
+        (folder / 'code.py').write_bytes(b'VALUE = 1\n')
+        memory = self.open(source_paths=['nested/code.py'])
+        memory.remember('fact', 'The module exposes VALUE.', paths=['nested/code.py'])
+        memory.save()
+        stored = (self.state / 'memory.json').read_bytes()
+        (folder / 'code.py').unlink()
+        exact_entry = reader._exact_entry
+
+        def replace_ancestor(directory, name, **options):
+            try:
+                return exact_entry(directory, name, **options)
+            except reader._MissingEntry:
+                folder.rename(self.root / 'detached')
+                folder.mkdir()
+                (folder / 'code.py').write_bytes(b'VALUE = 1\n')
+                raise
+
+        with patch.object(reader, '_exact_entry', side_effect=replace_ancestor):
+            self.assert_code('DRIFT', lambda: self.open(source_paths=['nested/code.py']))
+        self.assertEqual((self.state / 'memory.json').read_bytes(), stored)
+        self.assertEqual(self.open(source_paths=['nested/code.py']).search('VALUE')['entries'][0]['entry_id'], 'fact')
+
+    def test_restore_refuses_stale_checkpoint_identity(self):
+        memory = self.open()
+        for version in ('One', 'Two'):
+            self.remember(memory, text=f'{version} VALUE fact')
+            memory.save()
+        approved = memory.checkpoints()['previous']['digest']
+        self.remember(memory, text='Three VALUE fact')
+        memory.save()
+        saved = (self.state / 'memory.json').read_bytes()
+        self.assert_code('CONFLICT', lambda:memory.restore_previous(expected_digest=approved))
+        self.assertEqual((self.state / 'memory.json').read_bytes(), saved)
+        exact = memory.checkpoints()['previous']['digest']
+        memory.restore_previous(expected_digest=exact)
+        self.assertEqual(self.open().search('VALUE')['entries'][0]['text'], 'Two VALUE fact')
+
     def test_nested_facts_preserve_complete_parent_source_provenance(self):
         memory = self.open(); self.remember(memory, 'base', 'Base code fact')
         memory.remember('child', 'Child joins both sources', paths=['notes.md'], parents=['base'])
@@ -148,7 +204,7 @@ class WorkspaceMemoryTests(unittest.TestCase):
         self.assertFalse(restored['grants_restored']); self.assertEqual(restored['external_effects'], 'NOT_REPLAYED')
         self.assertEqual(memory.search('VALUE')['entries'][0]['text'], 'First VALUE fact')
         (self.root / 'code.py').write_bytes(b'VALUE = 2\n')
-        memory.restore_previous()
+        self.assertEqual(memory.restore_previous()['invalidated_entry_ids'], ['fact'])
         self.assertEqual(memory.search('VALUE')['entries'], [])
 
     def test_orphan_previous_requires_explicit_restore_instead_of_empty_state(self):

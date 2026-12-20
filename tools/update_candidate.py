@@ -469,7 +469,7 @@ class CandidateUpdates:
         wheel = _path(wheel); new_target = _path(new_target)
         _need(_hash(_read(wheel, 8388608)) == wheel_sha256, 'ARTIFACT_DRIFT')
         # Validates exact payload, metadata and RECORD without installation.
-        lifecycle.read_wheel(wheel, wheel_sha256, profile=profile)
+        data = lifecycle.read_wheel(wheel, wheel_sha256, profile=profile, allow_previous=True)
         session = _session(self.config, lifecycle, bootstrap)
         manager, _, _, raw, _, current, _, previous = session
         try:
@@ -480,6 +480,7 @@ class CandidateUpdates:
                 _need(previous['kind'] == 'UPDATE' and previous['request_digest'] == request,
                       'OPERATION_CONFLICT')
             else:
+                _need(lifecycle.metadata_files(profile) <= data.keys(), 'HISTORICAL_WHEEL_REQUIRES_ROLLBACK')
                 _need(_hash(raw) == expected_config_sha256, 'CONFIG_PRECONDITION_FAILED')
                 lifecycle.new_target(new_target)
                 _need(not new_target.is_relative_to(self.config.parent / '.arexon-operations') and

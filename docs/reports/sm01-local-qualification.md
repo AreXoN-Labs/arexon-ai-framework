@@ -58,6 +58,60 @@ and identify its remaining gaps.
   intake fixtures. Earlier installed qualification remains recorded at its own
   artifact. The independent re-review passed the changed recovery boundaries.
 
+## Local Alpha 0.1.0a7
+
+The isolated `daily-local` wheel is
+`sha256:458adf2f6b6efe1b4151ba86fe3f66efcfa1cf6b3979b0f3155a0252d76a12b8`.
+The accepted installed a6 remains the rollout baseline. The new checkpoint
+commands work on opted-in FILE memory. Stored facts remain data, and the same
+source ceiling still governs every read. Search suppresses a fact and its
+descendants when its source changes or is absent under a revalidated path.
+The read-only query retains the source-independent facts and stored generations.
+A path or ancestor that changes during observation yields an error. An explicit
+restore checks the previous snapshot's exact digest, reacquires source bytes and
+returns invalidated IDs. The restore has no authority over native threads or
+external operations.
+
+The normal Lite selector abstains at an ambiguous cutoff. Expanded support can
+include a complete equally ranked group when it fits. The scoped text packet
+still delivers required guidance with an evidence receipt. Native discovery,
+actual delivery and consumption remain separate qualification claims.
+
+### Earlier 31 skipped cases
+
+| Cases | Reason in the prior source group | Current treatment |
+| --- | --- | --- |
+| 27 BP01 methods | Installed-wheel fixture absent by design from source discovery | All 27 passed in the actual 29-case BP01 run against the exact a7 wheel. |
+| 3 Windows-specific denials | Platform mismatch on macOS | Genuine macOS N/A. Windows remains unqualified. |
+| 1 runtime destination preservation case | Pinned CPython archive omitted at invocation | PASS when run against the retained original archive. The test stops before compilation and verifies existing data is preserved. |
+
+The isolated retained-Python group ran 810 methods with 30 explicit skips
+and no failures. The 27 separate installed-wheel cases and three Windows-only
+cases account for these 30 skips. The exact-wheel BP01 run passed 29/29.
+Two selected update tests passed across the accepted a6 baseline and staged a7,
+covering an admitted switch, idempotency, exact rollback and removal of the staged
+copy. The installed owner CLI returned the independent fact after moving its
+peer source, refused a mismatched checkpoint and restored the exact prior
+digest as generation three. It verified all 840 original resources and eight
+required instruction aliases in one prepared text packet. Twelve BP06 checks
+ran against installed a7 verification, task and state modules. They covered
+evidence rejection and durable review across reopen. The independent re-review passed the changed absence, restore and update
+boundaries. Retained qualification for other installed recipes remains tied to
+its existing artifacts.
+
+### Native account startup diagnosis
+
+The prior interactive error originated at the native `account/read` request
+while loading workspace requirements. The installed CLI and currently running
+managed app server both reported 0.179.0. An independent native stdio connection
+answered both `configRequirements/read` and `account/read` without refreshing
+authentication or submitting a model turn. A read-only probe through the running
+server's documented proxy timed out at initialization. The effective historical
+workspace response on the failing TUI connection remains unknown. The results
+narrow the problem to the native startup/connection path and do not establish
+why it failed. See the [native App Server protocol](https://learn.chatgpt.com/docs/app-server).
+Interactive same-thread resume remains blocked in this qualification scope.
+
 ## Optional local order
 
 All 36 remain opt-in or context-dependent. This ordering revisits the accepted

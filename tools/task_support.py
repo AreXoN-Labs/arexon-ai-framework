@@ -56,7 +56,12 @@ def shortlist(library, task, mode, *, expanded=False):
         description = terms(row['description'])
         ranked.append((-len(exact), -len(description & query), row['id']))
     limit = 3 if mode == 'DEEP' and expanded else 1
-    return [key for _, _, key in sorted(ranked)[:limit]]
+    ranked.sort()
+    # Ambiguous evidence must not pick a specialist by its alphabetical ID.
+    boundary = min(limit, len(ranked))
+    while boundary and boundary < len(ranked) and ranked[boundary-1][:-1] == ranked[boundary][:-1]:
+        boundary -= 1
+    return [key for _, _, key in ranked[:boundary]]
 
 
 class CompactDeliveryError(ValueError):

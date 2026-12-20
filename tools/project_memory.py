@@ -8,7 +8,7 @@ from pathlib import Path
 import stat
 
 
-def open_memory(adapter, root, state, sources):
+def open_memory(adapter, root, state, sources, *, load=True):
     from arexon.cli.local import ACTOR, CONFIG, POLICY
     from arexon.context.workspace_memory import WorkspaceMemory
     from arexon.contracts.validation import identity
@@ -26,7 +26,10 @@ def open_memory(adapter, root, state, sources):
         raise ValueError('Select 1–24 distinct current project sources')
     project = adapter._catalog_project(root)
     scope = identity(dict(project_id=project['project_id'],purpose='owner-explicit-project-facts-v1'))
-    return WorkspaceMemory.open(project,root,state,owner=ACTOR,permission_scope=scope,source_paths=sources,
+    if not load and not hasattr(WorkspaceMemory,'checkpoints'):
+        raise ValueError('Memory checkpoint operations require a newer admitted payload')
+    create = WorkspaceMemory.open if load else WorkspaceMemory
+    return create(project,root,state,owner=ACTOR,permission_scope=scope,source_paths=sources,
                                 actor=ACTOR,policy_digest=POLICY,config_digest=CONFIG)
 
 
@@ -70,15 +73,25 @@ def main(argv, adapter):
     sub = parser.add_subparsers(dest='operation',required=True)
     seed = sub.add_parser('remember');seed.add_argument('facts',type=Path)
     lookup = sub.add_parser('search');lookup.add_argument('query')
+    sub.add_parser('checkpoints')
+    restore = sub.add_parser('restore');restore.add_argument('--expected-digest',required=True)
     args = parser.parse_args(argv)
     try:
         adapter.admit(args.app)
-        if args.operation=='remember':
+        if args.operation in ('remember','restore'):
             disk=os.statvfs(args.state_dir)
             if disk.f_bavail*disk.f_frsize - (13*8*1024*1024+9)//10 < 30*2**30:
                 raise ValueError('The destination would fall below 30 GiB free')
-        memory=open_memory(adapter,args.project_root,args.state_dir,args.source)
-        result=remember(memory,args.facts) if args.operation=='remember' else search(memory,args.query,args.source)
+        memory=open_memory(adapter,args.project_root,args.state_dir,args.source,
+                           load=args.operation in ('remember','search'))
+        if args.operation=='remember':
+            result=remember(memory,args.facts)
+        elif args.operation=='search':
+            result=search(memory,args.query,args.source)
+        elif args.operation=='restore':
+            result=memory.restore_previous(expected_digest=args.expected_digest)
+        else:
+            result=memory.checkpoints()
     except ImportError:
         parser.exit(2,'The admitted profile does not ship project memory\n')
     except (OSError,ValueError,TypeError) as error:

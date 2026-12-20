@@ -11,10 +11,11 @@ Memory is an explicit opt-in and uses the existing source-cited project store.
 ## Connect one project
 
 1. Use the already admitted CPython 3.14.11 interpreter and install the
-   exact `0.1.0a6` wheel in a new owned path from the reviewed checkout. Set
+   exact daily-local wheel in a new owned path from the reviewed checkout. Set
    `AREXON_WHEEL` to the artifact and `AREXON_WHEEL_SHA256` to the
    `sha256:` value in the [daily qualification record](../reports/daily-codex-qualification.md).
-   This profile is `daily-local`. The accepted a5 application can stay installed.
+   This profile is `daily-local`. The accepted installation can stay installed.
+   The [a7 evidence](../reports/sm01-local-qualification.md#local-alpha-010a7) records the current local candidate.
 
    ```sh
    "$AREXON_PYTHON" -I -S -B tools/lifecycle.py install \
@@ -152,3 +153,26 @@ each source is a relative path from the explicit allowlist.
 The command stores only supplied facts. It rechecks current source fingerprints
 on retrieval and returns source paths for matching facts. This owner operation
 does not activate MCP, call a model or import conversation history.
+
+
+A changed or missing source invalidates the facts it supports, including derived
+facts. Retrieval still returns independent current facts. The command records
+invalidated IDs in its response and leaves stored generations alone during
+search. Unsafe source paths, aliases and unverified reads retain their existing
+denial behavior.
+
+Inspect available memory checkpoints before explicitly restoring one. Use the
+exact digest in `previous.digest`, and repeat the same approved source list.
+The restore checks that digest and publishes fresh source-validated facts as
+the current generation. It restores neither tools, permissions nor prior
+external effects.
+
+```sh
+./arexon project-memory --app "$APP" --project-root "$PROJECT" \
+  --state-dir "$PRIVATE_MEMORY" --source README.md checkpoints
+./arexon project-memory --app "$APP" --project-root "$PROJECT" \
+  --state-dir "$PRIVATE_MEMORY" --source README.md restore --expected-digest "$PREVIOUS_SHA256"
+```
+
+Native Codex remains available throughout. The memory checkpoint has no authority
+over conversation recovery or workspace requirements.

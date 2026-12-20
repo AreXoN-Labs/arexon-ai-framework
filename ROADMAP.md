@@ -1,5 +1,9 @@
 # AreXoN AI Framework — Development Roadmap
 
+The [0.1.0a7 local candidate](docs/reports/sm01-local-qualification.md#local-alpha-010a7)
+advances source-scoped memory freshness, digest-pinned recovery and skill
+selection. Broader local and native-client qualification remains open.
+
 The [SM-01 continuity and local qualification](docs/reports/sm01-local-qualification.md)
 records the 18 core capabilities, the optional development order and the
 native-client recovery contract. Native Codex remains the execution path when

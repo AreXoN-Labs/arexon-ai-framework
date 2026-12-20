@@ -89,6 +89,27 @@ class NativeSourceHelpers(unittest.TestCase):
         self.assertIn('specialist-sqlite-wal-contention',
                       support.shortlist(library, 'Investigate SQLite WAL contention', 'SMART'))
 
+    def test_ambiguous_skill_scores_abstain_without_losing_mandatory_rules(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        support = daily.load('test_support_ambiguity', ROOT/'tools/task_support.py')
+        library = daily.specialist_library(self.app)
+        candidates = [
+            dict(id='specialist-sqlite-lock-reader', kind='SKILL', description='SQLite lock recovery'),
+            dict(id='specialist-sqlite-lock-writer', kind='SKILL', description='SQLite lock recovery'),
+        ]
+        self.assertEqual([], support.shortlist(SimpleNamespace(_table={r['id']:r for r in candidates}),
+                                               'Investigate SQLite lock recovery', 'SMART'))
+        with patch.object(support, 'shortlist', return_value=[]):
+            result, body = daily.startup_support(support, self.app, self.root,
+                'Investigate SQLite lock recovery.', sources=['example.py'],
+                technologies=[], custom_rules=[], minimum=None, without_optional=False, with_receipt=True)
+        proof = support.delivery_receipt(result)
+        self.assertTrue(proof['mandatory_aliases'])
+        self.assertTrue(body.endswith('End of AreXoN guidance.'))
+        self.assertEqual(result['optional_skill_roots'], [])
+        self.assertEqual(library.verify_all()['entries'], 840)
+
     def test_auto_pins_selected_installation_and_retains_legacy_packed_handoff(self):
         explicit = daily.auto_handoff(self.root, 'Review project guidance.', native=True, app=self.app,
                                       sources=['nested/a b.py'], technologies=['node'],
