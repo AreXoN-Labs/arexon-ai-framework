@@ -6,7 +6,8 @@
 | --- | --- | --- |
 | GitHub Releases | [Alpha 1](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.1), [Alpha 2](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.2), [Alpha 3](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.3) | Three published pre-releases. Alpha 3 is the most recent published package. |
 | Public baseline for this audit | [`bcb362f`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/bcb362febeeb7ce22f70d8ca3a9fda78ba63292c) | BP01–BP03 merged. Subsequent verified changes are tracked on [`main`](https://github.com/AreXoN-Labs/arexon-ai-framework/commits/main/). A merge does not publish an archive. |
-| Lite source reference | [PR #19](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/19), [`2e8c49b`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/2e8c49b8d1fa874731062eb92165c8d2046a335a) | The reviewed evidence for the 840-resource Lite build, including the latest retained local checks. |
+| Lite development evidence | [PR #19](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/19), [`2e8c49b`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/2e8c49b8d1fa874731062eb92165c8d2046a335a) | The reviewed evidence for the 840-resource Lite build, including the latest retained local checks. |
+| Lite source integration candidate | [PR #21](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/21) | Local regression passed. The hosted BP04 product gate remains open. |
 | Accepted local macOS arm64 installation | `0.1.0a9`, [installation qualification](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm01-local-qualification.md) | The accepted installation and the later isolated test build share a version label and have different wheel digests. Both are local Alpha evidence. |
 
 ## Foundation and qualification packages
@@ -42,10 +43,19 @@ GUI qualification remain open. [Daily Codex integration](https://github.com/AreX
 ## Capability register and qualification
 
 The [87-capability research catalog](../research/unified-capabilities/unified-capability-catalog.md)
-describes the requirements. The [development register](capability-progress.md)
-tracks implementation, formal qualification, platform scope and comparative
-evidence as separate axes. See its [machine-readable CSV](capability-progress.csv)
-and the [104-area comparative matrix](functional-comparison.md).
+describes the requirements. The machine-readable files below reproduce the
+reviewed Lite development assessment at `2e8c49b`. Treat each row as a
+snapshot of that development evidence. Use the version channels above to
+identify what the currently published package contains.
+
+| Assessment | Data | Explanation |
+| --- | --- | --- |
+| 87 capabilities | [CSV](capability-progress.csv) · [JSON](capability-progress.json) | [Development register](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/capability-progress.md) |
+| 104 comparative areas | [CSV](functional-comparison.csv) · [JSON](functional-comparison.json) | [Comparison methodology](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/functional-comparison.md) |
+
+Keep implementation, formal qualification, platform scope and comparative
+evidence separate when consuming these records. The values retain their original
+scope and unknowns.
 
 The retained macOS scope records PASS for 10 of the 18 SM01_CORE capabilities
 (UCF-006, 011, 012, 019, 052, 053, 056, 065, 068 and 069). Eight retain local
@@ -65,7 +75,13 @@ publisher signing and broader platform qualification require separate evidence.
   checks on the current isolated 840-resource build, and the previous-to-current
   lifecycle. Results were 902 passed, three Windows-specific skips and zero
   failures. The earlier 654-resource regression has its own artifact and is
-  outside this count. [Retained qualification](sm01-local-qualification.md#retained-macos-qualification-follow-up)
+  outside this count. [Retained qualification](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm01-local-qualification.md#retained-macos-qualification-follow-up)
+- **Protected-main candidate.** An isolated macOS arm64 build of the integration
+  tree in PR #21 repeated the 905-case suite with 902 passed, three Windows-only
+  skips and zero failures, and verified integrity for all 840 catalog entries.
+  In the separate GitHub-hosted run, the macOS BP04 job skipped 51 mandatory
+  cases because the supplied SQLite was below 3.51.3 and failed the product gate.
+  [Hosted product run](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/50636026073)
 - **Historical comparisons.** The native comparison observed the 27 planned
   Codex, ECC and AreXoN trial slots under the recorded client configuration. The
   report records excluded observations and measurement limitations. These
