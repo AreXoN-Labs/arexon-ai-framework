@@ -82,6 +82,20 @@ They do not require ECC, and using them does not configure ECC or Codex.
 | Task and workflow coordination or artifact-bound reviews | Existing `arexon.workflows` APIs | Explicit in-process invocation; native Codex handles actual delegation |
 | MCP transport | Separate admitted artifact that ships the adapter | An explicit client/server pairing; absent from the Lite startup |
 
+For a workspace that already uses native Codex or ECC, call only the adapter
+you need. The support command emits text to the caller. The observer consumes
+completed native session logs and creates a new receipt at the explicit path.
+
+```sh
+./arexon --project-root "$project" support --source "$file" --without-optional --format text -- "$task"
+./arexon --project-root "$project" observe-tree --thread "$thread" --session-log "$log" --output "$receipt"
+```
+
+Project/runtime admission is required for `support`. Observation uses the
+existing native log boundary. A log from a different project is rejected.
+Child data may be unavailable, and the observer does not sum parent and child
+token totals.
+
 The installed API also includes bounded project memory, caller-managed checksummed
 snapshots and deterministic trusted in-process workflows. Memory pins and review
 identities are supplied claims, not permission or truth proofs. Callback resource

@@ -328,3 +328,71 @@ The short native handoff still falls back to explicit preparation on missing
 or truncated requirements. The known-scope renderer used in the native pilot
 is unchanged by this follow-up. A full live session through the new deferred
 path was not measured.
+
+## AreXoN Lite decision benchmark
+
+The owner accepted the recovery audit and chose AreXoN Lite as the default
+native handoff. Its local selector supplies complete mandatory guidance and
+considers at most one optional skill. Native skills, focused deterministic
+checks and required reviews remain available. Broader advisory selection uses
+the explicit expanded option. Session observation remains passive. The
+library and optional modules stay separate from the handoff.
+
+The measured implementation is `da9471c2c1d2c94f86c715b68b92d7478a7d5f0a`. Tests: 47/47. The code
+received independent review. The nine new trials used observed
+GPT-6.2 Sol, high reasoning, Codex client 0.179.0 and CPython 3.14.11.
+B uses the pinned task-scoped ECC 2.2.3 reading treatment. C exercised the
+pre-session renderer in the native client or its deferred support command.
+The native harness invoked the renderer separately from client creation.
+No provider or child billing is inferred. Time includes C startup. A uses
+the same mandatory host instructions without a treatment packet.
+
+Independent review of anonymized artifacts confirmed documentation quality.
+The follow-up probes reproduced differences hidden by the fixed rubric. Only
+the text Lite output accepted Fraction, and all four retry artifacts rejected
+Decimal. In SQLite, A and B preserved foreign-key dependents, but their
+version-two invocation failed on a query-only connection and a trigger
+modified a separate table. C passed those two probes but rejected a valid
+version-one database with a referencing table. The timing and initial quality
+table remain based on the original criteria.
+
+| Task | Arm | Total | Uncached | Cached | Output | Time s | Prep s | Tools | Agents | Reviews | Quality | Controls |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| Simple · parse_flag documentation | A | 361,958 | 47,749 | 309,995 | 4,214 | 95.928 | 0.000 | 8 | 0 | 0 | 6/6 | Observed match |
+| Simple · parse_flag documentation | B | 881,012 | 67,741 | 808,250 | 5,021 | 121.579 | 0.000 | 17 | 0 | 0 | 6/6 | Observed match |
+| Simple · parse_flag documentation | C | 577,521 | 49,958 | 522,254 | 5,309 | 124.340 | 1.955 | 13 | 0 | 0 | 6/6 | Observed match |
+| Medium · retry_delays | A | 537,455 | 60,137 | 469,358 | 7,960 | 174.234 | 0.000 | 11 | 0 | 0 | 6/7 | Observed match |
+| Medium · retry_delays | B | 793,972 | 65,795 | 720,571 | 7,606 | 172.230 | 0.000 | 15 | 0 | 0 | 6/7 | Observed match |
+| Medium · retry_delays | C | 639,041 | 53,967 | 576,702 | 8,372 | 190.552 | 1.006 | 14 | 0 | 0 | 6/7 | Observed match |
+| Complex · SQLite queue migration | A | 437,082 | 26,749 | 403,992 | 6,341 | 141.358 | 0.000 | 10 | 0 | 0 | 6/6 | Observed match |
+| Complex · SQLite queue migration | B | 498,159 | 53,339 | 436,815 | 8,005 | 174.959 | 0.000 | 11 | 0 | 0 | 6/6 | Observed match |
+| Complex · SQLite queue migration | C | 1,173,707 | 40,962 | 1,120,114 | 12,631 | 289.609 | 1.069 | 22 | 1 | 1 | 6/6 | Observed match |
+
+| Matched case | C/B tokens | C/B time | C/A tokens | C/A time |
+| --- | ---: | ---: | ---: | ---: |
+| Simple · parse_flag documentation | -34.45% | +2.27% | +59.55% | +29.62% |
+| Medium · retry_delays | -19.51% | +10.64% | +18.90% | +9.37% |
+| Complex · SQLite queue migration | +135.61% | +65.53% | +168.53% | +104.88% |
+
+One deferred delivery pair used the same medium fixture. The additional
+arm used JSON while the default Lite output was text.
+
+| Delivery | Bytes | Total | Uncached | Cached | Output | Time s | Prep s | Tools | Agents | Reviews | Quality |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| text | 9266 | 639,041 | 53,967 | 576,702 | 8,372 | 190.552 | 1.006 | 14 | 0 | 0 | 6/7 |
+| json | 10225 | 812,893 | 66,158 | 738,280 | 8,455 | 198.056 | 0.904 | 16 | 0 | 0 | 6/7 |
+
+The trace confirmed the same normalized full guidance. This single pair does
+not isolate cache or model variance.
+
+The pragmatic screen requires quality at least ECC, median token and time
+ratios at most 1.10, and no ratio for an individual task above 1.25.
+
+The Lite screen misses the parity threshold. Retain the lean default and
+consume the verified modules independently, including alongside ECC.
+No claim of statistical parity follows from one run per arm and task.
+Independent support returned all six mandatory bodies without project writes.
+Scoped library metadata passed, and the passive observer accepted one
+completed Lite trace and one completed ECC trace through the existing CLI.
+The optional commands and compatibility limits are in the
+[local functional core guide](../development/functional-core.md).
