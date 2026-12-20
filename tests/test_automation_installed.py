@@ -90,6 +90,39 @@ class AutomationInstalledTests(unittest.TestCase):
         self.call(again,'arexon_memory',dict(operation='forget',entry_id='source-fact',sources=['note.md']))
         self.assertNotIn('source-fact',json.dumps(self.call(again,'arexon_memory',dict(operation='search',query='synthetic',sources=['note.md']))))
 
+    def test_batch_memory_returns_shared_source_provenance_and_per_fact_status(self):
+        client=self.connect()
+        peer=self.root/'peer.md'
+        peer.write_text('The independent policy.')
+        sources=['note.md','peer.md']
+        self.call(client,'arexon_memory',dict(operation='remember',entry_id='source-fact',
+                  text='The synthetic source preserves exact bytes.',sources=['note.md']))
+        self.call(client,'arexon_memory',dict(operation='remember',entry_id='peer-fact',
+                  text='The independent source remains current.',sources=sources))
+        before=self.call(client,'arexon_memory',dict(operation='recall_many',
+                         entry_ids=['peer-fact','source-fact','unknown'],sources=sources))
+        self.assertEqual([x['status'] for x in before['results']],['CURRENT','CURRENT','NOT_FOUND'])
+        self.assertEqual(set(before['cited_sources'].values()),{'note.md','peer.md'})
+        (self.root/'note.md').write_bytes(b'Changed owned source.')
+        after=self.call(client,'arexon_memory',dict(operation='recall_many',
+                        entry_ids=['peer-fact','source-fact','unknown'],sources=sources))
+        self.assertEqual([x['status'] for x in after['results']],['STALE','STALE','NOT_FOUND'])
+        issue,=after['source_issues'].values()
+        self.assertEqual(issue,{'path':'note.md','status':'CHANGED'})
+        self.assertEqual(after['entries'],[])
+
+    def test_oversized_memory_batch_returns_a_bounded_remedy(self):
+        client=self.connect()
+        ids=['first','second','third']
+        for key in ids:
+            self.call(client,'arexon_memory',dict(operation='remember',entry_id=key,
+                       text='x'*45000,sources=['note.md']))
+        rejected=self.call(client,'arexon_memory',dict(operation='recall_many',entry_ids=ids,sources=['note.md']))
+        self.assertEqual(rejected['status'],'RESPONSE_TOO_LARGE')
+        self.assertEqual(rejected['entries'],[])
+        exact=self.call(client,'arexon_memory',dict(operation='recall_many',entry_ids=ids[:1],sources=['note.md']))
+        self.assertEqual(len(exact['entries'][0]['text']),45000)
+
     def test_operator_transitions_for_task_created_by_installed_launcher(self):
         if not (self.app/'arexon/cli/task_state.py').is_file():
             self.skipTest('Task ledger is available in the alpha-local recipe')

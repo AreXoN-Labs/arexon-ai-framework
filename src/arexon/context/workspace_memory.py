@@ -279,38 +279,68 @@ class WorkspaceMemory:
                     invalidated_entry_ids=removed, storage='EXPLICIT_PROJECT_FACTS',
                     source_observation='REACQUIRED_FILE_BYTES_SAME_HANDLE', grants_restored=False)
 
-    def recall(self, entry_id):
-        """Read one explicit fact with fresh pins for its complete cited lineage."""
-        if self._loaded:
-            invalidated = self.refresh()
-            references = self._references
-            entry = self._memory.get(entry_id, **self._access)
-        else:
-            current, previous = self._state_bytes()
-            if current is None:
-                require(previous is None, 'INCOMPLETE previous generation requires explicit restore')
-                memory, references = self._memory, {}
-            else:
-                memory, references, _ = self._decode(current)
-            if previous is not None:
-                self._decode(previous, require_ceiling=False)
-            entry = memory.get(entry_id, **self._access)
-            invalidated = []
-            if entry is not None:
-                expected = {pin['source_id']: pin for pin in entry['sources']}
-                selected = {key: references[key] for key in expected}
-                pins = self._pins(selected, expected, allow_missing=True)
-                if {pin['source_id']: pin for pin in pins} != expected:
-                    invalidated, entry = [entry_id], None
-                require(self._state_bytes() == (current, previous),
-                        'CONFLICT memory edited during recall')
-        citations = {} if entry is None else {
-            pin['source_id']: references[pin['source_id']] for pin in entry['sources']}
-        return dict(entries=[] if entry is None else [entry], cited_sources=citations,
-                    invalidated_entry_ids=invalidated, storage='EXPLICIT_PROJECT_FACTS',
-                    retrieval='EXACT_FACT_ID', source_observation='REACQUIRED_FILE_BYTES_SAME_HANDLE',
+    @staticmethod
+    def _recall_result(entries, citations, invalidated, retrieval):
+        return dict(entries=entries, cited_sources=citations, invalidated_entry_ids=invalidated,
+                    storage='EXPLICIT_PROJECT_FACTS', retrieval=retrieval,
+                    source_observation='REACQUIRED_FILE_BYTES_SAME_HANDLE',
                     current_authority='NOT_ADMITTED', client_delivery='UNKNOWN',
                     native_token_usage=None, grants_restored=False)
+
+    def recall(self, entry_id):
+        """Read one explicit fact with fresh pins for its complete cited lineage."""
+        if not self._loaded:
+            batch = self.recall_many([entry_id])
+            return self._recall_result(batch['entries'], batch['cited_sources'],
+                                       batch['invalidated_entry_ids'], 'EXACT_FACT_ID')
+        invalidated = self.refresh()
+        entry = self._memory.get(entry_id, **self._access)
+        citations = {} if entry is None else {
+            pin['source_id']: self._references[pin['source_id']] for pin in entry['sources']}
+        return self._recall_result([] if entry is None else [entry], citations,
+                                   invalidated, 'EXACT_FACT_ID')
+
+    def recall_many(self, entry_ids):
+        """Read up to eight fact IDs from one stored snapshot on a fresh handle."""
+        require(not self._loaded, 'CONFLICT batch recall requires a fresh read-only handle')
+        require(type(entry_ids) in (tuple, list) and 1 <= len(entry_ids) <= 8
+                and all(type(key) is str for key in entry_ids)
+                and len(set(entry_ids)) == len(entry_ids), 'INVALID_INPUT distinct recall IDs')
+        current, previous = self._state_bytes()
+        if current is None:
+            require(previous is None, 'INCOMPLETE previous generation requires explicit restore')
+            memory, references = self._memory, {}
+        else:
+            memory, references, _ = self._decode(current)
+        if previous is not None:
+            self._decode(previous, require_ceiling=False)
+        entries = {key: memory.get(key, **self._access) for key in entry_ids}
+        expected = {pin['source_id']: pin for entry in entries.values() if entry is not None
+                    for pin in entry['sources']}
+        issues = {}
+        if expected:
+            selected = {key: references[key] for key in expected}
+            observed = {pin['source_id']: pin
+                        for pin in self._pins(selected, expected, allow_missing=True)}
+            issues = {key: dict(path=references[key],
+                                status='MISSING' if key not in observed else 'CHANGED')
+                      for key in expected if observed.get(key) != expected[key]}
+        require(self._state_bytes() == (current, previous),
+                'CONFLICT memory edited during recall')
+
+        results, surviving, citations, invalidated = [], [], {}, []
+        for key, entry in entries.items():
+            sources = [] if entry is None else [pin['source_id'] for pin in entry['sources']]
+            affected = [source for source in sources if source in issues]
+            if affected:
+                invalidated.append(key)
+            elif entry is not None:
+                surviving.append(entry)
+                citations.update({source: references[source] for source in sources})
+            status = 'STALE' if affected else 'NOT_FOUND' if entry is None else 'CURRENT'
+            results.append(dict(entry_id=key, status=status, affected_source_ids=affected))
+        return dict(self._recall_result(surviving, citations, invalidated, 'EXACT_FACT_IDS'),
+                    results=results, source_issues=issues)
 
     def forget(self, entry_id):
         if not self._loaded:

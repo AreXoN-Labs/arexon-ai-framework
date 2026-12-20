@@ -6,6 +6,13 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Prepare the isolated 0.1.0a8 candidate with grouped exact decision recall.
+  Revalidate shared sources once, report per-decision freshness and affected
+  citations, and keep the existing single-decision response contract.
+- Return a bounded retry suggestion when an opt-in MCP recall group exceeds
+  the transport limit. Retain the pinned a7 and a6 intake paths.
+
+
 - Add exact recall of a cited decision through the owner CLI and opt-in
   memory tool. A fresh recall checks its source lineage only. Ordinary
   search acquires its initial source observations once per fresh handle.

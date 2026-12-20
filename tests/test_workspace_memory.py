@@ -95,6 +95,44 @@ class WorkspaceMemoryTests(unittest.TestCase):
         self.assertEqual(invalid['invalidated_entry_ids'], ['architecture'])
         self.assertEqual(fresh.recall('operator')['entries'][0]['entry_id'], 'operator')
 
+    def test_batch_reads_shared_lineage_once_and_distinguishes_stale_and_unknown(self):
+        (self.root / 'unrelated.md').write_text('Unrelated document.')
+        options = self.options | {'source_paths': ['code.py', 'notes.md', 'unrelated.md']}
+        writer = self.open(**options)
+        self.remember(writer, 'architecture', 'Use the original driver.')
+        writer.remember('deployment', 'The operator uses that driver.', paths=['notes.md'], parents=['architecture'])
+        writer.remember('operator', 'Keep the earlier operator workflow.', paths=['notes.md'])
+        writer.remember('unrelated', 'Independent document.', paths=['unrelated.md'])
+        writer.save()
+        stored = (self.state / 'memory.json').read_bytes()
+        (self.root / 'code.py').write_bytes(b'VALUE = 2\n')
+        from arexon.context import workspace_memory
+        fresh = WorkspaceMemory(self.project, self.root, self.state, **options)
+        with patch.object(workspace_memory, '_read', wraps=workspace_memory._read) as observed:
+            result = fresh.recall_many(['deployment', 'operator', 'missing', 'architecture'])
+        self.assertCountEqual([c.args[1] for c in observed.call_args_list], [['code.py'], ['notes.md']])
+        self.assertEqual([x['entry_id'] for x in result['entries']], ['operator'])
+        self.assertEqual([row['status'] for row in result['results']],
+                         ['STALE', 'CURRENT', 'NOT_FOUND', 'STALE'])
+        issue, = result['results'][0]['affected_source_ids']
+        self.assertEqual(result['source_issues'], {issue: {'path': 'code.py', 'status': 'CHANGED'}})
+        self.assertEqual((self.state / 'memory.json').read_bytes(), stored)
+        with self.assertRaises(ValueError):
+            fresh.recall_many(['operator', 'operator'])
+
+        (self.root / 'code.py').rename(self.base / 'withdrawn.py')
+        removed = fresh.recall_many(['deployment', 'operator'])
+        self.assertEqual([row['status'] for row in removed['results']], ['STALE', 'CURRENT'])
+        self.assertEqual(list(removed['source_issues'].values()), [{'path': 'code.py', 'status': 'MISSING'}])
+
+        stale_single = fresh.recall('deployment')
+        self.assertEqual(stale_single['invalidated_entry_ids'], ['deployment'])
+        self.assertEqual(stale_single['cited_sources'], {})
+        self.assertNotIn('source_issues', stale_single)
+        self.assertNotIn('results', stale_single)
+        loaded = self.open(**options)
+        self.assert_code('CONFLICT', lambda: loaded.recall_many(['operator']))
+
     def test_first_lazy_search_rechecks_each_source_once_but_later_search_is_fresh(self):
         memory = self.open()
         self.remember(memory)

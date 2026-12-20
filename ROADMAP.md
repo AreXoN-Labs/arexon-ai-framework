@@ -1,5 +1,9 @@
 # AreXoN AI Framework — Development Roadmap
 
+The [0.1.0a8 local candidate](docs/reports/sm01-local-qualification.md#local-alpha-010a8)
+groups source-checked decision recall and records remaining criteria for all 18
+core capabilities. The accepted central a7 remains the daily installation.
+
 The [memory recall follow-up](docs/reports/sm01-local-qualification.md#targeted-memory-recall)
 extends opted-in memory with exact, source-checked decision retrieval.
 

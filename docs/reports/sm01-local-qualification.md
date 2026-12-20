@@ -1,7 +1,7 @@
 # SM-01 local qualification and continuity
 
 Scope is retained CPython 3.14.11 on macOS arm64, native Codex CLI 0.179.0,
-and trusted local work. The accepted 0.1.0a6 installation and the checked
+and trusted local work. The accepted central 0.1.0a7 and the isolated
 development payload are separate. See the [accepted daily qualification](daily-codex-qualification.md),
 [full capability register](capability-progress.md), [native-client contract](../architecture/system-design/system-architecture.md#governing-contract-for-native-clients)
 and [operator guide](../user/codex-project.md#disconnect-and-recover). The full
@@ -9,28 +9,34 @@ acceptance criteria remain in the [unified catalog](../research/unified-capabili
 Open criteria below define a narrower repeatable claim for the local product
 and identify its remaining gaps.
 
-## 18 core capabilities
+## Qualification criteria for all 18 core capabilities
 
-| Capability | Working scope | Executed evidence | Remaining gap and local acceptance condition |
+The catalog gives each of these capabilities a behavioral criterion (C1) and a
+shared evidence criterion (C2). C2 requires independent observation of the exact
+artifact, source revision, client and platform, with the mandatory relevant
+tests passed and unresolved scopes retained. The methods and outcomes below
+qualify the stated observations. All 18 formal register entries remain PARTIAL.
+
+| Capability and C1 | Satisfied in the observed scope | C1 still open | C2 evidence and remaining limit |
 | --- | --- | --- | --- |
-| UCF-001 Task interface | Codex runs the task. AreXoN offers one optional support packet and opens native Codex if preparation fails. | Prior a6 interactive MCP fixture completed with 42. Startup regressions cover missing install, invalid selector or settings and no replay after native launch. | Exercise code and document tasks through the same command and independently verify invalid commands, denial and exit evidence. |
-| UCF-006 Typed tool contracts | Closed C01 and MCP I/O plus a text support response and opt-in structured memory. | Prior local App Server negotiation and stdio tests of schema, cancellation and wire limits. | Verify success and distinct typed validation, denial and execution errors over each supported local entry point. |
-| UCF-010 Discovery | Native Codex discovers project instructions and skills. AreXoN selects scoped local guidance. The registry resolves the nearest registered ancestor. | Prior trusted and untrusted native CLI checks, and registry nested-root regression. | Compare actual nested and overridden native discovery with the expected ordered sources across the local supported profiles. |
-| UCF-011 Bundle manifests | Versioned manifest and packed inventory of 840 original resources. | Admitted daily-local inventory and packed integrity verification. Existing bundle pin, path and executable rejection tests. | Verify each supported local import route against the manifest and preserve provenance across an owned install and removal. |
-| UCF-012 Skill metadata | Closed metadata validates paths, versions, kinds, references and pinned text. | Existing library/catalog regressions cover malformed or stale inputs, duplicate aliases and incompatible selections. | Exercise malformed license/provenance and version cases through supported operator commands. Metadata validation has no task-quality implication. |
-| UCF-019 Permission policy | The local host evaluates exact framework grants and denies missing authority. Codex retains its native approvals and sandbox. | Earlier BP02 explicit grant, wrong scope, revoked grant and untrusted instruction cases. This change tests startup and callback failure isolation. | Verify denials in each remaining supported local write path and confirm scope in the corresponding operator-visible receipts. |
-| UCF-043 Completion gates | Exact checked artifacts, durable verification results and generation-linked task decisions are available on demand. | Earlier installed BP06 exact checks and tests of cancellation with potential effects. | The operator interface needs an end-to-end record covering missing, stale and failed required evidence plus a reviewed completion. |
-| UCF-044 Configuration trust | Native trust is observed separately. Optional session consent binds its launcher and installation. The framework owns only its managed project MCP block. | Prior native trust and byte-preservation cases. Current tests cover a missing receipt at launch, unavailable registry and controlled OFF. | Verify exact binding across the supported activation, native discovery and upgrade paths. |
-| UCF-051 Instruction hierarchy | Native precedence is inherited. Within its own guidance AreXoN delivers prerequisites before dependants, and deduplicates aliases. | Synthetic rule regression checks priority among ready rules, prerequisites and unique mandatory bodies. | Compare consumed order with expected precedence in a representative nested native project with recorded conflicts. |
-| UCF-052 Complete delivery | Exact ordered text receipt checks each selected frame and required rule, with an explicit client-observation boundary. Larger context delivery has bounded pagination. | Native a6 tool fixture returned an observed 7,582-byte text response. Current regression rejects edited frame content and covers continuation. | Native observation is still needed for more local profiles, including truncation and output cutoff. Receipt creation alone does not establish consumption. |
-| UCF-053 Source snapshots | FILE reads and cited memory bind current file bytes. Git preview uses immutable commit/object IDs. | Existing FILE/Git mismatch, binary and path regressions and explicit cited-memory tests. | Exercise cross-revision, replaced-source and large single-file limits through the supported local adapters. |
-| UCF-056 Token telemetry | Passive native-log reader preserves cache inputs, outputs, timing, zero and UNKNOWN. Auxiliary review is separate from main totals. | Prior bounded a6 read-only trial measured 218,886 parent-session tokens and 51.391 seconds. Local rollup tests preserve missing or conflicting counters. | Claim only supported observed native counters. Billing, overlapping auxiliary tokens and incomplete logs remain unresolved. |
-| UCF-059 Operation journal | Project configuration changes return an exact ID. Read-only evidence compares recorded before/after pins and current bytes, and flags pending or drifted effects. | Reopen, pending receipt, altered target and explicit target scope regressions. | General evidence export and linkage across task, actor, limits and all optional operations remain open. |
-| UCF-060 Independent review | Optional independent review binds the reviewed version. Deterministic local verification and its persisted result remain available. | Prior independent PR 18 review and installed verification. This change received a separate read-only review of the affected boundaries. | Verify distinct identities, content-drift invalidation and owner-supplied attestation through the supported operator path. |
-| UCF-065 Lifecycle | Exact C09 install, owned update and rollback, reversible project enable/disable and uninstall. | Prior a5-to-a6 switch, rollback and cleanup; isolated retained-runtime install of the development candidate. | Test any further version migration with the exact installed artifacts. Vendor-runtime installation, signing and public macOS distribution have a separate decision and scope. |
-| UCF-067 Rights intake | Verifies the admitted MIT original inventory and each of 840 packed resources. | Local rights command and exact payload controls. Existing authenticated vendor intake is separate evidence. | External resources, data, models and redistribution rights need independent rights analysis. |
-| UCF-068 Privacy | Exact outgoing Git content and history scanner with bounded literal-path partitioning. | Earlier BP07 and current Git privacy tests cover intermediate-only artifacts and unusual paths. | Manual review of the exact destination and remaining scanner limits is required for every publication. |
-| UCF-069 Workspace and state | Canonical roots, explicit integration choice, per-project state and cited memory. Session disable revokes further support calls after the state is persisted. | Registry tests cover nearest-root discovery, disabled tool callbacks, no-write scope and native config rollback. | Complete additional project pilots when active work has ended. A loaded native server can require same-thread resume. If an OFF write cannot persist under the workspace's storage policy, use native resume without the server for that conversation. |
+| **UCF-001** Task interface. Handle code and document tasks through the same command, deny invalid or unauthorized actions, and link outcomes to evidence. | Native CLI read-only task completed with a recorded outcome. Unsupported arguments and failure before optional startup are covered by local regressions. | An observed code and document pair through the same native command with exact exit/evidence linkage and a native denial. | Earlier native a6 and a7 checks plus source regressions. Review the paired native fixture at the exact candidate. |
+| **UCF-006** Tool contracts. Reject invalid input before invocation and distinguish typed execution and validation outcomes. | Closed C01 and MCP schemas, bounded results and structured local error/refusal cases. Installed batch memory exposes a small, explicit response when its reply is too large. | Equivalent typed checks at every supported native entry point, including client presentation. | Installed stdio and earlier App Server negotiation cover selected tools. Whole native surface remains open. |
+| **UCF-010** Instruction discovery. Enumerate applicable sources in exact order and withhold completeness when effective overrides are unresolved. | Native trusted and untrusted fixture behavior, project-root lookup and scoped AreXoN selection are demonstrated. | Actual ordered nested discovery with conflicting native settings or overrides in a representative project. | Native fixture and registry regressions exist. Review the full effective source list once that fixture runs. |
+| **UCF-011** Bundle manifests. Validate supported versioned manifests and reject unknown mandatory fields and undeclared executables. | Admitted inventory of 840 original resources, pinned bundle paths and explicit rejection tests for undeclared executables. | Confirm manifest and provenance over every supported local import and removal path. | Bundle regressions and admitted library checks cover exact mechanisms. Consolidated operator lifecycle case remains open. |
+| **UCF-012** Skill metadata. Reject invalid names, paths, incompatible schemas and absent mandatory provenance. | Closed catalog and metadata checks cover malformed paths, versions, duplicate aliases, stale pins and mandatory references. | Exercise the malformed license/provenance and version cases through supported operator commands. | Source checks establish schema behavior. Exact operator and client evidence is incomplete. |
+| **UCF-019** Permission policy. Evaluate explicit grants with default denial and prevent authority escalation via imported data. | BP02 grant, wrong-scope, revocation and untrusted instruction cases. Native Codex still starts when optional support fails. | Collect operator-visible denial evidence for all remaining locally supported writes. | Scoped independent review and offline regressions. Denial coverage of the full operator surface remains open. |
+| **UCF-043** Completion gates. Reject missing, stale, mismatched and failed evidence. Preserve unknown outcomes and scoped owner decisions. | Installed BP06 tests reject incomplete evidence and revalidate durable review. Cancellation leaves uncertain effects visible. | Complete a reviewed end-to-end operator action with all required adverse outcomes recorded in the same fixture. | BP06 behavior ran on installed a7. The full operator sequence and review are pending. |
+| **UCF-044** Configuration trust. Bind capabilities to canonical configuration and re-evaluate changes without activating discovery. | Exact launcher and installation consent, controlled OFF, and reversible owned project config. Native trust was observed separately. | Reverify every supported native activation/override path against the exact admitted installation. | Native trust and profile tests cover the observed local path. Managed settings and wider clients remain open. |
+| **UCF-051** Instruction hierarchy. Resolve sources deterministically with scope and conflict records; keep unknown precedence unresolved. | Scoped framework policy orders mandatory prerequisites, deduplicates aliases and preserves native authority. | Compare actually observed native hierarchy, conflicts and consumption in a nested fixture. | Rule regressions cover framework ordering. Native combined hierarchy evidence is still partial. |
+| **UCF-052** Complete delivery. Verify ordered full text, original boundaries and reject missing, truncated or changed frames. | Ordered prepared receipts, changed-frame rejection, encoded-size pagination and observed native response bytes. | Reproduce missing/truncated delivery and verify actual consumption across more native profiles. | Exact a6/a7 native packets were observed. Receipt creation and receipt display qualify different scopes. |
+| **UCF-053** Snapshot identity. Bind revision/path/content and reject drift without changing outputs. | FILE snapshots, Git object identity, missing and changed sources, and ancestor replacement are covered. Batch recall reports affected sources and keeps storage unchanged. | Exercise all supported source types, revisions and large individual source boundaries through actual local clients. | FILE behavior is covered in regression and installed memory tests. Broad adapter and revision coverage remains open. |
+| **UCF-056** Token telemetry. Report measured input/output/cache with provenance and preserve unknown or estimated values. | Bounded native CLI counters and passive rollup preserve missing values, timing and overlapping review boundaries. | Broader client logs and billing attribution remain outside measured coverage. | Native a6 run and rollup regressions are scoped evidence. No savings claim is derived from estimates. |
+| **UCF-059** Operation journal. Record task, action, result, environment and limits with digest-linked evidence and separate states. | Exact managed-operation ID, reopenable before/after pins, pending state and local effect drift. | General evidence export linking actor, task, artifact and limits across optional operations. | Managed config and journal regressions cover known file effects. Whole-journal operator qualification remains open. |
+| **UCF-060** Independent review. Record distinct authorship/review, exact version and loss of approval on drift. | Scoped independent review, durable verification results and fresh approval enforcement after reopen. | Demonstrate owner-supplied attestation and content drift in the complete supported operator flow. | Installed BP06 and independent reviews cover the scoped boundary. Human attestation flow is pending. |
+| **UCF-065** Lifecycle. Plan owned changes before apply; reject unsafe paths and preserve unrelated files across install, rollback and uninstall. | Exact a6-to-a7 history and local C09 install/remove, rollback and path rejection. The a8 qualification below adds an isolated update/rollback case from a7. | Vendor runtime intake, public signing and broader system deployment have separate evidence. | Exact retained-runtime install and rollback qualify the tested local path. Public distribution is a separate scope. |
+| **UCF-067** Rights intake. Record exact artifacts, notices and boundaries; pending rights block reuse. | Checked MIT original inventory, 840 pinned resources and separate authenticated vendor intake. | External resources, data, models and redistribution rights need their own approvals and evidence. | Admitted local bundle verified. Third-party rights and redistribution stay open. |
+| **UCF-068** Privacy. Scan exact outgoing bytes and history without exposing suspected values and state the detector limits. | Complete local Git content/history checks, synthetic fixtures, bounded literal-path partitioning and manual publication review. | Coverage for destinations and formats not represented by the tested local Git path. | BP07 and repeat exact outgoing reviews qualify this publication path. The scanner has finite coverage. |
+| **UCF-069** Workspace and state. Isolate canonical projects, evidence, configuration and memory. | Local registry scopes activation and memory to an exact project. Install checks retained previous state. Recall enforces the current source ceiling and distinguishes unrelated facts. | Additional project pilots, interactive same-thread resume and unqualified adapters. | Local FILE, opt-in stdio and scoped native profile evidence. Wider rollout waits for project availability. |
 
 ## Recovery checks on macOS
 
@@ -62,7 +68,7 @@ and identify its remaining gaps.
 
 The isolated `daily-local` wheel is
 `sha256:458adf2f6b6efe1b4151ba86fe3f66efcfa1cf6b3979b0f3155a0252d76a12b8`.
-The accepted installed a6 remains the rollout baseline. The new checkpoint
+The accepted central a7 is the rollout baseline. The new checkpoint
 commands work on opted-in FILE memory. Stored facts remain data, and the same
 source ceiling still governs every read. Search suppresses a fact and its
 descendants when its source changes or is absent under a revalidated path.
@@ -140,6 +146,36 @@ startup availability. Interactive resume through the earlier failing route
 remains unqualified.
 
 
+
+## Local Alpha 0.1.0a8
+
+The isolated `daily-local` wheel is
+`sha256:183e7c8f7c4f59199ff881336a87152becc4a53d1aad0acb0c06b2b7f04915dd`.
+It combines the earlier exact decision recall with a batch of up to eight
+distinct IDs. A batch uses one stable stored generation, checks the union of
+cited source paths and traces changed or missing sources to affected decisions.
+It reports current, stale and unknown facts separately. Single recall retains
+the existing response. A bounded MCP refusal preserves the transport limit
+when the complete batch is too large.
+
+The controlled FILE case checked two sources once each for four requested IDs,
+including two decisions that shared a dependency. It suppressed stale facts,
+reported the changed or missing source by relative path, and preserved stored
+bytes. Installed operator and MCP cases exercise the same behavior and the
+oversized-response fallback. A separate local document/code pair produced two
+task-bound preparation receipts. This verifies preparation and leaves native
+execution and observation open.
+
+The local baseline remains the accepted central a7. The candidate lifecycle
+uses an isolated config for an admitted switch to a8 and rollback to a7. Exact
+a6 and a7 archive pins still admit those historical payloads. The installed
+library inventory verified all 840 original resources.
+The exact-wheel BP01 run passed 29/29. Seven installed MCP/FILE tests and two
+isolated update/rollback tests passed. The retained-runtime source group ran
+814 cases, with 784 passes and 30 explicit skips. Installed BP01 covers 27 of
+those skips separately. The other three are Windows-only. Independent review
+confirmed the source scope, single-read compatibility and wire-size refusal
+behavior. Native interactive resume continues to carry its previous limits.
 
 ## Optional local order
 

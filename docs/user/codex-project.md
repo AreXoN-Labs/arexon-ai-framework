@@ -166,6 +166,19 @@ editing stored memory.
   --state-dir "$PRIVATE_MEMORY" --source README.md recall release-policy
 ```
 
+For several known related decisions, supply up to eight distinct IDs. The
+read-only batch checks each shared cited file once and reports each decision
+as `CURRENT`, `STALE` or `NOT_FOUND`. Changed and missing sources appear
+once in the source issue map and are linked from the affected decision IDs.
+The caller still supplies the current approved source list. A batch reading
+directly from the saved generation uses a fresh memory handle. If an opted-in
+MCP response would exceed its wire limit, use a smaller batch or the owner CLI.
+
+```sh
+./arexon project-memory --app "$APP" --project-root "$PROJECT" \
+  --state-dir "$PRIVATE_MEMORY" --source README.md recall release-policy launch-scope
+```
+
 A changed or missing source invalidates the facts it supports, including derived
 facts. Retrieval still returns independent current facts. The command records
 invalidated IDs in its response and leaves stored generations alone during
