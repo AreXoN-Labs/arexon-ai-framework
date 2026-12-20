@@ -297,14 +297,14 @@ def launch_command(executable, entry, bridge, app, daily, *, plain=False,
 
 
 def main(argv, adapter):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--registry',type=Path,required=True)
     parser.add_argument('--app',type=Path)
     sub = parser.add_subparsers(dest='operation',required=True)
     sub.add_parser('list')
     detect = sub.add_parser('detect')
     detect.add_argument('path',nargs='?',default='.')
-    add = sub.add_parser('add')
+    add = sub.add_parser('add', allow_abbrev=False)
     add.add_argument('id')
     add.add_argument('name')
     add.add_argument('root')

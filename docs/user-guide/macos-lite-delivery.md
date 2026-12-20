@@ -12,8 +12,9 @@ the archive. The current development ZIP is an unsigned rehearsal artifact.
    together and open **Install AreXoN Lite.command**.
 2. If the required system Python is absent, the launcher verifies the vendor
    checksum, signature and Gatekeeper assessment and offers to open Apple
-   Installer. Follow the vendor prompts. You can select the Python framework
-   alone in the vendor's Customize screen. Reopen the AreXoN command if macOS
+   Installer. Follow the vendor prompts. Select only **Python Framework** in the vendor's Customize screen.
+   The vendor's default choices can install optional shell and system
+   integration files. Reopen the AreXoN command if macOS
    leaves the Terminal command waiting after the vendor installation. The setup
    checks the installed Python framework and SQLite before creating AreXoN files.
    An incompatible existing framework requires a separate administrator decision.
@@ -56,7 +57,13 @@ process keeps its configured optional tools. The manager obtains fresh project
 consent when a changed version changes the project pin. This is an explicit
 confirmation, without editing MCP files. Use the manager's **Roll back** action
 to select the preserved previous release while the update receipt still
-describes it. Return to the ordinary Codex launcher at any time.
+describes it. A rollback keeps both payloads. Updating from the same
+archive then requires removal of its retained candidate using the owned
+lifecycle, or a separately verified new archive. Keep incomplete targets and
+receipts for inspection. This path expects the same admitted bootstrap across
+the upgrade. A changed bootstrap requires separately verified migration.
+Return to the ordinary Codex launcher at any time. The manager's
+standalone **Open native Codex** action also works during adapter failures.
 
 Finish any work using the installed tooling before choosing **Uninstall owned
 applications**. The uninstall uses the wheel lifecycle ownership checks. It

@@ -10,6 +10,17 @@ if [ "$(/usr/bin/uname -m)" != arm64 ]; then
     exit 2
 fi
 if [ ! -x "$runtime" ]; then
+    # Reserve 4 GiB for vendor expansion, installed files and rollback margin.
+    # Check both destinations before opening the system installer.
+    for volume_path in /Library "$HOME"; do
+        available=$(/bin/df -Pk "$volume_path" | /usr/bin/awk 'NR == 2 {print $4}')
+        case "$available" in ''|*[!0-9]*) exit 2 ;; esac
+        [ "$available" -ge 35651584 ] || {
+            printf '%s\n' 'The install must leave 30 GiB free after the vendor installation reserve.' >&2
+            exit 2
+        }
+    done
+    printf '%s\n' 'In Customize, select only Python Framework to avoid optional shell and system integration.'
     expected=ce89b7aaf6567e80fb08ff2e99626c5779ebf40cba81bcae477060a4b7eefbf9
     observed=$(/usr/bin/shasum -a 256 "$package")
     [ "${observed%% *}" = "$expected" ] || { printf '%s\n' 'The Python installer checksum differs.' >&2; exit 2; }

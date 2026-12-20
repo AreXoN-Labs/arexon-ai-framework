@@ -357,7 +357,7 @@ def main(argv=None):
     import importlib.util
     spec = importlib.util.spec_from_file_location('passive_session_monitor', Path(__file__).with_name('session_monitor.py'))
     observer = importlib.util.module_from_spec(spec); spec.loader.exec_module(observer)
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--log-root', type=Path, default=Path.home()/'.codex/sessions')
     inputs=parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument('--session-log', type=Path, action='append')

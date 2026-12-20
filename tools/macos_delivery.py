@@ -87,9 +87,8 @@ def private_directory(path, *, create=False):
     return path
 
 
-def storage(directory):
+def storage(directory, peak_bytes=96 * 1024**2):
     block = os.statvfs(directory)
-    peak_bytes = 96 * 1024**2
     if block.f_bavail * block.f_frsize - (13 * peak_bytes + 9) // 10 < 30 * 1024**3:
         raise ValueError('Installation peak and rollback must leave 30 GiB free')
 
@@ -106,9 +105,20 @@ def lifecycle_lock(home):
         yield
 
 
-def inventory(adapter):
-    lifecycle = module(adapter/'tools/lifecycle.py')
-    return lifecycle.adapter_inventory(adapter, lifecycle.DAILY_ADAPTER_FILES + EXTRA_COMPONENTS)
+def check_adapter(adapter, expected):
+    # This schema is shared by the stable launcher and every release. Only
+    # intake enforces the builder's exact file list for its own revision.
+    if not isinstance(expected, dict) or not 1 <= len(expected) <= 64:
+        raise ValueError('Invalid adapter manifest')
+    for name, pin in expected.items():
+        path = adapter/name
+        if (not re.fullmatch(r'[A-Za-z0-9_./-]{1,160}', name)
+                or any(part in ('', '.', '..') for part in name.split('/'))
+                or path.resolve(strict=False) != path
+                or digest(read(path, 1024*1024)) != pin):
+            raise ValueError(f'Adapter component differs: {name}')
+    if 'tools/daily.py' not in expected or 'tools/lifecycle.py' not in expected:
+        raise ValueError('Adapter manifest misses its entry points')
 
 
 def candidate(bundle):
@@ -120,10 +130,11 @@ def candidate(bundle):
             or not isinstance(manifest['source'], str) or not re.fullmatch(r'[a-f0-9]{40}', manifest['source'])):
         raise ValueError('Invalid delivery manifest')
     adapter = bundle/'adapter'
-    if inventory(adapter) != manifest['adapter']:
-        raise ValueError('Delivery adapter differs from its manifest')
+    check_adapter(adapter, manifest['adapter'])
     wheel = bundle/manifest['wheel']
     lifecycle = module(adapter/'tools/lifecycle.py')
+    if set(manifest['adapter']) != set(lifecycle.DAILY_ADAPTER_FILES + EXTRA_COMPONENTS):
+        raise ValueError('Delivery adapter manifest is incomplete')
     data = lifecycle.read_wheel(wheel, manifest['sha256'], profile='daily-local')
     if lifecycle.wheel_version(data, 'daily-local') != manifest['version']:
         raise ValueError('Delivery manifest version differs from its wheel')
@@ -160,12 +171,10 @@ def install_adapter(home, manifest, source):
                 target = stage/name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 write_new(target, body)
-            if inventory(stage) != manifest['adapter']:
-                raise ValueError('Staged adapter differs')
+            check_adapter(stage, manifest['adapter'])
             # Publish once, within the owned release directory and lifecycle lock.
             stage.rename(adapter)
-    if inventory(adapter) != manifest['adapter']:
-        raise ValueError('Retained adapter is incomplete or changed')
+    check_adapter(adapter, manifest['adapter'])
     record = release/'delivery.json'
     if not record.exists():
         write_new(record, encoded(manifest))
@@ -174,25 +183,29 @@ def install_adapter(home, manifest, source):
     return release
 
 
-def active(home):
-    result = document(home/'active.json', private=True)
-    if type(result) is not dict or set(result) != {'app'} or type(result['app']) is not str:
-        raise ValueError('Invalid active application pointer')
-    app = Path(result['app'])
+def app_release(home, app):
     if (app.name != 'app' or app.parent.parent != home/'versions'
             or not re.fullmatch(r'[a-f0-9]{64}', app.parent.name)
             or app.resolve(strict=True) != app):
         raise ValueError('Invalid active application path')
     release = private_directory(app.parent)
     manifest = document(release/'delivery.json', private=True)
-    if (manifest['sha256']!='sha256:'+release.name
-            or inventory(release/'adapter') != manifest['adapter']):
-        raise ValueError('Incomplete active adapter')
+    if manifest['sha256'] != 'sha256:'+release.name:
+        raise ValueError('Application receipt names another release')
     receipt = document(app/'.arexon-receipt.json', private=True)
     if (receipt['artifact_digest'] != manifest['sha256']
             or receipt['application_version'] != manifest['version']):
         raise ValueError('Active application receipt differs')
     return app, release/'adapter', manifest
+
+
+def active(home):
+    result = document(home/'active.json', private=True)
+    if type(result) is not dict or set(result) != {'app'} or type(result['app']) is not str:
+        raise ValueError('Invalid active application pointer')
+    app, adapter, manifest = app_release(home, Path(result['app']))
+    check_adapter(adapter, manifest['adapter'])
+    return app, adapter, manifest
 
 
 def install_shortcut(home, from_adapter):
@@ -212,8 +225,7 @@ def install_shortcut(home, from_adapter):
 def adapter_guard(adapter, manifest, pointer_name):
     def recheck(phase, path):
         if phase == 'BEFORE_PUBLISH' and path == pointer_name:
-            if inventory(adapter) != manifest['adapter']:
-                raise ValueError('Adapter changed before selection')
+            check_adapter(adapter, manifest['adapter'])
     return recheck
 
 
@@ -246,11 +258,13 @@ def change(home, bundle, operation, rehearsal):
         app = release/'app'
         lifecycle = module(adapter/'tools/lifecycle.py')
         if operation == 'install':
+            preflight = lifecycle.preflight(wheel, app, manifest['sha256'], profile='daily-local')
+            if preflight['sqlite']['state_version_floor'] != 'MET':
+                raise ValueError('Lifecycle preflight requires supported SQLite')
             install_shortcut(home, adapter)
             receipt = lifecycle.install(wheel, app, manifest['sha256'], profile='daily-local')
             lifecycle.verify_startup(app, receipt['application_version'])
-            if inventory(adapter) != manifest['adapter']:
-                raise ValueError('Adapter changed before selection')
+            check_adapter(adapter, manifest['adapter'])
             write_new(control, encoded({'app':str(app)}))
         else:
             updater = module(adapter/'tools/update_candidate.py')
@@ -269,31 +283,29 @@ def change(home, bundle, operation, rehearsal):
 def rollback(home):
     storage(home)
     with lifecycle_lock(home):
-        _, adapter, _ = active(home)
-        updater = module(adapter/'tools/update_candidate.py')
         control = home/'active.json'
         receipt = document(home/'candidate-update.json', private=True)
+        if receipt['kind'] != 'UPDATE':
+            raise ValueError('The last operation has no retained update to roll back')
+        destination, adapter, manifest = app_release(home, Path(receipt['before_app']['app']))
+        check_adapter(adapter, manifest['adapter'])
+        if 'tools/update_candidate.py' not in manifest['adapter']:
+            raise ValueError('The previous release is missing its updater')
+        updater = module(adapter/'tools/update_candidate.py')
         host = updater.CandidateUpdates(control)
         plan = host.prepare_rollback(digest(read(control, 65536, private=True)),
                                      'rollback-' + uuid.uuid4().hex, receipt['operation_id'])
-        destination = Path(plan.describe()['destination_app']['app'])
-        if (destination.name != 'app' or destination.parent.parent != home/'versions'
-                or destination.resolve(strict=True) != destination
-                or not re.fullmatch(r'[a-f0-9]{64}', destination.parent.name)):
-            raise ValueError('Previous application is outside this installation')
-        manifest = document(destination.parent/'delivery.json', private=True)
-        if (manifest['sha256'] != plan.describe()['destination_app']['wheel_digest']
-                or inventory(destination.parent/'adapter') != manifest['adapter']):
-            raise ValueError('Previous application adapter is incomplete')
+        previous = plan.describe()['destination_app']
+        if previous['app'] != str(destination) or previous['wheel_digest'] != manifest['sha256']:
+            raise ValueError('The planned rollback destination differs from the verified release')
         result = host.apply(plan, host.authorize(plan),
-                            on_event=adapter_guard(destination.parent/'adapter', manifest, control.name))
+                            on_event=adapter_guard(adapter, manifest, control.name))
         if result['status'] != 'ROLLED_BACK':
             raise ValueError('Rollback incomplete; retain the C09 journal')
         print('Rollback complete.')
 
 
 def uninstall(home):
-    storage(home)
     with lifecycle_lock(home):
         control = home/'active.json'
         selected = active(home)[0] if os.path.lexists(control) else None
@@ -304,8 +316,9 @@ def uninstall(home):
                 continue
             private_directory(release)
             manifest = document(release/'delivery.json', private=True)
-            if manifest['sha256'] != 'sha256:'+release.name or inventory(release/'adapter') != manifest['adapter']:
+            if manifest['sha256'] != 'sha256:'+release.name:
                 raise ValueError('Unrecognized release directory; no uninstall performed')
+            check_adapter(release/'adapter', manifest['adapter'])
             app = release/'app'
             if os.path.lexists(app):
                 releases.append((app, module(release/'adapter/tools/lifecycle.py')))
@@ -333,6 +346,8 @@ def projects(home, args):
     if not args:
         args = ['list']
     app, adapter, _ = active(home)
+    if args[0] not in ('list','detect','add','enable','disable','launch'):
+        raise ValueError('Choose a project manager command')
     if args[0]=='add' and any(a=='--mode' or a.startswith('--mode=') for a in args[1:]):
         raise ValueError('This installer uses process-scoped project configuration')
     return run_adapter(adapter,['projects','--registry',str(home/'projects.json'),'--app',str(app),*args])
@@ -349,8 +364,14 @@ def memory(home, args):
         raise ValueError('Project memory paths are scoped to this installation')
     registry = module(adapter/'tools/project_registry.py').Registry(home/'projects.json')
     entry = registry.get(registry.read(),key)
-    storage(home)
-    state = private_directory(private_directory(home/'memory',create=True)/key,create=True)
+    memory_root = home/'memory'
+    state = memory_root/key
+    if not state.exists():
+        storage(home, 64*1024)
+        private_directory(memory_root, create=True)
+        private_directory(state, create=True)
+    else:
+        private_directory(state)
     return run_adapter(adapter,['project-memory','--app',str(app),'--project-root',entry['project'],
                                 '--state-dir',str(state),*rest])
 
@@ -419,7 +440,7 @@ def menu(home):
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--state-dir',type=Path,default=DEFAULT_HOME)
     parser.add_argument('--rehearsal',action='store_true',help='Use retained runtime in an isolated HOME')
     sub=parser.add_subparsers(dest='operation')
