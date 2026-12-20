@@ -71,3 +71,10 @@ Preflight creates no installation or profiles and grants no trust. An explicit
 install or update repeats its own validation. Keep the report private if used
 with an actual installation. The public release and native integration each
 have their own authentication and qualification requirements.
+
+For a fresh owned target prepared by a wrapper, pass `--verify-startup` to
+`install`. The installer then runs the admitted bootstrap in a fresh isolated
+process and checks its version against the receipt. Successful output contains
+the nested install receipt and `startup: VERIFIED`. If this check fails after
+installation, the result records `INCOMPLETE` with its owned receipt for review.
+The option does not register MCP or start an AI client.

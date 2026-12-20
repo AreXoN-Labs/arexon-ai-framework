@@ -17,7 +17,6 @@ import os
 from pathlib import Path
 import re
 import stat
-import subprocess
 from types import SimpleNamespace
 
 REPO = Path(__file__).resolve().parents[1]
@@ -159,17 +158,6 @@ def _admit(app, lifecycle, bootstrap, *, profile=None, expected=None):
     if expected is not None:
         _need(result == expected, 'APP_DRIFT')
     return result
-
-
-def _check_entrypoint(app, version):
-    """A fresh process cannot resolve a CLI already imported from the baseline."""
-    result = subprocess.run([sys.executable, '-I', '-S', '-B',
-                             str(app / 'arexon_bootstrap.py'), '--format', 'json', '--version'],
-                            stdin=subprocess.DEVNULL, capture_output=True, timeout=30, check=False)
-    _need(result.returncode == 0 and len(result.stdout) <= LIMIT, 'CANDIDATE_STARTUP_FAILED')
-    observed = json.loads(result.stdout)
-    _need(observed['runtime_observation']['application_version'] == version,
-          'CANDIDATE_STARTUP_FAILED')
 
 
 def _classes():
@@ -336,7 +324,7 @@ def _update(config, wheel, new_target, wheel_sha256, profile, expected_config_sh
             receipt = lifecycle.install(wheel, new_target, wheel_sha256, profile=profile)
             installed = True
             candidate = _admit(new_target, lifecycle, bootstrap, profile=profile)
-            _check_entrypoint(new_target, receipt['application_version'])
+            lifecycle.verify_startup(new_target, receipt['application_version'])
             # Reacquire the previous application too, before committing either pointer.
             _admit(current['app'], lifecycle, bootstrap, expected=current)
             after = _raw(dict(value, app=str(new_target)))

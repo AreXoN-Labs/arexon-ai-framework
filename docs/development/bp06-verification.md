@@ -69,3 +69,25 @@ Reopening the state namespace preserves the record. A new process must obtain
 fresh host admission and reacquire external observations. The stand-alone CLI
 has no observer/reviewer integration. Use the exact host interface when your
 client can supply those observations and the independent review.
+
+## Proposed isolated owner and review trial
+
+Use the reviewed `f4cfce839df1f8954ab880334959714d855d05e8` source and admitted
+daily-local wheel with SHA-256
+`c434d13927da81db1e80f251f047036fa28a6a209ceb30cf23ed2f01c2b7e095`.
+Create a new trusted operator workspace and temporary C06 SQLite namespace.
+The synthetic result is the exact bytes `42\n`. Pin the acceptance text,
+subject bytes, project scope, source revision and cutoff before requesting
+approval. The owner approves this one trial and its evidence scope. Record
+that explicit decision in the trusted host before creating any ticket.
+
+Assign an independent operator distinct from the artifact author. They check
+the original bytes, observed result, current authority and exact scoped review
+intent. Use the existing host to record one verified review and request one
+eligible completion. Reopen the store to check the retained record. Use a copy
+of the fixture for the negative case. Change the subject after attestation,
+then expect the stale review to fail before a completion state transition.
+Preserve both observations and the exact operation IDs. This trial authorizes
+only the isolated database and fixture, with no central configuration,
+network publication, model use, or authority escalation. The run stays
+NOT_RUN pending the actual owner decision and review participation.

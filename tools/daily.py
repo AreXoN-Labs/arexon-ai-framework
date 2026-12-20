@@ -249,12 +249,13 @@ def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),cu
  return dict(prompt=prompt,title='AreXoN '+task[:48],model='INHERIT_CURRENT',provider_api_calls=0,
              mode='ADAPTIVE_LOCAL_SUPPORT' if adaptive else 'HOST_MODEL_CATALOG_SELECTION')
 
-def startup_support(support,app,root,task,*,sources,technologies,custom_rules,minimum,without_optional,text_transport=True,expanded=False,with_receipt=False,explicit_paths=()):
+def startup_support(support,app,root,task,*,sources,technologies,custom_rules,minimum,without_optional,text_transport=True,expanded=False,with_receipt=False,explicit_paths=(),claude_pilot=False):
  from functools import partial
  context=support.prepare(app,root,task,sources,technologies,custom_rules,minimum,
                          load_library=lambda app: specialist_library(app,snapshot=True),
                          select_rules=partial(rule_selection,explicit_paths=explicit_paths) if explicit_paths else rule_selection,
-                         without_optional=without_optional,text_transport=text_transport,expanded=expanded,with_receipt=with_receipt)
+                         without_optional=without_optional,text_transport=text_transport,expanded=expanded,with_receipt=with_receipt,
+                         claude_pilot=claude_pilot)
  return context,support.render(context)
 
 
@@ -413,8 +414,9 @@ def rule_selection(app,root,task,*,paths=(),technologies=(),custom=(),candidates
  bundled_rules={row['id'] for row in library._table.values() if row['kind']=='RULE'}
  if any(type(row) is not dict or row.get('source')!='BUNDLED' or type(row.get('id')) is not str for row in policy['rules']) or {row['id'] for row in policy['rules']}!=bundled_rules:raise ValueError('Every bundled rule requires an explicit policy')
  current=project_catalog(root) if os.path.lexists(root/'guidance/catalog.json') else None
+ project_rows=current.rows() if current else ()
  if current:
-  resources.update({row['id']:row for row in current.rows()});project_paths.update(row['path'] for row in current.rows())
+  resources.update({row['id']:row for row in project_rows});project_paths.update(row['path'] for row in project_rows)
  else:
   if os.path.lexists(root/'guidance/arexon-scope.md'):raise ValueError('Existing owner guidance must not be overwritten')
   raw=read_project_bytes(app,'arexon/library/project-quality.md',16384);path='guidance/arexon-scope.md';virtual[path]=raw
@@ -433,7 +435,7 @@ def rule_selection(app,root,task,*,paths=(),technologies=(),custom=(),candidates
    if row['id'] not in resources or row!=resources[row['id']]:raise ValueError('Project choice drift')
    resources[row['id']]=dict(row,mandatory=True)
  if type(explicit_paths) not in (tuple,list) or len(explicit_paths)>64:raise ValueError('Explicit instruction count')
- by_path={row['path']:key for key,row in resources.items()}
+ by_path={row['path']:key for key,row in resources.items()} if explicit_paths else {}
  for path in explicit_paths:
   if path in by_path:
    resources[by_path[path]]=dict(resources[by_path[path]],mandatory=True);continue
@@ -477,7 +479,7 @@ def rule_selection(app,root,task,*,paths=(),technologies=(),custom=(),candidates
  manager=RuleManager(GuidanceCatalog(list(resources.values()),project=library.digest),policy,read)
  result=manager.select(task,paths=list(paths)+markers,manifests=manifests,technologies=technologies,candidates=candidates,optional=optional,max_entries=64,max_bytes=4194304,max_recommended=recommendations)
  result['library_digest']=library.digest
- present=set(row['id'] for row in current.rows()) if current else set()
+ present={row['id'] for row in project_rows}
  result['native_ids']=[key for key in result['selected_ids'] if key in native and key not in present]
  result['monitor']=manager.statistics()
  if include_bodies:
@@ -541,6 +543,7 @@ def main():
  sub.add_parser('monitor',help='Summarize selected native Codex log snapshots without a model')
  sub.add_parser('mcp')
  q=sub.add_parser('mcp-lite');q.add_argument('--memory',action='store_true')
+ q.add_argument('--claude-pilot',action='store_true',help='Start only scoped guidance for an isolated Claude Code pilot')
  q.add_argument('--registry-control',type=Path);q.add_argument('--registry-id')
  q=sub.add_parser('project');q.add_argument('action',choices=('enable','disable','status','evidence'));q.add_argument('--memory',action='store_true');q.add_argument('--operation-id')
  preview=sub.add_parser('publication-preview');preview.add_argument('--base',required=True)
@@ -649,6 +652,8 @@ def main():
      return 130
     print(json.dumps(value,indent=2));return 2 if value['registration']=='UNKNOWN' else 0
    if not bridge.supports_lite(app):raise ValueError('Desktop integration requires the daily-local profile')
+   if args.claude_pilot and (not explicit_root or args.memory or args.registry_control is not None or args.registry_id is not None):
+    raise ValueError('The Claude pilot needs an explicit project root and guidance-only support')
    if bool(args.registry_control)!=bool(args.registry_id) or args.registry_control is not None and args.memory:
     raise ValueError('Supply a paired registry binding for session support only')
    authorize=None
@@ -656,7 +661,7 @@ def main():
     registry=load('daily_mcp_registry',REPO/'tools/project_registry.py')
     authorize=registry.session_authorizer(args.registry_control,args.registry_id,bridge,root,app,Path(__file__).absolute())
    from arexon.cli.mcp import serve_stdio
-   server=bridge.lite_server(sys.modules[__name__],app,root,memory=args.memory,authorize=authorize)
+   server=bridge.lite_server(sys.modules[__name__],app,root,memory=args.memory,authorize=authorize,claude_pilot=args.claude_pilot)
    result=serve_stdio(server,sys.stdin.buffer,sys.stdout.buffer)
    return 0 if result['status']=='CLOSED' else 1
   if args.command=='mcp':

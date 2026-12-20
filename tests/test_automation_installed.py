@@ -47,6 +47,24 @@ class AutomationInstalledTests(unittest.TestCase):
         response=client.call_tool(name,args);self.assertFalse(response.get('isError'),response)
         return response['structuredContent']
 
+    def test_isolated_claude_pilot_offers_only_read_only_support(self):
+        argv=[sys.executable,'-I','-S','-B',str(ROOT/'tools/daily.py'),'--app',str(self.app),
+              '--project-root',str(self.root),'mcp-lite','--claude-pilot']
+        process=subprocess.Popen(argv,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        client=self.client_type(process.stdout,process.stdin,allowed_tools=['arexon_support'],timeout_seconds=30)
+        self.addCleanup(self.close,client,process)
+        client.initialize()
+        self.assertEqual([row['name'] for row in client.list_tools()['tools']],['arexon_support'])
+        response=client.call_tool('arexon_support',{'task':'Correct a typo in the API reference.','sources':['note.md']})
+        self.assertFalse(response['isError'])
+        self.assertIn('Work in Claude Code',response['content'][0]['text'])
+        denied=client.call_tool('arexon_support',{'task':'Correct a typo.','sources':['../outside.md']})
+        self.assertTrue(denied['isError'])
+        refused=subprocess.run(argv+['--memory'],input=b'',capture_output=True,timeout=30)
+        self.assertNotEqual(refused.returncode,0)
+        self.assertEqual(refused.stdout,b'')
+        self.assertEqual({p.name:p.read_bytes() for p in self.root.iterdir()},{'note.md':self.original})
+
     def test_exact_installed_modules_and_840_inert_resources(self):
         import importlib
         for name in ('arexon.cli.mcp','arexon.cli.services','arexon.context.workspace_memory','arexon.performance.experiment'):
