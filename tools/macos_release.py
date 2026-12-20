@@ -148,8 +148,13 @@ def _lifecycle():
 def _release_wheel(lifecycle, wheel, digest):
     data = lifecycle.read_wheel(wheel, digest, profile='daily-local', allow_previous=True)
     version = lifecycle.wheel_version(data, 'daily-local', allow_previous=True)
-    if re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+a[0-9]+', version) is None:
+    alpha_pattern = r'[0-9]+\.[0-9]+\.[0-9]+a[0-9]+'
+    if re.fullmatch(alpha_pattern, version) is None:
         raise ValueError('A development artifact is ineligible for a release signing request')
+    release_candidate = (lifecycle.DAILY_VERSION if re.fullmatch(alpha_pattern, lifecycle.DAILY_VERSION)
+                         else '0.1.0a9')
+    if version != release_candidate:
+        raise ValueError('Wheel version is not the selected release candidate')
     return version
 
 

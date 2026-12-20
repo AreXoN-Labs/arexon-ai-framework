@@ -39,11 +39,11 @@ def source_provenance(repository, staged_source, names):
     revision = None
     try:
         candidate = subprocess.run(
-            ['git', '-C', str(repository), 'rev-parse', '--verify', 'HEAD'],
+            ['git', '--no-replace-objects', '-C', str(repository), 'rev-parse', '--verify', 'HEAD'],
             check=True, capture_output=True, timeout=15, text=True).stdout.strip()
         if re.fullmatch(r'[0-9a-f]{40}', candidate):
             listing = subprocess.run(
-                ['git', '-C', str(repository), 'ls-tree', '-r', '-z', candidate],
+                ['git', '--no-replace-objects', '-C', str(repository), 'ls-tree', '-r', '-z', candidate],
                 check=True, capture_output=True, timeout=15).stdout
             entries = {}
             for row in listing.split(b'\0'):

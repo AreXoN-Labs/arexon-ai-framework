@@ -53,6 +53,7 @@ class LocalDeliveryTests(unittest.TestCase):
         wheel.write_bytes(b'wheel fixture')
         destination=self.directory/'unsigned.json'
         release_lifecycle = SimpleNamespace(
+            DAILY_VERSION='0.1.0a10.dev0',
             read_wheel=lambda *_args, **_kwargs: None,
             wheel_version=lambda *_args, **_kwargs: '0.1.0a9')
         with patch.object(release,'_lifecycle',return_value=release_lifecycle):
@@ -75,6 +76,20 @@ class LocalDeliveryTests(unittest.TestCase):
         with patch.object(release, '_lifecycle', return_value=lifecycle):
             with self.assertRaisesRegex(ValueError, 'development artifact'):
                 release.prepare_signing_request(wheel, '1' * 40, destination)
+        self.assertFalse(destination.exists())
+
+    def test_release_request_rejects_other_historical_alphas(self):
+        release = tool('macos_release')
+        wheel = self.directory / 'historical.whl'
+        wheel.write_bytes(b'wheel fixture')
+        destination = self.directory / 'unsigned.json'
+        lifecycle = SimpleNamespace(
+            DAILY_VERSION='0.1.0a10.dev0',
+            read_wheel=lambda *_args, **_kwargs: None,
+            wheel_version=lambda *_args, **_kwargs: '0.1.0a8')
+        with patch.object(release, '_lifecycle', return_value=lifecycle):
+            with self.assertRaisesRegex(ValueError, 'selected release candidate'):
+                release.prepare_signing_request(wheel, '1'*40, destination)
         self.assertFalse(destination.exists())
 
     def test_runtime_choices_only_select_the_standard_framework(self):
