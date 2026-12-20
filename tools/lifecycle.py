@@ -46,7 +46,7 @@ def adapter_inventory(root, filenames=DAILY_ADAPTER_FILES):
         if not path.is_relative_to(root) or path.resolve(strict=False) != path:
             raise ValueError(f'Unsafe adapter component: {filename}')
         try:
-            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0))
         except FileNotFoundError:
             raise ValueError(f'Missing adapter component: {filename}') from None
         with os.fdopen(fd, 'rb') as stream:
@@ -55,7 +55,8 @@ def adapter_inventory(root, filenames=DAILY_ADAPTER_FILES):
                 raise ValueError(f'Invalid adapter component: {filename}')
             raw = stream.read(1024 * 1024 + 1)
             final = path.lstat()
-            if (len(raw) != info.st_size
+            if (len(raw) != info.st_size or stat.S_ISLNK(final.st_mode)
+                    or getattr(final, 'st_file_attributes', 0) & 0x400
                     or (info.st_dev, info.st_ino, info.st_mtime_ns, info.st_ctime_ns)
                     != (final.st_dev, final.st_ino, final.st_mtime_ns, final.st_ctime_ns)):
                 raise ValueError(f'Adapter component changed: {filename}')

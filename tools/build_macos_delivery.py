@@ -36,6 +36,8 @@ def build(artifact, python_package, destination, architecture="arm64", platform_
     if python_package is not None:
         macos_release.verify_runtime(python_package)
     adapters = lifecycle.DAILY_ADAPTER_FILES + delivery.EXTRA_COMPONENTS
+    if platform_name == 'windows':
+        adapters += ('tools/windows_candidate.py','tools/windows_delivery.py')
     manifest = dict(format=1,wheel=wheel.name,sha256=pin,source=head,version=version,
                     adapter=lifecycle.adapter_inventory(ROOT, adapters), target=target)
     sources = {}

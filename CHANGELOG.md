@@ -6,6 +6,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Build a Windows graphical EXE candidate with a retained per-user Windows Apps
+  uninstall entry. Reuse shared C09 admission and planning with an atomic NTFS
+  selector for update and rollback.
+
 - Gather macOS setup consent through native dialogs. Prepare an Intel ZIP and PKG
   and validate owned production staging before user-receipt cleanup.
 - Assemble Linux and Windows installer candidates around the existing wheel

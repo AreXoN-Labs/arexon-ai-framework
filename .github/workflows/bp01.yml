@@ -49,6 +49,47 @@ jobs:
       - name: Prepare the isolated interpreter with digest-verified upstream SQLite
         shell: bash
         run: python -I -S -B tools/hosted_sqlite_runtime.py --work-dir "$RUNNER_TEMP/arexon-bp04-runtime" --github-env "$GITHUB_ENV"
+      - name: Compile the Windows graphical candidate and exercise NTFS switching
+        id: windows-installer
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $python = $env:BP04_PYTHON
+          & $python -I -S -B tests/test_windows_candidate.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $out = Join-Path $env:RUNNER_TEMP 'arexon-windows-installer'
+          $space = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($out)).AvailableFreeSpace
+          if ($space -lt (30GB + 128MB)) {
+            Write-Output 'NOT_RUN: packaging would breach the hosted storage floor.'
+            exit 0
+          }
+          New-Item -ItemType Directory -Path $out > $null
+          & $python -I -S -B tools/build.py --backend-wheel $env:BP04_BUILD_BACKEND --work-dir "$out/wheel-build" --payload-profile daily-local | Set-Content -Encoding Ascii "$out/build.json"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $version = (Get-Content "$out/build.json" -Raw | ConvertFrom-Json).version
+          $zip = "$out/AreXoN-Lite-$version-windows-x64.zip"
+          $exe = "$out/AreXoN-Lite-$version-windows-x64.exe"
+          & $python -I -S -B tools/build_macos_delivery.py --artifact "$out/build.json" --platform windows --architecture amd64 --output $zip
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & tools/build_windows_setup.ps1 -Archive $zip -Output $exe
+          Get-FileHash -Algorithm SHA256 $zip,$exe | ForEach-Object {
+            '{0}  {1}' -f $_.Hash.ToLowerInvariant(), (Split-Path -Leaf $_.Path)
+          } | Set-Content -Encoding Ascii "$out/SHA256SUMS"
+          & $python -I -S -B tests/qualify_windows_delivery.py $zip
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "ready=true`n", [Text.UTF8Encoding]::new($false))
+      - name: Upload Windows installer candidates
+        if: runner.os == 'Windows' && steps.windows-installer.outputs.ready == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: windows-x64-installer
+          path: |
+            ${{ runner.temp }}/arexon-windows-installer/AreXoN-Lite-*.exe
+            ${{ runner.temp }}/arexon-windows-installer/AreXoN-Lite-*.zip
+            ${{ runner.temp }}/arexon-windows-installer/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
       - name: Verify actual interpreter, build and test installed BP04 and BP01-BP03 regressions
         shell: bash
         run: '"$BP04_PYTHON" -I -S tools/ci.py --work-dir .local/bp01-ci --backend-wheel "$BP04_BUILD_BACKEND"'

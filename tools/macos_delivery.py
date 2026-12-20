@@ -2,7 +2,6 @@
 """macOS arm64 guided intake using the existing daily-local lifecycle."""
 import argparse
 from contextlib import contextmanager, ExitStack
-import fcntl
 import hashlib
 import importlib.util
 import json
@@ -79,10 +78,11 @@ def digest(raw):
 
 
 def read(path, limit, *, private=False):
-    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0))
     with os.fdopen(fd, 'rb') as stream:
         info = os.fstat(stream.fileno())
         if (not stat.S_ISREG(info.st_mode) or info.st_size > limit
+                or getattr(info, 'st_file_attributes', 0) & 0x400
                 or private and (info.st_uid != os.getuid() or info.st_mode & 0o077)):
             raise ValueError(f'Unsafe input: {path.name}')
         body = stream.read(limit + 1)
@@ -120,13 +120,14 @@ def private_directory(path, *, create=False):
 
 
 def storage(directory, peak_bytes=96 * 1024**2):
-    block = os.statvfs(directory)
-    if block.f_bavail * block.f_frsize - (13 * peak_bytes + 9) // 10 < 30 * 1024**3:
+    if shutil.disk_usage(directory).free - (13 * peak_bytes + 9) // 10 < 30 * 1024**3:
         raise ValueError('Installation peak and rollback must leave 30 GiB free')
 
 
 @contextmanager
 def lifecycle_lock(home, *, usage=False, shared=False):
+    import fcntl
+
     name = 'uninstall-usage.lock' if usage else 'lifecycle.lock'
     fd = os.open(home/name, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
     with os.fdopen(fd, 'rb') as stream:

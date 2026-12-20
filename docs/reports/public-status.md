@@ -218,12 +218,13 @@ the receipt. Extra files, redirects or receipt drift prevent the cleanup. No
 LAB, shared parent, runtime or global receipt is targeted. The native production
 receipt transaction still needs an end-to-end run.
 
-The Linux candidate uses the shared guided lifecycle including C09 update and
-rollback. The Windows intake candidate uses the existing wheel preflight,
-install verification and scoped uninstall on a private local NTFS directory.
-Windows update and rollback remain unavailable because their shared selection
-and journal implementation is POSIX. Native Intel, Windows and Linux execution
-remain **NOT_RUN**.
+The Linux ZIP uses the shared guided lifecycle, including C09 update and
+rollback. The Windows ZIP and graphical EXE candidate use the same validated
+package and a Windows NTFS selector for update and rollback. The graphical
+setup can register a dedicated user-scoped uninstaller in Windows Settings.
+Hosted NTFS and build results are recorded separately from clean-system and
+interactive Windows Settings qualification. Native Intel and Linux
+installation remain **NOT_RUN**.
 
 ## Foundation and qualification packages
 

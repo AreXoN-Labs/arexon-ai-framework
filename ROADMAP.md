@@ -149,7 +149,10 @@ Its inert lab mode gives operator-led tests their own path and receipt. The
 macOS arm64 guided install keeps a dedicated per-user uninstaller. Native
 receipt cleanup and the remaining OS adapters have their own acceptance tests.
 The installer candidates now include Intel PKG and ZIP, Linux x64 and arm64 ZIP,
-and Windows x64 ZIP. Their native qualification remains open. Clean macOS arm64
+and Windows x64 ZIP and graphical EXE. The Windows candidate uses a native
+NTFS selector for lifecycle transitions. Interactive Windows Settings and
+clean-system qualification remain open. Linux DEB and RPM are evaluated in the
+[portable installer guide](docs/user-guide/portable-lite-delivery.md). Clean macOS arm64
 qualification is NOT_RUN and does not gate cross-assembly of those candidates.
 Publisher authentication and clean-system
 qualification remain release gates. [Architecture and evidence](docs/reports/public-status.md#lite-execution)
