@@ -113,8 +113,11 @@ jobs:
           sh "$setup" install
           state="$HOME/.local/share/arexon-lite"
           printf '%s\n' 'preserve the user state' > "$state/user-canary.txt"
+          mv "$out/intake" "$out/unused-download"
           "$state/uninstall-lite" --preview
           "$state/uninstall-lite" --confirm
+          test ! -e "$state/active.json"
+          test -z "$(find "$state/versions" -name app -type d -print)"
           test "$(cat "$state/user-canary.txt")" = 'preserve the user state'
           echo 'PASS: Linux x64 ZIP installation and retained uninstaller preserved user state.'
       - name: Research exact SQLite native helpers without product admission

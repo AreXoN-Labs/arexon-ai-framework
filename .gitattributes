@@ -2,6 +2,7 @@
 # Research catalogs, binary assets and future SQLite fixtures are unaffected.
 /src/**/*.py text eol=lf
 /src/**/*.json text eol=lf
+/src/**/*.md text eol=lf
 /tools/**/*.py text eol=lf
 /tests/**/*.py text eol=lf
 /pyproject.toml text eol=lf

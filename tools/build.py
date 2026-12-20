@@ -97,7 +97,7 @@ def build(backend_wheel, work, *, profile='bp04'):
         previous = anchor + lifecycle.DAILY_VERSION
         if text.count(previous) != 1:
             raise ValueError('Build version source drift')
-        path.write_text(text.replace(previous, anchor + version, 1))
+        path.write_text(text.replace(previous, anchor + version, 1), newline='\n')
     runner=work/'build_backend.py'
     runner.write_text('import sys,os\nsys.dont_write_bytecode=True\nsys.path.insert(0,sys.argv[1])\nos.chdir(sys.argv[2])\nfrom setuptools.build_meta import build_wheel\nprint(build_wheel(sys.argv[3],config_settings={"--global-option":["--no-user-cfg"]}))\n')
     result=subprocess.run([sys.executable,'-I','-S',str(runner),str(backend),str(source),str(output)],
