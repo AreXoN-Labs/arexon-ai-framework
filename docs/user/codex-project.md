@@ -155,6 +155,17 @@ on retrieval and returns source paths for matching facts. This owner operation
 does not activate MCP, call a model or import conversation history.
 
 
+When you already know the ID of an earlier decision, use exact recall instead
+of a text search. Recall returns the explicit fact and its citations after
+rechecking the source files for its full lineage. A fresh recall reads only
+those sources. A missing or changed citation suppresses that fact without
+editing stored memory.
+
+```sh
+./arexon project-memory --app "$APP" --project-root "$PROJECT" \
+  --state-dir "$PRIVATE_MEMORY" --source README.md recall release-policy
+```
+
 A changed or missing source invalidates the facts it supports, including derived
 facts. Retrieval still returns independent current facts. The command records
 invalidated IDs in its response and leaves stored generations alone during

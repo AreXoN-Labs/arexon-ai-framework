@@ -26,8 +26,6 @@ def open_memory(adapter, root, state, sources, *, load=True):
         raise ValueError('Select 1–24 distinct current project sources')
     project = adapter._catalog_project(root)
     scope = identity(dict(project_id=project['project_id'],purpose='owner-explicit-project-facts-v1'))
-    if not load and not hasattr(WorkspaceMemory,'checkpoints'):
-        raise ValueError('Memory checkpoint operations require a newer admitted payload')
     create = WorkspaceMemory.open if load else WorkspaceMemory
     return create(project,root,state,owner=ACTOR,permission_scope=scope,source_paths=sources,
                                 actor=ACTOR,policy_digest=POLICY,config_digest=CONFIG)
@@ -73,6 +71,7 @@ def main(argv, adapter):
     sub = parser.add_subparsers(dest='operation',required=True)
     seed = sub.add_parser('remember');seed.add_argument('facts',type=Path)
     lookup = sub.add_parser('search');lookup.add_argument('query')
+    recall = sub.add_parser('recall');recall.add_argument('entry_id')
     sub.add_parser('checkpoints')
     restore = sub.add_parser('restore');restore.add_argument('--expected-digest',required=True)
     args = parser.parse_args(argv)
@@ -82,12 +81,16 @@ def main(argv, adapter):
             disk=os.statvfs(args.state_dir)
             if disk.f_bavail*disk.f_frsize - (13*8*1024*1024+9)//10 < 30*2**30:
                 raise ValueError('The destination would fall below 30 GiB free')
-        memory=open_memory(adapter,args.project_root,args.state_dir,args.source,
-                           load=args.operation in ('remember','search'))
+        memory=open_memory(adapter,args.project_root,args.state_dir,args.source,load=False)
+        required = {'recall':'recall','checkpoints':'checkpoints','restore':'checkpoints'}
+        if args.operation in required and not hasattr(memory,required[args.operation]):
+            raise ValueError('This memory operation requires a newer admitted payload')
         if args.operation=='remember':
             result=remember(memory,args.facts)
         elif args.operation=='search':
             result=search(memory,args.query,args.source)
+        elif args.operation=='recall':
+            result=memory.recall(args.entry_id)
         elif args.operation=='restore':
             result=memory.restore_previous(expected_digest=args.expected_digest)
         else:

@@ -76,6 +76,59 @@ class WorkspaceMemoryTests(unittest.TestCase):
         fresh.save()
         self.assertEqual([x['entry_id'] for x in self.open().search('recovery')['entries']], ['safe'])
 
+    def test_exact_recall_reads_only_relevant_sources_and_never_returns_stale_facts(self):
+        memory = self.open()
+        self.remember(memory, 'architecture', 'The original driver remains active.')
+        memory.remember('operator', 'Keep the earlier operator workflow.', paths=['notes.md'])
+        memory.save()
+        from arexon.context import workspace_memory
+        fresh = WorkspaceMemory(self.project, self.root, self.state, **self.options)
+        with patch.object(workspace_memory, '_read', wraps=workspace_memory._read) as observed:
+            result = fresh.recall('architecture')
+        self.assertEqual([x['entry_id'] for x in result['entries']], ['architecture'])
+        self.assertEqual([args.args[1] for args in observed.call_args_list], [['code.py']])
+        self.assertEqual(set(result['cited_sources'].values()), {'code.py'})
+        self.assertEqual(fresh.recall('unknown')['entries'], [])
+        (self.root / 'code.py').write_bytes(b'VALUE = 2\n')
+        invalid = fresh.recall('architecture')
+        self.assertEqual(invalid['entries'], [])
+        self.assertEqual(invalid['invalidated_entry_ids'], ['architecture'])
+        self.assertEqual(fresh.recall('operator')['entries'][0]['entry_id'], 'operator')
+
+    def test_first_lazy_search_rechecks_each_source_once_but_later_search_is_fresh(self):
+        memory = self.open()
+        self.remember(memory)
+        memory.save()
+        from arexon.context import workspace_memory
+        fresh = WorkspaceMemory(self.project, self.root, self.state, **self.options)
+        with patch.object(workspace_memory, '_read', wraps=workspace_memory._read) as observed:
+            self.assertEqual(len(fresh.search('VALUE')['entries']), 1)
+        self.assertEqual(observed.call_count, 1)
+        (self.root / 'code.py').write_bytes(b'VALUE = 2\n')
+        self.assertEqual(fresh.search('VALUE')['entries'], [])
+
+    def test_first_lazy_search_rejects_concurrent_fact_withdrawal(self):
+        writer = self.open()
+        self.remember(writer)
+        writer.save()
+        fresh = WorkspaceMemory(self.project, self.root, self.state, **self.options)
+        from arexon.context import workspace_memory
+        read = workspace_memory._read
+        withdrawn = False
+
+        def change_generation(*args, **kwargs):
+            nonlocal withdrawn
+            result = read(*args, **kwargs)
+            if not withdrawn:
+                withdrawn = True
+                self.assertEqual(writer.forget('fact'), ['fact'])
+                writer.save()
+            return result
+
+        with patch.object(workspace_memory, '_read', side_effect=change_generation):
+            self.assert_code('CONFLICT', lambda: fresh.search('VALUE'))
+        self.assertEqual(fresh.search('VALUE')['entries'], [])
+
     def test_deleted_source_suppresses_only_affected_facts_without_writing(self):
         memory = self.open()
         self.remember(memory, 'base', 'Base code fact')

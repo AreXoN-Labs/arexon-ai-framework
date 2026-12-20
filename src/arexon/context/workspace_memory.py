@@ -207,7 +207,7 @@ class WorkspaceMemory:
             memory.withdraw_source(key, **self._access)
             references.pop(key)
 
-    def _load(self, *, withdraw_path=None, drop_entry=None):
+    def _load(self, *, withdraw_path=None, drop_entry=None, verify_stable=False):
         current, previous = self._state_bytes()
         removed = []
         if current is None:
@@ -221,22 +221,28 @@ class WorkspaceMemory:
             if drop_entry is not None:
                 removed = sorted(set(removed) | set(memory.forget(drop_entry, **self._access)))
             removed = sorted(set(removed) | set(self._refresh_memory(memory, references)))
-            self._memory, self._references, self._generation = memory, references, generation
         if previous is not None:
             self._decode(previous, require_ceiling=False)  # Binding/integrity only; never expose its facts.
+        if verify_stable:
+            require(self._state_bytes() == (current, previous),
+                    'CONFLICT memory edited during initial refresh')
+        if current is not None:
+            self._memory, self._references, self._generation = memory, references, generation
         self._observed, self._previous, self._loaded = current, previous, True
         self._pending_invalidations.update(removed)
         return removed
 
     def refresh(self):
         if not self._loaded:
-            self._load()
-        current, previous = self._state_bytes()
-        require(current == self._observed and previous == self._previous,
-                'CONFLICT memory edited since opening')
-        removed = set(self._refresh_memory(self._memory, self._references)) | self._pending_invalidations
+            self._load(verify_stable=True)
+        else:
+            current, previous = self._state_bytes()
+            require(current == self._observed and previous == self._previous,
+                    'CONFLICT memory edited since opening')
+            self._pending_invalidations.update(self._refresh_memory(self._memory, self._references))
+        removed = sorted(self._pending_invalidations)
         self._pending_invalidations.clear()
-        return sorted(removed)
+        return removed
 
     def remember(self, entry_id, text, *, paths, transformation='explicit-fact-v1',
                  confidence=100, parents=None):
@@ -272,6 +278,39 @@ class WorkspaceMemory:
         return dict(self._memory.search(query, limit=limit, **self._access),
                     invalidated_entry_ids=removed, storage='EXPLICIT_PROJECT_FACTS',
                     source_observation='REACQUIRED_FILE_BYTES_SAME_HANDLE', grants_restored=False)
+
+    def recall(self, entry_id):
+        """Read one explicit fact with fresh pins for its complete cited lineage."""
+        if self._loaded:
+            invalidated = self.refresh()
+            references = self._references
+            entry = self._memory.get(entry_id, **self._access)
+        else:
+            current, previous = self._state_bytes()
+            if current is None:
+                require(previous is None, 'INCOMPLETE previous generation requires explicit restore')
+                memory, references = self._memory, {}
+            else:
+                memory, references, _ = self._decode(current)
+            if previous is not None:
+                self._decode(previous, require_ceiling=False)
+            entry = memory.get(entry_id, **self._access)
+            invalidated = []
+            if entry is not None:
+                expected = {pin['source_id']: pin for pin in entry['sources']}
+                selected = {key: references[key] for key in expected}
+                pins = self._pins(selected, expected, allow_missing=True)
+                if {pin['source_id']: pin for pin in pins} != expected:
+                    invalidated, entry = [entry_id], None
+                require(self._state_bytes() == (current, previous),
+                        'CONFLICT memory edited during recall')
+        citations = {} if entry is None else {
+            pin['source_id']: references[pin['source_id']] for pin in entry['sources']}
+        return dict(entries=[] if entry is None else [entry], cited_sources=citations,
+                    invalidated_entry_ids=invalidated, storage='EXPLICIT_PROJECT_FACTS',
+                    retrieval='EXACT_FACT_ID', source_observation='REACQUIRED_FILE_BYTES_SAME_HANDLE',
+                    current_authority='NOT_ADMITTED', client_delivery='UNKNOWN',
+                    native_token_usage=None, grants_restored=False)
 
     def forget(self, entry_id):
         if not self._loaded:

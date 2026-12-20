@@ -112,6 +112,35 @@ narrow the problem to the native startup/connection path and do not establish
 why it failed. See the [native App Server protocol](https://learn.chatgpt.com/docs/app-server).
 Interactive same-thread resume remains blocked in this qualification scope.
 
+## Targeted memory recall
+
+The operator CLI and the opted-in memory tool can recover an explicit decision
+by exact fact ID. A fresh recall reads only the sources of that entry, including
+its inherited citations. Exact source authority and snapshot scope remain in
+force. Altered or missing cited bytes suppress the fact. Independent notes do
+not require a source reread for exact recall. A normal search still checks the
+current sources of its eligible memory scope, with one initial refresh per
+fresh handle. A generation change during that first read produces a conflict
+before returning a fact. State and source reads remain local and deterministic. No token
+or elapsed-time savings have been measured.
+
+A separate development build exercised the owner `recall` command, direct
+MCP transport and the concurrent withdrawal regression. The owner command
+recovered a named decision, suppressed it after a source edit and returned an
+independent note while keeping the memory file byte-identical. Direct installed
+MCP tests passed 5/5. Independent review passed the corrected conflict boundary.
+The accepted central a7 wheel retains the digest recorded above. The staged
+development regression group ran 813 methods with 30 explicit skips and no
+failures. The retained BP01 and Windows-only case groups explain those skips.
+
+On the accepted a7 artifact, a read-only native App Server check negotiated both
+opted-in support and memory. A separate native thread started with an
+unavailable optional server and submitted zero model turns. This verifies
+startup availability. Interactive resume through the earlier failing route
+remains unqualified.
+
+
+
 ## Optional local order
 
 All 36 remain opt-in or context-dependent. This ordering revisits the accepted

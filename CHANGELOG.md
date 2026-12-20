@@ -6,6 +6,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Add exact recall of a cited decision through the owner CLI and opt-in
+  memory tool. A fresh recall checks its source lineage only. Ordinary
+  search acquires its initial source observations once per fresh handle.
+
+
 - Prepare the local 0.1.0a7 candidate with source-scoped memory invalidation
   when a cited file disappears. Preserve independent facts and add an explicit
   digest-pinned memory checkpoint restore.

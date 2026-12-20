@@ -1,5 +1,8 @@
 # AreXoN AI Framework — Development Roadmap
 
+The [memory recall follow-up](docs/reports/sm01-local-qualification.md#targeted-memory-recall)
+extends opted-in memory with exact, source-checked decision retrieval.
+
 The [0.1.0a7 local candidate](docs/reports/sm01-local-qualification.md#local-alpha-010a7)
 advances source-scoped memory freshness, digest-pinned recovery and skill
 selection. Broader local and native-client qualification remains open.
