@@ -13,6 +13,21 @@ memory and verifiable results. In the Lite architecture, Codex continues to
 execute the task natively. AreXoN supplies local support when useful and records
 only the measurements it can observe.
 
+## Why Lite
+
+In the earlier benchmark configuration, the model browsed the catalog and
+prepared guidance before starting the task. In the 27-trial baseline, the earlier
+configuration used more parent tokens and generally took longer, with a
+small difference in the behavioral quality checks. Lite keeps task execution in Codex and makes AreXoN
+a source of focused help.
+
+A trusted project can request a bounded packet of required guidance and
+relevant optional material from the 840-resource library. Source-cited memory,
+specialists and reviews are available when the task calls for them. The
+monitor reads native session evidence without requesting model turns. A user
+can continue directly in Codex when optional support is unavailable.
+[Architecture, verification and measured results](docs/architecture/arexon-lite.md)
+
 ## Choose a version
 
 | Channel | Verified state |
