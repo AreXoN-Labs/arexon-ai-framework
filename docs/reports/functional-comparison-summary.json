@@ -1,0 +1,769 @@
+{
+  "whole": {
+    "A": {
+      "features": 104,
+      "known": 71,
+      "unknown": 33,
+      "known_mean": 70.77,
+      "lower": 48.32,
+      "upper": 99.04,
+      "complete": 20
+    },
+    "B": {
+      "features": 104,
+      "known": 89,
+      "unknown": 15,
+      "known_mean": 73.88,
+      "lower": 62.98,
+      "upper": 100.0,
+      "complete": 34
+    },
+    "C": {
+      "features": 104,
+      "known": 94,
+      "unknown": 10,
+      "known_mean": 70.21,
+      "lower": 62.98,
+      "upper": 99.76,
+      "complete": 20
+    },
+    "Future C": {
+      "features": 104,
+      "known": 101,
+      "unknown": 3,
+      "known_mean": 95.79,
+      "lower": 93.03,
+      "upper": 100.0,
+      "complete": 90
+    }
+  },
+  "core87": {
+    "A": {
+      "features": 87,
+      "known": 68,
+      "unknown": 19,
+      "known_mean": 69.49,
+      "lower": 54.31,
+      "upper": 98.85,
+      "complete": 17
+    },
+    "B": {
+      "features": 87,
+      "known": 72,
+      "unknown": 15,
+      "known_mean": 67.71,
+      "lower": 55.75,
+      "upper": 100.0,
+      "complete": 17
+    },
+    "C": {
+      "features": 87,
+      "known": 80,
+      "unknown": 7,
+      "known_mean": 70.31,
+      "lower": 64.08,
+      "upper": 99.71,
+      "complete": 17
+    },
+    "Future C": {
+      "features": 87,
+      "known": 87,
+      "unknown": 0,
+      "known_mean": 100.0,
+      "lower": 100.0,
+      "upper": 100.0,
+      "complete": 87
+    }
+  },
+  "extras": {
+    "A": {
+      "features": 17,
+      "known": 3,
+      "unknown": 14,
+      "known_mean": 100.0,
+      "lower": 17.65,
+      "upper": 100.0,
+      "complete": 3
+    },
+    "B": {
+      "features": 17,
+      "known": 17,
+      "unknown": 0,
+      "known_mean": 100.0,
+      "lower": 100.0,
+      "upper": 100.0,
+      "complete": 17
+    },
+    "C": {
+      "features": 17,
+      "known": 14,
+      "unknown": 3,
+      "known_mean": 69.64,
+      "lower": 57.35,
+      "upper": 100.0,
+      "complete": 3
+    },
+    "Future C": {
+      "features": 17,
+      "known": 14,
+      "unknown": 3,
+      "known_mean": 69.64,
+      "lower": 57.35,
+      "upper": 100.0,
+      "complete": 3
+    }
+  },
+  "categories": {
+    "Context and memory": {
+      "A": {
+        "features": 12,
+        "known": 8,
+        "unknown": 4,
+        "known_mean": 59.38,
+        "lower": 39.58,
+        "upper": 100.0,
+        "complete": 0
+      },
+      "B": {
+        "features": 12,
+        "known": 8,
+        "unknown": 4,
+        "known_mean": 59.38,
+        "lower": 39.58,
+        "upper": 100.0,
+        "complete": 0
+      },
+      "C": {
+        "features": 12,
+        "known": 10,
+        "unknown": 2,
+        "known_mean": 62.5,
+        "lower": 52.08,
+        "upper": 100.0,
+        "complete": 0
+      },
+      "Future C": {
+        "features": 12,
+        "known": 12,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 12
+      }
+    },
+    "Distribution and interoperability": {
+      "A": {
+        "features": 9,
+        "known": 7,
+        "unknown": 2,
+        "known_mean": 67.86,
+        "lower": 52.78,
+        "upper": 100.0,
+        "complete": 1
+      },
+      "B": {
+        "features": 9,
+        "known": 7,
+        "unknown": 2,
+        "known_mean": 67.86,
+        "lower": 52.78,
+        "upper": 100.0,
+        "complete": 1
+      },
+      "C": {
+        "features": 9,
+        "known": 7,
+        "unknown": 2,
+        "known_mean": 71.43,
+        "lower": 52.78,
+        "upper": 100.0,
+        "complete": 1
+      },
+      "Future C": {
+        "features": 9,
+        "known": 9,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 9
+      }
+    },
+    "Instructions and packages": {
+      "A": {
+        "features": 9,
+        "known": 7,
+        "unknown": 2,
+        "known_mean": 75.0,
+        "lower": 58.33,
+        "upper": 100.0,
+        "complete": 2
+      },
+      "B": {
+        "features": 9,
+        "known": 8,
+        "unknown": 1,
+        "known_mean": 68.75,
+        "lower": 61.11,
+        "upper": 100.0,
+        "complete": 2
+      },
+      "C": {
+        "features": 9,
+        "known": 9,
+        "unknown": 0,
+        "known_mean": 80.56,
+        "lower": 80.56,
+        "upper": 100.0,
+        "complete": 2
+      },
+      "Future C": {
+        "features": 9,
+        "known": 9,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 9
+      }
+    },
+    "Interfaces": {
+      "A": {
+        "features": 5,
+        "known": 5,
+        "unknown": 0,
+        "known_mean": 90.0,
+        "lower": 90.0,
+        "upper": 100.0,
+        "complete": 3
+      },
+      "B": {
+        "features": 5,
+        "known": 5,
+        "unknown": 0,
+        "known_mean": 90.0,
+        "lower": 90.0,
+        "upper": 100.0,
+        "complete": 3
+      },
+      "C": {
+        "features": 5,
+        "known": 5,
+        "unknown": 0,
+        "known_mean": 90.0,
+        "lower": 90.0,
+        "upper": 100.0,
+        "complete": 3
+      },
+      "Future C": {
+        "features": 5,
+        "known": 5,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 5
+      }
+    },
+    "Models and tools": {
+      "A": {
+        "features": 7,
+        "known": 7,
+        "unknown": 0,
+        "known_mean": 67.86,
+        "lower": 67.86,
+        "upper": 85.71,
+        "complete": 3
+      },
+      "B": {
+        "features": 7,
+        "known": 6,
+        "unknown": 1,
+        "known_mean": 79.17,
+        "lower": 67.86,
+        "upper": 100.0,
+        "complete": 3
+      },
+      "C": {
+        "features": 7,
+        "known": 7,
+        "unknown": 0,
+        "known_mean": 75.0,
+        "lower": 71.43,
+        "upper": 96.43,
+        "complete": 3
+      },
+      "Future C": {
+        "features": 7,
+        "known": 7,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 7
+      }
+    },
+    "Native interaction extras": {
+      "A": {
+        "features": 3,
+        "known": 3,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 3
+      },
+      "B": {
+        "features": 3,
+        "known": 3,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 3
+      },
+      "C": {
+        "features": 3,
+        "known": 3,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 3
+      },
+      "Future C": {
+        "features": 3,
+        "known": 3,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 3
+      }
+    },
+    "Performance and evaluation": {
+      "A": {
+        "features": 11,
+        "known": 5,
+        "unknown": 6,
+        "known_mean": 70.0,
+        "lower": 31.82,
+        "upper": 100.0,
+        "complete": 2
+      },
+      "B": {
+        "features": 11,
+        "known": 6,
+        "unknown": 5,
+        "known_mean": 62.5,
+        "lower": 34.09,
+        "upper": 100.0,
+        "complete": 2
+      },
+      "C": {
+        "features": 11,
+        "known": 9,
+        "unknown": 2,
+        "known_mean": 55.56,
+        "lower": 45.45,
+        "upper": 100.0,
+        "complete": 2
+      },
+      "Future C": {
+        "features": 11,
+        "known": 11,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 11
+      }
+    },
+    "Project automation": {
+      "A": {
+        "features": 11,
+        "known": 9,
+        "unknown": 2,
+        "known_mean": 75.0,
+        "lower": 61.36,
+        "upper": 100.0,
+        "complete": 3
+      },
+      "B": {
+        "features": 11,
+        "known": 10,
+        "unknown": 1,
+        "known_mean": 70.0,
+        "lower": 63.64,
+        "upper": 100.0,
+        "complete": 3
+      },
+      "C": {
+        "features": 11,
+        "known": 10,
+        "unknown": 1,
+        "known_mean": 72.5,
+        "lower": 65.91,
+        "upper": 100.0,
+        "complete": 3
+      },
+      "Future C": {
+        "features": 11,
+        "known": 11,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 11
+      }
+    },
+    "Project state": {
+      "A": {
+        "features": 11,
+        "known": 8,
+        "unknown": 3,
+        "known_mean": 65.62,
+        "lower": 47.73,
+        "upper": 100.0,
+        "complete": 1
+      },
+      "B": {
+        "features": 11,
+        "known": 10,
+        "unknown": 1,
+        "known_mean": 60.0,
+        "lower": 52.27,
+        "upper": 100.0,
+        "complete": 1
+      },
+      "C": {
+        "features": 11,
+        "known": 11,
+        "unknown": 0,
+        "known_mean": 65.91,
+        "lower": 65.91,
+        "upper": 100.0,
+        "complete": 1
+      },
+      "Future C": {
+        "features": 11,
+        "known": 11,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 11
+      }
+    },
+    "Security and rights": {
+      "A": {
+        "features": 12,
+        "known": 12,
+        "unknown": 0,
+        "known_mean": 64.58,
+        "lower": 64.58,
+        "upper": 100.0,
+        "complete": 2
+      },
+      "B": {
+        "features": 12,
+        "known": 12,
+        "unknown": 0,
+        "known_mean": 64.58,
+        "lower": 64.58,
+        "upper": 100.0,
+        "complete": 2
+      },
+      "C": {
+        "features": 12,
+        "known": 12,
+        "unknown": 0,
+        "known_mean": 70.83,
+        "lower": 70.83,
+        "upper": 100.0,
+        "complete": 2
+      },
+      "Future C": {
+        "features": 12,
+        "known": 12,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 12
+      }
+    },
+    "Specialist instruction content": {
+      "A": {
+        "features": 14,
+        "known": 0,
+        "unknown": 14,
+        "known_mean": null,
+        "lower": 0.0,
+        "upper": 100.0,
+        "complete": 0
+      },
+      "B": {
+        "features": 14,
+        "known": 14,
+        "unknown": 0,
+        "known_mean": 100.0,
+        "lower": 100.0,
+        "upper": 100.0,
+        "complete": 14
+      },
+      "C": {
+        "features": 14,
+        "known": 11,
+        "unknown": 3,
+        "known_mean": 61.36,
+        "lower": 48.21,
+        "upper": 100.0,
+        "complete": 0
+      },
+      "Future C": {
+        "features": 14,
+        "known": 11,
+        "unknown": 3,
+        "known_mean": 61.36,
+        "lower": 48.21,
+        "upper": 100.0,
+        "complete": 0
+      }
+    }
+  },
+  "current_native_delivery": {
+    "entries": 840,
+    "inventory": {
+      "SKILL": 360,
+      "AGENT": 90,
+      "COMMAND": 120,
+      "PROCEDURE": 40,
+      "RULE": 150,
+      "TEMPLATE": 40,
+      "WORKFLOW": 40
+    },
+    "wheel_sha256": "8ff5bf198d303e1912eefbb093ed5fb9b7ac17c37e584e6acf63dd27cf6af3c9",
+    "manifest_sha256": "ade039e60ed00b3246b2eb5878d49f354922e1e831b55a4b7212eaddd3c321b6",
+    "status": "INSTALLED_INTEGRITY_AND_BOUNDED_FLOW_CHECKS_PASS",
+    "effectiveness": "UNKNOWN_ALL_CONTENT_OUTCOMES",
+    "count_interpretation": "SOURCE_ARTIFACT_COUNTS_NOT_UNIQUE_FUNCTIONS_OR_QUALITY_PERCENTAGES",
+    "observed_checks": "Exact installed 840-resource wheel. Native interactive Codex 0.179.0 used project MCP to receive the required text packet and complete the read-only fixture. Separate native App Server checks exercised cited memory.",
+    "evidence": [
+      "docs/reports/intelligent-rules.json",
+      "src/arexon/library/source-manifest.json"
+    ],
+    "report_sha256": "ce29e89d93932fb557b978069189a7106f37c070813b3733b1e3e34595a2c7f9",
+    "report_hash_scope": "Daily local public qualification report as generated with this comparison.",
+    "qualification": "macOS arm64 with retained CPython 3.14.11 and bounded native interactive/transport scope. Other platforms, public runtime execution and general semantic effectiveness remain unqualified.",
+    "independent_scope_review": {
+      "code": "PASS_SCOPED_AI_REVIEW",
+      "closed_code_P2": 5,
+      "additional_policy_P2": "RESOLVED_LANGUAGE_ONLY_INPUT_BOUNDARY_REQUIREMENTS_AND_PARENT_INTENTS",
+      "source_130_rules": "PASS_FULL_TEXT_SCOPE_130_RULES_AND_150_POLICY_ROWS",
+      "source_56_process_resources": "PASS_FULL_TEXT_SCOPE",
+      "installed_test_logic": "PASS_FINAL_RECHECK_ALL_TWO_FINDINGS_CLOSED_PLUS_CLI_DIAGNOSTIC_DELTA",
+      "human_GitHub_approval": false,
+      "source_130_receipt_sha256": "cf0d809bfc3783003025d51a77749112b580b8dafdb6d782ee13a4e0c7f6a765",
+      "source_56_body_map_sha256": "56b4492cbfaca435a21e0a9bc1c7bd8b5f94d4b628f64fd3ba1bf21deca07f6c",
+      "registry": "PASS_SCOPED_87_IDS_STATUSES_AND_11_LIMITATIONS",
+      "host_pilot_delta": "PASS_SEPARATE_REVIEW_DEFAULT_RECOMMENDATIONS_ZERO_MANDATORY_AND_EXPLICIT_CHOICES_RETAINED"
+    }
+  },
+  "planned_native_expansion": {
+    "entries": 840,
+    "inventory": {
+      "SKILL": 360,
+      "AGENT": 90,
+      "COMMAND": 120,
+      "PROCEDURE": 40,
+      "RULE": 150,
+      "TEMPLATE": 40,
+      "WORKFLOW": 40
+    },
+    "status": "BOUNDED_DELIVERY_OBSERVED_OUTCOMES_UNKNOWN",
+    "rule_engine": "BOUNDED_RULE_PREPARATION_INSTALLED_OUTCOMES_UNKNOWN",
+    "score_effect": "NONE",
+    "scope": "The 840 source-artifact target now has exact-wheel integrity and bounded installed-flow evidence. This does not meet full original 87 acceptance or qualify all content outcomes."
+  },
+  "ecosystem_association_scope": {
+    "ecc_ledger_records": 1644,
+    "canonical_skills": 293,
+    "source_map_paths": 1035,
+    "ecc_source_paths": 1027,
+    "other_source_paths": 8,
+    "native_artifacts": 840,
+    "native_parity": "UNKNOWN",
+    "existing_parity_ledger": "NOT_RUN",
+    "semantic_assessment": "BOUNDED_CANDIDATES_AND_EXPLICIT_UNKNOWN_NOT_FUNCTIONAL_EQUIVALENCE",
+    "matrix": "docs/reports/native-ecosystem-coverage.csv",
+    "summary": "docs/reports/native-ecosystem-coverage-summary.json",
+    "input_sha256": "02c14de0a9a7ceb031372c4c47ddf102cd6481f83328bb848cbc63126469a0b3",
+    "delivery_snapshot": "Historical source associations remain frozen as evidence. Current 840-entry wheel integrity is separately admitted; semantic parity judgments are unchanged.",
+    "native_candidate_ids": 192,
+    "unassigned_ids": 648,
+    "new_unassessed_ids": 186,
+    "association_snapshot_artifacts": 654
+  },
+  "methodology_version": "2.0",
+  "canonical_snapshot": {
+    "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214",
+    "path": "docs/reports/capability-progress.csv",
+    "sha256": "2788f56452e50eb7f8b1a0335ef750305aeb8da47a2aeaa1409cff7062be5750",
+    "locator": "https://github.com/AreXoN-Labs/arexon-ai-framework/blob/ed08ea6ecc03e65c9306fb1593d21e7019507214/docs/reports/capability-progress.csv",
+    "status_counts": {
+      "IN_PROGRESS": 61,
+      "NOT_STARTED": 20,
+      "PARTIAL": 6
+    },
+    "scope": "Immutable87 original-capability register for daily local Codex. Qualification, native inheritance, implementation and observed behavior remain separate."
+  },
+  "current_native_source_inventory": {
+    "entries": 840,
+    "inventory": {
+      "AGENT": 90,
+      "COMMAND": 120,
+      "PROCEDURE": 40,
+      "RULE": 150,
+      "SKILL": 360,
+      "TEMPLATE": 40,
+      "WORKFLOW": 40
+    },
+    "status": "SOURCE_DATA_ASSEMBLED_WITH_SEPARATE_INSTALLED_EVIDENCE",
+    "source_manifest_sha256": "ade039e60ed00b3246b2eb5878d49f354922e1e831b55a4b7212eaddd3c321b6",
+    "rule_policy_sha256": "a4f8dc9a4e2b21012c82e2a911e51783564c9c795b3da830a897ca59aaccc4b0",
+    "effectiveness": "UNKNOWN_ALL_CONTENT_OUTCOMES"
+  },
+  "historical_native_delivery": [
+    {
+      "entries": 654,
+      "inventory": {
+        "SKILL": 360,
+        "AGENT": 90,
+        "COMMAND": 120,
+        "PROCEDURE": 24,
+        "RULE": 20,
+        "TEMPLATE": 20,
+        "WORKFLOW": 20
+      },
+      "wheel_sha256": "3961b989fca4f7e656acfc23ed878292e67a3354f859b03df3ae92053bb3832a",
+      "manifest_sha256": "3179f4c8a268cd27397207dc21477864e132d398162baf4cdb44255486befde1",
+      "status": "INSTALLED_INTEGRITY_AND_BOUNDED_FLOW_CHECKS_PASS",
+      "effectiveness": "UNKNOWN_ALL_CONTENT_OUTCOMES",
+      "count_interpretation": "SOURCE_ARTIFACT_COUNTS_NOT_UNIQUE_FUNCTIONS_OR_QUALITY_PERCENTAGES",
+      "observed_checks": "Exact 654-artifact candidate integration evidence from the parent: 483 source tests normal and optimized; 9 installed native-library tests PASS; BP04 all 52 original cases accounted for; BP05 5/5 PASS, 0 SKIP, 20.308 s; prior adapters 19/19 PASS. These observations were not rerun by the comparison author.",
+      "evidence": [
+        "docs/reports/native-library.json",
+        "docs/reports/native-library.md",
+        "src/arexon/library/source-manifest.json"
+      ],
+      "qualification": "Trusted local macOS integrity and installed-flow scope only. No all-skill, all-agent, all-command effectiveness, native protocol parity, or platform-wide qualification.",
+      "report_sha256": "dc7008368487b759cd482e8ab140c7c4855fba77f3272def3bf80608f62ad748",
+      "independent_scope_review": {
+        "status": "PASS_SCOPED_AI_REVIEW",
+        "scope": "All654 source texts; exact wheel/RECORD/install and nine-test logic/log; no outstanding P1/P2",
+        "effectiveness": "NOT_QUALIFIED; illustrative counterexamples are not all-resource task trials"
+      }
+    }
+  ],
+  "native_rule_manager_subset": {
+    "id": "NATIVE-DESIGN-008",
+    "name": "Task-scoped inert rule preparation",
+    "related_capabilities": [
+      "UCF-012",
+      "UCF-082",
+      "UCF-083"
+    ],
+    "status": "PARTIAL_BOUNDED_INSTALLED_FLOW",
+    "scope": "Preserve mandatory current-project and selected guidance, transitive dependencies, explicit levels/priorities and declared conflicts; fold exact SKILL content without merging AGENT identities; preflight context/import bounds before effects; reverify task/fact/policy/source-bound selections in process RAM.",
+    "code": [
+      "src/arexon/library/rule_management.py",
+      "tools/daily.py"
+    ],
+    "evidence_report": "docs/reports/intelligent-rules.json",
+    "report_sha256": "7158e30dd74b6865c2b7bba492ba33d39a23c38c23ae696df8445e1b0af2f62d",
+    "report_hash_scope": "Frozen public report including scoped independent review receipts; exact artifact and execution limits remain separate from content outcomes.",
+    "wheel_sha256": "d9c002e1a0fac15a2d4e677d14bbb091de757886903f893316d14ad2f6516e9e",
+    "installed_rule_checks": 5,
+    "source_tests": {
+      "normal": 510,
+      "optimized": 510,
+      "required_skips": 0
+    },
+    "observed_process_samples": {
+      "fresh_startup_repeats": 7,
+      "median_startup_ns": 892364292,
+      "BP05_wall_seconds": 18.856,
+      "new_rules_suite_wall_seconds": 7.831,
+      "rule_cache_repeats": 11,
+      "rule_first_miss_ns": 111944042,
+      "rule_hit_median_ns": 60351333,
+      "selected_instructions": 17,
+      "selected_instruction_bytes": 23620,
+      "python_traced_peak_bytes": 2114719,
+      "process_max_RSS_bytes": 42762240,
+      "timing_with_tracing": true,
+      "actual_model_tokens": null,
+      "model_API_calls": 0,
+      "comparative_task_performance": "NOT_RUN",
+      "CLI_diagnostic_delta_wall_seconds": 2.751,
+      "rule_cache_measurement_scope": "READ_ONLY_RECOMMENDATION_PREVIEW_NOT_FINAL_TASK_CONTEXT"
+    },
+    "semantic_comprehension": "NOT_QUALIFIED",
+    "conflict_scope": "DECLARED_METADATA_EDGES_ONLY",
+    "client_receipt": "NOT_RUN",
+    "instruction_use_compliance": "NOT_RUN",
+    "cache_scope": "PROCESS_RAM_REVERIFIED_SELECTED_BYTES_NOT_CROSS_CLI",
+    "score_effect": "NONE",
+    "parity_status": "UNKNOWN",
+    "comparative_absence_evidence": "UNKNOWN_NO_POSITIVE_UPSTREAM_ABSENCE_PROOF",
+    "assessment": "ASSESSED_NATIVE_DESIGN_SCOPE_NOT_PROVEN_ECC_EXCLUSIVITY",
+    "limits": [
+      "Lexical applicability is not a general semantic model. Unknown language/technology retains mandatory guidance conservatively.",
+      "Conflicts require declared metadata; contradictory natural-language prose is not generally detected.",
+      "No840-task outcome/parity, token saving or speed superiority proof. Commands and roles are inert guidance.",
+      "A valid rule set exceeding existing delivery/import ceilings fails before import, with no silent trimming.",
+      "Monitor samples and cache are process-local and bounded; no cross-process decision-cache reuse is claimed.",
+      "Existing runtime and prior candidates retained; Seatbelt/PBS restrictions unchanged."
+    ],
+    "independent_review": {
+      "code": "PASS_SCOPED_AI_REVIEW",
+      "closed_code_P2": 5,
+      "additional_policy_P2": "RESOLVED_LANGUAGE_ONLY_INPUT_BOUNDARY_REQUIREMENTS_AND_PARENT_INTENTS",
+      "source_130_rules": "PASS_FULL_TEXT_SCOPE_130_RULES_AND_150_POLICY_ROWS",
+      "source_56_process_resources": "PASS_FULL_TEXT_SCOPE",
+      "installed_test_logic": "PASS_FINAL_RECHECK_ALL_TWO_FINDINGS_CLOSED_PLUS_CLI_DIAGNOSTIC_DELTA",
+      "human_GitHub_approval": false,
+      "source_130_receipt_sha256": "cf0d809bfc3783003025d51a77749112b580b8dafdb6d782ee13a4e0c7f6a765",
+      "source_56_body_map_sha256": "56b4492cbfaca435a21e0a9bc1c7bd8b5f94d4b628f64fd3ba1bf21deca07f6c",
+      "registry": "PASS_SCOPED_87_IDS_STATUSES_AND_11_LIMITATIONS",
+      "host_pilot_delta": "PASS_SEPARATE_REVIEW_DEFAULT_RECOMMENDATIONS_ZERO_MANDATORY_AND_EXPLICIT_CHOICES_RETAINED"
+    },
+    "source_pins": {
+      "src/arexon/library/source-manifest.json": "ade039e60ed00b3246b2eb5878d49f354922e1e831b55a4b7212eaddd3c321b6",
+      "src/arexon/library/catalog-v2.json": "5518fa3930b9efc1e98041527a4e5652585a8dd6b466068cc47f743980fb97f7",
+      "src/arexon/library/rule-policy.json": "a4f8dc9a4e2b21012c82e2a911e51783564c9c795b3da830a897ca59aaccc4b0",
+      "src/arexon/library/rule_management.py": "c6ec626dca96bb9b465415c3760de95b24c147ab28ba401ffc0a4d0a1758de63",
+      "tools/daily.py": "8eabea61c7595cd24f462c866d6516faa702e30450eae19512a77931af16dd50",
+      "tests/test_rules_installed.py": "e3b7725a6dfda5d29358a413e597b7e16e4632eb6177780eaa22ac3029689a75"
+    },
+    "self_use_pilot": {
+      "task": "Repository publication review and final checks",
+      "same_task_and_explicit_skill_choices": true,
+      "first_advisory_instructions": 20,
+      "first_instruction_bytes": 26588,
+      "first_context_bytes": 58816,
+      "final_instructions": 8,
+      "final_instruction_bytes": 11616,
+      "final_context_bytes": 28952,
+      "all_final_frames_read_in_active_task": true,
+      "context_sha256": "776057d6701e53676a37c603993621df93a9ee2f2a9d3a9d89458f24ffa63cf5",
+      "model_tokens": null,
+      "semantic_quality": "NO_STATISTICAL_OR_GENERAL_QUALITY_CLAIM",
+      "finding": "Broad recommendations included unused FFI/Decimal guidance; prepare now uses all mandatory and actual host choices, while read-only candidates remain advisory"
+    },
+    "measurement_scope": "Process samples are the read-only recommendation preview; final prepared-context pilot is separately recorded and is not a matched benchmark.",
+    "recommendation_scope": "Prepared context contains all applicable mandatory guidance and dependencies plus recommendations explicitly chosen by the current host model. Read-only candidate plans are advisory."
+  }
+}

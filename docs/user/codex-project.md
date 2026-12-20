@@ -1,0 +1,204 @@
+# Use AreXoN Lite in a local Codex project
+
+The `daily-local` candidate exposes `arexon_support` for text guidance and can
+expose `arexon_memory` when memory is explicitly enabled. Codex
+continues to discover the project's own `AGENTS.md` and native skills and runs
+the task under its existing permissions. Once Codex trusts the project and
+loads its configuration, it starts the AreXoN stdio server on demand. The tool
+selects required rules and bounded optional guidance locally and returns one
+plain-text packet. The current task and affected paths determine the packet.
+Memory is an explicit opt-in and uses the existing source-cited project store.
+
+## Connect one project
+
+1. Use the already admitted CPython 3.14.11 interpreter and install the
+   exact daily-local wheel in a new owned path from the reviewed checkout. Set
+   `AREXON_WHEEL` to the artifact and `AREXON_WHEEL_SHA256` to the
+   `sha256:` value for the exact build in the [local qualification report](../reports/sm01-local-qualification.md).
+   Use the `daily-local` profile. The accepted installation can stay installed.
+   Match the intended wheel by digest because more than one test artifact carries
+   the local a9 version label.
+
+   ```sh
+   "$AREXON_PYTHON" -I -S -B tools/lifecycle.py install \
+     --wheel "$AREXON_WHEEL" --sha256 "$AREXON_WHEEL_SHA256" \
+     --target "$AREXON_APP" --payload-profile daily-local
+   export AREXON_PYTHON
+   ```
+2. In your project's local Git exclusions, keep the generated configuration
+   and its recovery journal private. Exclude `.codex/config.toml` and the
+   `.codex/.arexon-operations/` directory. When enabling memory, also exclude
+   `.arexon-session/`. Use `git rev-parse --git-path info/exclude` to locate the
+   checkout's private exclusion file. A tracked config or journal needs prior
+   owner reconciliation before the installer can update it.
+3. Run this from the reviewed Framework checkout. Quote the absolute project
+   path, or run with the project as the current directory and omit the root
+   flag for automatic discovery of the nearest Git root.
+
+```sh
+./arexon --app "$AREXON_APP" --project-root "$PROJECT" project enable
+./arexon --project-root "$PROJECT" project status
+```
+
+Pass `--memory` on `project enable` if needed. The default exposes only guidance.
+In the interactive Codex CLI, open the folder, use its normal trust flow and
+start a new local task. Run `/mcp` to confirm `arexon_lite` is connected. The
+operator command checks local files and reports client observation separately.
+Client versions, workspace policy and trust determine actual availability.
+
+For a first check, ask Codex to use `arexon_support` with a read-only task and
+one known source. For work with a changing file scope, request fresh guidance
+when the scope changes. Omit optional material by requesting `without_optional`.
+Codex may invoke support from the server instructions when a task matches.
+This is task guidance. Mandatory project instructions retain their native order.
+
+The local endpoint and trusted project configuration are documented by OpenAI
+in [MCP configuration](https://learn.chatgpt.com/docs/extend/mcp#connect-codex-to-an-mcp-server)
+and [Config basics](https://learn.chatgpt.com/docs/config-file/config-basic).
+
+## Disconnect and recover
+
+```sh
+./arexon --app "$AREXON_APP" --project-root "$PROJECT" project disable
+./arexon --project-root "$PROJECT" project status
+```
+
+Resume the same conversation after disconnecting if the active client retains
+its existing MCP connection. Use the thread ID reported by Codex. The command
+removes its unchanged block and
+preserves other settings. If the installed app is missing or the managed block
+has been edited, use the project's `.codex/config.toml` directly. Review and
+remove only the AreXoN block between `# AreXoN Lite managed MCP` and
+`# End AreXoN Lite managed MCP` and leave any unrelated configuration in place.
+For a machine outside Git, treat `.codex/` and `.arexon-session/` as private
+local artifacts. An existing journal can contain a previous configuration and
+must stay private. Existing facts, state and recovery evidence stay available
+for separate owner-managed retention.
+
+The recommended first pilot is an isolated AreXoN Framework documentation task
+with a single known file. Adoption in another project starts with its owner's
+approval and a task safe to run under the existing project configuration.
+
+To inspect a managed change, copy its returned operation ID and read the private
+journal evidence. This compares the recorded before/after digests with the
+current file. A partial result can mean a later edit or an operation still
+awaiting recovery. Inspect before deciding whether any new change is needed.
+
+```sh
+./arexon --app "$AREXON_APP" --project-root "$PROJECT" project evidence --operation-id "$OPERATION"
+./arexon --app "$AREXON_APP" --project-root "$PROJECT" support "Describe the selected source" --source README.md --format receipt
+./arexon --app "$AREXON_APP" library rights
+```
+
+The support receipt verifies the local rendered text and frame digests. Native
+delivery and adherence require separate observation. The rights inventory verifies
+the admitted original resources and leaves external rights unevaluated.
+
+## One local registry for several projects
+
+Keep the registry in a private directory (mode 0700 on macOS and Linux). Point
+all projects at the same admitted daily-local installation. Add a project once
+from its existing directory, then explicitly enable it.
+
+```sh
+./arexon projects --registry "$REGISTRY" add sample "Sample project" "$PROJECT"
+./arexon projects --registry "$REGISTRY" detect "$PROJECT"
+./arexon projects --registry "$REGISTRY" --app "$APP" enable sample --confirm
+./arexon projects --registry "$REGISTRY" --app "$APP" launch sample
+./arexon projects --registry "$REGISTRY" --app "$APP" launch sample --plain
+./arexon projects --registry "$REGISTRY" disable sample --confirm
+./arexon projects --registry "$REGISTRY" launch sample --plain --resume "$THREAD"
+```
+
+Registration itself leaves the project inactive. The default `session` mode
+adds a native CLI override for the selected process. Consent binds that exact
+installation and launcher. Renew it only when these identities change. A session
+profile stops authorizing new support calls immediately when disabled. Its
+registry operation leaves the project and Codex session files alone. If Codex
+requires a restart, `--plain --resume "$THREAD"` reopens the existing thread
+without submitting another task. Registry resume always uses `--plain`. If
+Codex cannot confirm its effective MCP registration, inspect it in Codex
+before making a clean-resume claim. A full volume can prevent persisting
+registry changes. In that case the existing profile has not been revoked and
+the operator can use native clean resume. Native mode also requires `--app` when
+disabling its owned project configuration. A failed optional setup opens
+Codex with native settings and reports why support could not be enabled. The
+[native MCP setting](https://learn.chatgpt.com/docs/config-file/config-reference)
+keeps the session server optional. For ordinary
+`codex` startup from a Git project, use `add ... --mode native`. This uses the
+existing managed, Git-ignored project configuration. Codex loads it only after
+the user trusts the project through Codex. The registry checks effective native
+registration and rolls back a failed first activation. The registry does not
+write user-level configuration. See [Codex configuration precedence](https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence).
+
+The dashboard is a passive snapshot. The project-management tab can show a
+configured operator entry point, where a local host supplies one. Integration
+changes go through the terminal manager and explicit confirmation. Project
+memory and project telemetry retain separate scopes. A configuration or
+registry status is separate from natively observed MCP use.
+
+## Maintain a short, source-cited local memory
+
+The explicit memory command operates outside the project tree and requires
+an existing, owner-only directory outside Git worktrees and synchronized
+folders. Repeat the same approved source list when reopening the store.
+A facts file is a JSON array of records with `id`, `text` and `sources`;
+each source is a relative path from the explicit allowlist.
+
+```sh
+./arexon project-memory --app "$APP" --project-root "$PROJECT" \
+  --state-dir "$PRIVATE_MEMORY" --source README.md remember "$FACTS"
+./arexon project-memory --app "$APP" --project-root "$PROJECT" \
+  --state-dir "$PRIVATE_MEMORY" --source README.md search "maintainer workflow"
+```
+
+The command stores only supplied facts. It rechecks current source fingerprints
+on retrieval and returns source paths for matching facts. This owner operation
+does not activate MCP, call a model or import conversation history.
+
+
+When you already know the ID of an earlier decision, use exact recall instead
+of a text search. Recall returns the explicit fact and its citations after
+rechecking the source files for its full lineage. A fresh recall reads only
+those sources. A missing or changed citation suppresses that fact without
+editing stored memory.
+
+```sh
+./arexon project-memory --app "$APP" --project-root "$PROJECT" \
+  --state-dir "$PRIVATE_MEMORY" --source README.md recall release-policy
+```
+
+For several known related decisions, supply up to eight distinct IDs. The
+read-only batch checks each shared cited file once and reports each decision
+as `CURRENT`, `STALE` or `NOT_FOUND`. Changed and missing sources appear
+once in the source issue map and are linked from the affected decision IDs.
+The caller still supplies the current approved source list. A batch reading
+directly from the saved generation uses a fresh memory handle. If an opted-in
+MCP response would exceed its wire limit, use a smaller batch or the owner CLI.
+
+```sh
+./arexon project-memory --app "$APP" --project-root "$PROJECT" \
+  --state-dir "$PRIVATE_MEMORY" --source README.md recall release-policy launch-scope
+```
+
+A changed or missing source invalidates the facts it supports, including derived
+facts. Retrieval still returns independent current facts. The command records
+invalidated IDs in its response and leaves stored generations alone during
+search. Unsafe source paths, aliases and unverified reads retain their existing
+denial behavior.
+
+Inspect available memory checkpoints before explicitly restoring one. Use the
+exact digest in `previous.digest`, and repeat the same approved source list.
+The restore checks that digest and publishes fresh source-validated facts as
+the current generation. It restores neither tools, permissions nor prior
+external effects.
+
+```sh
+./arexon project-memory --app "$APP" --project-root "$PROJECT" \
+  --state-dir "$PRIVATE_MEMORY" --source README.md checkpoints
+./arexon project-memory --app "$APP" --project-root "$PROJECT" \
+  --state-dir "$PRIVATE_MEMORY" --source README.md restore --expected-digest "$PREVIOUS_SHA256"
+```
+
+Native Codex remains available throughout. The memory checkpoint has no authority
+over conversation recovery or workspace requirements.

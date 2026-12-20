@@ -1,0 +1,102 @@
+"""Private state, capability scope and unsigned release artifact checks."""
+
+import importlib.util
+import json
+from pathlib import Path
+import plistlib
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def tool(name):
+    path=ROOT/'tools'/f'{name}.py'
+    spec=importlib.util.spec_from_file_location(name,path)
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class LocalDeliveryTests(unittest.TestCase):
+    def setUp(self):
+        temporary=tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.directory=Path(temporary.name).resolve()
+
+    def test_explicit_memory_rejects_another_git_workspace(self):
+        memory=tool('project_memory')
+        root=self.directory/'project'
+        other=self.directory/'other'
+        root.mkdir()
+        (other/'.git').mkdir(parents=True)
+        state=other/'private'
+        state.mkdir(mode=0o700)
+        with self.assertRaisesRegex(ValueError,'outside Git'):
+            memory.open_memory(None,root,state,['README.md'])
+        self.assertEqual(list(state.iterdir()),[])
+
+    def test_framework_reports_scope_without_fabricated_scores(self):
+        monitor=tool('monitor_report')
+        evidence=monitor.framework_capabilities(ROOT/'docs/reports/capability-progress.csv')
+        self.assertEqual({name:len(rows) for name,rows in evidence.items()},
+                         {'SM01_CORE':18,'OPTIONAL_LOCAL':36})
+        core=next(row for row in evidence['SM01_CORE'] if row['capability_id']=='UCF-056')
+        self.assertIn('qualification_status',core)
+        self.assertNotIn('score',core)
+
+    def test_signing_request_requires_verified_shape_and_preserves_existing_request(self):
+        release=tool('macos_release')
+        wheel=self.directory/'fixture.whl'
+        wheel.write_bytes(b'wheel fixture')
+        destination=self.directory/'unsigned.json'
+        release_lifecycle = SimpleNamespace(
+            DAILY_VERSION='0.1.0a10.dev0',
+            read_wheel=lambda *_args, **_kwargs: None,
+            wheel_version=lambda *_args, **_kwargs: '0.1.0a9')
+        with patch.object(release,'_lifecycle',return_value=release_lifecycle):
+            result=release.prepare_signing_request(wheel,'1'*40,destination)
+            prior=destination.read_bytes()
+            with self.assertRaises(FileExistsError):
+                release.prepare_signing_request(wheel,'2'*40,destination)
+        self.assertEqual(result['provenance'],'CALLER_SUPPLIED_REVISION_NOT_VERIFIED')
+        self.assertEqual(json.loads(prior)['revision'],'1'*40)
+        self.assertEqual(destination.read_bytes(),prior)
+
+    def test_release_request_rejects_development_versions(self):
+        release = tool('macos_release')
+        wheel = self.directory / 'development.whl'
+        wheel.write_bytes(b'wheel fixture')
+        destination = self.directory / 'unsigned.json'
+        lifecycle = SimpleNamespace(
+            read_wheel=lambda *_args, **_kwargs: None,
+            wheel_version=lambda *_args, **_kwargs: '0.1.0a10.dev0+g0123456789ab')
+        with patch.object(release, '_lifecycle', return_value=lifecycle):
+            with self.assertRaisesRegex(ValueError, 'development artifact'):
+                release.prepare_signing_request(wheel, '1' * 40, destination)
+        self.assertFalse(destination.exists())
+
+    def test_release_request_rejects_other_historical_alphas(self):
+        release = tool('macos_release')
+        wheel = self.directory / 'historical.whl'
+        wheel.write_bytes(b'wheel fixture')
+        destination = self.directory / 'unsigned.json'
+        lifecycle = SimpleNamespace(
+            DAILY_VERSION='0.1.0a10.dev0',
+            read_wheel=lambda *_args, **_kwargs: None,
+            wheel_version=lambda *_args, **_kwargs: '0.1.0a8')
+        with patch.object(release, '_lifecycle', return_value=lifecycle):
+            with self.assertRaisesRegex(ValueError, 'selected release candidate'):
+                release.prepare_signing_request(wheel, '1'*40, destination)
+        self.assertFalse(destination.exists())
+
+    def test_runtime_choices_only_select_the_standard_framework(self):
+        release=tool('macos_release')
+        destination=self.directory/'choices.plist'
+        with patch.object(release,'verify_runtime',return_value={'installed':False}):
+            info=release.runtime_choices(self.directory/'fixture.pkg',destination)
+        choices={row['choiceIdentifier']:row['attributeSetting'] for row in plistlib.loads(destination.read_bytes())}
+        self.assertEqual([key for key,v in choices.items() if v],[release.PSF_FRAMEWORK_ID])
+        self.assertFalse(info['system_install_performed'])

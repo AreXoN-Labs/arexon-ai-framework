@@ -101,7 +101,7 @@ from functools import lru_cache
 @lru_cache(maxsize=1)
 def registry():
     result = {}
-    for name in ('contracts.schema.json', 'ports.schema.json', 'reader-manifest.schema.json', 'acceptance-plan.schema.json', 'output-v2.schema.json'):
+    for name in ('contracts.schema.json', 'ports.schema.json', 'reader-manifest.schema.json', 'acceptance-plan.schema.json', 'output-v2.schema.json', 'output-v3.schema.json'):
         value = strict_json((ROOT / name).read_bytes())
         result[value['$id']] = value
     for value in result.values():schema_check(value,result)
@@ -240,6 +240,7 @@ def domain_check(record, schemas=None):
             validate_record(child, schemas)
         if record['data_digest'] is not None:
             keys = ('records','page','next_cursor','runtime_observation') if record['schema_version'] == '2.0' else ('records','page','next_cursor')
+            if record['schema_version']=='3.0':keys=('records','page','next_cursor','runtime_observation','state_observation')
             require(record['data_digest'] == identity({k:record[k] for k in keys}), 'INVALID_INPUT envelope data digest')
         require(record['exit_code'] == EXIT_CODES[record['outcome']], 'INVALID_INPUT exit mismatch')
         require(record['outcome'] != 'OK' or record['check_status'] == 'PASS', 'INVALID_INPUT success scope')
@@ -268,6 +269,8 @@ def validate_record(record, schemas=None):
     require(record.get('record_type') in root['$defs'], 'UNSUPPORTED record type')
     if record.get('record_type') == 'OperationEnvelope' and record.get('schema_version') == '2.0':
         root = schemas['urn:arexon:bp01:output:2.0']
+    if record.get('record_type') == 'OperationEnvelope' and record.get('schema_version') == '3.0':
+        root = schemas['urn:arexon:bp04:output:3.0']
     check(record, root['$defs'][record['record_type']], root, schemas)
     domain_check(record, schemas)
 

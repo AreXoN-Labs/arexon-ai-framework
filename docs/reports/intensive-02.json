@@ -1,0 +1,311 @@
+{
+  "package": "INTENSIVE-02",
+  "status": "PARTIAL",
+  "working_scope": "Trusted local macOS DEV/MVP under SM-01",
+  "implementation": [
+    "Bounded required/optional parent-child request/context/token reservation, exact reconciliation and held unknown usage; no provider-side hard limit.",
+    "Attempt/epoch/event-bound usage ledger, declared overlap handling and versioned integer pricing estimates; actual per-agent native counters remain separate from billing.",
+    "Bounded correlated local spans and sanitized opt-in JSONL; daily preparation emits two measured spans, explicit drops/coverage.",
+    "Required case evaluator compares exact actual host-supplied artifact/effect bytes against frozen source/environment pins; incomplete/fabricated PASS never substitutes.",
+    "Closed offline typed model/tool fixtures deny unknown/live fallbacks at the adapter seam; no process-wide network isolation claim.",
+    "Bounded sanitized JSONL exports complete records and incomplete/cancelled footer; durable file writing remains host responsibility.",
+    "Finite exact-byte privacy/canary scan without disclosing matches; not exhaustive detection or automatic publication authorization.",
+    "Independent byte/effect comparisons reject fabricated, stale or altered receipts; fresh acquisition and origin remain host responsibilities."
+  ],
+  "new_capability_ids": [
+    "UCF-030",
+    "UCF-031",
+    "UCF-032",
+    "UCF-033",
+    "UCF-036",
+    "UCF-045",
+    "UCF-068",
+    "UCF-085"
+  ],
+  "source_tests": {
+    "normal": 307,
+    "optimized": 307,
+    "skipped": 0
+  },
+  "installed_tests": {
+    "BP01": "29PASS",
+    "BP02": "29PASS",
+    "BP03": "22PASS+2predefinedWindowsNA",
+    "BP04": "51PASS+1predefinedWindowsNA",
+    "BP05": "5PASS",
+    "new_api": 3,
+    "daily": 6,
+    "catalog_daily": 6
+  },
+  "artifact": {
+    "profile": "intensive-02",
+    "sha256": "de9237f26ec85bee8a403b2db182380fb5156d9f2d46d9c1b4b00a5be29c7206",
+    "bytes": 151561,
+    "app_files": 55,
+    "runtime_dependencies": 0
+  },
+  "review": "PASS_EXACT_BOUNDED_ARTIFACT_SOURCE_EVIDENCE_AND_REGISTRY",
+  "limits": {
+    "open_foundation": 11,
+    "matched_trials": 27,
+    "matched_trials_status": "NOT_RUN",
+    "frozen_hybrid_quality": "Unchanged; no selector optimization",
+    "source_integrity_only": "Native instruction discovery overrides not fully attested"
+  },
+  "next": "INTENSIVE-03 context and memory",
+  "actual_models": [
+    {
+      "requested_model": "gpt-6.2-sol",
+      "observed_models": [
+        "gpt-6.2-sol"
+      ],
+      "effort_history": [
+        "high"
+      ],
+      "completed": true,
+      "usage": {
+        "input_tokens": 1200638,
+        "cached_input_tokens": 1143936,
+        "output_tokens": 26654,
+        "reasoning_output_tokens": 5773,
+        "total_tokens": 1227292,
+        "cache_write_input_tokens": 0
+      },
+      "session_record_wall_ns": 565646000000,
+      "child_ids": [],
+      "scope": "Actual native code task via existing Framework catalog/prepare; text workflow only, not billing or all model capabilities"
+    },
+    {
+      "requested_model": "gpt-6.3-astra",
+      "observed_models": [
+        "gpt-6.3-astra"
+      ],
+      "effort_history": [
+        "high"
+      ],
+      "completed": true,
+      "usage": {
+        "input_tokens": 1079608,
+        "cached_input_tokens": 1017856,
+        "output_tokens": 11387,
+        "reasoning_output_tokens": 1564,
+        "total_tokens": 1090995,
+        "cache_write_input_tokens": 0
+      },
+      "session_record_wall_ns": 271520000000,
+      "child_ids": [],
+      "scope": "Actual native code task via existing Framework catalog/prepare; text workflow only, not billing or all model capabilities"
+    }
+  ],
+  "original87_balance": {
+    "Overall": {
+      "NOT_STARTED": {
+        "count": 51,
+        "percent": 58.62
+      },
+      "IN_PROGRESS": {
+        "count": 30,
+        "percent": 34.48
+      },
+      "PARTIAL": {
+        "count": 6,
+        "percent": 6.9
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Foundation": {
+      "NOT_STARTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IN_PROGRESS": {
+        "count": 3,
+        "percent": 33.33
+      },
+      "PARTIAL": {
+        "count": 6,
+        "percent": 66.67
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "MVP": {
+      "NOT_STARTED": {
+        "count": 2,
+        "percent": 25.0
+      },
+      "IN_PROGRESS": {
+        "count": 6,
+        "percent": 75.0
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Alpha": {
+      "NOT_STARTED": {
+        "count": 16,
+        "percent": 50.0
+      },
+      "IN_PROGRESS": {
+        "count": 16,
+        "percent": 50.0
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Beta": {
+      "NOT_STARTED": {
+        "count": 19,
+        "percent": 79.17
+      },
+      "IN_PROGRESS": {
+        "count": 5,
+        "percent": 20.83
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "RC": {
+      "NOT_STARTED": {
+        "count": 2,
+        "percent": 100.0
+      },
+      "IN_PROGRESS": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Stable": {
+      "NOT_STARTED": {
+        "count": 1,
+        "percent": 100.0
+      },
+      "IN_PROGRESS": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Future": {
+      "NOT_STARTED": {
+        "count": 11,
+        "percent": 100.0
+      },
+      "IN_PROGRESS": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    }
+  },
+  "review_scope": "Independent AI review of exact installed artifact, source, applicable execution logs and original87 progress; overall product/platform/distribution qualification remains PARTIAL."
+}

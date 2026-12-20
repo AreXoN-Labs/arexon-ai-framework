@@ -1,0 +1,613 @@
+{
+  "format_version": "1.0",
+  "scope": "Host-curated positive purpose/technology metadata from original pinned public guidance, including inert full description indexing and declared primary Agent purposes. No benchmark task/gold IDs, activation, competence, licensing or native permission. Unmapped resources remain available via explicit selection/controlled advisory fallback.",
+  "capabilities": {
+    "ecc/python-patterns": {
+      "roles": [
+        "implementation",
+        "review"
+      ],
+      "domains": [
+        "python"
+      ]
+    },
+    "ecc/fastapi-patterns": {
+      "roles": [
+        "implementation",
+        "review"
+      ],
+      "domains": [
+        "fastapi"
+      ]
+    },
+    "ecc/api-design": {
+      "roles": [
+        "implementation",
+        "architecture"
+      ],
+      "domains": []
+    },
+    "ecc/coding-standards": {
+      "roles": [
+        "implementation",
+        "review"
+      ],
+      "domains": []
+    },
+    "ecc/backend-patterns": {
+      "roles": [
+        "implementation"
+      ],
+      "domains": [
+        "node"
+      ]
+    },
+    "ecc/frontend-patterns": {
+      "roles": [
+        "implementation"
+      ],
+      "domains": [
+        "frontend"
+      ]
+    },
+    "ecc/react-patterns": {
+      "roles": [
+        "implementation",
+        "review"
+      ],
+      "domains": [
+        "react"
+      ]
+    },
+    "ecc/golang-patterns": {
+      "roles": [
+        "implementation",
+        "review"
+      ],
+      "domains": [
+        "go"
+      ]
+    },
+    "ecc/java-coding-standards": {
+      "roles": [
+        "implementation",
+        "review"
+      ],
+      "domains": [
+        "java"
+      ]
+    },
+    "ecc/django-patterns": {
+      "roles": [
+        "implementation",
+        "review"
+      ],
+      "domains": [
+        "django"
+      ]
+    },
+    "ecc/security-review": {
+      "roles": [
+        "security"
+      ],
+      "domains": []
+    },
+    "ecc/security-scan": {
+      "roles": [
+        "security"
+      ],
+      "domains": [
+        "claude"
+      ]
+    },
+    "ecc/springboot-security": {
+      "roles": [
+        "security"
+      ],
+      "domains": [
+        "java"
+      ]
+    },
+    "ecc/django-security": {
+      "roles": [
+        "security"
+      ],
+      "domains": [
+        "django"
+      ]
+    },
+    "ecc/python-testing": {
+      "roles": [
+        "testing"
+      ],
+      "domains": [
+        "python"
+      ]
+    },
+    "ecc/tdd-workflow": {
+      "roles": [
+        "testing"
+      ],
+      "domains": []
+    },
+    "sp/test-driven-development": {
+      "roles": [
+        "testing"
+      ],
+      "domains": []
+    },
+    "ecc/react-testing": {
+      "roles": [
+        "testing"
+      ],
+      "domains": [
+        "react"
+      ]
+    },
+    "ecc/golang-testing": {
+      "roles": [
+        "testing"
+      ],
+      "domains": [
+        "go"
+      ]
+    },
+    "ecc/cpp-testing": {
+      "roles": [
+        "testing"
+      ],
+      "domains": [
+        "cpp"
+      ]
+    },
+    "ecc/django-tdd": {
+      "roles": [
+        "testing"
+      ],
+      "domains": [
+        "django"
+      ]
+    },
+    "ecc/architecture-decision-records": {
+      "roles": [
+        "decision-recording"
+      ],
+      "domains": []
+    },
+    "ecc/hexagonal-architecture": {
+      "roles": [
+        "architecture"
+      ],
+      "domains": []
+    },
+    "ecc/living-docs-governance": {
+      "roles": [
+        "documentation"
+      ],
+      "domains": []
+    },
+    "ecc/codebase-onboarding": {
+      "roles": [
+        "documentation"
+      ],
+      "domains": []
+    },
+    "sp/writing-plans": {
+      "roles": [
+        "planning"
+      ],
+      "domains": []
+    },
+    "ecc/project-flow-ops": {
+      "roles": [
+        "project-management"
+      ],
+      "domains": []
+    },
+    "ecc/intent-driven-development": {
+      "roles": [
+        "requirements"
+      ],
+      "domains": []
+    },
+    "ecc/product-capability": {
+      "roles": [
+        "requirements"
+      ],
+      "domains": []
+    },
+    "ecc/mle-workflow": {
+      "roles": [
+        "data-analysis"
+      ],
+      "domains": [
+        "ml"
+      ]
+    },
+    "ecc/mysql-patterns": {
+      "roles": [
+        "data-analysis"
+      ],
+      "domains": [
+        "mysql"
+      ]
+    },
+    "sp/systematic-debugging": {
+      "roles": [
+        "debugging"
+      ],
+      "domains": []
+    },
+    "sp/diagnosing-superpowers": {
+      "roles": [
+        "debugging"
+      ],
+      "domains": [
+        "superpowers"
+      ]
+    },
+    "ecc/benchmark-optimization-loop": {
+      "roles": [
+        "performance"
+      ],
+      "domains": []
+    },
+    "ecc/data-throughput-accelerator": {
+      "roles": [
+        "performance"
+      ],
+      "domains": [
+        "data"
+      ]
+    },
+    "ecc/latency-critical-systems": {
+      "roles": [
+        "performance"
+      ],
+      "domains": []
+    },
+    "ecc/database-migrations": {
+      "roles": [
+        "migration"
+      ],
+      "domains": []
+    },
+    "ecc/error-handling": {
+      "roles": [
+        "error-handling"
+      ],
+      "domains": []
+    },
+    "ecc/search-first": {
+      "roles": [
+        "research"
+      ],
+      "domains": []
+    },
+    "ecc/research-ops": {
+      "roles": [
+        "research"
+      ],
+      "domains": []
+    },
+    "ecc/deep-research": {
+      "roles": [
+        "research"
+      ],
+      "domains": []
+    },
+    "ecc/git-workflow": {
+      "roles": [
+        "git"
+      ],
+      "domains": []
+    },
+    "sp/using-git-worktrees": {
+      "roles": [
+        "git"
+      ],
+      "domains": []
+    },
+    "sp/finishing-a-development-branch": {
+      "roles": [
+        "git"
+      ],
+      "domains": []
+    },
+    "ecc/regex-vs-llm-structured-text": {
+      "roles": [
+        "parsing"
+      ],
+      "domains": []
+    },
+    "ecc/article-writing": {
+      "roles": [
+        "writing"
+      ],
+      "domains": []
+    },
+    "ecc/context-budget": {
+      "roles": [
+        "context"
+      ],
+      "domains": []
+    },
+    "ecc/skill-stocktake": {
+      "roles": [
+        "skills"
+      ],
+      "domains": []
+    },
+    "sp/writing-skills": {
+      "roles": [
+        "skills"
+      ],
+      "domains": []
+    },
+    "ecc/cost-aware-llm-pipeline": {
+      "roles": [
+        "llm-cost"
+      ],
+      "domains": []
+    },
+    "ecc/market-research": {
+      "roles": [
+        "marketing"
+      ],
+      "domains": []
+    },
+    "ecc/competitive-platform-analysis": {
+      "roles": [
+        "marketing"
+      ],
+      "domains": []
+    },
+    "ecc/benchmark-methodology": {
+      "roles": [
+        "marketing"
+      ],
+      "domains": []
+    },
+    "sp/brainstorming": {
+      "roles": [
+        "ideation"
+      ],
+      "domains": []
+    },
+    "sp/executing-plans": {
+      "roles": [
+        "execution"
+      ],
+      "domains": []
+    },
+    "sp/subagent-driven-development": {
+      "roles": [
+        "execution",
+        "coordination"
+      ],
+      "domains": []
+    },
+    "ecc/plan-orchestrate": {
+      "roles": [
+        "coordination"
+      ],
+      "domains": []
+    },
+    "sp/dispatching-parallel-agents": {
+      "roles": [
+        "coordination"
+      ],
+      "domains": []
+    },
+    "ecc/agent/planner": {
+      "roles": [
+        "planning",
+        "requirements",
+        "project-management"
+      ],
+      "primary_roles": [
+        "planning",
+        "requirements",
+        "project-management"
+      ],
+      "domains": []
+    },
+    "ecc/agent/architect": {
+      "roles": [
+        "architecture",
+        "decision-recording",
+        "planning"
+      ],
+      "primary_roles": [
+        "architecture",
+        "decision-recording"
+      ],
+      "domains": []
+    },
+    "ecc/agent/code-architect": {
+      "roles": [
+        "architecture",
+        "decision-recording"
+      ],
+      "primary_roles": [
+        "architecture"
+      ],
+      "domains": []
+    },
+    "ecc/agent/build-error-resolver": {
+      "roles": [
+        "debugging"
+      ],
+      "primary_roles": [
+        "debugging"
+      ],
+      "domains": []
+    },
+    "ecc/agent/code-explorer": {
+      "roles": [
+        "research",
+        "review",
+        "architecture"
+      ],
+      "primary_roles": [
+        "research"
+      ],
+      "domains": []
+    },
+    "ecc/agent/code-reviewer": {
+      "roles": [
+        "implementation",
+        "review",
+        "parsing",
+        "error-handling"
+      ],
+      "primary_roles": [
+        "implementation",
+        "review"
+      ],
+      "domains": []
+    },
+    "ecc/agent/security-reviewer": {
+      "roles": [
+        "security"
+      ],
+      "primary_roles": [
+        "security"
+      ],
+      "domains": []
+    },
+    "ecc/agent/python-reviewer": {
+      "roles": [
+        "implementation",
+        "review",
+        "testing",
+        "data-analysis",
+        "debugging",
+        "error-handling",
+        "performance",
+        "security"
+      ],
+      "primary_roles": [
+        "implementation",
+        "review"
+      ],
+      "domains": [
+        "python"
+      ]
+    },
+    "ecc/agent/fastapi-reviewer": {
+      "roles": [
+        "implementation",
+        "review",
+        "testing",
+        "security",
+        "architecture"
+      ],
+      "primary_roles": [
+        "implementation",
+        "review"
+      ],
+      "domains": [
+        "fastapi"
+      ]
+    },
+    "ecc/agent/react-reviewer": {
+      "roles": [
+        "implementation",
+        "review",
+        "testing",
+        "security",
+        "performance"
+      ],
+      "primary_roles": [
+        "implementation",
+        "review"
+      ],
+      "domains": [
+        "react"
+      ]
+    },
+    "ecc/agent/typescript-reviewer": {
+      "roles": [
+        "implementation",
+        "review",
+        "testing",
+        "security",
+        "debugging",
+        "performance",
+        "error-handling"
+      ],
+      "primary_roles": [
+        "implementation",
+        "review"
+      ],
+      "domains": [
+        "typescript",
+        "javascript"
+      ]
+    },
+    "ecc/agent/doc-updater": {
+      "roles": [
+        "documentation",
+        "writing"
+      ],
+      "primary_roles": [
+        "documentation"
+      ],
+      "domains": []
+    },
+    "ecc/agent/docs-lookup": {
+      "roles": [
+        "research",
+        "documentation"
+      ],
+      "primary_roles": [
+        "research"
+      ],
+      "domains": []
+    },
+    "ecc/agent/tdd-guide": {
+      "roles": [
+        "testing"
+      ],
+      "primary_roles": [
+        "testing"
+      ],
+      "domains": []
+    },
+    "ecc/agent/pr-test-analyzer": {
+      "roles": [
+        "testing",
+        "review"
+      ],
+      "primary_roles": [
+        "testing"
+      ],
+      "domains": []
+    },
+    "ecc/agent/performance-optimizer": {
+      "roles": [
+        "performance"
+      ],
+      "primary_roles": [
+        "performance"
+      ],
+      "domains": []
+    },
+    "ecc/agent/mle-reviewer": {
+      "roles": [
+        "data-analysis",
+        "implementation",
+        "review",
+        "testing",
+        "performance"
+      ],
+      "primary_roles": [
+        "data-analysis"
+      ],
+      "domains": [
+        "ml"
+      ]
+    }
+  }
+}

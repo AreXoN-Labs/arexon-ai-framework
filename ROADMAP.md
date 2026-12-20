@@ -5,6 +5,13 @@ local macOS qualification evidence includes work across BP04–BP08. See the
 [public verification record](docs/reports/public-status.md) for channel,
 revision, package and platform boundaries.
 
+The branch following the accepted local a9 uses `0.1.0a10.dev0` for unpublished
+builds. The next pre-release depends on hosted BP04 qualification, preserved
+local rollback, independent review and separate publication approval.
+The installed Windows library passed the explicit NTFS source, inventory and
+state cases at `1d905b1`. Daily client integration and public installers keep
+their own platform qualification.
+
 ## Vision
 
 Build a general-purpose, MIT-licensed framework for reliable AI-assisted work:
@@ -126,6 +133,12 @@ and telemetry support bounded or optional. Current priorities are the remaining
 SM01_CORE criteria, verified continuity and privacy, and separately qualified
 public macOS distribution. Linux and Windows retain their own qualification
 tracks. [Architecture and evidence](docs/reports/public-status.md#lite-execution)
+The [SM-01 report](docs/reports/sm01-local-qualification.md) tracks the remaining
+criteria, the [capability register](docs/reports/capability-progress.md) covers
+all 87 planned capabilities, and the [comparison](docs/reports/functional-comparison.md)
+covers the separate 104-area assessment. The
+[pre-integration roadmap](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/ROADMAP.md)
+preserves the historical package checkpoints and gate decisions.
 
 ## BP03 and Stable gates
 

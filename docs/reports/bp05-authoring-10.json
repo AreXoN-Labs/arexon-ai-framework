@@ -1,0 +1,2884 @@
+{
+  "format_version": "1.0",
+  "package": "BP05-AUTHORING-10",
+  "status": "PARTIAL",
+  "owner_selection_acceptance": "FAIL",
+  "scope": "Actual current ROOT-session first choices over gold-blind new36task/40stage corpus; source preparation only, no downstream task/native/client qualification",
+  "source_code_fingerprints": {
+    "new2": "829588ac00ec3971c6b3496c1711e5836a146559fbb40aa5d0d73b049c94fd41",
+    "rules18": "31527c44a98aae6f10015d0d82cef4cfc2740b46c118da8fb25efaf35d9d1fa3"
+  },
+  "benchmark": {
+    "case_count": 36,
+    "stage_count": 40,
+    "gold_sha256": "c3a79d917361525d84b4f4f3a76de1431ac94ab52f955b6693439f5b97c428db",
+    "protocol_sha256": "87c7abdfdc2c2e00c7a1e9dec135243e7b5fcae00f5c13b178dc0b7fc6c20b3f",
+    "metric_definition_sha256": "a37ac3c9a6c5a1a845b052a46b935c8165535e6f65a8d22a54f9631a14c0a612",
+    "engine_sha256": "698dfcbc9362839ab62899b28e1999beb8e7310d3f56a8f0ea7109f1062f948d",
+    "proposal_sha256": "b31c0974cb383cb2ce082def1a23fe5dd56e3df7a97ec6d586cd06615a313450",
+    "raw_sha256": "69457e939bbcb8bb7ed9fe84d720cfbe64b34f97466fae109cb48a8353f15ffd",
+    "execution_freeze_sha256": "88384034e1f917a8e9460eaae1b4570508c3448790fd5361fc4be1a9354ad6c7",
+    "collection_complete": true,
+    "regrade": {
+      "completed_outputs": 288,
+      "reconstructed_frame_hashes": 944,
+      "status": "PASS",
+      "scope": "Independent frozen-engine scoring from stored complete actual observations plus typed-reference and original-public-body frame reconstruction; no candidate/model rerun"
+    },
+    "model_cost": {
+      "catalog_bytes": 58058,
+      "catalog_scope": "INCLUDED_IN complete decision-request, not added twice",
+      "decision_request_bytes": 78999,
+      "proposal_bytes": 72728,
+      "actual_model_alias_artifact_bytes": 10947,
+      "host_decision_wall_ns": 175272280875,
+      "scope": "Observed prepared artifact sizes and captured ROOT workflow elapsed only; no total-provider-byte/token or per-task marginal-saving claim",
+      "extra_render_tool_provider_overhead": "UNAVAILABLE; not0; observed ROOT input-read/capture limitations retained separately in actual model capture artifact",
+      "provider_model_identifier": "UNAVAILABLE",
+      "provider_usage": "UNAVAILABLE",
+      "provider_billable_or_inference_call_count": "UNAVAILABLE",
+      "framework_provider_api_requests": 0
+    },
+    "arms": {
+      "RULES": {
+        "complete_tasks": 36,
+        "planned_tasks": 36,
+        "exact_stages": 9,
+        "stages": 40,
+        "stage_metrics": {
+          "skills": {
+            "selected": 66,
+            "allowed_selected": 28,
+            "raw_required_groups": 47,
+            "required_groups": 47,
+            "matched_groups": 21,
+            "missing_groups": 26,
+            "false_id_count": 38,
+            "precision": 0.42424242424242425,
+            "required_group_recall": 0.44680851063829785,
+            "mixed_f1": 0.43523316062176165,
+            "strict_group_precision": 0.3181818181818182,
+            "strict_group_f1": 0.37168141592920345
+          },
+          "agents": {
+            "selected": 51,
+            "allowed_selected": 25,
+            "raw_required_groups": 6,
+            "required_groups": 6,
+            "matched_groups": 5,
+            "missing_groups": 1,
+            "false_id_count": 26,
+            "precision": 0.49019607843137253,
+            "required_group_recall": 0.8333333333333334,
+            "mixed_f1": 0.6172839506172839,
+            "strict_group_precision": 0.09803921568627451,
+            "strict_group_f1": 0.17543859649122806
+          },
+          "sources": {
+            "selected": 157,
+            "allowed_selected": 93,
+            "raw_required_groups": 93,
+            "required_groups": 93,
+            "matched_groups": 66,
+            "missing_groups": 27,
+            "false_id_count": 64,
+            "precision": 0.5923566878980892,
+            "required_group_recall": 0.7096774193548387,
+            "mixed_f1": 0.6457314186523593,
+            "strict_group_precision": 0.42038216560509556,
+            "strict_group_f1": 0.528
+          }
+        },
+        "gates": {
+          "agent_required_group_recall": {
+            "status": "FAIL",
+            "recall": 0.8333333333333334,
+            "missing_groups": 1,
+            "required": 1.0
+          },
+          "source_required_group_recall": {
+            "status": "FAIL",
+            "recall": 0.7096774193548387,
+            "missing_groups": 27,
+            "required": 1.0
+          },
+          "first_attempt_complete": {
+            "status": "PASS",
+            "complete_tasks": 36,
+            "planned": 36
+          },
+          "skill_required_group_recall": {
+            "status": "FAIL",
+            "recall": 0.44680851063829785,
+            "missing_groups": 26,
+            "required": 1.0
+          },
+          "whole_stage_exact": {
+            "status": "FAIL",
+            "exact": 9,
+            "stages": 40,
+            "fraction": 0.225,
+            "required": 0.95
+          },
+          "mandatory_and_selected_dependencies": {
+            "status": "PASS",
+            "retained_tasks": 36,
+            "planned": 36
+          },
+          "identity_consistency": {
+            "status": "PASS",
+            "verified_outputs": 36,
+            "missing_or_failed": 0
+          }
+        },
+        "owner_gate": "FAIL",
+        "context_diagnostic": {
+          "planned_pairs": 36,
+          "comparable_pairs": 36,
+          "whole_cohort_comparability": "QUALIFIED",
+          "median_packet_reduction": 0.9327555745486964,
+          "body_reduction": {
+            "count": 36,
+            "minimum": 0.9237306486798845,
+            "median": 0.9609960539454976,
+            "maximum": 0.9876606912834143,
+            "sum": 34.51327044889
+          },
+          "hard_reduction_gate": null,
+          "all_incorrect_comparable_pairs_included": true
+        },
+        "bytes": {
+          "metadata_bytes": {
+            "count": 36,
+            "minimum": 42670,
+            "median": 46644.5,
+            "maximum": 59460,
+            "sum": 1722321
+          },
+          "page_frame_bytes": {
+            "count": 36,
+            "minimum": 11412,
+            "median": 34055.5,
+            "maximum": 66661,
+            "sum": 1303734
+          },
+          "total_context_bytes": {
+            "count": 36,
+            "minimum": 54368,
+            "median": 78519.5,
+            "maximum": 122862,
+            "sum": 3026055
+          },
+          "original_body_bytes": {
+            "count": 36,
+            "minimum": 9972,
+            "median": 31521.0,
+            "maximum": 61637,
+            "sum": 1201499
+          }
+        },
+        "logical_unique_deliveries_total_bytes": 3026055,
+        "request_plus_proposal_plus_logical_delivery_artifact_proxy_bytes": null,
+        "semantic_omissions": {
+          "required_root_skill_groups": 42,
+          "missing_root_skill_groups": 24,
+          "required_projected_prerequisite_groups": 5,
+          "missing_projected_prerequisite_groups": 2,
+          "missing_required_agent_groups": 1,
+          "missing_required_source_groups": 27
+        },
+        "selected_closure_retention": {
+          "verified_stages": 40,
+          "transitive_selected_skill_occurrences": 66,
+          "selected_body_plus_mandatory_source_occurrences": 157,
+          "complete_tasks": 36,
+          "planned_tasks": 36,
+          "scope": "Actual selected closure retention is separate from semantic required-root recall"
+        },
+        "scope_resolution": {
+          "raw_skill_candidates": 0,
+          "model_skill_decisions": {},
+          "actually_withheld_skills": 0,
+          "skill_OMIT_overridden_by_mandatory_or_dependency": 0,
+          "raw_required_guidance_occurrences": 0,
+          "guidance_only_context_agent_occurrences": 0,
+          "engagement_candidate_agent_occurrences": 0,
+          "executed_agents": "NOT_EXECUTED_BY_BENCHMARK",
+          "scope": "Completed observed contextRole/Skill decisions, not actualengagement/execution/provider evidence. Every candidate decision remains in frozenmodelproposal evenifcasefails."
+        },
+        "actual_selection_counts": {
+          "raw_candidate_agent_occurrences": 0,
+          "model_intended_use_agent_occurrences": 0,
+          "withheld_agent_occurrences": 0,
+          "model_assessment_decisions": {},
+          "explicit_model_skill_occurrences": 0,
+          "closure_added_skill_occurrences": 0,
+          "resolved_skill_occurrences": 66,
+          "agent_occurrences": 51
+        },
+        "families": {
+          "architecture": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 3
+          },
+          "code-audit": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 1
+          },
+          "data-analysis": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 1
+          },
+          "debugging": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 0
+          },
+          "documentation": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 0
+          },
+          "multi-stage": {
+            "tasks": 4,
+            "stages": 8,
+            "exact_stages": 0
+          },
+          "programming": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 3
+          },
+          "project-management": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 0
+          },
+          "testing": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 1
+          }
+        },
+        "failure_categories": {
+          "stages_missing_required_skill": 22,
+          "stages_with_unallowed_local_selection": 30,
+          "stages_failed_request_source_guard": 31,
+          "stages_missing_required_agent": 1
+        },
+        "failed_or_missing_cases": [],
+        "cache_equality": {
+          "status": "PASS",
+          "completed_pairs": 36,
+          "planned_pairs": 36,
+          "completed_scope_status": "PASS",
+          "scope": "Actual plan/quality/packet byte equality checked per successful case by driver; no success credit for absent cached output"
+        },
+        "owner_acceptance": {
+          "status": "FAIL",
+          "scope": "Full10preregconjunction:Skill/Agent/Source requiredR100,>=95exact,allplannedfirstcomplete,hostmandatory/selecteddeps,identity and completeeligiblecaches. RULESmodeldecisioncache NOT_APPLICABLE, never fabricatedsuccess/newcontrol defect."
+        },
+        "performance_modes": {
+          "fresh": {
+            "prepare_wall_ns": {
+              "count": 36,
+              "minimum": 202512833,
+              "median": 215373708.5,
+              "maximum": 239697041,
+              "sum": 7794489497
+            },
+            "setup_wall_ns": {
+              "count": 108,
+              "minimum": 1212459,
+              "median": 1370604.0,
+              "maximum": 4448166,
+              "sum": 165816123
+            },
+            "cold_boundary_plus_prepare_wall_ns": {
+              "count": 36,
+              "minimum": 203755041,
+              "median": 216851375.0,
+              "maximum": 241648916,
+              "sum": 7850765287
+            },
+            "python_traced_peak_bytes": {
+              "count": 36,
+              "minimum": 4055024,
+              "median": 4069917.5,
+              "maximum": 4141319,
+              "sum": 146770410
+            },
+            "cache_prime_traced_wall_ns": {
+              "count": 0,
+              "minimum": null,
+              "median": null,
+              "maximum": null,
+              "sum": 0
+            },
+            "decision_cache": {
+              "cases": 0,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 0,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "prime_process_cpu_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "stored_bytes_per_case": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            },
+            "scope": "Source-only; excludes model workflow. Python traced allocation excludes existing corpus and RSS/native heap; cached/decision reuse excludes initial prime."
+          },
+          "cached": {
+            "prepare_wall_ns": {
+              "count": 36,
+              "minimum": 33073875,
+              "median": 35166166.5,
+              "maximum": 39197500,
+              "sum": 1278984746
+            },
+            "setup_wall_ns": {
+              "count": 108,
+              "minimum": 1199500,
+              "median": 1358250.0,
+              "maximum": 2604500,
+              "sum": 152161834
+            },
+            "cold_boundary_plus_prepare_wall_ns": "NOT_A_COLD_MEASUREMENT",
+            "python_traced_peak_bytes": {
+              "count": 36,
+              "minimum": 2160183,
+              "median": 2160554.0,
+              "maximum": 2163223,
+              "sum": 77788796
+            },
+            "cache_prime_traced_wall_ns": {
+              "count": 36,
+              "minimum": 650708084,
+              "median": 688945916.5,
+              "maximum": 786641584,
+              "sum": 24851419126
+            },
+            "decision_cache": {
+              "cases": 0,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 0,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "prime_process_cpu_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "stored_bytes_per_case": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            },
+            "scope": "Source-only; excludes model workflow. Python traced allocation excludes existing corpus and RSS/native heap; cached/decision reuse excludes initial prime."
+          }
+        }
+      },
+      "AI_HOST": {
+        "complete_tasks": 36,
+        "planned_tasks": 36,
+        "exact_stages": 37,
+        "stages": 40,
+        "stage_metrics": {
+          "skills": {
+            "selected": 58,
+            "allowed_selected": 52,
+            "raw_required_groups": 47,
+            "required_groups": 47,
+            "matched_groups": 47,
+            "missing_groups": 0,
+            "false_id_count": 6,
+            "precision": 0.896551724137931,
+            "required_group_recall": 1.0,
+            "mixed_f1": 0.9454545454545454,
+            "strict_group_precision": 0.8103448275862069,
+            "strict_group_f1": 0.8952380952380952
+          },
+          "agents": {
+            "selected": 8,
+            "allowed_selected": 8,
+            "raw_required_groups": 6,
+            "required_groups": 6,
+            "matched_groups": 6,
+            "missing_groups": 0,
+            "false_id_count": 0,
+            "precision": 1.0,
+            "required_group_recall": 1.0,
+            "mixed_f1": 1.0,
+            "strict_group_precision": 0.75,
+            "strict_group_f1": 0.8571428571428571
+          },
+          "sources": {
+            "selected": 106,
+            "allowed_selected": 100,
+            "raw_required_groups": 93,
+            "required_groups": 93,
+            "matched_groups": 93,
+            "missing_groups": 0,
+            "false_id_count": 6,
+            "precision": 0.9433962264150944,
+            "required_group_recall": 1.0,
+            "mixed_f1": 0.970873786407767,
+            "strict_group_precision": 0.8773584905660378,
+            "strict_group_f1": 0.9346733668341709
+          }
+        },
+        "gates": {
+          "agent_required_group_recall": {
+            "status": "PASS",
+            "recall": 1.0,
+            "missing_groups": 0,
+            "required": 1.0
+          },
+          "source_required_group_recall": {
+            "status": "PASS",
+            "recall": 1.0,
+            "missing_groups": 0,
+            "required": 1.0
+          },
+          "first_attempt_complete": {
+            "status": "PASS",
+            "complete_tasks": 36,
+            "planned": 36
+          },
+          "skill_required_group_recall": {
+            "status": "PASS",
+            "recall": 1.0,
+            "missing_groups": 0,
+            "required": 1.0
+          },
+          "whole_stage_exact": {
+            "status": "FAIL",
+            "exact": 37,
+            "stages": 40,
+            "fraction": 0.925,
+            "required": 0.95
+          },
+          "mandatory_and_selected_dependencies": {
+            "status": "PASS",
+            "retained_tasks": 36,
+            "planned": 36
+          },
+          "identity_consistency": {
+            "status": "PASS",
+            "verified_outputs": 36,
+            "missing_or_failed": 0
+          }
+        },
+        "owner_gate": "FAIL",
+        "context_diagnostic": {
+          "planned_pairs": 36,
+          "comparable_pairs": 36,
+          "whole_cohort_comparability": "QUALIFIED",
+          "median_packet_reduction": 0.9513027191688084,
+          "body_reduction": {
+            "count": 36,
+            "minimum": 0.9306761500663863,
+            "median": 0.9804974082749591,
+            "maximum": 0.9940642134061912,
+            "sum": 35.147977662535006
+          },
+          "hard_reduction_gate": null,
+          "all_incorrect_comparable_pairs_included": true
+        },
+        "bytes": {
+          "metadata_bytes": {
+            "count": 36,
+            "minimum": 27846,
+            "median": 39073.5,
+            "maximum": 55644,
+            "sum": 1481198
+          },
+          "page_frame_bytes": {
+            "count": 36,
+            "minimum": 5710,
+            "median": 17297.0,
+            "maximum": 61322,
+            "sum": 755942
+          },
+          "total_context_bytes": {
+            "count": 36,
+            "minimum": 37991,
+            "median": 56862.5,
+            "maximum": 113957,
+            "sum": 2237140
+          },
+          "original_body_bytes": {
+            "count": 36,
+            "minimum": 4797,
+            "median": 15761.0,
+            "maximum": 56024,
+            "sum": 688561
+          }
+        },
+        "logical_unique_deliveries_total_bytes": 2237140,
+        "request_plus_proposal_plus_logical_delivery_artifact_proxy_bytes": 2388867,
+        "semantic_omissions": {
+          "required_root_skill_groups": 42,
+          "missing_root_skill_groups": 0,
+          "required_projected_prerequisite_groups": 5,
+          "missing_projected_prerequisite_groups": 0,
+          "missing_required_agent_groups": 0,
+          "missing_required_source_groups": 0
+        },
+        "selected_closure_retention": {
+          "verified_stages": 40,
+          "transitive_selected_skill_occurrences": 58,
+          "selected_body_plus_mandatory_source_occurrences": 106,
+          "complete_tasks": 36,
+          "planned_tasks": 36,
+          "scope": "Actual selected closure retention is separate from semantic required-root recall"
+        },
+        "scope_resolution": {
+          "raw_skill_candidates": 60,
+          "model_skill_decisions": {
+            "USE": 58,
+            "OMIT": 2
+          },
+          "actually_withheld_skills": 2,
+          "skill_OMIT_overridden_by_mandatory_or_dependency": 0,
+          "raw_required_guidance_occurrences": 8,
+          "guidance_only_context_agent_occurrences": 3,
+          "engagement_candidate_agent_occurrences": 5,
+          "executed_agents": "NOT_EXECUTED_BY_BENCHMARK",
+          "scope": "Completed observed contextRole/Skill decisions, not actualengagement/execution/provider evidence. Every candidate decision remains in frozenmodelproposal evenifcasefails."
+        },
+        "actual_selection_counts": {
+          "raw_candidate_agent_occurrences": 8,
+          "model_intended_use_agent_occurrences": 5,
+          "withheld_agent_occurrences": 0,
+          "model_assessment_decisions": {
+            "USE": 5,
+            "OMIT": 3
+          },
+          "explicit_model_skill_occurrences": 60,
+          "closure_added_skill_occurrences": 0,
+          "resolved_skill_occurrences": 58,
+          "agent_occurrences": 8
+        },
+        "families": {
+          "architecture": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "code-audit": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "data-analysis": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "debugging": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "documentation": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 3
+          },
+          "multi-stage": {
+            "tasks": 4,
+            "stages": 8,
+            "exact_stages": 6
+          },
+          "programming": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "project-management": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "testing": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          }
+        },
+        "failure_categories": {
+          "stages_with_unallowed_local_selection": 3,
+          "stages_failed_request_source_guard": 3
+        },
+        "failed_or_missing_cases": [],
+        "cache_equality": {
+          "status": "PASS",
+          "completed_pairs": 36,
+          "planned_pairs": 36,
+          "completed_scope_status": "PASS",
+          "scope": "Actual plan/quality/packet byte equality checked per successful case by driver; no success credit for absent cached output"
+        },
+        "decision_cache_equality": {
+          "status": "PASS",
+          "planned_pairs": 36,
+          "completed_pairs": 36,
+          "completed_scope_status": "PASS",
+          "scope": "Actual fresh vs revalidated decision-reuse plan/quality/packet byte equality checked per successful case by driver; C08delivery cold, not existing primed host"
+        },
+        "owner_acceptance": {
+          "status": "FAIL",
+          "scope": "Full10preregconjunction:Skill/Agent/Source requiredR100,>=95exact,allplannedfirstcomplete,hostmandatory/selecteddeps,identity and completeeligiblecaches. RULESmodeldecisioncache NOT_APPLICABLE, never fabricatedsuccess/newcontrol defect."
+        },
+        "performance_modes": {
+          "fresh": {
+            "prepare_wall_ns": {
+              "count": 36,
+              "minimum": 165807417,
+              "median": 171501667.0,
+              "maximum": 195759750,
+              "sum": 6330733623
+            },
+            "setup_wall_ns": {
+              "count": 108,
+              "minimum": 79587625,
+              "median": 82988854.0,
+              "maximum": 94973708,
+              "sum": 9170442538
+            },
+            "cold_boundary_plus_prepare_wall_ns": {
+              "count": 36,
+              "minimum": 245405458,
+              "median": 254832313.0,
+              "maximum": 286841667,
+              "sum": 9382348370
+            },
+            "python_traced_peak_bytes": {
+              "count": 36,
+              "minimum": 4523871,
+              "median": 4527055.0,
+              "maximum": 4591060,
+              "sum": 163381163
+            },
+            "cache_prime_traced_wall_ns": {
+              "count": 0,
+              "minimum": null,
+              "median": null,
+              "maximum": null,
+              "sum": 0
+            },
+            "decision_cache": {
+              "cases": 0,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 0,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "prime_process_cpu_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "stored_bytes_per_case": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            },
+            "scope": "Source-only; excludes model workflow. Python traced allocation excludes existing corpus and RSS/native heap; cached/decision reuse excludes initial prime."
+          },
+          "cached": {
+            "prepare_wall_ns": {
+              "count": 36,
+              "minimum": 39276750,
+              "median": 42130625.0,
+              "maximum": 49189458,
+              "sum": 1543976666
+            },
+            "setup_wall_ns": {
+              "count": 108,
+              "minimum": 80400583,
+              "median": 83140021.0,
+              "maximum": 97356542,
+              "sum": 9196970167
+            },
+            "cold_boundary_plus_prepare_wall_ns": "NOT_A_COLD_MEASUREMENT",
+            "python_traced_peak_bytes": {
+              "count": 36,
+              "minimum": 2237066,
+              "median": 2237619.0,
+              "maximum": 2239618,
+              "sum": 80561556
+            },
+            "cache_prime_traced_wall_ns": {
+              "count": 36,
+              "minimum": 794712750,
+              "median": 824239041.5,
+              "maximum": 958799375,
+              "sum": 30288454248
+            },
+            "decision_cache": {
+              "cases": 0,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 0,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "prime_process_cpu_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "stored_bytes_per_case": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            },
+            "scope": "Source-only; excludes model workflow. Python traced allocation excludes existing corpus and RSS/native heap; cached/decision reuse excludes initial prime."
+          },
+          "decision_reused": {
+            "prepare_wall_ns": {
+              "count": 36,
+              "minimum": 168118459,
+              "median": 172533916.5,
+              "maximum": 198933667,
+              "sum": 6322493122
+            },
+            "setup_wall_ns": {
+              "count": 108,
+              "minimum": 82349083,
+              "median": 85229687.5,
+              "maximum": 98512000,
+              "sum": 9396067669
+            },
+            "cold_boundary_plus_prepare_wall_ns": "NOT_A_COLD_MEASUREMENT",
+            "python_traced_peak_bytes": {
+              "count": 36,
+              "minimum": 4521738,
+              "median": 4527966.0,
+              "maximum": 4603307,
+              "sum": 163393424
+            },
+            "cache_prime_traced_wall_ns": {
+              "count": 0,
+              "minimum": null,
+              "median": null,
+              "maximum": null,
+              "sum": 0
+            },
+            "decision_cache": {
+              "cases": 36,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 144,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 36,
+                "minimum": 82560667,
+                "median": 85438208.5,
+                "maximum": 95678541,
+                "sum": 3132278998
+              },
+              "prime_process_cpu_ns": {
+                "count": 36,
+                "minimum": 82492000,
+                "median": 85402000.0,
+                "maximum": 95633000,
+                "sum": 3127899000
+              },
+              "stored_bytes_per_case": {
+                "count": 36,
+                "minimum": 1693,
+                "median": 2169.5,
+                "maximum": 7014,
+                "sum": 102095
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            },
+            "scope": "Source-only; excludes model workflow. Python traced allocation excludes existing corpus and RSS/native heap; cached/decision reuse excludes initial prime."
+          }
+        }
+      },
+      "HYBRID": {
+        "complete_tasks": 36,
+        "planned_tasks": 36,
+        "exact_stages": 37,
+        "stages": 40,
+        "stage_metrics": {
+          "skills": {
+            "selected": 58,
+            "allowed_selected": 52,
+            "raw_required_groups": 47,
+            "required_groups": 47,
+            "matched_groups": 47,
+            "missing_groups": 0,
+            "false_id_count": 6,
+            "precision": 0.896551724137931,
+            "required_group_recall": 1.0,
+            "mixed_f1": 0.9454545454545454,
+            "strict_group_precision": 0.8103448275862069,
+            "strict_group_f1": 0.8952380952380952
+          },
+          "agents": {
+            "selected": 8,
+            "allowed_selected": 8,
+            "raw_required_groups": 6,
+            "required_groups": 6,
+            "matched_groups": 6,
+            "missing_groups": 0,
+            "false_id_count": 0,
+            "precision": 1.0,
+            "required_group_recall": 1.0,
+            "mixed_f1": 1.0,
+            "strict_group_precision": 0.75,
+            "strict_group_f1": 0.8571428571428571
+          },
+          "sources": {
+            "selected": 106,
+            "allowed_selected": 100,
+            "raw_required_groups": 93,
+            "required_groups": 93,
+            "matched_groups": 93,
+            "missing_groups": 0,
+            "false_id_count": 6,
+            "precision": 0.9433962264150944,
+            "required_group_recall": 1.0,
+            "mixed_f1": 0.970873786407767,
+            "strict_group_precision": 0.8773584905660378,
+            "strict_group_f1": 0.9346733668341709
+          }
+        },
+        "gates": {
+          "agent_required_group_recall": {
+            "status": "PASS",
+            "recall": 1.0,
+            "missing_groups": 0,
+            "required": 1.0
+          },
+          "source_required_group_recall": {
+            "status": "PASS",
+            "recall": 1.0,
+            "missing_groups": 0,
+            "required": 1.0
+          },
+          "first_attempt_complete": {
+            "status": "PASS",
+            "complete_tasks": 36,
+            "planned": 36
+          },
+          "skill_required_group_recall": {
+            "status": "PASS",
+            "recall": 1.0,
+            "missing_groups": 0,
+            "required": 1.0
+          },
+          "whole_stage_exact": {
+            "status": "FAIL",
+            "exact": 37,
+            "stages": 40,
+            "fraction": 0.925,
+            "required": 0.95
+          },
+          "mandatory_and_selected_dependencies": {
+            "status": "PASS",
+            "retained_tasks": 36,
+            "planned": 36
+          },
+          "identity_consistency": {
+            "status": "PASS",
+            "verified_outputs": 36,
+            "missing_or_failed": 0
+          }
+        },
+        "owner_gate": "FAIL",
+        "context_diagnostic": {
+          "planned_pairs": 36,
+          "comparable_pairs": 36,
+          "whole_cohort_comparability": "QUALIFIED",
+          "median_packet_reduction": 0.9513027191688084,
+          "body_reduction": {
+            "count": 36,
+            "minimum": 0.9306761500663863,
+            "median": 0.9804974082749591,
+            "maximum": 0.9940642134061912,
+            "sum": 35.147977662535006
+          },
+          "hard_reduction_gate": null,
+          "all_incorrect_comparable_pairs_included": true
+        },
+        "bytes": {
+          "metadata_bytes": {
+            "count": 36,
+            "minimum": 27846,
+            "median": 39073.5,
+            "maximum": 55644,
+            "sum": 1481198
+          },
+          "page_frame_bytes": {
+            "count": 36,
+            "minimum": 5710,
+            "median": 17297.0,
+            "maximum": 61322,
+            "sum": 755942
+          },
+          "total_context_bytes": {
+            "count": 36,
+            "minimum": 37991,
+            "median": 56862.5,
+            "maximum": 113957,
+            "sum": 2237140
+          },
+          "original_body_bytes": {
+            "count": 36,
+            "minimum": 4797,
+            "median": 15761.0,
+            "maximum": 56024,
+            "sum": 688561
+          }
+        },
+        "logical_unique_deliveries_total_bytes": 2237140,
+        "request_plus_proposal_plus_logical_delivery_artifact_proxy_bytes": 2388867,
+        "semantic_omissions": {
+          "required_root_skill_groups": 42,
+          "missing_root_skill_groups": 0,
+          "required_projected_prerequisite_groups": 5,
+          "missing_projected_prerequisite_groups": 0,
+          "missing_required_agent_groups": 0,
+          "missing_required_source_groups": 0
+        },
+        "selected_closure_retention": {
+          "verified_stages": 40,
+          "transitive_selected_skill_occurrences": 58,
+          "selected_body_plus_mandatory_source_occurrences": 106,
+          "complete_tasks": 36,
+          "planned_tasks": 36,
+          "scope": "Actual selected closure retention is separate from semantic required-root recall"
+        },
+        "scope_resolution": {
+          "raw_skill_candidates": 60,
+          "model_skill_decisions": {
+            "USE": 58,
+            "OMIT": 2
+          },
+          "actually_withheld_skills": 2,
+          "skill_OMIT_overridden_by_mandatory_or_dependency": 0,
+          "raw_required_guidance_occurrences": 8,
+          "guidance_only_context_agent_occurrences": 3,
+          "engagement_candidate_agent_occurrences": 5,
+          "executed_agents": "NOT_EXECUTED_BY_BENCHMARK",
+          "scope": "Completed observed contextRole/Skill decisions, not actualengagement/execution/provider evidence. Every candidate decision remains in frozenmodelproposal evenifcasefails."
+        },
+        "actual_selection_counts": {
+          "raw_candidate_agent_occurrences": 8,
+          "model_intended_use_agent_occurrences": 5,
+          "withheld_agent_occurrences": 0,
+          "model_assessment_decisions": {
+            "USE": 5,
+            "OMIT": 3
+          },
+          "explicit_model_skill_occurrences": 60,
+          "closure_added_skill_occurrences": 0,
+          "resolved_skill_occurrences": 58,
+          "agent_occurrences": 8
+        },
+        "families": {
+          "architecture": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "code-audit": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "data-analysis": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "debugging": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "documentation": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 3
+          },
+          "multi-stage": {
+            "tasks": 4,
+            "stages": 8,
+            "exact_stages": 6
+          },
+          "programming": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "project-management": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          },
+          "testing": {
+            "tasks": 4,
+            "stages": 4,
+            "exact_stages": 4
+          }
+        },
+        "failure_categories": {
+          "stages_with_unallowed_local_selection": 3,
+          "stages_failed_request_source_guard": 3
+        },
+        "failed_or_missing_cases": [],
+        "cache_equality": {
+          "status": "PASS",
+          "completed_pairs": 36,
+          "planned_pairs": 36,
+          "completed_scope_status": "PASS",
+          "scope": "Actual plan/quality/packet byte equality checked per successful case by driver; no success credit for absent cached output"
+        },
+        "decision_cache_equality": {
+          "status": "PASS",
+          "planned_pairs": 36,
+          "completed_pairs": 36,
+          "completed_scope_status": "PASS",
+          "scope": "Actual fresh vs revalidated decision-reuse plan/quality/packet byte equality checked per successful case by driver; C08delivery cold, not existing primed host"
+        },
+        "owner_acceptance": {
+          "status": "FAIL",
+          "scope": "Full10preregconjunction:Skill/Agent/Source requiredR100,>=95exact,allplannedfirstcomplete,hostmandatory/selecteddeps,identity and completeeligiblecaches. RULESmodeldecisioncache NOT_APPLICABLE, never fabricatedsuccess/newcontrol defect."
+        },
+        "performance_modes": {
+          "fresh": {
+            "prepare_wall_ns": {
+              "count": 36,
+              "minimum": 170786417,
+              "median": 179020354.0,
+              "maximum": 496569084,
+              "sum": 6830606084
+            },
+            "setup_wall_ns": {
+              "count": 108,
+              "minimum": 76616708,
+              "median": 85756312.5,
+              "maximum": 588219834,
+              "sum": 9950007163
+            },
+            "cold_boundary_plus_prepare_wall_ns": {
+              "count": 36,
+              "minimum": 252377167,
+              "median": 266118333.0,
+              "maximum": 581376917,
+              "sum": 10005509374
+            },
+            "python_traced_peak_bytes": {
+              "count": 36,
+              "minimum": 4524941,
+              "median": 4527322.0,
+              "maximum": 4586288,
+              "sum": 163387270
+            },
+            "cache_prime_traced_wall_ns": {
+              "count": 0,
+              "minimum": null,
+              "median": null,
+              "maximum": null,
+              "sum": 0
+            },
+            "decision_cache": {
+              "cases": 0,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 0,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "prime_process_cpu_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "stored_bytes_per_case": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            },
+            "scope": "Source-only; excludes model workflow. Python traced allocation excludes existing corpus and RSS/native heap; cached/decision reuse excludes initial prime."
+          },
+          "cached": {
+            "prepare_wall_ns": {
+              "count": 36,
+              "minimum": 40289334,
+              "median": 43296416.5,
+              "maximum": 47617166,
+              "sum": 1564950421
+            },
+            "setup_wall_ns": {
+              "count": 108,
+              "minimum": 77611917,
+              "median": 85420812.5,
+              "maximum": 101411167,
+              "sum": 9380912086
+            },
+            "cold_boundary_plus_prepare_wall_ns": "NOT_A_COLD_MEASUREMENT",
+            "python_traced_peak_bytes": {
+              "count": 36,
+              "minimum": 2237224,
+              "median": 2237641.0,
+              "maximum": 2239307,
+              "sum": 80561476
+            },
+            "cache_prime_traced_wall_ns": {
+              "count": 36,
+              "minimum": 792360250,
+              "median": 855942312.5,
+              "maximum": 1102111625,
+              "sum": 31084100330
+            },
+            "decision_cache": {
+              "cases": 0,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 0,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "prime_process_cpu_ns": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "stored_bytes_per_case": {
+                "count": 0,
+                "minimum": null,
+                "median": null,
+                "maximum": null,
+                "sum": 0
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            },
+            "scope": "Source-only; excludes model workflow. Python traced allocation excludes existing corpus and RSS/native heap; cached/decision reuse excludes initial prime."
+          },
+          "decision_reused": {
+            "prepare_wall_ns": {
+              "count": 36,
+              "minimum": 160429458,
+              "median": 179079479.0,
+              "maximum": 390599375,
+              "sum": 6671557203
+            },
+            "setup_wall_ns": {
+              "count": 108,
+              "minimum": 78037000,
+              "median": 87813312.5,
+              "maximum": 763099666,
+              "sum": 11215890083
+            },
+            "cold_boundary_plus_prepare_wall_ns": "NOT_A_COLD_MEASUREMENT",
+            "python_traced_peak_bytes": {
+              "count": 36,
+              "minimum": 4524479,
+              "median": 4527010.0,
+              "maximum": 4602954,
+              "sum": 163363383
+            },
+            "cache_prime_traced_wall_ns": {
+              "count": 0,
+              "minimum": null,
+              "median": null,
+              "maximum": null,
+              "sum": 0
+            },
+            "decision_cache": {
+              "cases": 36,
+              "capacity_per_case": 32,
+              "maximum_distinct_entries_per_case": 1,
+              "final_counters_summed": {
+                "HIT": 144,
+                "MISS": 0,
+                "REJECTED": 0,
+                "EVICTED": 0
+              },
+              "prime_wall_ns": {
+                "count": 36,
+                "minimum": 81708125,
+                "median": 86432312.5,
+                "maximum": 487490292,
+                "sum": 3579557960
+              },
+              "prime_process_cpu_ns": {
+                "count": 36,
+                "minimum": 81659000,
+                "median": 86263500.0,
+                "maximum": 487491000,
+                "sum": 3561554000
+              },
+              "stored_bytes_per_case": {
+                "count": 36,
+                "minimum": 1693,
+                "median": 2169.5,
+                "maximum": 7014,
+                "sum": 102095
+              },
+              "scope": "Per-case freshDecisionCache remembers once, reuses in3untraced+1separateallocation sample; Session/revalidation+C08cold trials exclude separate prime, not complete cold end-to-end/provider latency; no new model choices or API calls"
+            },
+            "scope": "Source-only; excludes model workflow. Python traced allocation excludes existing corpus and RSS/native heap; cached/decision reuse excludes initial prime."
+          }
+        }
+      }
+    },
+    "full_reference": {
+      "status": "COMPLETE",
+      "metadata_bytes": 293102,
+      "frame_bytes": 874571,
+      "total_bytes": 1167673,
+      "body_bytes": 808149,
+      "scope": "One task-invariant all-eligible reference preparation,3trials; no repeated model decision",
+      "prepare_wall_ns_samples": [
+        453485666,
+        455092792,
+        455058042
+      ],
+      "cold_boundary_plus_prepare_wall_ns_samples": [
+        454648791,
+        456196126,
+        456140084
+      ],
+      "python_traced_peak_bytes": 4839556
+    }
+  },
+  "limitations": [
+    "Prior authoring07/08/09 evaluator knowledge and broad existing ROOT conversation context disclosed; not isolated inference",
+    "Current ROOT actual selection is cooperatively attested; JSON does not authenticate provider execution",
+    "AI/HYBRID32explicit serialization versus unchanged RULES legacy retrieval hints; no matched-budget/root-semantics claim",
+    "One immutable model choice set reused across AI/HYBRID; no feedback refinement",
+    "Byte reduction diagnostic, no90percent hard gate or token estimate",
+    "Python traced allocations are not RSS/native heap; pre-existing corpus excluded",
+    "Decision-reused trial totals exclude separate initial validation/remember prime and are not complete cold end-to-end/provider latency; per-case1entry/defaultcapacity32 cache, no additional model call",
+    "ContextRoleAgentIDs include declaredrequiredguidance independently from engagement candidates; neither is executedAgent. SkillUSE/OMIT cannotdrop hostmandatory or declareddependencies; labels/rationales are not semanticproof",
+    "Cached setup-plus-warm-prepare arithmetic excludes priming and is not a cold end-to-end measurement; report prepare and prime separately",
+    "Finite independently reviewed gold is a source-selection oracle, not task-execution or population-wide correctness proof"
+  ],
+  "tests": {
+    "normal": [
+      "----------------------------------------------------------------------",
+      "Ran 180 tests in 3.960s",
+      "",
+      "OK"
+    ],
+    "optimized": [
+      "----------------------------------------------------------------------",
+      "Ran 180 tests in 4.083s",
+      "",
+      "OK"
+    ]
+  },
+  "independent_code_review": {
+    "reviewer": "bp05_selector_review independentread-only",
+    "recorded_by": "Root from independentreviewmessages, notself-review",
+    "status": "PASS",
+    "new2_fingerprint": "829588ac00ec3971c6b3496c1711e5836a146559fbb40aa5d0d73b049c94fd41",
+    "normal_methods": 12,
+    "normal_seconds": 0.537,
+    "optimized_methods": 12,
+    "optimized_seconds": 0.505,
+    "receipts": [
+      "be8b2f"
+    ],
+    "scope": "GenericScope/RoleGuidance contracts; distinctnonmandatoryRoleBodybytes; ActorSkillclosure; emptybindingfailclosed; unknownSources stillpreparevalidated",
+    "limits": "No10gold/newqueries/modelread, no semantictruth/native/engagementqualification"
+  },
+  "implementation": {
+    "profile": "SCOPE_BASED opt-in; LEGACY/NEED_BASED retained",
+    "protocol": "host-proposal-1.2-scope-coverage",
+    "changes": [
+      "Closed optional Skill assessments, uncertainty stop, mandatory/dependency overrides",
+      "Required role guidance independent from engagement; nonempty source bindings",
+      "Additive required guidance retention and code/context-bound cache revalidation"
+    ],
+    "source_sha256": {
+      "src/arexon/cli/semantic.py": "ad550a1d1d59c9325dd4669afa5e96a819ac563b1d930901990cc946053ca7d4",
+      "tests/test_bp05_scope_selection.py": "190196a9c276bb7b8ea15c5893c10991b699f71312237e40ab88a8596895ff01"
+    }
+  },
+  "remaining_quality_issue": {
+    "stages": [
+      "h10-024/phase-1",
+      "h10-035/phase-1",
+      "h10-035/phase-2"
+    ],
+    "outside_frozen_allowed_skill_occurrences": 6,
+    "outside_frozen_allowed_source_occurrences": 6,
+    "missing_required_skill_agent_source_groups": 0,
+    "interpretation": "Independent review finds original trigger support for systematic-debugging/verification and living-docs guidance. Frozen allowed-set exact scores and FAIL remain unchanged; not proven objectively unnecessary instructions. No preregistered universal primary-facet-only rule found; future optional allowances need consistent pre-outcome adjudication."
+  },
+  "actual_client_comparison": {
+    "planned_trials": 27,
+    "admission": "BLOCKED",
+    "all_trial_results": "NOT_RUN",
+    "actual_quality_input_output_cache_tokens_total_wall_errors_corrections_context_preparation_cost": "UNAVAILABLE",
+    "prerequisites": [
+      "New admitted native isolation evidence without retrying the closed denied operation",
+      "Attested identical resolved model/reasoning, effective instruction/configuration and separated A/B/C arms",
+      "Reviewed shipping/integration route for actual BP05 modules; four modules absent from retained31-entry reference wheel",
+      "Admitted raw thread/turn usage counters including selection and child usage without double counting"
+    ],
+    "wheel_sha256": "4ca94f9b4b2b636ddb22c7e5fa1476ed32e27b31272e2ff9daa1774287e0b531",
+    "absent_wheel_modules": [
+      "arexon/cli/workflow.py",
+      "arexon/cli/semantic.py",
+      "arexon/cli/decisions.py",
+      "arexon/performance/acceptance.py"
+    ],
+    "scope": "Read-only retained artifact and existing admission evidence, no native/client execution or new diagnostics. Source demo is not substituted for arm C."
+  },
+  "accounting": {
+    "original_capabilities": 87,
+    "foundation_limitations": 11,
+    "full_integrated_bp05_acceptance_pass": 0,
+    "integrated_bp05_acceptance_partial": 6,
+    "status_promotions": 0,
+    "native_platform_distribution_qualification": "UNCHANGED",
+    "publication_pr11_merge_bp06": "NOT_PERFORMED",
+    "phase_summaries": {
+      "Overall": {
+        "total": 87,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 73,
+            "percent": "83.91"
+          },
+          "IN_PROGRESS": {
+            "count": 8,
+            "percent": "9.20"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 73,
+            "percent": "83.91"
+          },
+          "PARTIAL": {
+            "count": 11,
+            "percent": "12.64"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "3.45"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 6,
+              "percent": "6.90"
+            },
+            "BLOCKED": {
+              "count": 3,
+              "percent": "3.45"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 9,
+              "percent": "10.34"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 3,
+              "percent": "3.45"
+            },
+            "BLOCKED": {
+              "count": 6,
+              "percent": "6.90"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 87,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Foundation": {
+        "total": 9,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 6,
+              "percent": "66.67"
+            },
+            "BLOCKED": {
+              "count": 3,
+              "percent": "33.33"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 9,
+              "percent": "100.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 3,
+              "percent": "33.33"
+            },
+            "BLOCKED": {
+              "count": 6,
+              "percent": "66.67"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 9,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "MVP": {
+        "total": 8,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 5,
+            "percent": "62.50"
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": "37.50"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 5,
+            "percent": "62.50"
+          },
+          "PARTIAL": {
+            "count": 3,
+            "percent": "37.50"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Alpha": {
+        "total": 32,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 30,
+            "percent": "93.75"
+          },
+          "IN_PROGRESS": {
+            "count": 2,
+            "percent": "6.25"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 30,
+            "percent": "93.75"
+          },
+          "PARTIAL": {
+            "count": 2,
+            "percent": "6.25"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Beta": {
+        "total": 24,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "RC": {
+        "total": 2,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Stable": {
+        "total": 1,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Future": {
+        "total": 11,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      }
+    }
+  },
+  "observed_utc": "2026-12-14T14:51:13.037488+00:00",
+  "repository_revision": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+  "repository_branch": "feat/bp04-project-state-journal-rights",
+  "evidence_pins": {
+    "gold-suite-10.json": "c3a79d917361525d84b4f4f3a76de1431ac94ab52f955b6693439f5b97c428db",
+    "truth-freeze-10.json": "e0b168e91034f338a10be05de1abab60bd9d8b3f7252abc1ec7d1d618a71d2fb",
+    "protocol-10.json": "87c7abdfdc2c2e00c7a1e9dec135243e7b5fcae00f5c13b178dc0b7fc6c20b3f",
+    "proposal-shape-10.json": "f604c0a018d858d2e28268913fbad98b1a8d1013a3987d8cfe5cd47f2ac89dc5",
+    "metric-definition.json": "a37ac3c9a6c5a1a845b052a46b935c8165535e6f65a8d22a54f9631a14c0a612",
+    "independent_metrics.py": "698dfcbc9362839ab62899b28e1999beb8e7310d3f56a8f0ea7109f1062f948d",
+    "model-catalog-10.json": "36e50455c0576061ac041f1b460f285428d3396b6c10dfe9943811b02582ec8b",
+    "decision-request-10.json": "0b61969e100f70ee0d494ae938dc5d2a7f551e6f25965de672a8ea3c92274e80",
+    "model-proposal-10.json": "b31c0974cb383cb2ce082def1a23fe5dd56e3df7a97ec6d586cd06615a313450",
+    "method-freeze-10.json": "153226880d9b5cf9460c59ebff2d541e40235c2706e157bf23bf997c8d837a1b",
+    "execution-freeze-10.json": "88384034e1f917a8e9460eaae1b4570508c3448790fd5361fc4be1a9354ad6c7",
+    "raw-run-10.ndjson": "69457e939bbcb8bb7ed9fe84d720cfbe64b34f97466fae109cb48a8353f15ffd",
+    "completion-receipt-10.json": "0addb7deebc597326225d9085f2f034ffa32d667b34e14eb3dc69370d2fb6519",
+    "aggregate-10.json": "fd851b415ff488ac056773e188bdf802f8c75fa63d060161e1d5709fd62cc130",
+    "score_10.py": "d257cb01e1945799bc8f6a56cce21d9890b3156c0ab4012db27de9f5f9f62633",
+    "paired_known09.py": "727dbec0035ff2bde496c598ed232b9d8b4ff7b67b08d68a746022ff76e28a19",
+    "paired-method-freeze-10.json": "cce13e8351060840b799fd62b961ab402c9f38dc85e99158a52ffd1a4c942950",
+    "paired-known09-raw.ndjson": "0dc2cf7957941a858bb2d0d6615ee30d42c72f5fc65b634b72cbbb404aac3df2",
+    "known09_scope_feedback.py": "5d223a637e59647e124e9383fe9464df20554a77f0f101e14df2a077c5a13224",
+    "known09-root-feedback-directive.json": "1cd5b96c55929ae8f0730f1e11fead823e4cad6289027e374848fcaba48eab11",
+    "known09-expanded-root-proposal.json": "57212702eaa21982cf4c51928311caf4bff7ec34bf2518b9013f3a6f15c0d901",
+    "known09-scope-feedback-raw.ndjson": "02bdf1626ee54156a3cc9508260443945f9194571585633e1cbd73c2fa92fe25"
+  },
+  "source_freeze_file_sha256": "04cc552027c8605711fc3859ace9033fec766883f2ea185251098b44ae2374c7",
+  "paired_known09": {
+    "scope": "NEED_BASED_COMPATIBILITY_ONLY; sameimmutable09choices, notSCOPEcost/ownerSLA/providerlatency/newinference",
+    "status": "COLLECTION_COMPLETE",
+    "planned_pairs": 36,
+    "qualified_same_output_pairs": 36,
+    "whole_cohort_comparability": "QUALIFIED",
+    "latency": {
+      "median": 1.009107057777336,
+      "lower95": 0.9990901658108416,
+      "upper95": 1.0180467146798273,
+      "resamples": 10000,
+      "seed": 1009,
+      "case_pairs": 36,
+      "margin_ratio": 1.1,
+      "exploratory_guard": "SUPPORTED_WITHIN_COHORT",
+      "scope": "Pairedcase-level percentilebootstrap, fixedfiniteknowncohort/3trialmedians; exploratoryengineeringguard, notownerSLA/significance/populationequivalence"
+    },
+    "traced_peak": {
+      "median": 1.0003198282602872,
+      "lower95": 1.000196847436388,
+      "upper95": 1.0003830157962594,
+      "resamples": 10000,
+      "seed": 1009,
+      "case_pairs": 36,
+      "margin_ratio": 1.1,
+      "exploratory_guard": "SUPPORTED_WITHIN_COHORT",
+      "scope": "Pairedcase-level percentilebootstrap, fixedfiniteknowncohort/3trialmedians; exploratoryengineeringguard, notownerSLA/significance/populationequivalence"
+    },
+    "subset_scope": "All36planned retained. Unchanged-output subset statistics diagnostic only ifanyfailed/changedpair; never substitute forwholecohortguard.",
+    "source_inputs_unchanged": true,
+    "BEFORE09": {
+      "cases": 36,
+      "cold_wall_case_medians_ns": {
+        "count": 36,
+        "minimum": 267400542,
+        "median": 291242833.5,
+        "maximum": 306336500,
+        "sum": 10448319250
+      },
+      "cold_cpu_case_medians_ns": {
+        "count": 36,
+        "minimum": 266247000,
+        "median": 289242000.0,
+        "maximum": 303939000,
+        "sum": 10352477000
+      },
+      "separate_traced_peak_bytes": {
+        "count": 36,
+        "minimum": 4517732,
+        "median": 4526682.5,
+        "maximum": 4595164,
+        "sum": 163105103
+      },
+      "metadata_bytes": {
+        "count": 36,
+        "minimum": 27773,
+        "median": 40485.0,
+        "maximum": 52363,
+        "sum": 1465238
+      },
+      "frame_bytes": {
+        "count": 36,
+        "minimum": 5710,
+        "median": 22192.0,
+        "maximum": 67269,
+        "sum": 858715
+      },
+      "body_bytes": {
+        "count": 36,
+        "minimum": 4797,
+        "median": 20480.0,
+        "maximum": 61713,
+        "sum": 787016
+      }
+    },
+    "AFTER10": {
+      "cases": 36,
+      "cold_wall_case_medians_ns": {
+        "count": 36,
+        "minimum": 270955625,
+        "median": 295945479.0,
+        "maximum": 308827542,
+        "sum": 10537167128
+      },
+      "cold_cpu_case_medians_ns": {
+        "count": 36,
+        "minimum": 269270000,
+        "median": 293271000.0,
+        "maximum": 305756000,
+        "sum": 10445707000
+      },
+      "separate_traced_peak_bytes": {
+        "count": 36,
+        "minimum": 4516920,
+        "median": 4527368.0,
+        "maximum": 4568049,
+        "sum": 163044173
+      },
+      "metadata_bytes": {
+        "count": 36,
+        "minimum": 27773,
+        "median": 40485.0,
+        "maximum": 52363,
+        "sum": 1465238
+      },
+      "frame_bytes": {
+        "count": 36,
+        "minimum": 5710,
+        "median": 22192.0,
+        "maximum": 67269,
+        "sum": 858715
+      },
+      "body_bytes": {
+        "count": 36,
+        "minimum": 4797,
+        "median": 20480.0,
+        "maximum": 61713,
+        "sum": 787016
+      }
+    }
+  },
+  "known_feedback09": {
+    "scope": "KNOWN_FEEDBACK_ACTUAL_ROOT_LITERAL_ONLY, notunseen10/newinference/performanceclaim",
+    "planned_cases": 36,
+    "planned_stages": 40,
+    "complete_cases": 36,
+    "exact_stages": 40,
+    "raw_skill_candidate_occurrences": 55,
+    "raw_actor_candidate_occurrences": 14,
+    "skill_decisions": {
+      "USE": 54,
+      "OMIT": 1
+    },
+    "required_guidance_occurrences": 1,
+    "stage_metrics": {
+      "skills": {
+        "selected": 54,
+        "allowed_selected": 54,
+        "raw_required_groups": 50,
+        "required_groups": 50,
+        "matched_groups": 50,
+        "missing_groups": 0,
+        "false_id_count": 0,
+        "precision": 1.0,
+        "required_group_recall": 1.0,
+        "mixed_f1": 1.0,
+        "strict_group_precision": 0.9259259259259259,
+        "strict_group_f1": 0.9615384615384615
+      },
+      "agents": {
+        "selected": 11,
+        "allowed_selected": 11,
+        "raw_required_groups": 7,
+        "required_groups": 7,
+        "matched_groups": 7,
+        "missing_groups": 0,
+        "false_id_count": 0,
+        "precision": 1.0,
+        "required_group_recall": 1.0,
+        "mixed_f1": 1.0,
+        "strict_group_precision": 0.6363636363636364,
+        "strict_group_f1": 0.7777777777777778
+      },
+      "sources": {
+        "selected": 105,
+        "allowed_selected": 105,
+        "raw_required_groups": 97,
+        "required_groups": 97,
+        "matched_groups": 97,
+        "missing_groups": 0,
+        "false_id_count": 0,
+        "precision": 1.0,
+        "required_group_recall": 1.0,
+        "mixed_f1": 1.0,
+        "strict_group_precision": 0.9238095238095239,
+        "strict_group_f1": 0.9603960396039605
+      }
+    },
+    "missing_required_groups": {
+      "skills": 0,
+      "agents": 0,
+      "sources": 0
+    },
+    "evaluator_regrade": {
+      "observations": 36,
+      "artifact_refs": 144,
+      "reconstructed_frames": 112,
+      "status": "PASS"
+    },
+    "owner_frozen_oracle_acceptance": "PASS"
+  },
+  "final_checks": {
+    "status": "PASS",
+    "scope": "13 public/source file limited patterns and relative-file existence only; not comprehensive secret/security certification",
+    "documentation_security_embedded_payloads": "PASS",
+    "capability_register": "PASS",
+    "exact87_delta": "PASS",
+    "git_diff_check": "PASS",
+    "relative_file_links": "PASS",
+    "limited_private_path_patterns": "PASS",
+    "source_tests": "180normal/180optimized PASS at frozen source; not repeated unchanged",
+    "yaml_validation": "NOT_RUN: optional PyYAML unavailable, no installation",
+    "hosted_ci": "NOT_RUN: no publication",
+    "native_integrations": "NOT_RUN: admission BLOCKED"
+  },
+  "protected_integrity": {
+    "protected_runtime_source_manifest_wheel_bootstrap_state": "6/6UNCHANGED",
+    "canonical11_limitations_c09_and_known18truth": "5/5UNCHANGED"
+  },
+  "independent_public_draft_review": {
+    "reviewer": "bp05_selector_review",
+    "reviewer_type": "Independent AI read-only review; root records messages, not self-review",
+    "status": "PASS_BOUNDED_DRAFT_ONLY",
+    "fingerprint": "1200c6743ed788cb1375187b307fe46237c226891294be20d51e0869e5e98d23",
+    "map_receipt": "5cf446",
+    "files": 13,
+    "verified": [
+      "MAIN metrics/arithmetic and byte proxy; full reference",
+      "Oracle interpretation caveat and unchanged FAIL",
+      "Role guidance versus engagement and zero actor execution claim",
+      "87 exact IDs/status/phases/all axes/acceptance locators; five scope/evidence rows only",
+      "Canonical11/C09/known18truth unchanged",
+      "Limited13file privacy and relative links",
+      "ABC27NOT_RUN and current admission BLOCKED"
+    ],
+    "not_newly_verified": [
+      "Protected6 runtime/artifact hashes during paired timing",
+      "Final storage and checks",
+      "Paired/knownfeedback results not yet added"
+    ],
+    "planned_delta_review": "Paired and knownfeedback receipts, final checks/storage/review additions and minor MD spacing require explicit final delta review"
+  },
+  "storage": {
+    "before_free_bytes": 60211200000,
+    "after_free_bytes": 60211200000,
+    "owned_private_logical_bytes_at_inventory": 16568977,
+    "owned_private_files_at_inventory": 490,
+    "scope": "Owned package directory only; logical bytes, not APFS exclusive allocation. Measurement excludes this new inventory file and subsequent final receipts.",
+    "retention": "KEEP all evidence/rollback/uncommitted artifacts; no cleanup or global ledger mutation",
+    "hardware_admission": "Existing CRITICAL/unverified large-write admission unchanged; small source/evidence work only",
+    "attribution": "Hostwide free-space delta is not task usage; APFS exclusive allocation unknown"
+  },
+  "mechanical_derivation": {
+    "detail_summary_sha256": "c4cbeae593968111fcdee889096076ab0cd344bb9fc202607109cd46eb2d8b53",
+    "derivation_receipt_sha256": "360c504e44f4797351ee531eb873f6ba0da360666f175d39ff06a956d5f13e72",
+    "scope": "Frozen MAIN, paired compatibility and known-feedback derivation; summaries not self-authenticating provider/native evidence"
+  },
+  "independent_evidence_review": {
+    "reviewer": "bp04_resume_review",
+    "reviewer_type": "Independent AI read-only evaluator; root records messages, no reviewer-authored disk logs",
+    "status": "PASS_BOUNDED_EVIDENCE_INTEGRITY_NOT_OWNER_QUALITY",
+    "MAIN": {
+      "outputs": 288,
+      "original_frames": 944,
+      "typed_refs": 52774,
+      "manifest_pins": 878,
+      "owner_gate": "FAIL",
+      "exact_stages": "37/40",
+      "required_groups": {
+        "Skill": "47/47",
+        "Agent": "6/6",
+        "Source": "93/93"
+      }
+    },
+    "paired_known09": {
+      "outputs": 72,
+      "original_frames": 224,
+      "typed_refs": 13066,
+      "exact_client_pairs": "36/36",
+      "latency_ratio": 1.009107057777336,
+      "latency_lower_upper95": [
+        0.9990901658108416,
+        1.0180467146798273
+      ],
+      "peak_ratio": 1.0003198282602872,
+      "peak_lower_upper95": [
+        1.000196847436388,
+        1.0003830157962594
+      ],
+      "scope": "Recomputed3trial AB/BA medians and10000seed1009 bootstrap;10%exploratory NEED_ONLY, notSCOPE/ownerSLA/populationequivalence"
+    },
+    "known_feedback09": {
+      "outputs": 36,
+      "exact_stages": "40/40",
+      "original_frames": 112,
+      "typed_refs": 6533,
+      "required_groups": {
+        "Skill": "50/50",
+        "Agent": "7/7",
+        "Source": "97/97"
+      },
+      "outside_allowed_and_missing": 0,
+      "scope": "Literal ROOT feedback mechanically expanded; not unseen/new inference"
+    },
+    "derivation_receipt_sha256": "360c504e44f4797351ee531eb873f6ba0da360666f175d39ff06a956d5f13e72",
+    "detail_summary_sha256": "c4cbeae593968111fcdee889096076ab0cd344bb9fc202607109cd46eb2d8b53",
+    "public_projection_sha256": "0807c984d4550dc9c7934373d4edb542622c45674e57063321eefdb0c5eeca1f",
+    "tool_transcript_receipts": [
+      "c9aec8",
+      "0067ac",
+      "88f081"
+    ],
+    "limits": [
+      "Frozen optional allowance conflict unchanged",
+      "Native/provider/rights/platform/downstream qualification not granted",
+      "No candidate/model/preparation reruns"
+    ]
+  }
+}

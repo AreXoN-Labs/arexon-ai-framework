@@ -1,7 +1,7 @@
 """C03 same-handle metadata snapshots, no retention, subprocess or source execution.
 
-POSIX no-follow directory descriptors are the implemented safe handle backend.
-Windows returns UNAVAILABLE; it never falls back to check-then-pathname-open.
+POSIX uses no-follow directory descriptors. The Windows reader uses pinned
+local NTFS handles under an explicitly admitted operation.
 Git support is deliberately bounded to local loose objects, no fetch/filter/hooks.
 """
 import hashlib
@@ -9,8 +9,10 @@ import os
 import re
 import stat
 import zlib
+from contextlib import ExitStack
 from arexon.contracts.validation import ContractError, identity, validate_record
 from arexon.policies import portable_path
+from arexon.readers import windows_entry
 
 MAX_SOURCE_BYTES = 16*1024*1024
 
@@ -19,22 +21,31 @@ def _unchanged(info):
     return (info.st_dev,info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns,info.st_nlink)
 
 
-def _exact_entry(directory, name):
+class _MissingEntry(FileNotFoundError):
+    """The exact locator is absent under the held directory."""
+
+
+def _exact_entry(directory, name, *, allow_missing=False):
     with os.scandir(directory) as entries:
         for index, entry in enumerate(entries):
             if index >= 16384:raise ContractError('INCOMPLETE')
             if entry.name == name:return
+    if allow_missing:
+        try:
+            os.stat(name, dir_fd=directory, follow_symlinks=False)
+        except FileNotFoundError:
+            raise _MissingEntry(_unchanged(os.fstat(directory)), name) from None
     raise ContractError('DENIED')
 
 
-def _open(operation, parts):
+def _open(operation, parts, *, allow_missing=False):
     fd=os.dup(operation._root_fd)
     try:
         for part in parts[:-1]:
-            _exact_entry(fd,part)
+            _exact_entry(fd,part,allow_missing=allow_missing)
             child=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)
             os.close(fd);fd=child
-        _exact_entry(fd,parts[-1])
+        _exact_entry(fd,parts[-1],allow_missing=allow_missing)
         file=os.open(parts[-1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=fd)
         return fd,file
     except BaseException:
@@ -42,22 +53,97 @@ def _open(operation, parts):
         raise
 
 
-def _read(operation, parts, limit):
+def _read_windows(operation, parts, limit, *, allow_missing):
+    import msvcrt
+
+    root = operation._windows_root
+    if root is None or 'source.read' not in operation._windows_actions:
+        raise ContractError('UNAVAILABLE')
+    backend = root.backend
+    path, parent = root.path, root.handles[-1]
+    with ExitStack() as held:
+        for index, name in enumerate(parts):
+            operation.check_current()
+            directory = index < len(parts) - 1
+            options = dict(directory=directory, read=not directory, git_directory=index == 0)
+            previous = backend.source_metadata(parent) if allow_missing else None
+            try:
+                path, handle = windows_entry(backend, path, name, **options)
+            except FileNotFoundError:
+                if not allow_missing:
+                    raise
+                # Check twice against the same no-delete-share parent. A
+                # case-insensitive alias produces a denial, never absence.
+                try:
+                    _, alternate = windows_entry(backend, path, name, **options)
+                except FileNotFoundError:
+                    if previous != backend.source_metadata(parent):
+                        raise ContractError('DRIFT') from None
+                    operation.check_current()
+                    return None
+                else:
+                    backend.close_handle(alternate)
+                    raise ContractError('DRIFT')
+            if directory:
+                held.callback(backend.close_handle, handle)
+                parent = handle
+                continue
+            try:
+                fd = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+            except BaseException:
+                backend.close_handle(handle)
+                raise
+            held.callback(os.close, fd)  # The CRT owns the same native handle.
+        before = backend.source_metadata(handle)
+        if before[4] != 1:
+            raise ContractError('DENIED')
+        if before[3] > limit:
+            raise ContractError('INCOMPLETE')
+        data = _read_bytes(operation, fd, limit)
+        if before != backend.source_metadata(handle):
+            raise ContractError('DRIFT')
+        operation.check_current()
+        return data
+
+
+def _read_bytes(operation, fd, limit):
+    data = bytearray()
+    while True:
+        operation.check_current()
+        chunk = os.read(fd, min(65536, limit + 1 - len(data)))
+        if not chunk:
+            return bytes(data)
+        data.extend(chunk)
+        if len(data) > limit:
+            raise ContractError('INCOMPLETE')
+
+
+def _read(operation, parts, limit, *, allow_missing=False):
     """Return bounded same-opened bytes; no public retention or callback of raw data."""
     parent=file=None
     try:
+        if os.name == 'nt':
+            return _read_windows(operation, parts, limit, allow_missing=allow_missing)
         operation.check_current()
-        parent,file=_open(operation,parts)
+        try:
+            parent,file=_open(operation,parts,allow_missing=allow_missing)
+        except _MissingEntry as first:
+            # A detached ancestor could still appear empty on an open descriptor.
+            # Rewalk before treating absence as a current source observation.
+            try:
+                parent,file=_open(operation,parts,allow_missing=True)
+            except _MissingEntry as second:
+                if first.args!=second.args:raise ContractError('DRIFT') from None
+            else:
+                raise ContractError('DRIFT')
+            root_info=os.stat(operation._root,follow_symlinks=False)
+            if (root_info.st_dev,root_info.st_ino)!=operation._root_identity:raise ContractError('DRIFT')
+            operation.check_current()
+            return None
         before=os.fstat(file)
         if not stat.S_ISREG(before.st_mode) or before.st_nlink!=1:raise ContractError('DENIED')
         if before.st_size>limit:raise ContractError('INCOMPLETE')
-        data=bytearray()
-        while True:
-            operation.check_current()
-            chunk=os.read(file,min(65536,limit+1-len(data)))
-            if not chunk:break
-            data.extend(chunk)
-            if len(data)>limit:raise ContractError('INCOMPLETE')
+        data=_read_bytes(operation,file,limit)
         if _unchanged(before)!=_unchanged(os.fstat(file)):raise ContractError('DRIFT')
         # Rewalk under the original anchor to detect intermediate/file-name swaps.
         check_parent,check_file=_open(operation,parts)
@@ -69,7 +155,7 @@ def _read(operation, parts, limit):
         root_info=os.stat(operation._root,follow_symlinks=False)
         if (root_info.st_dev,root_info.st_ino)!=operation._root_identity:raise ContractError('DRIFT')
         operation.check_current()
-        return bytes(data)
+        return data
     except (OSError,ValueError) as error:
         if isinstance(error,ContractError):raise
         raise ContractError('DENIED') from None
@@ -97,8 +183,8 @@ def _verify(source, raw):
         except (UnicodeError,ValueError):raise ContractError('INVALID_INPUT') from None
 
 
-def snapshot(operation, cap, source):
-    """Return only verified Source metadata. Input claims never become grants."""
+def read_file(operation, cap, source):
+    """Verified in-memory FILE bytes for trusted paging; no disk retention/grant."""
     parts=_source(operation,cap,source)
     if source['source_kind']!='FILE' or source['git_provenance'] is not None or source['repository_revision'] is not None:
         raise ContractError('UNSUPPORTED')
@@ -106,6 +192,12 @@ def snapshot(operation, cap, source):
     raw=_read(operation,parts,MAX_SOURCE_BYTES)
     _verify(source,raw)
     operation.require(cap,'source.read',source['locator'],identity(source))
+    return raw
+
+
+def snapshot(operation, cap, source):
+    """Return only verified Source metadata. Input claims never become grants."""
+    read_file(operation,cap,source)
     return source.copy()
 
 

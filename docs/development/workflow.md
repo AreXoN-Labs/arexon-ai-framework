@@ -49,6 +49,35 @@ job; local execution of that payload is NOT_RUN if PyYAML is absent. Run
 changes. Scan staged/tracked content plus newly reachable commits before a push;
 review binary assets and recognize pattern-scan limits.
 
+## Run the retained macOS SM-01 regression
+
+Run the offline regression with the retained interpreter and explicit input
+paths. Use an admitted isolated daily-local installation, its exact wheel, a
+separate admitted previous installation, an inert BP05 fixture directory
+containing `request.json` and `source/`, and an existing writable scratch parent
+with room for the owned runtime-copy and lifecycle fixtures.
+
+```sh
+"$RETAINED_PYTHON" -I -S -B tools/test_local.py \
+  --app "$ISOLATED_CURRENT_APP" --wheel "$CURRENT_WHEEL" \
+  --previous-app "$ISOLATED_PREVIOUS_APP" \
+  --workflow-fixture "$INERT_BP05_FIXTURE" --temp-root "$REGRESSION_SCRATCH"
+```
+
+The runner separates reviewed source tests, admitted BP02–BP04 operators,
+installed-client tests, and previous-to-current lifecycle tests. Fresh
+interpreters prevent source fixtures from changing a later C09 process.
+`--temp-root` supplies the scratch parent for package tests that accept it.
+Some existing tests create their own temporary subdirectories under the native
+temporary root. Pass `--python-source` with the pinned archive to include the
+optional rebuild boundary test. The runner lists the historical 654-entry suite
+as NOT_RUN because it requires the matching source manifest. The nine
+historical passes are retained in the [native-library evidence](../reports/native-library.md).
+Current 840-entry checks require their own exact artifact. OS-specific and
+asset-dependent skips retain their reasons.
+Use the existing per-package
+qualification tools for formal package receipts and independent platform claims.
+
 ## Safe GitHub qualification
 
 Use a topic PR and existing CI only. Record each probe's head/base SHA and URLs.
@@ -92,3 +121,26 @@ nonapplicable source/runtime tests for a documentation-only stage.
 
 Stage 00 is a foundation proposal, not runtime implementation. Stop after the
 qualification report and owner review. Stage 01 requires a subsequent instruction.
+
+## Product capability progress (from BP04)
+
+After every implementation package, update the87 original planned IDs in
+[the progress register](../reports/capability-progress.csv). Keep implementation
+status separate from functional qualification. Preserve phase assignments and
+unresolved evidence; tests, contracts, components and aliases add no product rows.
+BP01 closes no UCF; candidate package closure still needs the original acceptance
+criteria and the approved integrated qualification gate.
+
+Run `python3 -B tools/check_capability_progress.py --write` after an intentional
+CSV update, inspect the diff, then run it without `--write` to validate all counts,
+percentages and derived documents. An independent review must assess semantic
+status/evidence changes; structural validation does not certify implementation.
+Report counts and percentages for all six statuses overall and for Foundation,
+MVP, Alpha, Beta, RC, Stable and Future in every package report.
+
+Maintain four distinct axes in the same87-ID register: implementation, functional
+qualification, per-platform qualification and ECC parity. Derive ECC associations
+from the existing1644-entry ledger without treating many-to-many links as product
+features. Native SQLite helper experiments do not qualify public product flows or
+the Windows safe filesystem backend. Preserve exact evidence scope and required
+skips independently from green job outcomes.
