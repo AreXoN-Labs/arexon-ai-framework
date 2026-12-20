@@ -1,0 +1,248 @@
+{
+  "format_version": "1.0",
+  "status": "PREPARED_NOT_RUN",
+  "scope": "Future matched downstream task trials; not source-selection holdout outcomes",
+  "inputs": {
+    "tasks.json": "59319ca5fd6d24beb22d9575cb68d746d7634c28da2f695039ebb4d83d8c7e54",
+    "fixture.py": "a90a60f50bfed116568e3f43a0580e8c5b5fb383ef633fa3f2ad5a42c1866fc5"
+  },
+  "arms": {
+    "A": "Codex with common mandatory safety/project guidance",
+    "B": "Same Codex with approved pinned ECC",
+    "C": "Same Codex with AreXoN hybrid discovery/selected guidance"
+  },
+  "trials": [
+    {
+      "task_id": "csv-decimal",
+      "repeat": 1,
+      "arm": "A",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "csv-decimal",
+      "repeat": 1,
+      "arm": "B",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "csv-decimal",
+      "repeat": 1,
+      "arm": "C",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "csv-decimal",
+      "repeat": 2,
+      "arm": "B",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "csv-decimal",
+      "repeat": 2,
+      "arm": "C",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "csv-decimal",
+      "repeat": 2,
+      "arm": "A",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "csv-decimal",
+      "repeat": 3,
+      "arm": "C",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "csv-decimal",
+      "repeat": 3,
+      "arm": "A",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "csv-decimal",
+      "repeat": 3,
+      "arm": "B",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "retry-fix",
+      "repeat": 1,
+      "arm": "B",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "retry-fix",
+      "repeat": 1,
+      "arm": "C",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "retry-fix",
+      "repeat": 1,
+      "arm": "A",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "retry-fix",
+      "repeat": 2,
+      "arm": "C",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "retry-fix",
+      "repeat": 2,
+      "arm": "A",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "retry-fix",
+      "repeat": 2,
+      "arm": "B",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "retry-fix",
+      "repeat": 3,
+      "arm": "A",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "retry-fix",
+      "repeat": 3,
+      "arm": "B",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "retry-fix",
+      "repeat": 3,
+      "arm": "C",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "flag-audit-docs",
+      "repeat": 1,
+      "arm": "C",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "flag-audit-docs",
+      "repeat": 1,
+      "arm": "A",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "flag-audit-docs",
+      "repeat": 1,
+      "arm": "B",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "flag-audit-docs",
+      "repeat": 2,
+      "arm": "A",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "flag-audit-docs",
+      "repeat": 2,
+      "arm": "B",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "flag-audit-docs",
+      "repeat": 2,
+      "arm": "C",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "flag-audit-docs",
+      "repeat": 3,
+      "arm": "B",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "flag-audit-docs",
+      "repeat": 3,
+      "arm": "C",
+      "status": "NOT_RUN"
+    },
+    {
+      "task_id": "flag-audit-docs",
+      "repeat": 3,
+      "arm": "A",
+      "status": "NOT_RUN"
+    }
+  ],
+  "required_equal_attestations": [
+    "resolved_model",
+    "reasoning",
+    "client_build",
+    "runtime",
+    "tool_policy",
+    "approval_policy",
+    "task_prompt_sha256",
+    "initial_fixture_sha256",
+    "resource_limits",
+    "common_safety_instruction_chain"
+  ],
+  "arm_specific_attestations": [
+    "effective_discovery",
+    "integration_revision",
+    "loaded_catalog_and_instruction_pins"
+  ],
+  "prerequisites": [
+    "Owner-accepted SM-01 trusted local macOS profile with standard platform controls; no extra confinement requirement",
+    "Effective configuration attested without disabling safety",
+    "Exact pristine reset and absent generated paths before every trial",
+    "Independent hidden acceptance harness frozen",
+    "Complete raw usage receipt channel or explicit UNAVAILABLE"
+  ],
+  "hidden_executable_probe_sha256": "d391eb37d3dbe0b9969f03f1cffcb360d7aa6a4c30048bcb7c9db6aa6c936279",
+  "acceptance_scope": "Executable probes plus independent manual rubric for all public acceptance items; probe PASS alone is not task PASS",
+  "measurements": [
+    "quality_items_passed_total",
+    "whole_task_correct",
+    "input_tokens_actual",
+    "output_tokens_actual",
+    "cached_input_tokens_actual",
+    "wall_time_ns",
+    "tool_errors_expected_vs_unexpected",
+    "correction_cycles",
+    "acceptance_failures",
+    "process_cpu",
+    "sampled_rss_with_interval"
+  ],
+  "unknown_measurement_rule": "UNAVAILABLE, never zero or byte-derived tokens; preserve all planned failed/blocked trials",
+  "publication": "No publication or native execution authorized by this plan",
+  "admission_status": "BLOCKED",
+  "admission_scope": "INTENSIVE-01: trusted local macOS candidate and existing native Codex task route executed. Original27matched trials remain NOT_RUN; exact optional A/B/C treatments and common-start receipts not yet materialized.",
+  "blocking_prerequisites": {
+    "common": "Instantiate original27task/arm/order records with exact common fixture/start/settings and actual input receipts; inherited native model/effort are observable after execution, not assumed equal",
+    "A": "Record common mandatory-only input treatment; no optional ECC/AreXoN guidance beyond common rules",
+    "B": "Materialize an approved licensed optional ECC treatment with exact source/instruction pins; common mandatory ECC rules alone do not define armB",
+    "C": "Current installed mvp-next candidate and automatic native catalog route are available. Record per-task catalog/decision/context receipts against the exact candidate",
+    "telemetry": "Parent input/output/cache/reasoning counters observable via exact native session; isolated selection and complete child/provider billing remain unknown. Preserve uncertainty; quality/time-only comparison remains permitted"
+  },
+  "daily_01_observability": {
+    "status": "AVAILABLE_OBSERVATION_ROUTE_27_NOT_RUN",
+    "previous_plan_sha256": "3cec9715c37fe8d22fa60cd1d0ac892024d9d2ee07cc2419963b91cbfa8bad0d",
+    "source": "Exact native-created thread ID and bounded0.177.4local session event log; observed turn_context model/effort/settings and base/common instruction hashes",
+    "settings_preflight": "compare_settings rejects changes, missing history or a later unfinished turn; PASS is observed settings only",
+    "treatment": "A retains common mandatory rules only; B adds declared pinned ECC optional guidance; C uses AreXoN context. Actual input/treatment/fixture hashes must be recorded before each trial; common mandatory ECC cannot count as B treatment. No global toggles/hooks.",
+    "tokens": "Reported parent/session totals now observable; child coverage/billing still UNKNOWN. No double-counting cache/reasoning; quality/time-only remains permitted.",
+    "executed_trials": 0,
+    "work_remaining": "Instantiate pinned A/B/C job treatments under the original task/order/fixture; capture source and client receipts. Two different real documentation tasks do not substitute for the27trials."
+  },
+  "intensive_01_observability": {
+    "status": "NATIVE_CURRENT_TASK_ROUTE_EXECUTED_27_NOT_RUN",
+    "previous_plan_sha256": "70987bd0c402f72fb9109970118cf92448577b5dd2e646c18eaef0a94e32c27b",
+    "candidate_sha256": "5fc3ff978c931195dff6ff479c78424fa5ff0af526ddb322e751489f7e23b18e",
+    "profile": "trusted-local-macos-v1",
+    "context_route": "Current native model chooses task-pinned project catalog guidance; two original frames observed in one real task",
+    "model_catalog": "Native cached model IDs/efforts available without architecture change; listing not invocation or equality proof",
+    "executed_trials": 0,
+    "work_remaining": "Pin and materialize the three optional input treatments, then execute the unchanged27actual trials with matching observed settings and same task fixture; no simulated substitution"
+  }
+}

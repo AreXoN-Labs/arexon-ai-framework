@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | GitHub Releases | [Alpha 1](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.1), [Alpha 2](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.2), [Alpha 3](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.3) | Three published pre-releases. Alpha 3 is the most recent published package. |
 | Public baseline for this audit | [`bcb362f`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/bcb362febeeb7ce22f70d8ca3a9fda78ba63292c) | BP01–BP03 merged. Subsequent verified changes are tracked on [`main`](https://github.com/AreXoN-Labs/arexon-ai-framework/commits/main/). A merge does not publish an archive. |
-| Lite development evidence | [PR #19](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/19), [`2e8c49b`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/2e8c49b8d1fa874731062eb92165c8d2046a335a) | The reviewed evidence for the 840-resource Lite build, including the latest retained local checks. |
+| Lite source reference | [PR #19](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/19), [`2e8c49b`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/2e8c49b8d1fa874731062eb92165c8d2046a335a) | The reviewed evidence for the 840-resource Lite build, including the latest retained local checks. |
 | Accepted local macOS arm64 installation | `0.1.0a9`, [installation qualification](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm01-local-qualification.md) | The accepted installation and the later isolated test build share a version label and have different wheel digests. Both are local Alpha evidence. |
 
 ## Foundation and qualification packages
@@ -42,10 +42,10 @@ GUI qualification remain open. [Daily Codex integration](https://github.com/AreX
 ## Capability register and qualification
 
 The [87-capability research catalog](../research/unified-capabilities/unified-capability-catalog.md)
-describes the requirements. The [development register](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/capability-progress.md)
+describes the requirements. The [development register](capability-progress.md)
 tracks implementation, formal qualification, platform scope and comparative
-evidence as separate axes. See its [machine-readable CSV](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/capability-progress.csv)
-and the [104-area comparative matrix](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/functional-comparison.md).
+evidence as separate axes. See its [machine-readable CSV](capability-progress.csv)
+and the [104-area comparative matrix](functional-comparison.md).
 
 The retained macOS scope records PASS for 10 of the 18 SM01_CORE capabilities
 (UCF-006, 011, 012, 019, 052, 053, 056, 065, 068 and 069). Eight retain local

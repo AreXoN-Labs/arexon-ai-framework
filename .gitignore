@@ -13,3 +13,6 @@ __pycache__/
 build/
 dist/
 *.egg-info/
+
+# Owned project change journals are local operational evidence, not source.
+.arexon-operations/

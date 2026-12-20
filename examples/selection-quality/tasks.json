@@ -1,0 +1,924 @@
+{
+  "format_version": "1.0",
+  "scope": "Original offline routing-quality tasks, not task execution or native delivery",
+  "oracle_provenance": "Manual source-grounded labels reviewed before matcher implementation; no matcher/gold-ID input coupling",
+  "splits": "Development and paraphrase texts both frozen before implementation. This is a finite authored suite, not a blinded external generalization claim.",
+  "cases": [
+    {
+      "case_id": "programming-01",
+      "family": "programming",
+      "split": "development",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Implement an asynchronous FastAPI endpoint with Pydantic request validation and pytest tests for invalid input.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/fastapi-patterns"
+            ],
+            [
+              "ecc/python-testing"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/api-design",
+            "ecc/error-handling",
+            "ecc/fastapi-patterns",
+            "ecc/python-patterns",
+            "ecc/python-testing",
+            "ecc/security-review",
+            "ecc/tdd-workflow"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/fastapi-reviewer",
+              "ecc/agent/python-reviewer"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/fastapi-reviewer",
+            "ecc/agent/python-reviewer"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "programming-02",
+      "family": "programming",
+      "split": "frozen-paraphrase",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Add a FastAPI route using async handlers and Pydantic schemas. Cover malformed requests with pytest fixtures.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/fastapi-patterns"
+            ],
+            [
+              "ecc/python-testing"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/api-design",
+            "ecc/error-handling",
+            "ecc/fastapi-patterns",
+            "ecc/python-patterns",
+            "ecc/python-testing",
+            "ecc/security-review",
+            "ecc/tdd-workflow"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/fastapi-reviewer",
+              "ecc/agent/python-reviewer"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/fastapi-reviewer",
+            "ecc/agent/python-reviewer"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "debugging-01",
+      "family": "debugging",
+      "split": "development",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Diagnose a TypeScript build failure and type errors. Identify the root cause and make a minimal correction without architectural redesign.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "sp/systematic-debugging"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/coding-standards",
+            "ecc/error-handling",
+            "sp/systematic-debugging",
+            "sp/verification-before-completion"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/build-error-resolver"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/build-error-resolver",
+            "ecc/agent/typescript-reviewer"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "debugging-02",
+      "family": "debugging",
+      "split": "frozen-paraphrase",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "The TypeScript compiler rejects the build. Investigate the failing type check, reproduce the bug, then apply the smallest fix.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "sp/systematic-debugging"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/coding-standards",
+            "ecc/error-handling",
+            "sp/systematic-debugging",
+            "sp/verification-before-completion"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/build-error-resolver"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/build-error-resolver",
+            "ecc/agent/typescript-reviewer"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "code-audit-01",
+      "family": "code-audit",
+      "split": "development",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Audit an authentication API for untrusted input, SSRF, injection and leaked secrets. Return security findings without executing repairs.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/security-review"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/api-design",
+            "ecc/security-review"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/security-reviewer"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/code-reviewer",
+            "ecc/agent/security-reviewer"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "code-audit-02",
+      "family": "code-audit",
+      "split": "frozen-paraphrase",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Inspect API authentication, unsafe URL fetching, SQL injection and credential handling for vulnerabilities; report evidence only.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/security-review"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/api-design",
+            "ecc/security-review"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/security-reviewer"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/code-reviewer",
+            "ecc/agent/security-reviewer"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "data-analysis-01",
+      "family": "data-analysis",
+      "split": "development",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Review machine-learning data contracts, dataset leakage and reproducible feature pipelines before training. Identify missing-value and split-validation checks.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/mle-workflow"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/mle-workflow",
+            "ecc/python-patterns",
+            "ecc/python-testing"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/mle-reviewer"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/mle-reviewer",
+            "ecc/agent/python-reviewer"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "data-analysis-02",
+      "family": "data-analysis",
+      "split": "frozen-paraphrase",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Evaluate ML dataset schemas, feature preparation and train-validation leakage. Require reproducible data contracts; no model training.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/mle-workflow"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/mle-workflow",
+            "ecc/python-patterns",
+            "ecc/python-testing"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/mle-reviewer"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/mle-reviewer",
+            "ecc/agent/python-reviewer"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "architecture-01",
+      "family": "architecture",
+      "split": "development",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Design Ports and Adapters boundaries for a service and write an architecture decision record comparing alternatives and consequences.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/hexagonal-architecture"
+            ],
+            [
+              "ecc/architecture-decision-records"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/api-design",
+            "ecc/architecture-decision-records",
+            "ecc/hexagonal-architecture",
+            "sp/brainstorming"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/architect",
+              "ecc/agent/code-architect"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/architect",
+            "ecc/agent/code-architect"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "architecture-02",
+      "family": "architecture",
+      "split": "frozen-paraphrase",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Specify hexagonal domain boundaries and dependency inversion, then capture the architecture choice and rejected alternatives in an ADR.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/hexagonal-architecture"
+            ],
+            [
+              "ecc/architecture-decision-records"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/api-design",
+            "ecc/architecture-decision-records",
+            "ecc/hexagonal-architecture",
+            "sp/brainstorming"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/architect",
+              "ecc/agent/code-architect"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/architect",
+            "ecc/agent/code-architect"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "documentation-01",
+      "family": "documentation",
+      "split": "development",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Update a stale project codemap and README after modules moved. Preserve documentation status, history and navigation links.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/living-docs-governance"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/living-docs-governance"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/doc-updater"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/doc-updater"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "documentation-02",
+      "family": "documentation",
+      "split": "frozen-paraphrase",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Repair project documentation navigation and stale README codemaps after a package relocation, retaining the documentation history.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/living-docs-governance"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/living-docs-governance"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/doc-updater"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/doc-updater"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "testing-01",
+      "family": "testing",
+      "split": "development",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Write failing-first pytest regression tests with fixtures, parametrization and coverage before implementing a fix.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/python-testing"
+            ],
+            [
+              "ecc/tdd-workflow",
+              "sp/test-driven-development"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/python-patterns",
+            "ecc/python-testing",
+            "ecc/tdd-workflow",
+            "sp/test-driven-development",
+            "sp/verification-before-completion"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/tdd-guide"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/pr-test-analyzer",
+            "ecc/agent/python-reviewer",
+            "ecc/agent/tdd-guide"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "testing-02",
+      "family": "testing",
+      "split": "frozen-paraphrase",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Use test-driven development for a Python bug: first a red pytest case, then fixtures and parameterized boundary tests.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/python-testing"
+            ],
+            [
+              "ecc/tdd-workflow",
+              "sp/test-driven-development"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/python-patterns",
+            "ecc/python-testing",
+            "ecc/tdd-workflow",
+            "sp/test-driven-development",
+            "sp/verification-before-completion"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/tdd-guide"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/pr-test-analyzer",
+            "ecc/agent/python-reviewer",
+            "ecc/agent/tdd-guide"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "project-management-01",
+      "family": "project-management",
+      "split": "development",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Triage a GitHub backlog and pull requests, organize issue dependencies, and plan the implementation sequence without posting updates.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/project-flow-ops"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/git-workflow",
+            "ecc/project-flow-ops",
+            "sp/writing-plans"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/planner"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/planner"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "project-management-02",
+      "family": "project-management",
+      "split": "frozen-paraphrase",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Prepare a read-only GitHub issue and PR triage plan. Identify blockers, dependency order and the next work items.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "ecc/project-flow-ops"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/git-workflow",
+            "ecc/project-flow-ops",
+            "sp/writing-plans"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/planner"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/planner"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi-stage-01",
+      "family": "multi-stage",
+      "split": "development",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Plan implementation steps and dependencies for a small feature before changing code.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          },
+          {
+            "stage_id": "s2",
+            "text": "Implement a FastAPI route with Pydantic validation and pytest regression tests.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          },
+          {
+            "stage_id": "s3",
+            "text": "Audit authentication and user-input boundaries for injection vulnerabilities.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          },
+          {
+            "stage_id": "s4",
+            "text": "Update the project README and codemap after the feature modules move.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "sp/writing-plans"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/project-flow-ops",
+            "sp/brainstorming",
+            "sp/writing-plans"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/planner"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/planner"
+          ]
+        },
+        {
+          "required_skills": [
+            [
+              "ecc/fastapi-patterns"
+            ],
+            [
+              "ecc/python-testing"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/api-design",
+            "ecc/fastapi-patterns",
+            "ecc/python-patterns",
+            "ecc/python-testing",
+            "ecc/tdd-workflow"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/fastapi-reviewer",
+              "ecc/agent/python-reviewer"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/fastapi-reviewer",
+            "ecc/agent/python-reviewer"
+          ]
+        },
+        {
+          "required_skills": [
+            [
+              "ecc/security-review"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/api-design",
+            "ecc/security-review"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/security-reviewer"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/code-reviewer",
+            "ecc/agent/security-reviewer"
+          ]
+        },
+        {
+          "required_skills": [
+            [
+              "ecc/living-docs-governance"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/living-docs-governance"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/doc-updater"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/doc-updater"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "multi-stage-02",
+      "family": "multi-stage",
+      "split": "frozen-paraphrase",
+      "intent": {
+        "format_version": "1.0",
+        "stages": [
+          {
+            "stage_id": "s1",
+            "text": "Break the feature into an ordered engineering plan.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          },
+          {
+            "stage_id": "s2",
+            "text": "Build an async FastAPI endpoint and use pytest to check Pydantic input errors.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          },
+          {
+            "stage_id": "s3",
+            "text": "Review unsafe API inputs and authentication for exploitable flaws.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          },
+          {
+            "stage_id": "s4",
+            "text": "Refresh developer documentation and README module maps.",
+            "skill_limit": 2,
+            "agent_limit": 1
+          }
+        ]
+      },
+      "gold_stages": [
+        {
+          "required_skills": [
+            [
+              "sp/writing-plans"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/project-flow-ops",
+            "sp/brainstorming",
+            "sp/writing-plans"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/planner"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/planner"
+          ]
+        },
+        {
+          "required_skills": [
+            [
+              "ecc/fastapi-patterns"
+            ],
+            [
+              "ecc/python-testing"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/api-design",
+            "ecc/fastapi-patterns",
+            "ecc/python-patterns",
+            "ecc/python-testing",
+            "ecc/tdd-workflow"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/fastapi-reviewer",
+              "ecc/agent/python-reviewer"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/fastapi-reviewer",
+            "ecc/agent/python-reviewer"
+          ]
+        },
+        {
+          "required_skills": [
+            [
+              "ecc/security-review"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/api-design",
+            "ecc/security-review"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/security-reviewer"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/code-reviewer",
+            "ecc/agent/security-reviewer"
+          ]
+        },
+        {
+          "required_skills": [
+            [
+              "ecc/living-docs-governance"
+            ]
+          ],
+          "allowed_skills": [
+            "ecc/living-docs-governance"
+          ],
+          "required_agents": [
+            [
+              "ecc/agent/doc-updater"
+            ]
+          ],
+          "allowed_agents": [
+            "ecc/agent/doc-updater"
+          ]
+        }
+      ]
+    }
+  ],
+  "profile_dependencies": {
+    "ecc/fastapi-patterns": [
+      "ecc/api-design"
+    ],
+    "ecc/python-testing": [
+      "ecc/tdd-workflow"
+    ],
+    "sp/systematic-debugging": [
+      "sp/verification-before-completion"
+    ]
+  },
+  "dependency_scope": "Host-curated benchmark guidance dependencies, not upstream native runtime requirements. Required/allowed sets are expanded through these declared edges before evaluation.",
+  "quarantined": [
+    "ecc/postgres-patterns",
+    "ecc/agent/database-reviewer"
+  ],
+  "oracle_revision": 2,
+  "oracle_revision_note": "Independent full-source pre-matcher review removed agent-eval/onboarding/plan-document-chain guidance from unrelated dataset/docs/new-feature cases. Prior v1 retained in local evidence; no matcher outcomes existed."
+}

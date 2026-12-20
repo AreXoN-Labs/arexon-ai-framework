@@ -1,0 +1,1114 @@
+{
+  "package": "DAILY-01",
+  "status": "PARTIAL",
+  "local_use": "Working repository daily entry and existing-client task handoff; bounded tested local scope",
+  "baseline": {
+    "owner_accepted": true,
+    "wheel_sha256": "2825bd17e2709a1586ff03b987d5eed7c5676d27b98319f30f8469ed08496da3",
+    "files_verified": 54,
+    "copies_or_rebuilds": 0,
+    "reference": "sm-01-local-mvp.md"
+  },
+  "implemented": [
+    "Repository ./arexon status/prepare/codex/observe entry using retained3.14.11 and installed baseline",
+    "Typed request and complete original-page job generation without test-fixture data dependency",
+    "Explicit user-guidance selection; original hybrid unchanged",
+    "Absent owned output before optional C06 state effects; partial-effects journal and no overwrite",
+    "Bounded native Codex session telemetry: actual latest cumulative totals, subset accounting, model/effort/settings history, time span and context linkage",
+    "Finite observed-settings/common-instruction comparison; does not qualify whole trials",
+    "Official App Server request builder preserves inherited permissions/instructions; no new model SDK"
+  ],
+  "tests": {
+    "daily_adapter": {
+      "methods": 6,
+      "status": "PASS",
+      "seconds": 2.26,
+      "scope": "Actual installed-baseline C09/FILE/optionalSQLite preparation, negative inputs/links/output collision and explicit license"
+    },
+    "telemetry": {
+      "methods": 8,
+      "status": "PASS",
+      "seconds": 0.004,
+      "scope": "Counts/subsets/consistency/reset/partial log/foreign ID/privacy/observed settings histories and last-turn completion"
+    },
+    "reference197_and_full_BP01_BP04": "Accepted SM-01 results retained; product code/artifact/runtime unchanged, no unnecessary rerun",
+    "initial_failures": "Daily schema MIT/visibility mismatch and epoch nanoseconds exceeding canonical integer limit corrected; failed partial job artifacts retained. Timestamp uses exact microseconds.",
+    "review_test_precision": "monitor-review-red.log was actually GREEN; not claimed as historical red proof. Current increasing-inconsistent-total and reset regression tests pass."
+  },
+  "real_tasks": [
+    {
+      "job": "daily-doc-03",
+      "task": "Create docs/development/daily-usage-example.md, at most180words, explaining the current daily launcher using tools/daily.py and supplied guidance. Run ./arexon status. Do not execute the codex subcommand or change configuration. Edit only that document, preserve unrelated work and report exact outcomes.",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "cli_version": "0.177.4",
+      "usage": {
+        "input_tokens": 1314908,
+        "cached_input_tokens": 1193344,
+        "output_tokens": 5808,
+        "reasoning_output_tokens": 1563,
+        "total_tokens": 1320716,
+        "cache_write_input_tokens": 0
+      },
+      "usage_scope": "CODEX_REPORTED_SESSION_TOTAL",
+      "child_usage": "UNKNOWN",
+      "observed_client_duration_ms": 178816,
+      "session_record_wall_ns": 178828000000,
+      "job_to_last_record_wall_ns": 203064961000,
+      "preparation_wall_ns": 76327417,
+      "context_bytes": 7457,
+      "instruction_bytes": 2289,
+      "selected_skills": 1,
+      "selected_agents": 0,
+      "linkage": "RECORDED_LAUNCH_AND_CLIENT_PREVIEW",
+      "status": "completed",
+      "independent_document_review": "PASS reported by native task; parent package review separate",
+      "billing": "NOT_QUALIFIED",
+      "native_client_reported_skills": [
+        "smc-nexus-efficient-execution"
+      ],
+      "native_review_agents_observed_at_least": 1,
+      "native_skill_agent_scope": "Native client self-reported skills and observed child activity; distinct from Framework-selected guidance, not complete activation/usage proof",
+      "errors_and_corrections_scope": "Native turn completed with error=null; full command-error/correction totals not established. Explicit recorded annotations are separate."
+    },
+    {
+      "job": "token-note-01",
+      "task": "Create docs/development/token-accounting.md, at most220words, explaining the actual counters in .local/arexon/jobs/daily-doc-03/usage.json. Explain cache and reasoning subsets, session scope and unknown child coverage. Validate the numeric arithmetic with Python. Edit only that document; no configuration or client launch, preserve unrelated work and omit personal paths and thread IDs from the public document.",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "cli_version": "0.177.4",
+      "usage": {
+        "input_tokens": 632848,
+        "cached_input_tokens": 560384,
+        "output_tokens": 3503,
+        "reasoning_output_tokens": 982,
+        "total_tokens": 636351,
+        "cache_write_input_tokens": 0
+      },
+      "usage_scope": "CODEX_REPORTED_SESSION_TOTAL",
+      "child_usage": "UNKNOWN",
+      "observed_client_duration_ms": 123305,
+      "session_record_wall_ns": 123316000000,
+      "job_to_last_record_wall_ns": 143512683000,
+      "preparation_wall_ns": 77495875,
+      "context_bytes": 6627,
+      "instruction_bytes": 1349,
+      "selected_skills": 1,
+      "selected_agents": 0,
+      "linkage": "RECORDED_LAUNCH_AND_CLIENT_PREVIEW",
+      "status": "completed",
+      "independent_document_review": "PASS reported by native task; parent package review separate",
+      "billing": "NOT_QUALIFIED",
+      "native_client_reported_skills": [
+        "smc-nexus-efficient-execution",
+        "arexon-code-review"
+      ],
+      "native_review_agents_observed_at_least": 1,
+      "native_skill_agent_scope": "Native client self-reported skills and observed child activity; distinct from Framework-selected guidance, not complete activation/usage proof",
+      "errors_and_corrections_scope": "Native turn completed with error=null; full command-error/correction totals not established. Explicit recorded annotations are separate."
+    }
+  ],
+  "settings_parity": {
+    "status": "PASS_OBSERVED_SETTINGS_ONLY",
+    "issues": [],
+    "scope": "Exact observed settings/common-instruction hashes only; task/treatment/child-cost/benchmark equality not inferred"
+  },
+  "capabilities": {
+    "denominator": 87,
+    "fully_verified": 0,
+    "partially_implemented": 15,
+    "not_implemented": 72,
+    "new_attribution": "UCF-056 IN_PROGRESS/PARTIAL for measured telemetry adapter, phase Alpha and original criteria preserved",
+    "phase_counts": [
+      {
+        "phase": "Overall",
+        "total": 87,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 72,
+            "percent": 82.76
+          },
+          "IN_PROGRESS": {
+            "count": 9,
+            "percent": 10.34
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": 6.9
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": 0.0
+          }
+        }
+      },
+      {
+        "phase": "Foundation",
+        "total": 9,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": 33.33
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": 66.67
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": 0.0
+          }
+        }
+      },
+      {
+        "phase": "MVP",
+        "total": 8,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 5,
+            "percent": 62.5
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": 37.5
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": 0.0
+          }
+        }
+      },
+      {
+        "phase": "Alpha",
+        "total": 32,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 29,
+            "percent": 90.62
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": 9.38
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": 0.0
+          }
+        }
+      },
+      {
+        "phase": "Beta",
+        "total": 24,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 24,
+            "percent": 100.0
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": 0.0
+          }
+        }
+      },
+      {
+        "phase": "RC",
+        "total": 2,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 2,
+            "percent": 100.0
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": 0.0
+          }
+        }
+      },
+      {
+        "phase": "Stable",
+        "total": 1,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 1,
+            "percent": 100.0
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": 0.0
+          }
+        }
+      },
+      {
+        "phase": "Future",
+        "total": 11,
+        "statuses": {
+          "NOT_STARTED": {
+            "count": 11,
+            "percent": 100.0
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": 0.0
+          }
+        }
+      }
+    ],
+    "all87": [
+      {
+        "id": "UCF-001",
+        "name": "Portable task command interface",
+        "phase": "MVP",
+        "implementation": "IN_PROGRESS",
+        "functional_qualification": "PARTIAL",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-002",
+        "name": "IDE workspace integration",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-003",
+        "name": "Optional graphical agent control",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-004",
+        "name": "Provider-neutral model routing",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-005",
+        "name": "Local inference endpoint integration",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-006",
+        "name": "Typed tool contracts",
+        "phase": "Foundation",
+        "implementation": "PARTIAL",
+        "functional_qualification": "PARTIAL",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-007",
+        "name": "Reversible artifact change sets",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-008",
+        "name": "Structural source context maps",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-009",
+        "name": "Project knowledge retrieval",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-010",
+        "name": "Instruction discovery",
+        "phase": "Foundation",
+        "implementation": "PARTIAL",
+        "functional_qualification": "PARTIAL",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-011",
+        "name": "Portable skill bundle manifests",
+        "phase": "Foundation",
+        "implementation": "PARTIAL",
+        "functional_qualification": "PARTIAL",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-012",
+        "name": "Skill metadata validation",
+        "phase": "MVP",
+        "implementation": "IN_PROGRESS",
+        "functional_qualification": "PARTIAL",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-013",
+        "name": "On-demand bundle installation",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-014",
+        "name": "Reusable task workflow recipes",
+        "phase": "MVP",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-015",
+        "name": "MCP client connectivity",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-016",
+        "name": "MCP server exports",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-017",
+        "name": "Tool registry discovery and publisher identity",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-018",
+        "name": "Scoped credential lifecycle and authentication integration",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-019",
+        "name": "Permission policy evaluation",
+        "phase": "Foundation",
+        "implementation": "PARTIAL",
+        "functional_qualification": "PARTIAL",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-020",
+        "name": "Sensitive-action human approval",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-021",
+        "name": "OS execution confinement",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-022",
+        "name": "Stateful graph workflow execution",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-023",
+        "name": "Agent delegation with task ownership",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-024",
+        "name": "Checkpoint representations and scope",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-025",
+        "name": "Conversation history persistence",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-026",
+        "name": "Semantic memory operations",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-027",
+        "name": "Versioned memory synchronization",
+        "phase": "Future",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-028",
+        "name": "Conversation compaction",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-029",
+        "name": "Learned prompt compression",
+        "phase": "Future",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-030",
+        "name": "Context, request and spend budgets",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-031",
+        "name": "Usage cost attribution",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-032",
+        "name": "Execution tracing and exporters",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-033",
+        "name": "Automated case evaluation",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-034",
+        "name": "Software patch benchmark adapter",
+        "phase": "RC",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-035",
+        "name": "Prompt/program optimization",
+        "phase": "Future",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-036",
+        "name": "Offline model and tool test doubles",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-037",
+        "name": "Extension and lifecycle hook contracts",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-038",
+        "name": "Cross-platform distribution",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-039",
+        "name": "Structured model outputs",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-040",
+        "name": "Execution cancellation",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-041",
+        "name": "Agent-to-agent interoperability",
+        "phase": "Future",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-042",
+        "name": "Client-to-agent interoperability",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-043",
+        "name": "Evidence-bound completion gates",
+        "phase": "MVP",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-044",
+        "name": "Digest-scoped configuration trust",
+        "phase": "MVP",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-045",
+        "name": "Sanitized evaluation and report export",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-046",
+        "name": "Application resource access control",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-047",
+        "name": "External durable workflow integration",
+        "phase": "Future",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-048",
+        "name": "Delegated context filtering",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-049",
+        "name": "Grounding and source-quality evaluation",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-050",
+        "name": "Specialist package quality evaluation",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-051",
+        "name": "Instruction hierarchy resolution",
+        "phase": "Foundation",
+        "implementation": "PARTIAL",
+        "functional_qualification": "PARTIAL",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-052",
+        "name": "Smart Reader complete-delivery qualification",
+        "phase": "MVP",
+        "implementation": "IN_PROGRESS",
+        "functional_qualification": "PARTIAL",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-053",
+        "name": "Immutable source and document snapshots",
+        "phase": "Foundation",
+        "implementation": "PARTIAL",
+        "functional_qualification": "PARTIAL",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-054",
+        "name": "Knowledge and context provenance",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-055",
+        "name": "Stale context and evidence invalidation",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-056",
+        "name": "Measured versus estimated token telemetry",
+        "phase": "Alpha",
+        "implementation": "IN_PROGRESS",
+        "functional_qualification": "PARTIAL",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-057",
+        "name": "Atomic durable checkpoint publication",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-058",
+        "name": "Safe resume and side-effect reconciliation",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-059",
+        "name": "Operation evidence journal",
+        "phase": "Foundation",
+        "implementation": "IN_PROGRESS",
+        "functional_qualification": "BLOCKED",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-060",
+        "name": "Independent verification and review workflow",
+        "phase": "MVP",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-061",
+        "name": "Critical hook failure contracts",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-062",
+        "name": "Supervised scheduling and background work",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-063",
+        "name": "Read-only project and environment diagnostics",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-064",
+        "name": "Guided repair with guarded rollback",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-065",
+        "name": "Ownership-aware install, uninstall and migration",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-066",
+        "name": "Verified update planning and rollback",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-067",
+        "name": "Dependency, license and rights intake",
+        "phase": "Foundation",
+        "implementation": "IN_PROGRESS",
+        "functional_qualification": "BLOCKED",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-068",
+        "name": "Privacy and publication checks",
+        "phase": "MVP",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-069",
+        "name": "Project-scoped workspace and state management",
+        "phase": "Foundation",
+        "implementation": "IN_PROGRESS",
+        "functional_qualification": "BLOCKED",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-070",
+        "name": "Task planning, work items and decision records",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-071",
+        "name": "Bounded loops, concurrency and backpressure",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-072",
+        "name": "Terminal multiplexer integration",
+        "phase": "Future",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-073",
+        "name": "Git worktree collaboration integration",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-074",
+        "name": "Notification and message connectors",
+        "phase": "Future",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-075",
+        "name": "Opt-in observation and learned procedure capture",
+        "phase": "Future",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-076",
+        "name": "Retention, deletion and derived-data invalidation",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-077",
+        "name": "Knowledge graph relationships",
+        "phase": "Future",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-078",
+        "name": "Remote compute and specialized control-plane brokerage",
+        "phase": "Future",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-079",
+        "name": "Browser and desktop interaction adapters",
+        "phase": "Future",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-080",
+        "name": "Multilingual user documentation and discovery metadata",
+        "phase": "Stable",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-081",
+        "name": "Cross-client capability negotiation and conformance",
+        "phase": "Alpha",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-082",
+        "name": "Instruction deduplication and conflict analysis",
+        "phase": "Alpha",
+        "implementation": "IN_PROGRESS",
+        "functional_qualification": "PARTIAL",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-083",
+        "name": "Dependency-compatible package selection",
+        "phase": "Alpha",
+        "implementation": "IN_PROGRESS",
+        "functional_qualification": "PARTIAL",
+        "current_balance": "PARTIAL_WITH_WORKING_SUBSETS"
+      },
+      {
+        "id": "UCF-084",
+        "name": "Non-destructive state import and migration",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-085",
+        "name": "Execution truth and evidence verification",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-086",
+        "name": "Controlled benchmark experiment orchestration",
+        "phase": "RC",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      },
+      {
+        "id": "UCF-088",
+        "name": "Curated host and task profiles",
+        "phase": "Beta",
+        "implementation": "NOT_STARTED",
+        "functional_qualification": "NOT_RUN",
+        "current_balance": "NOT_IMPLEMENTED"
+      }
+    ]
+  },
+  "working_subsets": [
+    "C09 runtime/artifact admission and lifecycle",
+    "C02/C03 exact project/file permissions and verified original pages",
+    "Typed task/catalog validation and existing dependency/hybrid context preparation",
+    "C06 metadata journal/state and explicit task preparation",
+    "Existing C08 context/task/page/handoff views and same-process cache",
+    "Daily explicit guidance handoff to existing Codex native task API",
+    "Actual session telemetry and observed configuration comparison"
+  ],
+  "not_qualified": [
+    "Standalone ./arexon codex launch NOT_RUN here; no old denied startup repeated",
+    "Direct App Server transport NOT_RUN; only request shapes and existing client route tested",
+    "Automatic semantic skill selection in the simple prepare entry; it uses explicit user guidance",
+    "Generic delivery/use proof, all planned client integrations, arbitrary licenses/executable extensions",
+    "Provider billing/child inclusion semantics/full total selection cost",
+    "Matched27A/B/C trial results and superiority",
+    "Full original UCF/BP08/platform/distribution qualification"
+  ],
+  "comparison": {
+    "trials": 27,
+    "run": 0,
+    "status": "PREPARED_NOT_RUN_SEPARATE_FROM_PRODUCT",
+    "previous_gap": "Actual model/effort/settings/counters now observed via authorized native-session records. Two same-profile real tasks pass observed-settings check.",
+    "remaining": "Instantiate pinned distinct optional A/B/C treatments and run original tasks/order/fixture; mandatory global ECC remains common, no fake clean baseline or agent stand-ins. Child costs unknown; quality/time-only permitted.",
+    "source": "examples/client-comparison/plan.json"
+  },
+  "limitations": "All11whole-ID statuses retained; L08 gains actual existing-client/local-telemetry observation. FS-P03-B and old Seatbelt diagnostics not retried; neither blocks these independent functions.",
+  "review": {
+    "status": "PASS_INDEPENDENT_SCOPED_FINAL_REVIEW",
+    "resolved_findings": [
+      "Output collision before metadata effects",
+      "Explicit MIT declaration rather than root-based license assumption",
+      "Inconsistent counter/reset rejection",
+      "Cautious launch/client-preview binding, not fabricated log prompt",
+      "Settings history and last-turn completion required for observed parity"
+    ],
+    "reviewed22_fingerprint": "e5cc03d35e3020d00c43a10662cbccb86267aaa8fb84ea61430960f1760110a2",
+    "reviewer_type": "Independent AI read-only review, not human GitHub approval",
+    "final_delta": "Report receipt pending-to-PASS only; external final manifest pins final content"
+  },
+  "safety": {
+    "new_runtime_or_dependencies": false,
+    "platform_or_global_config_changed": false,
+    "denied_operations_retried": false,
+    "baseline_app_mutated": false,
+    "publication": false,
+    "PR11_merge": false,
+    "BP06_started": false,
+    "other_projects_or_hardware_used": false
+  },
+  "evidence_scope": "Actual version0.177.4 owner-local Codex session reports, native task results and bounded integration tests. No provider cryptography, complete child-cost or generic product compliance inference."
+}

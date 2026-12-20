@@ -18,7 +18,7 @@ only the measurements it can observe.
 | Channel | Verified state |
 | --- | --- |
 | Published pre-release | [`v0.1.0-alpha.3`](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.3), Python package `0.1.0a3`. Installable BP01–BP03 build with runtime inspection and supplied skill and agent metadata. |
-| Development | The [Lite review stack](docs/reports/public-status.md#version-channels) includes project-local Codex support, the 840-entry catalog, optional cited memory and passive telemetry. Follow the [public verification record](docs/reports/public-status.md) for what has reached `main`. |
+| Development | The [Lite review stack](docs/reports/public-status.md#version-channels) includes project-local Codex support, the 840-entry catalog, optional cited memory and passive telemetry. Follow the [public verification record](docs/reports/public-status.md) for the source and qualification scope. |
 | Verified local installation | One accepted macOS arm64 installation of Lite `0.1.0a9`, with separate verification of a later development build carrying the same version label. |
 
 GitHub Releases is the source for published archives. There is no stable
@@ -41,6 +41,13 @@ admitted interpreter and `AREXON_APP` set to the installed application directory
 These commands reported `0.1.0a3` and returned `OK` for both inspections in the
 released-wheel smoke test on macOS arm64 with CPython 3.14.11. The skills example
 inspects supplied metadata. [Usage and lifecycle limits](docs/user-guide/usage.md)
+
+## Use the local Lite development build
+
+The [local macOS quick start](docs/user/quickstart.md) covers the exact build
+inputs, lifecycle and opt-in support. The [project integration guide](docs/user/codex-project.md)
+covers the interactive Codex CLI, project-local MCP, disconnect and native
+resume. Public GitHub archives remain on Alpha 3.
 
 ## Architecture and evidence
 

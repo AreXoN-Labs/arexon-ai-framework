@@ -126,6 +126,12 @@ and telemetry support bounded or optional. Current priorities are the remaining
 SM01_CORE criteria, verified continuity and privacy, and separately qualified
 public macOS distribution. Linux and Windows retain their own qualification
 tracks. [Architecture and evidence](docs/reports/public-status.md#lite-execution)
+The [SM-01 report](docs/reports/sm01-local-qualification.md) tracks the remaining
+criteria, the [capability register](docs/reports/capability-progress.md) covers
+all 87 planned capabilities, and the [comparison](docs/reports/functional-comparison.md)
+covers the separate 104-area assessment. The
+[pre-integration roadmap](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/ROADMAP.md)
+preserves the historical package checkpoints and gate decisions.
 
 ## BP03 and Stable gates
 

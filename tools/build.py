@@ -27,7 +27,10 @@ def clean_environment(temp):
     return result
 
 
-def build(backend_wheel, work):
+def build(backend_wheel, work, *, profile='bp04'):
+    spec=importlib.util.spec_from_file_location('owned_lifecycle',REPO/'tools/lifecycle.py')
+    lifecycle=importlib.util.module_from_spec(spec);spec.loader.exec_module(lifecycle)
+    files=lifecycle.payload_files(profile)
     if hashlib.sha256(backend_wheel.read_bytes()).hexdigest()!=BACKEND_DIGEST:
         raise ValueError('Unadmitted backend artifact')
     work=work.resolve()
@@ -41,12 +44,16 @@ def build(backend_wheel, work):
             if target.is_absolute() or '..' in target.parts or '\\' in item.filename:
                 raise ValueError('Backend traversal')
         archive.extractall(backend)
-    spec=importlib.util.spec_from_file_location('owned_lifecycle',REPO/'tools/lifecycle.py')
-    lifecycle=importlib.util.module_from_spec(spec);spec.loader.exec_module(lifecycle)
-    for relative in sorted(lifecycle.APP_FILES):
+    for relative in sorted(files):
         target=source/'src'/relative;target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(REPO/'src'/relative,target)
     for name in ('pyproject.toml','README.md','LICENSE'):shutil.copyfile(REPO/name,source/name)
+    if profile != 'daily-local':
+        for path, anchor in ((source/'pyproject.toml','version = "'), (source/'src/arexon/__init__.py',"__version__ = '")):
+            text=path.read_text()
+            previous=anchor+lifecycle.DAILY_VERSION
+            if text.count(previous)!=1:raise ValueError('Historical build version source drift')
+            path.write_text(text.replace(previous,anchor+lifecycle.payload_version(profile),1))
     runner=work/'build_backend.py'
     runner.write_text('import sys,os\nsys.dont_write_bytecode=True\nsys.path.insert(0,sys.argv[1])\nos.chdir(sys.argv[2])\nfrom setuptools.build_meta import build_wheel\nprint(build_wheel(sys.argv[3],config_settings={"--global-option":["--no-user-cfg"]}))\n')
     result=subprocess.run([sys.executable,'-I','-S',str(runner),str(backend),str(source),str(output)],
@@ -56,15 +63,16 @@ def build(backend_wheel, work):
     wheels=list(output.glob('*.whl'))
     if len(wheels)!=1:raise ValueError('Expected exactly one wheel')
     wheel=wheels[0];digest='sha256:'+hashlib.sha256(wheel.read_bytes()).hexdigest()
-    lifecycle.read_wheel(wheel,digest)
-    return {'wheel':str(wheel),'sha256':digest,'bytes':wheel.stat().st_size,'runtime_dependencies':0}
+    lifecycle.read_wheel(wheel,digest,profile=profile)
+    return {'wheel':str(wheel),'sha256':digest,'bytes':wheel.stat().st_size,'runtime_dependencies':0,'payload_profile':profile}
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--backend-wheel',type=Path,required=True);parser.add_argument('--work-dir',type=Path,required=True)
+    parser.add_argument('--payload-profile',choices=('bp04','bp05','mvp-next','intensive-02','intensive-03','intensive-core','native-library','intelligent-rules','local-assurance','automation-local','alpha-local','daily-local'),default='bp04')
     args=parser.parse_args()
-    print(json.dumps(build(args.backend_wheel,args.work_dir),sort_keys=True))
+    print(json.dumps(build(args.backend_wheel,args.work_dir,profile=args.payload_profile),sort_keys=True))
 
 
 if __name__=='__main__':main()

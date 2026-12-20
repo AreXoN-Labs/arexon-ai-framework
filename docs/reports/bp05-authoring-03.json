@@ -1,0 +1,469 @@
+{
+  "format_version": "1.0",
+  "observed_utc": "2026-12-14T03:35:40.665689+00:00",
+  "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+  "status": "PARTIAL",
+  "scope": "Owner-resumed independent BP05 supplied-data implementation; isolation diagnostics closed BLOCKED separately, no repeat",
+  "implementation": [
+    "Deterministic declared skill/agent dependency selection with actual resource-owner and extension-dependency pins",
+    "Typed ContextPlan composition from Task/AcceptancePlan/subjects/catalog/initial Instruction/manifest/Artifact supplied inputs",
+    "One canonical record identity per ID across all composed inputs, including unselected catalog rows",
+    "All supplied mandatory instructions preserved in caller-declared order; optional exclusions explicit",
+    "Maintainer synthetic source demo composes preparation with existing lazy pages and incremental verification"
+  ],
+  "tests": {
+    "normal": "PASS",
+    "optimized": "PASS",
+    "methods_per_mode": 50,
+    "new_context_methods": 15,
+    "retained_previous_methods": 35,
+    "python": "Preserved CPython3.14.11",
+    "flags": "-I -S -B, and -O for optimized",
+    "command_template": "QUALIFIED_PYTHON -I -S -B [-O] -m unittest discover -s tests -p 'test_bp05*.py' -v",
+    "regressions": [
+      "Code/document Source metadata",
+      "151-node iterative dependency closure and disabled dependency refusal",
+      "Resource-owner pin inclusion",
+      "Required order/optional exclusion",
+      "Missing and duplicate references",
+      "Context/source/body drift",
+      "Custom callback rejection",
+      "Cross-input Artifact identity collisions"
+    ],
+    "IO_guard": "Selected entrypoint and new-import denial plus read-only static review, not OS enforcement or existing-alias proof",
+    "native_regression": "NOT_RUN: installed/FILE/C06/CLI/C09/client/platform require separate admitted execution; unchanged BP01-BP04/FS-P03-A suites not repeated",
+    "normal_receipt_sha256": "0da99c4046595d74e091d0d4b002935f151c2d2e53b092f23ae11a12a9ed673b",
+    "optimized_receipt_sha256": "0da99c4046595d74e091d0d4b002935f151c2d2e53b092f23ae11a12a9ed673b"
+  },
+  "demo": {
+    "normal": "PASS",
+    "optimized": "PASS",
+    "byte_identical": true,
+    "result": {
+      "authority": "NOT_ADMITTED",
+      "client_delivery": "UNKNOWN",
+      "plan_digest": "sha256:78daebf6a8978937c7f6766ed343f62900dfa74e1fbfcac541870783718f27d1",
+      "preparation": "VALID_SUPPLIED_METADATA_AND_BYTES",
+      "required_instructions": 1,
+      "scope": "Synthetic supplied-data source demo only",
+      "selected_agents": 1,
+      "selected_skills": 1,
+      "source_observation": "NOT_RUN",
+      "storage": "NOT_RUN",
+      "supplied_pages_verified": 6,
+      "supplied_transcript": "COMPLETE_IN_SCOPE",
+      "task_state": "PLANNED",
+      "telemetry": {
+        "native_cache_tokens": null,
+        "native_input_tokens": null,
+        "native_output_tokens": null,
+        "status": "UNAVAILABLE"
+      }
+    },
+    "scope": "Source-authoring harness only; trusted owned fixture/schema setup is not product FILE ingestion",
+    "command_template": "QUALIFIED_PYTHON -I -S -B [-O] examples/bp05_supplied_context.py"
+  },
+  "performance": {
+    "scope": "Synthetic in-memory steady-state source preparation only; no native/FILE/installed qualification",
+    "fixture_sha256": "0d1c1806a0d294578d6c91aafa2df94043034610d5f338e1ff9e4912b76de6ff",
+    "instruction_sha256": "7d7c7be363fc175c7dc89700c955b70ed8ebeba4b1a5503e529543ab3f3fdf70",
+    "source_bytes": 5520,
+    "pages": 6,
+    "python": "3.14.11 (main, Dec  8 2026, 00:00:00) [Clang 21.0.0 (clang-2100.4.1.1)]",
+    "baseline": "New functionality; no earlier equivalent API, no speedup claim",
+    "measurements": {
+      "bundle_selection": {
+        "samples": [
+          {
+            "wall_ns": 1298250,
+            "cpu_ns": 1295000
+          },
+          {
+            "wall_ns": 1331375,
+            "cpu_ns": 1314000
+          },
+          {
+            "wall_ns": 1274875,
+            "cpu_ns": 1274000
+          }
+        ],
+        "median_wall_ns": 1298250,
+        "median_cpu_ns": 1295000,
+        "traced_peak_bytes": 59750
+      },
+      "complete_context_preparation": {
+        "samples": [
+          {
+            "wall_ns": 3827125,
+            "cpu_ns": 3827000
+          },
+          {
+            "wall_ns": 4023000,
+            "cpu_ns": 3930000
+          },
+          {
+            "wall_ns": 4462250,
+            "cpu_ns": 4403000
+          }
+        ],
+        "median_wall_ns": 4023000,
+        "median_cpu_ns": 3930000,
+        "traced_peak_bytes": 135131
+      }
+    },
+    "limits": "Inputs allocated before separate tracing run; one warm-up; filesystem cache not controlled; Python traced allocations not RSS/native heap/cold start; native tokens unavailable",
+    "separate_profile": [
+      {
+        "function": "context",
+        "calls": 1,
+        "cumulative_seconds": 0.009262875
+      },
+      {
+        "function": "prepare_context",
+        "calls": 1,
+        "cumulative_seconds": 0.009247375
+      },
+      {
+        "function": "canonical",
+        "calls": 71,
+        "cumulative_seconds": 0.005854664000000001
+      },
+      {
+        "function": "_canonical",
+        "calls": 71,
+        "cumulative_seconds": 0.0058401220000000005
+      },
+      {
+        "function": "strict_json",
+        "calls": 95,
+        "cumulative_seconds": 0.005069669000000001
+      },
+      {
+        "function": "_strict_json",
+        "calls": 95,
+        "cumulative_seconds": 0.0050425420000000006
+      },
+      {
+        "function": "record",
+        "calls": 14,
+        "cumulative_seconds": 0.003475417
+      },
+      {
+        "function": "select_bundle",
+        "calls": 1,
+        "cumulative_seconds": 0.0032739160000000004
+      }
+    ],
+    "context_serialized_bytes": 7519,
+    "native_tokens": null,
+    "source_sha256": {
+      "src/arexon/context/__init__.py": "428724db18bc4b6881458f146a894cafc8a711caedd998079702f8265d1fd688",
+      "src/arexon/context/plan.py": "1fc397387b072fee6b4cd12bc2405bd991e039d96b9b8799e9477a54013a71a9",
+      "src/arexon/extensions/metadata.py": "b0aa127b8b72b97022eee76a12b677191e6b85770811e97240066dd93334b1e4",
+      "examples/bp05_supplied_context.py": "a3ab6495286fda0bc44d6de1c8f7e7578ce1cdffbbc2c8fba54f5baf046a198e",
+      "tests/test_bp05_context.py": "69531560361eb7548c38f1e0c65b368525af7de80ec2f8ed92e9f81fe44d7b6b"
+    },
+    "script_sha256": "ac8321c0da17d32d40241d65bd1d3752591f718c7d58a39f8b3f4f196a4377fb"
+  },
+  "independent_review": {
+    "status": "PASS_IN_BOUNDED_SOURCE_SCOPE",
+    "code_review": "PASS after two P2 fixes; final code/tests/demo/reports/performance/register review PASS",
+    "findings": [
+      "Scope custom comparison callbacks before guard: reproduced RED, fixed with existing exact digest guard, GREEN",
+      "Different Artifact bodies sharing IDs across composed inputs: reproduced RED, fixed with global metadata identity ledger, GREEN"
+    ],
+    "reviewed_candidate_aggregate_sha256": "0e507084a460bbfc9d696541079a9d1854098ea68157a5c66d8e918ed572f3d0",
+    "aggregate_algorithm": "SHA256 of compact JSON paths-to-hexSHA mapping, sort_keys=True, comma/colon separators",
+    "independent_execution": {
+      "normal": "50 PASS",
+      "optimized": "50 PASS",
+      "demo_normal": "PASS six pages",
+      "demo_optimized": "PASS same plan digest",
+      "evidence": "Independent reviewer tool transcript; no independently persisted log. Author logs are separately hashed.",
+      "native": "NOT_RUN"
+    },
+    "remaining_actionable_findings": 0
+  },
+  "capabilities": {
+    "denominator": 87,
+    "changed_evidence_ids": [
+      "UCF-001",
+      "UCF-012",
+      "UCF-052"
+    ],
+    "whole_id_status_changes": 0,
+    "full_closures": 0,
+    "register": "docs/reports/capability-progress.json",
+    "phase_implementation_summary": {
+      "Overall": {
+        "total": 87,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 75,
+            "percent": "86.21"
+          },
+          "IN_PROGRESS": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Foundation": {
+        "total": 9,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "MVP": {
+        "total": 8,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 5,
+            "percent": "62.50"
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": "37.50"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Alpha": {
+        "total": 32,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Beta": {
+        "total": 24,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "RC": {
+        "total": 2,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Stable": {
+        "total": 1,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Future": {
+        "total": 11,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "full_pass": 0,
+    "total_original_composite_criteria": 6,
+    "full_acceptance_percent": "0.00",
+    "scope": "Full original BP05 criteria unchanged; not a percentage of authored code",
+    "retained_matrix": "docs/reports/bp05-authoring-02-acceptance.csv"
+  },
+  "open_limits": 11,
+  "foundation": {
+    "diagnostic_stage": "CLOSED_BLOCKED_OWNER_ACCEPTED",
+    "further_diagnostics": "Forbidden without new evidence; none performed",
+    "FS_P03_B": "BLOCKED",
+    "policy_changes": false,
+    "native_admission": "NOT_RUN"
+  },
+  "protected_sha256": {
+    "bootstrap": "f6f2124779ab86c46966c6f764f743bc4eed682dec049d518d43bad45aee3bb3",
+    "state_owner": "a59418acd7d3337f18a3bc580ecf523dd7cb185d80b40cb900a3a101b182b888",
+    "runtime_executable": "66f0f96379933b64e165d8bcc4dd2bce8ca7804383a98e0a35142448b8a0a263",
+    "build_manifest": "d9bb24550beda93039b7d555ce230cab224f1d5728220188f1b41db9805483a9",
+    "pinned_source_archive": "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+    "reference_wheel": "4ca94f9b4b2b636ddb22c7e5fa1476ed32e27b31272e2ff9daa1774287e0b531"
+  },
+  "source_sha256": {
+    "src/arexon/context/__init__.py": "428724db18bc4b6881458f146a894cafc8a711caedd998079702f8265d1fd688",
+    "src/arexon/context/plan.py": "1fc397387b072fee6b4cd12bc2405bd991e039d96b9b8799e9477a54013a71a9",
+    "src/arexon/extensions/metadata.py": "b0aa127b8b72b97022eee76a12b677191e6b85770811e97240066dd93334b1e4",
+    "examples/bp05_supplied_context.py": "a3ab6495286fda0bc44d6de1c8f7e7578ce1cdffbbc2c8fba54f5baf046a198e",
+    "tests/test_bp05_context.py": "69531560361eb7548c38f1e0c65b368525af7de80ec2f8ed92e9f81fe44d7b6b"
+  },
+  "disk": {
+    "no_runtime_copy": true,
+    "no_test_environment": true,
+    "no_binary_download": true,
+    "local_evidence_bytes": 88383,
+    "retention": "Keep original protected references, local RED/GREEN/review/performance/demo receipts and preserved technical question; no new diagnostic archive copy."
+  }
+}

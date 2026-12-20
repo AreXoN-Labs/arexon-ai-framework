@@ -1,0 +1,49 @@
+{
+  "format_version": "1.0",
+  "authority": "Research identity pins only; no product grant",
+  "production_floor": "UNCHANGED >=3.51.3",
+  "candidates": [
+    {
+      "candidate_id": "QSQL-LINUX-3461",
+      "os": "Linux",
+      "architecture": "x86_64",
+      "python": "3.14.11",
+      "sqlite_version": "3.46.1",
+      "source_id": "2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1",
+      "compile_options_sha256": "55c2bdd44f02f98d6993d4a1f878f6f6772dc8abb11c8a8e0edb481208fd1de8",
+      "python_extension_sha256": "sha256:f6123bb68eb43d82bd0d4d79f43b84a60c72efd46dd036b90a06e86651e48cb2",
+      "profile_status": "NOT_ADMITTED",
+      "baseline_evidence": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49159758910",
+      "native_provider_identity": "TO_BE_OBSERVED; extension hash is not the dependent library hash",
+      "patch_provenance": "UNQUALIFIED; no backport inference from version/source suffix"
+    },
+    {
+      "candidate_id": "QSQL-MACOS-3504",
+      "os": "Darwin",
+      "architecture": "arm64",
+      "python": "3.14.11",
+      "sqlite_version": "3.50.4",
+      "source_id": "2025-07-30 19:33:53 4d8adfb30e03f9cf27f800a2c1ba3c48fb4ca1b08b0f5ed59a4d5ecbf45e20a3",
+      "compile_options_sha256": "1d2d71d81ae536fb7588ac6a751de9683dd5fb9c198c3136d516d5f6c5fe1f07",
+      "python_extension_sha256": "sha256:023854ca72960a6687bec6598f7d0466262468d05b2228591641fee28fda41b5",
+      "profile_status": "NOT_ADMITTED",
+      "baseline_evidence": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49159758910",
+      "native_provider_identity": "TO_BE_OBSERVED; extension hash is not the dependent library hash",
+      "patch_provenance": "UNQUALIFIED; no backport inference from version/source suffix"
+    },
+    {
+      "candidate_id": "QSQL-WINDOWS-3504",
+      "os": "Windows",
+      "architecture": "AMD64",
+      "python": "3.14.11",
+      "sqlite_version": "3.50.4",
+      "source_id": "2025-07-30 19:33:53 4d8adfb30e03f9cf27f800a2c1ba3c48fb4ca1b08b0f5ed59a4d5ecbf45e20a3",
+      "compile_options_sha256": "9fd71eec42de55e07668ddf04c87116c1d8c11f668693731e1ad97435eb27b8d",
+      "python_extension_sha256": "sha256:4d2afe883ed1903443dcf84d2284c101ab43d11f66ffb834e06450035a0585ad",
+      "profile_status": "NOT_ADMITTED",
+      "baseline_evidence": "https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/49159758910",
+      "native_provider_identity": "TO_BE_OBSERVED; extension hash is not the dependent library hash",
+      "patch_provenance": "UNQUALIFIED; no backport inference from version/source suffix"
+    }
+  ]
+}

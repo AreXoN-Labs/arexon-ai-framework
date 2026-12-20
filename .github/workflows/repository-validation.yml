@@ -34,3 +34,5 @@ jobs:
           PYCODE
       - name: Validate ECC parity source accounting
         run: python3 -B tools/check_ecc_parity.py
+      - name: Validate product capability progress
+        run: python3 -B tools/check_capability_progress.py

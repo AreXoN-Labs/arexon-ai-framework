@@ -1,0 +1,359 @@
+{
+  "package": "INTENSIVE combined local core / LIB-01",
+  "status": "PARTIAL",
+  "scope": "Trusted local macOS DEV/MVP SM-01; implemented subsets of INTENSIVE04\u201309 and original specialist LIB-01",
+  "base_commit": "7e0322d5104fb8c9291ff57e5bc1022fd10c988e",
+  "artifact": {
+    "profile": "intensive-core",
+    "sha256": "26821308ab57b03d7d3fd9c6165eebbf4fe0235d0d1526373dc2e16329f8f726",
+    "bytes": 227067,
+    "app_files": 96,
+    "metadata_files": 5,
+    "runtime_dependencies": 0,
+    "bundled_original_specialist_skills": 32,
+    "ECC_installation_required": false
+  },
+  "source_tests": {
+    "normal": 455,
+    "optimized": 455,
+    "required_skips": 0
+  },
+  "installed_tests": {
+    "BP01": "29PASS_AFTER_HOST_CLI_PROFILE_FIX_SAME_WHEEL",
+    "BP02": "29PASS",
+    "BP03": "22PASS+2PREDEFINED_WINDOWS_NA",
+    "BP04": "51PASS+1PREDEFINED_WINDOWS_NA_ALL52_IDS",
+    "BP05": "5PASS",
+    "new_merged": 6,
+    "prior_api_and_context_and_daily": 19
+  },
+  "initial_pipeline_failure": "Retained FAIL: the host lifecycle CLI parser omitted intensive-core. Only BP01 was repeated after the explicit parser fix; passing unchanged BP02\u2013BP04 results were reused against the identical artifact with recorded source report hashes.",
+  "qualification": {
+    "status": "PASS",
+    "qualification_scope": "Trusted local macOS applicable BP01\u2013BP04 only",
+    "wheel_sha256": "sha256:26821308ab57b03d7d3fd9c6165eebbf4fe0235d0d1526373dc2e16329f8f726",
+    "stages": {
+      "BP01": {
+        "status": "PASS",
+        "report": ".local/stage-06-bp05/intensive-core/bp01-after-cli-fix.json",
+        "sha256": "40ef3e540d05fcb19c6c5b16354572d36e56def7814865fd1e170aa68b9e534f",
+        "execution": "RERUN_AFTER_HOST_CLI_PROFILE_FIX_SAME_WHEEL"
+      },
+      "BP02": {
+        "status": "PASS",
+        "report": ".local/stage-06-bp05/intensive-core/candidate-run/artifacts/bp02-tests.json",
+        "sha256": "0ab38c7d84a98fdaccf8a6fc0baca205d44da4113a7aca3b7520c0eb8dc52584",
+        "execution": "REUSED_UNCHANGED_WHEEL_AND_BACKEND_EXECUTION"
+      },
+      "BP03": {
+        "status": "PASS",
+        "report": ".local/stage-06-bp05/intensive-core/candidate-run/artifacts/bp03-tests.json",
+        "sha256": "ee9bb23e720d5ed0eff91cfc92c2a526189eb4d861e17e6837807590b9fa59dc",
+        "execution": "REUSED_UNCHANGED_WHEEL_AND_BACKEND_EXECUTION"
+      },
+      "BP04": {
+        "status": "PASS",
+        "report": ".local/stage-06-bp05/intensive-core/candidate-run/artifacts/bp04-tests.json",
+        "sha256": "bc8ebc0e0a88fe1e8fbdf5bedeab04bc3a2a6fcbe78a0107752dd7beb294a5ac",
+        "execution": "REUSED_UNCHANGED_WHEEL_AND_BACKEND_EXECUTION"
+      }
+    },
+    "initial_pipeline": "FAIL_RETAINED_HOST_CLI_PROFILE_OMISSION",
+    "initial_diagnostics": "candidate-run/artifacts/qualification-result.json",
+    "repeat_scope": "Only BP01 repeated after explicit parser fix; passing BP02\u2013BP04 preserved, all against identical wheel",
+    "native_client": "NOT_RUN",
+    "distribution": "NOT_RUN"
+  },
+  "review": "PASS_SOURCE_ARTIFACT_INSTALLED_EVIDENCE_AND_REGISTRY_SCOPED_AI_REVIEW",
+  "capability_subsets": {
+    "UCF-004": "Registered provider-neutral callbacks and exact model/capability/session binding; no automatic native transport or mandatory API.",
+    "UCF-007": "Anchored owned-file before/after plans, no-replace publication, retained originals, explicit rollback and current-byte reconciliation; per-file atomicity only.",
+    "UCF-011": "32 original MIT specialist procedures and pinned dependency catalog physically included in the admitted wheel; no ECC installation or external skill reads required.",
+    "UCF-013": "Explicit requested-only built-in bundle materialization through owned changes; required closure retained, catalog published last and user edits preserved. Current intake is original MIT only.",
+    "UCF-014": "Original research/documentation/business/implementation work-item recipes; trusted host supplies actual callbacks and acceptance observations.",
+    "UCF-018": "Live host-local synthetic credential/resource references with scope, audience, expiry, rotation and revocation; no real authentication or protocol credential provider.",
+    "UCF-020": "Exact intent/configuration/resource-bound human-declared approval tickets; expiry/revocation/drift checks; zero platform grants and no proof of human authentication.",
+    "UCF-023": "Explicit supplied agent ownership assignments and overlap rejection; no automatic process or external agent launch.",
+    "UCF-037": "Explicitly enabled ordered trusted callback hooks; JSON cannot import or activate code; cooperative budgets and no ambient service.",
+    "UCF-039": "Bounded complete/streamed structured reply validation for an explicitly closed schema subset; malformed/truncated/unsupported schema paths fail closed.",
+    "UCF-042": "Pinned Codex request/response data contracts, exact wire/thread/turn/model checks and session context binding; supplied messages are not actual transport/conformance.",
+    "UCF-044": "Host-local digest-bound configuration trust invalidated by context drift/revocation; discovery never enables configuration.",
+    "UCF-046": "Project/actor/task/audience-bound live resource reference checks under a separately supplied host ceiling; exports and supplied receipts create no authority.",
+    "UCF-050": "Independent two-task specialist forward smoke with actual code/data outputs, selected dependency closure and original-page delivery; no all-skill outcome parity or statistical benefit established.",
+    "UCF-057": "Actual CLI composition of existing C06 metadata-only verified snapshots and restore into a fresh unregistered instance; full conversation/object durability and power-loss qualification remain open.",
+    "UCF-058": "Owned journal reconstruction requires fresh host plan admission and exact publication sequence; current-byte reconciliation detects drift and uncertain effects never auto-replay.",
+    "UCF-061": "Critical before-action failures block dispatch; pending resolution, cancellation, timeout and actual BaseException outcomes never become false PASS or blind retry.",
+    "UCF-062": "Explicit opt-in cooperative one-shot tick scheduler with pending observation; restored unknown work stays disabled, no daemon or crash-durable execution.",
+    "UCF-065": "Closed96-file local C09 install/uninstall recipe plus non-overwriting built-in skill import; historical recipes retained, migration/update apply not complete.",
+    "UCF-074": "Live approval-bound notification outbox seam with idempotency and unknown delivery; no actual network/message connector or sending qualification.",
+    "UCF-075": "Explicit opt-in synthetic workflow metadata observation and bounded repeat candidates requiring human review; no real transcript mining or automatic promotion."
+  },
+  "original87_balance": {
+    "Overall": {
+      "NOT_STARTED": {
+        "count": 27,
+        "percent": 31.03
+      },
+      "IN_PROGRESS": {
+        "count": 54,
+        "percent": 62.07
+      },
+      "PARTIAL": {
+        "count": 6,
+        "percent": 6.9
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Foundation": {
+      "NOT_STARTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IN_PROGRESS": {
+        "count": 3,
+        "percent": 33.33
+      },
+      "PARTIAL": {
+        "count": 6,
+        "percent": 66.67
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "MVP": {
+      "NOT_STARTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IN_PROGRESS": {
+        "count": 8,
+        "percent": 100.0
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Alpha": {
+      "NOT_STARTED": {
+        "count": 5,
+        "percent": 15.62
+      },
+      "IN_PROGRESS": {
+        "count": 27,
+        "percent": 84.38
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Beta": {
+      "NOT_STARTED": {
+        "count": 11,
+        "percent": 45.83
+      },
+      "IN_PROGRESS": {
+        "count": 13,
+        "percent": 54.17
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "RC": {
+      "NOT_STARTED": {
+        "count": 2,
+        "percent": 100.0
+      },
+      "IN_PROGRESS": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Stable": {
+      "NOT_STARTED": {
+        "count": 1,
+        "percent": 100.0
+      },
+      "IN_PROGRESS": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    },
+    "Future": {
+      "NOT_STARTED": {
+        "count": 8,
+        "percent": 72.73
+      },
+      "IN_PROGRESS": {
+        "count": 3,
+        "percent": 27.27
+      },
+      "PARTIAL": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "IMPLEMENTED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "VERIFIED": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "BLOCKED": {
+        "count": 0,
+        "percent": 0.0
+      }
+    }
+  },
+  "performance": {
+    "median_startup_ns": 1011219500,
+    "peak_rss_max_bytes": 30965760,
+    "sample_count": 7,
+    "historical_03_median_startup_ns": 979748042,
+    "interpretation": "Uncontrolled filesystem caches and different package size; observed startup medians do not establish significant regression, model speed or token savings.",
+    "native_tokens": null
+  },
+  "specialist_forward_smoke": {
+    "report": "docs/reports/specialist-library-forward-test.json",
+    "coding_tests": "16PASS_NORMAL_AND_OPTIMIZED",
+    "data_tests": "8PASS_NORMAL_AND_OPTIMIZED",
+    "independent_arithmetic": "370/7",
+    "all32_quality": "NOT_ESTABLISHED",
+    "causal_or_ECC_advantage": "NOT_MEASURED",
+    "actual_tokens": null
+  },
+  "evidence_sha256": {
+    "source-final.log": "2dfa45367ef59c77415d53d16538eb93186894fb713c977db0307e8da94ae7f8",
+    "source-final-optimized.log": "1fd0dcc7adb5a1136cf3b27429f0ad07d681e0ff6de6a704b42f3ca3aacb1040",
+    "merged-installed.log": "a460049ea61196902892b1974a75651be88dd981448f8ce11fec404cfb1aa6ef",
+    "bp05-tests.json": "0483fb7c7e339694309683f3afb5f7f5753769585adf072c1ae1bbe8e1c1909d",
+    "measurements.json": "5126ed9a7fcdcb49503163c1ec3459a3048577ec2275a55fdf57aa298b557a82",
+    "local-qualification.json": "135b7c8a3053f63f351be7f84fa746eac7a9c31c68cb23eddceda6889e6823d3",
+    "bp01-after-cli-fix.json": "40ef3e540d05fcb19c6c5b16354572d36e56def7814865fd1e170aa68b9e534f",
+    "catalog-daily-final.log": "e1658f4796055c0b8c9f90330104f2b93b06c25aecea11c9d46b2200bb06fa53"
+  },
+  "limits": {
+    "original_foundation_count": 11,
+    "seatbelt": "BLOCKED_NO_RETRY",
+    "FS_P03_B": "BLOCKED_NO_RETRY",
+    "matched27": "NOT_RUN",
+    "full_UCF_acceptance": "NOT_CLAIMED",
+    "native_protocols": "NOT_RUN",
+    "full_platform_distribution": "NOT_RUN"
+  },
+  "next": "Parallel original specialist authoring toward at least300 meaningful bundled skills; packed data delivery and coverage matrix, without changing frozen selector or requiring ECC.",
+  "disk": {
+    "free_bytes": 59392000000,
+    "owned_work_logical_bytes": 6123554,
+    "retention": "Exact candidate, immutable artifact, prior baselines and source/test/review logs retained. Generated build backend/source copies are temporary and scheduled for removal after the reviewed source commit. No unrelated deletion or runtime/environment/repository copy.",
+    "before_free_bytes": 59392000000,
+    "observation_receipts": {
+      "before": {
+        "receipt": "disk-before.json",
+        "sha256": "3eaeb80c89606320a8dcea7c5e6108654b8a0e7c25e082c007b8e00b922e0a44",
+        "receipt_mtime_ns": 1797278641779470559,
+        "timing_scope": "Receipt filesystem timestamp, not certified filesystem-counter freshness"
+      },
+      "after": {
+        "receipt": "disk-after.json",
+        "sha256": "be1e9a4483f4c32936321891923d434ae3b029eb728bd17bbbba760c8b8f7905",
+        "receipt_mtime_ns": 1797279841025760093,
+        "timing_scope": "Receipt filesystem timestamp, not certified filesystem-counter freshness"
+      }
+    },
+    "interpretation": "The two separately captured disk_usage observations returned the same free-byte value. This does not establish zero disk cost or an isolated filesystem delta; owned retained work logical bytes are reported separately."
+  }
+}

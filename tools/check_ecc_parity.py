@@ -20,8 +20,9 @@ def main():
         original=expected[key]
         if any(row[k]!=original[k] for k in ('trace_record_id','source_revision','arexon_capability_ids')):errors.append('PROVENANCE_DRIFT')
         if row['parity_status'] not in ('NOT_RUN','PARTIAL','FAIL','BLOCKED'):errors.append('NO_CURRENT_RUNTIME_PARITY_ADMISSION')
+        if row.get('implementation_scope') not in ('PLANNED','PARTIAL_PACKAGE_SLICE') or row.get('package_test_scope') not in ('NOT_RUN','PARTIAL_NOT_ECC_PARITY') or row.get('exclusion_status')!='NOT_ACCEPTED':errors.append('UNQUALIFIED_PROGRESS_PROMOTION')
         for path in filter(None,row['candidate_evidence'].split(';')):
-            if path not in ('docs/reports/bp01.md','docs/reports/bp02.md','docs/reports/bp03.md') or not (ROOT/path).is_file():errors.append('MISSING_PACKAGE_ASSOCIATION')
+            if path not in ('docs/reports/bp01.md','docs/reports/bp02.md','docs/reports/bp03.md','docs/reports/bp04.md') or not (ROOT/path).is_file():errors.append('MISSING_PACKAGE_ASSOCIATION')
     result=dict(status='FAIL' if errors else 'PASS',scope='Source ledger structural accounting only, not functional parity',source_records=len(source),accounted_records=len(progress),qualified_parity_records=0,release_gate='BLOCKED',benchmark='NOT_RUN',reason='BP08 independently admitted runtime parity and comparative benchmark do not exist; strings in a CSV cannot grant release qualification',errors=sorted(set(errors)))
     print(json.dumps(result,indent=2))
     return 1 if errors else 6 if args.release else 0

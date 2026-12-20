@@ -1,0 +1,303 @@
+{
+  "format_version": "1.0",
+  "library_id": "arexon-specialists-v1",
+  "license_expression": "MIT",
+  "entries": [
+    {
+      "id": "specialist-python",
+      "description": "Implement and review Python behavior, data boundaries, resource lifetimes and packaging within an existing project.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-python/SKILL.md",
+      "digest": "sha256:70c1853e99d21bfe0f42d23f6b05255601b8e5ad44786454f3e3cb09625282b2",
+      "references": []
+    },
+    {
+      "id": "specialist-go",
+      "description": "Implement and review Go packages with explicit cancellation, error ownership and concurrency boundaries.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-go/SKILL.md",
+      "digest": "sha256:b30bfd3e97a53a70a467ba01ec0281c3d12a4cc0a0ebd0101e3ebdaaed87841e",
+      "references": []
+    },
+    {
+      "id": "specialist-rust",
+      "description": "Implement and review Rust changes with ownership, error semantics and bounded asynchronous work.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-rust/SKILL.md",
+      "digest": "sha256:a10d390e20ba0d5b5e8f38a3363d323929c6660e4d8acd4bf2a2902cafdf22a9",
+      "references": []
+    },
+    {
+      "id": "specialist-cpp",
+      "description": "Implement and review C++ resource ownership, bounds and compatibility without introducing unnecessary machinery.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-cpp/SKILL.md",
+      "digest": "sha256:db1bddac8f3bf1ff1e21bca99bea4acd71ec78814fcfef2869c22dabe25b3895",
+      "references": []
+    },
+    {
+      "id": "specialist-java",
+      "description": "Implement and review Java services and libraries with explicit state, exceptions and concurrency contracts.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-java/SKILL.md",
+      "digest": "sha256:5ed641e6f3dc9d9ec0c917a028df2386fb60203d6328b302aa2194abd334b089",
+      "references": []
+    },
+    {
+      "id": "specialist-dotnet",
+      "description": "Implement and review .NET application behavior, asynchronous cancellation and deployment compatibility.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-dotnet/SKILL.md",
+      "digest": "sha256:435e597634e12104405cd79524ee6dc37afa091298be1844c7c8458d94e4c90c",
+      "references": []
+    },
+    {
+      "id": "specialist-api-design",
+      "description": "Design or change an API contract with explicit compatibility, errors, pagination and effect semantics.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-api-design/SKILL.md",
+      "digest": "sha256:4569c870ec48e00db03ec609b3692d7e9e2e8219409de4d351926025e03eb76c",
+      "references": []
+    },
+    {
+      "id": "specialist-debugging",
+      "description": "Diagnose a reproducible defect, distinguish causes from symptoms and verify a focused repair.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-debugging/SKILL.md",
+      "digest": "sha256:560a62f2db8db81e84bc24016bde1ad1a9eff1de69b3c42176c47957f56d6af4",
+      "references": []
+    },
+    {
+      "id": "specialist-test-design",
+      "description": "Design discriminating acceptance, regression and failure tests for a concrete observable behavior.",
+      "requires": [],
+      "path": "skills/specialist-test-design/SKILL.md",
+      "digest": "sha256:8297b98edd80444e7c72b74b5a47f5e3b1e92495256aee58cb9aa13df4a594ce",
+      "references": []
+    },
+    {
+      "id": "specialist-security-review",
+      "description": "Review a specific change for exploitable trust-boundary and data-protection failures, with bounded evidence.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-security-review/SKILL.md",
+      "digest": "sha256:ffa8c82fab28b7ed1dcc00d52aac533928ecef00ad318809dc97f3c5958dffe9",
+      "references": []
+    },
+    {
+      "id": "specialist-sqlite",
+      "description": "Diagnose and change SQLite queries, transactions, schema and recovery behavior using the actual provider.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-sqlite/SKILL.md",
+      "digest": "sha256:b032a84ff5f58650b9e9de5cbf6c88f6ecdb3d496254efe025099de93935dbf5",
+      "references": []
+    },
+    {
+      "id": "specialist-postgres",
+      "description": "Diagnose and change PostgreSQL queries, transactions and database interfaces with explicit concurrency semantics.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-postgres/SKILL.md",
+      "digest": "sha256:8569bdb58bfb324e5745c4c9b8c6dcf7fd12234bc601edfd97f54a6de41e8fe9",
+      "references": []
+    },
+    {
+      "id": "specialist-data-analysis",
+      "description": "Analyze a supplied dataset with traceable definitions, uncertainty and reproducible calculations.",
+      "requires": [],
+      "path": "skills/specialist-data-analysis/SKILL.md",
+      "digest": "sha256:0b0beff3b94530d615e894944824b961e542c5f68284c9978963e6db588096ee",
+      "references": []
+    },
+    {
+      "id": "specialist-ml-evaluation",
+      "description": "Evaluate a model or ML change using held-out data, explicit baselines and failure-aware metrics.",
+      "requires": [],
+      "path": "skills/specialist-ml-evaluation/SKILL.md",
+      "digest": "sha256:d378b6b1a813faf75e0c27f9732845daf9344667863ad8b6ff89fb73670737a9",
+      "references": []
+    },
+    {
+      "id": "specialist-architecture",
+      "description": "Evaluate or design a bounded architecture change from concrete requirements, dependencies and operational evidence.",
+      "requires": [],
+      "path": "skills/specialist-architecture/SKILL.md",
+      "digest": "sha256:0e66339b9e6fe6373b5399428681f4ec2467d8340fe6bf206065719eb6fd111d",
+      "references": []
+    },
+    {
+      "id": "specialist-documentation",
+      "description": "Create or update a requested user guide, developer reference, or product document for a defined audience.",
+      "requires": [],
+      "path": "skills/specialist-documentation/SKILL.md",
+      "digest": "sha256:525eb38b686a95f6523d80650ffc56ef3f363a163ef6822b8d9969ea08bdf48d",
+      "references": []
+    },
+    {
+      "id": "specialist-research",
+      "description": "Investigate a concrete question using existing evidence and appropriately qualified primary sources.",
+      "requires": [],
+      "path": "skills/specialist-research/SKILL.md",
+      "digest": "sha256:1a5cfeef621a7dd28aff24f8d9df022a8a965d181b4b6439eb07876cc65e6828",
+      "references": []
+    },
+    {
+      "id": "specialist-performance",
+      "description": "Measure and improve an observed performance or memory bottleneck without changing required behavior.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-performance/SKILL.md",
+      "digest": "sha256:9409ffeacaec3eff9c35299a4ed5eb08621262c2b6dc84c0bccebb8046d39cbf",
+      "references": []
+    },
+    {
+      "id": "specialist-frontend-accessibility",
+      "description": "Implement or review accessible frontend interactions, semantics, focus and readable state changes.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-frontend-accessibility/SKILL.md",
+      "digest": "sha256:28feebf7976743a5c4d9d72e58368c088041b972ee9ad4cb6ae0652d1a393dd7",
+      "references": []
+    },
+    {
+      "id": "specialist-mobile",
+      "description": "Implement or review a mobile feature across lifecycle, offline state and device constraints.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-mobile/SKILL.md",
+      "digest": "sha256:aef32dd37efe989b480c36406b40d83d0feaf3db7934ed276e0f5d362208eb7a",
+      "references": []
+    },
+    {
+      "id": "specialist-db-migration",
+      "description": "Plan and implement an owned database migration with compatibility, reconciliation and recovery evidence.",
+      "requires": [
+        "specialist-test-design",
+        "specialist-security-review"
+      ],
+      "path": "skills/specialist-db-migration/SKILL.md",
+      "digest": "sha256:a4fb73e74fd6b5afe15da092725125fa29fd761fa03c3fec8fa04cd30a19a323",
+      "references": []
+    },
+    {
+      "id": "specialist-benchmark",
+      "description": "Prepare or run a controlled comparison with identical requirements, explicit failures and measured counters.",
+      "requires": [
+        "specialist-test-design"
+      ],
+      "path": "skills/specialist-benchmark/SKILL.md",
+      "digest": "sha256:df7a7ec1e901058cff94bbceb27b1552546f81e7872cfcbf03dcfe79ac08dad9",
+      "references": []
+    },
+    {
+      "id": "specialist-project-planning",
+      "description": "Turn an approved objective into dependency-ordered work items, outcomes and explicit decisions.",
+      "requires": [],
+      "path": "skills/specialist-project-planning/SKILL.md",
+      "digest": "sha256:6e4d3ca2797001d4410a3abc316b462aa224837414aea69f3f183419da921c00",
+      "references": []
+    },
+    {
+      "id": "specialist-agent-coordination",
+      "description": "Divide independent work among agents with useful specialization, clear ownership and bounded integration.",
+      "requires": [],
+      "path": "skills/specialist-agent-coordination/SKILL.md",
+      "digest": "sha256:d63534e9e9e323ad2adea3b3e72b255744dad485942cb05009b0e16010352856",
+      "references": []
+    },
+    {
+      "id": "specialist-context-handoff",
+      "description": "Prepare a compact task handoff that preserves active requirements, source versions and unresolved effects.",
+      "requires": [],
+      "path": "skills/specialist-context-handoff/SKILL.md",
+      "digest": "sha256:e42e09761e3c269671648cc0c781b1d64a1f982de547aa12b58238ea99dd4d7e",
+      "references": []
+    },
+    {
+      "id": "specialist-license-intake",
+      "description": "Inventory exact supplied components and identify license evidence, notices and unresolved distribution obligations.",
+      "requires": [],
+      "path": "skills/specialist-license-intake/SKILL.md",
+      "digest": "sha256:74eb4156b455ebf23ad91d628a5ec23d0a2bff3408e9b02adfca53e5edc9a853",
+      "references": []
+    },
+    {
+      "id": "specialist-model-integration",
+      "description": "Integrate a model interface without hardcoded model assumptions, hidden paid fallbacks or fabricated usage.",
+      "requires": [
+        "specialist-test-design",
+        "specialist-security-review"
+      ],
+      "path": "skills/specialist-model-integration/SKILL.md",
+      "digest": "sha256:20d7def4d2ea6b384c06c35d6f61baa94a0378766244139f2739160ca7d5e043",
+      "references": []
+    },
+    {
+      "id": "specialist-git-review",
+      "description": "Review the exact Git change and ownership context before integration, without publishing or merging implicitly.",
+      "requires": [],
+      "path": "skills/specialist-git-review/SKILL.md",
+      "digest": "sha256:96793714137f8c3ff10c7445020d4ce4de4d6f843e851face11ad88650816029",
+      "references": []
+    },
+    {
+      "id": "specialist-incident-response",
+      "description": "Diagnose and contain a concrete service or data incident using the existing recovery path.",
+      "requires": [
+        "specialist-debugging"
+      ],
+      "path": "skills/specialist-incident-response/SKILL.md",
+      "digest": "sha256:968418449f3b3d41718b7c0ec88fd6976834551c389cb1fda249a03cf4516223",
+      "references": []
+    },
+    {
+      "id": "specialist-technical-writing",
+      "description": "Write a requested technical explanation or decision document for a defined audience and evidence scope.",
+      "requires": [],
+      "path": "skills/specialist-technical-writing/SKILL.md",
+      "digest": "sha256:adb4bda65ed18911d87cce62b40a16f40484625adaa0196055f9e7aa4ab7a771",
+      "references": []
+    },
+    {
+      "id": "specialist-product-research",
+      "description": "Investigate a product decision using representative user needs, comparable alternatives and explicit evidence limits.",
+      "requires": [],
+      "path": "skills/specialist-product-research/SKILL.md",
+      "digest": "sha256:b7eb7f0c9118a0d5338fa22d956dba8d13fc9ff5bb18a8571bfda1b3082765e7",
+      "references": []
+    },
+    {
+      "id": "specialist-delivery-planning",
+      "description": "Prepare a dependency-aware delivery slice with acceptance evidence, migration implications and release limits.",
+      "requires": [
+        "specialist-project-planning"
+      ],
+      "path": "skills/specialist-delivery-planning/SKILL.md",
+      "digest": "sha256:1ecdeb0cf3df6c66e05104b365036eec4f141323d3edbda2b3318e6413ad9a74",
+      "references": []
+    }
+  ]
+}

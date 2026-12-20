@@ -1,0 +1,2213 @@
+{
+  "format_version": "1.0",
+  "observed_utc": "2026-12-14T06:37:07.469800+00:00",
+  "source_checkpoint": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+  "status": "PARTIAL",
+  "scope": "Owner-authorized synthetic/offline supplied BP05 context-selection, cache and scalability source slice; installed/native/platform gates separate",
+  "implementation": [
+    "Coalesce exact descriptor aliases with mandatory OR and first-declaration order; reject identity/page-parameter conflicts",
+    "Show equal verified content while retaining distinct Source records/manifests/scopes; no semantic conflict resolution",
+    "Trusted explicit immutable source-pool replacement invalidates cache; changed request/config/client/permission/session invalidates matching snapshot eligibility",
+    "Internal same-call reuse avoids one redundant catalog validation; public full validation and independent context composition revalidation preserved",
+    "Shared monitor adds available/selected counts, declared-before vs verified-after byte populations, cache outcomes, request rejections and traced current/peak allocations",
+    "Source skills validate and agents plan need no instruction bytes and never activate/install/launch",
+    "Digest-bound metadata pagination preserves frozen128-record/1MiB envelope limits and all required records"
+  ],
+  "source_sha256": {
+    "src/arexon/cli/__init__.py": "1bda13f269e12dd7b9f682846d76bb943ad1764e752f083cd9ca41d04a44dece",
+    "src/arexon/cli/workflow.py": "ac97b89ea8f9960df4729e6a4710804097533e9a55d140b9f93e899f8c248528",
+    "src/arexon/context/delivery.py": "69b34f0d6c71c5b5d764c9c9fe9c7273cfee876eb4245d0d1a54e24fb982f5f7",
+    "src/arexon/extensions/metadata.py": "ad5124b4e486b278c10dfc05d7cfef916c67f24cd710afd987b2fdc5aedf39fb",
+    "src/arexon/workflows/selection.py": "e169e61c2edf011eba77e5fb1ab6c1059365aa5e9e1adc94692da23d7139f32c",
+    "src/arexon/performance/__init__.py": "3cac399a773dc0e0fba1d6d6010da7ffbd68a1ad752ebd0768f8cd5d238627bb",
+    "examples/bp05_scalability.py": "06f1bbbd4d919aff6048922ce3944bc4af72b2bc029cc725ef199595cc403593",
+    "tests/test_bp05_selection_scale.py": "42332f9392fe5b8d840f5a6526f7a85f54751ea59805ea36a22162ff15feb7d7"
+  },
+  "tests": {
+    "normal": "PASS",
+    "optimized": "PASS",
+    "methods_each_mode": 93,
+    "new_methods": 17,
+    "retained_methods": 76,
+    "python": "Preserved CPython3.14.11",
+    "flags": "-I -S -B, plus -O for optimized",
+    "command_template": "QUALIFIED_PYTHON -I -S -B [-O] -m unittest discover -s tests -p 'test_bp05*.py' -v",
+    "focus": [
+      "Mandatory duplicate upgrade without rule/order loss",
+      "Conflicting aliases and required-source absence refusal",
+      "Cache hit/miss, atomic source refresh, source/revision/config drift and stale packet refusal",
+      "Declared byte populations and actual selected content; request rejection/error metrics",
+      "Catalog permutation, malformed/missing/cyclic/disabled prerequisites",
+      "All pagination records, changed limit/route/context cursor refusal",
+      "Closed collected Instruction/manifest Artifact set and digest/length/body consistency",
+      "Equal-content distinct Source/manifests remain separate",
+      "Inert metadata CLI validation/agent planning with empty source pool",
+      "Traced retained/peak distinction and raised OK never becomes PASS"
+    ],
+    "native": "NOT_RUN: FILE/SQLite/installed CLI/C09/native client/platform integration requires admitted execution; unchanged BP01-BP04/FS-P03-A native suites not repeated"
+  },
+  "benchmark": {
+    "status": "PASS",
+    "header": {
+      "format_version": "1.0",
+      "memory": "Separate Python traced allocation trial; pre-existing fixture/raw pool excluded, not RSS/native heap. Current allocations include cache plus retained collected output. Cached trial excludes old cache; separate prime sample reports cache plus output.",
+      "python": "3.14.11 (main, Dec  8 2026, 00:00:00) [Clang 21.0.0 (clang-2100.4.1.1)]",
+      "repetitions": 3,
+      "scope": "Synthetic supplied-data C08 preparation; no installed/native/model benchmark",
+      "timing": "Warm process, fixture/schema setup excluded; cached host primed outside measured region; verification outside timings",
+      "tokens": {
+        "native_cache_tokens": null,
+        "native_input_tokens": null,
+        "native_output_tokens": null,
+        "status": "UNAVAILABLE"
+      },
+      "type": "header"
+    },
+    "scenarios": [
+      {
+        "available_agents": 1,
+        "available_skills": 10,
+        "fixture_digest": "sha256:1fb2832f23a8d914d3e0b9042559cc8dda66e2f32656e4a03c4e4bf3cbe04268",
+        "modes": {
+          "full_library": {
+            "cache": {
+              "HIT": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 25463417,
+            "median_process_cpu_ns": 24623000,
+            "median_wall_ns": 24634792,
+            "min_wall_ns": 24420875,
+            "oracle": {
+              "context_metadata_bytes": 19059,
+              "correct_selection": true,
+              "instructions": 3,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 21096,
+              "pages_verified": 5,
+              "selected_agents": 1,
+              "selected_skills": 10,
+              "verified_content_bytes": 18432
+            },
+            "request_metadata_bytes": 15545,
+            "samples": [
+              {
+                "process_cpu_ns": 25436000,
+                "wall_ns": 25463417
+              },
+              {
+                "process_cpu_ns": 24623000,
+                "wall_ns": 24634792
+              },
+              {
+                "process_cpu_ns": 24412000,
+                "wall_ns": 24420875
+              }
+            ],
+            "separate_cache_prime_sample": null,
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 77054000,
+              "python_traced_current_bytes": 169012,
+              "python_traced_peak_bytes": 476613,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 77095208
+            }
+          },
+          "selective": {
+            "cache": {
+              "HIT": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 20284583,
+            "median_process_cpu_ns": 20089000,
+            "median_wall_ns": 20101542,
+            "min_wall_ns": 19940250,
+            "oracle": {
+              "context_metadata_bytes": 11685,
+              "correct_selection": true,
+              "instructions": 2,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 11804,
+              "pages_verified": 3,
+              "selected_agents": 1,
+              "selected_skills": 3,
+              "verified_content_bytes": 10240
+            },
+            "request_metadata_bytes": 15156,
+            "samples": [
+              {
+                "process_cpu_ns": 19937000,
+                "wall_ns": 19940250
+              },
+              {
+                "process_cpu_ns": 20272000,
+                "wall_ns": 20284583
+              },
+              {
+                "process_cpu_ns": 20089000,
+                "wall_ns": 20101542
+              }
+            ],
+            "separate_cache_prime_sample": null,
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 61917000,
+              "python_traced_current_bytes": 246060,
+              "python_traced_peak_bytes": 378677,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 61932250
+            }
+          },
+          "selective_cached": {
+            "cache": {
+              "HIT": 1,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 5007500,
+            "median_process_cpu_ns": 4892000,
+            "median_wall_ns": 4891625,
+            "min_wall_ns": 4877125,
+            "oracle": {
+              "context_metadata_bytes": 11685,
+              "correct_selection": true,
+              "instructions": 2,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 11804,
+              "pages_verified": 3,
+              "selected_agents": 1,
+              "selected_skills": 3,
+              "verified_content_bytes": 10240
+            },
+            "request_metadata_bytes": 15156,
+            "samples": [
+              {
+                "process_cpu_ns": 4979000,
+                "wall_ns": 5007500
+              },
+              {
+                "process_cpu_ns": 4892000,
+                "wall_ns": 4891625
+              },
+              {
+                "process_cpu_ns": 4877000,
+                "wall_ns": 4877125
+              }
+            ],
+            "separate_cache_prime_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.cache_prime",
+              "process_cpu_ns": 63101000,
+              "python_traced_current_bytes": 191397,
+              "python_traced_peak_bytes": 325972,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 63186750
+            },
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 14816000,
+              "python_traced_current_bytes": 60585,
+              "python_traced_peak_bytes": 171004,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 14829708
+            }
+          }
+        },
+        "supplied_content_bytes": 18432
+      },
+      {
+        "available_agents": 1,
+        "available_skills": 50,
+        "fixture_digest": "sha256:ba3003fc5c7a745631a6ad4d9b3e4649ba22c041a853b1e32b618b20d57c7f9a",
+        "modes": {
+          "full_library": {
+            "cache": {
+              "HIT": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 88924417,
+            "median_process_cpu_ns": 86937000,
+            "median_wall_ns": 87021041,
+            "min_wall_ns": 84643709,
+            "oracle": {
+              "context_metadata_bytes": 70037,
+              "correct_selection": true,
+              "instructions": 11,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 95432,
+              "pages_verified": 21,
+              "selected_agents": 1,
+              "selected_skills": 50,
+              "verified_content_bytes": 83968
+            },
+            "request_metadata_bytes": 55618,
+            "samples": [
+              {
+                "process_cpu_ns": 84564000,
+                "wall_ns": 84643709
+              },
+              {
+                "process_cpu_ns": 88569000,
+                "wall_ns": 88924417
+              },
+              {
+                "process_cpu_ns": 86937000,
+                "wall_ns": 87021041
+              }
+            ],
+            "separate_cache_prime_sample": null,
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 269457000,
+              "python_traced_current_bytes": 514684,
+              "python_traced_peak_bytes": 1155777,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 269690667
+            }
+          },
+          "selective": {
+            "cache": {
+              "HIT": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 51258250,
+            "median_process_cpu_ns": 50376000,
+            "median_wall_ns": 50425958,
+            "min_wall_ns": 49725083,
+            "oracle": {
+              "context_metadata_bytes": 13053,
+              "correct_selection": true,
+              "instructions": 2,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 11804,
+              "pages_verified": 3,
+              "selected_agents": 1,
+              "selected_skills": 3,
+              "verified_content_bytes": 10240
+            },
+            "request_metadata_bytes": 53669,
+            "samples": [
+              {
+                "process_cpu_ns": 49678000,
+                "wall_ns": 49725083
+              },
+              {
+                "process_cpu_ns": 51095000,
+                "wall_ns": 51258250
+              },
+              {
+                "process_cpu_ns": 50376000,
+                "wall_ns": 50425958
+              }
+            ],
+            "separate_cache_prime_sample": null,
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 167617000,
+              "python_traced_current_bytes": 243567,
+              "python_traced_peak_bytes": 1016230,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 167916083
+            }
+          },
+          "selective_cached": {
+            "cache": {
+              "HIT": 1,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 8886041,
+            "median_process_cpu_ns": 8704000,
+            "median_wall_ns": 8708417,
+            "min_wall_ns": 8686375,
+            "oracle": {
+              "context_metadata_bytes": 13053,
+              "correct_selection": true,
+              "instructions": 2,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 11804,
+              "pages_verified": 3,
+              "selected_agents": 1,
+              "selected_skills": 3,
+              "verified_content_bytes": 10240
+            },
+            "request_metadata_bytes": 53669,
+            "samples": [
+              {
+                "process_cpu_ns": 8883000,
+                "wall_ns": 8886041
+              },
+              {
+                "process_cpu_ns": 8676000,
+                "wall_ns": 8686375
+              },
+              {
+                "process_cpu_ns": 8704000,
+                "wall_ns": 8708417
+              }
+            ],
+            "separate_cache_prime_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.cache_prime",
+              "process_cpu_ns": 160450000,
+              "python_traced_current_bytes": 244156,
+              "python_traced_peak_bytes": 1018582,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 160564042
+            },
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 24153000,
+              "python_traced_current_bytes": 67259,
+              "python_traced_peak_bytes": 454122,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 24235459
+            }
+          }
+        },
+        "supplied_content_bytes": 83968
+      },
+      {
+        "available_agents": 1,
+        "available_skills": 100,
+        "fixture_digest": "sha256:c224a58b2414bdf49da940db65758c8fb73ae6b8f838d54b9ca2bdf842b856e7",
+        "modes": {
+          "full_library": {
+            "cache": {
+              "HIT": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 167682584,
+            "median_process_cpu_ns": 160750000,
+            "median_wall_ns": 160917291,
+            "min_wall_ns": 160775167,
+            "oracle": {
+              "context_metadata_bytes": 133788,
+              "correct_selection": true,
+              "instructions": 21,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 188232,
+              "pages_verified": 41,
+              "selected_agents": 1,
+              "selected_skills": 100,
+              "verified_content_bytes": 165888
+            },
+            "request_metadata_bytes": 105748,
+            "samples": [
+              {
+                "process_cpu_ns": 160750000,
+                "wall_ns": 160917291
+              },
+              {
+                "process_cpu_ns": 160628000,
+                "wall_ns": 160775167
+              },
+              {
+                "process_cpu_ns": 167348000,
+                "wall_ns": 167682584
+              }
+            ],
+            "separate_cache_prime_sample": null,
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 529413000,
+              "python_traced_current_bytes": 925281,
+              "python_traced_peak_bytes": 2104379,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 532480708
+            }
+          },
+          "selective": {
+            "cache": {
+              "HIT": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 88780000,
+            "median_process_cpu_ns": 85841000,
+            "median_wall_ns": 85886500,
+            "min_wall_ns": 85595042,
+            "oracle": {
+              "context_metadata_bytes": 14763,
+              "correct_selection": true,
+              "instructions": 2,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 11804,
+              "pages_verified": 3,
+              "selected_agents": 1,
+              "selected_skills": 3,
+              "verified_content_bytes": 10240
+            },
+            "request_metadata_bytes": 101849,
+            "samples": [
+              {
+                "process_cpu_ns": 85503000,
+                "wall_ns": 85595042
+              },
+              {
+                "process_cpu_ns": 85841000,
+                "wall_ns": 85886500
+              },
+              {
+                "process_cpu_ns": 88543000,
+                "wall_ns": 88780000
+              }
+            ],
+            "separate_cache_prime_sample": null,
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 294710000,
+              "python_traced_current_bytes": 303515,
+              "python_traced_peak_bytes": 1878804,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 295299250
+            }
+          },
+          "selective_cached": {
+            "cache": {
+              "HIT": 1,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 13989750,
+            "median_process_cpu_ns": 13467000,
+            "median_wall_ns": 13497583,
+            "min_wall_ns": 13156334,
+            "oracle": {
+              "context_metadata_bytes": 14763,
+              "correct_selection": true,
+              "instructions": 2,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 11804,
+              "pages_verified": 3,
+              "selected_agents": 1,
+              "selected_skills": 3,
+              "verified_content_bytes": 10240
+            },
+            "request_metadata_bytes": 101849,
+            "samples": [
+              {
+                "process_cpu_ns": 13148000,
+                "wall_ns": 13156334
+              },
+              {
+                "process_cpu_ns": 13979000,
+                "wall_ns": 13989750
+              },
+              {
+                "process_cpu_ns": 13467000,
+                "wall_ns": 13497583
+              }
+            ],
+            "separate_cache_prime_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.cache_prime",
+              "process_cpu_ns": 287338000,
+              "python_traced_current_bytes": 307256,
+              "python_traced_peak_bytes": 1884467,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 287542292
+            },
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 34199000,
+              "python_traced_current_bytes": 77345,
+              "python_traced_peak_bytes": 859094,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 34234833
+            }
+          }
+        },
+        "supplied_content_bytes": 165888
+      },
+      {
+        "available_agents": 1,
+        "available_skills": 300,
+        "fixture_digest": "sha256:0d5faf2812a4df33096aefb5f43a9f4520e0e88a8ec77e86498e40d99b2af669",
+        "modes": {
+          "full_library": {
+            "cache": {
+              "HIT": 1,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 546579333,
+            "median_process_cpu_ns": 543918000,
+            "median_wall_ns": 544920125,
+            "min_wall_ns": 541875708,
+            "oracle": {
+              "context_metadata_bytes": 388989,
+              "correct_selection": true,
+              "instructions": 61,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 559432,
+              "pages_verified": 121,
+              "selected_agents": 1,
+              "selected_skills": 300,
+              "verified_content_bytes": 493568
+            },
+            "request_metadata_bytes": 306468,
+            "samples": [
+              {
+                "process_cpu_ns": 543918000,
+                "wall_ns": 544920125
+              },
+              {
+                "process_cpu_ns": 544255000,
+                "wall_ns": 546579333
+              },
+              {
+                "process_cpu_ns": 540188000,
+                "wall_ns": 541875708
+              }
+            ],
+            "separate_cache_prime_sample": null,
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 1787768000,
+              "python_traced_current_bytes": 2566879,
+              "python_traced_peak_bytes": 5846290,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 1802123125
+            }
+          },
+          "selective": {
+            "cache": {
+              "HIT": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 247394292,
+            "median_process_cpu_ns": 238951000,
+            "median_wall_ns": 239483958,
+            "min_wall_ns": 238278250,
+            "oracle": {
+              "context_metadata_bytes": 21603,
+              "correct_selection": true,
+              "instructions": 2,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 11804,
+              "pages_verified": 3,
+              "selected_agents": 1,
+              "selected_skills": 3,
+              "verified_content_bytes": 10240
+            },
+            "request_metadata_bytes": 294769,
+            "samples": [
+              {
+                "process_cpu_ns": 237672000,
+                "wall_ns": 238278250
+              },
+              {
+                "process_cpu_ns": 245139000,
+                "wall_ns": 247394292
+              },
+              {
+                "process_cpu_ns": 238951000,
+                "wall_ns": 239483958
+              }
+            ],
+            "separate_cache_prime_sample": null,
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 797123000,
+              "python_traced_current_bytes": 271239,
+              "python_traced_peak_bytes": 5273424,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 798382333
+            }
+          },
+          "selective_cached": {
+            "cache": {
+              "HIT": 1,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 33888500,
+            "median_process_cpu_ns": 31907000,
+            "median_wall_ns": 31940500,
+            "min_wall_ns": 31439750,
+            "oracle": {
+              "context_metadata_bytes": 21603,
+              "correct_selection": true,
+              "instructions": 2,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 11804,
+              "pages_verified": 3,
+              "selected_agents": 1,
+              "selected_skills": 3,
+              "verified_content_bytes": 10240
+            },
+            "request_metadata_bytes": 294769,
+            "samples": [
+              {
+                "process_cpu_ns": 31907000,
+                "wall_ns": 31940500
+              },
+              {
+                "process_cpu_ns": 31408000,
+                "wall_ns": 31439750
+              },
+              {
+                "process_cpu_ns": 33639000,
+                "wall_ns": 33888500
+              }
+            ],
+            "separate_cache_prime_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.cache_prime",
+              "process_cpu_ns": 804011000,
+              "python_traced_current_bytes": 274109,
+              "python_traced_peak_bytes": 5275617,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 806100958
+            },
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 81117000,
+              "python_traced_current_bytes": 103624,
+              "python_traced_peak_bytes": 2480541,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 81283000
+            }
+          }
+        },
+        "supplied_content_bytes": 493568
+      },
+      {
+        "available_agents": 1,
+        "available_skills": 500,
+        "fixture_digest": "sha256:1fb2c8d6fc797e29828447fa2d0bc9d108b08c37bf8d56fcbdad795883d5460f",
+        "modes": {
+          "full_library": {
+            "cache": {
+              "HIT": 2,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 1006387208,
+            "median_process_cpu_ns": 1002763000,
+            "median_wall_ns": 1005412833,
+            "min_wall_ns": 996005250,
+            "oracle": {
+              "context_metadata_bytes": 644190,
+              "correct_selection": true,
+              "instructions": 101,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 930632,
+              "pages_verified": 201,
+              "selected_agents": 1,
+              "selected_skills": 500,
+              "verified_content_bytes": 821248
+            },
+            "request_metadata_bytes": 507189,
+            "samples": [
+              {
+                "process_cpu_ns": 1003182000,
+                "wall_ns": 1006387208
+              },
+              {
+                "process_cpu_ns": 993019000,
+                "wall_ns": 996005250
+              },
+              {
+                "process_cpu_ns": 1002763000,
+                "wall_ns": 1005412833
+              }
+            ],
+            "separate_cache_prime_sample": null,
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 3065399000,
+              "python_traced_current_bytes": 4093938,
+              "python_traced_peak_bytes": 9505472,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 3076678333
+            }
+          },
+          "selective": {
+            "cache": {
+              "HIT": 0,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 421807834,
+            "median_process_cpu_ns": 413425000,
+            "median_wall_ns": 418798833,
+            "min_wall_ns": 410014250,
+            "oracle": {
+              "context_metadata_bytes": 28443,
+              "correct_selection": true,
+              "instructions": 2,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 11804,
+              "pages_verified": 3,
+              "selected_agents": 1,
+              "selected_skills": 3,
+              "verified_content_bytes": 10240
+            },
+            "request_metadata_bytes": 487690,
+            "samples": [
+              {
+                "process_cpu_ns": 413425000,
+                "wall_ns": 418798833
+              },
+              {
+                "process_cpu_ns": 405756000,
+                "wall_ns": 410014250
+              },
+              {
+                "process_cpu_ns": 413570000,
+                "wall_ns": 421807834
+              }
+            ],
+            "separate_cache_prime_sample": null,
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 1347444000,
+              "python_traced_current_bytes": 470135,
+              "python_traced_peak_bytes": 8685292,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 1360710125
+            }
+          },
+          "selective_cached": {
+            "cache": {
+              "HIT": 1,
+              "INPUT_CHANGED": 0,
+              "MISS": 1,
+              "REQUEST_FAILED": 0,
+              "SOURCES_CHANGED": 0
+            },
+            "max_wall_ns": 57477625,
+            "median_process_cpu_ns": 53208000,
+            "median_wall_ns": 53576209,
+            "min_wall_ns": 52784958,
+            "oracle": {
+              "context_metadata_bytes": 28443,
+              "correct_selection": true,
+              "instructions": 2,
+              "mandatory_and_dependencies_present": true,
+              "page_frames_bytes": 11804,
+              "pages_verified": 3,
+              "selected_agents": 1,
+              "selected_skills": 3,
+              "verified_content_bytes": 10240
+            },
+            "request_metadata_bytes": 487690,
+            "samples": [
+              {
+                "process_cpu_ns": 56005000,
+                "wall_ns": 57477625
+              },
+              {
+                "process_cpu_ns": 53208000,
+                "wall_ns": 53576209
+              },
+              {
+                "process_cpu_ns": 52546000,
+                "wall_ns": 52784958
+              }
+            ],
+            "separate_cache_prime_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.cache_prime",
+              "process_cpu_ns": 1382869000,
+              "python_traced_current_bytes": 347168,
+              "python_traced_peak_bytes": 8743252,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 1388488167
+            },
+            "separate_traced_sample": {
+              "memory_scope": "PYTHON_TRACED_ALLOCATION_ONLY",
+              "operation": "benchmark.prepare",
+              "process_cpu_ns": 130613000,
+              "python_traced_current_bytes": 131133,
+              "python_traced_peak_bytes": 4105395,
+              "status": "OK",
+              "timing_with_tracing": true,
+              "tracing_observation": "Start/end states only; changes between observations are not detected",
+              "wall_ns": 131499541
+            }
+          }
+        },
+        "supplied_content_bytes": 821248
+      }
+    ],
+    "completion": {
+      "type": "completion",
+      "status": "PASS",
+      "scenarios": 5,
+      "modes": 3
+    },
+    "command_template": "QUALIFIED_PYTHON -I -S -B examples/bp05_scalability.py > scalability.jsonl",
+    "oracle": "Every timed/traced collection is checked afterwards for complete typed records/manifest references. Independent known selected-ID/source oracle and complete transcript checked for each mode; no mandatory/dependency omissions.",
+    "fixture": "Original deterministic metadata: one inert agent, three-skill chain; five skills share one instruction Source, extra global mandatory Source and exact duplicate descriptor. All raw source bytes are preallocated in every mode.",
+    "fairness": "Same C08 path, full mode selects every skill; selective modes choose three required skills. Different delivered content scopes; not equal semantic/model task quality. Fresh full host may reuse its snapshot across metadata continuation pages.",
+    "size_scope": "context_metadata_bytes plus canonical page_frames_bytes is preparation/transport representation size, without newlines/client framing; content bytes independently match supplied manifest lengths. Not measured tokens.",
+    "memory_scope": "Single separate traced trial per mode. Pre-existing fixture/source pool excluded in every mode. Cached incremental trial also excludes primed cache. Current bytes include retained cache plus collected output, with separate prime wall/peak/current sample. No RSS/native-memory or total-resident savings claim.",
+    "history": "Earlier incomplete/superseded raw runs retained separately; only benchmark-accepted.jsonl supports final numbers. No model/native/ECC/Codex comparison or measured token-savings claim"
+  },
+  "optimization": {
+    "profile_before_catalog_validations": 3,
+    "profile_after_catalog_validations": 2,
+    "profile_scope": "100-skill synthetic cumulative profile, overhead separate from benchmark timings",
+    "comparison": {
+      "before": {
+        "size": 500,
+        "fixture_digest": "sha256:541c1ad3a79ddad2892c721289bbf753200335808da3af018209d06fcea5df4c",
+        "scope": "Warm process supplied source preparation; setup excluded; before changes",
+        "modes": {
+          "uncached": {
+            "samples": [
+              {
+                "wall_ns": 569971541,
+                "process_cpu_ns": 568112000
+              },
+              {
+                "wall_ns": 558021958,
+                "process_cpu_ns": 557368000
+              },
+              {
+                "wall_ns": 572873583,
+                "process_cpu_ns": 571473000
+              }
+            ],
+            "median_wall_ns": 569971541,
+            "context_plan_digest": "sha256:9bc3b8b3856764da4cdaa23dd33d507e9c9d70efb32efc05bf79e8ff6bac60cc"
+          },
+          "cached": {
+            "samples": [
+              {
+                "wall_ns": 69367333,
+                "process_cpu_ns": 69162000
+              },
+              {
+                "wall_ns": 65587000,
+                "process_cpu_ns": 65529000
+              },
+              {
+                "wall_ns": 69547541,
+                "process_cpu_ns": 69284000
+              }
+            ],
+            "median_wall_ns": 69367333,
+            "context_plan_digest": "sha256:9bc3b8b3856764da4cdaa23dd33d507e9c9d70efb32efc05bf79e8ff6bac60cc"
+          }
+        }
+      },
+      "after": {
+        "size": 500,
+        "fixture_digest": "sha256:541c1ad3a79ddad2892c721289bbf753200335808da3af018209d06fcea5df4c",
+        "scope": "Same single-command baseline helper; duplicates=False; independent oracle outside measured region; patch adds diagnostics",
+        "modes": {
+          "uncached": {
+            "samples": [
+              {
+                "wall_ns": 394899250,
+                "process_cpu_ns": 392730000
+              },
+              {
+                "wall_ns": 390176458,
+                "process_cpu_ns": 389287000
+              },
+              {
+                "wall_ns": 376136458,
+                "process_cpu_ns": 375687000
+              }
+            ],
+            "median_wall_ns": 390176458,
+            "context_plan_digest": "sha256:9bc3b8b3856764da4cdaa23dd33d507e9c9d70efb32efc05bf79e8ff6bac60cc"
+          },
+          "cached": {
+            "samples": [
+              {
+                "wall_ns": 51273542,
+                "process_cpu_ns": 51185000
+              },
+              {
+                "wall_ns": 50786250,
+                "process_cpu_ns": 50673000
+              },
+              {
+                "wall_ns": 50389250,
+                "process_cpu_ns": 50338000
+              }
+            ],
+            "median_wall_ns": 50786250,
+            "context_plan_digest": "sha256:9bc3b8b3856764da4cdaa23dd33d507e9c9d70efb32efc05bf79e8ff6bac60cc"
+          }
+        }
+      }
+    },
+    "interpretation": "Same500-skill duplicates=False fixture and single-command region; core ContextPlan identity unchanged. This package also adds diagnostics; observed patch result, not a pure one-function microbenchmark or general speedup guarantee."
+  },
+  "review": {
+    "type": "Independent AI review, not human GitHub approval",
+    "code_status": "PASS",
+    "package_status": "PASS",
+    "findings_fixed": [
+      "Benchmark full500 exceeded frozen128-record envelope; added bound continuation without dropping required records",
+      "Collected metadata oracle now rejects missing/drifted manifest Artifact records instead of relying on host state to hide missing responses",
+      "Independent metadata oracle moved outside timing/tracing; retained output/cache allocation scope clarified"
+    ],
+    "evidence": "Independent reviewer tool transcript distinct from author log files; final receipt-only MD/JSON delta and final hash confirmation follow without code changes",
+    "reviewed_paths": 17,
+    "reviewed_snapshot_aggregate_sha256": "6e958d0297ea7151b90192752c4d471499d0117f0e14d1ebaebc84a5170bb123",
+    "fingerprint_algorithm": "SHA256 of compact sorted JSON mapping relative paths to file SHA256; snapshot before this receipt-only finalization",
+    "independent_execution": {
+      "normal_methods": 93,
+      "optimized_methods": 93,
+      "benchmark": "Not rerun; raw accepted receipts, arithmetic, source/fixture hashes and oracle scope independently reviewed"
+    },
+    "verified": [
+      "All17 snapshot and8 source SHA256",
+      "Accepted JSONL header/5scenarios/completion and raw time/memory/byte metrics",
+      "16 author receipt SHA256,93-method logs and both demo modes",
+      "Separate same-fixture/core-pin single-command comparison",
+      "87 original IDs, five scoped evidence/status changes, all platform/ECC axes and8phase summaries",
+      "All11 limitations and removal criteria, installed allowlist and six protected references unchanged",
+      "Affected syntax/relative links and finite privacy checks"
+    ],
+    "remaining_findings": []
+  },
+  "capabilities": {
+    "denominator": 87,
+    "evidence_rows": [
+      "UCF-001",
+      "UCF-012",
+      "UCF-052"
+    ],
+    "new_partial_source_rows": [
+      "UCF-082",
+      "UCF-083"
+    ],
+    "boundaries": "UCF082/083 Alpha allocations, original dependencies/full criteria retained; only explicitly owner-authorized supplied-source subsets started. Semantic conflicts/owners/native hierarchy/resolution proposals, general version compatibility/rights/install/prerequisite admission NOT_RUN. No Alpha release or full closure.",
+    "deferred": [
+      "UCF-055 full evidence-lineage invalidation",
+      "UCF-056 native token provenance/accounting",
+      "BP06 UCF014/043/044/060 recipe/gate/config-trust/independent-review workflows"
+    ],
+    "deferred_reason": "These original behaviors/dependencies were inspected; current source snapshot invalidation and null counters do not implement their full product behaviors. No BP06 started.",
+    "summary": {
+      "Overall": {
+        "total": 87,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 73,
+            "percent": "83.91"
+          },
+          "IN_PROGRESS": {
+            "count": 8,
+            "percent": "9.20"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 73,
+            "percent": "83.91"
+          },
+          "PARTIAL": {
+            "count": 11,
+            "percent": "12.64"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "3.45"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 6,
+              "percent": "6.90"
+            },
+            "BLOCKED": {
+              "count": 3,
+              "percent": "3.45"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 9,
+              "percent": "10.34"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 78,
+              "percent": "89.66"
+            },
+            "PARTIAL": {
+              "count": 3,
+              "percent": "3.45"
+            },
+            "BLOCKED": {
+              "count": 6,
+              "percent": "6.90"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 87,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Foundation": {
+        "total": 9,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 6,
+              "percent": "66.67"
+            },
+            "BLOCKED": {
+              "count": 3,
+              "percent": "33.33"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 9,
+              "percent": "100.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PARTIAL": {
+              "count": 3,
+              "percent": "33.33"
+            },
+            "BLOCKED": {
+              "count": 6,
+              "percent": "66.67"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 9,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "MVP": {
+        "total": 8,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 5,
+            "percent": "62.50"
+          },
+          "IN_PROGRESS": {
+            "count": 3,
+            "percent": "37.50"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 5,
+            "percent": "62.50"
+          },
+          "PARTIAL": {
+            "count": 3,
+            "percent": "37.50"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 8,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Alpha": {
+        "total": 32,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 30,
+            "percent": "93.75"
+          },
+          "IN_PROGRESS": {
+            "count": 2,
+            "percent": "6.25"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 30,
+            "percent": "93.75"
+          },
+          "PARTIAL": {
+            "count": 2,
+            "percent": "6.25"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 32,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Beta": {
+        "total": 24,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 24,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "RC": {
+        "total": 2,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 2,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Stable": {
+        "total": 1,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 1,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "Future": {
+        "total": 11,
+        "implementation": {
+          "NOT_STARTED": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "IN_PROGRESS": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "IMPLEMENTED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "VERIFIED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "qualification": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "platform_qualification": {
+          "linux": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "macos": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          },
+          "windows": {
+            "NOT_RUN": {
+              "count": 11,
+              "percent": "100.00"
+            },
+            "PARTIAL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "BLOCKED": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "FAIL": {
+              "count": 0,
+              "percent": "0.00"
+            },
+            "PASS": {
+              "count": 0,
+              "percent": "0.00"
+            }
+          }
+        },
+        "ecc_parity": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      }
+    }
+  },
+  "BP05_original_composite_acceptance": {
+    "total": 6,
+    "full_pass": 0,
+    "partial": 6,
+    "code_completion_percent": null,
+    "reason": "Native/installed/integrated original gates unchanged; synthetic source evidence never substitutes for them"
+  },
+  "foundation": {
+    "open_limits": 11,
+    "register_sha256": "af3d752e46dbf3b7c9d210297d90f213c7208a2b613167f7bdd309f66429b6d9",
+    "all_three_limit_files_unchanged": true,
+    "protected_reference_count": 6,
+    "protected_references_unchanged": true,
+    "C09_allowlist_unchanged": true,
+    "isolation": "BLOCKED and diagnostic stage closed, no retry",
+    "FS_P03_B": "BLOCKED, no verifier/runtime intake or retry"
+  },
+  "evidence_sha256": {
+    "normal-final.log": "83695240662596bbd79651a09a9b88f192dc7285195aa7b59031b2bdc37e6ce1",
+    "optimized-final.log": "55f2258bca4d6fde9219a4cdae968ede1ba5cf3c28cda5f1608bc3bda3cbd30d",
+    "demo.json": "c64b85a2ee0811fa011dd8eaa91c46502ad7ee2336e043fc9f982ad6e94787a0",
+    "demo-optimized.json": "dfba10befc8255c6cf32f00fe530466aff1f16b290d8eb3030ca50225b5661ee",
+    "benchmark-accepted.jsonl": "40dfe7d5fa1eaaa27fd06a07e4ae89e33c0f01e42d4c250a690051e1c99201a9",
+    "benchmark-accepted.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "benchmark-history.json": "6b395669361c5114d8429e18e8ac337de05230fd41ad1cd048c24dfc71f3e220",
+    "baseline-comparison.json": "6dfa08210829001e3ea2c8c65b7cf6d0b97e31084cde8a409b89e51a60e50ba5",
+    "current-comparison-final.json": "6c2e7fc37f248d4acbafdc067ab31e955d03efe27f24d389cd891f6244a4a874",
+    "profile-before.txt": "5008d47479c187f219a54d1d1650d4a20123ed36390fa74bfcb700a5790afdc0",
+    "profile-after.txt": "ddfd5c0568d708984354a16d7681960db0e1fffc30a33cc7a9d61d929dcd2ab0",
+    "integrity.json": "4151742deb28584aa80835b999cd2bc8b4067df951ae0b64081a5889c59fcf73",
+    "red.log": "45785edf4c0dbe7eb3f08aba0aa4db5176646d2f10c06ae4b3422f7a3a055cc9",
+    "pagination-red.log": "ae3e5fb7305478401cad8bc094d42159347a95d55fdf97cb649149ca2d07ecd9",
+    "pagination-green.log": "e55e8802f2662b7b426f5eedba937905cc492c0c9d8c106ab728d2ea53fdf3e7",
+    "error-code-red.log": "59eb91559cc3c51c6a3d4bcd98ec9b57881688cd53d1bf8423b8094eef557771"
+  },
+  "changes": "No dependency install, runtime rebuild, repository/environment copy, new permissions, system Python/Homebrew/config change, publication or PR11 merge"
+}

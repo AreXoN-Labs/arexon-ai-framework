@@ -16,7 +16,7 @@ publisher authentication is promised by a checksum.
    `gh run download RUN --name ARTIFACT --dir NEW_OWNED_DIRECTORY`. Record run, job,
    artifact IDs, OS, architecture, interpreter and source SHA. Hash every file.
 3. For each cell, require the original wheel name, version and SHA256 to match its
-   `bp01-result.json` or `bp02-result.json`. Inspect actual wheel payload/RECORD,
+   `bp01-result.json` or the named package result JSON. Inspect actual wheel payload/RECORD,
    licenses and sanitized reports; a report's digest is not independent provenance.
    Exclude receipts, paths, build logs, CPython, backend/vendors and credentials.
 4. Store the unchanged original wheel plus sanitized reports in a per-cell ZIP.
@@ -39,7 +39,89 @@ publisher authentication is promised by a checksum.
 
 Future accepted versions repeat this procedure. Publication is an externally
 performed maintainer action, not an automatic framework update or grant.
-The published GitHub pre-releases cover BP01–BP03. Use the exact tagged checkout
-and release manifests for each package. Local Lite builds and merged development
-source have their own evidence. See [public status](../reports/public-status.md).
-Official Releases require separate owner approval.
+Published BP01–BP03 builds are archived in their explicit Pre-releases.
+Development source and installed Lite builds have separate evidence. See
+[public status](../reports/public-status.md). An official Release always needs
+separate owner approval.
+
+## macOS arm64 public intake preparation
+
+Keep Python and AreXoN as separately authenticated artifacts. The candidate
+uses the runtime delivered directly by the Python Software Foundation for a
+future public macOS route. Review the [upstream CPython release](https://www.python.org/downloads/release/python-31411/)
+and [publisher signing identity](https://www.python.org/downloads/#macos) independently.
+The framework currently ships no bundled Python, Apple libraries or ECC assets.
+
+1. Acquire the official CPython 3.14.11 macOS installer in an owned stable
+   download directory. Use `tools/macos_release.py runtime PACKAGE` to verify
+   the pinned SHA-256, native Developer ID issuer and notarized Gatekeeper result.
+2. In the future delivery workflow install the unchanged verified package in its
+   intended system location using the official Apple installer, with owner or
+   administrator approval. The extracted framework retains absolute load paths.
+   Qualify Python and its SQLite extension in that exact distribution before
+   opening product state. The retained local CPython remains the SM-01 runtime.
+3. Acquire an AreXoN allowed-signers file and maintainer principal from an
+   independently trusted source. The maintainer signs the manifest bytes using
+   the installed OpenSSH tool and namespace `arexon-macos-alpha`. The signed
+   manifest pins the exact immutable source SHA, target, recipe and wheel digest.
+   The following verifier uses that external trust anchor and the closed recipe.
+
+```sh
+python3.14 -I -S -B tools/macos_release.py wheel "$WHEEL" \
+  --manifest "$MANIFEST" --signature "$SIGNATURE" \
+  --allowed-signers "$ALLOWED_SIGNERS" --signer "$SIGNER"
+```
+
+The manifest is a JSON object with `schema: arexon-release-1`, `revision` (the
+40-hex source commit), `target: macos-arm64`, `wheel` (exact filename),
+`sha256` (with the `sha256:` prefix) and `profile: daily-local`. The signed
+manifest is an exact artifact authorization. An independently installed trusted
+verifier and allowlist are required; do not treat a key delivered beside the
+unsigned wheel as an established identity. Keep each verified artifact in an
+owned stable directory until install.
+
+Use the existing pinned lifecycle and explicit side-by-side updater after
+verification. Check fresh startup, exercise rollback to the retained admitted
+application, then use ownership-aware uninstall for the staged copy. The PSF
+runtime follows the vendor's lifecycle and license notices and is outside
+AreXoN's uninstall plan. The PSF installer and MIT candidate remain separate.
+Linux and Windows have separate acceptance scopes. A public release still needs
+an owner-approved signing identity, independent artifact review and an actual
+runtime/product qualification in the vendor-installed environment.
+
+### Prepare installation choices and an offline signing request
+
+The standard framework can be selected without installing the bundled profile
+updater, command-line aliases, applications, documentation, pip or the
+free-threaded framework. Verify the installer and ask macOS to preview the
+proposed choices before scheduling an installation in the approved environment.
+
+```sh
+python3.14 -I -S -B tools/macos_release.py runtime-choices "$PYTHON_PKG" \
+  --output "$CHOICES"
+installer -showChoicesAfterApplyingChangesXML "$CHOICES" \
+  -target / -pkg "$PYTHON_PKG"
+python3.14 -I -S -B tools/macos_release.py runtime-installed "$PYTHON_PKG"
+```
+
+The last command requires the vendor framework at its normal system location.
+It checks the package receipt location and the signed framework, then checks
+the actual arm64 Python version and a SQLite in-memory query. Product lifecycle
+tests under that exact interpreter remain a separate qualification.
+
+Prepare an unsigned manifest by validating the closed daily-local wheel.
+Use the revision from independently reviewed build provenance for that exact
+wheel. The request binds the bytes to the supplied revision and does not
+verify the source-to-wheel relationship by itself.
+
+```sh
+python3.14 -I -S -B tools/macos_release.py signing-request "$WHEEL" \
+  --revision "$ACCEPTED_COMMIT" --output "$MANIFEST"
+```
+
+The owner selects the release principal and trust anchor before any signing.
+The signing station, separate from this utility, signs the reviewed manifest
+using its owner-selected identity and the namespace `arexon-macos-alpha`.
+For a future AreXoN native installer, Developer ID Installer signing and Apple
+notarization are separate from the wheel manifest signature. Keep the vendor
+installer intact. See [Apple's notarization procedure](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).

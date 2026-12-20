@@ -1,0 +1,1180 @@
+{
+  "format_version": "1.0",
+  "package": "FS-P02",
+  "observed_utc": "2026-12-14T00:58:14.687247+00:00",
+  "status": "PARTIAL",
+  "FND_L05": "OPEN_PARTIAL",
+  "overall_BP04": "PARTIAL/HOLD",
+  "source_head": "8ba2b0f76103fb321601bfc5423da8a9778a0829",
+  "components": 547,
+  "coverage": {
+    "runtime_file_links": 8426,
+    "nested_archive_members": 872,
+    "product_wheel_members": 31,
+    "backend_vendor_metadata_components": 12,
+    "backend_notice_only_components": 2,
+    "pip_vendor_manifest_components": 18,
+    "native_outputs": 73,
+    "loaded_images": 411,
+    "loaded_owned_images": 22,
+    "loaded_external_OS_images": 389,
+    "artifact_enumeration": "PASS bounded accounting",
+    "per_file_license_attribution": "PARTIAL; core source has additional inline licenses and test-data rights not exhaustively matched",
+    "future_payloads": "NOT_RUN; only exact candidate availability metadata"
+  },
+  "notice_texts": 37,
+  "artifacts": [
+    "../legal/fs-p02-components.json",
+    "../legal/fs-p02-components.csv",
+    "../legal/fs-p02-sbom.spdx.json",
+    "../legal/fs-p02-license-texts.txt",
+    "../../THIRD_PARTY_NOTICES.md"
+  ],
+  "scope_note": "Artifact accounting complete in stated retained scope; exact inline/component license correspondence and future distribution rights PARTIAL. OS/CI/conditional/future references are not actual bundled product dependencies.",
+  "rights_gates": [
+    "Full retained runtime/backend redistribution NOT_CLEARED",
+    "Exact incorporated/stdlb/test-data rights and notices/source mapping incomplete",
+    "Two test wheels have no embedded license text",
+    "LGPL/MPL exact conveying and corresponding source obligations not cleared",
+    "Native Apple/SEE image copying rights unknown;389externalOSimages not bundled",
+    "Exact accepted SDK/toolchain source/terms and transitive child tools not fully qualified",
+    "Future per-OS runtime payload/transitive SBOM/notices NOT_RUN",
+    "Configured CI action/runner vendors remain outside full transitive audit"
+  ],
+  "checks": {
+    "component_validator": "PASS normal interpreter and -O, explicit exceptions cannot be disabled by optimization",
+    "negative_invariants": 6,
+    "notice_digest_mapping": "PASS exact37text digests with source locators",
+    "schema": "Full SPDX2.3.1 JSON Schema validation NOT_RUN; no admitted installed validator. Standard-required fields/relationship subset inspected and data graph checks PASS.",
+    "schema_source": "https://raw.githubusercontent.com/spdx/spdx-spec/v2.3.1/schemas/spdx-schema.json",
+    "schema_sha256": "4126dc29f15e92feec92e9622f4939131ad58b125d6f578aa93e980a6e6f3212",
+    "product_tests": "NOT_RERUN unchanged product/runtime; accepted ETAP02 retained, no artifact code installed/executed",
+    "native_probe": "NOT_RERUN; priorFS-P01images/UUIDmetadata only",
+    "crypto": "BLOCKED unchanged; not retried",
+    "capability_register": "PASS87original IDs; summaries unchanged;0fullyqualified",
+    "repository_validation": "NOT_RUN: PyYAML absent, no dependency installed"
+  },
+  "capabilities": {
+    "Overall": {
+      "total": 87,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 78,
+          "percent": "89.66"
+        },
+        "IN_PROGRESS": {
+          "count": 3,
+          "percent": "3.45"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 6,
+          "percent": "6.90"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 78,
+          "percent": "89.66"
+        },
+        "PARTIAL": {
+          "count": 6,
+          "percent": "6.90"
+        },
+        "BLOCKED": {
+          "count": 3,
+          "percent": "3.45"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 78,
+            "percent": "89.66"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "3.45"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 78,
+            "percent": "89.66"
+          },
+          "PARTIAL": {
+            "count": 9,
+            "percent": "10.34"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 78,
+            "percent": "89.66"
+          },
+          "PARTIAL": {
+            "count": 3,
+            "percent": "3.45"
+          },
+          "BLOCKED": {
+            "count": 6,
+            "percent": "6.90"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 87,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Foundation": {
+      "total": 9,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IN_PROGRESS": {
+          "count": 3,
+          "percent": "33.33"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 6,
+          "percent": "66.67"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 6,
+          "percent": "66.67"
+        },
+        "BLOCKED": {
+          "count": 3,
+          "percent": "33.33"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "BLOCKED": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 9,
+            "percent": "100.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PARTIAL": {
+            "count": 3,
+            "percent": "33.33"
+          },
+          "BLOCKED": {
+            "count": 6,
+            "percent": "66.67"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 9,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "MVP": {
+      "total": 8,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 8,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 8,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 8,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 8,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Alpha": {
+      "total": 32,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 32,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 32,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 32,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 32,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Beta": {
+      "total": 24,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 24,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 24,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 24,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 24,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "RC": {
+      "total": 2,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 2,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 2,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 2,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 2,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Stable": {
+      "total": 1,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 1,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 1,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 1,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 1,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    },
+    "Future": {
+      "total": 11,
+      "implementation": {
+        "NOT_STARTED": {
+          "count": 11,
+          "percent": "100.00"
+        },
+        "IN_PROGRESS": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "IMPLEMENTED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "VERIFIED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "qualification": {
+        "NOT_RUN": {
+          "count": 11,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "PASS": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      },
+      "platform_qualification": {
+        "linux": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "macos": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        },
+        "windows": {
+          "NOT_RUN": {
+            "count": 11,
+            "percent": "100.00"
+          },
+          "PARTIAL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "BLOCKED": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "FAIL": {
+            "count": 0,
+            "percent": "0.00"
+          },
+          "PASS": {
+            "count": 0,
+            "percent": "0.00"
+          }
+        }
+      },
+      "ecc_parity": {
+        "NOT_RUN": {
+          "count": 11,
+          "percent": "100.00"
+        },
+        "PARTIAL": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "BLOCKED": {
+          "count": 0,
+          "percent": "0.00"
+        },
+        "FAIL": {
+          "count": 0,
+          "percent": "0.00"
+        }
+      }
+    }
+  },
+  "independent_review": {
+    "status": "PASS",
+    "type": "Separate-agent read-only AI review",
+    "scope": "16public files plus retained archive/member/notice evidence, generator and protectedETAP02/87summary; no remaining actionable finding",
+    "findings": "Three resolved; no remaining actionable findings in bounded scope",
+    "limitations": "No vendor/product/native/crypto/network execution by reviewer; no full schema or legal/native/distribution certification",
+    "fingerprints": "Retained in ignored local review and final closure receipts; no self-referential public document hash"
+  },
+  "next_package": {
+    "id": "FS-P03",
+    "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+    "scope": "Proposed exact runtime export file manifest and remaining per-file incorporated/test/vendor source/notice mapping; no working-runtime modification/deletion, install/rebuild/architecture selection or blocked crypto retry"
+  },
+  "safeguards": "No new binary, runtime rebuild, architecture change, publication, BP05 or PR11 merge; all11limits retained",
+  "storage": {
+    "observed_utc": "2026-12-14T01:04:17.331810+00:00",
+    "allocated_bytes_snapshot": 6004736,
+    "logical_bytes_snapshot": 5940551,
+    "free_bytes_snapshot": 72089600000,
+    "first_sampled_free_bytes_during_audit": 74956800000,
+    "sampling_limit": "First free-space sample was during early audit, not a pre-audit baseline. Volume deltas include concurrent activity; not task-only cost.",
+    "scope": "FS-P02 ignored evidence plus conservatively whole current16public files; final closure receipts written and remeasured afterwards. Text-only, no full repo/runtime copies or new environments.",
+    "retention": "KEEP evidence hold; no TTL/deletion",
+    "conservative_local_artifact_guard_bytes": 209715200
+  }
+}

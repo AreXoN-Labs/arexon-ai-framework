@@ -1,0 +1,876 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:arexon:bp04:output:3.0",
+  "$ref": "#/$defs/OperationEnvelope",
+  "$defs": {
+    "OperationEnvelope": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "type": "string",
+          "enum": [
+            "OperationEnvelope"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "3.0"
+          ]
+        },
+        "record_id": {
+          "type": "string",
+          "maxLength": 72,
+          "pattern": "^op-[0-9a-f]{32}$"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 72,
+              "pattern": "^prj-[0-9a-f]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "created_at": {
+          "type": "string",
+          "maxLength": 27,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+        },
+        "operation": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-z][a-z0-9.-]{0,127}$"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "OK",
+            "INVALID_INPUT",
+            "DENIED",
+            "UNSUPPORTED",
+            "DRIFT",
+            "CONFLICT",
+            "INCOMPLETE",
+            "FAILED",
+            "UNAVAILABLE",
+            "CANCELLED"
+          ]
+        },
+        "check_status": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "PARTIAL",
+            "FAIL",
+            "BLOCKED",
+            "NOT_RUN"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "exit_code": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 130
+        },
+        "record_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 72
+          },
+          "maxItems": 4096
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_INPUT",
+                  "DENIED",
+                  "UNSUPPORTED",
+                  "DRIFT",
+                  "CONFLICT",
+                  "INCOMPLETE",
+                  "FAILED",
+                  "UNAVAILABLE",
+                  "CANCELLED"
+                ]
+              },
+              "scope": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "message": {
+                "type": "string",
+                "maxLength": 2048
+              },
+              "remedy": {
+                "type": "string",
+                "maxLength": 2048
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "PASS",
+                  "PARTIAL",
+                  "FAIL",
+                  "BLOCKED",
+                  "NOT_RUN"
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "scope",
+              "message",
+              "remedy",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 128
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "maxLength": 72,
+                  "pattern": "^src-[0-9a-f]{32}$"
+                },
+                "source_digest": {
+                  "type": "string",
+                  "maxLength": 71,
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "plan_digest": {
+                  "type": "string",
+                  "maxLength": 71,
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "ordinal": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4095
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 268435456
+                },
+                "byte_length": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 65536
+                },
+                "content_digest": {
+                  "type": "string",
+                  "maxLength": 71,
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 65536
+                }
+              },
+              "required": [
+                "source_id",
+                "source_digest",
+                "plan_digest",
+                "ordinal",
+                "offset",
+                "byte_length",
+                "content_digest",
+                "text"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "data_digest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 71,
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/Project"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/Session"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/Task"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/Instruction"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/Source"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/Artifact"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/Skill"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/Agent"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/Extension"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/Permission"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/Workflow"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/Checkpoint"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/Evidence"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/TestResult"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/TokenMeasurement"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/AuditEvent"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/ContextPlan"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/BudgetReservation"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/CacheEntry"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/VerificationResult"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/AdapterCapabilities"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/InstallReceipt"
+              },
+              {
+                "$ref": "urn:arexon:contracts:1.0#/$defs/DecisionRecord"
+              }
+            ]
+          },
+          "maxItems": 128
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "runtime_observation": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "application_version": {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                "python_version": {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                "implementation": {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                "os": {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                "architecture": {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                "isolated": {
+                  "type": "boolean"
+                },
+                "no_site": {
+                  "type": "boolean"
+                },
+                "bytecode_writes": {
+                  "type": "boolean"
+                },
+                "third_party_runtime_dependencies": {
+                  "type": "integer",
+                  "const": 0
+                },
+                "observation_scope": {
+                  "type": "string",
+                  "const": "CURRENT_PROCESS_RUNTIME_ONLY"
+                },
+                "project_state": {
+                  "type": "string",
+                  "const": "NOT_RUN"
+                },
+                "native_clients": {
+                  "type": "string",
+                  "const": "NOT_RUN"
+                },
+                "token_usage": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "application_version",
+                "python_version",
+                "implementation",
+                "os",
+                "architecture",
+                "isolated",
+                "no_site",
+                "bytecode_writes",
+                "third_party_runtime_dependencies",
+                "observation_scope",
+                "project_state",
+                "native_clients",
+                "token_usage"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "state_observation": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "generation": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "fence": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "tables": {
+                  "type": "integer",
+                  "enum": [
+                    9
+                  ]
+                },
+                "records": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "journal_mode": {
+                  "type": "string",
+                  "enum": [
+                    "delete"
+                  ]
+                },
+                "sqlite_version": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "sqlite_source_id": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "compile_options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 256
+                  },
+                  "maxItems": 1000
+                },
+                "foreign_keys": {
+                  "type": "integer",
+                  "enum": [
+                    1
+                  ]
+                },
+                "trusted_schema": {
+                  "type": "integer",
+                  "enum": [
+                    0
+                  ]
+                },
+                "synchronous": {
+                  "type": "integer",
+                  "enum": [
+                    2
+                  ]
+                },
+                "validation_epoch": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$",
+                  "maxLength": 32
+                },
+                "historical_eligibility": {
+                  "type": "string",
+                  "enum": [
+                    "UNVERIFIED"
+                  ]
+                },
+                "qualification": {
+                  "type": "string",
+                  "enum": [
+                    "PARTIAL"
+                  ]
+                },
+                "project_id": {
+                  "type": "string",
+                  "pattern": "^prj-[0-9a-f]{32}$",
+                  "maxLength": 36
+                }
+              },
+              "required": [
+                "generation",
+                "fence",
+                "tables",
+                "records",
+                "journal_mode",
+                "sqlite_version",
+                "sqlite_source_id",
+                "compile_options",
+                "foreign_keys",
+                "trusted_schema",
+                "synchronous",
+                "validation_epoch",
+                "historical_eligibility",
+                "qualification",
+                "project_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "record_type",
+        "schema_version",
+        "record_id",
+        "project_id",
+        "revision",
+        "created_at",
+        "operation",
+        "outcome",
+        "check_status",
+        "scope",
+        "exit_code",
+        "record_refs",
+        "diagnostics",
+        "page",
+        "data_digest",
+        "records",
+        "next_cursor",
+        "runtime_observation",
+        "state_observation"
+      ],
+      "additionalProperties": false
+    },
+    "InstallReceipt": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "type": "string",
+          "enum": [
+            "InstallReceipt"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "record_id": {
+          "type": "string",
+          "maxLength": 72,
+          "pattern": "^rcp-[0-9a-f]{32}$"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 72,
+              "pattern": "^prj-[0-9a-f]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "created_at": {
+          "type": "string",
+          "maxLength": 27,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+        },
+        "application_version": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "artifact_digest": {
+          "type": "string",
+          "maxLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "runtime_version": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "runtime_artifact_digest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 71,
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bootstrap_digest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 71,
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "file_changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "relative_path": {
+                "type": "string",
+                "maxLength": 2048
+              },
+              "before_digest": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 71,
+                    "pattern": "^sha256:[0-9a-f]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "after_digest": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 71,
+                    "pattern": "^sha256:[0-9a-f]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ownership": {
+                "type": "string",
+                "enum": [
+                  "OWNED_UNCHANGED",
+                  "OWNED_DRIFTED",
+                  "UNRELATED"
+                ]
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "CREATE",
+                  "RETAIN",
+                  "REMOVE",
+                  "REPLACE"
+                ]
+              }
+            },
+            "required": [
+              "relative_path",
+              "before_digest",
+              "after_digest",
+              "ownership",
+              "action"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096
+        },
+        "lifecycle_state": {
+          "type": "string",
+          "enum": [
+            "PLANNED",
+            "APPLIED",
+            "ROLLED_BACK",
+            "INCOMPLETE"
+          ]
+        },
+        "rights_status": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "PARTIAL",
+            "FAIL",
+            "BLOCKED",
+            "NOT_RUN"
+          ]
+        },
+        "qualified_entrypoint": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "record_type",
+        "schema_version",
+        "record_id",
+        "project_id",
+        "revision",
+        "created_at",
+        "application_version",
+        "artifact_digest",
+        "runtime_version",
+        "runtime_artifact_digest",
+        "bootstrap_digest",
+        "file_changes",
+        "lifecycle_state",
+        "rights_status",
+        "qualified_entrypoint"
+      ],
+      "additionalProperties": false
+    },
+    "AuditEvent": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "type": "string",
+          "enum": [
+            "AuditEvent"
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "1.0"
+          ]
+        },
+        "record_id": {
+          "type": "string",
+          "maxLength": 72,
+          "pattern": "^aud-[0-9a-f]{32}$"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 72,
+              "pattern": "^prj-[0-9a-f]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "created_at": {
+          "type": "string",
+          "maxLength": 27,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+        },
+        "operation_id": {
+          "type": "string",
+          "maxLength": 72,
+          "pattern": "^op-[0-9a-f]{32}$"
+        },
+        "event": {
+          "type": "string",
+          "enum": [
+            "PLANNED",
+            "ADMISSION_DENIED",
+            "STARTED",
+            "OBSERVED",
+            "FAILED",
+            "CANCELLED",
+            "INVALIDATED",
+            "REVIEWED",
+            "DELETED"
+          ]
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "actor_id": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "USER",
+                "AUTHOR",
+                "REVIEWER",
+                "OBSERVER",
+                "RUNNER"
+              ]
+            },
+            "assurance": {
+              "type": "string",
+              "enum": [
+                "SELF_DECLARED",
+                "LOCAL_OPERATOR_ATTESTED",
+                "ADAPTER_OBSERVED",
+                "CRYPTOGRAPHIC_VERIFIED"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 72,
+                "pattern": "^evi-[0-9a-f]{32}$"
+              },
+              "maxItems": 4096
+            }
+          },
+          "required": [
+            "actor_id",
+            "role",
+            "assurance",
+            "evidence_ids"
+          ],
+          "additionalProperties": false
+        },
+        "subject_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 72
+          },
+          "maxItems": 4096
+        },
+        "previous_event_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 72,
+              "pattern": "^aud-[0-9a-f]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "payload_digest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 71,
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "redaction": {
+          "type": "string",
+          "enum": [
+            "METADATA_ONLY",
+            "REDACTED",
+            "SCOPED_PAYLOAD"
+          ]
+        }
+      },
+      "required": [
+        "record_type",
+        "schema_version",
+        "record_id",
+        "project_id",
+        "revision",
+        "created_at",
+        "operation_id",
+        "event",
+        "actor",
+        "subject_ids",
+        "previous_event_id",
+        "payload_digest",
+        "redaction"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "title": "BP04 project metadata output; runtime2.0 unchanged"
+}

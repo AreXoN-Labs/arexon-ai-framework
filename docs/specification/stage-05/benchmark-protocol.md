@@ -1,5 +1,30 @@
 # Stage 05 benchmark execution protocol
 
+## Accepted trusted local macOS amendment (SM-01)
+
+For reviewed own code on macOS arm64, [SM-01 S1–S8](../../planning/local-macos-mvp-simplification.md)
+is the effective DEV-LOCAL / MVP-MACOS-ASSISTED applicability amendment accepted
+by the owner on 2026-12-14. It takes precedence over broader isolation, whole-launch
+inventory and all-platform prerequisites below **only in this bounded scope**.
+Reuse the retained Python3.14.11 and current Codex/macOS permissions. No second
+Seatbelt wrapper, VM or remote runner is required. Platform refusal still stops
+the dependent action; no escalation, alternate executor or denied-operation retry.
+Explicit C02/C03 roots/actions, C09 ownership/integrity and C06 metadata-only
+transactions remain mandatory. No untrusted executable extensions are admitted.
+
+The first candidate requires all197reference methods, installed52BP04 cases, full
+BP01–BP03 regression, actual BP05 FILE/page/cache/state/lifecycle negatives and
+independent review. Required missing/skipped/blocked tests cannot produce PASS;
+only predeclared OS-specific N/A is applicable. Qualify macOS independently; keep
+other-platform, provenance, redistribution and public-release gates open.
+Assisted hybrid use does not change formal selection criteria. Quality/time-only
+real comparison is allowed with equivalent observed arm conditions and preparation
+time included. Missing actual token/child counts remain UNAVAILABLE; no token
+savings or complete cost comparison follows. Delivery, complete read and use are
+separate observations. Existing stronger public/untrusted requirements and history
+remain below; this amendment does not qualify every planned capability.
+
+
 Status: **PARTIAL design; all runs NOT_RUN; ECC candidate execution BLOCKED**.
 The accepted [Stage 03 protocol](../../research/unified-capabilities/benchmark-methodology.md)
 and [machine protocol](../../research/unified-capabilities/benchmark-protocol.json)
