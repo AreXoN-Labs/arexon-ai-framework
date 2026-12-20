@@ -96,6 +96,23 @@ existing native log boundary. A log from a different project is rejected.
 Child data may be unavailable, and the observer does not sum parent and child
 token totals.
 
+### Continue an existing project
+
+ProjectMemory retains explicitly supplied facts. Store independent source groups
+separately so one changed pin does not discard an unrelated group. Reacquire
+each named source from the authorized project once per restore request, and
+validate each group against those current pins. A stale record needs a read of
+its authoritative source. Source pins establish the freshness of the declared
+inputs and leave responsibility for correct claims and complete provenance
+with the caller. Permission checks still apply to every new session.
+
+The [dispatch benchmark](../../examples/project-continuity/README.md) includes
+a small [text view](../../examples/project-continuity/render_handoff.py) for
+an already validated receipt. It exports the fact text, source names and
+stale markers. Keep the original receipt for the source identities and
+digests. The view handles data without scheduling work or changing the
+default Lite handoff. Its measured change is response size.
+
 The installed API also includes bounded project memory, caller-managed checksummed
 snapshots and deterministic trusted in-process workflows. Memory pins and review
 identities are supplied claims, not permission or truth proofs. Callback resource
