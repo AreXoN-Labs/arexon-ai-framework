@@ -18,8 +18,8 @@ import lifecycle
 import macos_delivery as delivery
 
 ROOT = 'AreXoN Lite macOS arm64'
-SETUP = Path('Library/Application Support/AreXoN Lite Setup')
-LAB = Path('Library/Application Support/AreXoN Lite PKG Lab')
+SETUP = 'AreXoN Lite Setup'
+LAB = 'AreXoN Lite PKG LAB'
 IDENTIFIER = 'org.arexon.lite.setup'
 COMMANDS = {'INSTALL.command', 'UPDATE.command', 'ROLLBACK.command', 'UNINSTALL.command'}
 
@@ -107,12 +107,13 @@ def build(source, pin, output, lab_id=None):
     version = manifest['version']
     if lab_id is not None and not re.fullmatch(r'[a-z0-9][a-z0-9-]{5,39}', lab_id):
         raise ValueError('Use a distinct lowercase lab identifier')
-    setup_path = LAB/lab_id/version if lab_id else SETUP/version
+    setup_path = Path(f'{LAB} {lab_id} {version}' if lab_id else f'{SETUP} {version}')
     identifier = f'{IDENTIFIER}.lab.{lab_id}' if lab_id else IDENTIFIER
     with tempfile.TemporaryDirectory(prefix='arexon-native-', dir=destination.parent) as temp:
         work = Path(temp)
         payload = work/'root'
-        setup = payload/setup_path
+        # A lab owns only a fresh leaf. Shared HOME ancestors must not enter the BOM.
+        setup = payload
         resources = work/'resources'
         resources.mkdir()
         (resources/'license.txt').write_bytes(contents['LICENSE'])
@@ -163,9 +164,26 @@ def build(source, pin, output, lab_id=None):
         native_version = re.match(r'^\d+\.\d+\.\d+', version)
         if native_version is None:
             raise ValueError('The application version has no native package version')
+        location = '/' + setup_path.as_posix()
         subprocess.run(['/usr/bin/pkgbuild', '--root', str(payload), '--identifier', identifier,
-                        '--install-location', '/', '--version', native_version.group(), str(work/'setup.pkg')],
+                        '--install-location', location, '--version', native_version.group(), str(work/'setup.pkg')],
                        check=True, stdout=sys.stderr, timeout=60)
+        component = work/'verify'
+        subprocess.run(['/usr/sbin/pkgutil','--expand',str(work/'setup.pkg'),str(component)],
+                       check=True,timeout=30)
+        result = subprocess.check_output(['/usr/bin/lsbom','-s',str(component/'Bom')],
+                                         text=True,timeout=15)
+        names = {line.removeprefix('./') for line in result.splitlines()}
+        staged_files = {'LAB.txt','REHEARSAL.zip'} if lab_id else contents.keys()
+        required = {'.', *staged_files, *(parent.as_posix() for name in staged_files
+                    for parent in PurePosixPath(name).parents if parent != PurePosixPath('.'))}
+        allowed = required | {str(PurePosixPath(name).with_name('._' + PurePosixPath(name).name))
+                              for name in required - {'.'}}
+        info = XML.parse(component/'PackageInfo').getroot()
+        if (not required <= names <= allowed or info.get('install-location') != location
+                or info.get('identifier') != identifier or info.find('scripts') is not None
+                or {entry.name for entry in component.iterdir()} != {'Bom','PackageInfo','Payload'}):
+            raise ValueError('Native BOM or component exceeds the selected HOME leaf')
         subprocess.run(['/usr/bin/productbuild', '--distribution', str(definition), '--resources',
                         str(resources), '--package-path', str(work), str(destination)],
                        check=True, stdout=sys.stderr, timeout=60)

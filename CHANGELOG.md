@@ -6,6 +6,12 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Keep a dedicated macOS arm64 uninstaller in the guided installation. Preview
+  owned application removal and keep project data by default. Require separate
+  confirmation to remove recognized project data.
+- Confine native macOS setup and its inert lab payload to their own home
+  directory leaves. Validate the component BOM before publishing a PKG.
+
 - Offer optional Codex terminal setup from the pinned notarized OpenAI disk
   image, scoped to user-owned Lite storage. Add an inert, separately receipted
   native PKG lab mode for testing the graphical wizard.

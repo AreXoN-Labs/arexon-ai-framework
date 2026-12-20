@@ -37,6 +37,10 @@ if [ "$action" = rollback ] || [ "$action" = uninstall ]; then
         printf '%s\n' 'No guided AreXoN Lite installation was found for this user.' >&2
         exit 2
     fi
+    if [ "$action" = uninstall ]; then
+        verify_interpreter
+        exec "$runtime" -I -S -B "$root/adapter/tools/macos_delivery.py" uninstall --interactive
+    fi
     printf 'Confirm %s of the owned application? Project data and memory are kept. [y/N] ' "$action"
     IFS= read -r reply || exit 0
     case "$reply" in

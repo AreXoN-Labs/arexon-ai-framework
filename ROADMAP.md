@@ -145,7 +145,9 @@ public macOS distribution. Linux and Windows retain their own qualification
 tracks. The [guided archive](docs/user-guide/macos-lite-delivery.md) adds an
 macOS arm64 ZIP and Terminal routes with direct vendor runtime acquisition.
 A separate native PKG wrapper stages the same commands for graphical trials.
-Its inert lab mode gives operator-led tests their own path and receipt.
+Its inert lab mode gives operator-led tests their own path and receipt. The
+macOS arm64 guided install keeps a dedicated per-user uninstaller. Native
+receipt cleanup and the remaining OS adapters have their own acceptance tests.
 Publisher authentication and clean-system
 qualification remain release gates. [Architecture and evidence](docs/reports/public-status.md#lite-execution)
 The [SM-01 report](docs/reports/sm01-local-qualification.md) tracks the remaining

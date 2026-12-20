@@ -138,10 +138,26 @@ with the same archive, resolve the retained candidate through the owned lifecycl
 or use a separately verified new archive. A changed bootstrap requires separately
 verified migration. Keep interrupted targets and receipts for inspection.
 
-Finish sessions using this installation before opening **UNINSTALL.command**.
-Confirm removal of its owned application payloads. Modified and unrelated files,
-project configuration, memory, reports and the manager files are retained. The
-Python framework remains under the vendor's lifecycle.
+Open **Uninstall AreXoN Lite.command** from the guided installation folder,
+even after deleting the ZIP. **UNINSTALL.command** in an authenticated ZIP
+opens the same confirmation flow. The uninstaller detects the selected version,
+lists the application releases and asks for confirmation. Standard removal
+keeps project configuration, cited memory and the dashboard for reinstallation.
+Finish sessions using this Lite installation first. Independent Codex sessions
+can continue.
+
+For an explicit data purge, choose **Remove with data** and review the exact
+file list in Terminal. Type the displayed confirmation in the second dialog.
+Unknown memory files or unfinished memory operations prevent this mode. Native
+Codex, native session history, Python, downloaded Codex components and files in
+other projects stay outside its scope. The guided integration supplies MCP at
+process launch. Removal clears the active selection and does not edit native
+configuration files. A separate native PKG staging installation and its Apple
+receipt are outside this command.
+
+The command reports removed files and any detected changes that were preserved.
+Reinstall from an authenticated ZIP using the same user and state directory to
+reuse retained data. The newly admitted version can require fresh project consent.
 
 See THIRD-PARTY-NOTICES.md in the ZIP or the [delivery notices](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/main/docs/legal/macos-lite-delivery-notices.md),
 [PSF macOS runtime guide](https://docs.python.org/3.14/using/mac.html) and
