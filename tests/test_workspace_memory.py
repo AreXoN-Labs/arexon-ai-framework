@@ -76,6 +76,20 @@ class WorkspaceMemoryTests(unittest.TestCase):
         fresh.save()
         self.assertEqual([x['entry_id'] for x in self.open().search('recovery')['entries']], ['safe'])
 
+    def test_refresh_needs_source_metadata_without_serializing_fact_text(self):
+        from arexon.context.memory import ProjectMemory
+
+        memory = self.open()
+        self.remember(memory, 'stale', 'Code fact')
+        memory.remember('current', 'Independent recovery note', paths=['notes.md'])
+        memory.save()
+        (self.root / 'code.py').write_bytes(b'VALUE = 2\n')
+
+        with patch.object(ProjectMemory, 'snapshot', side_effect=AssertionError('Serialized full fact text')):
+            self.assertEqual(memory.refresh(), ['stale'])
+            self.assertEqual([row['entry_id'] for row in memory.search('recovery')['entries']], ['current'])
+        self.assertEqual(memory.save()['status'], 'SAVED')
+
     def test_batch_reads_shared_source_once_before_publication_and_rechecks_at_save(self):
         from arexon.context import workspace_memory
         memory = self.open()
@@ -198,23 +212,34 @@ class WorkspaceMemoryTests(unittest.TestCase):
         self.assert_code('CONFLICT', lambda: loaded.recall_many(['operator']))
 
     def test_relevant_search_skips_unrelated_sources_and_fills_stale_matches(self):
-        from arexon.context import workspace_memory
+        from arexon.context import memory, workspace_memory
         (self.root / 'archive.md').write_bytes(b'Independent archive')
         options = self.options | {'source_paths': ['code.py', 'notes.md', 'archive.md']}
         writer = self.open(**options)
         writer.remember('preferred', 'Deployment decision first', paths=['code.py'])
         writer.remember('fallback', 'Deployment detail', paths=['notes.md'])
         writer.remember('also-safe', 'Deployment note', paths=['notes.md'])
+        writer.remember('unused-candidate', 'Deployment sample', paths=['notes.md'])
         writer.remember('unrelated', 'Archive policy', paths=['archive.md'])
         writer.save()
         stored = (self.state / 'memory.json').read_bytes()
         (self.root / 'code.py').write_bytes(b'VALUE = 2\n')
         fresh = WorkspaceMemory(self.project, self.root, self.state, **options)
-        with patch.object(workspace_memory, '_read', wraps=workspace_memory._read) as observed:
+        copy = memory._copy
+        materialized = []
+
+        def watch_copy(value):
+            if 'entry_id' in value and 'text' in value:
+                materialized.append(value['entry_id'])
+            return copy(value)
+
+        with (patch.object(workspace_memory, '_read', wraps=workspace_memory._read) as observed,
+              patch.object(memory, '_copy', side_effect=watch_copy)):
             result = fresh.search_relevant('deployment decision', limit=2)
         paths = ['/'.join(call.args[1]) for call in observed.call_args_list]
         self.assertCountEqual(paths, ['code.py','notes.md'])
         self.assertEqual([row['entry_id'] for row in result['entries']], ['also-safe', 'fallback'])
+        self.assertEqual(materialized, ['also-safe', 'fallback'])
         self.assertEqual(result['invalidated_entry_ids'], ['preferred'])
         self.assertEqual(result['source_scope'], 'MATCHED_CITATIONS_CHECKED')
         self.assertEqual((self.state / 'memory.json').read_bytes(), stored)

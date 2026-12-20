@@ -188,7 +188,7 @@ class WorkspaceMemory:
 
     def _refresh_memory(self, memory, references):
         self._drop_unused(memory, references)
-        old = {row['source_id']: row for row in strict_json(memory.snapshot(**self._access))['payload']['sources']}
+        old = memory._source_pins(**self._access)
         removed = set()
         pins = self._pins(references, old, allow_missing=True)
         for source_id in sorted(references.keys() - {pin['source_id'] for pin in pins}):
@@ -201,8 +201,7 @@ class WorkspaceMemory:
         return sorted(removed)
 
     def _drop_unused(self, memory, references):
-        entries = strict_json(memory.snapshot(**self._access))['payload']['entries']
-        used = {pin['source_id'] for entry in entries for pin in entry['sources']}
+        used = memory._referenced_sources(**self._access)
         for key in sorted(set(references) - used):
             memory.withdraw_source(key, **self._access)
             references.pop(key)
@@ -349,8 +348,8 @@ class WorkspaceMemory:
             self._decode(previous, require_ceiling=False)
         return (current, previous), memory, references
 
-    def _observed_source_issues(self, entries, references):
-        expected = {pin['source_id']: pin for entry in entries if entry is not None for pin in entry['sources']}
+    def _observed_source_issues(self, pins, references):
+        expected = {pin['source_id']: pin for pin in pins}
         if not expected:
             return {}
         selected = {key: references[key] for key in expected}
@@ -362,15 +361,15 @@ class WorkspaceMemory:
         """Read only the cited lineage of matching facts from one stored generation."""
         state, memory, references = self._read_only_snapshot()
         require(type(limit) is int and 1 <= limit <= memory._max_entries, 'INVALID_INPUT result limit')
-        matches = memory.search(query, limit=memory._max_entries, **self._access)['entries']
-        issues = self._observed_source_issues(matches, references)
+        matches = memory._cited_candidates(query, **self._access)
+        issues = self._observed_source_issues((pin for _, pins in matches for pin in pins), references)
         require(self._state_bytes() == state, 'CONFLICT memory edited during search')
         current, stale = [], []
-        for entry in matches:
-            if any(pin['source_id'] in issues for pin in entry['sources']):
-                stale.append(entry['entry_id'])
+        for entry_id, pins in matches:
+            if any(pin['source_id'] in issues for pin in pins):
+                stale.append(entry_id)
             elif len(current) < limit:
-                current.append(entry)
+                current.append(memory.get(entry_id, **self._access))
         cited = {pin['source_id']: references[pin['source_id']] for entry in current for pin in entry['sources']}
         return dict(self._recall_result(current, cited, sorted(stale), 'DETERMINISTIC_LEXICAL'),
                     cache_hit=False, source_scope='MATCHED_CITATIONS_CHECKED')
@@ -382,7 +381,8 @@ class WorkspaceMemory:
                 and len(set(entry_ids)) == len(entry_ids), 'INVALID_INPUT distinct recall IDs')
         state, memory, references = self._read_only_snapshot()
         entries = {key: memory.get(key, **self._access) for key in entry_ids}
-        issues = self._observed_source_issues(entries.values(), references)
+        issues = self._observed_source_issues(
+            (pin for entry in entries.values() if entry is not None for pin in entry['sources']), references)
         require(self._state_bytes() == state, 'CONFLICT memory edited during recall')
 
         results, surviving, citations, invalidated = [], [], {}, []

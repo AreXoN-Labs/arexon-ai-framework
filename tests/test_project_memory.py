@@ -123,13 +123,18 @@ class ProjectMemoryTests(unittest.TestCase):
         self.remember('a-child', 'Recovery summary', parents=['z-parent'])
         self.memory.search('Recovery', **ACCESS)
         raw = self.memory.snapshot(**ACCESS)
-        restored = ProjectMemory.from_snapshot(raw, current_sources=[self.source], **ACCESS)
+        capacity = ProjectMemory._checkpoint_capacity
+        with patch.object(ProjectMemory, '_checkpoint_capacity', autospec=True, side_effect=capacity) as check:
+            restored = ProjectMemory.from_snapshot(raw, current_sources=[self.source], **ACCESS)
+        check.assert_called_once()
         self.assertEqual(restored.snapshot(**ACCESS), raw)
         self.assertEqual(restored.statistics(**ACCESS)['cache_entries'], 0)
         self.assertFalse(restored.search('Recovery', **ACCESS)['cache_hit'])
         self.assertEqual(restored.search('Recovery', **ACCESS)['current_authority'], 'NOT_ADMITTED')
         for sources in ([], [pin(revision=2)], [pin(content='changed')]):
             self.reject(lambda:ProjectMemory.from_snapshot(raw, current_sources=sources, **ACCESS), 'DRIFT')
+        self.reject(lambda:ProjectMemory.from_snapshot(raw, current_sources=[self.source],
+                                                        max_text_bytes=24, **ACCESS), 'INCOMPLETE')
 
     def test_snapshots_cannot_cross_project_or_permission_scope(self):
         raw = self.memory.snapshot(**ACCESS)

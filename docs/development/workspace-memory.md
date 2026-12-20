@@ -38,6 +38,40 @@ The host supplies live roots, actor, policy, configuration and source-path ceili
 saved JSON never supplies authority. Owner labels are self-declarations, not proof
 of a human identity. Current platform controls remain in force.
 
+## In-memory refresh cost
+
+A refresh reads and revalidates the same cited files and lineage as before. It
+gets source pins and referenced source IDs from the scoped in-memory records.
+Serializing the full snapshot is reserved for reporting and durable publication.
+
+A local synthetic check used 128 explicit facts across two unchanged files on
+macOS arm64 with CPython 3.14.11. Each of four alternating runs timed 12 warm
+refreshes with a monotonic wall clock. The two baseline medians were 37.66 and
+37.71 ms, with 36 full serializations per run. The two changed medians were 1.31
+and 1.69 ms, with zero full serializations per run. These figures are for the
+fixture. The check made no model requests and recorded no token counts.
+
+## Search and reload cost
+
+Relevant search ranks fact IDs and checks the full cited lineage of all
+matches. It copies text and complete provenance only for fresh rows included
+in the response. Snapshot restore still checks each fact, source pin, scope
+and parent relationship. It applies the aggregate text and checkpoint limits
+once before the validated instance becomes visible to the caller.
+
+On macOS arm64 with CPython 3.14.11, four alternating baseline and changed
+runs used 128 matching facts, two cited files, 64 stale facts and a two-row
+response limit. Each run measured five calls including snapshot load and
+12 calls starting from an already decoded generation. Whole-call wall medians
+were 268.5 and 271.6 ms at baseline versus 28.6 and 30.3 ms after the changes.
+Whole-call CPU medians were 268.3 and 271.4 ms versus 28.6 and 30.3 ms.
+For the decoded generation, wall medians were 7.98 and 7.69 ms versus 1.38
+and 1.24 ms. Fact body copies fell from 128 to two per call. Each call still
+read two cited files and returned two current facts plus all 64 invalidation
+IDs. Process peak RSS was about 31–32 MiB across all runs. The measurement
+covers the named synthetic fixture. It issued zero model calls. Token and
+whole-task effects remain unobserved.
+
 ## Public interface
 
 `WorkspaceMemory.open(project, root, state_root, *, owner, permission_scope,
