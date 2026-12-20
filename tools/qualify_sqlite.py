@@ -132,10 +132,14 @@ def native_provider():
     return observed
 
 
-def candidate_pin(native,diagnostic):
+def candidate_identity(native):
     with sqlite3.connect(':memory:',autocommit=True) as c:
         source=c.execute('SELECT sqlite_source_id()').fetchone()[0];options=sorted(r[0] for r in c.execute('PRAGMA compile_options'))
     identity=dict(os=platform.system(),architecture=platform.machine(),python=platform.python_version(),sqlite_version=sqlite3.sqlite_version,source_id=source,compile_options_sha256=json_digest(options),python_extension_sha256=native['python_extension_sha256'])
+    return identity, options
+
+
+def candidate_pin(native, diagnostic, identity, options):
     candidates=json.loads((ROOT/'docs/research/sqlite-qualification/candidate-builds.json').read_text())['candidates']
     matches=[p for p in candidates if all(p[k]==v for k,v in identity.items())]
     if not matches and not diagnostic:raise ValueError('Exact candidate identity changed; no fallback')
@@ -288,36 +292,48 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--wheel',type=Path,required=True);p.add_argument('--work-parent',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--diagnostic',action='store_true')
     p.add_argument('--blocked-forced-termination-reason',choices=['HOST_PERMISSION_DENIED_PREVIOUSLY'],help='Preserve a known required BLOCKED case without starting/killing its child; never counts as PASS')
     args=p.parse_args()
-    args.work_parent.mkdir(parents=True,exist_ok=True);checks=[];result={};lifecycle=load('lifecycle')
+    args.work_parent.mkdir(parents=True,exist_ok=True);checks=[];result={'failure_phase':'INSTALL_OWNED_FIXTURE'};lifecycle=load('lifecycle')
     try:
         with tempfile.TemporaryDirectory(prefix='sq-compat-',dir=args.work_parent) as name:
             work=Path(name).resolve();app=work/'installed';wheel=args.wheel.resolve();lifecycle.install(wheel,app,sha(wheel.read_bytes()))
             try:
+                result.update(installation='PASS', failure_phase='ADMIT_OWNED_FIXTURE')
                 spec=importlib.util.spec_from_file_location('installed_bootstrap',app/'arexon_bootstrap.py');bootstrap=importlib.util.module_from_spec(spec);spec.loader.exec_module(bootstrap);bootstrap.admitted_load(app)
                 import arexon.state as state
-                native=native_provider();pin=candidate_pin(native,args.diagnostic)
-                result.update(native_provider=native,candidate=pin)
-                with sqlite3.connect(':memory:',autocommit=True) as c:source=c.execute('SELECT sqlite_source_id()').fetchone()[0];options=[r[0] for r in c.execute('PRAGMA compile_options')]
+                result['failure_phase'] = 'OBSERVE_NATIVE_PROVIDER'
+                native = native_provider()
+                observed, options = candidate_identity(native)
+                result.update(native_provider=native, observed_candidate_identity=observed)
+                result['failure_phase'] = 'CHECK_RESEARCH_PIN'
+                pin = candidate_pin(native, args.diagnostic, observed, options)
+                result.update(candidate=pin, failure_phase='EXERCISE_OWNED_SQL')
                 denied=False
-                try:state.SQLiteBuild(source,options)
+                try:state.SQLiteBuild(observed['source_id'],options)
                 except state.ContractError as e:assert e.code=='UNAVAILABLE';denied=True
                 if sqlite3.sqlite_version_info<(3,51,3):assert denied,'Public production floor was bypassed'
                 else:assert args.diagnostic,'Unexpected above-floor candidate'
                 probe=load('probe_sqlite_contracts');primitive=probe.run(work,checks)
                 primitive['checks']=list(checks)  # Freeze the six SQL-only observations.
                 observations=native_suite(work,state,probe,checks,args.blocked_forced_termination_reason)
-                result=dict(format_version='1.0',status='PARTIAL',experiment_execution='PARTIAL' if any(c['status']!='PASS' for c in checks) else 'PASS',sqlite_candidate_qualification='BLOCKED',product_admission='NOT_GRANTED',scope='Actual installed private C06 native-helper research only; public ProjectStore flows below floor NOT_RUN',wheel_sha256=sha(wheel.read_bytes()),candidate=pin,native_provider=native,public_older_build_denial='PASS' if denied else 'N/A_DIAGNOSTIC_ABOVE_FLOOR',production_floor='UNCHANGED >=3.51.3',checks=checks,primitive_observation=primitive,observations=observations,qualification_gates={'full_product_flow':('NOT_RUN_BY_NATIVE_HELPER; see separate installed product result' if sqlite3.sqlite_version_info>=(3,51,3) else 'BLOCKED_BY_UNCHANGED_FLOOR'),'WAL_reset_exclusion_entire_host_scope':'BLOCKED_NOT_PROVEN','native_security_backports':'UNQUALIFIED','physical_power_loss':'NOT_RUN','safe_Windows_file_backend':'BLOCKED' if os.name=='nt' else 'SEPARATE_PRODUCT_GATE','native_vendor_loader_authenticity':'PARTIAL'},helper_test_scope='C06 _connect/_configure/managed close plus owned SQL; no public SQLiteBuild/ProjectStore workaround or alternate runtime',system_libraries_modified=False,runner_image={'os':os.environ.get('ImageOS'),'version':os.environ.get('ImageVersion')})
+                result=dict(installation='PASS',format_version='1.0',status='PARTIAL',experiment_execution='PARTIAL' if any(c['status']!='PASS' for c in checks) else 'PASS',sqlite_candidate_qualification='BLOCKED',product_admission='NOT_GRANTED',scope='Actual installed private C06 native-helper research only; public ProjectStore flows below floor NOT_RUN',wheel_sha256=sha(wheel.read_bytes()),candidate=pin,native_provider=native,public_older_build_denial='PASS' if denied else 'N/A_DIAGNOSTIC_ABOVE_FLOOR',production_floor='UNCHANGED >=3.51.3',checks=checks,primitive_observation=primitive,observations=observations,qualification_gates={'full_product_flow':('NOT_RUN_BY_NATIVE_HELPER; see separate installed product result' if sqlite3.sqlite_version_info>=(3,51,3) else 'BLOCKED_BY_UNCHANGED_FLOOR'),'WAL_reset_exclusion_entire_host_scope':'BLOCKED_NOT_PROVEN','native_security_backports':'UNQUALIFIED','physical_power_loss':'NOT_RUN','safe_Windows_file_backend':'BLOCKED' if os.name=='nt' else 'SEPARATE_PRODUCT_GATE','native_vendor_loader_authenticity':'PARTIAL'},helper_test_scope='C06 _connect/_configure/managed close plus owned SQL; no public SQLiteBuild/ProjectStore workaround or alternate runtime',system_libraries_modified=False,runner_image={'os':os.environ.get('ImageOS'),'version':os.environ.get('ImageVersion')})
             finally:
+                primary_phase = result.get('failure_phase')
+                result['failure_phase'] = 'UNINSTALL_OWNED_FIXTURE'
+                if primary_phase is not None:
+                    result['prior_failure_phase'] = primary_phase
                 removed=lifecycle.uninstall(app)
                 if removed['state']!='REMOVED' or app.exists():raise ValueError('Owned application uninstall incomplete')
+                result.pop('prior_failure_phase', None)
+                result['failure_phase'] = primary_phase or 'REMOVE_RESEARCH_SCRATCH'
                 result['installation']='PASS';result['uninstallation']='PASS'
+        result.pop('failure_phase', None)
     except Exception as error:
         if args.diagnostic:
             import traceback
             traceback.print_exc(file=sys.stderr)  # Local ignored diagnostics only; never enable in public CI.
         result.update(format_version='1.0',status='FAIL',experiment_execution='FAIL',product_admission='NOT_GRANTED',production_floor='UNCHANGED >=3.51.3',checks=checks,error_type=type(error).__name__,details='Owned fixture failure; raw details withheld')
     args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(result,indent=2)+'\n')
-    print(json.dumps({k:result[k] for k in ('status','experiment_execution','sqlite_candidate_qualification','product_admission','public_older_build_denial','error_type') if k in result},indent=2))
+    print(json.dumps({k:result[k] for k in ('status','experiment_execution','sqlite_candidate_qualification','product_admission','public_older_build_denial','error_type','failure_phase','observed_candidate_identity') if k in result},indent=2))
     return 1 if result['status']=='FAIL' else 0
 
 

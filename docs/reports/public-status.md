@@ -79,9 +79,16 @@ publisher signing and broader platform qualification require separate evidence.
 - **Protected-main candidate.** An isolated macOS arm64 build of the integration
   tree in PR #21 repeated the 905-case suite with 902 passed, three Windows-only
   skips and zero failures, and verified integrity for all 840 catalog entries.
-  In the separate GitHub-hosted run, the macOS BP04 job skipped 51 mandatory
-  cases because the supplied SQLite was below 3.51.3 and failed the product gate.
-  [Hosted product run](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/50636026073)
+  In a subsequent retained macOS arm64 run on `ae288a0`, 904 of 907 cases
+  passed and three Windows-only cases were inapplicable. The installed daily
+  development build and isolated a9 rollback were exercised together.
+- **Hosted BP04 recovery.** The previous job supplying SQLite below 3.51.3 had
+  51 mandatory macOS skips. Run `50640166096` on `dfb5caa` supplied SQLite
+  3.55.0 in isolated hosted runtimes. The Windows BP04 suite passed all 52 state
+  cases. Its integrated job still failed after 10 BP02 source-read and 15 BP03
+  inventory cases were skipped. The macOS BP04 suite in that run exposed two
+  timing failures. This evidence is scoped to the exercised test steps and
+  does not qualify public platform packages. [Hosted product run](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/50640166096)
 - **Historical comparisons.** The native comparison observed the 27 planned
   Codex, ECC and AreXoN trial slots under the recorded client configuration. The
   report records excluded observations and measurement limitations. These

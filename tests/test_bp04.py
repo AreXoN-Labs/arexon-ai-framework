@@ -148,10 +148,22 @@ class StateBehavior(unittest.TestCase):
         with self.assertRaises((ContractError,FileNotFoundError)):ProjectStore.open(self.op,self.target,self.scope,self.read,build=self.build)
         self.assertFalse(p.exists())
     def test_busy_bounded_conflict(self):
-        con=sqlite3.connect(self.target/'state.sqlite3',autocommit=True);con.execute('BEGIN IMMEDIATE')
-        try:
+        from arexon.state import _connect
+
+        path = self.target/'state.sqlite3'
+        with closing(sqlite3.connect(path,autocommit=True)) as con:
+            con.execute('BEGIN IMMEDIATE')
             start=time.monotonic();self.assertCode('CONFLICT',lambda:self.append());self.assertLess(time.monotonic()-start,3.5)
-        finally:con.execute('ROLLBACK');con.close()
+            con.execute('ROLLBACK')
+
+            con.execute('BEGIN EXCLUSIVE')
+            start = time.monotonic()
+            self.assertCode('CONFLICT', lambda: _connect(path, 'rw', lock_deadline=start + 0.25))
+            self.assertLess(time.monotonic() - start, 1.5)
+            start = time.monotonic()
+            self.assertCode('CONFLICT', self.append)
+            self.assertLess(time.monotonic() - start, 3.5)
+            con.execute('ROLLBACK')
         self.assertEqual(self.store.inspect(self.read)['generation'],1)
     def test_backup_manifest_and_corruption(self):
         self.append();cap=self.op.authorize('state.create','backup-'+identity(str(self.backup))[7:],self.sd)
@@ -364,7 +376,7 @@ class StateBehavior(unittest.TestCase):
         with patch.object(state,'_validate_db',validate):
             manifest=self.store.backup(self.read,self.backup,cap);self.check_backup(manifest)
             rd=restore_intent(scope,self.backup,manifest);keys=[('state.create',project['project_id'],identity(scope)),('state.read','backup-'+identity(str(self.backup))[7:],rd),('state.write','restore-'+project['project_id'],rd)]
-            with TrustedOperation(project=project,root=self.root,actor=self.op.actor,grants=keys,host_ceiling=keys,policy_digest=self.op.policy_digest,config_digest=self.op.config_digest) as op:
+            with TrustedOperation(project=project,root=self.root,actor=self.op.actor,grants=keys,host_ceiling=keys,policy_digest=self.op.policy_digest,config_digest=self.op.config_digest,deadline_ms=30000) as op:
                 with restore(op,self.backup,manifest,target,scope,op.authorize(*keys[0]),op.authorize(*keys[1]),op.authorize(*keys[2]),build=self.build):pass
         self.assertIn('backup',seen);self.assertIn('snapshot-restore',seen);self.assertIn('state',seen)
 
@@ -439,9 +451,9 @@ class StateBehavior(unittest.TestCase):
         import arexon.state as state
         baseline=dict(state._LIVE_INODES)
         original=state._connect
-        def fail_destination(path,mode):
+        def fail_destination(path,mode,**options):
             if Path(path)==self.backup/'state.sqlite3':raise ContractError('UNAVAILABLE')
-            return original(path,mode)
+            return original(path,mode,**options)
         cap=self.op.authorize('state.create','backup-'+identity(str(self.backup))[7:],self.sd)
         with patch.object(state,'_connect',fail_destination):
             self.assertCode('UNAVAILABLE',lambda:self.store.backup(self.read,self.backup,cap))
