@@ -8,7 +8,27 @@
 | Public baseline for this audit | [`bcb362f`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/bcb362febeeb7ce22f70d8ca3a9fda78ba63292c) | BP01–BP03 merged. Subsequent verified changes are tracked on [`main`](https://github.com/AreXoN-Labs/arexon-ai-framework/commits/main/). A merge does not publish an archive. |
 | Lite development evidence | [PR #19](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/19), [`2e8c49b`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/2e8c49b8d1fa874731062eb92165c8d2046a335a) | The reviewed evidence for the 840-resource Lite build, including the latest retained local checks. |
 | Lite source integration candidate | [PR #21](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/21) | Retained local and scoped hosted product evidence are described below. The live PR records the final checked revision. |
-| Accepted local macOS arm64 installation | `0.1.0a9`, [installation qualification](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm01-local-qualification.md) | The accepted installation and the later isolated test build share a version label and have different wheel digests. Both are local Alpha evidence. |
+| Controlled local macOS arm64 installation | `0.1.0a10.dev0+g8eda4013d72c`, [rollout evidence](#controlled-local-a10-rollout) | Unpublished Lite development wheel. The prior accepted a9 installation is retained as the rollback target. |
+| Prior accepted local macOS arm64 installation | `0.1.0a9`, [installation qualification](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm01-local-qualification.md) | The accepted a9 installation and a later isolated test build share a version label and have different wheel digests. |
+
+## Controlled local a10 rollout
+
+On 20 December 2026, the retained macOS arm64 runtime admitted the unpublished
+development wheel `0.1.0a10.dev0+g8eda4013d72c` built from
+[`8eda401`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/8eda4013d72cb6a8637d27c14d6960ec33b5ff1e).
+Its SHA-256 was
+`c9bc80eec823a4970f715c9e89a26fe98ae55d97bbd686afb5c91d003a9ab3f0`.
+An isolated a9 → a10 → a9 rehearsal restored the previous pointer and
+verified startup from a9. The controlled upgrade retained the previous
+application and verified the rollback target.
+
+The new application verified 840 bundled resources. The project registry
+and cited memory were preserved. A native Codex App Server read-only
+check against an existing project exercised support, cited memory and
+native operation with unavailable optional MCP. It used zero model turns.
+Existing sessions remained running. The local observation does not add
+public platform qualification, publisher authentication, interactive model
+coverage, or a published release.
 
 ## Foundation and qualification packages
 

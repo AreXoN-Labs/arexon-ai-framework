@@ -45,7 +45,7 @@ limits still apply, and the published BP03 package predates Lite. See the
 | --- | --- |
 | Published pre-release | [`v0.1.0-alpha.3`](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.3), Python package `0.1.0a3`. Installable BP01–BP03 build with runtime inspection and supplied skill and agent metadata. |
 | Development | `0.1.0a10.dev0` is the development base. The local builder adds a source label and records the exact wheel and source digests. The [Lite review stack](docs/reports/public-status.md#version-channels) includes project-local Codex support, the 840-entry catalog, optional cited memory and passive telemetry. |
-| Verified local installation | One accepted macOS arm64 installation of Lite `0.1.0a9`, with separate verification of a later development build carrying the same version label. |
+| Verified local installation | A controlled macOS arm64 installation of Lite `0.1.0a10.dev0+g8eda4013d72c`. The accepted `0.1.0a9` installation remains the pinned rollback target. [Local rollout evidence](docs/reports/public-status.md#controlled-local-a10-rollout) |
 
 GitHub Releases is the source for published archives. There is no stable
 release, and the published BP03 package predates Lite. For available behavior

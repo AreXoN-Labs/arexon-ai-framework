@@ -6,6 +6,8 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Record the controlled local a10 upgrade, preserved a9 rollback, and
+  read-only Codex MCP verification. Public installer qualification remains open.
 - Reuse one project catalog metadata snapshot during bounded rule selection.
 - Reuse validated guidance dependencies when policy adds no edges. Changed
   graphs still receive full validation, and all selected bytes are rechecked.
