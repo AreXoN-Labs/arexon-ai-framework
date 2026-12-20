@@ -1,4 +1,4 @@
-# BP01 CLI usage
+# Published BP03 CLI usage
 
 Use the exact installed interpreter `-I -S` bootstrap vector returned by the trusted
 installer. `arexon` below is its logical name; no global alias is installed.
@@ -24,7 +24,8 @@ architecture, isolated/no-site startup and disabled application bytecode writes.
 JSON/JSONL is one bounded OperationEnvelope 2.0 plus a scoped emitted AuditEvent;
 this is not a persistent audit log or independently authenticated evidence.
 Token usage is null: no model/provider is invoked. Runtime inspection PASS qualifies
-that observation only; project state and native client support remain NOT_RUN.
+that observation only. The published package predates project state and native
+client support.
 `update inspect` is offline version inspection; no download or update is performed.
 
 | Result | Exit | Meaning |
@@ -36,8 +37,9 @@ that observation only; project state and native client support remain NOT_RUN.
 | FAILED | 7 | Runtime/internal/output failure, including a closed output pipe |
 | CANCELLED | 130 | Cancellation observed in the managed operation boundary |
 
-Later `init`, `read`, `verify`, `checkpoint`, `resume`, `skills`, `agents`, `tokens`,
-`config`, `task`, project/adapter diagnostics and update apply return UNSUPPORTED.
+In Alpha 3, project initialization, task execution, checkpoint, resume, adapter
+diagnostics and update application remain unsupported. The metadata commands
+below work with supplied stdin.
 No SQLite store, project scan, native client launch or global integration is hidden
 behind these names. An OS/interpreter failure before the bootstrap begins remains
 outside the program's result protocol; unsupported nonisolated startup can already
@@ -59,9 +61,12 @@ arexon --format json skills show --id skl-00000000000000000000000000000001 --inp
 As before, `arexon` is the exact admitted interpreter -I -S bootstrap vector, not a
 global alias. Shell redirection supplies user-selected original data; the framework
 opens no project/global paths. Only explicit `--input -` is available in BP03.
-Lists accept --limit1..1000 and a returned --cursor bound to exact supplied metadata;
-show needs --id. Changed inputs invalidate a cursor. Descriptions are untrusted data.
+Lists accept `--limit` from 1 through 1000 and a returned `--cursor` bound to
+the supplied metadata. Show requires `--id`. Changed inputs invalidate a cursor. Descriptions are untrusted data.
 No bundle rights admission, installation, activation, agent launch or native claim
 follows from listing. Skills validate/plan-install, agents plan/run and project/state
 commands remain UNSUPPORTED. Filesystem discovery/intake APIs require independently
 admitted POSIX roots/grants and are unavailable on Windows; stdin inspection is separate.
+
+Use the [Lite development guide](../reports/public-status.md#lite-execution) for
+project-local Codex integration beyond the published package.

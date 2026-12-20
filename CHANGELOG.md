@@ -6,21 +6,33 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
-### Added
+### Changed
 
-- BP03 candidate0.1.0a3: actual synthetic hierarchy/discovery, bounded safe inventory, original inert bundle/dependency/rights metadata planning and stdin skills/agents list/show; no new runtime dependency.
-- Full available BP01/BP02 regression and actual installed BP03 tests, race/long-chain/resource-owner regressions; unchanged runtime output2.0 and existing typed metadata output1.0.
-- BP02 exact acceptance/normal PR9 merge and verified15-asset Pre-release0.1.0a2; inherited qualifications retained.
-- Expanded durable limitation release criteria,1644-row ECC progress/gate and protocol002 with12 original public benchmark tasks; all native benchmarks NOT_RUN.
+- Documented the accepted Lite architecture, the retained macOS a9 evidence and
+  the distinction between source, local installation and published pre-releases.
+- Made synchronized public documentation and qualification records part of each
+  verified stage. Official Releases retain their separate approval gate.
 
-- BP02 candidate 0.1.0a2: bundled frozen record/port schemas, strict ingress/domain validation, default-deny operation-bound capabilities and POSIX metadata-only source snapshots with exact loose-Git provenance; zero new runtime dependencies.
-- Actual installed BP02 tests plus full available BP01 regression; explicit Windows source-backend limitation.
-- BP01 accepted PR #8 merge/post-merge CI, persistent foundation release gates and durable accepted 0.1.0a1 GitHub Pre-release artifacts; no PyPI publication.
+## [0.1.0-alpha.3]
 
-- BP01 actual 0.1.0a1 pure-Python wheel, runtime-only CLI, isolated no-site bootstrap and scoped emitted runtime observations; no third-party Python runtime dependency.
-- Owned install/uninstall tooling, exact payload/runtime/code-cache inventory, negative/contract/lifecycle tests, resource measurements and nine-cell OS/Python product CI.
-- BP01 installation/usage/technical boundaries and explicit OperationEnvelope 2.0 refinement; accepted 1.0 schemas and all 24 record kinds/C01–C09 remain unchanged.
-- Stage 05 owner acceptance/unchanged PR #7 merge and three passing post-merge checks; no qualification upgrade or BP02 work.
+- Published scoped BP03 instruction hierarchy and deterministic inspection of
+  supplied skill and agent metadata. The published package remains an Alpha.
+- Preserved the BP01 runtime and BP02 source-admission boundaries.
+- Added deterministic BP03 lifecycle, resource, race and installed CLI checks.
+  [Release assets](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.3)
+
+## [0.1.0-alpha.2]
+
+- Published BP02 typed contracts, strict ingress validation, default-deny
+  operation grants and scoped POSIX source snapshots.
+  [Release assets](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.2)
+
+## [0.1.0-alpha.1]
+
+- Published BP01 wheel lifecycle, isolated bootstrap and runtime-only diagnostics.
+  [Release assets](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.1)
+
+## Foundation design and research
 
 - Stage 05 technical specification: 24 closed record schemas, 22 typed port/effect contracts, nine-table SQLite proposal, 13 CLI groups, four efficiency profiles and eight bounded implementation packages with exact 9 Foundation / 8 MVP accounting.
 - Original strict-JSON/schema and synthetic SQL verification, planned 19-suite product test/benchmark protocol, precise startup/security/recovery/rights boundaries and partial implementation-readiness report; no production implementation.

@@ -4,371 +4,48 @@
 
 # AreXoN AI Framework
 
-### An extensible framework for reliable AI-assisted work
-
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Early%20Development-orange?style=for-the-badge)
-![Open Source](https://img.shields.io/badge/Open%20Source-Yes-00BFFF?style=for-the-badge)
-![Platform](https://img.shields.io/badge/Target-macOS%20%7C%20Windows%20%7C%20Linux-0078D4?style=for-the-badge)
-
-**Build · Automate · Verify · Improve**
+Optional local support for AI-assisted work, developed by AreXoN Labs under the MIT license.
 
 </div>
 
----
+AreXoN develops portable instructions, bounded project context, source-cited
+memory and verifiable results. In the Lite architecture, Codex continues to
+execute the task natively. AreXoN supplies local support when useful and records
+only the measurements it can observe.
 
-## Table of Contents
+## Choose a version
 
-- [Overview](#overview)
-- [Project Vision](#project-vision)
-- [Development Status](#development-status)
-- [Planned Capabilities](#planned-capabilities)
-- [Architecture](#architecture)
-- [AI Integrations](#ai-integrations)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Security](#security)
-- [Testing and Benchmarks](#testing-and-benchmarks)
-- [Documentation](#documentation)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [License](#license)
-
----
-
-## Overview
-
-AreXoN AI Framework is an independent open-source initiative designed to improve the reliability, organization, transparency and efficiency of AI-assisted work across research, documents, data, business workflows and software engineering.
-
-The project aims to provide a unified environment for intelligent agents, modular skills, automated workflows, context management, project knowledge, security and evidence-based verification.
-
-The framework is intended for individual users, engineering teams, researchers and organizations working with AI-powered tools.
-
-It is designed as a general-purpose framework rather than a solution limited to a specific industry or programming language.
-
-## Project Vision
-
-Modern AI development environments provide powerful capabilities, but complex projects introduce additional challenges:
-
-- Incomplete instruction processing
-- Context limitations
-- Loss of session continuity
-- Repeated or duplicated work
-- Unverified implementation claims
-- Inconsistent project documentation
-- Excessive token consumption
-- Insufficient regression testing
-- Unsafe automated operations
-- Difficult multi-project management
-
-AreXoN AI Framework aims to address these challenges through modular architecture, reproducible workflows and independent verification mechanisms.
-
-## Development Status
-
-BP01 (`0.1.0a1`) was accepted and merged; its [development pre-release](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.1)
-preserves original artifacts and **PARTIAL** qualification. [Closure](docs/reports/bp01-acceptance.md).
-
-BP02 (`0.1.0a2`) was accepted and archived in its [Pre-release](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.2);
-[closure](docs/reports/bp02-acceptance.md) retains PARTIAL and all limits.
-
-BP03 candidate `0.1.0a3` implements declared synthetic hierarchy/discovery, original
-inert bundle metadata/dependency plans and `skills/agents list|show --input -`.
-[Technical API](docs/development/bp03.md), [results](docs/reports/bp03.md),
-[installation](docs/user-guide/installation.md) and [usage](docs/user-guide/usage.md).
-No native discovery/delivery, bundle activation, SQLite or model execution is claimed.
-Windows filesystem features remain UNAVAILABLE; metadata stdin CLI is independent.
-
-The accepted basis remains one local core/C01–C09,24 record kinds,22 interfaces,
-nine designed tables and18 ADRs. Full Foundation/MVP and BP08 qualification remain
-open. BP04–BP08 are NOT_RUN. Stop before BP04 owner acceptance.
-
----
-
-## Planned Capabilities
-
-The following names are historical concept areas, not approved module boundaries.
-Use the [unified catalog](docs/research/unified-capabilities/unified-capability-catalog.md)
-for current normalized behaviors, overlap, priorities and acceptance criteria.
-
-| Component | Purpose | Status |
-|---|---|---|
-| Core Engine | Central framework management | Planned |
-| Skill Manager | Modular skill discovery and management | Planned |
-| Agent Manager | Specialized AI agent configuration | Planned |
-| Agent Orchestrator | Multi-agent coordination | Planned |
-| Workflow Engine | Repeatable development workflows | Planned |
-| Hook Engine | Automated lifecycle checks | Planned |
-| Smart Reader | Large instruction and document processing | Planned |
-| Context Engine | Context selection and optimization | Planned |
-| Memory Engine | Persistent project knowledge | Planned |
-| Evidence Engine | Verifiable execution evidence | Planned |
-| Verification Engine | Independent result validation | Planned |
-| Quality Gate | Release and deployment qualification | Planned |
-| Recovery Engine | Checkpoints and session recovery | Planned |
-| Security Engine | Permissions and security controls | Planned |
-| Benchmark Engine | Reproducible performance evaluation | Planned |
-| Token Monitor | Context and token usage analysis | Planned |
-| Project Manager | Multi-project organization | Planned |
-| Compatibility Engine | AI environment adapters | Planned |
-| Update Manager | Controlled updates and rollback | Planned |
-| System Doctor | Environment diagnostics | Planned |
-| Dashboard | Central graphical management interface | Planned |
-
----
-
-## Architecture
-
-The framework is intended to follow a modular and extensible architecture.
-
-```text
-AreXoN AI Framework
-│
-├── Core
-│
-├── Intelligence
-│   ├── Skills
-│   ├── Agents
-│   └── Orchestration
-│
-├── Automation
-│   ├── Hooks
-│   ├── Workflows
-│   └── Tools
-│
-├── Knowledge
-│   ├── Context
-│   ├── Memory
-│   └── Instruction Reader
-│
-├── Reliability
-│   ├── Evidence
-│   ├── Verification
-│   ├── Quality Gates
-│   └── Recovery
-│
-├── Security
-│   ├── Permissions
-│   ├── Validation
-│   └── Auditing
-│
-├── Integrations
-│   └── AI Environment Adapters
-│
-├── Management
-│   ├── Projects
-│   ├── Dashboard
-│   ├── Updates
-│   └── Diagnostics
-│
-└── Evaluation
-    ├── Tests
-    ├── Benchmarks
-    └── Metrics
-```
-
-This architecture is conceptual. The [Stage 04 proposal](docs/architecture/system-design/system-architecture.md) combines overlapping responsibilities into nine logical owners within one local core, with optional adapters and explicit trust boundaries. The owner accepted it as the specification basis; runtime qualification remains NOT_RUN. This historical sketch is not the authoritative component boundary.
-
----
-
-## AI Integrations
-
-The framework is intended to support multiple AI development environments through independent adapters.
-
-| Environment | Development Priority |
-|---|---|
-| OpenAI Codex | Primary target |
-| Claude Code | Planned |
-| Gemini CLI | Planned |
-| Cursor | Under consideration |
-| GitHub Copilot | Under consideration |
-| OpenCode | Under consideration |
-| Local AI Models | Under consideration |
-
-Compatibility will be documented only after successful technical qualification.
-
-## Target Platforms
-
-| Operating System | Status |
-|---|---|
-| macOS | BP01 actual local/CI cases; broader qualification PARTIAL |
-| Windows | BP01 CI matrix; exact-head results and limitations in PR snapshot |
-| Linux | BP01 CI matrix; exact-head results and limitations in PR snapshot |
-
----
-
-## Installation
-
-An original pure-Python wheel and sanitized result are provided by the successful
-BP03 PR Actions artifacts (30-day retention), with accepted BP01 preserved in the
-Pre-release above; building from reviewed source is also
-supported. There are **zero third-party Python runtime dependencies**. Use admitted
-CPython 3.12.16+, 3.13.18+ or 3.14.11+ within those branches; the recommended candidate
-is 3.14.11. No global installation, shell activation or client configuration change.
-
-Follow the exact [build/install/uninstall instructions](docs/user-guide/installation.md).
-The first qualified entrypoint is the absolute admitted interpreter `-I -S` plus
-installed bootstrap. No normal console-script alias, automatic update or generic
-platform installer is advertised yet.
-
-## Usage
-
-Using that exact installed entrypoint as logical `arexon`:
-
-```text
-arexon --version
-arexon doctor runtime
-arexon status runtime
-arexon --format json doctor runtime
-arexon --format jsonl status runtime
-arexon update inspect
-```
-
-[Usage and exit codes](docs/user-guide/usage.md) describe actual behavior. Diagnostics
-report the running OS/architecture/Python; JSON uses the closed BP01 envelope 2.0.
-`skills/agents list|show` additionally inspect explicit stdin metadata. `init`,
-reader pages, activation/run, workflows/state/token/client operations remain UNSUPPORTED. No hidden model calls, SQLite initialization or background process.
-
-## Security
-
-Security is a core engineering requirement.
-
-The project aims to implement:
-
-- Least-privilege access
-- Explicit permission boundaries
-- Secret protection
-- Controlled automated execution
-- Dependency validation
-- Configuration isolation
-- Secure update mechanisms
-- Audit trails
-- Deployment safeguards
-- Recovery and rollback procedures
-
-Security claims will require documented implementation and verification.
-
-## Testing and Benchmarks
-
-The project will use reproducible testing and evaluation procedures.
-
-Planned evaluation metrics include:
-
-- Task completion accuracy
-- Instruction compliance
-- Context completeness
-- Token consumption
-- Execution time
-- Regression frequency
-- Recovery effectiveness
-- Verification accuracy
-- Security control effectiveness
-- Installation reliability
-
-Comparisons with other frameworks will be based on documented methodologies and reproducible evidence.
-
-Stable1.0 requires the [ECC functional parity gate](docs/development/ecc-parity-gate.md),
-with all1644 source entries accounted for in the [progress ledger](docs/reports/ecc-parity-progress.csv),
-and the preregistered three-arm comparative benchmark. No performance superiority is claimed at the current development stage. The [proposed benchmark methodology](docs/research/unified-capabilities/benchmark-methodology.md) defines controlled tasks, repetitions, admission, independent grading and failure reporting; all experiments remain NOT_RUN.
-
----
-
-## Documentation
-
-The [Stage 05 technical specification](docs/specification/stage-05/README.md) and [readiness report](docs/specification/stage-05/implementation-readiness.md) define exact contracts and eight small implementation packages. Specification qualification remains PARTIAL; BP01 implements the narrow CLI slice, while native compatibility remains NOT_RUN.
-
-The [Stage 04 architecture guide](docs/architecture/system-design/README.md) and [progress report](docs/reports/stage-04.md) document the current proposal, ADRs, full allocations and limits.
-
-The [Stage 03 research guide](docs/research/unified-capabilities/README.md) links the normalized catalogs, full source accounting, ECC/competitive matrices, specialist ecosystem proposal, licensing decisions and validation instructions. The [progress report](docs/reports/stage-03.md) records limits and evidence.
-
-The documentation will grow alongside the implementation.
-
-Planned documentation includes:
-
-- Installation Guide
-- Quick Start
-- User Guide
-- Architecture Reference
-- Configuration Reference
-- Skills Reference
-- Agents Reference
-- Hooks Reference
-- Workflow Reference
-- Integration Guide
-- Developer Guide
-- API Reference
-- Security Guide
-- Benchmark Methodology
-- Troubleshooting
-- Migration Guide
-- Frequently Asked Questions
-
-English will be the primary documentation language, with Polish documentation planned where practical.
-
----
-
-## Roadmap
-
-The authoritative stage sequence is in [ROADMAP.md](ROADMAP.md):
-
-| Stage | Scope |
+| Channel | Verified state |
 | --- | --- |
-| 00 | Project Foundation & Qualification — accepted and merged in [PR #2](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/2); qualification limits retained |
-| 01 | Comprehensive ECC Audit — [v2.2.3 research baseline](docs/research/ecc-v2.2.3/README.md), PARTIAL qualification |
-| 02 | Comprehensive Competitive AI Ecosystem Research — [source baseline](docs/research/ecosystem-2026-12/README.md), PARTIAL |
-| 03 | Unified Functional Capability Matrix — accepted / merged PR #5, PARTIAL retained |
-| 04 | System Architecture Design — accepted / merged PR #6, PARTIAL retained |
-| 05 | Technical Specification — accepted / merged PR #7; PARTIAL retained |
-| 06 | Implementation Foundation — BP01/BP02 accepted; BP03 candidate implemented; BP04–BP08 NOT_RUN |
+| Published pre-release | [`v0.1.0-alpha.3`](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.3), Python package `0.1.0a3`. Installable BP01–BP03 build with runtime inspection and supplied skill and agent metadata. |
+| Development | The [Lite review stack](docs/reports/public-status.md#version-channels) includes project-local Codex support, the 840-entry catalog, optional cited memory and passive telemetry. Follow the [public verification record](docs/reports/public-status.md) for what has reached `main`. |
+| Verified local installation | One accepted macOS arm64 installation of Lite `0.1.0a9`, with separate verification of a later development build carrying the same version label. |
 
-See the [Stage 00 report](docs/reports/stage-00.md),
-[development workflow](docs/development/workflow.md) and
-[research plan](docs/planning/stages-01-06.md). The architecture above is conceptual;
-core implementation requires completed audits and approved design/specification.
-BP01 provides the limited owned runtime installation described above; full framework/client compatibility and benchmark superiority remain unqualified.
+GitHub Releases is the source for published archives. There is no stable
+release, and the published BP03 package predates Lite. For available behavior
+and current limits, see the [package and qualification record](docs/reports/public-status.md).
 
----
+## Try the published Alpha
 
-## Engineering Principles
+Follow the [installation guide](docs/user-guide/installation.md) to verify and
+install the archive with the tool from its exact release tag. Run these commands
+from the `v0.1.0-alpha.3` checkout with `PYTHON` set to the absolute path of your
+admitted interpreter and `AREXON_APP` set to the installed application directory.
 
-- Evidence before claims
-- Security by design
-- Quality before quantity
-- Modular and maintainable architecture
-- Transparent development
-- Reproducible results
-- Comprehensive documentation
-- Responsible AI automation
-- Backward compatibility where practical
-- Continuous improvement
+```sh
+"$PYTHON" -I -S -B "$AREXON_APP/arexon_bootstrap.py" --version
+"$PYTHON" -I -S -B "$AREXON_APP/arexon_bootstrap.py" --format json doctor runtime
+"$PYTHON" -I -S -B "$AREXON_APP/arexon_bootstrap.py" --format json skills list --input - < resources/examples/bp03/skills.json
+```
 
-## Contributing
+These commands reported `0.1.0a3` and returned `OK` for both inspections in the
+released-wheel smoke test on macOS arm64 with CPython 3.14.11. The skills example
+inspects supplied metadata. [Usage and lifecycle limits](docs/user-guide/usage.md)
 
-Community feedback, technical discussions and constructive contributions are welcome.
+## Architecture and evidence
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) and the existing issue and pull request templates. For the current contributor workflow and CI limits, read the [development guide](docs/development/workflow.md).
-
-## License
-
-This project is licensed under the MIT License.
-
-Third-party components remain subject to their respective licenses and attribution requirements.
-
-## Acknowledgements
-
-AreXoN AI Framework recognizes the contributions of the wider open-source AI and software development community.
-
-External projects and dependencies will be documented and credited wherever applicable.
-
----
-
-<div align="center">
-
-## AreXoN Labs
-
-**Build · Automate · Verify · Improve**
-
-Building reliable and accessible open-source AI technologies.
-
-[GitHub Profile](https://github.com/AreXoN-Labs)
-
-</div>
+- [Lite execution, catalog, memory and telemetry](docs/reports/public-status.md#lite-execution)
+- [Capability register and local qualification](docs/reports/public-status.md#capability-register-and-qualification)
+- [Tests, historical benchmark results and measurement limits](docs/reports/public-status.md#tests-and-performance)
+- [Roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [technical design](docs/architecture/system-design/system-architecture.md)
+- [Contributing](CONTRIBUTING.md), [security reporting](SECURITY.md) and [MIT license](LICENSE)
