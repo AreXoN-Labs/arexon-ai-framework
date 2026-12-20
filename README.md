@@ -49,6 +49,8 @@ limits still apply, and the published BP03 package predates Lite.
 GitHub Releases is the source for published archives. There is no stable
 release, and the published BP03 package predates Lite. For available behavior
 and current limits, see the [package and qualification record](docs/reports/public-status.md).
+The [local task verification trial](docs/reports/sm01-local-qualification.md#isolated-owner-attested-task-trial)
+records a stale-file refusal and a durable completion using independent human attestation.
 
 ## Try the published Alpha
 
