@@ -51,7 +51,11 @@ repository pilot, promoting it directly loaded unrelated Python guidance; final
 preparation therefore uses model-selected recommendations plus mandatory closure.
 Priorities order compatible guidance and never resolve declared contradictions by
 silently dropping one side. The current native policy declares no fabricated
-conflict edges; custom policy and tests exercise actual opposing pairs.
+conflict edges; custom policy and tests exercise actual opposing pairs. An
+already validated catalog keeps its dependency graph when policy adds no
+edges. The new project binding still has to fit the encoded payload ceiling.
+Any new edge retains the complete graph validation. Selected source bytes
+are freshly checked in both cases.
 
 Exact byte-identical skill/rule guidance is delivered once, with alias provenance,
 mandatory status and the union of dependencies retained. Agent identities are not

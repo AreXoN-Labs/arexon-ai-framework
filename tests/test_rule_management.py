@@ -65,6 +65,22 @@ class RuleManagementTests(unittest.TestCase):
 
 
 class RuleBoundaryTests(unittest.TestCase):
+    def test_unchanged_dependencies_still_enforce_rebound_catalog_size(self):
+        import json
+        from unittest.mock import patch
+
+        fixture, policy, bodies = fixtures([('rule-test', 'Rule.', {})])
+        rows = fixture.rows()
+        catalog = GuidanceCatalog(rows, project='Règles "locales"')
+        rebound = dict(version='guidance-catalog-v1', project=catalog.digest, entries=rows)
+        rebound_size = len(json.dumps(rebound, sort_keys=True, separators=(',', ':'),
+                                      ensure_ascii=False).encode('utf-8'))
+        with patch('arexon.extensions.catalog._MAX_PAYLOAD_BYTES', rebound_size):
+            RuleManager(catalog, policy, bodies.__getitem__)
+        with patch('arexon.extensions.catalog._MAX_PAYLOAD_BYTES', rebound_size - 1):
+            with self.assertRaises(ValueError):
+                RuleManager(catalog, policy, bodies.__getitem__)
+
     def test_optional_priority_cannot_displace_mandatory_with_zero_recommendations(self):
         catalog,policy,bodies=fixtures([('rule-must','Must.',{'level':'MANDATORY','priority':0}),('rule-maybe','Maybe.',{'level':'OPTIONAL','priority':1000}),('rule-advice','Advice.',{})])
         manager=RuleManager(catalog,policy,bodies.__getitem__)

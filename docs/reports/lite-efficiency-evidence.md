@@ -83,3 +83,28 @@ to 940. The exact instruction packet digest was unchanged. Batch medians
 ranged from 121.61–125.78 ms before and 121.29–122.39 ms after. These short
 ranges overlap. File integrity checks and selected-body revalidation were
 retained, and model usage was outside the experiment.
+
+### Unchanged rule graph
+
+On macOS arm64 with CPython 3.14.11, offline runs compared the installed
+payload from `a1f4192` with that payload plus the two changed source modules
+from `e10f32c`. Four alternating before/after/after/before process batches
+took seven measured samples per mode. Each sample prepared the same packet
+for its synthetic task and project.
+
+| Mode | Wall-clock batch medians before (ms) | Wall-clock batch medians after (ms) | Packet bytes, identical |
+| --- | ---: | ---: | ---: |
+| LIGHT | 103.03–104.13 | 96.53–97.38 | 11,173 |
+| SMART | 98.98–101.18 | 90.70–92.89 | 9,266 |
+| DEEP | 99.25–104.47 | 92.94–93.77 | 10,098 |
+
+Full catalog validations fell from three to two in each measured mode. The
+prepared packets were byte-identical across the two arms. Changed graphs,
+payload bounds and selected source checks keep their existing enforcement.
+These are component measurements. Native client time, model tokens and
+whole-task quality were outside the experiment.
+
+The separate daily-local wheel `0.1.0a10.dev0+ge10f32cdfae7` passed
+fresh isolated startup, nine installed MCP automation tests, five
+installed rule tests and ownership-aware uninstall. The changed source
+also passed 87 focused tests. These checks do not qualify public distribution.

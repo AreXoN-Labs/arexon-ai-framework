@@ -11,6 +11,7 @@ from copy import deepcopy
 _FIELDS={'id','kind','path','description','digest','requires','mandatory'}
 _ID=re.compile(r'[a-z][a-z0-9-]{0,63}\Z')
 _HASH=re.compile(r'sha256:[0-9a-f]{64}\Z')
+_MAX_PAYLOAD_BYTES = 8 * 1024 * 1024
 
 def _need(value):
     if not value:raise ValueError('Invalid, stale or incomplete guidance decision')
@@ -55,8 +56,20 @@ class GuidanceCatalog:
                 stack.extend((k,False) for k in reversed(table[current]['requires']))
         self._rows=tuple(table[k] for k in sorted(table));self._table=table
         payload=json.dumps(dict(version='guidance-catalog-v1',project=project,entries=self._rows),sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
-        _need(len(payload)<=8*1024*1024)
+        _need(len(payload) <= _MAX_PAYLOAD_BYTES)
+        self._payload_without_project = len(payload) - self._encoded_project_size(project)
         self.digest='sha256:'+hashlib.sha256(payload).hexdigest()
+
+    @staticmethod
+    def _encoded_project_size(project):
+        return len(json.dumps(project, ensure_ascii=False).encode('utf-8'))
+
+    def _validate_project_binding(self, project):
+        # The entries are already validated. Only the encoded project field can
+        # change the canonical payload length when those entries are identical.
+        _need(_text(project, 256))
+        _need(self._payload_without_project + self._encoded_project_size(project) <= _MAX_PAYLOAD_BYTES)
+
     def rows(self, *, ids=None):
         rows = self._rows if ids is None else [self._table[key] for key in ids]
         return deepcopy(list(rows))
