@@ -23,6 +23,11 @@ Lite moves bounded routing and selection into deterministic local code.
 The default keeps preparation to the needs of the current task. Native
 execution and project rules stay in force throughout.
 
+Lite reduces execution overhead rather than available capabilities. The reviewed
+build retains the resource library and explicit routes for expanded guidance.
+See the [capability disposition and exceptions](codex-ecc-lite-comparison.md#capability-disposition)
+for operations moved out of the default path and limits of the installed channels.
+
 ## Implemented architecture
 
 ```mermaid
@@ -59,7 +64,7 @@ different measurements. [Lite integration and monitor](https://github.com/AreXoN
 | Codex with ECC or another orchestration system | The selected configuration may coordinate multiple workflows, skills, hooks or agents. The benchmark used a pinned task-scoped ECC 2.2.3 configuration and a small reading treatment. Its results describe those runs. |
 
 Feature differences depend on the enabled configuration. The comparison
-does not assign a cost to an entire ecosystem. [Pinned comparison configuration](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/execution-efficiency.md#native-project-continuity-benchmark)
+applies to the named components and recorded configuration. [Detailed technical comparison](codex-ecc-lite-comparison.md) · [Pinned comparison configuration](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/execution-efficiency.md#native-project-continuity-benchmark)
 
 ## Verified behavior
 
