@@ -16,18 +16,29 @@ _SUMMARY = {
 class VerificationCLIHost:
     """Run a local gate using task state, evidence, and a ticket from the host."""
 
-    def __init__(self, lookup):
+    def __init__(self, lookup, *, ledger=None):
         require(callable(lookup), "INVALID_INPUT trusted task lookup")
         self._lookup = lookup
+        self._ledger = ledger
 
     def run(self, args):
-        require(len(args) == 4 and args[:3] == ["verify", "evaluate", "--task"]
+        require(len(args) == 4 and args[0] == "verify" and args[2] == "--task"
+                and args[1] in ("evaluate", "record", "complete")
                 and re.fullmatch(r"tsk-[0-9a-f]{32}", args[3]), "INVALID_INPUT verification arguments")
-        task_id = args[3]
+        command, task_id = args[1], args[3]
+        require(command == "evaluate" or self._ledger is not None, "UNSUPPORTED trusted task ledger")
         resources = self._lookup(task_id)
         require(resources is not None, "UNAVAILABLE task observation")
         task, gate, ticket = resources
         require(task["record_id"] == task_id, "DRIFT task identity")
+        if command != "evaluate":
+            require(task["project_id"] == self._ledger.project["project_id"], "DRIFT project identity")
+            result = (self._ledger.record_review(task_id, gate, ticket) if command == "record"
+                      else self._ledger.verify_task(task_id, gate, ticket))
+            summary = "Durable metadata recorded for " + result["record_id"] + "."
+            value = envelope("verify." + command)
+            value.update(project_id=task["project_id"], scope="Trusted local task metadata write")
+            return value, summary
         observed = gate.evaluate(task, review=ticket)
         status = observed["status"]
         require(status in _SUMMARY, "INVALID_INPUT gate status")

@@ -40,5 +40,26 @@ source and result review boundary.
 | Documentation | Audience, target source revision, supplied scope and expected behavior | Documentation with verified examples, checked references and independent review of the exact output | Evidence conflicts with a stated behavior or a required example cannot be verified |
 | Business analysis | Decision, measurement units, dated inputs, assumptions and constraints | Reproducible calculations, assumptions, sensitivity results and independent review of the decision material | A missing input, incompatible unit or unverified assumption can change the conclusion |
 
-This source-level slice covers the gate. The persistent CLI verification flow
-and integrated clean-install evidence are tracked with BP06 and BP08.
+## Durable metadata
+
+An explicit `prepare --state-parent` records the task baseline and exact source
+and acceptance metadata. Use the `task_id` in its manifest with
+`task-state --state-dir STATE --task ID`. Operator transitions additionally need
+`--to STATE --expected-revision REV`. They are compare-and-swap updates on the
+existing C06 store. The standard launcher holds only operator authority.
+
+A reviewed host can use `TaskLedger.observation_intent` and `TaskLedger.observe`
+with an existing live `TrustedAdmissionHost` ticket bound to the task revision,
+state namespace and an actual observation digest. The same host can expose
+`VerificationCLIHost(..., ledger=ledger)` for `verify record` and `verify complete`.
+The first writes historical review metadata. The second requires that exact
+record and a fresh independent review in the ledger's actor, config and policy
+scope. The host rechecks current subject bytes and the ticket just before the
+state write. SQLite checks the current generation, fence and expected revision
+inside the transaction. External files can still change after observation, so
+historical review records never confer current authority.
+
+Reopening the state namespace preserves the record. A new process must obtain
+fresh host admission and reacquire external observations. The stand-alone CLI
+has no observer/reviewer integration. Use the exact host interface when your
+client can supply those observations and the independent review.

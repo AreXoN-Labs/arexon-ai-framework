@@ -25,3 +25,18 @@ order. Reading this plan consumes no execution reservation.
 This source slice uses the existing finite privacy scanner and leaves usage
 reconciliation to the established accounting interfaces. Native and billed
 usage remain unavailable without an admitted observation.
+
+## Review the real outgoing Git range
+
+```sh
+./arexon --app "$AREXON_APP" --project-root "$REPO_ROOT" publication-preview \
+  --base "$BASE_OID" --head "$HEAD_OID" --destination "$DESTINATION_LABEL"
+```
+
+Run against the exact local checkout root and two immutable commit IDs, with a
+complete local history and an ancestor as the base. The preview scans the binary
+outgoing diff and newly reachable raw commits, trees and blobs, including files
+that disappear before the final head. Results contain digests and finding types.
+The explicit destination label is a scope reference. The tool does not verify a
+remote ref, push, approve release, or infer trading/business sensitivity. An
+incomplete or flagged result needs independent review of the affected view.

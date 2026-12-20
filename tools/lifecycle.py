@@ -19,7 +19,8 @@ import stat
 import zipfile
 
 REPO = Path(__file__).resolve().parents[1]
-VERSION = '0.1.0a4'
+VERSION = '0.1.0a4'  # Preserved recipes and receipts.
+ALPHA_VERSION = '0.1.0a5'
 DIST = 'arexon_ai_framework-0.1.0a4.dist-info'
 APP_FILES = {'arexon_bootstrap.py','arexon/__init__.py','arexon/cli/__init__.py',
              'arexon/installation/__init__.py','arexon/contracts/__init__.py',
@@ -74,6 +75,14 @@ LOCAL_ASSURANCE_APP_FILES = INTELLIGENT_RULES_APP_FILES | frozenset({
     'arexon/cli/verification.py', 'arexon/context/profiles.py', 'arexon/policies/publication.py',
     'arexon/verification/__init__.py',
 })
+AUTOMATION_LOCAL_APP_FILES = INTELLIGENT_RULES_APP_FILES | frozenset({
+    'arexon/cli/mcp.py', 'arexon/cli/services.py',
+    'arexon/context/workspace_memory.py', 'arexon/performance/experiment.py',
+})
+ALPHA_APP_FILES = LOCAL_ASSURANCE_APP_FILES | AUTOMATION_LOCAL_APP_FILES | frozenset({
+    'arexon/cli/task_state.py', 'arexon/context/conversation.py',
+    'arexon/policies/git_publication.py',
+})
 _PAYLOAD_PROFILES = {
     'bp04': frozenset(APP_FILES),
     'bp05': BP05_APP_FILES,
@@ -84,6 +93,8 @@ _PAYLOAD_PROFILES = {
     'native-library': NATIVE_LIBRARY_APP_FILES,
     'intelligent-rules': INTELLIGENT_RULES_APP_FILES,
     'local-assurance': LOCAL_ASSURANCE_APP_FILES,
+    'automation-local': AUTOMATION_LOCAL_APP_FILES,
+    'alpha-local': ALPHA_APP_FILES,
 }
 
 def payload_files(profile='bp04'):
@@ -95,6 +106,16 @@ def payload_files(profile='bp04'):
     if type(profile) is not str or profile not in _PAYLOAD_PROFILES:
         raise ValueError('Unknown payload profile')
     return _PAYLOAD_PROFILES[profile]
+
+
+def payload_version(profile):
+    payload_files(profile)
+    return ALPHA_VERSION if profile == 'alpha-local' else VERSION
+
+
+def metadata_files(profile):
+    directory = 'arexon_ai_framework-' + payload_version(profile) + '.dist-info/'
+    return {directory + relative for relative in ('METADATA','WHEEL','RECORD','top_level.txt','licenses/LICENSE')}
 
 
 def load_bootstrap():
@@ -109,7 +130,9 @@ def output(value):
 
 
 def read_wheel(path, expected_digest, *, profile='bp04'):
-    expected_files = payload_files(profile) | META_FILES
+    version = payload_version(profile)
+    dist = 'arexon_ai_framework-' + version + '.dist-info'
+    expected_files = payload_files(profile) | metadata_files(profile)
     if path.is_symlink() or not path.is_file() or path.stat().st_size>8388608:
         raise ValueError('Non-regular or oversized artifact')
     with path.open('rb') as stream:raw = stream.read(8388609)
@@ -122,17 +145,17 @@ def read_wheel(path, expected_digest, *, profile='bp04'):
         if any(i.file_size>1048576 or i.compress_size>8388608 or stat.S_ISLNK(i.external_attr>>16) for i in infos):
             raise ValueError('Unsupported wheel member')
         data={name:archive.read(name) for name in names}
-    meta=email.parser.BytesParser().parsebytes(data[DIST+'/METADATA'])
-    if (meta['Name']!='arexon-ai-framework' or meta['Version']!=VERSION or meta.get_all('Requires-Dist')
-            or meta['License-Expression']!='MIT' or data[DIST+'/licenses/LICENSE']!=(REPO/'LICENSE').read_bytes()):
+    meta=email.parser.BytesParser().parsebytes(data[dist+'/METADATA'])
+    if (meta['Name']!='arexon-ai-framework' or meta['Version']!=version or meta.get_all('Requires-Dist')
+            or meta['License-Expression']!='MIT' or data[dist+'/licenses/LICENSE']!=(REPO/'LICENSE').read_bytes()):
         raise ValueError('Unexpected package metadata')
-    if b'Root-Is-Purelib: true' not in data[DIST+'/WHEEL'] or b'Tag: py3-none-any' not in data[DIST+'/WHEEL']:
+    if b'Root-Is-Purelib: true' not in data[dist+'/WHEEL'] or b'Tag: py3-none-any' not in data[dist+'/WHEEL']:
         raise ValueError('Unsupported wheel layout')
-    records=list(csv.reader(io.StringIO(data[DIST+'/RECORD'].decode('utf-8'))))
+    records=list(csv.reader(io.StringIO(data[dist+'/RECORD'].decode('utf-8'))))
     if len(records)!=len(names) or {r[0] for r in records}!=set(names):
         raise ValueError('Incomplete wheel RECORD')
     for name, digest, size in records:
-        if name==DIST+'/RECORD':
+        if name==dist+'/RECORD':
             if digest or size:raise ValueError('Invalid self RECORD')
         elif digest!='sha256='+base64.urlsafe_b64encode(hashlib.sha256(data[name]).digest()).rstrip(b'=').decode() or size!=str(len(data[name])):
             raise ValueError('Wheel RECORD mismatch')
@@ -169,7 +192,7 @@ def install(wheel, target, expected, *, profile='bp04'):
         spec=importlib.util.spec_from_file_location('admitted_contracts',REPO/'src/arexon/contracts/__init__.py')
         contracts=importlib.util.module_from_spec(spec);spec.loader.exec_module(contracts)
         receipt=contracts.header('InstallReceipt','rcp-')
-        receipt.update(application_version=VERSION,artifact_digest=expected,runtime_version=runtime['python_version'],
+        receipt.update(application_version=payload_version(profile),artifact_digest=expected,runtime_version=runtime['python_version'],
                        runtime_artifact_digest=runtime['executable_digest'],bootstrap_digest=payload['arexon_bootstrap.py'],
                        file_changes=[dict(relative_path=n,before_digest=None,after_digest=payload[n],ownership='OWNED_UNCHANGED',action='CREATE') for n in sorted(payload)],
                        lifecycle_state='APPLIED',rights_status='PASS',qualified_entrypoint=[str(Path(sys.executable).absolute()),'-I','-S',str(target/'arexon_bootstrap.py')])
@@ -194,7 +217,7 @@ def validate_uninstall_plan(root, receipt, admission):
               'bootstrap_digest','file_changes','lifecycle_state','rights_status','qualified_entrypoint'}
     if type(receipt) is not dict or set(receipt)!=required:
         raise ValueError('Unknown receipt shape')
-    if (receipt['record_type']!='InstallReceipt' or receipt['schema_version']!='1.0' or receipt['application_version']!=VERSION
+    if (receipt['record_type']!='InstallReceipt' or receipt['schema_version']!='1.0' or receipt['application_version'] not in (VERSION,ALPHA_VERSION)
             or receipt['project_id'] is not None or type(receipt['revision']) is not int or receipt['revision']!=1
             or receipt['lifecycle_state']!='APPLIED' or receipt['rights_status']!='PASS'
             or type(receipt['record_id']) is not str or not re.fullmatch('rcp-[0-9a-f]{32}',receipt['record_id'])):
@@ -216,7 +239,8 @@ def validate_uninstall_plan(root, receipt, admission):
             or admission['format_version']!='1.0' or admission['wheel_digest']!=receipt['artifact_digest']):
         raise ValueError('Invalid admission')
     payload=admission['payload'];runtime=admission['runtime']
-    allowed_file_sets = tuple(files | META_FILES for files in _PAYLOAD_PROFILES.values())
+    allowed_file_sets = tuple(files | metadata_files(profile) for profile,files in _PAYLOAD_PROFILES.items()
+                              if payload_version(profile)==receipt['application_version'])
     if (type(payload) is not dict or set(payload) not in allowed_file_sets or any(not hash_value(v) for v in payload.values())
             or type(runtime) is not dict or runtime.get('executable_digest')!=receipt['runtime_artifact_digest']
             or runtime.get('python_version')!=receipt['runtime_version'] or payload['arexon_bootstrap.py']!=receipt['bootstrap_digest']):

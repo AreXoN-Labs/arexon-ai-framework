@@ -48,6 +48,12 @@ class TaskGate:
                            policy_digest=policy_digest, action="review.attest",
                            resource_id=self._baseline["record_id"])
 
+    def require_scope(self, *, project_id, actor_id, config_digest, policy_digest):
+        expected = dict(project_id=project_id, actor_id=actor_id,
+                        config_digest=config_digest, policy_digest=policy_digest)
+        require(all(self._scope[key] == value for key, value in expected.items()),
+                "DENIED review and task-write scope differ")
+
     def _observe(self, task):
         current = self._contracts.record(task, "Task")
         lifecycle = {"state", "revision", "created_at"}
@@ -116,4 +122,4 @@ class TaskGate:
         reviewer = receipt["details"]["human_identity"]
         require(reviewer != self._author_id, "DENIED independent review")
         return dict(observation, status="ELIGIBLE", reason="CURRENT_INDEPENDENT_REVIEW",
-                    review_ticket_id=receipt["ticket_id"])
+                    review_ticket_id=receipt["ticket_id"], reviewer_id=reviewer)

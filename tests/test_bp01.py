@@ -34,6 +34,7 @@ import zipfile
 
 WHEEL = Path(os.environ['AREXON_TEST_WHEEL']).resolve() if os.environ.get('AREXON_TEST_WHEEL') else None
 PAYLOAD_PROFILE = os.environ.get('AREXON_TEST_PAYLOAD','bp04')
+APP_VERSION = '0.1.0a5' if PAYLOAD_PROFILE == 'alpha-local' else '0.1.0a4'
 TEMP_ROOT = Path(os.environ.get('AREXON_TEST_TEMP') or tempfile.gettempdir()).resolve()
 
 
@@ -103,9 +104,9 @@ class InstalledTests(unittest.TestCase):
 
     def test_installed_version(self):
         result=self.cli('--version');self.assertEqual(result.returncode,0)
-        self.assertEqual(result.stdout.decode().splitlines(),['AreXoN AI Framework 0.1.0a4'])
+        self.assertEqual(result.stdout.decode().splitlines(),[f'AreXoN AI Framework {APP_VERSION}'])
         data=self.decoded(self.cli('--format','json','--version'))
-        self.assertEqual(data['runtime_observation']['application_version'],'0.1.0a4')
+        self.assertEqual(data['runtime_observation']['application_version'],APP_VERSION)
 
     def test_runtime_diagnostics_and_status(self):
         import platform

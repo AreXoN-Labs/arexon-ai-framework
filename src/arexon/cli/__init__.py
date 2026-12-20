@@ -61,7 +61,7 @@ def result_for(args, observation, project_host=None, *, workflow_host=None, work
     if len(args)>=2 and args[0] in ('skills','agents') and args[1] in ('list','show'):
         from arexon.cli.metadata import inspect
         return inspect(args,sys.stdin.buffer)
-    if args[:2] == ['verify', 'evaluate'] and verification_host is not None:
+    if args[:1] == ['verify'] and verification_host is not None:
         return verification_host.run(args)
     if args and (args[0] in FUTURE or args[0] in ('doctor','status','update') and len(args) == 2 and args[1] in ('project','task','adapter','plan','apply')):
         return envelope('cli.dispatch', 'UNSUPPORTED', message='This operation belongs to a later package.', remedy='Use --help for BP01 commands.'), None

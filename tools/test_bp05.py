@@ -18,7 +18,7 @@ def main():
     q=load('bp05_qualification',REPO/'tools/qualification.py')
     p=argparse.ArgumentParser(description=__doc__)
     for flag in ('wheel','temp-root','fixture','output'):p.add_argument('--'+flag,type=Path,required=True)
-    p.add_argument('--payload-profile',choices=('bp05','mvp-next','intensive-02','intensive-03','intensive-core','native-library','intelligent-rules'),default='bp05')
+    p.add_argument('--payload-profile',choices=('bp05','mvp-next','intensive-02','intensive-03','intensive-core','native-library','intelligent-rules','local-assurance','automation-local','alpha-local'),default='bp05')
     args=p.parse_args();result=None;errors=[];installed=False;target=args.temp_root/'installed-bp05'
     try:
         if not (sys.flags.isolated and sys.flags.no_site):raise ValueError('Use -I -S')

@@ -28,6 +28,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Added
 
+- Assemble `0.1.0a5` for local macOS arm64 under SM-01. It includes the existing
+  opt-in MCP, source-pinned memory and recovery, detached candidate updates,
+  durable task states and review records, and a real Git range publication preview.
+
 - Local BP06 evidence verification, BP07 publication preview and optional profile
   planning, plus a BP08 offline source integration scenario.
 

@@ -1,6 +1,6 @@
 # Product capability progress
 
-**PARTIAL — trusted local macOS BP04/BP05 integration qualified; formal qualification remains partial; zero capabilities fully qualified.**
+**Trusted local macOS Alpha candidate. Original full-capability criteria remain tracked separately.**
 
 The denominator is the87 planned product capabilities from the approved
 [catalog](../research/unified-capabilities/capability-catalog.csv). Original
@@ -27,14 +27,28 @@ no fabricated aggregate percentage of completion.
 
 | Phase | Total | NOT_STARTED | IN_PROGRESS | IMPLEMENTED | VERIFIED | PARTIAL | BLOCKED |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Overall | 87 | 27 (31.03%) | 54 (62.07%) | 0 (0.00%) | 0 (0.00%) | 6 (6.90%) | 0 (0.00%) |
+| Overall | 87 | 21 (24.14%) | 60 (68.97%) | 0 (0.00%) | 0 (0.00%) | 6 (6.90%) | 0 (0.00%) |
 | Foundation | 9 | 0 (0.00%) | 3 (33.33%) | 0 (0.00%) | 0 (0.00%) | 6 (66.67%) | 0 (0.00%) |
 | MVP | 8 | 0 (0.00%) | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Alpha | 32 | 5 (15.63%) | 27 (84.38%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Beta | 24 | 11 (45.83%) | 13 (54.17%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| RC | 2 | 2 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 3 (9.38%) | 29 (90.63%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Beta | 24 | 8 (33.33%) | 16 (66.67%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| RC | 2 | 1 (50.00%) | 1 (50.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Future | 11 | 8 (72.73%) | 3 (27.27%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+
+## Alpha scope
+
+- SM01_CORE covers the bounded installation, guidance, integrity and assurance needed for the local candidate.
+- OPTIONAL_LOCAL provides opt-in behavior in the supported local scope.
+- PUBLIC_MACOS_PREREQUISITE tracks the outstanding public macOS delivery scope.
+- DEFERRED rows can mature after this local candidate.
+
+| Scope | Count |
+| --- | ---: |
+| SM01_CORE | 18 |
+| OPTIONAL_LOCAL | 36 |
+| PUBLIC_MACOS_PREREQUISITE | 1 |
+| DEFERRED | 32 |
 
 ## Functional qualification (separate axis)
 
@@ -47,12 +61,12 @@ Percentages use each phase denominator and independent rounding.
 
 | Phase | Total | NOT_RUN | PARTIAL | BLOCKED | FAIL | PASS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Overall | 87 | 27 (31.03%) | 57 (65.52%) | 3 (3.45%) | 0 (0.00%) | 0 (0.00%) |
+| Overall | 87 | 21 (24.14%) | 63 (72.41%) | 3 (3.45%) | 0 (0.00%) | 0 (0.00%) |
 | Foundation | 9 | 0 (0.00%) | 6 (66.67%) | 3 (33.33%) | 0 (0.00%) | 0 (0.00%) |
 | MVP | 8 | 0 (0.00%) | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Alpha | 32 | 5 (15.63%) | 27 (84.38%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Beta | 24 | 11 (45.83%) | 13 (54.17%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| RC | 2 | 2 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 3 (9.38%) | 29 (90.63%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Beta | 24 | 8 (33.33%) | 16 (66.67%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| RC | 2 | 1 (50.00%) | 1 (50.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Future | 11 | 8 (72.73%) | 3 (27.27%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 
@@ -80,12 +94,12 @@ macOS BP04 PARTIAL includes local3.54 observations; hosted3.50 remains blocked.
 
 | Phase | Total | NOT_RUN | PARTIAL | BLOCKED | FAIL | PASS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Overall | 87 | 27 (31.03%) | 60 (68.97%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Overall | 87 | 21 (24.14%) | 66 (75.86%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Foundation | 9 | 0 (0.00%) | 9 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | MVP | 8 | 0 (0.00%) | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Alpha | 32 | 5 (15.63%) | 27 (84.38%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Beta | 24 | 11 (45.83%) | 13 (54.17%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| RC | 2 | 2 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 3 (9.38%) | 29 (90.63%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Beta | 24 | 8 (33.33%) | 16 (66.67%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| RC | 2 | 1 (50.00%) | 1 (50.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Future | 11 | 8 (72.73%) | 3 (27.27%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 

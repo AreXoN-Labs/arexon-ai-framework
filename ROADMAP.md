@@ -5,7 +5,10 @@ Performance Recovery is closed and the [benchmark evidence](docs/reports/executi
 remains available. The [verification slice](docs/development/bp06-verification.md),
 [publication preview](docs/development/bp07-publication-preview.md) and
 [offline gate scenario](docs/development/bp08-offline-gate.md) are the resumed
-BP06–BP08 baseline for the SM-01 macOS candidate.
+BP06–BP08 baseline for the SM-01 macOS candidate. See the [current 0.1.0a5
+qualification](docs/reports/local-alpha-qualification.md), [local scope](docs/planning/local-alpha.md),
+and [capability register](docs/reports/capability-progress.md). Earlier package
+checkpoints below retain their original scope.
 
 Current [DAILY-01](docs/reports/daily-01.md): accepted SM-01 reference preserved;
 repository daily launcher and actual existing-client handoff work, with two real

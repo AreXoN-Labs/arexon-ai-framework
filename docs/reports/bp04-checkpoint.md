@@ -415,3 +415,11 @@ The create pre-DDL race was also reproduced:17ownDDL/DML statements occurred
 after a foreign WAL transition before refusal (no corruption/committed-change claim).
 Create now checks DELETE under BEGIN IMMEDIATE before firstDDL. The installed
 run23 passes52BP04cases=51PASS+1Windows N/A and all prior regressions.
+
+## Local Alpha continuity
+
+The owner accepted Lite and concluded PERFORMANCE RECOVERY. Historical native
+benchmark evidence remains linked from [the performance report](execution-efficiency.md).
+The next candidate and acceptance limits are recorded in [local Alpha
+qualification](local-alpha-qualification.md). This does not change BP04's
+platform and recovery claims.
