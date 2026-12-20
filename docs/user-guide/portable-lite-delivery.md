@@ -28,23 +28,61 @@ Open the installed `~/.local/share/arexon-lite/uninstall-lite` with
 use the same C09 receipt and guarded selection as the macOS adapter. Native
 Codex integration and operation on supported Linux distributions remain NOT_RUN.
 
+## Native Linux packaging assessment
+
+Linux ZIP stays the portable route. DEB and RPM are feasible as distribution
+packages containing the same admitted wheel and entry points. Debian names the
+targets `amd64` and `arm64`; RPM uses `x86_64` and `aarch64`. Qualify the
+actual interpreter/SQLite combination in each supported distro before declaring
+dependencies. A package-manager maintainer script must not write user HOME,
+select a user version, or remove memory during system package removal. Keep
+user activation and rollback in the existing lifecycle; system package downgrade
+and per-user rollback are different operations.
+
+Build and test these only in suitable Linux CI after the dependency matrix is
+pinned. No `dpkg-deb`, `rpmbuild`, package-manager dependencies or local VM
+were installed for this assessment. [Debian Policy](https://www.debian.org/doc/debian-policy/ch-binary.html) · [Fedora packaging guidelines](https://docs.fedoraproject.org/en-US/packaging-guidelines/)
+
 ## Windows x64
 
-Use Windows PowerShell with a native, verified Python Software Foundation
-interpreter on local NTFS. Existing execution policies remain in force.
-The installer uses a private owned user target and the shared wheel lifecycle.
-It checks the host x64 processor architecture through the Windows CIM provider.
-See [Microsoft's processor architecture values](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-processor).
+Use the unsigned Windows x64 Setup EXE as a development candidate after
+independent artifact authentication. Its graphical operation selector invokes
+the existing trusted PowerShell intake without changing execution policy.
+Install and Update detect an admitted Python Software Foundation interpreter
+and check the native architecture and SQLite floor. A missing dependency stops
+setup with an actionable diagnostic. The ZIP remains available for controlled
+terminal intake on Windows PowerShell.
+
+The Windows Apps entry is scoped to the current user. After install or update
+it points to the retained verified maintenance script under Local AppData, so
+removing the download does not remove access to uninstall. Settings opens a
+confirmation dialog, then the owned lifecycle removes the application versions
+and preserves project state, the shared runtime and unrelated files. Registry
+registration and selection are separately reported if a write is refused.
+[Windows Installer context](https://learn.microsoft.com/en-us/windows/win32/msi/installation-context)
+
+Update and rollback reuse the existing C09 planner and approval. The NTFS
+adapter replaces a private same-directory selector containing both the selected
+configuration and the receipt in one operation. Prior wheels remain staged and
+the application is checked again before switching. Reboot durability and Windows
+Settings UI are separate acceptance tests. [Windows move semantics](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw)
 
 ```powershell
 .\Setup.ps1 -Action Preflight -Python C:\path\to\python.exe
-.\Setup.ps1 -Action Install -Python C:\path\to\python.exe
+.\Setup.ps1 -Action Install
+.\Setup.ps1 -Action Update
+.\Setup.ps1 -Action Rollback
 ```
 
-The retained uninstall entry is `installer\Uninstall.ps1` under the installed
-`AreXoN-Lite` folder in Local AppData. Pass `-Action Uninstall`, the same
-trusted Python path and `-ConfirmRemoval` after checking the app recorded for
-that account. The shared lifecycle keeps modified or unrelated files. Native
-Windows install and uninstall are NOT_RUN. The C09 POSIX path and journal
-cannot be used for Windows update and rollback. This candidate leaves those
-operations unavailable.
+The Installed Apps version describes the setup that registered the entry.
+The lifecycle selector records the active application version after rollback.
+If registration was interrupted or the entry changed, normal maintenance
+preserves that entry. Explicit recovery with the retained `Uninstall.ps1`,
+`-Action Uninstall -PayloadOnly -Gui`, confirms removal of the verified
+application while preserving the entry for reconciliation.
+
+The previous flat Windows candidate can be adopted by Update when its actual
+owned application and the current runtime pass C09 admission. The maintenance
+entry is retained outside the downloaded package. Hosted syntax, EXE
+self-check and private NTFS state tests do not establish an interactive desktop
+or clean installation qualification.

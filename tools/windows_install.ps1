@@ -1,10 +1,21 @@
 param(
-    [ValidateSet('Preflight','Install','Uninstall')][string] $Action = 'Preflight',
-    [Parameter(Mandatory=$true)][string] $Python,
-    [switch] $ConfirmRemoval
+    [ValidateSet('Preflight','Install','Update','Rollback','Uninstall')][string] $Action = 'Preflight',
+    [string] $Python,
+    [switch] $ConfirmRemoval,
+    [switch] $PayloadOnly,
+    [switch] $Gui
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+trap {
+    if ($Gui) {
+        Add-Type -AssemblyName System.Windows.Forms
+        [void][Windows.Forms.MessageBox]::Show([string] $_.Exception.Message, 'AreXoN Lite setup')
+    }
+    Write-Error -ErrorAction Continue $_
+    exit 2
+}
+if ($PayloadOnly -and $Action -ne 'Uninstall') { throw 'Payload-only recovery is available for removal.' }
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT -or
     $env:PROCESSOR_ARCHITECTURE -ne 'AMD64' -or $PSVersionTable.PSEdition -ne 'Desktop') {
     throw 'Use this candidate on native Windows x64.'
@@ -61,6 +72,23 @@ function Run-Lifecycle([string] $Root, [string[]] $Arguments) {
     if ($LASTEXITCODE -ne 0) { throw 'The shared owned lifecycle did not complete.' }
 }
 
+if (!$Python) {
+    $choices = @(Get-Command python.exe -CommandType Application -ErrorAction SilentlyContinue |
+                 ForEach-Object { $_.Source })
+    $choices += (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs/Python/Python314/python.exe')
+    $choices += (Join-Path ([Environment]::GetFolderPath('ProgramFiles')) 'Python314/python.exe')
+    foreach ($candidate in $choices) {
+        if (Test-Path -LiteralPath $candidate -PathType Leaf) {
+            $candidateAuth = Get-AuthenticodeSignature -LiteralPath $candidate
+            if ($candidateAuth.Status -eq 'Valid' -and
+                $candidateAuth.SignerCertificate.Subject -match '(^|,\s*)O=Python Software Foundation(,|$)') {
+                $Python = $candidate
+                break
+            }
+        }
+    }
+    if (!$Python) { throw 'Trusted native Python was not found. Install the supported release from python.org.' }
+}
 $Python = [IO.Path]::GetFullPath($Python)
 Assert-PlainPath $Python
 $auth = Get-AuthenticodeSignature -LiteralPath $Python
@@ -73,12 +101,81 @@ if ($LASTEXITCODE -ne 0) { throw 'Required native Python or SQLite unavailable.'
 
 $base = [Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData)
 $state = Join-Path $base 'AreXoN-Lite'
-$app = Join-Path $state 'app'
-$backup = Join-Path $state 'installer'
 $user = [Security.Principal.WindowsIdentity]::GetCurrent().User
 Assert-PlainPath $state
 Assert-PlainPath $PSScriptRoot
-$required = @('LICENSE','src/arexon_bootstrap.py','src/arexon/contracts/__init__.py','tools/lifecycle.py')
+$required = @('LICENSE','src/arexon_bootstrap.py','src/arexon/contracts/__init__.py',
+              'tools/lifecycle.py','tools/update_candidate.py','tools/daily.py','tools/codex_project.py',
+              'tools/task_support.py','tools/project_registry.py','tools/project_memory.py',
+              'tools/windows_candidate.py','tools/windows_delivery.py','src/arexon/__init__.py',
+              'src/arexon/state/__init__.py','src/arexon/contracts/validation.py')
+$registryPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\AreXoN.Lite'
+$systemPowerShell = Join-Path ([Environment]::SystemDirectory) 'WindowsPowerShell\v1.0\powershell.exe'
+
+$registration = Join-Path $state 'windows-apps-entry.json'
+$registrySubkey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\AreXoN.Lite'
+
+function Assert-RegistrationOwner {
+    $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($registrySubkey)
+    if ($null -eq $key) { return }
+    try {
+        Assert-PlainPath $registration
+        if (!(Test-Path -LiteralPath $registration -PathType Leaf) -or
+            (Get-Item -LiteralPath $registration).Length -gt 16384) {
+            throw 'The Windows Apps entry has no owned record.'
+        }
+        $record = Get-Content -LiteralPath $registration -Raw | ConvertFrom-Json
+        $expected = @('DisplayName','Publisher','DisplayVersion','InstallLocation','AreXoNManaged','UninstallString')
+        if (@($record.PSObject.Properties.Name).Count -ne $expected.Count -or
+            @($key.GetValueNames()).Count -ne $expected.Count -or $key.SubKeyCount -ne 0 -or
+            $record.AreXoNManaged -cne 'arexon-lite-v1' -or $record.InstallLocation -cne $state) {
+            throw 'The Windows Apps entry differs from its owned record.'
+        }
+        foreach ($name in $expected) {
+            if ($null -eq $record.PSObject.Properties[$name] -or $name -cnotin @($key.GetValueNames()) -or
+                $key.GetValueKind($name) -ne [Microsoft.Win32.RegistryValueKind]::String -or
+                $key.GetValue($name,$null,[Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames) -cne $record.$name) {
+                throw 'The Windows Apps entry differs from its owned record.'
+            }
+        }
+    } finally { $key.Dispose() }
+}
+function Publish-Registration([string] $retainedScript, [string] $Version) {
+    Assert-RegistrationOwner
+    $pathLiteral = $retainedScript.Replace("'", "''")
+    $pythonLiteral = $Python.Replace("'", "''")
+    $hash = (Get-FileHash -LiteralPath $retainedScript -Algorithm SHA256).Hash
+    # The system PowerShell process checks the persistent script before running it.
+    $command = '$p=''{0}''; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -cne ''{1}'') {{ Add-Type -AssemblyName System.Windows.Forms; [void][Windows.Forms.MessageBox]::Show(''The retained installer differs from its recorded checksum.'',''AreXoN Lite setup''); exit 2 }}; & $p -Action Uninstall -Python ''{2}'' -Gui' -f $pathLiteral,$hash,$pythonLiteral
+    $arguments = '"{0}" -NoProfile -WindowStyle Hidden -Command "{1}"' -f $systemPowerShell,$command
+    $values = @{
+        DisplayName='AreXoN Lite'; Publisher='AreXoN'; DisplayVersion=$Version;
+        InstallLocation=$state; AreXoNManaged='arexon-lite-v1'; UninstallString=$arguments
+    }
+    if (!(Test-Path -LiteralPath $registryPath)) {
+        New-Item -Path $registryPath -ErrorAction Stop > $null
+    }
+    foreach ($item in $values.GetEnumerator()) {
+        Set-ItemProperty -LiteralPath $registryPath -Name $item.Key -Value $item.Value
+    }
+    Assert-PlainPath $registration
+    $tempRecord = Join-Path $state ('.registration-' + [Guid]::NewGuid().ToString('N'))
+    try {
+        [IO.File]::WriteAllText($tempRecord, ($values | ConvertTo-Json -Compress))
+        if (Test-Path -LiteralPath $registration) {
+            [IO.File]::Replace($tempRecord,$registration,$null)
+        } else {
+            [IO.File]::Move($tempRecord,$registration)
+        }
+    } finally {
+        if (Test-Path -LiteralPath $tempRecord) { Remove-Item -LiteralPath $tempRecord }
+    }
+    Assert-RegistrationOwner
+}
+function Run-Delivery([string] $Root, [string[]] $Arguments) {
+    & $Python -I -S -B (Join-Path $Root 'adapter/tools/windows_delivery.py') --state-dir $state @Arguments
+    if ($LASTEXITCODE -ne 0) { throw 'The shared candidate lifecycle stopped. Review the reported state before retrying.' }
+}
 function Verified-Manifest([string] $Root) {
     $manifestPath = Join-Path $Root 'bundle.json'
     Assert-PlainPath $manifestPath
@@ -94,7 +191,7 @@ function Verified-Manifest([string] $Root) {
     }
     return $manifest
 }
-if ($Action -ne 'Uninstall') {
+if ($Action -in @('Preflight','Install','Update')) {
     $manifest = Verified-Manifest $PSScriptRoot
     $wheel = Join-Path $PSScriptRoot $manifest.wheel
     Verified-File $wheel $manifest.sha256
@@ -115,7 +212,7 @@ if ($Action -eq 'Preflight') {
 }
 
 if (!(Test-Path -LiteralPath $state)) {
-    if ($Action -eq 'Uninstall') { throw 'No Windows installation exists.' }
+    if ($Action -notin @('Install','Update')) { throw 'No Windows installation exists.' }
     $acl = New-Object Security.AccessControl.DirectorySecurity
     $acl.SetOwner($user)
     $acl.SetAccessRuleProtection($true,$false)
@@ -131,30 +228,53 @@ Assert-Private $state
 $lockPath = Join-Path $state 'lifecycle.lock'
 Assert-PlainPath $lockPath
 $lock = [IO.File]::Open($lockPath,'OpenOrCreate','ReadWrite','None')
+
 try {
+    if (!$PayloadOnly) { Assert-RegistrationOwner }
     if ($Action -eq 'Uninstall') {
-        Write-Output "Owned application scope: $app"
-        if (!$ConfirmRemoval) { throw 'Previewed scope is the owned app only. Repeat with -ConfirmRemoval to remove it.' }
+        Write-Output "Owned application scope: $state"
+        if ($Gui -and !$ConfirmRemoval) {
+            Add-Type -AssemblyName System.Windows.Forms
+            $message = 'Remove the AreXoN Lite application and keep project data and configuration?'
+            if ($PayloadOnly) { $message += ' The Windows Settings entry will be kept for manual reconciliation.' }
+            $choice = [Windows.Forms.MessageBox]::Show(
+                $message,
+                'AreXoN Lite setup', [Windows.Forms.MessageBoxButtons]::OKCancel,
+                [Windows.Forms.MessageBoxIcon]::Question, [Windows.Forms.MessageBoxDefaultButton]::Button2)
+            if ($choice -ne [Windows.Forms.DialogResult]::OK) { return }
+        } elseif (!$ConfirmRemoval) {
+            throw 'Review the scope, then repeat with -ConfirmRemoval if removal is intended.'
+        }
         if (@(Get-CimInstance Win32_Process | Where-Object {
-            $_.ProcessId -ne $PID -and $_.CommandLine -and $_.CommandLine.IndexOf(
-                "$app\", [StringComparison]::OrdinalIgnoreCase) -ge 0
+            $_.ProcessId -ne $PID -and $_.CommandLine -and (
+                $_.CommandLine.IndexOf("$state\app\", [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
+                $_.CommandLine.IndexOf("$state\versions\", [StringComparison]::OrdinalIgnoreCase) -ge 0)
         }).Count) { throw 'Close sessions using this installation before removing it.' }
-        $retained = Verified-Manifest $backup
-        $installReceipt = Join-Path $app '.arexon-receipt.json'
-        Assert-PlainPath $installReceipt
-        if ((Get-Item -LiteralPath $installReceipt).Length -gt 1048576 -or
-            (Get-Content -LiteralPath $installReceipt -Raw | ConvertFrom-Json).artifact_digest -cne $retained.sha256) {
-            throw 'The retained adapter differs from the application receipt.'
+        $retained = Verified-Manifest $PSScriptRoot
+        Run-Delivery $PSScriptRoot @('uninstall')
+        $finished = 'AreXoN Lite was removed. Project data and configuration were kept.'
+        if ($PayloadOnly) {
+            $finished += ' The Windows Settings entry was kept for manual reconciliation.'
+            Write-Output $finished
+        } else {
+            Assert-RegistrationOwner
+            if (Test-Path -LiteralPath $registryPath) { Remove-Item -LiteralPath $registryPath }
+            if (Test-Path -LiteralPath $registration) { Remove-Item -LiteralPath $registration }
         }
-        Run-Lifecycle $backup @('uninstall','--target',$app)
+        if ($Gui) { [void][Windows.Forms.MessageBox]::Show($finished, 'AreXoN Lite setup') }
+    } elseif ($Action -eq 'Rollback') {
+        $retained = Verified-Manifest $PSScriptRoot
+        Run-Delivery $PSScriptRoot @('rollback')
     } else {
-        if (Test-Path -LiteralPath $app) {
-            throw 'The managed application target already exists.'
-        }
+        $launchers = Join-Path $state 'launchers'
+        Assert-PlainPath $launchers
+        [void][IO.Directory]::CreateDirectory($launchers)
+        $backup = Join-Path $launchers $manifest.sha256.Substring(7,24)
+        Assert-PlainPath $backup
         if (Test-Path -LiteralPath $backup) {
             $retained = Verified-Manifest $backup
-            if ($retained.sha256 -cne $manifest.sha256) {
-                throw 'This Windows candidate supports reinstalling its original wheel, not switching versions.'
+            if ($retained.sha256 -cne $manifest.sha256 -or $retained.source -cne $manifest.source) {
+                throw 'The retained setup identity differs.'
             }
         } else {
             [void][IO.Directory]::CreateDirectory($backup)
@@ -167,9 +287,18 @@ try {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'bundle.json') -Destination (Join-Path $backup 'bundle.json')
             Copy-Item -LiteralPath $PSCommandPath -Destination (Join-Path $backup 'Uninstall.ps1')
         }
-        Run-Lifecycle $backup @('install','--wheel',$wheel,'--target',$app,'--sha256',$manifest.sha256,
-                               '--payload-profile','daily-local','--verify-startup')
-        Write-Output "Retained uninstaller: $(Join-Path $backup 'Uninstall.ps1')"
+        $retainedEntry = Join-Path $backup 'Uninstall.ps1'
+        Assert-PlainPath $retainedEntry
+        if ((Get-FileHash -LiteralPath $retainedEntry).Hash -cne (Get-FileHash -LiteralPath $PSCommandPath).Hash) {
+            throw 'The retained maintenance script differs from the verified setup.'
+        }
+        Run-Delivery $backup @('--bundle',$PSScriptRoot,$Action.ToLowerInvariant())
+        try {
+            Publish-Registration $retainedEntry $manifest.version
+        } catch {
+            throw "PARTIAL: the application was selected but its Windows Apps entry could not be published. The retained entry is at $retainedEntry."
+        }
+        Write-Output "Retained maintenance entry: $retainedEntry"
     }
 } finally {
     $lock.Dispose()

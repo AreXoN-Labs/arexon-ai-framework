@@ -34,10 +34,10 @@ def _regular(path: Path, limit: int):
 
 
 def _bounded(path, limit, *, digest=False):
-    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0))
     with os.fdopen(descriptor,'rb') as stream:
         info = os.fstat(stream.fileno())
-        if not stat.S_ISREG(info.st_mode) or info.st_size>limit:
+        if not stat.S_ISREG(info.st_mode) or info.st_size>limit or getattr(info, 'st_file_attributes', 0) & 0x400:
             raise ValueError('Expected an ordinary bounded input file')
         if not digest:
             raw = stream.read(limit+1)

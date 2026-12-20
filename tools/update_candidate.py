@@ -10,6 +10,7 @@ sys.dont_write_bytecode = True
 import argparse
 import base64
 from dataclasses import dataclass
+from functools import cache
 import hashlib
 import importlib.util
 import json
@@ -52,7 +53,20 @@ def _load(name, path):
     return module
 
 
+@cache
+def _windows():
+    return _load('candidate_windows', REPO / 'tools/windows_candidate.py')
+
+
+def _control_read(config):
+    if os.name == 'nt':
+        return _windows().control(config)[0]
+    return _read(config, LIMIT)
+
+
 def _path(value):
+    if os.name == 'nt':
+        return _windows().path(value)
     value = os.fspath(value)
     _need(type(value) is str and value.startswith('/') and len(value) <= 4096 and
           all(p not in ('', '.', '..') for p in value.split('/')[1:]), 'INVALID_PATH')
@@ -62,6 +76,8 @@ def _path(value):
 def _read(path, maximum, *, missing=False):
     """Finite same-handle local controls; reject redirected ancestors and links."""
     path = _path(path)
+    if os.name == 'nt':
+        return _windows().read(path, maximum, missing=missing)
     directory = os.open('/', os.O_RDONLY | os.O_DIRECTORY)
     file = None
     try:
@@ -101,6 +117,8 @@ def _read(path, maximum, *, missing=False):
 
 def _directory_identity(path):
     path = _path(path)
+    if os.name == 'nt':
+        return _windows().directory_identity(path)
     fd = os.open('/', os.O_RDONLY | os.O_DIRECTORY)
     try:
         for part in path.parts[1:]:
@@ -130,7 +148,10 @@ def _check_adapter(lifecycle, profile, expected=None):
     if profile != 'daily-local':
         return None
     try:
-        observed = lifecycle.adapter_inventory(REPO)
+        files = lifecycle.DAILY_ADAPTER_FILES
+        if os.name == 'nt':
+            files += lifecycle.WINDOWS_CANDIDATE_FILES
+        observed = lifecycle.adapter_inventory(REPO, files)
     except (ValueError, OSError):
         raise UpdateError('ADAPTER_INCOMPLETE') from None
     _need(expected is None or observed == expected, 'ADAPTER_DRIFT')
@@ -256,9 +277,22 @@ def _completed(manager, record, record_raw, before, after):
 def _session(config, lifecycle, bootstrap):
     config = _path(config)
     _need(config.name not in (RECEIPT, '.arexon-operations'), 'INVALID_CONFIG')
-    raw = _read(config, LIMIT)
+    raw = _control_read(config)
     value = _config(raw, bootstrap)
     current = _admit(value['app'], lifecycle, bootstrap)
+    if os.name == 'nt':
+        manager = _windows().Session(config)
+        try:
+            configured, previous_raw = manager.observed()
+            _need(configured == raw, 'CONTROL_DRIFT')
+            previous = None
+            if previous_raw is not None:
+                previous, _, after = _record(previous_raw, bootstrap, config, manager)
+                _need(raw == after and current == previous['after_app'], 'APP_DRIFT')
+            return manager, None, config, raw, value, current, previous_raw, previous
+        except BaseException:
+            manager.close()
+            raise
     Change, OwnedChanges = _classes()
     manager = OwnedChanges(str(config.parent), OWNER, max_bytes=8 * LIMIT)
     try:
@@ -285,6 +319,14 @@ def _publish(manager, Change, config, before, after, before_app, after_app,
                   before_app=before_app, after_app=after_app, source_update_id=source_update_id)
     encoded = _raw(record)
     _need(len(encoded) <= 4 * LIMIT, 'RECEIPT_LIMIT')
+    if os.name == 'nt':
+        _need(manager.observed() == (before, previous_raw), 'CONTROL_DRIFT')
+        manager.replace(after, encoded, on_event=on_event)
+        return dict(status='UPDATED' if kind == 'UPDATE' else 'ROLLED_BACK',
+                    operation_id=operation_id, config_digest=_hash(after),
+                    previous_app_preserved=True, staged_app_preserved=True,
+                    automatic_replay=False,
+                    file_operation={'status':'APPLIED', 'atomicity':'SINGLE_NTFS_SELECTOR'})
     manager._event = on_event  # Trusted host fault/observation callback, never imported JSON.
     plan = manager.plan(operation_id, [Change(RECEIPT, previous_raw, encoded),
                         Change(config.name, before, after)],
@@ -305,7 +347,7 @@ def _partial(operation_id, target=None):
 
 
 def _update(config, wheel, new_target, wheel_sha256, profile, expected_config_sha256,
-           operation_id, *, expected_current, expected_adapter, on_event=None):
+           operation_id, *, expected_current, expected_adapter, expected_publication=None, on_event=None):
     """Install a pinned closed wheel into a NEW target, admit, then switch config."""
     _operation_id(operation_id); _digest(wheel_sha256); _digest(expected_config_sha256)
     _need(on_event is None or callable(on_event))
@@ -319,6 +361,8 @@ def _update(config, wheel, new_target, wheel_sha256, profile, expected_config_sh
     session = _session(config, lifecycle, bootstrap)
     manager, Change, config, before, value, current, previous_raw, previous = session
     try:
+        if os.name == 'nt':
+            _need(manager.publication_identity() == expected_publication, 'CONFIG_PRECONDITION_FAILED')
         _need(current == expected_current, 'APP_DRIFT')
         if previous is not None and previous['operation_id'] == operation_id:
             _need(previous['kind'] == 'UPDATE' and previous['request_digest'] == request, 'OPERATION_CONFLICT')
@@ -355,7 +399,7 @@ def _update(config, wheel, new_target, wheel_sha256, profile, expected_config_sh
 
 
 def _rollback(config, expected_config_sha256, operation_id, update_operation_id, *,
-              expected_current, expected_destination, on_event=None):
+              expected_current, expected_destination, expected_publication=None, on_event=None):
     """Explicit latest known previous app only; no uninstall, service or state replay."""
     _operation_id(operation_id); _operation_id(update_operation_id); _digest(expected_config_sha256)
     _need(on_event is None or callable(on_event))
@@ -365,6 +409,8 @@ def _rollback(config, expected_config_sha256, operation_id, update_operation_id,
     session = _session(config, lifecycle, bootstrap)
     manager, Change, config, before, value, current, previous_raw, previous = session
     try:
+        if os.name == 'nt':
+            _need(manager.publication_identity() == expected_publication, 'CONFIG_PRECONDITION_FAILED')
         _need(current == expected_current, 'APP_DRIFT')
         if previous is not None and previous['operation_id'] == operation_id:
             _need(previous['kind'] == 'ROLLBACK' and previous['request_digest'] == request,
@@ -417,6 +463,7 @@ class CandidatePlan:
     description: bytes
     config_root: tuple
     target_parent: tuple | None
+    publication: tuple | None
     binding: object
 
     def describe(self):
@@ -454,13 +501,14 @@ class CandidateUpdates:
     def discover(self):
         return inspect(self.config)
 
-    def _plan(self, kind, arguments, description, snapshot):
+    def _plan(self, kind, arguments, description, snapshot, manager):
         _need(len(self._plans) < 16, 'PLAN_LIMIT')
-        _need(_read(self.config, LIMIT) == snapshot, 'CONTROL_DRIFT')
+        _need(_control_read(self.config) == snapshot, 'CONTROL_DRIFT')
         plan = CandidatePlan(kind, description['operation_id'], str(self.config),
                              snapshot, arguments, _raw(description),
                              tuple(description['config_root']),
                              tuple(description['target_parent']) if kind == 'UPDATE' else None,
+                             manager.publication_identity() if os.name == 'nt' else None,
                              self._binding)
         self._plans[id(plan)] = plan
         return plan
@@ -500,7 +548,7 @@ class CandidateUpdates:
                 config_root=list(manager._root_id),
                 target_parent=list(_directory_identity(new_target.parent)),
                 current_config_digest=_hash(raw), expected_config_digest=expected_config_sha256,
-                automatic_replay=False, authority='NOT_GRANTED_BY_PLAN'), raw)
+                automatic_replay=False, authority='NOT_GRANTED_BY_PLAN'), raw, manager)
         finally:
             manager.close()
 
@@ -528,7 +576,7 @@ class CandidateUpdates:
                      current_app=current, destination_app=destination,
                      config_root=list(manager._root_id),
                      current_config_digest=_hash(raw), expected_config_digest=expected_config_sha256,
-                     automatic_replay=False, authority='NOT_GRANTED_BY_PLAN'), raw)
+                     automatic_replay=False, authority='NOT_GRANTED_BY_PLAN'), raw, manager)
         finally:
             manager.close()
 
@@ -553,16 +601,18 @@ class CandidateUpdates:
         self._authorizations.pop(id(plan))
         self._plans.pop(id(plan))
         _need(_directory_identity(self.config.parent) == plan.config_root, 'CONFIG_ROOT_DRIFT')
-        _need(_read(self.config, LIMIT) == plan.snapshot, 'CONFIG_PRECONDITION_FAILED')
+        _need(_control_read(self.config) == plan.snapshot, 'CONFIG_PRECONDITION_FAILED')
         if plan.kind == 'UPDATE':
             _need(_directory_identity(Path(plan.arguments[1]).parent) == plan.target_parent,
                   'TARGET_PARENT_DRIFT')
             return _update(plan.config, *plan.arguments,
                            expected_current=plan.describe()['current_app'],
-                           expected_adapter=plan.describe()['adapter'], on_event=on_event)
+                           expected_adapter=plan.describe()['adapter'], expected_publication=plan.publication,
+                           on_event=on_event)
         description = plan.describe()
         return _rollback(plan.config, *plan.arguments, expected_current=description['current_app'],
-                         expected_destination=description['destination_app'], on_event=on_event)
+                         expected_destination=description['destination_app'], expected_publication=plan.publication,
+                         on_event=on_event)
 
 
 def main():
