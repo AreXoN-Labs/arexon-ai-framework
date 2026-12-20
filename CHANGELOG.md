@@ -10,6 +10,8 @@ The format follows the principles of Keep a Changelog. The project intends to us
   dependency membership directly against the catalog index.
 - Add read-only lifecycle preflight for an explicit wheel, trusted runtime and
   fresh target, with separate Python, SQLite and Codex availability observations.
+- Verify admitted development-wheel license inventories with PEP 440 local
+  version labels without relaxing project-relative source path rules.
 - Assess a potential Claude Code integration without changing the Codex client
   path. Record a five-scenario pre-release comparison protocol for later approval.
 

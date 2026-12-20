@@ -230,6 +230,15 @@ class LifecycleTests(unittest.TestCase):
         return json.loads(result.stdout)
 
     def test_clean_install_and_uninstall(self):
+        pin='sha256:'+hashlib.sha256(WHEEL.read_bytes()).hexdigest()
+        result=call([REPO/'tools/lifecycle.py','preflight','--wheel',WHEEL,'--target',self.target,
+                     '--sha256',pin,'--payload-profile',PAYLOAD_PROFILE])
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        plan=json.loads(result.stdout)
+        self.assertEqual(plan['status'],'PRECONDITIONS_CHECKED')
+        self.assertEqual(plan['artifact_digest'],pin)
+        self.assertEqual(plan['installation'],'NOT_RUN')
+        self.assertFalse(self.target.exists())
         receipt=self.installed();self.assertEqual(receipt['record_type'],'InstallReceipt')
         self.assertEqual(receipt['lifecycle_state'],'APPLIED')
         self.assertTrue((self.target/'arexon_bootstrap.py').is_file())
@@ -278,8 +287,12 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(subprocess.run(argv,capture_output=True,env=clean_env(),timeout=30).returncode,3)
 
     def test_bad_wheel_digest_rejects_before_target_creation(self):
-        result=call([REPO/'tools/lifecycle.py','install','--wheel',WHEEL,'--target',self.target,'--sha256','sha256:'+'0'*64])
-        self.assertEqual(result.returncode,3);self.assertFalse(self.target.exists())
+        for operation in ('install','preflight'):
+            with self.subTest(operation=operation):
+                result=call([REPO/'tools/lifecycle.py',operation,'--wheel',WHEEL,'--target',self.target,
+                             '--sha256','sha256:'+'0'*64,'--payload-profile',PAYLOAD_PROFILE])
+                self.assertEqual(result.returncode,3)
+                self.assertFalse(self.target.exists())
 
     def modified_wheel(self, *, extra=False, corrupt=False):
         target=self.root/'changed.whl'

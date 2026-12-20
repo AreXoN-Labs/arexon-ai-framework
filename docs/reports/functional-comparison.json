@@ -8912,9 +8912,10 @@
           "docs/reports/intensive-01.md",
           "docs/reports/intensive-01.json",
           "docs/reports/capability-progress.csv",
-          "src/arexon/policies/rights.py"
+          "src/arexon/policies/rights.py",
+          "docs/reports/public-status.md"
         ],
-        "basis": "The framework retains its MIT original inventory and no added runtime dependency. Vendor CPython is authenticated and distributed separately under upstream notices.",
+        "basis": "The framework retains its MIT original inventory and no added runtime dependency. Vendor CPython is authenticated and distributed separately under upstream notices. The installed inventory verifies exact development-wheel metadata and license bytes, including PEP 440 local version labels.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
