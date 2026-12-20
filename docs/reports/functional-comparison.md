@@ -73,6 +73,8 @@ The CSV includes the Alpha classification, native inheritance and AreXoN practic
 
 **Conditional target:** Future C assumes all original 87 scopes reach their declared acceptance, while holding today’s native/ECC snapshots fixed. Extra topics do not automatically become complete; this is neither a release promise nor an implemented score.
 
-**Unexecuted:** matched 27-task benchmark; visual browser rendering, keyboard interaction and mobile layout for this revision. Generator and structure checks are separate from historical contrast or browser evidence and do not replace those checks.
+The [accepted 27-slot comparison](observed-client-comparison.md) records historical outcomes and exclusions.
+
+**Unexecuted:** visual browser rendering, keyboard interaction and mobile layout for this revision. Generator and structure checks are separate from historical contrast or browser evidence and do not replace those checks.
 
 [Interactive report](functional-comparison.html) · [Raw cells](functional-comparison.json) · [CSV with bounds and qualifications](functional-comparison.csv) · [Calculated summaries](functional-comparison-summary.json)

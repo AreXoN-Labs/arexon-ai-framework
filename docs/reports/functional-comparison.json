@@ -9184,9 +9184,10 @@
           "docs/reports/intensive-01.md",
           "docs/reports/intensive-01.json",
           "docs/reports/capability-progress.csv",
-          "src/arexon/state/__init__.py"
+          "src/arexon/state/__init__.py",
+          "docs/reports/public-status.md#tests-and-performance"
         ],
-        "basis": "Approved project configuration binds one exact local project folder. Optional cited memory and C06 state remain separate local namespaces.",
+        "basis": "Approved project configuration binds one exact local project folder. Optional cited memory and C06 state remain separate local namespaces. The hosted Windows BP04 state suite passed all 52 cases at dfb5caa. The integrated Windows gate still awaits required source and inventory coverage.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -13507,7 +13508,7 @@
     "keyboard_interaction": "NOT_RUN_CURRENT_REVISION",
     "mobile_layout": "NOT_RUN_CURRENT_REVISION",
     "browser_limit": "Historical03 recorded an unavailable browser host. This revision did not run browser, keyboard, or mobile checks and makes no current host-availability claim.",
-    "matched_27_trials": "NOT_RUN",
+    "matched_27_trials": "HISTORICAL_OBSERVED",
     "independent_final_review": "NOT_RUN_CURRENT_V2_REVISION",
     "javascript": "NODE_SYNTAX_CHECK_PASS_CURRENT_V2_ONLY",
     "static_contrast_ratios": {

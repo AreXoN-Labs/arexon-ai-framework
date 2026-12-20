@@ -1,7 +1,7 @@
 """C03 same-handle metadata snapshots, no retention, subprocess or source execution.
 
-POSIX no-follow directory descriptors are the implemented safe handle backend.
-Windows returns UNAVAILABLE; it never falls back to check-then-pathname-open.
+POSIX uses no-follow directory descriptors. The Windows reader uses pinned
+local NTFS handles under an explicitly admitted operation.
 Git support is deliberately bounded to local loose objects, no fetch/filter/hooks.
 """
 import hashlib
@@ -9,8 +9,10 @@ import os
 import re
 import stat
 import zlib
+from contextlib import ExitStack
 from arexon.contracts.validation import ContractError, identity, validate_record
 from arexon.policies import portable_path
+from arexon.readers import windows_entry
 
 MAX_SOURCE_BYTES = 16*1024*1024
 
@@ -51,10 +53,77 @@ def _open(operation, parts, *, allow_missing=False):
         raise
 
 
+def _read_windows(operation, parts, limit, *, allow_missing):
+    import msvcrt
+
+    root = operation._windows_root
+    if root is None or 'source.read' not in operation._windows_actions:
+        raise ContractError('UNAVAILABLE')
+    backend = root.backend
+    path, parent = root.path, root.handles[-1]
+    with ExitStack() as held:
+        for index, name in enumerate(parts):
+            operation.check_current()
+            directory = index < len(parts) - 1
+            options = dict(directory=directory, read=not directory, git_directory=index == 0)
+            previous = backend.source_metadata(parent) if allow_missing else None
+            try:
+                path, handle = windows_entry(backend, path, name, **options)
+            except FileNotFoundError:
+                if not allow_missing:
+                    raise
+                # Check twice against the same no-delete-share parent. A
+                # case-insensitive alias produces a denial, never absence.
+                try:
+                    _, alternate = windows_entry(backend, path, name, **options)
+                except FileNotFoundError:
+                    if previous != backend.source_metadata(parent):
+                        raise ContractError('DRIFT') from None
+                    operation.check_current()
+                    return None
+                else:
+                    backend.close_handle(alternate)
+                    raise ContractError('DRIFT')
+            if directory:
+                held.callback(backend.close_handle, handle)
+                parent = handle
+                continue
+            try:
+                fd = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+            except BaseException:
+                backend.close_handle(handle)
+                raise
+            held.callback(os.close, fd)  # The CRT owns the same native handle.
+        before = backend.source_metadata(handle)
+        if before[4] != 1:
+            raise ContractError('DENIED')
+        if before[3] > limit:
+            raise ContractError('INCOMPLETE')
+        data = _read_bytes(operation, fd, limit)
+        if before != backend.source_metadata(handle):
+            raise ContractError('DRIFT')
+        operation.check_current()
+        return data
+
+
+def _read_bytes(operation, fd, limit):
+    data = bytearray()
+    while True:
+        operation.check_current()
+        chunk = os.read(fd, min(65536, limit + 1 - len(data)))
+        if not chunk:
+            return bytes(data)
+        data.extend(chunk)
+        if len(data) > limit:
+            raise ContractError('INCOMPLETE')
+
+
 def _read(operation, parts, limit, *, allow_missing=False):
     """Return bounded same-opened bytes; no public retention or callback of raw data."""
     parent=file=None
     try:
+        if os.name == 'nt':
+            return _read_windows(operation, parts, limit, allow_missing=allow_missing)
         operation.check_current()
         try:
             parent,file=_open(operation,parts,allow_missing=allow_missing)
@@ -74,13 +143,7 @@ def _read(operation, parts, limit, *, allow_missing=False):
         before=os.fstat(file)
         if not stat.S_ISREG(before.st_mode) or before.st_nlink!=1:raise ContractError('DENIED')
         if before.st_size>limit:raise ContractError('INCOMPLETE')
-        data=bytearray()
-        while True:
-            operation.check_current()
-            chunk=os.read(file,min(65536,limit+1-len(data)))
-            if not chunk:break
-            data.extend(chunk)
-            if len(data)>limit:raise ContractError('INCOMPLETE')
+        data=_read_bytes(operation,file,limit)
         if _unchanged(before)!=_unchanged(os.fstat(file)):raise ContractError('DRIFT')
         # Rewalk under the original anchor to detect intermediate/file-name swaps.
         check_parent,check_file=_open(operation,parts)
@@ -92,7 +155,7 @@ def _read(operation, parts, limit, *, allow_missing=False):
         root_info=os.stat(operation._root,follow_symlinks=False)
         if (root_info.st_dev,root_info.st_ino)!=operation._root_identity:raise ContractError('DRIFT')
         operation.check_current()
-        return bytes(data)
+        return data
     except (OSError,ValueError) as error:
         if isinstance(error,ContractError):raise
         raise ContractError('DENIED') from None

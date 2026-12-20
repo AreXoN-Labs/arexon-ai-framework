@@ -46,7 +46,10 @@ jobs:
       - name: Research exact SQLite native helpers without product admission
         if: matrix.python == '3.14.11'
         shell: bash
-        run: python -I -S tools/qualify_sqlite.py --wheel .local/bp01-ci/artifacts/*.whl --work-parent .local/sqlite-native-research --output .local/bp01-ci/artifacts/sqlite-qualification-result.json
+        # setup-python exports LD_LIBRARY_PATH on hosted Linux. Start the stock
+        # interpreter with its normal loader resolution before admission rather
+        # than inheriting the override. Exact research identity pins still apply.
+        run: env -u LD_LIBRARY_PATH python -I -S -B tools/qualify_sqlite.py --wheel .local/bp01-ci/artifacts/*.whl --work-parent .local/sqlite-native-research --output .local/bp01-ci/artifacts/sqlite-qualification-result.json
       - name: Upload original product and sanitized results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

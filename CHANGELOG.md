@@ -9,13 +9,19 @@ The format follows the principles of Keep a Changelog. The project intends to us
 - Refresh cited workspace memory from scoped source metadata without
   serializing the full fact snapshot. Fresh FILE reads and stale-fact checks
   still run for each refresh.
-
+- Add explicit local NTFS source snapshots and inventory to trusted Windows
+  operations. Keep separate source and state grants and the existing daily host scope.
 - Identify Lite development wheels as `0.1.0a10.dev0` with a local source label.
   Keep a9 as a retained rollback target. Record the exact Git revision when the
   copied build inputs match the tree, plus source and wheel fingerprints.
 - Prepare the hosted BP04 cells with isolated, digest-verified SQLite 3.55.0.
   Add an NTFS state namespace with native directory identity and access checks.
   The BP04 floor and mandatory cases remain in force.
+- Bound SQLite lock waits with a monotonic deadline for connection setup and
+  transaction entry. Verify permissions again on a retried commit, report busy
+  locks consistently as conflicts, and validate each admission snapshot once.
+- Record the observed SQLite extension digest and sanitized failure phase for
+  the separate, stock-runtime native-helper research.
 
 - Made synchronized public documentation and qualification records part of each
   verified stage. Official Releases retain their separate approval gate.

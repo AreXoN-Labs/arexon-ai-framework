@@ -20,6 +20,7 @@ from arexon.contracts.validation import ContractError, canonical, identity, stri
 
 APPLICATION_ID=0x4152584e
 MAX_INT=9007199254740991
+_SQLITE_BUSY_SECONDS = 2.0
 TABLES={'schema_migrations','projects','records','record_edges','operations','artifact_objects','artifact_leases','generations','eligibility'}
 RELATIONS={'DERIVED_FROM','REQUIRES','OBSERVES','REVIEWS','INVALIDATES','ARTIFACT_REF','RETENTION_REF'}
 
@@ -210,14 +211,17 @@ class _WindowsState:
         finally:
             self.local_free(descriptor)
 
-    def open(self, path, *, directory=False, private=False, read=False, create=None):
+    def open(self, path, *, directory=False, private=False, read=False, create=None,
+             source=False, exact_name=False):
         c, w = self.c, self.w
         # Data/list access participates in Windows share checks, unlike metadata-only opens.
         access = 0x81 | (0x20000 if private else 0)  # LIST_DIRECTORY or READ_DATA, READ_ATTRIBUTES, READ_CONTROL
         access |= 0x80000000 if read else 0
         access |= 0x40000000 if create is not None else 0
         options = 0x00200000 | (0x02000000 if directory else 0)
-        handle = self.open_file(str(path), access, 3, create, 1 if create is not None else 3, options, None)
+        # Source observations deny new writers as well as rename/delete handles.
+        handle = self.open_file(str(path), access, 1 if source else 3, create,
+                                1 if create is not None else 3, options, None)
         if handle == c.c_void_p(-1).value:
             code = c.get_last_error()
             if code in (2, 3):
@@ -235,6 +239,8 @@ class _WindowsState:
             if (not 0 < count < len(final_name)
                     or final_name.value.casefold() != (r'\\?' + '\\' + str(path)).casefold()):
                 _fail('DRIFT')
+            if exact_name and Path(final_name.value).name != path.name:
+                _fail('DENIED')
             if private:
                 self.validate_private(handle, protected=directory)
             return handle
@@ -253,7 +259,27 @@ class _WindowsState:
             raise c.WinError(c.get_last_error())
         return (f'{value.volume_serial:016x}', bytes(value.identifier).hex())
 
-    def directory(self, path, private):
+    def source_metadata(self, handle):
+        c, w = self.c, self.w
+
+        class FileBasic(c.Structure):
+            _fields_ = [('creation', c.c_int64), ('access', c.c_int64),
+                        ('write', c.c_int64), ('change', c.c_int64), ('attributes', w.DWORD)]
+
+        class FileStandard(c.Structure):
+            _fields_ = [('allocation', c.c_int64), ('size', c.c_int64), ('links', w.DWORD),
+                        ('delete_pending', c.c_ubyte), ('directory', c.c_ubyte)]
+
+        basic, standard = FileBasic(), FileStandard()
+        if (not self.get_attributes(handle, 0, c.byref(basic), c.sizeof(basic))
+                or not self.get_attributes(handle, 1, c.byref(standard), c.sizeof(standard))):
+            raise c.WinError(c.get_last_error())
+        if basic.attributes & 0x440 or standard.delete_pending:
+            _fail()
+        return (self.identity(handle), basic.write, basic.change,
+                standard.size, standard.links, bool(standard.directory), basic.attributes)
+
+    def directory(self, path, private, *, source=False):
         path = Path(path)
         # Reject UNC, devices, DOS aliases and alternate data streams.
         if (not path.is_absolute() or re.fullmatch(r'[A-Za-z]:\\', path.anchor) is None
@@ -268,10 +294,10 @@ class _WindowsState:
         handles = []
         current = Path(path.anchor)
         try:
-            handles.append(self.open(current, directory=True, private=private and current == path))
+            handles.append(self.open(current, directory=True, private=private and current == path, source=source))
             for part in path.parts[1:]:
                 current /= part
-                handles.append(self.open(current, directory=True, private=private and current == path))
+                handles.append(self.open(current, directory=True, private=private and current == path, source=source))
             return _WindowsDirectory(self, path, handles)
         except BaseException:
             for handle in reversed(handles):
@@ -433,7 +459,30 @@ def plan(project, root, target, *, actor, policy_digest=None, config_digest=None
 def _schema():return (Path(__file__).parent/'001-initial.sql').read_bytes()
 
 
-def _configure(connection, writable=False):
+def _lock_statement(connection, sql, deadline, *, before_attempt=None):
+    """Retry only admission, transaction entry and a blocked COMMIT.
+
+    The scoped connection has its native busy handler disabled. SQLite's
+    handler accounts requested sleeps, which can run longer on a loaded host.
+    Measure retries against actual monotonic time and never rerun task DML.
+    """
+    if deadline is None:
+        return connection.execute(sql)
+    while True:
+        if before_attempt is not None:
+            before_attempt()
+        try:
+            return connection.execute(sql)
+        except _sqlite().Error as error:
+            remaining = deadline - time.monotonic()
+            if (getattr(error, 'sqlite_errorcode', 0) & 255) != _sqlite().SQLITE_BUSY or remaining <= 0:
+                raise
+            time.sleep(min(0.05, remaining))
+            if time.monotonic() >= deadline:
+                raise
+
+
+def _configure(connection, writable=False, lock_deadline=None):
     sqlite=_sqlite()
     connection.setlimit(sqlite.SQLITE_LIMIT_LENGTH,2097152)
     connection.setlimit(sqlite.SQLITE_LIMIT_SQL_LENGTH,32768)
@@ -451,9 +500,11 @@ def _configure(connection, writable=False):
         connection.enable_load_extension(False)
     connection.execute('PRAGMA foreign_keys=ON')
     connection.execute('PRAGMA trusted_schema=OFF')
-    if writable:connection.execute('PRAGMA synchronous=FULL')
+    if writable:
+        _lock_statement(connection, 'PRAGMA synchronous=FULL', lock_deadline)
     if connection.execute('PRAGMA foreign_keys').fetchone()!=(1,) or connection.execute('PRAGMA trusted_schema').fetchone()!=(0,):_fail('UNAVAILABLE')
-    if writable and connection.execute('PRAGMA synchronous').fetchone()!=(2,):_fail('UNAVAILABLE')
+    if writable:
+        if _lock_statement(connection, 'PRAGMA synchronous', lock_deadline).fetchone()!=(2,):_fail('UNAVAILABLE')
     def authorize(action,arg1,arg2,*unused):
         if action in (sqlite.SQLITE_ATTACH,sqlite.SQLITE_DETACH) or action==sqlite.SQLITE_FUNCTION and arg2=='load_extension':return sqlite.SQLITE_DENY
         if action==sqlite.SQLITE_PRAGMA:
@@ -463,18 +514,18 @@ def _configure(connection, writable=False):
     connection.set_authorizer(authorize)
 
 
-def _connect(path, mode):
+def _connect(path, mode, *, lock_deadline=None):
     if os.name != 'nt':
-        return _connect_owned(path, mode)
+        return _connect_owned(path, mode, lock_deadline=lock_deadline)
     pin = _directory(Path(path).parent)
     try:
-        return _connect_owned(path, mode, pin)
+        return _connect_owned(path, mode, pin, lock_deadline=lock_deadline)
     except BaseException:
         _close_directory(pin)
         raise
 
 
-def _connect_owned(path, mode, directory_pin=None):
+def _connect_owned(path, mode, directory_pin=None, *, lock_deadline=None):
     sqlite=_sqlite()
     with _SQLITE_FILES:
         info=os.stat(path,follow_symlinks=False)
@@ -507,31 +558,38 @@ def _connect_owned(path, mode, directory_pin=None):
         connection._owned_inode=key;connection._owned_cursors=weakref.WeakSet();opened.append(connection)
         return connection
     try:
-        try:con=sqlite.connect(Path(path).as_uri()+'?mode='+mode,uri=True,timeout=2.0,autocommit=True,factory=factory)
+        timeout = _SQLITE_BUSY_SECONDS if lock_deadline is None else 0.0
+        try:con=sqlite.connect(Path(path).as_uri()+'?mode='+mode,uri=True,timeout=timeout,autocommit=True,factory=factory)
         except BaseException:
             if opened:opened[0].close()
             else:_release_inode(key)
             raise
         try:
-            _configure(con,mode!='ro')
-            if con.execute('PRAGMA journal_mode').fetchone()!=('delete',):_fail('UNSUPPORTED')
+            _configure(con,mode!='ro',lock_deadline)
+            if _lock_statement(con, 'PRAGMA journal_mode', lock_deadline).fetchone()!=('delete',):_fail('UNSUPPORTED')
         except BaseException:con.close();raise
         return con
-    except (sqlite.Error,OSError):_fail('UNAVAILABLE')
+    except (sqlite.Error,OSError) as error:
+        if _lock_conflict(error):_fail('CONFLICT')
+        _fail('UNAVAILABLE')
+
+
+def _lock_conflict(error):
+    sqlite = _sqlite()
+    return (getattr(error, 'sqlite_errorcode', 0) & 255) in (sqlite.SQLITE_BUSY, sqlite.SQLITE_LOCKED)
 
 
 def _error(error):
     sqlite=_sqlite()
-    primary=getattr(error,'sqlite_errorcode',0)&255
-    if primary in (sqlite.SQLITE_BUSY,sqlite.SQLITE_LOCKED):_fail('CONFLICT')
+    if _lock_conflict(error):_fail('CONFLICT')
     if isinstance(error,sqlite.IntegrityError):_fail('CONFLICT')
     _fail('FAILED')
 
 
-def _validate_db(con, project, binding):
+def _validate_db(con, project, binding, *, lock_deadline=None):
     """Validate the actual held snapshot before own DML or an accepted result."""
     if not con.in_transaction:_fail('INCOMPLETE')
-    if con.execute('PRAGMA application_id').fetchone()!=(APPLICATION_ID,):_fail()
+    if _lock_statement(con, 'PRAGMA application_id', lock_deadline).fetchone()!=(APPLICATION_ID,):_fail()
     if con.execute('PRAGMA user_version').fetchone()!=(1,):_fail('UNSUPPORTED')
     if con.execute('PRAGMA journal_mode').fetchone()!=('delete',):_fail('UNSUPPORTED')
     actual=con.execute("SELECT type,name,tbl_name,sql FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%' ORDER BY name").fetchall()
@@ -657,7 +715,9 @@ class ProjectStore:
         self=cls._admit(operation,target,scope,build)
         try:
             self.db_identity=self._files()
-            with self._connection(False,capability) as con:_validate_db(con,operation.project,scope['root_binding'])
+            # The connection validates its held snapshot before yielding.
+            with self._connection(False,capability):
+                pass
             return self
         except BaseException:self.close();raise
 
@@ -705,19 +765,28 @@ class ProjectStore:
     @contextmanager
     def _connection(self,write,read_cap=None,write_grant=None):
         self.build.check();self._files()
-        con=_connect(self.path/'state.sqlite3','rw' if write else 'ro')
+        lock_deadline = min(self.op._deadline, time.monotonic() + _SQLITE_BUSY_SECONDS)
+        con = _connect(self.path/'state.sqlite3','rw' if write else 'ro',lock_deadline=lock_deadline)
         try:
-            if write:self.writing=True
-            con.execute('BEGIN IMMEDIATE' if write else 'BEGIN')
+            if write:
+                self.writing=True
+                _lock_statement(con, 'BEGIN IMMEDIATE', lock_deadline)
+            else:
+                con.execute('BEGIN')
             # The first metadata read pins the read transaction. Keep this same
             # snapshot/lock from validation through the accepted operation.
-            _validate_db(con,self.op.project,self.scope['root_binding'])
+            _validate_db(con,self.op.project,self.scope['root_binding'],lock_deadline=lock_deadline)
             yield con
             if write:
-                self._files();self.op.check_current()
-                if write_grant is not None:self.op.require(*write_grant)
-                if read_cap is not None:self._require(read_cap,'state.read')
-                con.execute('COMMIT')
+                def verify_commit_scope():
+                    if read_cap is None:
+                        self._files()
+                    else:
+                        self._require(read_cap,'state.read')
+                    if write_grant is not None:
+                        self.op.require(*write_grant)
+
+                _lock_statement(con, 'COMMIT', lock_deadline, before_attempt=verify_commit_scope)
             elif read_cap is not None:self._require(read_cap,'state.read')
             else:self.op.check_current()
             if not write:con.execute('COMMIT')

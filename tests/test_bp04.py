@@ -1,5 +1,6 @@
 """BP04 actual installed state behavior; owned synthetic local fixtures."""
 import copy
+from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,7 @@ def build_witness(test):
     import sqlite3
     from arexon.state import SQLiteBuild
     if sqlite3.sqlite_version_info<(3,51,3):test.skipTest('BLOCKED: SQLite below required3.51.3; no fallback')
-    with sqlite3.connect(':memory:',autocommit=True) as con:
+    with closing(sqlite3.connect(':memory:',autocommit=True)) as con:
         return SQLiteBuild(con.execute('SELECT sqlite_source_id()').fetchone()[0],[r[0] for r in con.execute('PRAGMA compile_options')])
 
 def create_owned_parent(parent):
@@ -124,7 +125,7 @@ class StateBehavior(unittest.TestCase):
             p=self.target/'state.sqlite3';original=p.read_bytes();changed=bytearray(original);changed[offset:offset+len(raw)]=raw;p.write_bytes(changed)
             self.assertCode(code,lambda:self.store.inspect(self.read));self.assertEqual(p.read_bytes(),changed);p.write_bytes(original)
     def test_schema_tamper_no_migration(self):
-        with sqlite3.connect(self.target/'state.sqlite3',autocommit=True) as con:con.execute('CREATE TABLE intruder(x)')
+        with closing(sqlite3.connect(self.target/'state.sqlite3',autocommit=True)) as con:con.execute('CREATE TABLE intruder(x)')
         original=(self.target/'state.sqlite3').read_bytes();self.assertCode('DRIFT',lambda:self.store.inspect(self.read));self.assertEqual((self.target/'state.sqlite3').read_bytes(),original)
     def test_namespace_swap_and_sidecar_links(self):
         moved=self.parent/'moved'
@@ -147,11 +148,53 @@ class StateBehavior(unittest.TestCase):
         with self.assertRaises((ContractError,FileNotFoundError)):ProjectStore.open(self.op,self.target,self.scope,self.read,build=self.build)
         self.assertFalse(p.exists())
     def test_busy_bounded_conflict(self):
-        con=sqlite3.connect(self.target/'state.sqlite3',autocommit=True);con.execute('BEGIN IMMEDIATE')
-        try:
+        from types import SimpleNamespace
+        from unittest.mock import Mock, patch
+        import arexon.state as state
+
+        path = self.target/'state.sqlite3'
+        with closing(sqlite3.connect(path,autocommit=True)) as con:
+            con.execute('BEGIN IMMEDIATE')
             start=time.monotonic();self.assertCode('CONFLICT',lambda:self.append());self.assertLess(time.monotonic()-start,3.5)
-        finally:con.execute('ROLLBACK');con.close()
+            con.execute('ROLLBACK')
+
+            con.execute('BEGIN EXCLUSIVE')
+            start = time.monotonic()
+            self.assertCode('CONFLICT', lambda: state._connect(path, 'rw', lock_deadline=start + 0.25))
+            self.assertLess(time.monotonic() - start, 1.5)
+            start = time.monotonic()
+            self.assertCode('CONFLICT', self.append)
+            self.assertLess(time.monotonic() - start, 3.5)
+            con.execute('ROLLBACK')
         self.assertEqual(self.store.inspect(self.read)['generation'],1)
+
+        busy = sqlite3.OperationalError('database is locked')
+        busy.sqlite_errorcode = sqlite3.SQLITE_BUSY
+        connection = Mock()
+        connection.execute.side_effect = [busy, None]
+        clock = SimpleNamespace(monotonic=Mock(side_effect=[0.0, 0.125]), sleep=Mock())
+        with patch.object(state, 'time', clock), self.assertRaises(sqlite3.OperationalError):
+            state._lock_statement(connection, 'BEGIN IMMEDIATE', 0.1)
+        connection.execute.assert_called_once_with('BEGIN IMMEDIATE')
+        clock.sleep.assert_called_once_with(0.05)
+
+        with closing(sqlite3.connect(path,autocommit=True)) as reader:
+            reader.execute('BEGIN')
+            self.assertEqual(reader.execute('SELECT generation FROM projects').fetchone(), (1,))
+
+            def revoke_while_waiting(delay):
+                self.op.revoke()
+                reader.execute('ROLLBACK')
+
+            sleep = Mock(side_effect=revoke_while_waiting)
+            clock = SimpleNamespace(monotonic=time.monotonic, sleep=sleep)
+            grant = (self.write, 'state.write', self.project['project_id'], self.sd)
+            with patch.object(state, 'time', clock), self.assertRaises(ContractError) as revoked:
+                with self.store._connection(True, write_grant=grant) as writer:
+                    writer.execute('UPDATE projects SET generation=2')
+            self.assertEqual(revoked.exception.code, 'DENIED')
+            sleep.assert_called_once()
+            self.assertEqual(reader.execute('SELECT generation FROM projects').fetchone(), (1,))
     def test_backup_manifest_and_corruption(self):
         self.append();cap=self.op.authorize('state.create','backup-'+identity(str(self.backup))[7:],self.sd)
         manifest=self.store.backup(self.read,self.backup,cap);self.assertTrue(self.check_backup(manifest))
@@ -201,7 +244,7 @@ class StateBehavior(unittest.TestCase):
             original=state._schema()
             with patch.object(state,'_schema',return_value=original+b';THIS IS NOT SQL;'):
                 with self.assertRaises((sqlite3.Error,ContractError)):ProjectStore.create(op,target,scope,op.authorize(*grants[0]),build=self.build)
-        with sqlite3.connect(target/'state.sqlite3',autocommit=True) as con:
+        with closing(sqlite3.connect(target/'state.sqlite3',autocommit=True)) as con:
             self.assertEqual(con.execute('SELECT name FROM sqlite_schema').fetchall(),[])
             self.assertEqual(con.execute('PRAGMA application_id').fetchone(),(0,))
             self.assertEqual(con.execute('PRAGMA user_version').fetchone(),(0,))
@@ -312,7 +355,7 @@ class StateBehavior(unittest.TestCase):
         with TrustedOperation(project=project,root=self.root,actor=self.op.actor,grants=keys,host_ceiling=keys,policy_digest=self.op.policy_digest,config_digest=self.op.config_digest) as op:
             changed=dict(manifest,bytes=manifest['bytes']+1)
             self.assertCode('DENIED',lambda:restore(op,self.backup,changed,target,scope,op.authorize(*keys[0]),op.authorize(*keys[1]),op.authorize(*keys[2]),build=self.build));self.assertFalse(target.exists())
-        with sqlite3.connect(self.backup/'state.sqlite3',autocommit=True) as con:con.execute('INSERT INTO artifact_objects VALUES(?,?,?,?)',(project['project_id'],'sha256:'+'1'*64,1,'PUBLISHED'))
+        with closing(sqlite3.connect(self.backup/'state.sqlite3',autocommit=True)) as con:con.execute('INSERT INTO artifact_objects VALUES(?,?,?,?)',(project['project_id'],'sha256:'+'1'*64,1,'PUBLISHED'))
         raw=(self.backup/'state.sqlite3').read_bytes();import hashlib
         changed=dict(manifest,database_digest='sha256:'+hashlib.sha256(raw).hexdigest(),bytes=len(raw));(self.backup/'backup.json').write_bytes(json.dumps(changed,sort_keys=True,separators=(',',':')).encode())
         rd=restore_intent(scope,self.backup,changed);keys=[('state.create',project['project_id'],identity(scope)),('state.read','backup-'+identity(str(self.backup))[7:],rd),('state.write','restore-'+project['project_id'],rd)]
@@ -349,9 +392,9 @@ class StateBehavior(unittest.TestCase):
         import arexon.state as state
         original=state._validate_db;seen=[]
         code="import sqlite3,sys;c=sqlite3.connect(sys.argv[1],timeout=0.1,autocommit=True)\ntry:r=c.execute('PRAGMA journal_mode=WAL').fetchone();sys.exit(0 if r==('wal',) else 7)\nexcept sqlite3.OperationalError as e:sys.exit(5 if e.sqlite_errorcode&255==sqlite3.SQLITE_BUSY else 7)\nfinally:c.close()"
-        def validate(con,*args):
+        def validate(con,*args,**options):
             self.assertTrue(con.in_transaction,'Schema validation has no transaction')
-            result=original(con,*args)
+            result=original(con,*args,**options)
             path=con.execute('PRAGMA database_list').fetchone()[2]
             child=subprocess.run([sys.executable,'-I','-S','-c',code,path],capture_output=True,timeout=10)
             self.assertEqual(child.returncode,5,'Validation released its snapshot')
@@ -363,7 +406,7 @@ class StateBehavior(unittest.TestCase):
         with patch.object(state,'_validate_db',validate):
             manifest=self.store.backup(self.read,self.backup,cap);self.check_backup(manifest)
             rd=restore_intent(scope,self.backup,manifest);keys=[('state.create',project['project_id'],identity(scope)),('state.read','backup-'+identity(str(self.backup))[7:],rd),('state.write','restore-'+project['project_id'],rd)]
-            with TrustedOperation(project=project,root=self.root,actor=self.op.actor,grants=keys,host_ceiling=keys,policy_digest=self.op.policy_digest,config_digest=self.op.config_digest) as op:
+            with TrustedOperation(project=project,root=self.root,actor=self.op.actor,grants=keys,host_ceiling=keys,policy_digest=self.op.policy_digest,config_digest=self.op.config_digest,deadline_ms=30000) as op:
                 with restore(op,self.backup,manifest,target,scope,op.authorize(*keys[0]),op.authorize(*keys[1]),op.authorize(*keys[2]),build=self.build):pass
         self.assertIn('backup',seen);self.assertIn('snapshot-restore',seen);self.assertIn('state',seen)
 
@@ -373,8 +416,8 @@ class StateBehavior(unittest.TestCase):
         import arexon.state as state
         original=state._validate_db;observed=[]
         code="import sqlite3,sys;c=sqlite3.connect(sys.argv[1],timeout=0.1,autocommit=True)\ntry:r=c.execute('PRAGMA journal_mode=WAL').fetchone();sys.exit(0 if r==('wal',) else 7)\nexcept sqlite3.OperationalError as e:sys.exit(5 if e.sqlite_errorcode&255==sqlite3.SQLITE_BUSY else 7)\nfinally:c.close()"
-        def validate(con,*args):
-            value=original(con,*args)
+        def validate(con,*args,**options):
+            value=original(con,*args,**options)
             child=subprocess.run([sys.executable,'-I','-S','-c',code,str(self.target/'state.sqlite3')],capture_output=True,timeout=10)
             observed.append(child.returncode)
             self.assertEqual(child.returncode,5,'Journal mode changed after validation; snapshot not held')
@@ -438,9 +481,9 @@ class StateBehavior(unittest.TestCase):
         import arexon.state as state
         baseline=dict(state._LIVE_INODES)
         original=state._connect
-        def fail_destination(path,mode):
+        def fail_destination(path,mode,**options):
             if Path(path)==self.backup/'state.sqlite3':raise ContractError('UNAVAILABLE')
-            return original(path,mode)
+            return original(path,mode,**options)
         cap=self.op.authorize('state.create','backup-'+identity(str(self.backup))[7:],self.sd)
         with patch.object(state,'_connect',fail_destination):
             self.assertCode('UNAVAILABLE',lambda:self.store.backup(self.read,self.backup,cap))
@@ -531,7 +574,7 @@ class WindowsState(unittest.TestCase):
                                   policy_digest='sha256:' + '1' * 64,
                                   config_digest='sha256:' + '2' * 64) as op:
                 op.require(op.authorize(*state), *state)
-                self.assertEqual(_directory_identity(op._state_root), op._root_identity)
+                self.assertEqual(_directory_identity(op._windows_root), op._root_identity)
                 with self.assertRaises(ContractError) as caught:
                     op.require(op.authorize(*source), *source)
                 self.assertEqual(caught.exception.code, 'UNAVAILABLE')
@@ -584,6 +627,6 @@ class InstalledCLI(unittest.TestCase):
         with patch.object(sys,'stdin',stdin),patch.object(sys,'stdout',stdout),patch.object(ProjectStore,'inspect',side_effect=KeyboardInterrupt):
             code=main(['--format','json','init','apply','--expected-plan',identity(scope),'--input','-'],project_host=ProjectHost(self.root,target,self.build))
         stdout.flush();value=json.loads(output.getvalue());self.assertEqual(code,130);self.assertIn('inspect project effects',value['diagnostics'][0]['message']);self.assertNotIn('no project state was changed',value['diagnostics'][0]['message'])
-        with sqlite3.connect(target/'state.sqlite3',autocommit=True) as con:self.assertEqual(con.execute('SELECT generation FROM projects').fetchone(),(1,))
+        with closing(sqlite3.connect(target/'state.sqlite3',autocommit=True)) as con:self.assertEqual(con.execute('SELECT generation FROM projects').fetchone(),(1,))
 
 if __name__=='__main__':unittest.main()
