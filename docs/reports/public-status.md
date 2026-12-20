@@ -101,6 +101,29 @@ after the wizard. Native Gatekeeper assessment of the unsigned PKG returned
 ZIP and Terminal remain the planned channels without paid Apple membership.
 See the [wrapper build procedure](../development/release-artifacts.md#native-graphical-setup-wrapper).
 
+## Isolated PKG lab and verified Codex intake
+
+The exact lab artifact from `9830064df819267213cccd0000ef32092df2e764` uses
+receipt `org.arexon.lite.setup.lab.mac-arm64-9830064`. Its native user-home
+component contains exactly two non-executable files, the verified ZIP and the
+lab note, under its unique lab path. The expanded distribution contains no
+package scripts. Its only Installer JavaScript checks free storage. The native
+Installer read the current-user domain and the lab choices without executing
+a transaction. The exact lab PKG is unsigned. GUI installation remains an
+operator-controlled step. The [lab procedure](../development/release-artifacts.md#isolated-native-pkg-rehearsal)
+keeps the existing installation and project data outside both phases.
+
+An isolated ZIP activation with no Codex on PATH performed the optional
+download from OpenAI's original disk image, verified its pinned checksum,
+Developer ID and Apple notarization, then verified the four installed terminal
+executables. It started Codex CLI 0.179.0 and enabled process-scoped MCP for a
+synthetic project. The run took 11.77 seconds through download and application
+setup using a retained Python runtime. It wrote no project MCP file or global
+Codex configuration, and performed no model turn. Reusing the prepared client
+preserves the original layout and rechecks the signatures. A first installation
+on a clean macOS guest remains NOT_RUN. Windows and Linux installer qualification
+also remains open.
+
 ## Foundation and qualification packages
 
 | Package | Observed delivery and limits |
