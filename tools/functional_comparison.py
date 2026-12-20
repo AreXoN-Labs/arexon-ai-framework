@@ -48,6 +48,11 @@ def validate(data):
                 else:
                     path=source.split('#',1)[0];_need(not Path(path).is_absolute() and not path.startswith('.'))
                     resolved=(ROOT/path).resolve();_need(resolved.is_relative_to(ROOT) and resolved.is_file())
+    if 'alpha_assessment' in data:
+        for row in data['rows']:
+            _need(row.get('alpha_scope') in ('SM01_CORE','OPTIONAL_LOCAL','PUBLIC_MACOS_PREREQUISITE',
+                                             'DEFERRED','COMPARISON_ONLY'))
+            _need(row.get('alpha_scope') != 'COMPARISON_ONLY' or not row['ucf_ids'])
     expected={'UCF-'+str(n).zfill(3) for n in range(1,87)}|{'UCF-088'}
     _need(len(ucfs)==87 and set(ucfs)==expected)
     snapshot=data.get('canonical_snapshot')
@@ -354,6 +359,9 @@ def markdown(data, stats):
     core = [r for r in data['rows'] if r['ucf_ids']]
     missing = [r for r in core if r['arexon_added']['score'] == 0]
     unknown = [r for r in core if r['arexon_added']['score'] is None]
+    if 'alpha_assessment' in data:
+        lines += ['', data['alpha_assessment']['scope'], '',
+                  'The CSV includes the Alpha classification for each of the 104 rows.', '']
     lines += ['', '**Separate progress axes:** '+str(data['coverage']['canonical_implementation_subsets_current'])
         +' canonical UCF implementation subsets versus '+str(data['coverage']['comparison_nonzero_original_areas'])
         +' positive original common-scope ratings. Neither means a fully accepted UCF. '
@@ -418,7 +426,7 @@ def write(data,directory):
         extra_headers=[key for arm in ARMS for key in (arm+'_lower',arm+'_upper',arm+'_qualification')]
         w=csv.writer(f,lineterminator='\n');w.writerow(['id','category','feature','common_scope','A','B','C','ECC_added','Arexon_added','Future_C',*extra_headers,
             'assessment_axis','native_content_ids','installed_content_outcomes','current_native_artifacts','planned_artifacts','rule_engine_status',
-            'canonical_status','canonical_qualification','canonical_revision',
+            'canonical_status','canonical_qualification','canonical_revision','alpha_scope',
             'basis_native','basis_ecc','basis_arexon'])
         for r in data['rows']:
             flattened=[]
@@ -430,7 +438,7 @@ def write(data,directory):
                 data.get('current_native_delivery',{}).get('entries','UNKNOWN'),data.get('planned_native_expansion',{}).get('entries','UNKNOWN'),
                 data.get('planned_native_expansion',{}).get('rule_engine','UNKNOWN'),
                 r['arexon_added'].get('canonical_progress_status','NOT_APPLICABLE'),r['arexon_added'].get('canonical_qualification',{}).get('status','NOT_APPLICABLE'),
-                r['arexon_added'].get('canonical_snapshot_revision','NOT_APPLICABLE'),r['native']['basis'],r['ecc_added']['basis'],r['arexon_added']['basis']]])
+                r['arexon_added'].get('canonical_snapshot_revision','NOT_APPLICABLE'),r.get('alpha_scope','NOT_APPLICABLE'),r['native']['basis'],r['ecc_added']['basis'],r['arexon_added']['basis']]])
     return stats
 
 if __name__=='__main__':

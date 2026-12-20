@@ -35,6 +35,26 @@ operator CLI exposes task metadata and ordinary transitions. Trusted native
 observer/reviewer composition for the stand-alone CLI remains open, while the
 explicit host interface is available to an approved integration.
 
+## Regression and lifecycle
+
+| Check | Observed on macOS arm64 |
+| --- | --- |
+| Installation and exact native app bootstrap | `0.1.0a5` with the retained interpreter |
+| Manual update and rollback | `0.1.0a4` to `0.1.0a5`, fresh version check, exact configuration restored |
+| Ownership-aware uninstall | 92 owned files removed from the staged copy; the active candidate and unrelated sentinel retained |
+| Installed BP01 | 29 passed |
+| Installed BP02 | 29 passed |
+| Installed BP03 | 22 passed, 2 Windows-only cases N/A |
+| Installed BP04 | 51 passed, 1 Windows-only case N/A |
+| Installed BP05 | 5 passed |
+| Installed BP06–BP08 and automation follow-up | 21 and 5 passed |
+| Source suites before the Git deadline adjustment | 647 passed and 28 skipped in each of normal and optimized modes |
+| Preceding exact a5 update suite | 20 passed; the candidate's final byte change is confined to the Git preview deadline |
+
+Source skips carry their own reasons. Installed checks use the declared macOS
+profile and exercise actual candidate code. Historical benchmarks and comparison
+cohorts were preserved; no new comparative benchmark was run for this candidate.
+
 ## Independent review
 
 Independent reviewers examined the task state and review authorization, the Git

@@ -20,11 +20,11 @@
     },
     "C": {
       "features": 104,
-      "known": 93,
-      "unknown": 11,
-      "known_mean": 70.16,
-      "lower": 62.74,
-      "upper": 100.0,
+      "known": 94,
+      "unknown": 10,
+      "known_mean": 70.21,
+      "lower": 62.98,
+      "upper": 99.76,
       "complete": 20
     },
     "Future C": {
@@ -58,11 +58,11 @@
     },
     "C": {
       "features": 87,
-      "known": 79,
-      "unknown": 8,
-      "known_mean": 70.25,
-      "lower": 63.79,
-      "upper": 100.0,
+      "known": 80,
+      "unknown": 7,
+      "known_mean": 70.31,
+      "lower": 64.08,
+      "upper": 99.71,
       "complete": 17
     },
     "Future C": {
@@ -175,7 +175,7 @@
         "features": 9,
         "known": 7,
         "unknown": 2,
-        "known_mean": 67.86,
+        "known_mean": 71.43,
         "lower": 52.78,
         "upper": 100.0,
         "complete": 1
@@ -287,11 +287,11 @@
       },
       "C": {
         "features": 7,
-        "known": 6,
-        "unknown": 1,
-        "known_mean": 79.17,
-        "lower": 67.86,
-        "upper": 100.0,
+        "known": 7,
+        "unknown": 0,
+        "known_mean": 75.0,
+        "lower": 71.43,
+        "upper": 96.43,
         "complete": 3
       },
       "Future C": {
@@ -608,16 +608,16 @@
   },
   "methodology_version": "2.0",
   "canonical_snapshot": {
-    "source_revision": "ce9d988e752a709ae2654e64c555d5cb9402784e",
+    "source_revision": "9d24e963b618692966b3757ddb79e1def6791cbe",
     "path": "docs/reports/capability-progress.csv",
-    "sha256": "6094b189d11033b0a6e37115c8d468ca31eb891fec40bd1dde32b829e3289c6d",
-    "locator": "https://github.com/AreXoN-Labs/arexon-ai-framework/blob/ce9d988e752a709ae2654e64c555d5cb9402784e/docs/reports/capability-progress.csv",
+    "sha256": "fb09f535b6c49376cf1f51d80759304735f76e09d98dbf8e6d8bad6d36f4dace",
+    "locator": "https://github.com/AreXoN-Labs/arexon-ai-framework/blob/9d24e963b618692966b3757ddb79e1def6791cbe/docs/reports/capability-progress.csv",
     "status_counts": {
-      "IN_PROGRESS": 54,
-      "NOT_STARTED": 27,
+      "IN_PROGRESS": 60,
+      "NOT_STARTED": 21,
       "PARTIAL": 6
     },
-    "scope": "Pinned original87 canonical register; independent of ordinal common-scope scores, source-artifact counts, and unqualified840 work."
+    "scope": "Immutable 87-capability Alpha register. Original qualification, local scope and ordinal scores are independent assessments."
   },
   "current_native_source_inventory": {
     "entries": 840,

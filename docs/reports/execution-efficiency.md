@@ -1,9 +1,11 @@
 # Execution efficiency repair
 
 The owner accepted the [27-trial native baseline](observed-client-comparison.md).
-BP06–BP08 development and library expansion are paused. The frozen benchmark
-candidate, its 840 resources, the retained macOS runtime, and existing artifacts
-remain the comparison reference. SM-01 applies to this repair.
+During the repair, BP06–BP08 development and library expansion paused. The owner
+subsequently closed PERFORMANCE RECOVERY and adopted Lite for the first Alpha.
+The frozen candidate, its 840 resources, macOS runtime and artifacts remain the
+comparison reference. The [local qualification](local-alpha-qualification.md)
+records resumed implementation.
 
 ## What consumed resources
 
