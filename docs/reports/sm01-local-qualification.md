@@ -462,7 +462,8 @@ qualification and production integration remain separate.
 
 ## Isolated owner-attested task trial
 
-One run on macOS arm64 used retained CPython 3.14.11, SQLite 3.54.0 and
+One run on 20 December 2026 at 18:10 UTC used macOS arm64, retained
+CPython 3.14.11, SQLite 3.54.0 and
 `0.1.0a10.dev0+gf4cfce839df1` from source
 [`f4cfce839df1`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/f4cfce839df1f8954ab880334959714d855d05e8).
 A separate technical readiness review preceded the human operator's decision.
