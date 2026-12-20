@@ -64,11 +64,12 @@ def run(source, state, operation, *, success=True):
 
 def main():
     archive = Path(sys.argv[1]).resolve(strict=True)
-    with tempfile.TemporaryDirectory(prefix='arexon-switch-') as name:
+    # Use the same admitted scratch volume as the generated archive. The
+    # runner's default TEMP may resolve to a different volume.
+    if shutil.disk_usage(archive.parent).free < (30 * 1024**3 + 128 * 1024**2):
+        raise SystemExit('NOT_RUN: hosted NTFS target cannot retain the 30 GiB storage floor')
+    with tempfile.TemporaryDirectory(prefix='arexon-switch-', dir=archive.parent) as name:
         work = Path(name).resolve(strict=True)
-        if shutil.disk_usage(work).free < (30 * 1024**3 + 128 * 1024**2):
-            print('NOT_RUN: hosted NTFS target cannot retain the 30 GiB storage floor')
-            return
         with zipfile.ZipFile(archive) as source:
             for filename in source.namelist():
                 assert not Path(filename).is_absolute() and '..' not in filename.split('/') and '\\' not in filename
