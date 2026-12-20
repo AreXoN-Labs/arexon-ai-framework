@@ -26,7 +26,7 @@ PROJECT_ID = re.compile(r'[a-z0-9][a-z0-9_-]{0,62}\Z')
 STARTUP = ('-I', '-S', '-B')
 EXTRA_COMPONENTS = (
     'tools/macos_release.py', 'tools/macos_delivery.py', 'tools/monitor_report.py',
-    'tools/monitor_dashboard.html', 'tools/session_monitor.py',
+    'tools/monitor_dashboard.html', 'tools/session_monitor.py', 'tools/macos_codex.py',
 )
 LAUNCHER = b'''#!/bin/sh
 set -eu
@@ -395,16 +395,33 @@ def dashboard(home, args):
     return code
 
 
+def native_codex(home, adapter=None):
+    executable = shutil.which('codex')
+    if executable is not None:
+        return executable
+    if adapter is None:
+        _, adapter, _ = active(home)
+    vendor = adapter/'tools/macos_codex.py'
+    return module(vendor).installed_client(home/'clients') if vendor.is_file() else None
+
+
+def open_native_codex(home):
+    executable = native_codex(home)
+    if executable is None:
+        raise ValueError('Codex CLI was not found. Use the verified setup to obtain it first.')
+    return subprocess.call([executable])
+
+
 def project_setup(home, root):
     root = root.resolve(strict=True)
-    if shutil.which('codex') is None:
-        print('Codex CLI was not found. The Lite application is installed. '
-              'Install Codex from its official channel, then enable the project in the manager.')
+    _, adapter, _ = active(home)
+    if native_codex(home,adapter) is None:
+        print('Codex CLI was not found. Lite is installed. Rerun setup with --with-codex to obtain it, '
+              'or enable this project later from the manager.')
         return
     if not sys.stdin.isatty() or input(f'Enable optional AreXoN support for {root}? [y/N] ').strip().lower()!='y':
         return
     key = 'project-' + hashlib.sha256(os.fsencode(root)).hexdigest()[:16]
-    app, adapter, _ = active(home)
     registry = module(adapter/'tools/project_registry.py').Registry(home/'projects.json')
     row = next((entry for entry in registry.read() if entry['project']==str(root)),None)
     if row is None:
@@ -434,7 +451,7 @@ def menu(home):
             subprocess.run(['/usr/bin/open',str(report)],check=False)
         return code
     elif choice=='4':
-        return subprocess.call(['codex'])
+        return open_native_codex(home)
     elif choice=='5':
         return projects(home,['list'])
     elif choice=='6' and input('Restore the prior version? [y/N] ').strip().lower()=='y':
@@ -453,6 +470,8 @@ def main():
     for operation in ('install','update'):
         command=sub.add_parser(operation)
         command.add_argument('--project',type=Path,help='Offer optional Codex setup')
+        command.add_argument('--with-codex',action='store_true',
+                             help='Consent to downloading the official terminal components if Codex is missing')
     for operation in ('rollback','uninstall'):
         command=sub.add_parser(operation)
         command.add_argument('--confirm',action='store_true',required=True)
@@ -464,13 +483,27 @@ def main():
     os.umask(0o077)
     try:
         if args.operation=='plain':
-            return subprocess.call(['codex'])
+            return open_native_codex(home)
         if not (sys.flags.isolated and sys.flags.no_site):
             raise ValueError('Use Python in isolated, no-site mode')
         if args.operation in ('install','update'):
             change(home,Path(__file__).resolve().parents[2],args.operation,args.rehearsal,args.runtime_package)
+            if args.with_codex:
+                if shutil.which('codex') is not None:
+                    print('The available Codex CLI will be reused.')
+                else:
+                    _, adapter, _ = active(home)
+                    client = module(adapter/'tools/macos_codex.py')
+                    with lifecycle_lock(home):
+                        client_directory = home/'clients'
+                        if client.installed_client(client_directory) is None:
+                            storage(home,1024**3)
+                            private_directory(client_directory,create=True)
+                            client.acquire(client_directory)
+                    print('Codex terminal components are ready. Sign in through Codex before the first task.')
             if args.project is not None:
                 project_setup(home,args.project)
+            print('AreXoN Lite setup finished.')
         else:
             private_directory(home)
             if args.operation is None:

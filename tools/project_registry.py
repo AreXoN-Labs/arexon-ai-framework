@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import stat
 import subprocess
 import sys
@@ -329,15 +330,22 @@ def main(argv, adapter):
         else:
             app = Path(args.app).resolve() if args.app is not None else None
             bridge = adapter.load('registry_codex_project',adapter.REPO/'tools/codex_project.py')
+            executable = 'codex'
+            if (args.operation != 'disable' and shutil.which(executable) is None
+                    and sys.platform == 'darwin' and app is not None
+                    and app.parent.parent == registry.path.parent/'versions'
+                    and (adapter.REPO/'tools/macos_codex.py').is_file()):
+                client = adapter.load('registry_macos_codex',adapter.REPO/'tools/macos_codex.py')
+                executable = client.installed_client(registry.path.parent/'clients') or executable
             if args.operation == 'launch':
                 entry = registry.get(registry.read(),args.id)
-                command = launch_command('codex',entry,bridge,app,adapter.__file__,plain=args.plain,
+                command = launch_command(executable,entry,bridge,app,adapter.__file__,plain=args.plain,
                                          resume='--last' if args.resume_last else args.resume,registry=registry)
                 return subprocess.call(command,cwd=entry['project'])
             if app is None and (args.operation!='disable' or registry.get(registry.read(),args.id)['mode']!='session'):
                 raise ValueError('Supply --app for the admitted installation')
             value = dict(integration=change_integration(registry,args.id,args.operation=='enable',bridge=bridge,
-                         adapter=adapter,app=app,executable='codex',confirmed=args.confirm))
+                         adapter=adapter,app=app,executable=executable,confirmed=args.confirm))
         print(json.dumps(value,ensure_ascii=False))
         return 0
     except KeyboardInterrupt:

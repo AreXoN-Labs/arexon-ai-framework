@@ -82,7 +82,8 @@ resume. Public GitHub archives remain on Alpha 3.
 The [macOS arm64 guide](docs/user-guide/macos-lite-delivery.md) describes the
 guided ZIP and authenticated one-command Terminal intake. Both use the same
 per-user lifecycle and obtain pinned Python directly from its publisher.
-Project registration, cited memory and the dashboard remain optional.
+Project registration, cited memory and the dashboard remain optional. Setup can
+obtain the verified OpenAI Codex terminal components when Codex is absent.
 See the [delivery checklist](docs/planning/lite-public-delivery.md) for trusted
 publisher setup and current qualification. A separate [native PKG wrapper](docs/development/release-artifacts.md#native-graphical-setup-wrapper)
 packages the same setup files for graphical installation trials.

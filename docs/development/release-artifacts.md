@@ -200,3 +200,31 @@ wrapper neither selects an active version nor removes existing application data.
 A locally assembled unsigned PKG remains an engineering artifact. Verify
 Gatekeeper for the exact artifact before opening it. The authenticated ZIP
 and Terminal routes remain the public path without an Apple membership.
+
+
+### Isolated native PKG rehearsal
+
+The same builder can stage an inert rehearsal archive inside a versioned test
+folder. Pass a new `--lab-id` chosen for the test. The resulting wizard title
+identifies the isolated lab. Its package receipt has a different identifier
+from the ordinary setup. It deposits only `REHEARSAL.zip` and `LAB.txt`.
+The package includes no installation scripts and cannot select a live
+application, configure Codex or invoke a system dependency installer.
+Apple Installer maintains its own normal transaction log and lab receipt.
+
+Before asking the operator to click Install, verify the independently
+supplied PKG SHA-256, examine the expanded payload and confirm the exact lab
+path and receipt identity. A native trust rejection ends that attempt. On
+unmanaged Macs Apple describes a user-authorized, per-item approval when
+macOS offers it. It applies only to the independently verified item and is never
+automated by Lite. The intended public paths remain the authenticated ZIP
+and Terminal bootstrap. See [Apple's app trust guidance](https://support.apple.com/en-us/102445).
+
+After a successful lab wizard, inspect the receipt and ZIP bytes at the lab
+path. For the activation rehearsal, extract that ZIP to a fresh scratch
+directory. Start the existing `macos_delivery.py` via the retained interpreter
+with a new `HOME`, `CODEX_HOME` and `--state-dir` inside that private home.
+Use `--rehearsal` for install and a synthetic project only. This exercises the
+shared lifecycle without installing Python into the system or copying active
+profiles, MCP, launchers, or credentials into the test. The lab test on an
+existing OS and the clean-system end-to-end gate remain distinct.
