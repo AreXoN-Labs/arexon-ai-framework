@@ -77,6 +77,14 @@ inputs, lifecycle and opt-in support. The [project integration guide](docs/user/
 covers the interactive Codex CLI, project-local MCP, disconnect and native
 resume. Public GitHub archives remain on Alpha 3.
 
+## macOS arm64 guided installer
+
+The [guided installer](docs/user-guide/macos-lite-delivery.md) assembles the
+daily-local wheel, client adapters and pinned PSF Python installer. It provides
+per-user intake, Codex project setup, optional cited memory and a passive
+dashboard. See the guide for the distinction between an unsigned development
+archive and an authenticated public pre-release.
+
 ## Architecture and evidence
 
 - [Lite execution, catalog, memory and telemetry](docs/reports/public-status.md#lite-execution)

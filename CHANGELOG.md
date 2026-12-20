@@ -6,6 +6,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Assemble a guided macOS arm64 archive with the official PSF runtime,
+  daily-local application and exact client adapter inventory. Recheck adapter
+  completeness before a candidate becomes active. Keep project setup, memory
+  and dashboard available through the per-user manager.
+
 - Record the controlled local a10 upgrade, preserved a9 rollback, and
   read-only Codex MCP verification. Public installer qualification remains open.
 - Reuse one project catalog metadata snapshot during bounded rule selection.

@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Assemble an unsigned macOS arm64 Lite intake ZIP from one reviewed revision."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'tools'))
+import lifecycle
+import macos_delivery as delivery
+import macos_release
+
+
+def build(artifact, python_package, destination):
+    build_record = delivery.document(artifact)
+    wheel = Path(build_record['wheel']).absolute()
+    source = build_record['source_revision']
+    pin = build_record['sha256']
+    head = subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
+    if source != head or build_record['payload_profile'] != 'daily-local':
+        raise ValueError('Build provenance must pin the current exact daily-local source revision')
+    data = lifecycle.read_wheel(wheel, pin, profile='daily-local')
+    version = lifecycle.wheel_version(data, 'daily-local')
+    if version != build_record['version']:
+        raise ValueError('Build record version differs from wheel')
+    delivery.storage(destination.absolute().parent)
+    macos_release.verify_runtime(python_package)
+    adapters = lifecycle.DAILY_ADAPTER_FILES + delivery.EXTRA_COMPONENTS
+    manifest = dict(format=1,wheel=wheel.name,sha256=pin,source=head,version=version,
+                    adapter=lifecycle.adapter_inventory(ROOT, adapters))
+    sources = {}
+    for path in (*adapters, 'tools/macos_install.command', 'docs/user-guide/macos-lite-delivery.md'):
+        raw = delivery.read(ROOT/path, 1024*1024)
+        committed = subprocess.check_output(['git','-C',str(ROOT),'show',f'{head}:{path}'])
+        if raw != committed:
+            raise ValueError(f'Delivery input differs from reviewed source: {path}')
+        sources[path] = raw
+    for name in adapters:
+        if delivery.digest(sources[name]) != manifest['adapter'][name]:
+            raise ValueError(f'Adapter changed during assembly: {name}')
+    package = delivery.read(python_package, 100_000_000)
+    if hashlib.sha256(package).hexdigest() != macos_release.RUNTIME_SHA256:
+        raise ValueError('Python package changed after vendor verification')
+    wheel_body = delivery.read(wheel, 8_388_608)
+    if delivery.digest(wheel_body) != pin:
+        raise ValueError('Wheel changed after lifecycle verification')
+    content = {'adapter/'+path: sources[path] for path in adapters}
+    content.update({
+        'Install AreXoN Lite.command': sources['tools/macos_install.command'],
+        'INSTALL.md': sources['docs/user-guide/macos-lite-delivery.md'],
+        delivery.PACKAGE: package,
+        wheel.name: wheel_body,
+        'bundle.json': delivery.encoded(manifest),
+    })
+    package_root = 'AreXoN Lite macOS arm64/'
+    with zipfile.ZipFile(destination, 'x', compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, body in sorted(content.items()):
+            entry = zipfile.ZipInfo(package_root+name)
+            entry.create_system = 3
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.external_attr = (0o100755 if name.endswith('.command') else 0o100644) << 16
+            archive.writestr(entry,body)
+    _, checksum = macos_release._bounded(destination, 128*1024**2, digest=True)
+    return dict(status='UNSIGNED_DELIVERY',version=version,source_revision=head,
+                wheel_sha256=pin,archive_sha256='sha256:'+checksum,
+                archive_bytes=destination.stat().st_size,components=len(content))
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--artifact',type=Path,required=True)
+    parser.add_argument('--python-package',type=Path,required=True)
+    parser.add_argument('--output',type=Path,required=True)
+    args=parser.parse_args()
+    try:
+        result=build(args.artifact,args.python_package,args.output)
+    except (OSError,ValueError,TypeError,KeyError,subprocess.SubprocessError) as error:
+        parser.exit(2,f'MacOS delivery: {error}\n')
+    print(json.dumps(result,indent=2))
+
+
+if __name__=='__main__':
+    main()

@@ -108,6 +108,38 @@ class CandidateUpdateTests(unittest.TestCase):
         self.assertFalse(self.target.exists())
         self.assertEqual(self.config.read_bytes(), self.original)
 
+    def test_missing_adapter_is_refused_before_daily_pointer_publication(self):
+        if self.profile != 'daily-local':
+            self.skipTest('The adapter requirement applies to the daily-local profile')
+        lifecycle, _ = self.tool._helpers()
+        layout = self.base / 'adapter-layout'
+        for name in lifecycle.DAILY_ADAPTER_FILES:
+            destination = layout / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, destination)
+        updater = load('isolated_adapter_update_under_test', layout / 'tools/update_candidate.py')
+        host = updater.CandidateUpdates(self.config)
+        required = layout / 'tools/codex_project.py'
+        required.unlink()
+        with self.assertRaises(updater.UpdateError) as rejected:
+            host.prepare_update(self.wheel, self.target, self.pin, self.profile,
+                                digest(self.original), 'missing-before-plan')
+        self.assertEqual(rejected.exception.code, 'ADAPTER_INCOMPLETE')
+        self.assertFalse(self.target.exists())
+        self.assertEqual(self.config.read_bytes(), self.original)
+
+        shutil.copyfile(ROOT / 'tools/codex_project.py', required)
+        plan = host.prepare_update(self.wheel, self.target, self.pin, self.profile,
+                                   digest(self.original), 'missing-after-plan')
+        authorization = host.authorize(plan)
+        (layout / 'src/arexon/contracts/__init__.py').unlink()
+        with self.assertRaises(updater.UpdateError) as rejected:
+            host.apply(plan, authorization)
+        self.assertEqual(rejected.exception.code, 'ADAPTER_INCOMPLETE')
+        self.assertFalse(self.target.exists())
+        self.assertEqual(self.config.read_bytes(), self.original)
+        self.assertFalse((self.controls / 'candidate-update.json').exists())
+
     def test_actual_install_admission_switch_idempotency_and_original_app_preserved(self):
         result = self.apply_update()
         self.assertEqual(result['status'], 'UPDATED')
