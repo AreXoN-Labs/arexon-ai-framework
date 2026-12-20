@@ -6,6 +6,12 @@ identifies their evidence. This plan reuses the owned wheel lifecycle and
 native project integration. The target is a guided setup that verifies its
 runtime and package and connects a trusted project with one explicit action.
 
+
+The [guided macOS arm64 archive](../user-guide/macos-lite-delivery.md) reuses the
+existing daily-local lifecycle. Its [local rehearsal evidence](../reports/public-status.md#guided-macos-arm64-delivery)
+does not close the clean-system, publisher authentication, exact runtime
+redistribution or official release gates.
+
 ## Existing foundations
 
 | Mechanism | Existing observed scope | Required public qualification |

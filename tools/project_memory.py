@@ -67,7 +67,7 @@ def search(memory, query, sources):
 
 
 def main(argv, adapter):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--app',type=Path,required=True)
     parser.add_argument('--project-root',type=Path,required=True)
     parser.add_argument('--state-dir',type=Path,required=True)

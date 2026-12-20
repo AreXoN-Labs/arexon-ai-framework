@@ -142,7 +142,9 @@ The accepted Lite direction keeps Codex native and makes context, memory, review
 and telemetry support bounded or optional. Current priorities are the remaining
 SM01_CORE criteria, verified continuity and privacy, and separately qualified
 public macOS distribution. Linux and Windows retain their own qualification
-tracks. [Architecture and evidence](docs/reports/public-status.md#lite-execution)
+tracks. The [guided archive](docs/user-guide/macos-lite-delivery.md) adds an
+offline macOS arm64 intake route. Publisher authentication and clean-system
+qualification remain release gates. [Architecture and evidence](docs/reports/public-status.md#lite-execution)
 The [SM-01 report](docs/reports/sm01-local-qualification.md) tracks the remaining
 criteria, the [capability register](docs/reports/capability-progress.md) covers
 all 87 planned capabilities, and the [comparison](docs/reports/functional-comparison.md)

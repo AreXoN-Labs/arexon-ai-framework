@@ -136,3 +136,23 @@ using its owner-selected identity and the namespace `arexon-macos-alpha`.
 For a future AreXoN native installer, Developer ID Installer signing and Apple
 notarization are separate from the wheel manifest signature. Keep the vendor
 installer intact. See [Apple's notarization procedure](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).
+
+
+### Assemble the guided macOS arm64 archive
+
+Build the exact daily-local wheel first. Run the assembler using the trusted
+macOS interpreter and the provenance JSON from the existing wheel build.
+
+```sh
+"$RETAINED_PYTHON" -I -S -B tools/build_macos_delivery.py \
+  --artifact /absolute/path/to/wheel-build.json \
+  --python-package /absolute/path/to/python-3.14.11-macos11.pkg \
+  --output /absolute/path/to/AreXoN-Lite-macOS-arm64.zip
+```
+
+The assembler checks the pinned PSF package in the macOS trust system, compares
+the adapter and launcher bytes with the pinned Git revision, and reports the
+version, source revision and archive SHA-256. The included Python package is
+unmodified and retains its upstream notices and Apple signature. The AreXoN
+archive remains unsigned. The [installation guide](../user-guide/macos-lite-delivery.md)
+describes the separate trust requirement and local verification limits.

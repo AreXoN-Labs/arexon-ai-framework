@@ -14,6 +14,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import re
 from pathlib import Path
 import stat
@@ -25,6 +26,42 @@ VERSION = '0.1.0a4'  # Preserved recipes and receipts.
 ALPHA_VERSION = '0.1.0a5'
 DAILY_VERSION = '0.1.0a10.dev0'
 PREVIOUS_DAILY_VERSIONS = ('0.1.0a9', '0.1.0a8', '0.1.0a7', '0.1.0a6')
+
+# Adapter files executed by the existing daily-local lifecycle and project tools.
+DAILY_ADAPTER_FILES = (
+    'LICENSE', 'src/arexon_bootstrap.py', 'src/arexon/contracts/__init__.py',
+    'tools/lifecycle.py', 'tools/update_candidate.py', 'tools/daily.py',
+    'tools/codex_project.py', 'tools/task_support.py', 'tools/project_registry.py',
+    'tools/project_memory.py',
+)
+
+
+def adapter_inventory(root, filenames=DAILY_ADAPTER_FILES):
+    root = Path(root).absolute()
+    if root.resolve(strict=True) != root or not root.is_dir():
+        raise ValueError('Adapter requires an ordinary, non-redirected root')
+    result = {}
+    for filename in filenames:
+        path = root / filename
+        if not path.is_relative_to(root) or path.resolve(strict=False) != path:
+            raise ValueError(f'Unsafe adapter component: {filename}')
+        try:
+            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        except FileNotFoundError:
+            raise ValueError(f'Missing adapter component: {filename}') from None
+        with os.fdopen(fd, 'rb') as stream:
+            info = os.fstat(stream.fileno())
+            if not stat.S_ISREG(info.st_mode) or not 1 <= info.st_size <= 1024 * 1024:
+                raise ValueError(f'Invalid adapter component: {filename}')
+            raw = stream.read(1024 * 1024 + 1)
+            final = path.lstat()
+            if (len(raw) != info.st_size
+                    or (info.st_dev, info.st_ino, info.st_mtime_ns, info.st_ctime_ns)
+                    != (final.st_dev, final.st_ino, final.st_mtime_ns, final.st_ctime_ns)):
+                raise ValueError(f'Adapter component changed: {filename}')
+        result[filename] = 'sha256:' + hashlib.sha256(raw).hexdigest()
+    return result
+
 DIST = 'arexon_ai_framework-0.1.0a4.dist-info'
 APP_FILES = {'arexon_bootstrap.py','arexon/__init__.py','arexon/cli/__init__.py',
              'arexon/installation/__init__.py','arexon/contracts/__init__.py',

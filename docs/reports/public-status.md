@@ -30,6 +30,32 @@ Existing sessions remained running. The local observation does not add
 public platform qualification, publisher authentication, interactive model
 coverage, or a published release.
 
+## Guided macOS arm64 delivery
+
+The unsigned development archive `0.1.0a10.dev0+gf572da3aec0b` was built
+from `f572da3aec0bfe60c8647a9b579af18a9c86abf2`. Archive SHA-256:
+`ec616227e5883220e7598c3c03c6a3b35f498a3805cf742a87bbbba968878010`.
+The original PSF package passed native signature and notarization verification.
+The contained wheel admitted and verified all 840 resources.
+
+Local Apple silicon rehearsal used empty isolated user directories on an
+existing macOS host with retained CPython 3.14.11 and SQLite 3.54.0.
+Fresh installation, native Codex CLI 0.179.0 project MCP configuration,
+cited memory, passive dashboard creation and refresh, update refusal before
+selection when a required adapter was absent, successful update and rollback
+with the selected adapter unavailable, and owned application removal passed.
+The upgrade fixture used a prior development wheel and the stable manager
+from the archive under review. The previous pointer and retained profile,
+memory, report and unrelated file bytes were verified after rollback.
+No model session or system-wide Python installation was required for the
+rehearsal.
+
+This provides local installer evidence. Qualification on a clean macOS
+installation, external publisher authentication for the archive, exact runtime
+redistribution and notices review, and owner release authorization remain open.
+The [installation guide](../user-guide/macos-lite-delivery.md) documents the
+current route and trust requirements.
+
 ## Foundation and qualification packages
 
 | Package | Observed delivery and limits |

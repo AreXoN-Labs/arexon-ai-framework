@@ -126,6 +126,17 @@ def _profile(lifecycle, profile):
     return payload
 
 
+def _check_adapter(lifecycle, profile, expected=None):
+    if profile != 'daily-local':
+        return None
+    try:
+        observed = lifecycle.adapter_inventory(REPO)
+    except (ValueError, OSError):
+        raise UpdateError('ADAPTER_INCOMPLETE') from None
+    _need(expected is None or observed == expected, 'ADAPTER_DRIFT')
+    return observed
+
+
 def _config(raw, bootstrap):
     _need(raw is not None and len(raw) <= LIMIT, 'INVALID_CONFIG')
     value = bootstrap.strict_json(raw)
@@ -294,12 +305,13 @@ def _partial(operation_id, target=None):
 
 
 def _update(config, wheel, new_target, wheel_sha256, profile, expected_config_sha256,
-           operation_id, *, expected_current, on_event=None):
+           operation_id, *, expected_current, expected_adapter, on_event=None):
     """Install a pinned closed wheel into a NEW target, admit, then switch config."""
     _operation_id(operation_id); _digest(wheel_sha256); _digest(expected_config_sha256)
     _need(on_event is None or callable(on_event))
     lifecycle, bootstrap = _helpers()
     _profile(lifecycle, profile)  # Reject unsupported scope before any side effect.
+    _check_adapter(lifecycle, profile, expected_adapter)
     config = _path(config); wheel = _path(wheel); new_target = _path(new_target)
     _need(_hash(_read(wheel, 8388608)) == wheel_sha256, 'ARTIFACT_DRIFT')
     request = _hash(_raw(dict(kind='UPDATE', wheel=str(wheel), target=str(new_target),
@@ -327,6 +339,7 @@ def _update(config, wheel, new_target, wheel_sha256, profile, expected_config_sh
             lifecycle.verify_startup(new_target, receipt['application_version'])
             # Reacquire the previous application too, before committing either pointer.
             _admit(current['app'], lifecycle, bootstrap, expected=current)
+            _check_adapter(lifecycle, profile, expected_adapter)
             after = _raw(dict(value, app=str(new_target)))
             _need(len(after) <= LIMIT, 'CONFIG_LIMIT')
             return _publish(manager, Change, config, before, after, current, candidate,
@@ -457,6 +470,7 @@ class CandidateUpdates:
         _operation_id(operation_id); _digest(wheel_sha256); _digest(expected_config_sha256)
         lifecycle, bootstrap = _helpers()
         _profile(lifecycle, profile)
+        adapter = _check_adapter(lifecycle, profile)
         wheel = _path(wheel); new_target = _path(new_target)
         _need(_hash(_read(wheel, 8388608)) == wheel_sha256, 'ARTIFACT_DRIFT')
         # Validates exact payload, metadata and RECORD without installation.
@@ -482,7 +496,7 @@ class CandidateUpdates:
                          expected_config_sha256, operation_id)
             return self._plan('UPDATE', arguments, dict(kind='UPDATE', operation_id=operation_id,
                 wheel=str(wheel), wheel_digest=wheel_sha256, payload_profile=profile,
-                new_target=str(new_target), current_app=current,
+                new_target=str(new_target), current_app=current, adapter=adapter,
                 config_root=list(manager._root_id),
                 target_parent=list(_directory_identity(new_target.parent)),
                 current_config_digest=_hash(raw), expected_config_digest=expected_config_sha256,
@@ -544,7 +558,8 @@ class CandidateUpdates:
             _need(_directory_identity(Path(plan.arguments[1]).parent) == plan.target_parent,
                   'TARGET_PARENT_DRIFT')
             return _update(plan.config, *plan.arguments,
-                           expected_current=plan.describe()['current_app'], on_event=on_event)
+                           expected_current=plan.describe()['current_app'],
+                           expected_adapter=plan.describe()['adapter'], on_event=on_event)
         description = plan.describe()
         return _rollback(plan.config, *plan.arguments, expected_current=description['current_app'],
                          expected_destination=description['destination_app'], on_event=on_event)
