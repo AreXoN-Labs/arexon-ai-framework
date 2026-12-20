@@ -33,6 +33,8 @@ Codex integration and operation on supported Linux distributions remain NOT_RUN.
 Use Windows PowerShell with a native, verified Python Software Foundation
 interpreter on local NTFS. Existing execution policies remain in force.
 The installer uses a private owned user target and the shared wheel lifecycle.
+It checks the host x64 processor architecture through the Windows CIM provider.
+See [Microsoft's processor architecture values](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-processor).
 
 ```powershell
 .\Setup.ps1 -Action Preflight -Python C:\path\to\python.exe

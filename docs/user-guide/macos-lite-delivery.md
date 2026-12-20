@@ -170,7 +170,9 @@ configuration files. For a version originally activated from the
 exact production PKG staging folder, the dedicated command also previews removal
 of that owned staging leaf. It checks the original file inventory and the
 user-domain receipt, then moves the verified leaf to Trash and removes its
-exact receipt. Edited, unrecorded or unverified staging is preserved. The
+exact receipt. Edited, unrecorded or unverified staging is preserved. Cleanup uses the native
+[exclusive rename operation](https://developer.apple.com/documentation/foundation/urlresourcekey/volumesupportsexclusiverenamingkey)
+to avoid replacing an existing entry. The
 dedicated uninstaller and shared runtime are separate.
 
 The command reports removed files and any detected changes that were preserved.

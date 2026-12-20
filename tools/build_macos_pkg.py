@@ -16,6 +16,7 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lifecycle
 import macos_delivery as delivery
+import macos_release
 
 ROOT = 'AreXoN Lite macOS '
 SETUP = 'AreXoN Lite Setup'
@@ -116,11 +117,13 @@ def build(source, pin, output, lab_id=None):
     architecture = manifest.get('target', 'macos-arm64').removeprefix('macos-')
     if lab_id is not None and not re.fullmatch(r'[a-z0-9][a-z0-9-]{5,39}', lab_id):
         raise ValueError('Use a distinct lowercase lab identifier')
-    platform_id = 'arm64' if architecture == 'arm64' else 'intel'
-    suffix = '' if architecture == 'arm64' else ' Intel'
-    setup_path = Path(f'{LAB} {lab_id} {version}{suffix}' if lab_id else f'{SETUP} {version}{suffix}')
-    identifier = (f'{IDENTIFIER}.lab.{lab_id}' if lab_id
-                  else f'{IDENTIFIER}.mac-{platform_id}.g{manifest["source"][:12]}')
+    if lab_id:
+        suffix = '' if architecture == 'arm64' else ' Intel'
+        setup_path = Path(f'{LAB} {lab_id} {version}{suffix}')
+        identifier = f'{IDENTIFIER}.lab.{lab_id}'
+    else:
+        leaf, identifier = macos_release.staging_location(manifest)
+        setup_path = Path(leaf)
     with tempfile.TemporaryDirectory(prefix='arexon-native-', dir=destination.parent) as temp:
         work = Path(temp)
         payload = work/'root'

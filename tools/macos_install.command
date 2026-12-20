@@ -27,7 +27,7 @@ confirm() {
 notice() {
     /usr/bin/osascript -e 'on run argv' \
         -e 'display dialog (item 1 of argv) with title "AreXoN Lite Setup" buttons {"OK"} default button "OK"' \
-        -e 'end run' "$1" >/dev/null
+        -e 'end run' "$1" >/dev/null || true
 }
 
 choose_project() {

@@ -142,7 +142,7 @@ def verify_installed_runtime(package):
 def staging_location(manifest):
     version, revision = manifest['version'], manifest['source']
     target = manifest.get('target', 'macos-arm64')
-    if (not re.fullmatch(r'[0-9][A-Za-z0-9.+]{0,80}', version)
+    if (not re.fullmatch(r'\d+\.\d+\.\d+[A-Za-z0-9.+]{0,73}', version)
             or not re.fullmatch(r'[a-f0-9]{40}', revision)
             or target not in ('macos-arm64', 'macos-x86_64')):
         raise ValueError('Unrecognized native staging identity')
@@ -215,6 +215,7 @@ def _check_staging(root, manifest):
     if (_staging_receipt(Path('/'), identifier) is not None or not isinstance(receipt, dict)
             or receipt.get('volume') != str(user_home) or receipt.get('pkgid') != identifier
             or receipt.get('install-location', '').lstrip('/') != leaf
+            or receipt.get('pkg-version') != re.match(r'^\d+\.\d+\.\d+', manifest['version']).group()
             or type(receipt.get('install-time')) is not int):
         raise ValueError('No matching exclusively user-home native receipt')
     files = staging_inventory(root)
@@ -263,6 +264,27 @@ def _validate_trash(trash, device):
         raise ValueError('No private recoverable Trash on the native staging volume')
 
 
+def _exclusive_move(source, destination):
+    import ctypes
+
+    # Darwin's RENAME_EXCL guarantees an existing destination cannot be replaced.
+    rename = ctypes.CDLL(None, use_errno=True).renameatx_np
+    rename.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+    rename.restype = ctypes.c_int
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    first = os.open(source.parent, flags)
+    try:
+        second = os.open(destination.parent, flags)
+        try:
+            if rename(first, os.fsencode(source.name), second, os.fsencode(destination.name), 0x4):
+                error = ctypes.get_errno()
+                raise OSError(error, os.strerror(error), str(destination))
+        finally:
+            os.close(second)
+    finally:
+        os.close(first)
+
+
 def remove_staging(manifest, record):
     plan = prepare_staging_removal(manifest, record)
     if plan is None:
@@ -274,7 +296,7 @@ def remove_staging(manifest, record):
     moved = trash/(root.name + ' ' + uuid.uuid4().hex)
     if os.path.lexists(moved):
         raise ValueError('Recovery destination already exists')
-    os.rename(root, moved)
+    _exclusive_move(root, moved)
     forgot = False
     try:
         info = moved.lstat()
@@ -287,8 +309,16 @@ def remove_staging(manifest, record):
             raise ValueError('Could not confirm removal of the native staging receipt')
     except BaseException:
         # Keep a recoverable copy even when the receipt utility refuses.
-        if not forgot and not os.path.lexists(root):
-            os.rename(moved, root)
+        if not forgot:
+            try:
+                unchanged = (_staging_receipt(root.parent, identifier) == record['receipt']
+                             and _staging_receipt(Path('/'), identifier) is None)
+                if unchanged:
+                    _exclusive_move(moved, root)
+                else:
+                    print('Native staging remains recoverable in Trash pending receipt reconciliation.', file=sys.stderr)
+            except (OSError, ValueError, subprocess.SubprocessError, plistlib.InvalidFileException):
+                print('Native staging remains recoverable in Trash pending receipt reconciliation.', file=sys.stderr)
         raise
     print(f'Moved native setup {root.name} to Trash and forgot its user receipt.')
 

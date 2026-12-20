@@ -9,6 +9,11 @@ if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT -or
     $env:PROCESSOR_ARCHITECTURE -ne 'AMD64' -or $PSVersionTable.PSEdition -ne 'Desktop') {
     throw 'Use this candidate on native Windows x64.'
 }
+# Verify the OS-visible processor rather than trusting a process under emulation.
+$processors = @(Get-CimInstance -ClassName Win32_Processor -Property Architecture)
+if ($processors.Count -eq 0 -or @($processors | Where-Object { $_.Architecture -ne 9 }).Count) {
+    throw 'A native x64 host could not be established.'
+}
 
 function Assert-PlainPath([string] $Path) {
     $part = [IO.Path]::GetFullPath($Path)
@@ -128,6 +133,7 @@ Assert-PlainPath $lockPath
 $lock = [IO.File]::Open($lockPath,'OpenOrCreate','ReadWrite','None')
 try {
     if ($Action -eq 'Uninstall') {
+        Write-Output "Owned application scope: $app"
         if (!$ConfirmRemoval) { throw 'Previewed scope is the owned app only. Repeat with -ConfirmRemoval to remove it.' }
         if (@(Get-CimInstance Win32_Process | Where-Object {
             $_.ProcessId -ne $PID -and $_.CommandLine -and $_.CommandLine.IndexOf(

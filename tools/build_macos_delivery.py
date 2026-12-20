@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble an unsigned macOS arm64 Lite intake ZIP from one reviewed revision."""
+"""Assemble an unsigned platform-specific Lite ZIP from one reviewed revision."""
 import argparse
 import hashlib
 import json

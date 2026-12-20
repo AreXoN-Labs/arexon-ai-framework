@@ -3,6 +3,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -13,6 +14,7 @@ release = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release)
 
 
+@unittest.skipUnless(sys.platform == "darwin", "Native exclusive rename is a macOS operation")
 class StagingCleanupTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -28,7 +30,7 @@ class StagingCleanupTests(unittest.TestCase):
                            for p in sorted(self.root.iterdir()))
         (self.root / 'SHA256SUMS').write_text(expected)
         self.receipt = {'volume': str(self.home), 'pkgid': self.identifier,
-                        'install-location': self.leaf, 'install-time': 123}
+                        'install-location': self.leaf, 'install-time': 123, 'pkg-version': '0.1.0'}
         self.addCleanup(patch.stopall)
         patch.object(Path, 'home', return_value=self.home).start()
         patch.object(release, '_staging_receipt', side_effect=self.lookup).start()
@@ -81,6 +83,31 @@ class StagingCleanupTests(unittest.TestCase):
             release.remove_staging(self.manifest, record)
         self.assertEqual(self.root.stat().st_ino, record['inode'])
         self.assertIsNotNone(self.receipt)
+
+    def test_exclusive_move_preserves_existing_destination(self):
+        existing = self.home/'already-here'
+        existing.mkdir()
+        (existing/'marker.txt').write_text('keep')
+        with self.assertRaises(FileExistsError):
+            release._exclusive_move(self.root, existing)
+        self.assertTrue(self.root.is_dir())
+        self.assertEqual((existing/'marker.txt').read_text(), 'keep')
+
+    def test_unconfirmed_forget_preserves_recoverable_copy(self):
+        record = release.register_staging(self.root, self.manifest)
+
+        def forget_then_lose_status(*args):
+            if args[3] == '--forget':
+                self.receipt = None
+                raise ValueError('synthetic timeout after receipt changed')
+            return self.run_pkgutil(*args)
+
+        self.commands.side_effect = forget_then_lose_status
+        with self.assertRaisesRegex(ValueError, 'after receipt changed'):
+            release.remove_staging(self.manifest, record)
+        self.assertFalse(self.root.exists())
+        moved, = (self.home / '.Trash').iterdir()
+        self.assertEqual(release.staging_inventory(moved), record['files'])
 
     def test_receipt_must_describe_exact_leaf(self):
         self.receipt['install-location'] = 'another folder'
