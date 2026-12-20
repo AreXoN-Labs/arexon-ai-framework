@@ -52,7 +52,10 @@ class AutomationInstalledTests(unittest.TestCase):
         for name in ('arexon.cli.mcp','arexon.cli.services','arexon.context.workspace_memory','arexon.performance.experiment'):
             self.assertTrue(Path(importlib.import_module(name).__file__).resolve().is_relative_to(self.app))
         library=self.daily.specialist_library(self.app)
-        self.assertEqual(library.verify_all()['entries'],840)
+        rights=self.daily.library_rights(self.app,library)
+        self.assertEqual(rights['status'],'VERIFIED_LOCAL_LICENSE_INVENTORY')
+        self.assertEqual(rights['entries'],840)
+        self.assertEqual(rights['version'],json.loads((self.app/'.arexon-receipt.json').read_text())['application_version'])
         self.assertEqual(library.statistics()['available_by_kind'],dict(SKILL=360,AGENT=90,COMMAND=120,RULE=150,PROCEDURE=40,TEMPLATE=40,WORKFLOW=40))
 
     def test_actual_stdio_task_context_and_release(self):

@@ -41,9 +41,8 @@ class GuidanceCatalog:
             _need(len(set(row['requires']))==len(row['requires']))
             row['requires']=sorted(row['requires']);table[key]=row
         for row in table.values():
-            _need(set(row['requires'])<=set(table))
-            # Skills cannot silently launch/select agents via a dependency edge.
-            _need(all(table[k]['kind']=='SKILL' for k in row['requires']))
+            # Dependencies must exist and cannot silently select an agent.
+            _need(all(key in table and table[key]['kind']=='SKILL' for key in row['requires']))
         # Iterative graph traversal avoids recursion limits on valid large catalogs.
         done=set()
         for key in sorted(table):

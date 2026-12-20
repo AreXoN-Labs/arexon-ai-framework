@@ -181,7 +181,7 @@ class PackedLibrary(SkillLibrary):
                     pending.append(key)
         _need(len(closure) <= 128 and sum(self._table[key]['byte_length'] for key in closure) <= 262144)
         assets = {asset:self._acquire(asset) for asset in sorted({self._table[key]['asset'] for key in closure})}
-        rows = [row for row in self._catalog.rows() if row['id'] in closure]
+        rows = self._catalog.rows(ids=sorted(closure))
         bodies = {row['path']:assets[self._table[row['id']]['asset']][row['id']] for row in rows}
         return dict(library_digest=self.digest,entries=rows,bodies=bodies,
             observations=dict(requested=len(selected),selected=len(rows),instruction_bytes=sum(map(len,bodies.values())),

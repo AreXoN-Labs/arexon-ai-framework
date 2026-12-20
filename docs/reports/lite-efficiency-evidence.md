@@ -45,6 +45,29 @@ reported in the row. Parent-session tokens include other work.
 
 ## Interpreting future comparisons
 
+### Selected catalog materialization follow-up
+
+On macOS arm64 with retained CPython 3.14.11, four sequential mandatory-rule
+lookups against the 840-entry artifact were measured in four alternating
+process batches, ten samples per batch (`a10` at `d0ab724`, changed source,
+changed source, `a10`). Each run constructed a fresh catalog. Wall medians
+including construction were 80.79 and 79.86 ms before the change, and 73.99
+and 72.82 ms after. For the four materializations alone they were 21.31 and
+21.00 ms before, and 17.60 and 17.31 ms after. Process CPU medians for the
+combined path were 80.49 and 79.76 ms before and 73.94 and 72.77 ms after.
+Peak process RSS was approximately 38 MiB in both arms. Four asset reads and
+the exact fixture output digest were unchanged. Metadata row copies fell from
+3,360 to four. Dependency existence, agent exclusion and asset digest checks
+remain in force. Physical I/O and whole-task tokens were unmeasured.
+
+A separate instrumented one-shot LIGHT receipt run at `d0ab724` put 1.80 s of
+2.22 s inside the runtime fingerprint, including 7,726 file hashes in the
+broader call. Profiling materially affects elapsed time and is reported only
+to locate work. The exact runtime fingerprint and all mandatory checks are
+preserved. These results establish a local component change and leave
+whole-task time, cost and quality UNKNOWN. The next controlled comparison can
+follow the [pre-release protocol](../planning/lite-pre-release-benchmark.md).
+
 Control the native client, model, reasoning level, task, initial state and
 quality criteria. Record actual client events, comparable elapsed time,
 preparation overhead and source verification. Cache tokens belong to input

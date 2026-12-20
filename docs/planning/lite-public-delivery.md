@@ -10,7 +10,7 @@ runtime and package and connects a trusted project with one explicit action.
 
 | Mechanism | Existing observed scope | Required public qualification |
 | --- | --- | --- |
-| Install and update | A digest-pinned, closed wheel installs to a new owned directory. An isolated local updater can test startup and switch the selected application while preserving the previous one. | Test an authenticated public download, fresh install and upgrade on each offered platform. |
+| Install and update | A read-only lifecycle preflight checks an exact wheel, available runtime and absent target. It reports the SQLite version floor and Codex presence without changing either. A digest-pinned wheel installs inside a new owned directory. The isolated updater can test startup and switch the selected application while preserving the previous one. | Test an authenticated public download, fresh install and upgrade on each offered platform. |
 | Rollback and uninstall | The retained local updater verifies the old receipt before switching back. The lifecycle removes unchanged owned files and preserves modified and unrelated files. | Confirm installer recovery from interruption and previous-version rollback after fresh launch. Verify uninstall preserves separate user files, configuration and memory. |
 | Project manager and Codex integration | Local project detection and explicit activation can use trusted project configuration or process-scoped registration. The native CLI retains its permissions. | Exercise native CLI setup, existing-setting preservation, disconnect and clean resume for each advertised client. Keep integration optional. |
 | Integrity and provenance | Wheel and runtime admission bind package bytes to the owned installation. Development artifacts record source evidence and the wheel digest. An unsigned manifest can be prepared for an eligible alpha. | Sign the qualified artifacts with an independently chosen trust anchor. Verify publisher identity, source-to-wheel provenance, notices, component digests and unauthorized-package rejection. |
@@ -21,11 +21,29 @@ runtime and package and connects a trusted project with one explicit action.
 | Platform | Proposed delivery | Qualification before offering |
 | --- | --- | --- |
 | macOS arm64 | Preserve the existing PSF package intake and owned lifecycle. Decide between a signed PKG wrapper and a guided delivery that keeps the vendor package intact. Reuse the versioned launcher and wheel-manifest verification. | Verify vendor runtime and SQLite, package signing/notarization for the chosen path, fresh install, explicit project integration, update, rollback and uninstall. |
-| Windows x64 | Use a signed MSI or EXE wrapper around the same versioned lifecycle and verified runtime. Keep application state on an approved local NTFS path. | Obtain a passing Windows product gate and independently verify namespace/ACL behavior, installer privilege scope, runtime load identity and the native client workflow. |
+| Windows x64 | Use a signed MSI or EXE wrapper around the same versioned lifecycle and verified runtime. Keep application state on an approved local NTFS path. | Installed BP01–BP04 hosted tests passed with explicit NTFS at `d0ab724`. Verify installer privilege scope, runtime load identity, packaging trust and the native client workflow separately. |
 | Linux | Use a signed distro-specific package or a verified local installer for a defined distribution and architecture. Prefer a qualified runtime and SQLite provider or an isolated distributable pair. | Verify native library provenance, permissions, upgrade/rollback, local filesystem limits and client integration on each promised distro and architecture. |
 
 The packaging format and publisher identity have separate acceptance.
 The decision authorizes neither a system installation nor a signing key.
+
+## Shared preflight and platform wrappers
+
+Use the [development installer preflight](../user-guide/installation.md#development-lite-preflight)
+from each future wrapper after the wrapper authenticates its artifacts. Keep
+wheel admission and update/rollback in the existing tools. A below-floor SQLite
+observation blocks the requested SQLite feature on that runtime. It leaves the
+native client and independent support available. Executable discovery is not
+project trust, a native connection, or publisher authentication.
+
+The macOS intake already checks an official, notarized PSF installer and can
+produce framework-only Installer choices for a later approved operation. A
+Windows wrapper should hand a verified, independently scoped NTFS installation
+to the same lifecycle. The Linux wrapper needs a qualified distributable runtime
+and actual library load verification for its advertised distributions. No new
+platform installers, signing credentials or system packages are supplied by
+preflight. The [cross-client installation design](../architecture/multi-client-readiness.md)
+describes independent enrollment as a future boundary.
 
 ## Release gate
 

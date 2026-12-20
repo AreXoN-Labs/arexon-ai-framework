@@ -36,7 +36,7 @@ limits still apply, and the published BP03 package predates Lite.
 | Execution and guidance | Codex owns execution, approvals and native project guidance. | ECC adds configurable guidance and integrations on the chosen client. | Codex keeps execution and approvals. AreXoN adds bounded local selection, optional cited memory and passive telemetry. |
 | Evidence baseline | Codex CLI 0.179.0 for the retained macOS observations. | ECC 2.2.3, configured per fixture. | Local macOS 0.1.0a9 and separate reviewed development source. |
 
-[Architecture and measured results](docs/architecture/arexon-lite.md) · [Detailed technical comparison and evidence](docs/architecture/codex-ecc-lite-comparison.md)
+[Architecture and measured results](docs/architecture/arexon-lite.md) · [Detailed technical comparison and evidence](docs/architecture/codex-ecc-lite-comparison.md) · [Multi-client readiness assessment](docs/architecture/multi-client-readiness.md)
 
 ## Choose a version
 

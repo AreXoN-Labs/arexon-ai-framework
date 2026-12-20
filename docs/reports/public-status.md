@@ -95,6 +95,18 @@ publisher signing and broader platform qualification require separate evidence.
   The new source adapter requires a trusted in-process host to opt in on local
   NTFS. This result leaves the shipped daily client scope unchanged.
   [Exact Windows job](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/50646045362/job/156276761691)
+- **Integrated candidate.** On `d0ab724`, the macOS arm64 retained development
+  regression recorded 908 passes and three Windows-only exclusions. All 20
+  isolated lifecycle cases passed against the accepted a9 artifact. The
+  installed BP01–BP04 hosted matrix passed on macOS, three Ubuntu runtimes and
+  Windows. The Windows artifact records BP02 29/29, BP03 24/24 and BP04 52/52
+  with no required skips. The protected merge at `ca9774b` used the exact tested
+  tree. [Integrated PR](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/21) ·
+  [Hosted product run](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/50647496405)
+- **Development license inventory.** The installed rights check verifies the 840
+  original entries plus admitted metadata and license digests on development
+  wheels with a PEP 440 local version label. Project-relative paths keep their
+  existing ceiling. External redistribution rights remain a separate check.
 - **Local follow-ups.** The cited-memory fixture reduced whole-call median
   elapsed time from 268.5–271.6 ms to 28.6–30.3 ms with 128 matching facts,
   two cited reads and equivalent result bounds. Task verification now exposes

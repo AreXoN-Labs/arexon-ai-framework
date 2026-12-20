@@ -1584,9 +1584,10 @@
           "docs/reports/daily-codex-qualification.md",
           "docs/reports/native-library.json",
           "src/arexon/library/source-manifest.json",
-          "docs/reports/public-status.md#tests-and-performance"
+          "docs/reports/public-status.md#tests-and-performance",
+          "docs/reports/lite-efficiency-evidence.md"
         ],
-        "basis": "The closed manifest and lossless packed library still provide 840 original resources. Hosted Windows passed inert bundle intake with an explicitly admitted NTFS root at 1d905b1. Optional daily import and distribution are separately scoped.",
+        "basis": "The closed manifest and lossless packed library still provide 840 original resources. Hosted Windows passed inert bundle intake with an explicitly admitted NTFS root at 1d905b1. Optional daily import and distribution are separately scoped. Selected materialization copies only metadata in the dependency closure, with exact asset verification preserved.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "PARTIAL",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -5104,9 +5105,10 @@
           "tools/build.py",
           "tools/lifecycle.py",
           "src/arexon_bootstrap.py",
-          "docs/reports/intensive-01.md"
+          "docs/reports/intensive-01.md",
+          "docs/planning/lite-public-delivery.md"
         ],
-        "basis": "Public intake verifies the official PSF installer and a pinned AreXoN wheel against an independently trusted manifest signer.",
+        "basis": "Public intake verifies the official PSF installer and a pinned AreXoN wheel against an independently trusted manifest signer. The shared read-only lifecycle preflight exposes wheel and runtime observations for future platform wrappers.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "canonical_progress_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -8619,9 +8621,10 @@
           "docs/reports/local-alpha-qualification.md",
           "docs/reports/intensive-core.json",
           "docs/reports/native-library.json",
-          "docs/reports/native-ecosystem-coverage.md"
+          "docs/reports/native-ecosystem-coverage.md",
+          "docs/reports/public-status.md"
         ],
-        "basis": "Exact daily-local C09 application and prior a5 installation remain individually selectable. Local project configuration has explicit enable, status and disable.",
+        "basis": "Exact daily-local C09 application and prior a5 installation remain individually selectable. Local project configuration has explicit enable, status and disable. A read-only preflight checks the exact wheel and runtime before a separately authorized install. The isolated development candidate retained the a9 rollback.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "canonical_progress_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -8909,9 +8912,10 @@
           "docs/reports/intensive-01.md",
           "docs/reports/intensive-01.json",
           "docs/reports/capability-progress.csv",
-          "src/arexon/policies/rights.py"
+          "src/arexon/policies/rights.py",
+          "docs/reports/public-status.md"
         ],
-        "basis": "The framework retains its MIT original inventory and no added runtime dependency. Vendor CPython is authenticated and distributed separately under upstream notices.",
+        "basis": "The framework retains its MIT original inventory and no added runtime dependency. Vendor CPython is authenticated and distributed separately under upstream notices. The installed inventory verifies exact development-wheel metadata and license bytes, including PEP 440 local version labels.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -11302,9 +11306,10 @@
           "tools/daily.py",
           "examples/client-comparison/plan.json",
           "docs/development/client-comparison.md",
-          "docs/reports/observed-client-comparison.md"
+          "docs/reports/observed-client-comparison.md",
+          "docs/planning/lite-pre-release-benchmark.md"
         ],
-        "basis": "The accepted 27-trial native baseline contains nine matched Codex/ECC/AreXoN trios and six excluded attempts. The observer and settings comparison supply reusable instrumentation. General-purpose trial scheduling, arm materialization and complete provider/child cost attribution remain partial.",
+        "basis": "The accepted 27-trial native baseline contains nine matched Codex/ECC/AreXoN trios and six excluded attempts. The observer and settings comparison supply reusable instrumentation. General-purpose trial scheduling, arm materialization and complete provider/child cost attribution remain partial. The five-scenario pre-release comparison protocol is planned and has not run.",
         "qualification": "ACCEPTED_27_TRIAL_BASELINE_PARTIAL_GENERAL_ORCHESTRATION",
         "canonical_progress_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",

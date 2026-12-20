@@ -6,11 +6,14 @@ local macOS qualification evidence includes work across BP04–BP08. See the
 revision, package and platform boundaries.
 
 The branch following the accepted local a9 uses `0.1.0a10.dev0` for unpublished
-builds. The next pre-release depends on hosted BP04 qualification, preserved
-local rollback, independent review and separate publication approval.
-The installed Windows library passed the explicit NTFS source, inventory and
-state cases at `1d905b1`. Daily client integration and public installers keep
-their own platform qualification.
+builds. The integrated hosted BP04 matrix passed on `d0ab724`. The next
+pre-release depends on exact artifact and platform qualification, preserved
+local rollback, independent review and separate publication approval. Public
+platform installers still need authenticated runtime and lifecycle checks.
+The Codex-first work proceeds independently of the read-only
+[multi-client assessment](docs/architecture/multi-client-readiness.md).
+The [pre-release benchmark protocol](docs/planning/lite-pre-release-benchmark.md)
+awaits a separately approved run.
 
 ## Vision
 

@@ -114,6 +114,18 @@ class PackedLibraryTests(unittest.TestCase):
         self.assertIsNone(result['observations']['actual_token_usage'])
         self.assertEqual(result['observations']['agents_launched'], 0)
 
+    def test_materialization_copies_only_selected_metadata_and_dependencies(self):
+        from unittest.mock import patch
+        library = self.library()
+        with patch.object(library._catalog, 'rows', wraps=library._catalog.rows) as rows:
+            result = library.materialize(['specialist-python'])
+        expected = ['specialist-python', 'specialist-testing']
+        rows.assert_called_once_with(ids=expected)
+        self.assertEqual([entry['id'] for entry in result['entries']], expected)
+        result['entries'][0]['requires'].clear()
+        self.assertEqual(library.materialize(['specialist-python'])['entries'][0]['requires'],
+                         ['specialist-testing'])
+
     def test_rule_template_and_workflow_are_guidance_not_executable_agents(self):
         for kind,prefix,directory,filename in [('RULE','rule-','rules','RULE.md'),('TEMPLATE','template-','templates','TEMPLATE.md'),('WORKFLOW','workflow-','workflows','WORKFLOW.md')]:
             self.setUp()

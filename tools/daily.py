@@ -336,15 +336,21 @@ def library_rights(app, library):
  admission=bootstrap.read_control(app/'.arexon-admission.json')
  lifecycle.validate_uninstall_plan(app,receipt,admission)
  version=receipt['application_version']
- metadata_root='arexon_ai_framework-'+version+'.dist-info/'
- metadata=BytesParser().parsebytes(read_project_bytes(app,metadata_root+'METADATA',16384))
+ metadata_dir='arexon_ai_framework-'+version+'.dist-info'
+ # A validated PEP 440 build can contain '+'. The install directory is an
+ # exact owned root; its files still use the closed portable relative names.
+ metadata_root=app/metadata_dir
+ raw_metadata=read_project_bytes(metadata_root,'METADATA',16384)
+ if 'sha256:'+hashlib.sha256(raw_metadata).hexdigest()!=admission['payload'][metadata_dir+'/METADATA']:
+  raise ValueError('Installed metadata changed after admission')
+ metadata=BytesParser().parsebytes(raw_metadata)
  if (metadata.get_all('Name')!=['arexon-ai-framework'] or metadata.get_all('Version')!=[version]
      or metadata.get_all('License-Expression')!=['MIT'] or metadata.get_all('License-File')!=['LICENSE']):
   raise ValueError('Installed metadata does not declare the original MIT distribution')
- license_path=metadata_root+'licenses/LICENSE'
- license_bytes=read_project_bytes(app,license_path,16384)
+ license_path='licenses/LICENSE'
+ license_bytes=read_project_bytes(metadata_root,license_path,16384)
  license_digest='sha256:'+hashlib.sha256(license_bytes).hexdigest()
- if license_digest!=admission['payload'][license_path]:
+ if license_digest!=admission['payload'][metadata_dir+'/'+license_path]:
   raise ValueError('Installed license changed after admission')
  inventory=library.verify_all()
  return dict(status='VERIFIED_LOCAL_LICENSE_INVENTORY',version=version,library_digest=inventory['library_digest'],
