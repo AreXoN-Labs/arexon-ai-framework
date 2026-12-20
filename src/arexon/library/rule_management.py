@@ -161,10 +161,18 @@ class RuleManager:
             _need(set(rule['languages']) <= _LANGUAGES and set(rule['technologies']) <= _TECHNOLOGIES)
             _need(key not in rule['conflicts'])
             definitions[key]=rule
-        for key,rule in definitions.items():
+        dependencies_changed = False
+        for key, rule in definitions.items():
             _need(set(rule['requires']) <= set(definitions) and set(rule['conflicts']) <= set(definitions))
-            rows[key]['requires']=sorted(set(rows[key]['requires'])|set(rule['requires']))
-        self._catalog=GuidanceCatalog(list(rows.values()),project=catalog.digest)
+            requires = sorted(set(rows[key]['requires']) | set(rule['requires']))
+            if requires != rows[key]['requires']:
+                rows[key]['requires'] = requires
+                dependencies_changed = True
+        if dependencies_changed:
+            # Added edges need the same graph and payload checks as any new catalog.
+            GuidanceCatalog(list(rows.values()), project=catalog.digest)
+        else:
+            catalog._validate_project_binding(catalog.digest)
         self._rows=rows;self._rules=definitions;self._reader=reader
         self.digest=identity(dict(version=VERSION,catalog=catalog.digest,policy=value))
         self._cache={};self._hits=self._misses=self._rejected=0
