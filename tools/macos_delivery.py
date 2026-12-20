@@ -19,7 +19,8 @@ import tempfile
 import uuid
 
 PACKAGE = 'python-3.14.11-macos11.pkg'
-DEFAULT_HOME = Path.home() / 'Library/Application Support/AreXoN Lite'
+DEFAULT_HOME = Path.home() / ('Library/Application Support/AreXoN Lite' if sys.platform == 'darwin'
+                              else '.local/share/arexon-lite')
 PSF_PYTHON = Path('/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14')
 PIN = re.compile(r'sha256:[a-f0-9]{64}\Z')
 PROJECT_ID = re.compile(r'[a-z0-9][a-z0-9_-]{0,62}\Z')
@@ -159,7 +160,8 @@ def check_adapter(adapter, expected):
 
 def candidate(bundle):
     manifest = document(bundle/'bundle.json')
-    if (type(manifest) is not dict or set(manifest) != {'format','wheel','sha256','source','version','adapter'}
+    fields = {'format', 'wheel', 'sha256', 'source', 'version', 'adapter'}
+    if (type(manifest) is not dict or set(manifest) not in (fields, fields | {'target'})
             or manifest['format'] != 1 or not isinstance(manifest['wheel'], str)
             or not re.fullmatch(r'arexon_ai_framework-[a-zA-Z0-9.\+]+-py3-none-any\.whl', manifest['wheel'])
             or not isinstance(manifest['sha256'], str) or not PIN.fullmatch(manifest['sha256'])
@@ -178,8 +180,12 @@ def candidate(bundle):
 
 
 def validate_runtime(adapter, package, home, rehearsal):
-    if sys.platform != 'darwin' or platform.machine() != 'arm64' or sys.version_info[:3] != (3, 14, 11):
-        raise ValueError('This delivery requires macOS arm64 and CPython 3.14.11')
+    if sys.platform == 'linux':
+        if (platform.machine() not in ('x86_64','aarch64') or sqlite3.sqlite_version_info < (3, 51, 3)):
+            raise ValueError('Linux intake requires the target architecture and SQLite 3.51.3 or later')
+        return
+    if sys.platform != 'darwin' or platform.machine() not in ('arm64', 'x86_64') or sys.version_info[:3] != (3, 14, 11):
+        raise ValueError('This delivery requires a supported macOS architecture and CPython 3.14.11')
     if sqlite3.sqlite_version_info < (3, 51, 3):
         raise ValueError('The selected Python does not meet the SQLite floor')
     if rehearsal:
@@ -245,6 +251,30 @@ def active(home):
 
 
 def install_shortcut(home, from_adapter):
+    if sys.platform == 'linux':
+        from shlex import quote
+
+        entrypoint = read(from_adapter/'tools/macos_delivery.py', 1024*1024)
+        sha = digest(entrypoint).removeprefix('sha256:')
+        helper = home/f'uninstall-{sha}.py'
+        if not os.path.lexists(helper):
+            write_new(helper, entrypoint)
+        if read(helper, 1024*1024, private=True) != entrypoint:
+            raise ValueError('Linux uninstall helper differs from the admitted adapter')
+        launcher = home/'uninstall-lite'
+        script = (f'#!/bin/sh\nset -eu\n'
+                  f'test ! -L {quote(str(helper))}\n'
+                  f'pin=$(/usr/bin/sha256sum {quote(str(helper))})\n'
+                  f'test "${{pin%% *}}" = {sha}\n'
+                  f'exec {quote(sys.executable)} -I -S -B {quote(str(helper))} '
+                  f'--state-dir {quote(str(home))} uninstall "$@"\n').encode()
+        # A previous owned path remains usable for its exact verified helper.
+        # Avoid replacing a user-edited script during install or update.
+        if not os.path.lexists(launcher):
+            write_new(launcher, script, 0o700)
+        else:
+            read(launcher, 32768, private=True)
+        return
     entrypoint = read(from_adapter/'tools/macos_delivery.py', 1024*1024)
     shortcuts = (
         ('launch.py', entrypoint, 0o600),
@@ -301,8 +331,47 @@ def adapter_guard(adapter, manifest, pointer_name):
     return recheck
 
 
+def record_native_staging(home, manifest, bundle, source, rehearsal):
+    if rehearsal or sys.platform != 'darwin':
+        return
+    record = module(source/'tools/macos_release.py').register_staging(bundle, manifest)
+    if record is None:
+        return
+    destination = home/'versions'/manifest['sha256'][7:]/'native-staging.json'
+    if os.path.lexists(destination):
+        if document(destination, private=True) != record:
+            raise ValueError('Native staging identity differs from the retained receipt')
+    else:
+        write_new(destination, encoded(record))
+
+
+def native_staging_plans(home):
+    plans = []
+    for release in sorted(private_directory(home/'versions').iterdir()):
+        if not re.fullmatch(r'[a-f0-9]{64}', release.name):
+            continue
+        private_directory(release)
+        path = release/'native-staging.json'
+        if not os.path.lexists(path):
+            continue
+        manifest = document(release/'delivery.json', private=True)
+        if manifest['sha256'] != 'sha256:'+release.name:
+            raise ValueError('Native staging release identity differs')
+        adapter = release/'adapter'
+        check_adapter(adapter, manifest['adapter'])
+        wrapper = module(adapter/'tools/macos_release.py')
+        record = document(path, private=True)
+        plan = wrapper.prepare_staging_removal(manifest, record)
+        if plan is not None:
+            plans.append((wrapper, manifest, record, plan[0], path))
+    return plans
+
+
 def change(home, bundle, operation, rehearsal, runtime_package=None):
     manifest, source, wheel = candidate(bundle)
+    system = {'darwin':'macos', 'linux':'linux'}.get(sys.platform)
+    if manifest.get('target', 'macos-arm64') != f'{system}-{platform.machine()}':
+        raise ValueError('The verified package is for another architecture')
     validate_runtime(source, runtime_package or bundle/PACKAGE, home, rehearsal)
     if home.resolve(strict=False) != home:
         raise ValueError('Refusing to use a redirected installation directory')
@@ -321,12 +390,14 @@ def change(home, bundle, operation, rehearsal, runtime_package=None):
             app, _, current = active(home)
             if current['sha256'] != manifest['sha256']:
                 raise ValueError('An application is selected. Use update explicitly.')
+            record_native_staging(home, manifest, bundle, source, rehearsal)
             install_shortcut(home, source)
             print(f'Already installed: {app}')
             return
         if operation == 'update':
             active(home)
         release = install_adapter(home, manifest, source)
+        record_native_staging(home, manifest, bundle, source, rehearsal)
         adapter = release/'adapter'
         app = release/'app'
         lifecycle = module(adapter/'tools/lifecycle.py')
@@ -351,7 +422,10 @@ def change(home, bundle, operation, rehearsal, runtime_package=None):
             if result['status'] != 'UPDATED':
                 raise ValueError(f'Update {result["status"]}; preserve the owned C09 journal')
         print(f'{operation.title()} complete: {manifest["version"]}')
-        print(f'Open {home / "AreXoN Lite.command"} for project setup.')
+        if sys.platform == 'darwin':
+            print(f'Open {home / "AreXoN Lite.command"} for project setup.')
+        else:
+            print(f'Installed uninstaller: {home / "uninstall-lite"}. Select --preview or --confirm.')
 
 
 def rollback(home):
@@ -409,11 +483,13 @@ def removal_plan(home):
     return selected, releases
 
 
-def preview_removal(home, plan):
+def preview_removal(home, plan, staging=()):
     selected, releases = plan
     applications = '\n'.join(f'{version} — {app.parent.name[:12]}' for app, version in releases)
+    staged = '\n'.join(path.name for _, _, _, path, _ in staging)
     return (f'Active version: {selected[1] if selected else "none"}\nInstallation: {home}\n'
             f'Application versions to remove:\n{applications or "none"}\n'
+            f'Native staging to move to Trash and forget:\n{staged or "none"}\n'
             'Standard removal keeps project configuration, memory and Dashboard.\n'
             'Codex, Python and unrelated files stay in either mode.')
 
@@ -500,13 +576,14 @@ def owned_data(home):
     return files
 
 
-def data_plan_pin(home, plan, files):
+def data_plan_pin(home, plan, files, staging=()):
     selected, releases = plan
     root = home.stat()
     scope = dict(home=str(home), device=root.st_dev, inode=root.st_ino,
                  selected=(str(selected[0].relative_to(home)), selected[1]) if selected else None,
                  applications=[(str(app.relative_to(home)), version) for app, version in releases],
-                 data={str(path.relative_to(home)): record for path, record in files.items()})
+                 data={str(path.relative_to(home)): record for path, record in files.items()},
+                 staging={str(root):record for _, _, record, root, _ in staging})
     return digest(encoded(scope))
 
 
@@ -564,12 +641,15 @@ def remove_manager_shortcut(home, releases):
             entry.unlink()
 
 
-def uninstall(home, *, expected=None, data=None):
+def uninstall(home, *, expected=None, data=None, expected_staging=None):
     with lifecycle_lock(home), lifecycle_lock(home, usage=True):
         require_idle_installation(home)
         plan = removal_plan(home)
         if expected is not None and expected != plan:
             raise ValueError('The installed versions changed. Review the current preview.')
+        staging = native_staging_plans(home)
+        if expected_staging is not None and [entry[2:] for entry in staging] != expected_staging:
+            raise ValueError('Native staging changed after preview. Run the uninstaller again.')
         if data is not None and owned_data(home) != data:
             raise ValueError('Data changed after preview. Run the uninstaller again.')
         selected, releases = plan
@@ -594,6 +674,9 @@ def uninstall(home, *, expected=None, data=None):
                   f'kept {result["unrelated_or_remaining_count"]}.')
         if any(result['state'] != 'REMOVED' for _, result in reports):
             raise ValueError('Uninstall retained modified or unrelated files.')
+        for wrapper, manifest, record, _, path in staging:
+            wrapper.remove_staging(manifest, record)
+            path.unlink()
         remove_manager_shortcut(home, releases)
         if data is not None:
             purge_data(home, data)
@@ -615,7 +698,8 @@ def native_dialog(script, prompt):
 
 def uninstall_flow(home, *, interactive=False):
     plan = removal_plan(home)
-    preview = preview_removal(home, plan)
+    staging = native_staging_plans(home)
+    preview = preview_removal(home, plan, staging)
     print(preview, flush=True)
     data = None
     if interactive:
@@ -633,7 +717,7 @@ def uninstall_flow(home, *, interactive=False):
                 return
         elif outcome != 'button returned:Remove application':
             raise ValueError('Unexpected uninstall confirmation result')
-    uninstall(home, expected=plan, data=data)
+    uninstall(home, expected=plan, data=data, expected_staging=[entry[2:] for entry in staging])
 
 
 def run_adapter(adapter, args):
@@ -700,6 +784,8 @@ def native_codex(home, adapter=None):
     executable = shutil.which('codex')
     if executable is not None:
         return executable
+    if sys.platform != 'darwin' or platform.machine() != 'arm64':
+        return None
     if adapter is None:
         _, adapter, _ = active(home)
     vendor = adapter/'tools/macos_codex.py'
@@ -713,14 +799,14 @@ def open_native_codex(home):
     return subprocess.call([executable])
 
 
-def project_setup(home, root):
+def project_setup(home, root, *, confirmed=False):
     root = root.resolve(strict=True)
     _, adapter, _ = active(home)
     if native_codex(home,adapter) is None:
         print('Codex CLI was not found. Lite is installed. Rerun setup with --with-codex to obtain it, '
               'or enable this project later from the manager.')
         return
-    if not sys.stdin.isatty() or input(f'Enable optional AreXoN support for {root}? [y/N] ').strip().lower()!='y':
+    if not confirmed and (not sys.stdin.isatty() or input(f'Enable optional AreXoN support for {root}? [y/N] ').strip().lower()!='y'):
         return
     key = 'project-' + hashlib.sha256(os.fsencode(root)).hexdigest()[:16]
     registry = module(adapter/'tools/project_registry.py').Registry(home/'projects.json')
@@ -771,7 +857,7 @@ def main():
     sub=parser.add_subparsers(dest='operation')
     for operation in ('install','update'):
         command=sub.add_parser(operation)
-        command.add_argument('--project',type=Path,help='Offer optional Codex setup')
+        command.add_argument('--project',type=Path,help='Explicitly enable optional Codex setup for this folder')
         command.add_argument('--with-codex',action='store_true',
                              help='Consent to downloading the official terminal components if Codex is missing')
     sub.add_parser('rollback').add_argument('--confirm',action='store_true',required=True)
@@ -795,6 +881,8 @@ def main():
         if not (sys.flags.isolated and sys.flags.no_site):
             raise ValueError('Use Python in isolated, no-site mode')
         if args.operation in ('install','update'):
+            if args.with_codex and (sys.platform != 'darwin' or platform.machine() != 'arm64'):
+                raise ValueError('Managed Codex download is unavailable on this architecture; use native Codex')
             change(home,Path(__file__).resolve().parents[2],args.operation,args.rehearsal,args.runtime_package)
             if args.with_codex:
                 if shutil.which('codex') is not None:
@@ -810,7 +898,7 @@ def main():
                             client.acquire(client_directory)
                     print('Codex terminal components are ready. Sign in through Codex before the first task.')
             if args.project is not None:
-                project_setup(home,args.project)
+                project_setup(home,args.project,confirmed=True)
             print('AreXoN Lite setup finished.')
         else:
             private_directory(home)
@@ -826,18 +914,20 @@ def main():
                 rollback(home)
             elif args.preview or args.data_preview:
                 plan = removal_plan(home)
-                print(preview_removal(home, plan))
+                staging = native_staging_plans(home)
+                print(preview_removal(home, plan, staging))
                 if args.data_preview:
                     data = owned_data(home)
                     print('Project-data files eligible for separate removal:')
                     for path in sorted(data):
                         print(path.relative_to(home))
-                    print(data_plan_pin(home, plan, data))
+                    print(data_plan_pin(home, plan, data, staging))
             elif args.confirm_data_removal:
                 plan, data = removal_plan(home), owned_data(home)
-                if args.data_plan_sha256 != data_plan_pin(home, plan, data):
+                staging = native_staging_plans(home)
+                if args.data_plan_sha256 != data_plan_pin(home, plan, data, staging):
                     raise ValueError('A matching --data-plan-sha256 from uninstall --data-preview is required.')
-                uninstall(home, expected=plan, data=data)
+                uninstall(home, expected=plan, data=data, expected_staging=[entry[2:] for entry in staging])
             else:
                 uninstall_flow(home, interactive=args.interactive)
         return 0

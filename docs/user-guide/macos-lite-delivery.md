@@ -124,6 +124,20 @@ The facts file is a JSON array with objects containing `id`, `text`, and
 `sources`. It can contain private information. The dashboard reads native Codex
 logs locally and writes a single private report. Project memory stays on demand.
 
+## Native setup and Intel candidate
+
+The Finder setup commands use native dialogs for the install choice, optional
+project and Codex choices, verified Python intake and rollback confirmation.
+A Terminal window may show operation diagnostics when opening the command.
+Terminal automation can pass explicit arguments without answering setup
+questions in Terminal. Apple Installer still controls vendor installation and
+any operating system approval.
+
+A separate Intel archive and native staging package target x86-64. Intel reuses
+a native Codex installation if available. Build and packaging checks do not
+establish a native Intel lifecycle pass. The full clean macOS arm64 and Intel
+trials remain NOT_RUN.
+
 ## Update, roll back and uninstall
 
 Authenticate and extract the next ZIP, then use **UPDATE.command**. The current
@@ -152,8 +166,14 @@ Unknown memory files or unfinished memory operations prevent this mode. Native
 Codex, native session history, Python, downloaded Codex components and files in
 other projects stay outside its scope. The guided integration supplies MCP at
 process launch. Removal clears the active selection and does not edit native
-configuration files. A separate native PKG staging installation and its Apple
-receipt are outside this command.
+configuration files. For a version originally activated from the
+exact production PKG staging folder, the dedicated command also previews removal
+of that owned staging leaf. It checks the original file inventory and the
+user-domain receipt, then moves the verified leaf to Trash and removes its
+exact receipt. Edited, unrecorded or unverified staging is preserved. Cleanup uses the native
+[exclusive rename operation](https://developer.apple.com/documentation/foundation/urlresourcekey/volumesupportsexclusiverenamingkey)
+to avoid replacing an existing entry. The
+dedicated uninstaller and shared runtime are separate.
 
 The command reports removed files and any detected changes that were preserved.
 Reinstall from an authenticated ZIP using the same user and state directory to

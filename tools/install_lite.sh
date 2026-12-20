@@ -79,6 +79,7 @@ observed=$(/usr/bin/shasum -a 256 < "$archive")
 printf '%s\n' 'Archive signature and SHA-256 verified.'
 [ "$action" != verify ] || exit 0
 /usr/bin/ditto -x -k "$archive" "$tmp/release"
+export AREXON_SETUP_MODE=cli
 case "$action" in install) command=INSTALL.command ;; update) command=UPDATE.command ;; esac
 entry="$tmp/release/AreXoN Lite macOS arm64/$command"
 [ -f "$entry" ] && [ ! -L "$entry" ] || die 'The authenticated archive lacks its launcher.'

@@ -148,6 +148,9 @@ A separate native PKG wrapper stages the same commands for graphical trials.
 Its inert lab mode gives operator-led tests their own path and receipt. The
 macOS arm64 guided install keeps a dedicated per-user uninstaller. Native
 receipt cleanup and the remaining OS adapters have their own acceptance tests.
+The installer candidates now include Intel PKG and ZIP, Linux x64 and arm64 ZIP,
+and Windows x64 ZIP. Their native qualification remains open. Clean macOS arm64
+qualification is NOT_RUN and does not gate cross-assembly of those candidates.
 Publisher authentication and clean-system
 qualification remain release gates. [Architecture and evidence](docs/reports/public-status.md#lite-execution)
 The [SM-01 report](docs/reports/sm01-local-qualification.md) tracks the remaining

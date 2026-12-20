@@ -32,6 +32,15 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           check-latest: false
+      - name: Parse the Windows installer with Windows PowerShell
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $tokens = $null
+          $errors = $null
+          $path = (Resolve-Path tools/windows_install.ps1).Path
+          [System.Management.Automation.Language.Parser]::ParseFile($path, [ref] $tokens, [ref] $errors) > $null
+          if ($errors.Count -gt 0) { throw ($errors | Out-String) }
       - name: Test qualification process exits and applicability policy
         shell: bash
         run: |

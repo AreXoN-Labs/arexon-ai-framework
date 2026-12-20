@@ -6,6 +6,12 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Gather macOS setup consent through native dialogs. Prepare an Intel ZIP and PKG
+  and validate owned production staging before user-receipt cleanup.
+- Assemble Linux and Windows installer candidates around the existing wheel
+  lifecycle. Linux uses the shared candidate switch. Windows native tests and
+  update and rollback qualification remain open.
+
 - Keep a dedicated macOS arm64 uninstaller in the guided installation. Preview
   owned application removal and keep project data by default. Require separate
   confirmation to remove recognized project data.
