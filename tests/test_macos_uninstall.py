@@ -84,6 +84,7 @@ class UninstallTests(unittest.TestCase):
     def test_second_confirmation_required_for_data(self):
         plan = (None, [])
         with (patch.object(delivery, 'removal_plan', return_value=plan),
+              patch.object(delivery, 'native_staging_plans', return_value=[]),
               patch.object(delivery, 'native_dialog', side_effect=['button returned:Remove with data', 'bad']),
               patch.object(delivery, 'uninstall') as uninstall):
             delivery.uninstall_flow(self.home, interactive=True)

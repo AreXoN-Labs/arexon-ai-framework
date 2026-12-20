@@ -66,8 +66,8 @@ def _run(*args, raw=None):
 
 
 def verify_runtime(package):
-    if sys.platform != 'darwin' or platform.machine() != 'arm64':
-        raise ValueError('This intake procedure qualifies only macOS arm64')
+    if sys.platform != 'darwin' or platform.machine() not in ('arm64', 'x86_64'):
+        raise ValueError('This intake requires macOS arm64 or Intel')
     package = package.absolute()
     if package.name != RUNTIME_URL.rsplit('/',1)[1]:
         raise ValueError('Expected the pinned official Python installer filename')
@@ -132,11 +132,165 @@ def verify_installed_runtime(package):
         'prefix=sys.base_prefix,sqlite=sqlite3.sqlite_version,result=cursor.fetchone()[0])))'
     )
     observed=json.loads(_run(str(executable),'-I','-S','-B','-c',probe))
-    if (observed['version'] != [3,14,11] or observed['architecture']!='arm64'
+    if (observed['version'] != [3,14,11] or observed['architecture'] != platform.machine()
         or Path(observed['prefix']).resolve()!=PSF_FRAMEWORK.resolve() or observed['result']!=42):
         raise ValueError('Installed Python version, prefix, architecture or SQLite probe differs')
     return dict(verified,status='VERIFIED_INSTALLED_RUNTIME',installed=True,sqlite=observed['sqlite'],
                 product_qualified=False)
+
+
+def staging_location(manifest):
+    version, revision = manifest['version'], manifest['source']
+    target = manifest.get('target', 'macos-arm64')
+    if (not re.fullmatch(r'[0-9][A-Za-z0-9.+]{0,80}', version)
+            or not re.fullmatch(r'[a-f0-9]{40}', revision)
+            or target not in ('macos-arm64', 'macos-x86_64')):
+        raise ValueError('Unrecognized native staging identity')
+    arm = target == 'macos-arm64'
+    platform_id = 'arm64' if arm else 'intel'
+    return ('AreXoN Lite Setup ' + version + ('' if arm else ' Intel'),
+            f'org.arexon.lite.setup.mac-{platform_id}.g{revision[:12]}')
+
+
+def _staging_receipt(volume, identifier):
+    args = ('/usr/sbin/pkgutil', '--volume', str(volume), '--pkg-info-plist', identifier)
+    result = subprocess.run(args, capture_output=True, timeout=15, env={**os.environ,'LC_ALL':'C'})
+    if result.returncode:
+        missing = f"No receipt for '{identifier}'".encode()
+        if missing not in result.stderr + result.stdout:
+            raise ValueError('Could not inspect the native staging receipt')
+        return None
+    if len(result.stdout) > 32768:
+        raise ValueError('Unexpected native staging receipt size')
+    return plistlib.loads(result.stdout)
+
+
+def staging_inventory(root):
+    # A recognized package has a small exact inventory. Do not follow links or
+    # claim files absent from its original, independently verified inventory.
+    manifest_name = 'SHA256SUMS'
+    paths = {}
+    pending = [root]
+    nodes = set()
+    while pending:
+        for path in pending.pop().iterdir():
+            name = path.relative_to(root).as_posix()
+            info = path.lstat()
+            if (not re.fullmatch(r'[A-Za-z0-9._+ /-]{1,240}', name)
+                    or any(part in ('', '.', '..') for part in name.split('/'))
+                    or name in nodes or len(nodes) >= 128 or info.st_uid != os.getuid()
+                    or info.st_mode & 0o022):
+                raise ValueError('Unexpected file or ownership in native staging')
+            nodes.add(name)
+            if stat.S_ISDIR(info.st_mode):
+                pending.append(path)
+            elif stat.S_ISREG(info.st_mode) and info.st_nlink == 1:
+                prior, sha = _bounded(path, 8_388_608, digest=True)
+                latest = path.lstat()
+                if (prior.st_dev, prior.st_ino, prior.st_mtime_ns, prior.st_ctime_ns) != (
+                        latest.st_dev, latest.st_ino, latest.st_mtime_ns, latest.st_ctime_ns):
+                    raise ValueError('Native staging file changed during verification')
+                paths[name] = sha
+            else:
+                raise ValueError('Non-regular input in native staging')
+    expected = ''.join(f'{pin}  {name}\n' for name,pin in sorted(paths.items())
+                       if name != manifest_name).encode()
+    if paths.get(manifest_name) != hashlib.sha256(expected).hexdigest():
+        raise ValueError('Native staging inventory differs from the original setup manifest')
+    directories = {f'{parent}' for name in paths for parent in Path(name).parents if str(parent) != '.'}
+    if set(paths) | directories != nodes:
+        raise ValueError('Unexpected directory in native staging')
+    return paths
+
+
+def _check_staging(root, manifest):
+    user_home = Path.home().resolve(strict=True)
+    leaf, identifier = staging_location(manifest)
+    if root != user_home/leaf or root.resolve(strict=True) != root:
+        raise ValueError('Native staging must be its exact ordinary user-home leaf')
+    info = root.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o022:
+        raise ValueError('Unsafe native staging directory')
+    receipt = _staging_receipt(user_home, identifier)
+    if (_staging_receipt(Path('/'), identifier) is not None or not isinstance(receipt, dict)
+            or receipt.get('volume') != str(user_home) or receipt.get('pkgid') != identifier
+            or receipt.get('install-location', '').lstrip('/') != leaf
+            or type(receipt.get('install-time')) is not int):
+        raise ValueError('No matching exclusively user-home native receipt')
+    files = staging_inventory(root)
+    _, raw = _bounded(root/'bundle.json', 131072)
+    if json.loads(raw) != manifest:
+        raise ValueError('Native staging bundle identity differs')
+    members = {line.removeprefix('./') for line in _run('/usr/sbin/pkgutil', '--volume',
+               str(user_home), '--files', identifier).splitlines()}
+    directories = {parent.as_posix() for name in files for parent in Path(name).parents if parent != Path('.')}
+    normal = {'.', *directories, *files}
+    pseudo = {Path(name).with_name('._'+Path(name).name).as_posix() for name in normal - {'.'}}
+    if not set(files) <= members <= normal | pseudo:
+        raise ValueError('Native staging receipt inventory differs')
+    return {'receipt': receipt, 'device': info.st_dev, 'inode': info.st_ino, 'files': files}
+
+
+def register_staging(bundle, manifest):
+    leaf, identifier = staging_location(manifest)
+    user_home = Path.home().resolve(strict=True)
+    if bundle != user_home/leaf or _staging_receipt(user_home, identifier) is None:
+        return None  # ZIP intake does not claim an Apple Installer receipt.
+    return _check_staging(bundle, manifest)
+
+
+def prepare_staging_removal(manifest, record):
+    leaf, identifier = staging_location(manifest)
+    user_home = Path.home().resolve(strict=True)
+    root = user_home/leaf
+    if not os.path.lexists(root) and all(_staging_receipt(volume, identifier) is None
+                                      for volume in (user_home, Path('/'))):
+        return None  # A previous removal can be followed by application reinstall.
+    if not isinstance(record, dict) or _check_staging(root, manifest) != record:
+        raise ValueError('Native staging changed after installation. Keep its files and receipt.')
+    trash = user_home/'.Trash'
+    if os.path.lexists(trash):
+        _validate_trash(trash, record['device'])
+    elif user_home.stat().st_dev != record['device']:
+        raise ValueError('No private recoverable Trash on the native staging volume')
+    return root, identifier, trash
+
+
+def _validate_trash(trash, device):
+    info = trash.lstat()
+    if (not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077
+            or info.st_dev != device):
+        raise ValueError('No private recoverable Trash on the native staging volume')
+
+
+def remove_staging(manifest, record):
+    plan = prepare_staging_removal(manifest, record)
+    if plan is None:
+        return
+    root, identifier, trash = plan
+    import uuid
+    trash.mkdir(mode=0o700, exist_ok=True)
+    _validate_trash(trash, record['device'])
+    moved = trash/(root.name + ' ' + uuid.uuid4().hex)
+    if os.path.lexists(moved):
+        raise ValueError('Recovery destination already exists')
+    os.rename(root, moved)
+    forgot = False
+    try:
+        info = moved.lstat()
+        if (info.st_dev, info.st_ino) != (record['device'], record['inode']) or staging_inventory(moved) != record['files']:
+            raise ValueError('Native staging drifted during the move to Trash')
+        _run('/usr/sbin/pkgutil', '--volume', str(root.parent), '--forget', identifier)
+        forgot = True
+        if (_staging_receipt(root.parent, identifier) is not None
+                or _staging_receipt(Path('/'), identifier) is not None):
+            raise ValueError('Could not confirm removal of the native staging receipt')
+    except BaseException:
+        # Keep a recoverable copy even when the receipt utility refuses.
+        if not forgot and not os.path.lexists(root):
+            os.rename(moved, root)
+        raise
+    print(f'Moved native setup {root.name} to Trash and forgot its user receipt.')
 
 
 def _lifecycle():

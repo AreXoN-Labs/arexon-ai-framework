@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lifecycle
 import macos_delivery as delivery
 
-ROOT = 'AreXoN Lite macOS arm64'
+ROOT = 'AreXoN Lite macOS '
 SETUP = 'AreXoN Lite Setup'
 LAB = 'AreXoN Lite PKG LAB'
 IDENTIFIER = 'org.arexon.lite.setup'
@@ -29,6 +29,7 @@ def archive_contents(source, pin):
     if delivery.digest(raw) != pin:
         raise ValueError('The ZIP does not match the independently verified SHA-256')
     contents = {}
+    roots = set()
     total = 0
     with zipfile.ZipFile(BytesIO(raw)) as archive:
         for entry in archive.infolist():
@@ -36,11 +37,12 @@ def archive_contents(source, pin):
             mode = entry.external_attr >> 16
             total += entry.file_size
             if (len(contents) >= 128 or total > 128 * 1024**2 or entry.is_dir()
-                    or parts[0] != ROOT or len(parts) < 2
+                    or parts[0] not in {ROOT+'arm64', ROOT+'x86_64'} or len(parts) < 2
                     or any(not re.fullmatch(r'[A-Za-z0-9._+ -]+', part)
                            or part in ('.', '..') for part in parts[1:])
                     or not stat.S_ISREG(mode)):
                 raise ValueError(f'Unsupported archive entry: {entry.filename}')
+            roots.add(parts[0])
             path = PurePosixPath(*parts[1:]).as_posix()
             if path in contents or path.endswith('.pkg'):
                 raise ValueError('The native wrapper requires the download-first ZIP')
@@ -53,6 +55,12 @@ def archive_contents(source, pin):
     if checks != contents['SHA256SUMS']:
         raise ValueError('The ZIP internal file inventory differs')
     manifest = json.loads(contents['bundle.json'])
+    target = manifest.get('target', 'macos-arm64')
+    if target not in ('macos-arm64', 'macos-x86_64'):
+        raise ValueError('Unsupported native package target')
+    architecture = target.removeprefix('macos-')
+    if roots != {ROOT+architecture}:
+        raise ValueError('ZIP target differs from package layout')
     version = manifest['version']
     if (not re.fullmatch(r'[0-9][A-Za-z0-9.+]{0,80}', version)
             or not re.fullmatch(r'[a-f0-9]{40}', manifest['source'])):
@@ -70,11 +78,11 @@ def archive_contents(source, pin):
     return contents, manifest
 
 
-def distribution(version, identifier=IDENTIFIER, *, lab=False):
+def distribution(version, identifier=IDENTIFIER, *, lab=False, architecture='arm64'):
     doc = XML.Element('installer-gui-script', minSpecVersion='2')
     title = 'AreXoN Lite Isolated PKG Lab' if lab else 'AreXoN Lite Setup'
     XML.SubElement(doc, 'title').text = f'{title} {version}'
-    XML.SubElement(doc, 'options', {'hostArchitectures': 'arm64', 'customize': 'never',
+    XML.SubElement(doc, 'options', {'hostArchitectures': architecture, 'customize': 'never',
                                     'allow-external-scripts': 'false'})
     XML.SubElement(doc, 'domains', {'enable_anywhere': 'false', 'enable_currentUserHome': 'true',
                                     'enable_localSystem': 'false'})
@@ -105,11 +113,14 @@ def build(source, pin, output, lab_id=None):
         raise ValueError('Choose a new PKG output path')
     delivery.storage(destination.parent, 256 * 1024**2)
     version = manifest['version']
+    architecture = manifest.get('target', 'macos-arm64').removeprefix('macos-')
     if lab_id is not None and not re.fullmatch(r'[a-z0-9][a-z0-9-]{5,39}', lab_id):
         raise ValueError('Use a distinct lowercase lab identifier')
-    setup_path = Path(f'{LAB} {lab_id} {version}' if lab_id else f'{SETUP} {version}')
+    platform_id = 'arm64' if architecture == 'arm64' else 'intel'
+    suffix = '' if architecture == 'arm64' else ' Intel'
+    setup_path = Path(f'{LAB} {lab_id} {version}{suffix}' if lab_id else f'{SETUP} {version}{suffix}')
     identifier = (f'{IDENTIFIER}.lab.{lab_id}' if lab_id
-                  else f'{IDENTIFIER}.mac-arm64.g{manifest["source"][:12]}')
+                  else f'{IDENTIFIER}.mac-{platform_id}.g{manifest["source"][:12]}')
     with tempfile.TemporaryDirectory(prefix='arexon-native-', dir=destination.parent) as temp:
         work = Path(temp)
         payload = work/'root'
@@ -161,7 +172,7 @@ def build(source, pin, output, lab_id=None):
                 'Open INSTALL.command or UPDATE.command. ROLLBACK.command and UNINSTALL.command use '
                 'the same owned lifecycle and preserve project records.\n', encoding='utf-8')
         definition = work/'Distribution.xml'
-        definition.write_bytes(distribution(version,identifier,lab=bool(lab_id)))
+        definition.write_bytes(distribution(version,identifier,lab=bool(lab_id),architecture=architecture))
         native_version = re.match(r'^\d+\.\d+\.\d+', version)
         if native_version is None:
             raise ValueError('The application version has no native package version')
@@ -191,7 +202,7 @@ def build(source, pin, output, lab_id=None):
     native = delivery.read(destination, 128 * 1024**2)
     return dict(status='UNSIGNED_NATIVE_LAB' if lab_id else 'UNSIGNED_NATIVE_SETUP', version=version, source_revision=manifest['source'],
                 zip_sha256=pin, pkg_sha256=delivery.digest(native), pkg_bytes=len(native),
-                target='CURRENT_USER_HOME', setup_directory=str(setup_path), package_identifier=identifier)
+                target='CURRENT_USER_HOME', architecture=architecture, setup_directory=str(setup_path), package_identifier=identifier)
 
 
 def main():

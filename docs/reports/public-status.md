@@ -191,6 +191,33 @@ clean OS qualification, macOS Intel, Windows and Linux remain open for
 distribution. Guided installation uses process-scoped MCP. Native client
 history remains outside the uninstaller's removal scope.
 
+### Follow-up installer adapters
+
+The preserved ARM qualification kit has no clean-machine result. The full
+macOS arm64 Installer transaction on a clean system is **NOT_RUN**. This does
+not gate preparation and cross-assembly of the separate platform artifacts.
+
+The macOS setup commands now collect installation, optional project selection,
+optional supported Codex acquisition, vendor Python installation and rollback
+consent with native dialogs. The commands still pass the requested operation to
+the existing guided lifecycle. Intel has an architecture-specific ZIP and native
+PKG layout, with native interpreter checks and no automatic acquisition of the
+ARM-only managed Codex components.
+
+New installations started from a production PKG record only the verified
+user-home staging leaf. Removal verifies the recorded file inventory and the
+native user receipt again before moving that directory to Trash and forgetting
+the receipt. Extra files, redirects or receipt drift prevent the cleanup. No
+LAB, shared parent, runtime or global receipt is targeted. The native production
+receipt transaction still needs an end-to-end run.
+
+The Linux candidate uses the shared guided lifecycle including C09 update and
+rollback. The Windows intake candidate uses the existing wheel preflight,
+install verification and scoped uninstall on a private local NTFS directory.
+Windows update and rollback remain unavailable because their shared selection
+and journal implementation is POSIX. Native Intel, Windows and Linux execution
+remain **NOT_RUN**.
+
 ## Foundation and qualification packages
 
 | Package | Observed delivery and limits |
