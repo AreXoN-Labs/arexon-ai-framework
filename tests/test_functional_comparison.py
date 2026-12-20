@@ -80,4 +80,14 @@ class FunctionalComparisonTests(unittest.TestCase):
   v=json.loads((ROOT/'docs/reports/functional-comparison.json').read_bytes());v['rows'][0]['name']='<img src=x onerror=alert(1)>';out=m.render(v,m.compute(v));self.assertIn('&lt;img src=x',out);self.assertNotIn('<img src=x',out);self.assertNotIn('<script src=',out);self.assertIn('aria-live="polite"',out)
   self.assertIn('ECC v2.2.3',out);self.assertIn(v['ecc_source_snapshot'],out);self.assertIn('local CLI v0.177.4',out)
   self.assertIn('original common scopes receive positive AreXoN-addition ratings',out);self.assertIn('AreXoN additions with unknown completeness',out)
+ def test_observed_benchmark_is_linked_and_not_reported_as_unexecuted(self):
+  data=json.loads((ROOT/'docs/reports/functional-comparison.json').read_bytes())
+  summaries=m.compute(data)
+  for report in (m.render(data,summaries),m.markdown(data,summaries)):
+   self.assertIn('observed-client-comparison.md',report)
+   self.assertNotIn('27-task comparison is NOT_RUN',report)
+   self.assertNotIn('**Unexecuted:** matched',report)
+  data['verification']['matched_27_trials']='NOT_RUN'
+  for report in (m.render(data,summaries),m.markdown(data,summaries)):
+   self.assertIn('A matched task comparison is outside the evidence',report)
 if __name__=='__main__':unittest.main()

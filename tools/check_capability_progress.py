@@ -151,8 +151,9 @@ def render(rows):
     lines += ['', '## Platform qualification (separate axis)','',
               'Each platform status covers only the bounded source/package observations',
               'listed per original ID. No full capability or platform support is claimed.',
-              'Native SQLite experiments do not qualify the Windows safe file backend.',
-              'macOS BP04 PARTIAL includes local3.54 observations; hosted3.50 remains blocked.', '']
+              'Windows NTFS state and pinned SQLite 3.55.0 have scoped BP04 evidence.',
+              'See the [public verification record](public-status.md#tests-and-performance)',
+              'for the integrated hosted gate and remaining platform regressions.', '']
     for platform in PLATFORMS:
         lines += ['### '+platform, '', '| Phase | Total | '+' | '.join(QUALIFICATIONS)+' |',
                   '| --- | ---: | '+' | '.join('---:' for _ in QUALIFICATIONS)+' |']
