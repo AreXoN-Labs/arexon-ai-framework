@@ -65,7 +65,7 @@ publisher signing and broader platform qualification require separate evidence.
   checks on the current isolated 840-resource build, and the previous-to-current
   lifecycle. Results were 902 passed, three Windows-specific skips and zero
   failures. The earlier 654-resource regression has its own artifact and is
-  outside this count. [Retained qualification](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm01-local-qualification.md#retained-macos-qualification-follow-up)
+  outside this count. [Retained qualification](sm01-local-qualification.md#retained-macos-qualification-follow-up)
 - **Historical comparisons.** The native comparison observed the 27 planned
   Codex, ECC and AreXoN trial slots under the recorded client configuration. The
   report records excluded observations and measurement limitations. These
