@@ -111,7 +111,8 @@ class NativeSourceHelpers(unittest.TestCase):
             return {'instruction_frames': [{'id': 'required', 'body': body}]}
 
         result = support.prepare(self.app, self.root, task, ['schema.sql'], [], [], None,
-                                 load_library=daily.specialist_library, select_rules=select)
+                                 load_library=daily.specialist_library, select_rules=select,
+                                 expanded=True)
         self.assertEqual(calls, [2, 0])
         self.assertEqual(result['mode'], 'DEEP')
         self.assertEqual(result['instructions'], [{'id':'required','body':'complete required body'}])
@@ -172,9 +173,32 @@ class NativeSourceHelpers(unittest.TestCase):
         self.assertEqual(exported, native_prompt)
         self.assertLessEqual(len(exported.encode()), 1000)
         self.assertIn('support --minimum SMART --without-optional --format text', exported)
-        self.assertIn('read every full original body', exported)
-        self.assertIn('missing or truncated, use explicit preparation', exported)
+        self.assertIn('Read all bodies and the final line End of AreXoN guidance', exported)
+        self.assertIn('Use explicit preparation if output is incomplete', exported)
         self.assertIn('Add any known --source paths', exported)
+
+    def test_lite_deep_delivers_mandatory_guidance_without_automatic_advisory_work(self):
+        support = daily.load('test_lite_support', ROOT/'tools/task_support.py')
+        task = 'Review the schema migration for SQLite WAL contention.'
+        paths = ['schema.sql', 'migration.py']
+        base = daily.rule_selection(self.app, self.root, task, paths=paths, recommendations=0,
+                                    include_bodies=True)['instruction_frames']
+        from unittest.mock import patch
+        with patch.object(daily, 'rule_selection', wraps=daily.rule_selection) as selection:
+            result, body = daily.startup_support(support, self.app, self.root, task, sources=paths,
+                    technologies=[], custom_rules=[], minimum=None, without_optional=False)
+        selection.assert_called_once()
+        self.assertEqual(selection.call_args.kwargs['recommendations'], 0)
+        self.assertEqual(result['mode'], 'DEEP')
+        self.assertLessEqual(len(result['optional_skill_roots']), 1)
+        self.assertTrue({frame['sha256'] for frame in base} <=
+                        {frame['sha256'] for frame in result['instructions']})
+        self.assertTrue(body.endswith('End of AreXoN guidance.'))
+
+    def test_expanded_scope_is_forwarded_to_deferred_support(self):
+        result = daily.auto_handoff(self.root, 'Review the schema migration.', native=True,
+                                    app=self.app, expanded=True, minimum='DEEP')
+        self.assertIn('support --minimum DEEP --expanded --format text once', result['prompt'])
 
     def test_startup_snapshot_rereads_packs_only_for_new_requests(self):
         from collections import Counter

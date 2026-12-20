@@ -9,8 +9,9 @@ platform permissions, mandatory project instructions and SM-01 remain effective.
 ./arexon codex "Implement the current project task"
 ```
 
-With a packed rule policy and explicit source paths, the launcher prepares
-the task locally before starting the ordinary Codex client.
+AreXoN Lite is the default handoff on the admitted bundle with a packed rule
+policy. Codex remains the task executor. Provide known source paths to prepare
+the task once before the ordinary Codex client starts.
 
 ```sh
 ./arexon codex --source src/package/parser.py -- "Fix parsing of an empty field"
@@ -26,13 +27,19 @@ identify them before selection. Refresh guidance when the task or affected
 paths change. The supported options retain all applicable mandatory rules and
 their dependencies.
 
-LIGHT includes mandatory guidance. SMART considers one specific existing skill.
-DEEP allows up to three skill roots, selective recommendations and native
-specialists as needed. The heuristic uses the task and supplied paths.
-`--minimum DEEP` raises the level. `--without-optional` suppresses optional
-additions. It preserves applicable required controls. An exact identity gets
-one delivery. Within a startup, the immutable library reader reuses verified
-asset bytes. Each new preparation revalidates the inputs it needs.
+LIGHT includes mandatory guidance. SMART and DEEP consider at most one
+existing skill with specific evidence in the task. Native Codex discovery
+remains available. Lite favors focused checks and delegates only for a
+concrete need. The repository and platform decide when review is required.
+No framework job, agent, provider, review, state store or service starts on
+the automatic path. The heuristic uses the task and supplied paths.
+
+Use `--minimum DEEP --expanded` to opt into the broader DEEP recommendations
+from the previous launcher. Use `--without-optional` for mandatory guidance
+only, including when a native or ECC skill already covers the task. An exact
+identity gets one delivery. The immutable library reader reuses verified
+asset bytes within each startup and revalidates inputs on a new request.
+A different task or affected path set needs fresh guidance.
 
 If optional guidance exceeds the transport budget, compact delivery tries
 required guidance alone. An `INCOMPLETE` outcome directs the user to explicit
@@ -59,6 +66,21 @@ closures are rejected. Mandatory instructions and transitive skill dependencies
 are retained. Agent guidance is distinct from agent execution. Explicit
 `--instruction` preparation remains available. Optional state stores metadata;
 preparation does not mark the task complete.
+
+## Independent entry points
+
+These operations can be used after, or alongside, an ordinary Codex session.
+They do not require ECC, and using them does not configure ECC or Codex.
+
+| Need | Existing entry point | Activation |
+| --- | --- | --- |
+| Required rules and one scoped skill | `arexon support --source PATH --format text -- TASK` | Explicit, read-only and integrity-checked |
+| Inspect the library or verify a resource | `arexon library info --id ID`, `arexon library verify` | Explicit metadata or integrity operation |
+| Passive session report | `arexon observe-tree --thread ID --session-log LOG --output RECEIPT` | Read previously written native logs and write an owned receipt |
+| Cited project context | `arexon knowledge QUERY`, `arexon map --source PATH` | Explicit on an admitted profile that ships retrieval |
+| SQLite-backed project state and recovery | `arexon state inspect --state-dir DIR` and explicit checkpoint/restore | Caller controls the state directory and snapshot |
+| Task and workflow coordination or artifact-bound reviews | Existing `arexon.workflows` APIs | Explicit in-process invocation; native Codex handles actual delegation |
+| MCP transport | Separate admitted artifact that ships the adapter | An explicit client/server pairing; absent from the Lite startup |
 
 The installed API also includes bounded project memory, caller-managed checksummed
 snapshots and deterministic trusted in-process workflows. Memory pins and review

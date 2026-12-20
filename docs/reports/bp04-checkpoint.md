@@ -1,9 +1,10 @@
 # BP04 continuity checkpoint
 
-The owner accepted the 27-trial performance baseline and paused BP06–BP08
-expansion and library growth. The repair now tests pre-session preparation, the
-required-only option and the native task-file handoff. See the [efficiency repair](execution-efficiency.md)
-for the current work, measured scope and remaining checks.
+The owner accepted the 27-trial baseline, the performance recovery report
+and the 22-mechanism audit. AreXoN Lite is now the default native handoff on
+the development branch. BP06–BP08 expansion and library growth remain paused.
+See the [efficiency report](execution-efficiency.md) for measurements and the
+limits of qualification.
 
 ## Current — independent BP05 implementation resumed
 

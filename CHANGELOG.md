@@ -8,6 +8,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Changed
 
+- Use AreXoN Lite by default on the native packed profile. Limit automatic
+  advisory selection to one skill, prefer native execution and retain mandatory
+  rules and independent review requirements. Use `--expanded` for broader
+  support and invoke state, workflows and observation independently.
+
 - Prepare known-scope guidance before a native Codex session and provide one
   private task packet. Unknown scopes retain deferred discovery and request a
   text support packet without transport metadata. A required-only

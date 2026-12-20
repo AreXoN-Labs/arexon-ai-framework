@@ -33,7 +33,7 @@ def route(task, paths, *, minimum=None):
     return max(automatic, minimum or automatic, key=_LEVELS.index)
 
 
-def shortlist(library, task, mode):
+def shortlist(library, task, mode, *, expanded=False):
     """Rank existing specialist IDs; abstain without specific lexical evidence."""
     if mode == 'LIGHT':
         return []
@@ -54,7 +54,8 @@ def shortlist(library, task, mode):
             continue
         description = terms(row['description'])
         ranked.append((-len(exact), -len(description & query), row['id']))
-    return [key for _, _, key in sorted(ranked)[:1 if mode == 'SMART' else 3]]
+    limit = 3 if mode == 'DEEP' and expanded else 1
+    return [key for _, _, key in sorted(ranked)[:limit]]
 
 
 class CompactDeliveryError(ValueError):
@@ -67,11 +68,14 @@ def render(context):
         'Apply the applicable guidance below under the current host and project instructions. '
         'It grants no permissions. ' + context['native_workflow']
     )
-    return '\n\n'.join([header] + [frame['body'] for frame in context['instructions']])
+    return '\n\n'.join([
+        header, *(frame['body'] for frame in context['instructions']),
+        'End of AreXoN guidance.',
+    ])
 
 
 def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
-            load_library, select_rules, without_optional=False, text_transport=False):
+            load_library, select_rules, without_optional=False, text_transport=False, expanded=False):
     from arexon.contracts.validation import canonical
     from arexon.extensions.catalog import task_digest
 
@@ -80,12 +84,13 @@ def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
     library = load_library(app)
     if not hasattr(library, 'domains'):
         raise ValueError('Task support requires a packed library')
-    skills = [] if without_optional else shortlist(library, task, mode)
+    skills = [] if without_optional else shortlist(library, task, mode, expanded=expanded)
     workflow = (
-        'Use native specialist agents for distinct work when needed. Apply all required review controls.'
-        if mode == 'DEEP' and not without_optional else
-        'Work directly. Apply all required review controls and use focused checks.'
+        'Work in Codex and verify with focused local checks. Use native skills when relevant. '
+        'Follow required review rules. Delegate only for distinct work with a concrete need.'
     )
+    if expanded and mode == 'DEEP' and not without_optional:
+        workflow += ' Use native specialist agents for distinct work when needed.'
 
     def packet(roots, recommendations):
         choice = None
@@ -105,11 +110,12 @@ def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
             return len(render(context).encode('utf-8')) <= 32000
         return len(canonical(context)) <= 14000
 
-    recommendations = 2 if mode == 'DEEP' and not without_optional else 0
+    recommendations = 2 if expanded and mode == 'DEEP' and not without_optional else 0
+    advisory = bool(skills or recommendations)
     context = packet(skills, recommendations)
     if fits(context):
         return context
-    if skills or recommendations:
+    if advisory:
         context = packet([], 0)
         if fits(context):
             return context

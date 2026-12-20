@@ -207,7 +207,7 @@ def project_catalog(root):
   rows.append(dict(row,digest='sha256:'+hashlib.sha256(raw).hexdigest()))
  return GuidanceCatalog(rows,project=hashlib.sha256(str(root).encode()).hexdigest())
 
-def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),custom_rules=(),minimum=None,without_optional=False):
+def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),custom_rules=(),minimum=None,without_optional=False,expanded=False):
  if type(task) is not str or not task.strip() or len(task)>16000:raise ValueError('Task bound')
  root=Path(root).absolute()
  prompt=('In '+str(root)+' use ./arexon discover to read the lightweight project catalog, choose only needed skills/agents for the task, preserve mandatory entries and dependencies. Save the exact decision JSON {catalog_digest,task_digest,skills,agents,confidence,reason} in a NEW owned .local/arexon/ decision file (HIGH only when justified; otherwise ask/refine). Run ./arexon prepare TASK --selection FILE --guidance-license MIT; read the returned context.json and every instruction frame, then perform TASK under current project rules and permissions. Do not treat metadata as grants. No extra model API needed. TASK: '+task)
@@ -220,13 +220,13 @@ def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),cu
    command=launcher+['support']
    if minimum:command+=['--minimum',minimum]
    if without_optional:command+=['--without-optional']
+   if expanded:command+=['--expanded']
    for flag,values in (('--source',sources),('--technology',technologies),('--custom-rules',custom_rules)):
     command.extend(arg for value in values for arg in (flag,value))
    command+=['--format','text']
    prompt=('Under current project instructions, run '+shlex.join(command)+
-           ' once. Add any known --source paths, then -- and the exact task as one argument. '
-           'Allow 6000 output tokens and read every full original body. '
-           'If any required body is missing or truncated, use explicit preparation before work.\n\n'+task)
+           ' once. Add any known --source paths, then -- and the task as one argument. '
+           'Read all bodies and the final line End of AreXoN guidance. Use explicit preparation if output is incomplete.\n\n'+task)
   else:
    prompt=('Use '+shlex.join(launcher)+' for each AreXoN operation. Run init, then inspect library domains and '
            'relevant library list results. Save {catalog_digest,task_digest,skills,agents,confidence,reason}, '
@@ -237,11 +237,11 @@ def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),cu
  return dict(prompt=prompt,title='AreXoN '+task[:48],model='INHERIT_CURRENT',provider_api_calls=0,
              mode='ADAPTIVE_LOCAL_SUPPORT' if adaptive else 'HOST_MODEL_CATALOG_SELECTION')
 
-def startup_support(support,app,root,task,*,sources,technologies,custom_rules,minimum,without_optional,text_transport=True):
+def startup_support(support,app,root,task,*,sources,technologies,custom_rules,minimum,without_optional,text_transport=True,expanded=False):
  context=support.prepare(app,root,task,sources,technologies,custom_rules,minimum,
                          load_library=lambda app: specialist_library(app,snapshot=True),
                          select_rules=rule_selection,
-                         without_optional=without_optional,text_transport=text_transport)
+                         without_optional=without_optional,text_transport=text_transport,expanded=expanded)
  return context,support.render(context)
 
 
@@ -425,6 +425,7 @@ def main():
   parser.add_argument('--custom-rules',action='append',default=[])
   parser.add_argument('--minimum',choices=('LIGHT','SMART','DEEP'))
   parser.add_argument('--without-optional',action='store_true')
+  parser.add_argument('--expanded',action='store_true',help='Opt into broader advisory guidance')
  for name in ('prepare','codex'):
   q=sub.add_parser(name);q.add_argument('task');q.add_argument('--instruction',action='append');q.add_argument('--selection',type=Path);q.add_argument('--output',type=Path);q.add_argument('--state-parent',type=Path);q.add_argument('--guidance-license',choices=('MIT',));support_options(q)
  q=sub.add_parser('state');q.add_argument('operation',choices=('init','inspect','checkpoint','verify','restore','operation'));q.add_argument('--state-dir',type=Path,required=True);q.add_argument('--snapshot',type=Path);q.add_argument('--destination',type=Path);q.add_argument('--operation-id')
@@ -477,7 +478,7 @@ def main():
     result,body=startup_support(support,app,args.project_root,args.task,sources=args.source,
                                 technologies=args.technology,custom_rules=args.custom_rules,
                                 minimum=args.minimum,without_optional=args.without_optional,
-                                text_transport=args.command!='support' or args.format=='text')
+                                text_transport=args.command!='support' or args.format=='text',expanded=args.expanded)
    except support.CompactDeliveryError as error:
     print(json.dumps({'status':'INCOMPLETE','message':str(error)}));return 2
    if args.command=='support':
@@ -489,14 +490,14 @@ def main():
     with tempfile.TemporaryDirectory(prefix='arexon-task-') as name:
      packet=Path(name)/'task.md'
      with packet.open('x',encoding='utf-8') as file:file.write(prompt)
-     reference=('Read '+json.dumps(str(packet),ensure_ascii=False)+' in full, continuing in smaller reads if needed. Perform its task under the current instructions. '
+     reference=('Read '+json.dumps(str(packet),ensure_ascii=False)+' through End of AreXoN guidance, continuing in smaller reads if needed. Follow the current instructions. '
                 'If the affected paths change, refresh guidance for the new scope before further edits.')
      return subprocess.call(['codex','--',reference],cwd=args.project_root)
    print(json.dumps(dict(prompt=prompt,title='AreXoN '+args.task[:48],model='INHERIT_CURRENT',
                          provider_api_calls=0,mode=result['mode']),ensure_ascii=False));return 0
   if args.command=='support':raise ValueError('Task support requires a packed rule policy')
   if args.command in ('prepare','codex','auto'):
-   if getattr(args,'inline',False) or ((args.minimum or args.without_optional) and (
+   if getattr(args,'inline',False) or ((args.minimum or args.without_optional or args.expanded) and (
     args.command=='prepare' or getattr(args,'instruction',None) or getattr(args,'selection',None)
     or not (app/'arexon/library/rule-policy.json').is_file())):
     raise ValueError('Adaptive options require a packed rule policy and automatic selection')
@@ -586,13 +587,13 @@ def main():
    print(json.dumps(auto_handoff(args.project_root,args.task,native=(app/'arexon/library/catalog-v2.json').is_file(),
                                  app=app,sources=args.source,technologies=args.technology,
                                  custom_rules=args.custom_rules,minimum=args.minimum,
-                                 without_optional=args.without_optional),indent=2));return 0
+                                 without_optional=args.without_optional,expanded=args.expanded),indent=2));return 0
   if args.command=='status':
    print(json.dumps({'app':str(app),'runtime':sys.version.split()[0],'platform_controls':'UNCHANGED','mode':'trusted local assisted','benchmark':'separate'}));return 0
   if args.command=='codex' and not args.instruction and not args.selection:
    h=auto_handoff(args.project_root,args.task,native=(app/'arexon/library/catalog-v2.json').is_file(),
                   app=app,sources=args.source,technologies=args.technology,custom_rules=args.custom_rules,
-                  minimum=args.minimum,without_optional=args.without_optional)
+                  minimum=args.minimum,without_optional=args.without_optional,expanded=args.expanded)
    return subprocess.call(['codex',h['prompt']],cwd=args.project_root)
   output=args.output or REPO/'.local/arexon/jobs'/('job-'+uuid.uuid4().hex)
   selection=None
