@@ -6,6 +6,14 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Run the retained SM-01 regression with explicit admitted fixtures and isolate
+  the previous-to-current lifecycle tests from current installation checks.
+- Reject duplicate explicit instruction paths before task preparation takes effect.
+- Accept imported native guidance with matching dependency sets independent of
+  their declaration order while preserving drift checks.
+- Use canonical session dates for both passive monitor entry points. Contain
+  malformed usage records and preserve confirmed MCP activity in partial logs.
+
 - Qualify the controlled macOS 0.1.0a9 upgrade and retain the a8 rollback path.
 - Distinguish successful, failed and unresolved native AreXoN MCP activity in
   the passive monitor. Historic availability remains unknown without direct evidence.

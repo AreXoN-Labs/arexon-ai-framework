@@ -1,7 +1,7 @@
 # SM-01 local qualification and continuity
 
 Scope is retained CPython 3.14.11 on macOS arm64, native Codex CLI 0.179.0,
-and trusted local work. The accepted central 0.1.0a8 and the isolated
+and trusted local work. The accepted central 0.1.0a9 and the isolated
 development payload are separate. See the [accepted daily qualification](daily-codex-qualification.md),
 [full capability register](capability-progress.md), [native-client contract](../architecture/system-design/system-architecture.md#governing-contract-for-native-clients)
 and [operator guide](../user/codex-project.md#disconnect-and-recover). The full
@@ -15,27 +15,30 @@ The catalog gives each of these capabilities a behavioral criterion (C1) and a
 shared evidence criterion (C2). C2 requires independent observation of the exact
 artifact, source revision, client and platform, with the mandatory relevant
 tests passed and unresolved scopes retained. The methods and outcomes below
-qualify the stated observations. All 18 formal register entries remain PARTIAL.
+qualify the stated observations. The formal total and platform-specific evidence
+use separate fields. A local pass covers only the named trusted macOS path.
+An unverified distribution channel or another platform has separate evidence.
+Missing evidence in the stated macOS path is listed in the relevant row.
 
 | Capability and C1 | Satisfied in the observed scope | C1 still open | C2 evidence and remaining limit |
 | --- | --- | --- | --- |
-| **UCF-001** Task interface. Handle code and document tasks through the same command, deny invalid or unauthorized actions, and link outcomes to evidence. | Native read-only execution completed the code and document fixture through the same command. An unknown flag and invalid preparation failed before launch. The native sandbox denied a write. Process exits and native turns have separate digest evidence. | Interactive and writable entry points retain their separate limits. | Native CLI 0.179.0, installed baseline for guidance, exact source launcher and read-only sandbox observations. |
-| **UCF-006** Tool contracts. Reject invalid input before invocation and distinguish typed execution and validation outcomes. | Real stdio and native App Server preserved versioned success and error envelopes. Invalid input was rejected before invocation, with a different result for a callback refusal. Exact-fit replies retain their previous byte budget. | Interactive display and other clients remain outside the observed transport scope. | Isolated admitted development artifact and native CLI 0.179.0 App Server; retained counters also cover pre-invocation validation. |
+| **UCF-001** Task interface. Handle code and document tasks through the same command, deny invalid or unauthorized actions, and link outcomes to evidence. | Native read-only execution completed the code and document fixture through the same command. An unknown flag and invalid preparation failed before launch. The native sandbox denied a write. Process exits and native turns have separate digest evidence. | The read-only command meets the stated C1 locally. Interactive and writable entry points have separate evidence. | Native CLI 0.179.0, installed baseline for guidance, exact source launcher and read-only sandbox observations. |
+| **UCF-006** Tool contracts. Reject invalid input before invocation and distinguish typed execution and validation outcomes. | Real stdio and native App Server preserved versioned success and error envelopes. Invalid input was rejected before invocation, with a different result for a callback refusal. Exact-fit replies retain their previous byte budget. | The native a9 stdio path passes the observed contract. Interactive display and other clients have separate evidence. | Isolated admitted development artifact and native CLI 0.179.0 App Server; retained counters also cover pre-invocation validation. |
 | **UCF-010** Instruction discovery. Enumerate applicable sources in exact order and withhold completeness when effective overrides are unresolved. | A native nested fixture delivered root, overriding middle and leaf guidance in order, and excluded the shadowed middle file. The job observer pinned the resulting native instruction item. | Effective source coverage beyond the bounded fixture, including unresolved managed or profile overrides, remains unknown. | Both native task logs were checked against distinct fixture markers; C03 synthetic adapter fixtures retain separate evidence. |
 | **UCF-011** Bundle manifests. Validate supported versioned manifests and reject unknown mandatory fields and undeclared executables. | The 840-resource installed inventory was verified. The operator refused incompatible and unknown catalog fields, imported a valid selected skill and preserved the project on repeat. | Removal and other supported bundle lifecycle paths retain their existing evidence limits. | C04 closed manifest and executable-denial fixtures plus an admitted daily operator run. |
 | **UCF-012** Skill metadata. Reject invalid names, paths, incompatible schemas and absent mandatory provenance. | Actual operator calls rejected invalid skill identity, path, schema and missing license. C04 and the packed manifest enforce source and author declarations before use. | Broader external origins and metadata at other entry points require their own evidence. | Installed operator regression and supplied bundle checks. Syntactic acceptance makes no task quality claim. |
 | **UCF-019** Permission policy. Evaluate explicit grants with default denial and prevent authority escalation via imported data. | Scoped grants, revocation and untrusted instruction cases retain their BP02 evidence. Native App Server read the fixture and denied a write under the read-only policy. | Remaining writable operator paths retain scoped qualification. | Installed contracts, grant regressions and an actual native no-effect denial. |
 | **UCF-043** Completion gates. Reject missing, stale, mismatched and failed evidence. Preserve unknown outcomes and scoped owner decisions. | The durable operator fixture rejects missing, stale and mismatched evidence before transition, then records an eligible result with a reference to the durable record. Required-check failure remains a separate tested outcome. | Interactive and writable client orchestration retains its own qualification. | The a9 candidate passes the local verification and task-state tests. The attestation fixture uses explicit synthetic identities. |
 | **UCF-044** Configuration trust. Bind capabilities to canonical configuration and re-evaluate changes without activating discovery. | Exact launcher and installation consent, controlled OFF, and reversible owned project config. Native trust was observed separately. | Reverify every supported native activation/override path against the exact admitted installation. | Native trust and profile tests cover the observed local path. Managed settings and wider clients remain open. |
-| **UCF-051** Instruction hierarchy. Resolve sources deterministically with scope and conflict records; keep unknown precedence unresolved. | Scoped framework policy orders mandatory prerequisites, deduplicates aliases and preserves native authority. | Compare actually observed native hierarchy, conflicts and consumption in a nested fixture. | Rule regressions cover framework ordering. Native combined hierarchy evidence is still partial. |
-| **UCF-052** Complete delivery. Verify ordered full text, original boundaries and reject missing, truncated or changed frames. | Ordered prepared receipts, changed-frame rejection, encoded-size pagination and observed native response bytes. | Reproduce missing/truncated delivery and verify actual consumption across more native profiles. | Exact a6/a7 native packets were observed. Receipt creation and receipt display qualify different scopes. |
+| **UCF-051** Instruction hierarchy. Resolve sources deterministically with scope and conflict records; keep unknown precedence unresolved. | Scoped framework policy orders mandatory prerequisites, deduplicates aliases and preserves native authority. | Native nesting and framework dependency ordering have separate observations. Combined conflicts across all effective managed and profile sources remain open. | Rule regressions cover framework ordering. Native combined hierarchy evidence is still partial. |
+| **UCF-052** Complete delivery. Verify ordered full text, original boundaries and reject missing, truncated or changed frames. | Ordered prepared receipts, changed-frame rejection and encoded-size pagination. Native a9 returned both mandatory fixture bodies once, in dependency order, with intact original boundaries. | Delivery of the fixed a9 MCP packet is observed. Model consumption and complete delivery across other effective native profiles remain open. | The a9 native response had one text packet and a terminal marker. Earlier a6/a7 evidence remains separately pinned. |
 | **UCF-053** Snapshot identity. Bind revision/path/content and reject drift without changing outputs. | FILE snapshots, Git object identity, missing and changed sources, and ancestor replacement are covered. Batch recall reports affected sources and keeps storage unchanged. | Exercise all supported source types, revisions and large individual source boundaries through actual local clients. | FILE behavior is covered in regression and installed memory tests. Broad adapter and revision coverage remains open. |
-| **UCF-056** Token telemetry. Report measured input/output/cache with provenance and preserve unknown or estimated values. | The registry observer assigns native log sessions by canonical header and nested project scope regardless of integration state. Auxiliary, partial and unknown scopes retain separate treatment. | Provider billing attribution and native records not retained on the MacBook remain unobserved. | A full local header audit and a bounded UTC-day metrics capture ran without a model. |
+| **UCF-056** Token telemetry. Report measured input/output/cache with provenance and preserve unknown or estimated values. | The registry observer assigns native log sessions by canonical header and nested project scope regardless of integration state. Auxiliary, partial and unknown scopes retain separate treatment. A validated MCP success remains visible in a partial log without asserting complete session counters. | Measured native counters are distinguished from estimates. Provider billing and sessions outside the available records remain unobserved. | A full local header audit and a bounded UTC-day metrics capture ran without a model. |
 | **UCF-059** Operation journal. Record task, action, result, environment and limits with digest-linked evidence and separate states. | Managed-operation IDs, exact before/after pins and pending effects remain visible. Successful verification CLI results now reference the persisted review or task record. | General evidence export across optional operations remains open. | Durable review, cancellation and scoped journal regressions cover the stated local operations. |
 | **UCF-060** Independent review. Record distinct authorship/review, exact version and loss of approval on drift. | An archived review retains distinct scoped identities and remains historical after reopen. Missing or changed evidence prevents completion; an eligible operator receipt points to the durable task record. | Use of real owner and independent reviewer identities remains a distinct live qualification. | The a9 verification fixture uses synthetic host-attested identities and a real isolated store. |
-| **UCF-065** Lifecycle. Plan owned changes before apply; reject unsafe paths and preserve unrelated files across install, rollback and uninstall. | Exact lifecycle tests install a9 over a8 in an isolated configuration, exercise rollback, and preserve the original installation. The controlled central a9 install retains a prepared exact a8 rollback. | Public signing, official runtime redistribution and broader system deployment have separate evidence. | BP01 29/29 and update/rollback 20/20 on the retained macOS arm64 runtime. |
+| **UCF-065** Lifecycle. Plan owned changes before apply; reject unsafe paths and preserve unrelated files across install, rollback and uninstall. | Exact lifecycle tests install a9 over a8 in an isolated configuration, exercise rollback, and preserve the original installation. The controlled central a9 install retains a prepared exact a8 rollback. | **Local PASS** for the owner-operated macOS lifecycle using a pinned daily-local wheel and owned state. Public signing, official runtime redistribution and broader system deployment have separate evidence. | BP01 29/29 and update/rollback 20/20 on the retained macOS arm64 runtime. |
 | **UCF-067** Rights intake. Record exact artifacts, notices and boundaries; pending rights block reuse. | Checked MIT original inventory, 840 pinned resources and separate authenticated vendor intake. | External resources, data, models and redistribution rights need their own approvals and evidence. | Admitted local bundle verified. Third-party rights and redistribution stay open. |
-| **UCF-068** Privacy. Scan exact outgoing bytes and history without exposing suspected values and state the detector limits. | Complete local Git content/history checks, synthetic fixtures, bounded literal-path partitioning and manual publication review. | Coverage for destinations and formats not represented by the tested local Git path. | BP07 and repeat exact outgoing reviews qualify this publication path. The scanner has finite coverage. |
+| **UCF-068** Privacy. Scan exact outgoing bytes and history without exposing suspected values and state the detector limits. | Complete local Git content/history checks, synthetic fixtures, bounded literal-path partitioning and manual publication review. | **Local PASS** for the bounded Git diff/history scanner with manual review of its findings. Other destinations and formats have separate evidence. | BP07 and repeat exact outgoing reviews qualify this publication path. The scanner has finite coverage. |
 | **UCF-069** Workspace and state. Isolate canonical projects, evidence, configuration and memory. | Registry-bound observation, scoped cited memory and digest-bound recovery preserve independent project state. The a9 owner CLI rejected reading another project’s memory and a8 reopened the original facts. | Wider project pilots and interactive same-thread recovery remain separate. | The isolated a8/a9 round trip preserved memory bytes. Existing registry and recovery regressions cover the stated roots. |
 
 ## Recovery checks on macOS
@@ -312,6 +315,64 @@ started on the preceding UTC date, and 50 matched the Dashboard date. One new
 session brought the later capture to 51. All 51 matching UTC session IDs were
 reported. This check compares fixed captures, so the refreshed Dashboard may
 show a different count.
+
+## Accepted a9 development follow-up
+
+The [retained macOS regression](../development/workflow.md#run-the-retained-macos-sm-01-regression)
+binds the tests to an explicit admitted daily-local application, wheel, prior
+lifecycle baseline and inert workflow fixture. Direct discovery without those
+inputs produced missing-module and missing-environment errors. The configured
+run then exposed a distinct error: unittest inserted the tests directory into
+the interpreter import roots, so C09 rejected later entry points. The runner
+keeps source tests, installed operators, re-entering C09 suites and the
+previous-to-current lifecycle in separate processes. C09 admission itself is
+unchanged. The historical 654-entry installed suite requires its own
+source manifest; the current 840-entry tests run against a9.
+
+Native Codex CLI 0.179.0 rejected malformed a9 MCP input before invocation,
+carried a distinct callback refusal and accepted a subsequent valid request on
+the same connection. The native response contained two authorized project rule
+bodies in dependency order, each intact and present once. Native AGENTS text
+stayed under the client's own discovery. The check used an isolated fixture and
+submitted zero model turns.
+
+Passive regressions now keep malformed native usage scoped to its own log,
+apply the same canonical UTC start to explicit and registry-scoped inputs, and
+retain confirmed MCP success in a partially recorded session while withholding
+complete token and operation totals. Timestamps retain exact integer precision,
+and malformed records stay scoped to the affected log. The report describes
+observed sessions. Task correctness requires separate evidence.
+
+The daily task command now rejects repeated explicit instruction paths before
+rule selection can deduplicate them or stage owned files. The regression checks
+that rejection leaves both the output and project guidance untouched. The
+positive case verifies exact original source bytes alongside the mandatory
+rules in the daily-local profile. Native and imported copies compare identical
+dependency sets in canonical order, so an intact imported specialist can be
+used while a changed source still fails the original ownership check.
+
+### Local qualification decisions and independent review
+
+- **UCF-065**. The a9 admission plus owned lifecycle tests cover planning,
+  rejection of redirected paths, preservation of unrelated files, application
+  of the upgrade, rollback to the admitted a8 and isolated staged uninstall.
+  Central use was switched to a9. The actual rollback execution was isolated.
+  This meets the trusted local macOS contract with the retained runtime.
+- **UCF-068**. The local Git operator inventories the exact outgoing diff and
+  newly reachable history, tests both views and emits bounded finding
+  categories without rendering detected values. The maintainer reviews findings
+  against the exact inventory before publication. This meets the bounded local
+  Git behavior. Detector coverage remains finite.
+- The independent automated reviewer inspected the local runner, passive
+  monitor, daily task boundary and retained lifecycle evidence. The reviewer
+  independently ran 24 focused monitor tests and seven installed daily tests
+  against the retained environment. The exact publication review is scoped
+  to the topic revision and covers only its outgoing objects.
+- Formal overall qualification remains separate from the observed macOS path.
+  Instructions outside the tested effective scopes, other clients, broader
+  operation evidence, external rights and the remaining cross-platform paths
+  still need their own evidence. The 36 optional capabilities retain their
+  activation rules and individual limits.
 
 ## Optional local order
 

@@ -47,6 +47,33 @@ job; local execution of that payload is NOT_RUN if PyYAML is absent. Run
 changes. Scan staged/tracked content plus newly reachable commits before a push;
 review binary assets and recognize pattern-scan limits.
 
+## Run the retained macOS SM-01 regression
+
+Run the offline regression with the retained interpreter and explicit input
+paths. Use an admitted isolated daily-local installation, its exact wheel, a
+separate admitted previous installation, an inert BP05 fixture directory
+containing `request.json` and `source/`, and an existing writable scratch parent
+with room for the owned runtime-copy and lifecycle fixtures.
+
+```sh
+"$RETAINED_PYTHON" -I -S -B tools/test_local.py \
+  --app "$ISOLATED_CURRENT_APP" --wheel "$CURRENT_WHEEL" \
+  --previous-app "$ISOLATED_PREVIOUS_APP" \
+  --workflow-fixture "$INERT_BP05_FIXTURE" --temp-root "$REGRESSION_SCRATCH"
+```
+
+The runner separates reviewed source tests, admitted BP02–BP04 operators,
+installed-client tests, and previous-to-current lifecycle tests. Fresh
+interpreters prevent source fixtures from changing a later C09 process.
+`--temp-root` supplies the scratch parent for package tests that accept it.
+Some existing tests create their own temporary subdirectories under the native
+temporary root. Pass `--python-source` with the pinned archive to include the
+optional rebuild boundary test. The runner lists the historical 654-entry suite
+as NOT_RUN because it requires the matching source manifest. OS-specific and
+asset-dependent skips retain their reasons.
+Use the existing per-package
+qualification tools for formal package receipts and independent platform claims.
+
 ## Safe GitHub qualification
 
 Use a topic PR and existing CI only. Record each probe's head/base SHA and URLs.

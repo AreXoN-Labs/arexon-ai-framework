@@ -84,6 +84,13 @@ def prepare(app,root,task,paths,output,*,state_parent=None,license_expression='M
  from arexon.contracts.supplied import SuppliedContracts,PINS
  from arexon.contracts.validation import canonical,identity
  from arexon.cli.local import LocalWorkflow
+ from arexon.policies import portable_path
+ if type(task) is not str or not task.strip() or len(task)>16000:
+  raise ValueError('Nonempty bounded task required')
+ if paths is None and native_choice is not None:paths=()
+ if type(paths) not in (list,tuple) or len(paths)>64 or any(type(path) is not str for path in paths) or len(set(paths))!=len(paths):
+  raise ValueError('Supply up to 64 distinct instruction paths')
+ for path in paths:portable_path(path)
  if selection:
   from arexon.extensions.catalog import task_digest
   if selection['task_digest']!=task_digest(task):raise ValueError('Selection task drift')
@@ -393,7 +400,10 @@ def rule_selection(app,root,task,*,paths=(),technologies=(),custom=(),candidates
  root=Path(root).absolute()
  policy=strict_json(read_project_bytes(app,'arexon/library/rule-policy.json',262144))
  if type(policy) is not dict or set(policy)!={'format_version','rules'} or type(policy['rules']) is not list:raise ValueError('Rule policy shape')
- resources={row['id']:row for row in library._rows()};native=set(resources);native_rows=dict(resources);project_paths=set();virtual={}
+ # GuidanceCatalog canonicalizes dependency order when imported. Compare
+ # native and project rows in the same representation before pinning bytes.
+ resources={row['id']:dict(row,requires=sorted(row['requires'])) for row in library._rows()}
+ native=set(resources);native_rows=dict(resources);project_paths=set();virtual={}
  bundled_rules={row['id'] for row in library._table.values() if row['kind']=='RULE'}
  if any(type(row) is not dict or row.get('source')!='BUNDLED' or type(row.get('id')) is not str for row in policy['rules']) or {row['id'] for row in policy['rules']}!=bundled_rules:raise ValueError('Every bundled rule requires an explicit policy')
  current=project_catalog(root) if os.path.lexists(root/'guidance/catalog.json') else None

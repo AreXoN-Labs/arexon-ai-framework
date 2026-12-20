@@ -16,9 +16,20 @@ class DailyTests(unittest.TestCase):
  def test_no_fixture_dependency_and_exact_original_pages(self):
   m=d.prepare(self.app,self.root,'Write a project usage note',['guide.md'],self.base/'job')
   body=json.loads((self.base/'job/context.json').read_bytes())
-  self.assertEqual(b''.join(f['text'].encode() for f in body['frames']),(self.root/'guide.md').read_bytes())
-  self.assertEqual(m['state'],'NOT_RUN');self.assertEqual(m['instructions'],1)
-  self.assertEqual(body['selection_basis'],'EXPLICIT_USER_GUIDANCE_NO_SIMULATED_AI')
+  packet=json.loads((self.base/'job/request.json').read_bytes())['packet']
+  guide, = [source for source in packet['catalog']['sources'] if source['locator']=='guide.md']
+  actual=b''.join(frame['text'].encode() for frame in body['frames'] if frame['source_id']==guide['record_id'])
+  self.assertEqual(actual,(self.root/'guide.md').read_bytes())
+  self.assertEqual(m['state'],'NOT_RUN')
+  if (self.app/'arexon/library/rule-policy.json').is_file():
+   self.assertEqual(body['selection_basis'],'HOST_CATALOG_DECISION')
+   required=set(body['rules']['mandatory_ids'])
+   self.assertIn('rule-permission-not-inferred',required)
+   self.assertTrue(required<={skill['name'] for skill in packet['catalog']['skills']})
+   self.assertGreater(m['instructions'],1)
+  else:
+   self.assertEqual(body['selection_basis'],'EXPLICIT_USER_GUIDANCE_NO_SIMULATED_AI')
+   self.assertEqual(m['instructions'],1)
  def test_foreign_symlink_and_existing_output_are_preserved(self):
   outside=self.base/'outside';outside.write_text('keep');(self.root/'linked.md').symlink_to(outside)
   from arexon.contracts.validation import ContractError
@@ -33,10 +44,12 @@ class DailyTests(unittest.TestCase):
   second=d.prepare(self.app,self.root,'Second real task',['guide.md'],self.base/'two',state_parent=parent)
   self.assertEqual(first['state'],'METADATA_CONFIRMED');self.assertEqual(second['state'],'METADATA_CONFIRMED')
  def test_empty_duplicate_and_path_traversal_do_not_create_output(self):
+  from arexon.contracts.validation import ContractError
   for task,paths in [('', ['guide.md']),('Task',['guide.md','guide.md']),('Task',['../outside'])]:
-   from arexon.contracts.validation import ContractError
-   with self.assertRaises((ValueError,ContractError)):d.prepare(self.app,self.root,task,paths,self.base/'bad')
-   self.assertFalse((self.base/'bad').exists())
+   with self.subTest(task=task,paths=paths):
+    with self.assertRaises((ValueError,ContractError)):d.prepare(self.app,self.root,task,paths,self.base/'bad')
+    self.assertFalse((self.base/'bad').exists())
+    self.assertFalse((self.root/'guidance').exists())
  def test_existing_output_cannot_change_state_even_with_persistence(self):
   parent=self.base/'private';parent.mkdir(mode=0o700);out=self.base/'existing';out.mkdir()
   with self.assertRaises(FileExistsError):d.prepare(self.app,self.root,'Task',['guide.md'],out,state_parent=parent)

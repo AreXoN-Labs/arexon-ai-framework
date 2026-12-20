@@ -20,7 +20,8 @@ def strict(raw):
    out[k]=v
   return out
  def invalid(v):raise ValueError('Non-JSON constant')
- return json.loads(raw,object_pairs_hook=unique,parse_constant=invalid)
+ try:return json.loads(raw,object_pairs_hook=unique,parse_constant=invalid)
+ except RecursionError as error:raise ValueError('JSON nesting exceeds decoder limits') from error
 
 def pin(v):return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest()
 
@@ -161,9 +162,12 @@ class SessionMonitor:
     dt=parsed-datetime(1970,1,1,tzinfo=timezone.utc);ns=(dt.days*86400+dt.seconds)*1000000000+dt.microseconds*1000
     self.first_time=ns if self.first_time is None else min(self.first_time,ns);self.last_time=ns if self.last_time is None else max(self.last_time,ns)
    if v.get('method')=='thread/tokenUsage/updated':
-    a=v.get('params',{})
+    a=v.get('params')
+    if type(a) is not dict:raise ValueError('Invalid native usage parameters')
     if a.get('threadId')!=self.thread:raise ValueError('Foreign session')
-    total=a['tokenUsage']['total']
+    usage=a.get('tokenUsage')
+    total=usage.get('total') if type(usage) is dict else None
+    if type(total) is not dict:raise ValueError('Invalid native usage total')
     p={'type':'token_count','info':{'total_token_usage':{snake:total[camel] for snake,camel in zip(COUNTS,('inputTokens','cachedInputTokens','outputTokens','reasoningOutputTokens','totalTokens'))}}};kind='event_msg'
    if type(p) is not dict:return
    if self.job_header:self.job_turn.record(kind,p,raw)

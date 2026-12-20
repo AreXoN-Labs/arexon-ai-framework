@@ -8,6 +8,10 @@ spec=importlib.util.spec_from_file_location('monitor',ROOT/'tools/session_monito
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 def line(kind,payload):return json.dumps(dict(type=kind,payload=payload)).encode()
 class SessionMonitorTests(unittest.TestCase):
+ def test_decoder_depth_error_becomes_invalid_log_record(self):
+  from unittest.mock import patch
+  with patch.object(m.json,'loads',side_effect=RecursionError), self.assertRaisesRegex(ValueError,'JSON nesting'):
+   m.strict(b'{}')
  def test_counts_are_latest_totals_not_sum_and_cache_reasoning_are_subsets(self):
   x=m.SessionMonitor('thread-1');x.accept(line('session_meta',{'id':'thread-1'}));x.accept(line('turn_context',{'model':'same','effort':'high','approval_policy':'on-request','sandbox_policy':{'type':'workspace-write'}}))
   for n in (100,100,150):x.accept(line('event_msg',{'type':'token_count','info':{'total_token_usage':dict(input_tokens=n,cached_input_tokens=20,output_tokens=30,reasoning_output_tokens=10,total_tokens=n+30)}}))

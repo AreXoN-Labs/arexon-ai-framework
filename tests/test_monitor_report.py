@@ -117,6 +117,42 @@ class RegisteredMonitorTests(unittest.TestCase):
         self.assertEqual(cohorts['SUCCESS_OBSERVED']['metrics']['total_tokens']['value'], 12)
         self.assertEqual(cohorts['SUCCESS_OBSERVED']['sessions'], 1)
 
+    def test_partial_session_retains_success_without_complete_counters(self):
+        item = dict(type='McpToolCall', server='arexon_lite', tool='arexon_support', id='call',
+                    status='completed', result=dict(content=[], isError=False))
+        thread = self.write(1, self.other, completed_items=[item])
+        path, = self.logs.glob(f'*/*/*/*{thread}.jsonl')
+        with path.open('ab') as stream:
+            stream.write(b'{"type":')
+        report = self.inspect()
+        row, = report['sessions']
+        self.assertEqual(row['status'], 'PARTIAL')
+        self.assertEqual(row['arexon_use'], 'SUCCESS_OBSERVED')
+        self.assertIsNone(row['arexon_mcp_calls'])
+        self.assertIsNone(row['total_tokens'])
+
+    def test_invalid_native_usage_notification_is_scoped_to_its_log(self):
+        damaged = self.write(1, self.other)
+        healthy = self.write(2, self.other)
+        path, = self.logs.glob(f'*/*/*/*{damaged}.jsonl')
+        with path.open('ab') as stream:
+            stream.write(b'{"method":"thread/tokenUsage/updated","params":null}\n')
+        report = self.inspect()
+        self.assertEqual([row['session'] for row in report['sessions']], [healthy])
+        self.assertEqual(report['failures'], [dict(session=damaged, status='ValueError')])
+        self.assertEqual(report['coverage']['status'], 'PARTIAL')
+
+    def test_fractional_timestamp_does_not_overflow_into_next_year(self):
+        extreme = self.write(1, self.other)
+        healthy = self.write(2, self.other)
+        path, = self.logs.glob(f'*/*/*/*{extreme}.jsonl')
+        with path.open('a') as stream:
+            stream.write(json.dumps(dict(timestamp='9999-12-31T23:59:59.999999Z',
+                                         type='event_msg', payload=dict(type='ignored'))) + '\n')
+        rows = {r['session']: r for r in self.inspect()['sessions']}
+        self.assertEqual(set(rows), {extreme, healthy})
+        self.assertEqual(rows[extreme]['last_activity'], '9999-12-31T23:59:59+00:00')
+
     def test_utc_window_handles_neighbor_directory_and_reports_empty_scope(self):
         thread = self.write(1, self.parent, day='2026/12/19')
         self.write(2, self.parent, stamp='2026-12-21T00:00:00Z')
@@ -171,6 +207,9 @@ class RegisteredMonitorTests(unittest.TestCase):
         self.assertEqual(rows[root]['day'], '2026-12-20')
         self.assertEqual(rows[child]['role'], 'child')
         self.assertEqual(report['projects'][0]['metrics']['total_tokens']['value'], 12)
+        explicit = monitor.inspect_logs([path], log_root=self.logs, observer=observer,
+                                        since=date(2026, 12, 20), until=date(2026, 12, 20))
+        self.assertEqual([row['session'] for row in explicit['sessions']], [root])
 
     def test_unknown_roles_leave_aggregates_uncertain(self):
         self.write(1, self.parent)

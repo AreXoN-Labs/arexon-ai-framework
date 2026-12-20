@@ -15,11 +15,15 @@ class DailyCatalogTests(unittest.TestCase):
  def setUpClass(cls):
   cls.app=Path(os.environ['AREXON_BASELINE_APP']);d.admit(cls.app)
  def setUp(self):
-  self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.base=Path(self.temp.name).resolve();self.root=self.base/'source';self.root.mkdir();shutil.copytree(ROOT/'guidance',self.root/'guidance')
-  # This is the original four-entry regression fixture. Installed-library growth
-  # has its own integration cases and must not silently change this test's input.
-  manifest=self.root/'guidance/catalog.json';value=json.loads(manifest.read_bytes())
+  self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.base=Path(self.temp.name).resolve();self.root=self.base/'source';self.root.mkdir()
+  # Copy only the original fixture entries. Unregistered files are not ours
+  # to overwrite when the current profile imports its bundled rules.
+  manifest=self.root/'guidance/catalog.json'
+  value=json.loads((ROOT/'guidance/catalog.json').read_bytes())
   value['entries']=[r for r in value['entries'] if r['id'] in {'project-quality','implementation','verification','independent-review'}]
+  for row in value['entries']:
+   target=self.root/row['path'];target.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/row['path'],target)
   manifest.write_text(json.dumps(value))
  def choice(self,c,task='Implement code and independently review it'):
   from arexon.extensions.catalog import task_digest
@@ -27,11 +31,25 @@ class DailyCatalogTests(unittest.TestCase):
  def test_model_decision_retains_roles_dependencies_and_original_pages(self):
   c=d.project_catalog(self.root);selection=c.select(self.choice(c),task='Implement code and independently review it');m=d.prepare(self.app,self.root,'Implement code and independently review it',selection['paths'],self.base/'job',selection=selection)
   body=json.loads((self.base/'job/context.json').read_bytes());request=json.loads((self.base/'job/request.json').read_bytes())
-  self.assertEqual(len(m['selected_skill_ids']),3);self.assertEqual(len(m['selected_agent_ids']),1)
-  self.assertEqual(m['instructions'],4);self.assertEqual(body['selection_basis'],'HOST_CATALOG_DECISION')
-  self.assertEqual(request['packet']['catalog']['agents'][0]['launch_state'],'METADATA_ONLY')
+  self.assertEqual(len(m['selected_agent_ids']),1)
+  self.assertEqual(body['selection_basis'],'HOST_CATALOG_DECISION')
+  agent, = request['packet']['catalog']['agents']
+  self.assertEqual(agent['name'],'independent-review')
+  self.assertEqual(agent['launch_state'],'METADATA_ONLY')
   self.assertEqual(len(request['proposal']['stages'][0]['required_guidance']),1)
-  actual={f['text'] for f in body['frames']};self.assertEqual(actual,{(self.root/p).read_text() for p in selection['paths']})
+  sources=request['packet']['catalog']['sources']
+  paths={source['locator'] for source in sources}
+  self.assertTrue(set(selection['paths'])<=paths)
+  self.assertEqual(m['instructions'],len(sources))
+  if (self.app/'arexon/library/rule-policy.json').is_file():
+   self.assertTrue(paths-set(selection['paths']))
+   self.assertTrue(all(path.startswith('guidance/rules/') for path in paths-set(selection['paths'])))
+   self.assertIn('rule-permission-not-inferred',body['rules']['mandatory_ids'])
+  else:
+   self.assertEqual(paths,set(selection['paths']))
+  for source in sources:
+   actual=''.join(f['text'] for f in body['frames'] if f['source_id']==source['record_id'])
+   self.assertEqual(actual,(self.root/source['locator']).read_text())
   self.assertEqual(m['state'],'NOT_RUN')
  def test_old_decision_and_changed_selected_source_are_rejected(self):
   c=d.project_catalog(self.root);decision=self.choice(c);selection=c.select(decision,task='Implement code and independently review it')

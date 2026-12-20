@@ -173,7 +173,13 @@ class MergedInstalledTests(unittest.TestCase):
     def test_actual_library_import_discovery_and_original_transitive_instruction_frames(self):
         from arexon.extensions.catalog import task_digest
         listing=self.result(['library','list'])
-        self.assertEqual(len(listing['entries']),32)
+        packed=(self.app/'arexon/library/catalog-v2.json').is_file()
+        if packed:
+            self.assertEqual(len(listing['entries']),50)
+            self.assertEqual(listing['total'],840)
+            self.assertEqual(listing['next_offset'],50)
+        else:
+            self.assertEqual(len(listing['entries']),32)
         self.assertEqual(listing['quality'],'CONTENT_CANDIDATE_NOT_PARITY_QUALIFICATION')
         selected='specialist-model-integration'
         closure={selected,'specialist-security-review','specialist-test-design'}
@@ -199,8 +205,17 @@ class MergedInstalledTests(unittest.TestCase):
         context=json.loads((output/'context.json').read_bytes())
         request=json.loads((output/'request.json').read_bytes())
         sources={row['record_id']:row for row in request['packet']['catalog']['sources']}
-        self.assertEqual({row['locator'] for row in sources.values()},
-            {'guidance/quality.md'}|{'guidance/specialists/'+key+'.md' for key in closure})
+        project_paths={'guidance/quality.md'}|{'guidance/specialists/'+key+'.md' for key in closure}
+        source_paths={row['locator'] for row in sources.values()}
+        self.assertTrue(project_paths<=source_paths)
+        if (self.app/'arexon/library/rule-policy.json').is_file():
+            rule_paths=source_paths-project_paths
+            self.assertTrue(rule_paths)
+            self.assertTrue(all(path.startswith('guidance/rules/') for path in rule_paths))
+            self.assertIn('rule-permission-not-inferred',context['rules']['mandatory_ids'])
+        else:
+            self.assertEqual(project_paths,source_paths)
+        library=daily.specialist_library(self.app)
         received={key:bytearray() for key in sources}
         ordinals={key:[] for key in sources}
         for frame in context['frames']:
@@ -212,8 +227,8 @@ class MergedInstalledTests(unittest.TestCase):
             self.assertEqual(ordinals[key],list(range(len(ordinals[key]))))
             self.assertEqual(row['digest'],'sha256:'+hashlib.sha256(expected).hexdigest())
             if row['locator']!='guidance/quality.md':
-                skill=Path(row['locator']).stem
-                self.assertEqual(expected,(self.app/'arexon/library/skills'/skill/'SKILL.md').read_bytes())
+                entry=Path(row['locator']).stem
+                self.assertEqual(expected,library.materialize([entry])['bodies'][row['locator']])
         self.assertEqual(context['selected_agent_ids'],[])
         self.assertEqual(manifest['instruction_bytes'],sum(len(value) for value in received.values()))
         self.assertEqual(user_file.read_bytes(),b'preserve this user-owned fixture\n')

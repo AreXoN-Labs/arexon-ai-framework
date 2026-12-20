@@ -23,6 +23,9 @@ class IntensiveInstalledTests(unittest.TestCase):
    base=Path(name).resolve();root=base/'project';root.mkdir();original=b'Original project guidance.\n';(root/'guide.md').write_bytes(original)
    manifest=d.prepare(self.app,root,'privateCanaryTask',['guide.md'],base/'job');context=(base/'job/context.json').read_bytes();frames=json.loads(context)['frames'];trace=(base/'job/trace.jsonl').read_bytes();self.assertNotIn(b'privateCanaryTask',trace);self.assertEqual(json.loads(trace.splitlines()[-1])['status'],'COMPLETE')
    evaluator=CaseEvaluator({'handoff':dict(version='v1',artifacts={'context':'sha256:'+manifest['context_sha256']},checks={'source':digest(original)})},source_version='fixture',environment_version='installed')
-   row=dict(pin=evaluator.case_pin('handoff'),artifacts={'context':context},checks={'source':b''.join(f['text'].encode() for f in frames)})
+   packet=json.loads((base/'job/request.json').read_bytes())['packet']
+   guide, = [source for source in packet['catalog']['sources'] if source['locator']=='guide.md']
+   recovered=b''.join(f['text'].encode() for f in frames if f['source_id']==guide['record_id'])
+   row=dict(pin=evaluator.case_pin('handoff'),artifacts={'context':context},checks={'source':recovered})
    self.assertEqual(evaluator.evaluate({'handoff':row})['status'],'PASS');row['checks']['source']=b'{"status":"PASS"}';self.assertEqual(evaluator.evaluate({'handoff':row})['status'],'FAIL')
 if __name__=='__main__':unittest.main()

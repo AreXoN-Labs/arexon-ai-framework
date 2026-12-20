@@ -13,14 +13,22 @@ ROOT=Path(__file__).resolve().parents[1]
 class InstalledWorkflowTests(unittest.TestCase):
     def setUp(self):
         fixture=Path(os.environ['AREXON_BP05_FIXTURE'])
-        self.request=json.loads((fixture/'request.json').read_bytes())
+        request=fixture/'request.json'
+        self.assertTrue(request.resolve()==request and request.is_file() and request.stat().st_size<=1048576)
+        self.request=json.loads(request.read_bytes())
         self.temp=tempfile.TemporaryDirectory(dir=os.environ['AREXON_TEST_TEMP']);self.addCleanup(self.temp.cleanup)
         self.base=Path(self.temp.name).resolve();self.root=self.base/'source';self.root.mkdir()
         parent=self.base/'owned';parent.mkdir(mode=0o700);self.state=parent/'state'
         self.app=Path(os.environ['AREXON_BP05_APP'])
         self.sources=self.request['packet']['catalog']['sources']
-        self.raw={s['record_id']:(fixture/'source'/s['locator']).read_bytes() for s in self.sources}
-        for s in self.sources:(self.root/s['locator']).write_bytes(self.raw[s['record_id']])
+        self.raw={}
+        for source in self.sources:
+            locator=source['locator']
+            self.assertTrue(Path(locator).parts==(locator,) and locator not in ('.','..') and '\\' not in locator)
+            path=fixture/'source'/locator
+            self.assertTrue(path.resolve()==path and path.is_file() and path.stat().st_size<=1048576)
+            self.raw[source['record_id']]=path.read_bytes()
+            (self.root/locator).write_bytes(self.raw[source['record_id']])
         # Bind the synthetic test decision to this actual installed catalog.
         # Source-only proposals have a different allowed-action snapshot.
         process,catalog=self.call(['catalog'])

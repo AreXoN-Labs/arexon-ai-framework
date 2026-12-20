@@ -3,7 +3,7 @@
 import argparse
 import csv
 from collections import defaultdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 import tempfile
 import json
@@ -24,6 +24,7 @@ _MAX_BYTES = 64 * 1024 * 1024
 _MAX_HEADERS = 4096
 _MAX_HEADER_BYTES = 2 * 1024 * 1024
 _MAX_DISCOVERY_BYTES = 16 * 1024 * 1024
+_EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 
 
 def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_bindings=None):
@@ -55,36 +56,45 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
         relative = path.relative_to(root) if path.is_absolute() else path
         binding = None if project_bindings is None else project_bindings[thread]
         def admit_header(row):
-            _, cwd, day, _ = _project_header(row, thread)
-            if (cwd, day) != binding[1:]:
+            nonlocal start_day
+            _, cwd, start_day, _ = _project_header(row, thread)
+            if binding is not None and (cwd, start_day) != binding[1:]:
                 raise ValueError('Registered session changed before observation')
+
+        start_day = None
         try:
             descriptor = observer._open_beneath(root, relative)
             result = observer._observe_descriptor(descriptor, thread, reserve=reserve, metrics_only=True,
-                                                  admit_header=admit_header if binding is not None else None)
-        except (OSError, ValueError, UnicodeError, KeyError) as error:
+                                                  admit_header=admit_header)
+            last_us = result.get('last_record_epoch_us')
+            last_activity = None if last_us is None else (
+                _EPOCH + timedelta(microseconds=last_us)).isoformat(timespec='seconds')
+        except (OSError, ValueError, KeyError, OverflowError) as error:
             failures.append(dict(session=thread, status=type(error).__name__))
             continue
         session = result.get('session_identity') or {}
         identity = session.get('cwd')
-        started = result.get('first_record_epoch_us')
-        if not identity or started is None:
+        if not identity or start_day is None:
             failures.append(dict(session=thread, status='UNKNOWN_SESSION_IDENTITY'))
             continue
-        day = binding[2] if binding is not None else datetime.fromtimestamp(started/1_000_000,timezone.utc).date()
+        day = start_day
         if (since and day < since) or (until and day > until):
             continue
         current = result['status']=='OBSERVED' and result['complete_snapshot'] and result['completed_event_observed']
         tokens = result.get('usage') if current else None
         tokens = tokens or {}
-        operations = result['observed_operations'] if current else {}
+        observed = result['observed_operations']
+        operations = observed if current else {}
+        use = observed.get('arexon_use', 'UNKNOWN')
+        if not current and use != 'SUCCESS_OBSERVED':
+            use = 'UNKNOWN' if use in ('NO_CALL_OBSERVED', 'UNKNOWN') else 'OUTCOME_UNKNOWN'
         context = result.get('context') or {}
         span = result.get('session_record_wall_ns') if current else None
         sessions[thread] = dict(session=thread, project=identity if binding is None else binding[0], day=day.isoformat(),
                                 role=result['session_role'] or 'UNKNOWN',
                                 status='OBSERVED' if current else 'PARTIAL',
                                 kind=result.get('session_kind'),
-                                last_activity=datetime.fromtimestamp(result['last_record_epoch_us']/1_000_000,timezone.utc).isoformat(timespec='seconds') if result.get('last_record_epoch_us') is not None else None,
+                                last_activity=last_activity,
                                 models=result['model_history'] or None,
                                 reasoning=result['effort_history'] or None,
                                 skills=operations.get('arexon_selected_skills',context.get('skills')), total_tokens=tokens.get('total_tokens'),
@@ -94,7 +104,7 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
                                 tasks=result.get('completed_tasks') if current else None,
                                 task_wall_ms=result.get('completed_task_wall_ms') if current else None,
                                 tool_calls=operations.get('tool_calls'),arexon_mcp_calls=operations.get('arexon_mcp_calls'),
-                                arexon_use=operations.get('arexon_use','UNKNOWN'),
+                                arexon_use=use,
                                 agents=(len(result['observed_child_ids']) or None) if current else None,
                                 review_requests=operations.get('review_requests'), memory_calls=operations.get('memory_calls'))
     rows = sorted(sessions.values(), key=lambda row: (row['day'],row['project'],row['session']))
@@ -183,7 +193,7 @@ def inspect_registered_logs(project_roots, *, log_root, observer, since=None, un
                 finally:
                     os.close(fd)
             started, cwd, day, auxiliary = _project_header(observer.strict(raw), thread)
-        except (OSError, ValueError, UnicodeError, KeyError):
+        except (OSError, ValueError, KeyError, OverflowError):
             unknown_headers += 1
             continue
         if (since and day < since) or (until and day > until):

@@ -100,8 +100,8 @@
             "percent": "22.99"
           },
           "PARTIAL": {
-            "count": 67,
-            "percent": "77.01"
+            "count": 65,
+            "percent": "74.71"
           },
           "BLOCKED": {
             "count": 0,
@@ -112,8 +112,8 @@
             "percent": "0.00"
           },
           "PASS": {
-            "count": 0,
-            "percent": "0.00"
+            "count": 2,
+            "percent": "2.30"
           }
         },
         "windows": {
@@ -374,8 +374,8 @@
             "percent": "0.00"
           },
           "PARTIAL": {
-            "count": 8,
-            "percent": "100.00"
+            "count": 7,
+            "percent": "87.50"
           },
           "BLOCKED": {
             "count": 0,
@@ -386,8 +386,8 @@
             "percent": "0.00"
           },
           "PASS": {
-            "count": 0,
-            "percent": "0.00"
+            "count": 1,
+            "percent": "12.50"
           }
         },
         "windows": {
@@ -511,8 +511,8 @@
             "percent": "6.25"
           },
           "PARTIAL": {
-            "count": 30,
-            "percent": "93.75"
+            "count": 29,
+            "percent": "90.63"
           },
           "BLOCKED": {
             "count": 0,
@@ -523,8 +523,8 @@
             "percent": "0.00"
           },
           "PASS": {
-            "count": 0,
-            "percent": "0.00"
+            "count": 1,
+            "percent": "3.13"
           }
         },
         "windows": {
@@ -1125,7 +1125,7 @@
       "phase": "MVP",
       "source_milestone": "MVP",
       "status": "IN_PROGRESS",
-      "implementation_scope": "Native Codex owns task execution. An opt-in read-only command records a manifest-bound process exit. Observation separately binds the terminal turn and preserves absent or ambiguous evidence.",
+      "implementation_scope": "Native Codex owns task execution. A read-only native command records manifest-bound exit and turn evidence. Daily preparation rejects repeated or invalid explicit paths before applying rules.",
       "qualification_status": "PARTIAL",
       "qualification_scope": "Native Codex CLI completed code and documentation through the same read-only command with exit zero and unchanged fixtures. An invalid flag and invalid preparation failed before launch. The native sandbox denied a write.",
       "last_package": "DAILY-CODEX-LOCAL",
@@ -1262,7 +1262,7 @@
       "status": "PARTIAL",
       "implementation_scope": "Closed tool contracts retain typed validation and execution errors. The MCP result version is optional at the existing response-size boundary.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "Direct stdio and native App Server carried the result version and distinct pre-invocation validation and callback refusal. A subsequent valid call succeeded. Exact-fit response regression preserved the existing budget.",
+      "qualification_scope": "Exact a9 via native Codex CLI 0.179.0 rejected invalid arguments before invocation, produced a distinct callback refusal and returned an ordered valid text response on the same connection.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/bp02.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/5/acceptance_criteria",
@@ -1343,7 +1343,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "Read-only exact recall and optional lexical search revalidate only the cited lineage of matching project facts. Whole-scope search remains available.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "An isolated a9 owner CLI and native App Server search returned the current fact, suppressed stale matches, preserved memory bytes, and left a separate project without results.",
+      "qualification_scope": "Selective recall suppressed stale fixtures and kept peer state isolated. Three independently sourced memory preparations were separately reopened with exact citation sets and unchanged source pins.",
       "last_package": "INTENSIVE-03",
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/intensive-03.md;docs/reports/intensive-03.json;",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/8/acceptance_criteria",
@@ -1964,7 +1964,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "On-demand registry-scoped discovery and passive native telemetry with explicit coverage and observed MCP outcome groups.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "A retained-header audit and bounded native UTC-day capture included registered projects with inactive integration. Focused regression covers conflicting or incomplete native MCP outcomes and keeps auxiliary counters separate.",
+      "qualification_scope": "The passive registry pass covers inactive profiles and retains known positive evidence in partial native logs. Malformed usage is scoped to the affected log.",
       "last_package": "INTENSIVE-02",
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/intensive-02.md;docs/reports/intensive-02.json;",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/31/acceptance_criteria",
@@ -1975,7 +1975,7 @@
       "platform_macos_status": "PARTIAL",
       "platform_windows_status": "NOT_RUN",
       "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
-      "platform_evidence_paths": "docs/reports/intensive-02.md",
+      "platform_evidence_paths": "docs/reports/intensive-02.md;docs/reports/sm01-local-qualification.md",
       "ecc_source_records": "48",
       "ecc_parity_status": "NOT_RUN",
       "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv",
@@ -2504,7 +2504,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "A scoped text body and receipt verify exact frames and required aliases. Lite abstains at an ambiguous specialist cutoff while retaining mandatory guidance. Original-frame paging remains optional.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "Regressions verify ordered required frames and the complete delivery marker after specialist abstention. Native transport evidence remains scoped to the prior a6 fixture.",
+      "qualification_scope": "Native a9 returned two mandatory project bodies intact and in dependency order, once each, in one packet. Prepared frame regressions retain exact identities; model consumption remains unknown.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json;docs/reports/daily-01.md;docs/reports/daily-01.json;docs/development/daily-codex.md;docs/reports/sm-01-local-mvp.md;docs/reports/sm-01-local-mvp.json;docs/reports/bp05-authoring-11.md;docs/reports/bp05-authoring-11.json;docs/development/macos-pilot.md;docs/reports/bp05-authoring-10.md;docs/reports/bp05-authoring-10.json;docs/reports/bp05-authoring-09.md;docs/reports/bp05-authoring-09.json;docs/development/client-comparison.md;docs/reports/bp05-authoring-08.md;docs/reports/bp05-authoring-08.json;docs/development/bp05-hybrid-selection.md;docs/reports/bp05-authoring-07.md;docs/reports/bp05-authoring-07.json;docs/reports/bp05-authoring-07-errors.json;docs/reports/bp05-authoring-06.md;docs/reports/bp05-authoring-06.json;docs/reports/bp05-authoring-05.md;docs/reports/bp05-authoring-05.json;docs/reports/bp05-authoring-04.md;docs/reports/bp05-authoring-04.json;docs/reports/bp05-authoring-03.md;docs/reports/bp05-authoring-03.json;docs/reports/bp05-authoring-02.md;docs/reports/foundation-limitations.json",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/51/acceptance_criteria",
@@ -2612,7 +2612,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "The passive monitor admits native scope from the canonical header, assigns the nearest registered project root and separates observed, partial and unknown scopes before totals. Native AreXoN MCP outcomes are explicit and independent of current profile settings.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "The retained-header audit covered all 31 project registrations; the bounded UTC-day capture attributed 51 available sessions and preserved two partial rows and one unknown role.",
+      "qualification_scope": "The bounded scan of 31 profiles matched and reported 52 sessions in its captured UTC window. Canonical headers, valid evidence from partial logs and isolated malformed records are covered by regression.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intensive-02.md;docs/reports/daily-01.md;docs/reports/daily-01.json;docs/development/daily-codex.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/55/acceptance_criteria",
@@ -2623,7 +2623,7 @@
       "platform_macos_status": "PARTIAL",
       "platform_windows_status": "NOT_RUN",
       "platform_scope": "macOS arm64 retained3.14.11 and existing Codex0.177.4 task API/local session observations only.",
-      "platform_evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/daily-01.md",
+      "platform_evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/daily-01.md;docs/reports/sm01-local-qualification.md",
       "ecc_source_records": "141",
       "ecc_parity_status": "NOT_RUN",
       "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv",
@@ -2860,12 +2860,12 @@
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md;docs/reports/intensive-core.json",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/64/acceptance_criteria",
       "limitations": "Public system runtime installation and graphical client registration are not covered by this local install.",
-      "acceptance_evidence": "",
-      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md",
+      "acceptance_evidence": "docs/reports/sm01-local-qualification.md",
+      "independent_review_evidence": "docs/reports/sm01-local-qualification.md",
       "platform_linux_status": "NOT_RUN",
-      "platform_macos_status": "PARTIAL",
+      "platform_macos_status": "PASS",
       "platform_windows_status": "NOT_RUN",
-      "platform_scope": "macOS arm64 retained CPython 3.14.11. Controlled central a9 and exact a8 rollback; public distribution is separately gated.",
+      "platform_scope": "Trusted owner-operated daily-local macOS arm64 with retained CPython 3.14.11. Pinned a9 install and update, exact a8 rollback and isolated staged uninstall.",
       "platform_evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md",
       "ecc_source_records": "327",
       "ecc_parity_status": "NOT_RUN",
@@ -2938,16 +2938,16 @@
       "qualification_status": "PARTIAL",
       "qualification_scope": "Regression preserves both content and history coverage, including intermediate-only artifacts and literal unusual path names.",
       "last_package": "DAILY-CODEX-LOCAL",
-      "evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intensive-02.md;docs/reports/intensive-02.json",
+      "evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intensive-02.md;docs/reports/intensive-02.json;docs/reports/sm01-local-qualification.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/67/acceptance_criteria",
       "limitations": "Coverage limits and pattern findings continue to require explicit review.",
-      "acceptance_evidence": "",
-      "independent_review_evidence": "docs/reports/intensive-02.md",
+      "acceptance_evidence": "docs/reports/sm01-local-qualification.md",
+      "independent_review_evidence": "docs/reports/sm01-local-qualification.md",
       "platform_linux_status": "NOT_RUN",
-      "platform_macos_status": "PARTIAL",
+      "platform_macos_status": "PASS",
       "platform_windows_status": "NOT_RUN",
-      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted local candidate; no full platform support claim.",
-      "platform_evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intensive-02.md",
+      "platform_scope": "Trusted local macOS arm64 Git diff and newly reachable history, exact inventory, bounded finding reports and manual review. Other destinations are unqualified.",
+      "platform_evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intensive-02.md;docs/reports/sm01-local-qualification.md",
       "ecc_source_records": "70",
       "ecc_parity_status": "NOT_RUN",
       "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv",
