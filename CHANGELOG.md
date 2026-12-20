@@ -7,6 +7,8 @@ The format follows the principles of Keep a Changelog. The project intends to us
 ## [Unreleased]
 
 - Reuse one project catalog metadata snapshot during bounded rule selection.
+- Reuse validated guidance dependencies when policy adds no edges. Changed
+  graphs still receive full validation, and all selected bytes are rechecked.
 - Add scoped, guidance-only MCP startup for an isolated Claude Code pilot.
 - Let a fresh install verify CLI startup and retain an owned receipt on failure.
   Candidate updates use the same startup check.

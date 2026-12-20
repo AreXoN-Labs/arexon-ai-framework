@@ -10,6 +10,8 @@ builds. The integrated hosted BP04 matrix passed on `d0ab724`. The next
 pre-release depends on exact artifact and platform qualification, preserved
 local rollback, independent review and separate publication approval. Public
 platform installers still need authenticated runtime and lifecycle checks.
+The [local rule-validation measurements](docs/reports/lite-efficiency-evidence.md#unchanged-rule-graph) guide further work on
+catalog preparation. Native task-level measurement remains a separate step.
 The Codex-first work proceeds independently of the read-only
 [multi-client assessment](docs/architecture/multi-client-readiness.md).
 The [pre-release benchmark protocol](docs/planning/lite-pre-release-benchmark.md)

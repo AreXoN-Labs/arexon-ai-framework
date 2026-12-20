@@ -10786,7 +10786,7 @@
           "src/arexon/context/plan.py",
           "docs/reports/lite-efficiency-evidence.md"
         ],
-        "basis": "Repository daily launcher reuses accepted C09/FILE/context APIs; explicit guidance preparation and existing Codex task handoff. Session monitor observes actual local Codex input/output/cache/reasoning totals and settings history; no new model API or permissions. Bounded rule preparation reuses one project catalog metadata snapshot while preserving source checks.",
+        "basis": "Repository daily launcher reuses accepted C09/FILE/context APIs; explicit guidance preparation and existing Codex task handoff. Session monitor observes actual local Codex input/output/cache/reasoning totals and settings history; no new model API or permissions. Bounded rule preparation reuses one project catalog metadata snapshot while preserving source checks. A local component check reduced full validation passes from three to two with unchanged prepared packets. No client-level or token effect was measured.",
         "qualification": "ACCEPTED_INSTALLED_LOCAL_SUBSET",
         "implementation_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL",

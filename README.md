@@ -29,7 +29,8 @@ can continue directly in Codex when optional support is unavailable.
 
 Lite reduces execution overhead rather than available capabilities. This
 describes the design of the reviewed Lite build. Configuration and platform
-limits still apply, and the published BP03 package predates Lite.
+limits still apply, and the published BP03 package predates Lite. See the
+[local rule-validation measurements](docs/reports/lite-efficiency-evidence.md#unchanged-rule-graph) for the scope of the latest component result.
 
 | In an existing Codex project | Native Codex | Codex with ECC | Codex with AreXoN Lite |
 | --- | --- | --- | --- |
