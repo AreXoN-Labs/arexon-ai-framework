@@ -87,8 +87,8 @@ guest remain NOT_RUN.
 
 ## Native macOS arm64 setup wrapper
 
-Apple `pkgbuild` and `productbuild` wrapped the exact closed-test ZIP into a
-native Installer wizard. The package targets the current user's home and stages
+The earlier native build used Apple `pkgbuild` and `productbuild` to wrap
+the exact closed-test ZIP in an Installer wizard. The package targets the current user's home and stages
 the same 25 files, including its 840-resource wheel. Expansion confirmed
 byte-for-byte identity, four executable launchers, the 30 GiB volume guard,
 native wizard pages and absence of executable package scripts. Apple's
@@ -103,15 +103,32 @@ See the [wrapper build procedure](../development/release-artifacts.md#native-gra
 
 ## Isolated PKG lab and verified Codex intake
 
-The exact lab artifact from `9830064df819267213cccd0000ef32092df2e764` uses
-receipt `org.arexon.lite.setup.lab.mac-arm64-9830064`. Its native user-home
-component contains exactly two non-executable files, the verified ZIP and the
-lab note, under its unique lab path. The expanded distribution contains no
-package scripts. Its only Installer JavaScript checks free storage. The native
-Installer read the current-user domain and the lab choices without executing
-a transaction. The exact lab PKG is unsigned. GUI installation remains an
-operator-controlled step. The [lab procedure](../development/release-artifacts.md#isolated-native-pkg-rehearsal)
-keeps the existing installation and project data outside both phases.
+The previous LAB artifact was excluded from the Finder trial because its
+component BOM entered shared home-directory ancestors. The replacement LAB-LEAF
+uses a new top-level leaf within the current user's home and the separate
+receipt `org.arexon.lite.setup.lab.mac-arm64-leaf-9830064`. Its sealed inner
+rehearsal ZIP still pins application source `9830064df819267213cccd0000ef32092df2e764`.
+
+**LAB Finder staging PASS, 2026-12-20 at 21:17:01 UTC.** An operator completed
+the native Apple Installer wizard on macOS 27.0.1 arm64 (build `26A434`).
+Afterwards, Apple's current-user receipt reported native package version
+`0.1.0` and the planned leaf. The same receipt identifier was absent from the
+system scope. The installed leaf contained exactly the two expected regular
+files. Their bytes matched the pinned archive and note.
+
+| Artifact | Observed SHA-256 |
+| --- | --- |
+| LAB-LEAF PKG | `124bd980868ebd90f9ab88a4d4d4eb1eb62df24c5da892738bbf8faeb7f8cac3` |
+| Installed `LAB.txt` | `2f0fa97995234c139b9d32feb39aa22d854aa49b2f97a5d031c5b5488f4d955e` |
+| Installed `REHEARSAL.zip` | `cfadf7781f77bdddac305dc7524574fa8736e8dde353f4e07405afe059c06e20` |
+
+Before and after snapshots matched for the observed active release, memory,
+profiles, MCP configuration, launchers, dashboard refresh inputs and protected
+home directory metadata. The last process sample before the wizard matched the
+post-install sample. The dashboard output was absent in both snapshots. Evidence
+covers the inert user-home staging transaction. Product activation, system
+dependency installation, LAB removal and graphical product uninstall remain
+separate. See the [lab procedure](../development/release-artifacts.md#isolated-native-pkg-rehearsal).
 
 An isolated ZIP activation with no Codex on PATH performed the optional
 download from OpenAI's original disk image, verified its pinned checksum,
@@ -136,11 +153,23 @@ a digest mismatch refusal, authorized project-data removal, and an update
 from the older ZIP followed by rollback and standard removal. The isolated test
 used its own synthetic project and did not invoke the native graphical wizard.
 
+A follow-up check expanded the exact product PKG at `f3d8b047eb5f`
+(SHA-256 `e065c1b5c51f4d8564de47a5e6af42e0e75d1e1ffe24bc76c9860e3215f37e83`).
+All 26 payload files matched the corresponding ZIP's bytes and file modes.
+The component PackageInfo named the intended user-home leaf and the
+per-revision package identifier. Neither the leaf nor the receipt existed
+at preflight. With a separate HOME and CODEX_HOME, the expanded PKG payload
+installed the application using retained CPython. Its installed uninstall helper
+previewed and removed 92 owned application files, preserving the synthetic
+profile and saved memory. This exercise used the command-line helper and did
+not invoke Apple Installer or display graphical uninstall dialogs.
+
 The graphical prompt is an installed macOS entry for the same guided lifecycle.
-The native macOS GUI transaction, removal of Apple staging receipts, clean OS
-qualification, macOS Intel, Windows and Linux remain open for distribution.
-Guided installation uses process-scoped MCP. Shared dependencies and native
-client history remain outside the uninstaller's removal scope.
+The product PKG Finder transaction, graphical end-to-end removal, removal of
+Apple staging receipts, clean OS qualification, macOS Intel, Windows and Linux
+remain open for distribution. Guided installation uses process-scoped MCP.
+Shared dependencies and native client history remain outside the uninstaller's
+removal scope.
 
 ## Foundation and qualification packages
 
