@@ -107,7 +107,8 @@ Assert-PlainPath $PSScriptRoot
 $required = @('LICENSE','src/arexon_bootstrap.py','src/arexon/contracts/__init__.py',
               'tools/lifecycle.py','tools/update_candidate.py','tools/daily.py','tools/codex_project.py',
               'tools/task_support.py','tools/project_registry.py','tools/project_memory.py',
-              'tools/windows_candidate.py','tools/windows_delivery.py')
+              'tools/windows_candidate.py','tools/windows_delivery.py','src/arexon/__init__.py',
+              'src/arexon/state/__init__.py','src/arexon/contracts/validation.py')
 $registryPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\AreXoN.Lite'
 $systemPowerShell = Join-Path ([Environment]::SystemDirectory) 'WindowsPowerShell\v1.0\powershell.exe'
 

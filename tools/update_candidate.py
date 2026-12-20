@@ -150,7 +150,7 @@ def _check_adapter(lifecycle, profile, expected=None):
     try:
         files = lifecycle.DAILY_ADAPTER_FILES
         if os.name == 'nt':
-            files += ('tools/windows_candidate.py', 'tools/windows_delivery.py')
+            files += lifecycle.WINDOWS_CANDIDATE_FILES
         observed = lifecycle.adapter_inventory(REPO, files)
     except (ValueError, OSError):
         raise UpdateError('ADAPTER_INCOMPLETE') from None

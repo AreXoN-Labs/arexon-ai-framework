@@ -7,12 +7,14 @@ outside the ownership contract.
 """
 import base64
 import ctypes
+from functools import cache
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import stat
+import sys
 import uuid
 
 FORMAT = 'arexon-candidate-switch-ntfs-1'
@@ -45,28 +47,58 @@ def directory_identity(target):
     return info.st_dev, info.st_ino
 
 
-def _stamp(info):
-    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_nlink)
+@cache
+def _backend():
+    # The verified Windows maintenance adapter includes the existing native
+    # state backend. Keep this pre-admission import out of product startup and
+    # of the runtime fingerprint's module search path.
+    if 'arexon' in sys.modules:
+        from arexon.state import _windows_backend
+        return _windows_backend()
+    root = Path(__file__).resolve().parents[1] / 'src'
+    prior = set(sys.modules)
+    sys.path.insert(0, str(root))
+    try:
+        from arexon.state import _windows_backend
+        return _windows_backend()
+    finally:
+        sys.path.remove(str(root))
+        for name in set(sys.modules) - prior:
+            if name == 'arexon' or name.startswith('arexon.'):
+                del sys.modules[name]
+
+
+def _observe(target, limit, *, missing=False, private=False):
+    import msvcrt
+    target = path(target)
+    backend = _backend()
+    parent = backend.directory(target.parent, private)
+    try:
+        try:
+            handle = backend.open(target, private=private, read=True, source=True)
+        except FileNotFoundError:
+            if missing:
+                return None, None
+            raise
+        try:
+            fd = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+        except BaseException:
+            backend.close_handle(handle)
+            raise
+        with os.fdopen(fd, 'rb') as file:
+            before = backend.source_metadata(handle)
+            if before[3] > limit or before[4] != 1 or before[5]:
+                raise ValueError('DENIED_CONTROL')
+            body = file.read(limit + 1)
+            if len(body) != before[3] or backend.source_metadata(handle) != before:
+                raise ValueError('CONTROL_DRIFT')
+            return body, before
+    finally:
+        parent.close()
 
 
 def read(target, limit, *, missing=False):
-    target = path(target)
-    parent = directory_identity(target.parent)
-    try:
-        before = target.lstat()
-    except FileNotFoundError:
-        if missing:
-            return None
-        raise
-    if not _plain(before) or not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > limit:
-        raise ValueError('DENIED_CONTROL')
-    with target.open('rb') as file:
-        body = file.read(limit + 1)
-        after = os.fstat(file.fileno())
-    if (len(body) != before.st_size or _stamp(before) != _stamp(after)
-            or _stamp(before) != _stamp(target.lstat()) or directory_identity(target.parent) != parent):
-        raise ValueError('CONTROL_DRIFT')
-    return body
+    return _observe(target, limit, missing=missing)[0]
 
 
 def encode(config, receipt):
@@ -104,10 +136,8 @@ def digest(raw):
 
 class Session:
     def __init__(self, config, *, initial=False):
-        from arexon.state import _windows_backend
-
         self.config = path(config)
-        self.directory = _windows_backend().directory(self.config.parent, True)
+        self.directory = _backend().directory(self.config.parent, True)
         self.lock = None
         try:
             self._root_id = directory_identity(self.config.parent)
@@ -122,10 +152,8 @@ class Session:
             if metadata[4] != 1 or metadata[5]:
                 raise ValueError('UNSAFE_CANDIDATE_LOCK')
             backend.validate_private(handle)
-            self.frame = read(self.config, MAX_FRAME, missing=initial)
-            self.stamp = None
+            self.frame, self.stamp = _observe(self.config, MAX_FRAME, missing=initial, private=True)
             if self.frame is not None:
-                self.stamp = _stamp(self.directory.file_info(self.config.name))
                 decode(self.frame)
                 self.verify()
         except BaseException:
@@ -146,9 +174,10 @@ class Session:
     def verify(self):
         if directory_identity(self.config.parent) != self._root_id:
             raise ValueError('CONFIG_ROOT_DRIFT')
-        if read(self.config, MAX_FRAME, missing=self.frame is None) != self.frame:
+        frame, stamp = _observe(self.config, MAX_FRAME, missing=self.frame is None, private=True)
+        if frame != self.frame:
             raise ValueError('CONFIG_PRECONDITION_FAILED')
-        if self.stamp is not None and _stamp(self.directory.file_info(self.config.name)) != self.stamp:
+        if stamp != self.stamp:
             raise ValueError('CONFIG_IDENTITY_DRIFT')
 
     def publication_identity(self):
@@ -179,9 +208,9 @@ class Session:
             flags = 0x8 | (0x1 if self.frame is not None else 0)
             if not move(str(staged), str(self.config), flags):
                 raise ctypes.WinError(ctypes.get_last_error())
-            if read(self.config, MAX_FRAME) != output:
+            observed, stamp = _observe(self.config, MAX_FRAME, private=True)
+            if observed != output:
                 raise ValueError('CANDIDATE_PUBLICATION_DRIFT')
-            self.frame = output
-            self.stamp = _stamp(self.directory.file_info(self.config.name))
+            self.frame, self.stamp = observed, stamp
         finally:
             staged.unlink(missing_ok=True)

@@ -36,6 +36,13 @@ DAILY_ADAPTER_FILES = (
 )
 
 
+WINDOWS_CANDIDATE_FILES = (
+    'tools/windows_candidate.py', 'tools/windows_delivery.py',
+    'src/arexon/__init__.py', 'src/arexon/state/__init__.py',
+    'src/arexon/contracts/validation.py',
+)
+
+
 def adapter_inventory(root, filenames=DAILY_ADAPTER_FILES):
     root = Path(root).absolute()
     if root.resolve(strict=True) != root or not root.is_dir():
@@ -46,6 +53,7 @@ def adapter_inventory(root, filenames=DAILY_ADAPTER_FILES):
         if not path.is_relative_to(root) or path.resolve(strict=False) != path:
             raise ValueError(f'Unsafe adapter component: {filename}')
         try:
+            initial = path.lstat()
             fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0))
         except FileNotFoundError:
             raise ValueError(f'Missing adapter component: {filename}') from None
@@ -54,11 +62,17 @@ def adapter_inventory(root, filenames=DAILY_ADAPTER_FILES):
             if not stat.S_ISREG(info.st_mode) or not 1 <= info.st_size <= 1024 * 1024:
                 raise ValueError(f'Invalid adapter component: {filename}')
             raw = stream.read(1024 * 1024 + 1)
+            end = os.fstat(stream.fileno())
             final = path.lstat()
-            if (len(raw) != info.st_size or stat.S_ISLNK(final.st_mode)
-                    or getattr(final, 'st_file_attributes', 0) & 0x400
-                    or (info.st_dev, info.st_ino, info.st_mtime_ns, info.st_ctime_ns)
-                    != (final.st_dev, final.st_ino, final.st_mtime_ns, final.st_ctime_ns)):
+            # Keep each metadata comparison within its native observation API.
+            # Windows fstat and lstat need not expose identical inode data.
+            def stamp(item):
+                return item.st_dev, item.st_ino, item.st_size, item.st_mtime_ns, item.st_ctime_ns
+            if (len(raw) != info.st_size or info.st_size != final.st_size
+                    or any(stat.S_ISLNK(item.st_mode) or getattr(item, 'st_file_attributes', 0) & 0x400
+                           for item in (initial, final))
+                    or stamp(info) != stamp(end) or stamp(initial) != stamp(final)
+                    or os.name != 'nt' and stamp(info) != stamp(final)):
                 raise ValueError(f'Adapter component changed: {filename}')
         result[filename] = 'sha256:' + hashlib.sha256(raw).hexdigest()
     return result
