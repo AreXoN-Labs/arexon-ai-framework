@@ -2,7 +2,10 @@
 
 The [0.1.0a8 local candidate](docs/reports/sm01-local-qualification.md#local-alpha-010a8)
 groups source-checked decision recall and records remaining criteria for all 18
-core capabilities. The accepted central a7 remains the daily installation.
+core capabilities. The controlled central installation now uses a8. The
+[follow-up local checks](docs/reports/sm01-local-qualification.md#central-a8-and-native-development-checks)
+add digest-linked turn receipts and typed MCP validation in the development
+branch.
 
 The [memory recall follow-up](docs/reports/sm01-local-qualification.md#targeted-memory-recall)
 extends opted-in memory with exact, source-checked decision retrieval.

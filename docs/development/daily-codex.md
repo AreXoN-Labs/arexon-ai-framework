@@ -97,6 +97,14 @@ returned thread ID to the manifest. A separately observed client preview can
 confirm the prompt binding; this is a local observation, not cryptographic proof.
 The session log may omit initial user text in paginated history. Do not invent it.
 
+For a prepared job with a project root and exact prompt, `observe` also records
+`job_turn`. A complete matching log can identify a native completed or aborted
+turn. An ambiguous prompt, missing terminal event, conflicting working directory
+or partial log produces `UNKNOWN`. The output binds the manifest, turn and
+session log by digest and saves no prompt text. A turn status alone grants no
+approval, proves no process exit code and does not qualify the result. Older
+manifests without a binding still return the existing metrics.
+
 [Official CLI flags](https://learn.chatgpt.com/docs/developer-commands) and
 [App Server](https://learn.chatgpt.com/docs/app-server) support normal client use,
 explicit model/effort and usage events. The included App Server request builder

@@ -51,6 +51,8 @@ class MCPPipeTests(unittest.TestCase):
         p=self.child();client=MCPStdioClient(p.stdout,p.stdin,allowed_tools=['echo']);client.initialize()
         with self.assertRaises(MCPError):client.call_tool('wait',{})
         result=client.call_tool('echo',{'text':False});self.assertTrue(result['isError'])
+        self.assertEqual(result['structuredContent'],dict(error='INVALID_ARGUMENTS',effects='NOT_INVOKED'))
+        self.assertEqual(result['content'][0]['text'],'Invalid supported tool arguments.')
         self.assertEqual(client.call_tool('echo',dict(text='after'))['structuredContent']['call'],1)
 
     def test_protocol_rejects_before_ready_unknown_resource_and_reused_id(self):

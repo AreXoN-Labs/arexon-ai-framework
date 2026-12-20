@@ -191,7 +191,10 @@ class MCPServer:
                 try:check(params.get('arguments',{}),registration.input_schema,registration.input_schema,{})
                 except (ValueError,TypeError,KeyError,RecursionError):
                     row['state']='INVALID_ARGUMENTS'
-                    return dict(jsonrpc='2.0',id=identifier,result=dict(content=[dict(type='text',text='Invalid supported tool arguments.')],isError=True))
+                    return dict(jsonrpc='2.0',id=identifier,result=dict(
+                        content=[dict(type='text',text='Invalid supported tool arguments.')],
+                        structuredContent=dict(error='INVALID_ARGUMENTS',effects='NOT_INVOKED'),
+                        isError=True))
                 with self._lock:self._callback_calls+=1
                 value=registration.callback(deepcopy(params.get('arguments',{})),ctx)
                 if registration.text_output:

@@ -67,4 +67,70 @@ class SessionMonitorTests(unittest.TestCase):
   self.assertEqual(set(r['start']['params']),{'cwd','model'})
   with self.assertRaises(ValueError):m.appserver_requests(cwd='/project',model='future-model',effort='unknown',prompt='Task',model_catalog=catalog)
 
+ def test_exact_job_turn_receipt_ignores_unrelated_completion_and_duplicate_prompt(self):
+  import hashlib
+  import tempfile
+  prompt='Owner task text'
+  match=hashlib.sha256(prompt.encode()).hexdigest()
+  def event(kind,turn):
+   return line('event_msg',dict(type=kind,turn_id=turn))
+  def context(turn,cwd='/project'):
+   return line('turn_context',dict(turn_id=turn,cwd=cwd))
+  def message(text,*extra,**payload):
+   content=[dict(type='input_text',text=part) for part in (text,*extra)]
+   return line('response_item',dict(type='message',role='user',content=content,**payload))
+  header=line('session_meta',dict(id='thread-1',thread_source='user',source='cli',cwd='/project'))
+  first=[event('task_started','first'),context('first'),message(prompt)]
+  second=[event('task_started','second'),context('second'),message('different'),event('task_complete','second')]
+  cases=[
+   ('COMPLETED',first+[event('task_complete','first')]+second,b''),
+   ('ABORTED',first+[event('turn_aborted','first')],b''),
+   ('UNKNOWN',first+second,b''),
+   ('UNKNOWN',first+[event('task_complete','first')]+[event('task_started','third'),context('third'),message(prompt),event('task_complete','third')],b''),
+   ('UNKNOWN',[message(prompt)]+second,b''),
+   ('UNKNOWN',[first[0], context('first','/elsewhere'), first[2], event('task_complete','first')],b''),
+   ('UNKNOWN',first+[context('first','/elsewhere'),context('first'),event('task_complete','first')],b''),
+   ('UNKNOWN',first[:2]+[message(prompt,turn_id='another'),event('task_complete','first')],b''),
+   ('UNKNOWN',first[:2]+[message(prompt,'extra owner input'),event('task_complete','first')],b''),
+   ('UNKNOWN',first+[event('task_complete','first')],b'{"partial":'),
+  ]
+  with tempfile.TemporaryDirectory() as name:
+   file=Path(name)/'session.jsonl'
+   for expected,records,tail in cases:
+    with self.subTest(expected=expected,records=len(records),tail=bool(tail)):
+     file.write_bytes(b'\n'.join([header,*records])+b'\n'+tail)
+     report=m.observe_file(file,'thread-1',job_prompt_sha256=match,job_project_root='/project')
+     receipt=report['job_turn']
+     self.assertEqual(receipt['status'],expected)
+     self.assertEqual(receipt['turn_id'],None if expected=='UNKNOWN' else 'first')
+     if expected!='UNKNOWN':
+      self.assertEqual(receipt['terminal_event_sha256'],hashlib.sha256(records[3]+b'\n').hexdigest())
+     self.assertNotIn(prompt,json.dumps(report))
+   self.assertNotIn('job_turn',m.observe_file(file,'thread-1'))
+   file.write_bytes(b'\n'.join([*first,event('task_complete','first'),header])+b'\n')
+   report=m.observe_file(file,'thread-1',job_prompt_sha256=match,job_project_root='/project')
+   self.assertEqual(report['job_turn']['status'],'UNKNOWN')
+
+ def test_daily_observe_retains_legacy_metrics_and_rejects_non_object_manifest(self):
+  import subprocess
+  import sys
+  import tempfile
+  with tempfile.TemporaryDirectory() as name:
+   job=Path(name)
+   log=job/'session.jsonl'
+   log.write_bytes(line('session_meta',{'id':'thread-1'})+b'\n')
+   manifest=job/'manifest.json'
+   manifest.write_text(json.dumps(dict(selected_skill_ids=[],selected_agent_ids=[],
+                                      instructions=0,context_bytes=0,created_epoch_us=0)))
+   command=[sys.executable,'-I','-S','-B',str(ROOT/'tools/daily.py'),'observe',
+            '--thread','thread-1','--session-log',str(log),'--job',name]
+   result=subprocess.run(command,capture_output=True,check=True)
+   self.assertNotIn('job_turn',json.loads(result.stdout))
+   manifest.write_text('[]')
+   output=job/'bad.json'
+   result=subprocess.run(command+['--output',str(output)],capture_output=True,check=False)
+   self.assertEqual(result.returncode,1)
+   self.assertEqual(json.loads(result.stdout)['error_class'],'ValueError')
+   self.assertFalse(output.exists())
+
 if __name__=='__main__':unittest.main()

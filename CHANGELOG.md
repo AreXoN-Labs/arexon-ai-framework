@@ -6,6 +6,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Link opt-in job observations to the exact native terminal turn event. Withhold
+  the turn status when the project, prompt or event is ambiguous or incomplete.
+- Return a typed MCP validation result before invoking a tool with invalid
+  arguments, while preserving the operator-readable message.
+
 - Prepare the isolated 0.1.0a8 candidate with grouped exact decision recall.
   Revalidate shared sources once, report per-decision freshness and affected
   citations, and keep the existing single-decision response contract.

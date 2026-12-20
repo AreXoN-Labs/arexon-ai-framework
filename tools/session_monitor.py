@@ -36,9 +36,66 @@ def counts(v):
  if out['cached_input_tokens']>out['input_tokens'] or out['reasoning_output_tokens']>out['output_tokens']:raise ValueError('Invalid subsets')
  return out
 
+
+class JobTurn:
+ def __init__(self,prompt_sha256,project_root):
+  if type(prompt_sha256) is not str or re.fullmatch(r'[0-9a-f]{64}',prompt_sha256) is None:
+   raise ValueError('Job prompt digest required')
+  if type(project_root) is not str or not project_root:
+   raise ValueError('Job project root required')
+  self.prompt_sha256=prompt_sha256
+  self.root=project_root
+  self.active=None
+  self.turn_cwd=None
+  self.conflicting_cwd=False
+  self.match=None
+  self.terminal=None
+  self.ambiguous=False
+
+ def record(self,kind,payload,raw):
+  turn=payload.get('turn_id')
+  if type(turn) is not str or re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',turn) is None:return
+  event=payload.get('type') if kind=='event_msg' else None
+  if event in ('task_started','turn_started'):
+   if turn==self.match:self.ambiguous=True
+   self.active=turn
+   self.turn_cwd=None
+   self.conflicting_cwd=False
+  elif kind=='turn_context' and turn==self.active:
+   cwd=payload.get('cwd')
+   if type(cwd) is not str or self.turn_cwd is not None and cwd!=self.turn_cwd:
+    self.conflicting_cwd=True
+   self.turn_cwd=cwd
+  elif event in ('task_complete','task_completed','turn_complete','turn_completed','turn_aborted'):
+   if turn==self.match:
+    if self.terminal is not None:self.ambiguous=True
+    elif turn==self.active and self.turn_cwd==self.root and not self.conflicting_cwd:
+     status='ABORTED' if event=='turn_aborted' else 'COMPLETED'
+     self.terminal=(status,hashlib.sha256(raw).hexdigest())
+   if turn==self.active:self.active=None
+
+ def prompt(self,digest,payload):
+  if digest!=self.prompt_sha256 or self.active is None:return
+  if 'turn_id' in payload and payload['turn_id']!=self.active:
+   self.ambiguous=True
+   return
+  if self.match is not None and self.match!=self.active:self.ambiguous=True
+  self.match=self.active
+
+ def receipt(self,report,complete):
+  identity=report['session_identity']
+  verified=(complete and report['status']=='OBSERVED' and report['session_role']=='root'
+            and identity['cwd']==self.root and not self.ambiguous and self.terminal is not None)
+  status,terminal=self.terminal if verified else ('UNKNOWN',None)
+  return dict(status=status,turn_id=self.match if verified else None,
+              terminal_event_sha256=terminal,prompt_sha256=self.prompt_sha256,
+              scope='Native turn lifecycle only; process exit and task correctness are unverified')
+
 class SessionMonitor:
- def __init__(self,thread_id,*,metrics_only=False):
+ def __init__(self,thread_id,*,metrics_only=False,job_turn=None):
   if type(thread_id) is not str or re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',thread_id) is None:raise ValueError('Invalid thread identity')
+  self.job_turn=job_turn
+  self.job_header=False
   self.thread=thread_id;self.metrics_only=metrics_only;self.start=time.monotonic_ns();self.usage=None;self.settings={};self.context_info=None
   self.samples=0;self.events=0;self.tests=[];self.errors=[];self.corrections=[];self.invalid=False;self.meta=False;self.completed=False
   self.session_role=None;self.session_kind=None
@@ -74,14 +131,17 @@ class SessionMonitor:
     total=a['tokenUsage']['total']
     p={'type':'token_count','info':{'total_token_usage':{snake:total[camel] for snake,camel in zip(COUNTS,('inputTokens','cachedInputTokens','outputTokens','reasoningOutputTokens','totalTokens'))}}};kind='event_msg'
    if type(p) is not dict:return
+   if self.job_header:self.job_turn.record(kind,p,raw)
    if not self.metrics_only and kind=='event_msg' and p.get('type')=='user_message' and type(p.get('message')) is str:
     if len(self.prompt_pins)>=64:raise ValueError('Prompt limit')
-    self.prompt_pins.add(hashlib.sha256(p['message'].encode()).hexdigest())
+    self._prompt(p['message'],p)
    if not self.metrics_only and kind=='response_item' and p.get('type')=='message' and p.get('role')=='user':
-    for part in p.get('content',[]):
+    content=p.get('content',[])
+    for part in content:
      if type(part) is dict and type(part.get('text')) is str:
       if len(self.prompt_pins)>=64:raise ValueError('Prompt limit')
-      self.prompt_pins.add(hashlib.sha256(part['text'].encode()).hexdigest())
+      exact=p if type(content) is list and len(content)==1 and part.get('type')=='input_text' else None
+      self._prompt(part['text'],exact)
       if 'AREXON-INSTRUCTION-ACQUISITION:BEGIN' in part['text']:self.instruction_pins.add(hashlib.sha256(part['text'].encode()).hexdigest())
    if kind=='response_item' and p.get('type') in ('function_call','custom_tool_call','mcp_tool_call'):
     call_id=p.get('call_id')
@@ -139,6 +199,9 @@ class SessionMonitor:
     self.session_identity=identity;self.meta=True
     self.session_kind=('codex-auto-review' if p.get('thread_source')=='guardian_review'
                        else 'subagent' if role=='child' else 'main' if role=='root' else None)
+    if (self.job_turn is not None and self.events==1 and role=='root'
+        and identity['cwd']==self.job_turn.root):
+     self.job_header=True
     for key in ('cli_version','originator','model_provider'):
      if key in p:self.settings[key]=p[key]
     if not self.metrics_only and p.get('base_instructions') is not None:self.settings['base_instructions_sha256']=pin(p['base_instructions'])
@@ -175,6 +238,10 @@ class SessionMonitor:
     else:self.anonymous_completion=True
   except BaseException:
    self.invalid=True;raise
+ def _prompt(self,text,job_event):
+  digest=hashlib.sha256(text.encode()).hexdigest()
+  self.prompt_pins.add(digest)
+  if self.job_header and job_event is not None:self.job_turn.prompt(digest,job_event)
  def context(self,*,skills,agents,instructions,context_bytes):
   if type(skills) is not list or type(agents) is not list or not all(type(v) is str for v in skills+agents):raise ValueError('Invalid selection')
   if any(type(v) is not int or not 0<=v<=MAX for v in (instructions,context_bytes)):raise ValueError('Invalid context count')
@@ -215,12 +282,14 @@ def appserver_requests(*,cwd,model,effort,prompt,model_catalog=None):
   turn_params={'effort':effort,'input':[{'type':'text','text':prompt}]},
   scope='Bind actual returned threadId before turn/start; inherit platform settings and mandatory instructions; no transport or server launched')
 
-def observe_file(path,thread_id,*,context=None,max_bytes=32*1024*1024):
+def observe_file(path,thread_id,*,context=None,max_bytes=32*1024*1024,
+                 job_prompt_sha256=None,job_project_root=None):
  from pathlib import Path
  import os
  if type(max_bytes) is not int or not 1<=max_bytes<=32*1024*1024:raise ValueError('Snapshot byte bound')
+ job_turn=None if job_prompt_sha256 is None and job_project_root is None else JobTurn(job_prompt_sha256,job_project_root)
  fd=os.open(Path(path),os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
- return _observe_descriptor(fd,thread_id,context=context,max_bytes=max_bytes)
+ return _observe_descriptor(fd,thread_id,context=context,max_bytes=max_bytes,job_turn=job_turn)
 
 
 def _open_beneath(root,relative):
@@ -239,12 +308,12 @@ def _open_beneath(root,relative):
  finally:os.close(current)
 
 
-def _observe_descriptor(fd,thread_id,*,context=None,max_bytes=32*1024*1024,reserve=None,admit_header=None,metrics_only=False):
+def _observe_descriptor(fd,thread_id,*,context=None,max_bytes=32*1024*1024,reserve=None,admit_header=None,metrics_only=False,job_turn=None):
  from pathlib import Path
  import stat,os
  try:
   if type(max_bytes) is not int or not 1<=max_bytes<=32*1024*1024:raise ValueError('Snapshot byte bound')
-  observer=SessionMonitor(thread_id,metrics_only=metrics_only);digest=hashlib.sha256();complete=True
+  observer=SessionMonitor(thread_id,metrics_only=metrics_only,job_turn=job_turn);digest=hashlib.sha256();complete=True
   info=os.fstat(fd)
   if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size>max_bytes:raise ValueError('Invalid session log')
   if reserve is not None:reserve(info.st_size)
@@ -275,6 +344,7 @@ def _observe_descriptor(fd,thread_id,*,context=None,max_bytes=32*1024*1024,reser
  report['complete_snapshot']=complete
  report['snapshot_scope']='Bounded same-opened initial-size snapshot; later growth excluded, partial tail is not a completed record'
  if not complete:report['status']='INCOMPLETE'
+ if job_turn is not None:report['job_turn']=job_turn.receipt(report,complete)
  return report
 
 

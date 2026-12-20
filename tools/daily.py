@@ -497,15 +497,28 @@ def main():
    with args.output.open('x') as out:json.dump(r,out,indent=2);out.write('\n')
    print(json.dumps(r,indent=2));return 2 if r['status']=='INCOMPLETE' else 0
   if args.command=='observe':
-   monitor=load('daily_monitor',REPO/'tools/session_monitor.py');manifest=json.loads((args.job/'manifest.json').read_bytes())
-   r=monitor.observe_file(args.session_log,args.thread,context=dict(skills=manifest['selected_skill_ids'],agents=manifest['selected_agent_ids'],instructions=manifest['instructions'],context_bytes=manifest['context_bytes']))
+   monitor=load('daily_monitor',REPO/'tools/session_monitor.py')
+   with (args.job/'manifest.json').open('rb') as source:manifest_raw=source.read(2097153)
+   manifest=monitor.strict(manifest_raw)
+   if type(manifest) is not dict:raise ValueError('Job manifest requires an object')
+   manifest_sha256=hashlib.sha256(manifest_raw).hexdigest()
+   prompt=manifest.get('prompt');project=manifest.get('project_root')
+   if (prompt is not None and type(prompt) is not str or project is not None and type(project) is not str):
+    raise ValueError('Invalid job prompt or project identity')
+   prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest() if prompt is not None else None
+   binding=dict(job_prompt_sha256=prompt_sha256,job_project_root=project) if prompt and project else {}
+   r=monitor.observe_file(args.session_log,args.thread,context=dict(
+    skills=manifest['selected_skill_ids'],agents=manifest['selected_agent_ids'],
+    instructions=manifest['instructions'],context_bytes=manifest['context_bytes']),**binding)
+   if 'job_turn' in r:r['job_turn']['manifest_sha256']=manifest_sha256
    r['job_linkage']='CALLER_SUPPLIED_UNVERIFIED'
    launch_path=args.job/('launch-confirmed.json' if (args.job/'launch-confirmed.json').exists() else 'launch.json')
    if launch_path.exists():
-    launch=json.loads(launch_path.read_bytes())
-    if launch.get('thread_id')!=args.thread or launch.get('manifest_sha256')!=hashlib.sha256((args.job/'manifest.json').read_bytes()).hexdigest():raise ValueError('Launch binding drift')
-    r['job_linkage']='RECORDED_LAUNCH_AND_OBSERVED_PROMPT' if hashlib.sha256(manifest['prompt'].encode()).hexdigest() in r['user_prompt_sha256'] else 'RECORDED_LAUNCH_PROMPT_NOT_OBSERVED'
-    if launch.get('observed_client_preview_sha256')==hashlib.sha256(manifest['prompt'].encode()).hexdigest():r['job_linkage']='RECORDED_LAUNCH_AND_CLIENT_PREVIEW'
+    with launch_path.open('rb') as source:launch=monitor.strict(source.read(2097153))
+    if type(launch) is not dict:raise ValueError('Job launch record requires an object')
+    if launch.get('thread_id')!=args.thread or launch.get('manifest_sha256')!=manifest_sha256:raise ValueError('Launch binding drift')
+    r['job_linkage']='RECORDED_LAUNCH_AND_OBSERVED_PROMPT' if prompt_sha256 in r['user_prompt_sha256'] else 'RECORDED_LAUNCH_PROMPT_NOT_OBSERVED'
+    if prompt_sha256 is not None and launch.get('observed_client_preview_sha256')==prompt_sha256:r['job_linkage']='RECORDED_LAUNCH_AND_CLIENT_PREVIEW'
     r['job_linkage_source']='Root-recorded native client response, not a cryptographic receipt'
    if r.get('last_record_epoch_us') is not None:r['job_to_last_record_wall_ns']=(r['last_record_epoch_us']-manifest['created_epoch_us'])*1000
    target=args.output or args.job/'usage.json'

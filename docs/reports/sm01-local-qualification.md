@@ -1,7 +1,7 @@
 # SM-01 local qualification and continuity
 
 Scope is retained CPython 3.14.11 on macOS arm64, native Codex CLI 0.179.0,
-and trusted local work. The accepted central 0.1.0a7 and the isolated
+and trusted local work. The accepted central 0.1.0a8 and the isolated
 development payload are separate. See the [accepted daily qualification](daily-codex-qualification.md),
 [full capability register](capability-progress.md), [native-client contract](../architecture/system-design/system-architecture.md#governing-contract-for-native-clients)
 and [operator guide](../user/codex-project.md#disconnect-and-recover). The full
@@ -19,8 +19,8 @@ qualify the stated observations. All 18 formal register entries remain PARTIAL.
 
 | Capability and C1 | Satisfied in the observed scope | C1 still open | C2 evidence and remaining limit |
 | --- | --- | --- | --- |
-| **UCF-001** Task interface. Handle code and document tasks through the same command, deny invalid or unauthorized actions, and link outcomes to evidence. | Native CLI read-only task completed with a recorded outcome. Unsupported arguments and failure before optional startup are covered by local regressions. | An observed code and document pair through the same native command with exact exit/evidence linkage and a native denial. | Earlier native a6 and a7 checks plus source regressions. Review the paired native fixture at the exact candidate. |
-| **UCF-006** Tool contracts. Reject invalid input before invocation and distinguish typed execution and validation outcomes. | Closed C01 and MCP schemas, bounded results and structured local error/refusal cases. Installed batch memory exposes a small, explicit response when its reply is too large. | Equivalent typed checks at every supported native entry point, including client presentation. | Installed stdio and earlier App Server negotiation cover selected tools. Whole native surface remains open. |
+| **UCF-001** Task interface. Handle code and document tasks through the same command, deny invalid or unauthorized actions, and link outcomes to evidence. | The native CLI completed a code and document pair through the same command with observed process exits and turn receipts. An out-of-scope source was refused at the native MCP boundary. | Broader input and write-denial coverage across task entry points. | Native CLI 0.179.0 plus the development observer; exact installed a8 and development behavior remain distinct. |
+| **UCF-006** Tool contracts. Reject invalid input before invocation and distinguish typed execution and validation outcomes. | Native App Server relayed separate typed results for pre-invocation validation and a callback refusal, then accepted a valid call. Installed batch memory retains a bounded oversized-response refusal. | Equivalent typed checks at the remaining supported native entry points. | Development wheel, native App Server and direct stdio regressions. Interactive presentation and the wider native surface remain open. |
 | **UCF-010** Instruction discovery. Enumerate applicable sources in exact order and withhold completeness when effective overrides are unresolved. | Native trusted and untrusted fixture behavior, project-root lookup and scoped AreXoN selection are demonstrated. | Actual ordered nested discovery with conflicting native settings or overrides in a representative project. | Native fixture and registry regressions exist. Review the full effective source list once that fixture runs. |
 | **UCF-011** Bundle manifests. Validate supported versioned manifests and reject unknown mandatory fields and undeclared executables. | Admitted inventory of 840 original resources, pinned bundle paths and explicit rejection tests for undeclared executables. | Confirm manifest and provenance over every supported local import and removal path. | Bundle regressions and admitted library checks cover exact mechanisms. Consolidated operator lifecycle case remains open. |
 | **UCF-012** Skill metadata. Reject invalid names, paths, incompatible schemas and absent mandatory provenance. | Closed catalog and metadata checks cover malformed paths, versions, duplicate aliases, stale pins and mandatory references. | Exercise the malformed license/provenance and version cases through supported operator commands. | Source checks establish schema behavior. Exact operator and client evidence is incomplete. |
@@ -166,8 +166,8 @@ oversized-response fallback. A separate local document/code pair produced two
 task-bound preparation receipts. This verifies preparation and leaves native
 execution and observation open.
 
-The local baseline remains the accepted central a7. The candidate lifecycle
-uses an isolated config for an admitted switch to a8 and rollback to a7. Exact
+The owner accepted the exact wheel for central local use. An isolated config
+exercised an admitted switch to a8 and rollback to a7. Exact
 a6 and a7 archive pins still admit those historical payloads. The installed
 library inventory verified all 840 original resources.
 The exact-wheel BP01 run passed 29/29. Seven installed MCP/FILE tests and two
@@ -176,6 +176,37 @@ isolated update/rollback tests passed. The retained-runtime source group ran
 those skips separately. The other three are Windows-only. Independent review
 confirmed the source scope, single-read compatibility and wire-size refusal
 behavior. Native interactive resume continues to carry its previous limits.
+
+## Central a8 and native development checks
+
+The exact a8 wheel is now active in the controlled macOS installation. The tested
+registry retained 31 profiles with only the enabled profile's displayed version
+changing. The pilot launcher selected its optional tools, the clean launch entry
+exposed no AreXoN server, and cited memory retained its stored bytes and returned
+the same evidence. The central 840-resource inventory was verified. A native
+App Server thread still started with the optional service unavailable. The live
+lifecycle journal resolves the exact a7 rollback target. The successful applied
+rollback was the earlier isolated test.
+
+With the development observer, two read-only fixture tasks used the same
+non-interactive native Codex CLI 0.179.0 command. The code task returned 42 and
+the document task identified the expected value. Both exited 0, matched their
+manifest to an observed completed turn and preserved the fixture files. The
+session logs reported GPT-6.1-Sol with high reasoning. The observer publishes
+digests and the exact native terminal event. Task correctness and process exit
+were verified separately from turn status.
+
+An isolated development build also exposed the new typed MCP validation
+result to the native App Server. Invalid arguments produced `INVALID_ARGUMENTS`
+with `NOT_INVOKED`. A separate out-of-scope source failed inside the callback
+and retained `UNKNOWN` effects. A valid call worked on the same connection.
+These are functional tests. No benchmark or capability-wide quality claim
+follows from them.
+
+The 18 formal capabilities remain PARTIAL. The improved UCF-001 and UCF-006
+evidence applies to the observed local entry points. Public macOS runtime
+qualification and signed distribution, and qualification on other platforms,
+have separate evidence requirements.
 
 ## Optional local order
 
