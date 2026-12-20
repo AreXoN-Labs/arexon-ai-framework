@@ -66,7 +66,7 @@ owned path and trusted interpreter you intend to use for installation:
 The command checks the exact allowlisted package, fingerprints the interpreter
 and checks that the target is absent under an existing ordinary parent. It
 reports the loaded SQLite version and whether it meets the metadata-state
-version floor. A Codex executable on PATH is only a discovery observation.
+version floor. A Codex executable found by native search is only a discovery observation.
 Preflight creates no installation or profiles and grants no trust. An explicit
 install or update repeats its own validation. Keep the report private if used
 with an actual installation. The public release and native integration each

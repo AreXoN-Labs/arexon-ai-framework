@@ -222,7 +222,7 @@ def preflight(wheel, target, expected, *, profile='bp04'):
     return {'status': 'PRECONDITIONS_CHECKED', 'application_version': version,
             'artifact_digest': expected, 'payload_profile': profile,
             'platform': {key: runtime[key] for key in ('os', 'architecture', 'python_version', 'implementation')},
-            'sqlite': sqlite, 'codex_on_path': shutil.which('codex') is not None,
+            'sqlite': sqlite, 'codex_discoverable': shutil.which('codex') is not None,
             'target': 'ABSENT', 'installation': 'NOT_RUN', 'publisher_authentication': 'NOT_RUN',
             'platform_qualification': 'NOT_RUN'}
 
@@ -376,9 +376,11 @@ def main():
         command.add_argument('--sha256', required=True)
         command.add_argument('--payload-profile', choices=tuple(_PAYLOAD_PROFILES), default='bp04')
     rem=sub.add_parser('uninstall');rem.add_argument('--target',required=True)
+    read_only = False
     try:
         if not (sys.flags.isolated and sys.flags.no_site):raise ValueError('Isolated startup required')
         args=parser.parse_args()
+        read_only = args.operation == 'preflight'
         if args.operation == 'uninstall':
             value = uninstall(args.target)
         else:
@@ -390,10 +392,14 @@ def main():
         output({'outcome':'DENIED','exit_code':3,'message':'Lifecycle scope, artifact or ownership validation failed; no global action was requested.'})
         return 3
     except KeyboardInterrupt:
-        output({'outcome':'CANCELLED','exit_code':130,'message':'Installation may be incomplete; preserve the owned target for inspection.'})
+        message = ('Read-only preflight cancelled.' if read_only else
+                   'Installation may be incomplete; preserve the owned target for inspection.')
+        output({'outcome':'CANCELLED','exit_code':130,'message':message})
         return 130
     except Exception:
-        output({'outcome':'FAILED','exit_code':7,'message':'Lifecycle operation failed; preserve the owned target for inspection.'})
+        message = ('Read-only preflight failed.' if read_only else
+                   'Lifecycle operation failed; preserve the owned target for inspection.')
+        output({'outcome':'FAILED','exit_code':7,'message':message})
         return 7
 
 

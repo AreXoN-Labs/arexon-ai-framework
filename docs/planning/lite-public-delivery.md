@@ -33,7 +33,7 @@ Use the [development installer preflight](../user-guide/installation.md#developm
 from each future wrapper after the wrapper authenticates its artifacts. Keep
 wheel admission and update/rollback in the existing tools. A below-floor SQLite
 observation blocks the requested SQLite feature on that runtime. It leaves the
-native client and independent support available. Detection on PATH is not
+native client and independent support available. Executable discovery is not
 project trust, a native connection, or publisher authentication.
 
 The macOS intake already checks an official, notarized PSF installer and can
