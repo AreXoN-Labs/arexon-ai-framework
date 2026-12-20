@@ -115,7 +115,10 @@ class LocalDeliveryTests(unittest.TestCase):
         wrapper = tool('build_macos_pkg')
         archive = self.directory/'fixture.zip'
         with zipfile.ZipFile(archive, 'w') as zip:
-            zip.writestr(wrapper.ROOT+'/../unowned.txt', 'synthetic data')
+            entry = zipfile.ZipInfo(wrapper.ROOT+'/../unowned.txt')
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            zip.writestr(entry, 'synthetic data')
         with self.assertRaisesRegex(ValueError, 'verified SHA-256'):
             wrapper.archive_contents(archive, 'sha256:'+'1'*64)
         with self.assertRaisesRegex(ValueError, 'Unsupported archive entry'):

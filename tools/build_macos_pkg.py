@@ -14,6 +14,7 @@ from xml.etree import ElementTree as XML
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lifecycle
 import macos_delivery as delivery
 
 ROOT = 'AreXoN Lite macOS arm64'
@@ -55,10 +56,15 @@ def archive_contents(source, pin):
     if (not re.fullmatch(r'[0-9][A-Za-z0-9.+]{0,80}', version)
             or not re.fullmatch(r'[a-f0-9]{40}', manifest['source'])):
         raise ValueError('Invalid ZIP version or source revision')
-    if manifest['wheel'] not in contents or delivery.digest(contents[manifest['wheel']]) != manifest['sha256']:
+    wheel = manifest['wheel']
+    if not re.fullmatch(r'arexon_ai_framework-[A-Za-z0-9.+]+-py3-none-any\.whl', wheel):
+        raise ValueError('Invalid application wheel name')
+    adapters = lifecycle.DAILY_ADAPTER_FILES + delivery.EXTRA_COMPONENTS
+    if set(contents) != required | {wheel} | {'adapter/'+name for name in adapters}:
+        raise ValueError('The ZIP contains missing or unexpected delivery files')
+    if delivery.digest(contents[wheel]) != manifest['sha256']:
         raise ValueError('The application wheel differs from the ZIP manifest')
-    if {name.removeprefix('adapter/'): delivery.digest(body)
-        for name, body in contents.items() if name.startswith('adapter/')} != manifest['adapter']:
+    if {name: delivery.digest(contents['adapter/'+name]) for name in adapters} != manifest['adapter']:
         raise ValueError('The adapter inventory differs from the ZIP manifest')
     return contents, manifest
 
