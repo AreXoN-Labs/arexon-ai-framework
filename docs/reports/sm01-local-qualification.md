@@ -381,6 +381,12 @@ arm64 and the existing 840-resource payload. Its test wheel digest was
 `sha256:020a47b4ada3385a698b584fb131a38f35ee184bce8916aee93bd6566b8db01d`.
 This build leaves the centrally accepted a9 installation selected.
 
+The retained offline run on that revision collected 905 cases across 12 groups.
+It passed 902, with three Windows-only exclusions and zero failures. The groups
+cover 105 admitted BP02–BP04 operators, 706 source and maintainer checks, 74
+current-install checks and 20 previous-to-current lifecycle checks. This
+aggregate leaves the manifest-specific 654-entry suite outside its denominator.
+
 - Explicit owner notes can be staged together. Their cited paths share one
   staging observation, and publication still rechecks source freshness and
   the stored generation. Invalid input does not stage a prefix of the batch.
