@@ -9,8 +9,9 @@ runtime and package and connects a trusted project with one explicit action.
 
 The [guided macOS arm64 archive](../user-guide/macos-lite-delivery.md) reuses the
 existing daily-local lifecycle. Its [local rehearsal evidence](../reports/public-status.md#guided-macos-arm64-delivery)
-does not close the clean-system, publisher authentication, exact runtime
-redistribution or official release gates.
+does not close the clean-system, publisher authentication or official release
+gates. The download-first recipe keeps the exact PSF package out of AreXoN
+redistribution.
 
 ## Existing foundations
 
@@ -26,14 +27,24 @@ redistribution or official release gates.
 
 | Platform | Proposed delivery | Qualification before offering |
 | --- | --- | --- |
-| macOS arm64 | Preserve the existing PSF package intake and owned lifecycle. Decide between a signed PKG wrapper and a guided delivery that keeps the vendor package intact. Reuse the versioned launcher and wheel-manifest verification. | Verify vendor runtime and SQLite, package signing/notarization for the chosen path, fresh install, explicit project integration, update, rollback and uninstall. |
+| macOS arm64 | Guided ZIP and authenticated Terminal paths. Reuse the owned lifecycle and fetch the pinned PSF package directly. Optional Apple-signed PKG can be considered independently. | Test both public artifact routes and first task on a clean macOS guest with the authenticated archive. |
+| macOS Intel | Reuse the lifecycle and release trust protocol. Add architecture selection, exact native Python/SQLite verification and x64 client discovery. | Installer and native client qualification on Intel hardware or equivalent eligible x64 environment. NOT_RUN. |
 | Windows x64 | Use a signed MSI or EXE wrapper around the same versioned lifecycle and verified runtime. Keep application state on an approved local NTFS path. | Installed BP01–BP04 hosted tests passed with explicit NTFS at `d0ab724`. Verify installer privilege scope, runtime load identity, packaging trust and the native client workflow separately. |
-| Linux | Use a signed distro-specific package or a verified local installer for a defined distribution and architecture. Prefer a qualified runtime and SQLite provider or an isolated distributable pair. | Verify native library provenance, permissions, upgrade/rollback, local filesystem limits and client integration on each promised distro and architecture. |
+| Linux x64 | Reuse the archive protocol and lifecycle with a distribution-specific adapter and a pinned user-space runtime/SQLite selection. | Verify loader, libc/SQLite, ownership, failure recovery and first client task. NOT_RUN. |
+| Linux arm64 | Reuse the Linux adapter structure with its own native artifact manifest and target identifier. | Verify architecture-specific dependencies, isolation and actual client startup before offering. NOT_RUN. |
 
 The packaging format and publisher identity have separate acceptance.
 The decision authorizes neither a system installation nor a signing key.
 
 ## Shared preflight and platform wrappers
+
+The common contract owns release authenticity, wheel admission, owned install,
+atomic selection, rollback, preserved data and uninstall. The system adapter
+owns target and tool detection, official dependency acquisition, the privilege
+prompt and runtime/filesystem probes. Client setup owns native client discovery,
+explicit project consent and configuration scoped to the launched process.
+Reuse these boundaries for Windows and Linux after the macOS arm64 gate.
+Only the macOS arm64 target is selected by the current bootstrap.
 
 Use the [development installer preflight](../user-guide/installation.md#development-lite-preflight)
 from each future wrapper after the wrapper authenticates its artifacts. Keep
@@ -84,12 +95,12 @@ AreXoN runtime and the authenticated platform wrapper.
 
 | Publisher and trust path | Costs and prerequisites | Boundary |
 | --- | --- | --- |
-| Apple Developer ID Installer under a verified individual or organization | Apple Developer Program lists USD 99/year, with regional variation. Verify enrollment identity, choose the public publisher name, use the Installer certificate, notarize and validate on a clean macOS system. | Native Gatekeeper/package trust. The upstream Python Software Foundation signature stays separate. [Apple program enrollment](https://developer.apple.com/help/account/membership/program-enrollment/) · [Developer ID](https://developer.apple.com/help/account/certificates/create-developer-id-certificates/) · [Notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) |
+| Apple Developer ID Installer under a verified individual or organization | An optional future addition. Apple Developer Program lists USD 99/year, with regional variation. Verify enrollment identity, choose the public publisher name, use the Installer certificate, notarize and validate on a clean macOS system. | Native Gatekeeper/package trust. The upstream Python Software Foundation signature stays separate. [Apple program enrollment](https://developer.apple.com/help/account/membership/program-enrollment/) · [Developer ID](https://developer.apple.com/help/account/certificates/create-developer-id-certificates/) · [Notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) |
 | Windows Public Trust Authenticode using Azure Artifact Signing | Microsoft lists USD 9.99/month for Basic before regional charges. Confirm region and publisher eligibility, official identity validation and a controlled release workflow. A traditional CA-issued code-signing certificate is another option with provider-specific costs. | Sign the Windows wrapper and validate the native trust chain. SmartScreen reputation is an independent result. [Microsoft signing options](https://learn.microsoft.com/windows/apps/package-and-deploy/code-signing-options) · [Azure pricing](https://azure.microsoft.com/en-us/products/artifact-signing/) |
 | Detached manifest with an independently distributed OpenSSH public key | Existing verification approach supports an explicit signer and namespace. There is no CA subscription in this design. Budget for secure custody, separate key distribution, revocation and rotation. | Suitable for a controlled channel that already trusts the pinned key. It does not satisfy native Apple or Windows signing. |
 | Sigstore OIDC or a signed distribution repository for Linux and manifest provenance | OIDC requires a release identity with an exact issuer/workflow binding, bundle verification and an available trusted verifier. The open-source option does not require the project to buy a signing certificate. Hosted services, CI, distro signing and key custody can carry separate costs. | Portable artifact provenance or distribution-specific repository trust. Neither creates native `.pkg` or `.msi` signatures. [Sigstore signing](https://docs.sigstore.dev/cosign/signing/signing_with_blobs/) · [Sigstore verification](https://docs.sigstore.dev/cosign/verifying/verify/) |
 
 Decide the publisher identity and trust path before creating credentials or
-submitting artifacts. For Codex-first macOS distribution, prefer the native
-Developer ID Installer path if the owner accepts the membership and public
+submitting artifacts. For Codex-first macOS distribution, use the detached-signature route. The
+optional native Developer ID Installer path remains available if the owner accepts the membership and public
 identity. Keep a separate manifest trust decision for non-platform artifacts.

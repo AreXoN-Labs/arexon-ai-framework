@@ -2,8 +2,11 @@
 
 import importlib.util
 import json
+import os
+import platform
 from pathlib import Path
 import plistlib
+import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -91,6 +94,21 @@ class LocalDeliveryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'selected release candidate'):
                 release.prepare_signing_request(wheel, '1'*40, destination)
         self.assertFalse(destination.exists())
+
+    @unittest.skipUnless(platform.system() == 'Darwin' and platform.machine() == 'arm64',
+                         'Actual public bootstrap target')
+    def test_terminal_bootstrap_refuses_missing_trust_and_bad_tag_before_download(self):
+        command = ['/bin/sh', str(ROOT/'tools/install_lite.sh')]
+        env = dict(os.environ, HOME=str(self.directory))
+        for tag, message in (('v0.1.0-alpha.4', 'trusted publisher allowed_signers'),
+                             ('v0.1.0-alpha.4\nunexpected', 'unsupported character')):
+            with self.subTest(tag=tag):
+                result = subprocess.run(command+[tag, 'install'], env=env, text=True,
+                                        capture_output=True, timeout=5)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(message, result.stderr)
+                self.assertNotIn('Downloading', result.stdout)
+                self.assertEqual(list(self.directory.iterdir()), [])
 
     def test_runtime_choices_only_select_the_standard_framework(self):
         release=tool('macos_release')

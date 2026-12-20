@@ -1,35 +1,97 @@
-# AreXoN Lite guided delivery for macOS arm64
+# Install AreXoN Lite on macOS arm64
 
-This archive contains a Lite wheel, its complete adapter tree, and the unchanged
-CPython 3.14.11 installer from the Python Software Foundation. Use this archive
-only after separately authenticating the distribution. A checksum delivered
-inside the archive checks consistency. Publisher authentication starts outside
-the archive. The current development ZIP is an unsigned rehearsal artifact.
+The ZIP includes the Lite application, its library and four launcher commands.
+It installs under your user account. The guided setup uses a pinned Python from
+python.org with SQLite already included. If the required Python is missing,
+macOS Installer may ask for an administrator. A compatible official framework
+already installed is reused. An incompatible framework is left for its
+administrator to resolve. The installer leaves independent Python versions and
+Codex installations in place.
 
-## Install
+## Before you start
 
-1. Extract the authenticated archive as a directory. Keep the unpacked files
-   together and open **Install AreXoN Lite.command**.
-2. If the required system Python is absent, the launcher verifies the vendor
-   checksum, signature and Gatekeeper assessment and offers to open Apple
-   Installer. Follow the vendor prompts. Select only **Python Framework** in the vendor's Customize screen.
-   The vendor's default choices can install optional shell and system
-   integration files. Reopen the AreXoN command if macOS
-   leaves the Terminal command waiting after the vendor installation. The setup
-   checks the installed Python framework and SQLite before creating AreXoN files.
-   An incompatible existing framework requires a separate administrator decision.
-3. Choose `install`. Open **AreXoN Lite.command** in
-   `~/Library/Application Support/AreXoN Lite`. Choose **Enable a Codex project**
-   and confirm the exact directory. This uses the existing process-scoped
-   project manager. It does not write the global Codex configuration. Codex
-   must already be installed to enable the project; the local application can
-   be installed before Codex.
+Use an Apple silicon Mac. Install the supported Codex CLI from
+[its official channel](https://developers.openai.com/codex/cli/) if you want to
+enable a project. Sign in through Codex before the first task. AreXoN uses
+the installed client and its own security and sign-in controls. Codex is optional
+for installing the framework and browsing the available tooling.
 
-The manager can open a registered project, list profiles, create the passive
-Performance Dashboard, or run native Codex. Project support remains optional
-and requires the user's choice. To retain or search cited facts, use the
-optional memory command with 1–24 explicit project-relative source paths and a
-project ID from the manager. For example, from a Terminal window:
+Obtain the release tag and the publisher's `allowed_signers` file from an
+independent authenticated channel. The file identifies the approved key under the
+principal `arexon-lite-release`. Place it at
+`~/.config/arexon-lite/allowed_signers`. The release asset, its sidecar and a key
+delivered solely by the same download do not establish independent trust.
+The repository publishes neither installer assets nor a publisher key in this
+development stage.
+
+## Install from a downloaded ZIP
+
+Download `AreXoN-Lite-macOS-arm64.zip` from the exact GitHub Release. Use
+the authenticated bootstrap described below to verify the whole archive
+before opening it.
+
+```sh
+sh /path/to/verified/install_lite.sh RELEASE_TAG verify /path/to/AreXoN-Lite-macOS-arm64.zip
+```
+
+Extract the verified ZIP and open **INSTALL.command**. Choose a Codex project
+folder or press Return to skip. If asked to install Python, the command confirms
+the original package's checksum and signature before showing the consent prompt.
+Choose **Python Framework** only in the vendor's Customize screen, finish setup
+and quit Installer. Follow macOS trust controls. If Finder cannot open the
+launcher, the authenticated Terminal intake below is available with the same
+owned application lifecycle.
+
+## Install or update from Terminal
+
+After bootstrap verification, the following command fetches the exact matching
+asset, checks the publisher signature and the ZIP digest, and starts intake.
+Omit the project path to choose later. For an update, use `update` in place
+of `install`.
+
+```sh
+sh /path/to/verified/install_lite.sh RELEASE_TAG install "$PWD"
+```
+
+To acquire the bootstrap itself from a future release, obtain the approved
+release tag independently, then verify its detached signature before execution.
+The first-time publisher setup above still applies. The following is one Terminal
+command. Replace the placeholder tag.
+
+```sh
+( set -eu
+  umask 077
+  tag=RELEASE_TAG
+  base="https://github.com/AreXoN-Labs/arexon-ai-framework/releases/download/$tag"
+  temp=$(/usr/bin/mktemp -d /private/tmp/arexon-bootstrap.XXXXXXXX)
+  trap '/bin/rm -rf -- "$temp"' EXIT
+  for file in install_lite.sh install_lite.sh.sig; do
+    /usr/bin/curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+      --connect-timeout 15 --max-time 60 --max-filesize 32768 --output "$temp/$file" "$base/$file"
+  done
+  /usr/bin/ssh-keygen -Y verify -f "$HOME/.config/arexon-lite/allowed_signers" \
+    -I arexon-lite-release -n arexon-lite-bootstrap-v1 -s "$temp/install_lite.sh.sig" \
+    < "$temp/install_lite.sh"
+  /bin/sh "$temp/install_lite.sh" "$tag" install "$PWD"
+)
+```
+
+For a closed rehearsal, match the exact archive SHA-256 supplied through the
+trusted test channel. A checksum inside the ZIP checks consistency after
+verification. It cannot authenticate the publisher.
+
+## First project and optional tools
+
+Open **AreXoN Lite.command** under
+`~/Library/Application Support/AreXoN Lite`. Choose **Enable a Codex project**
+and confirm the exact directory. This uses a process-scoped profile. Start
+registered projects from the manager. The ordinary Codex launcher remains
+available with its original configuration.
+
+The manager opens a registered project, lists profiles, refreshes the passive
+Performance Dashboard, or opens native Codex. Memory is optional. It can
+store and retrieve explicit facts with cited paths. The project workspace,
+preferences, reports and memory belong to the user.
 
 ```sh
 LITE="$HOME/Library/Application Support/AreXoN Lite/AreXoN Lite.command"
@@ -40,52 +102,29 @@ LITE="$HOME/Library/Application Support/AreXoN Lite/AreXoN Lite.command"
 "$LITE" dashboard -- --since 2026-01-01
 ```
 
-The facts file is the existing AreXoN memory input, a JSON array with objects
-containing `id`, `text`, and `sources`. It can contain private information.
-Keep it outside any public distribution. The dashboard reads native Codex logs
-locally, limits observations, and writes a single private report which the menu
-can refresh. Missing measurements remain unknown. Memory and dashboard do not
-request model turns. Project memory stays on demand; the package does not
-automatically inject the memory file into Codex.
+The facts file is a JSON array with objects containing `id`, `text`, and
+`sources`. It can contain private information. The dashboard reads native Codex
+logs locally and writes a single private report. Project memory stays on demand.
 
 ## Update, roll back and uninstall
 
-Authenticate and extract the next archive, then open its installer and choose
-`update`. The current application remains selected until the new version is
-admitted, its adapter manifest matches, and its CLI starts. An existing Codex
-process keeps its configured optional tools. The manager obtains fresh project
-consent when a changed version changes the project pin. This is an explicit
-confirmation, without editing MCP files. Use the manager's **Roll back** action
-to select the preserved previous release while the update receipt still
-describes it. A rollback keeps both payloads. Updating from the same
-archive then requires removal of its retained candidate using the owned
-lifecycle, or a separately verified new archive. Keep incomplete targets and
-receipts for inspection. This path expects the same admitted bootstrap across
-the upgrade. A changed bootstrap requires separately verified migration.
-Return to the ordinary Codex launcher at any time. The manager's
-standalone **Open native Codex** action also works during adapter failures.
+Authenticate and extract the next ZIP, then use **UPDATE.command**. The current
+application remains selected until the new version is admitted, its adapter
+manifest matches and its CLI starts. An existing Codex process keeps its
+configured optional tools. The manager obtains fresh project consent when a
+changed version changes the project pin.
 
-Finish any work using the installed tooling before choosing **Uninstall owned
-applications**. The uninstall uses the wheel lifecycle ownership checks. It
-keeps modified or unrelated files, project profiles, configuration, memory,
-reports and the manager files under the private state directory. It does not
-remove the vendor-installed Python framework or modify other installations.
-A partial operation retains its evidence for inspection. Do not retry an
-interrupted update by deleting its receipt or directories.
+Use **ROLLBACK.command** to select the previous version while the update
+receipt still describes it. Both payloads are retained. Before updating again
+with the same archive, resolve the retained candidate through the owned lifecycle
+or use a separately verified new archive. A changed bootstrap requires separately
+verified migration. Keep interrupted targets and receipts for inspection.
 
-## Authentication and release gate
+Finish sessions using this installation before opening **UNINSTALL.command**.
+Confirm removal of its owned application payloads. Modified and unrelated files,
+project configuration, memory, reports and the manager files are retained. The
+Python framework remains under the vendor's lifecycle.
 
-For a controlled channel without an Apple certificate, verify the entire
-archive with a detached signature against a separately distributed,
-independently trusted publisher key before extraction or execution. This route
-does not provide an Apple notarization ticket or a Gatekeeper publisher identity
-for the AreXoN launcher. Do not disable Gatekeeper or strip quarantine. A public
-macOS Installer package distributed outside the Mac App Store should use an
-owner-approved Developer ID Installer identity and Apple notarization.
-Keep the PSF signature independent. Owner release approval, signing and testing
-on a clean supported macOS image remain separate from an isolated user-home
-rehearsal.
-
-See [Apple's packaging guidance](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution),
-[Apple's notarization guidance](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution),
-and the [PSF macOS runtime guide](https://docs.python.org/3.14/using/mac.html).
+See THIRD-PARTY-NOTICES.md in the ZIP or the [delivery notices](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/main/docs/legal/macos-lite-delivery-notices.md),
+[PSF macOS runtime guide](https://docs.python.org/3.14/using/mac.html) and
+[Apple's app trust guidance](https://support.apple.com/en-us/102445).

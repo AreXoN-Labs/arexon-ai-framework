@@ -6,6 +6,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Prepare the four macOS arm64 ZIP commands and authenticated Terminal intake
+  around one owned lifecycle. Fetch the pinned PSF package directly by default
+  and keep the exact inclusion option for private rehearsal.
+
 - Assemble a guided macOS arm64 archive with the official PSF runtime,
   daily-local application and exact client adapter inventory. Recheck adapter
   completeness before a candidate becomes active. Keep project setup, memory
