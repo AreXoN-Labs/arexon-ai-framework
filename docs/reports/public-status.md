@@ -44,8 +44,8 @@ GUI qualification remain open. [Daily Codex integration](https://github.com/AreX
 
 The [87-capability research catalog](../research/unified-capabilities/unified-capability-catalog.md)
 describes the requirements. The machine-readable files below reproduce the
-reviewed Lite development assessment at `2e8c49b`. Treat each row as a
-snapshot of that development evidence. Use the version channels above to
+reviewed Lite development assessment at `2e8c49b`. Later scoped hosted
+observations are annotated in the rows they affect. The version channels above
 identify what the currently published package contains.
 
 | Assessment | Data | Explanation |
