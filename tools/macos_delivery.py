@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import sqlite3
 import stat
 import subprocess
@@ -141,7 +142,7 @@ def candidate(bundle):
     return manifest, adapter, wheel
 
 
-def validate_runtime(adapter, bundle, home, rehearsal):
+def validate_runtime(adapter, package, home, rehearsal):
     if sys.platform != 'darwin' or platform.machine() != 'arm64' or sys.version_info[:3] != (3, 14, 11):
         raise ValueError('This delivery requires macOS arm64 and CPython 3.14.11')
     if sqlite3.sqlite_version_info < (3, 51, 3):
@@ -153,7 +154,7 @@ def validate_runtime(adapter, bundle, home, rehearsal):
         if Path(sys.executable).resolve(strict=True) != PSF_PYTHON.resolve(strict=True):
             raise ValueError('Run intake with the verified PSF framework interpreter')
         release = module(adapter/'tools/macos_release.py')
-        release.verify_installed_runtime(bundle/PACKAGE)
+        release.verify_installed_runtime(package)
 
 
 def install_adapter(home, manifest, source):
@@ -229,9 +230,9 @@ def adapter_guard(adapter, manifest, pointer_name):
     return recheck
 
 
-def change(home, bundle, operation, rehearsal):
+def change(home, bundle, operation, rehearsal, runtime_package=None):
     manifest, source, wheel = candidate(bundle)
-    validate_runtime(source, bundle, home, rehearsal)
+    validate_runtime(source, runtime_package or bundle/PACKAGE, home, rehearsal)
     if home.resolve(strict=False) != home:
         raise ValueError('Refusing to use a redirected installation directory')
     ancestor = next(parent for parent in home.parents if parent.is_dir())
@@ -396,6 +397,10 @@ def dashboard(home, args):
 
 def project_setup(home, root):
     root = root.resolve(strict=True)
+    if shutil.which('codex') is None:
+        print('Codex CLI was not found. The Lite application is installed. '
+              'Install Codex from its official channel, then enable the project in the manager.')
+        return
     if not sys.stdin.isatty() or input(f'Enable optional AreXoN support for {root}? [y/N] ').strip().lower()!='y':
         return
     key = 'project-' + hashlib.sha256(os.fsencode(root)).hexdigest()[:16]
@@ -442,6 +447,7 @@ def menu(home):
 def main():
     parser=argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--state-dir',type=Path,default=DEFAULT_HOME)
+    parser.add_argument('--runtime-package',type=Path,help='Exact vendor installer used for runtime verification')
     parser.add_argument('--rehearsal',action='store_true',help='Use retained runtime in an isolated HOME')
     sub=parser.add_subparsers(dest='operation')
     for operation in ('install','update'):
@@ -462,7 +468,7 @@ def main():
         if not (sys.flags.isolated and sys.flags.no_site):
             raise ValueError('Use Python in isolated, no-site mode')
         if args.operation in ('install','update'):
-            change(home,Path(__file__).resolve().parents[2],args.operation,args.rehearsal)
+            change(home,Path(__file__).resolve().parents[2],args.operation,args.rehearsal,args.runtime_package)
             if args.project is not None:
                 project_setup(home,args.project)
         else:

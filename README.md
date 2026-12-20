@@ -79,11 +79,12 @@ resume. Public GitHub archives remain on Alpha 3.
 
 ## macOS arm64 guided installer
 
-The [guided installer](docs/user-guide/macos-lite-delivery.md) assembles the
-daily-local wheel, client adapters and pinned PSF Python installer. It provides
-per-user intake, Codex project setup, optional cited memory and a passive
-dashboard. See the guide for the distinction between an unsigned development
-archive and an authenticated public pre-release.
+The [macOS arm64 guide](docs/user-guide/macos-lite-delivery.md) describes the
+guided ZIP and authenticated one-command Terminal intake. Both use the same
+per-user lifecycle and obtain pinned Python directly from its publisher.
+Project registration, cited memory and the dashboard remain optional.
+See the [delivery checklist](docs/planning/lite-public-delivery.md) for trusted
+publisher setup and current qualification.
 
 ## Architecture and evidence
 

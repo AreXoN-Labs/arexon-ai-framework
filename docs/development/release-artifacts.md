@@ -146,13 +146,36 @@ macOS interpreter and the provenance JSON from the existing wheel build.
 ```sh
 "$RETAINED_PYTHON" -I -S -B tools/build_macos_delivery.py \
   --artifact /absolute/path/to/wheel-build.json \
-  --python-package /absolute/path/to/python-3.14.11-macos11.pkg \
   --output /absolute/path/to/AreXoN-Lite-macOS-arm64.zip
 ```
 
-The assembler checks the pinned PSF package in the macOS trust system, compares
-the adapter and launcher bytes with the pinned Git revision, and reports the
-version, source revision and archive SHA-256. The included Python package is
-unmodified and retains its upstream notices and Apple signature. The AreXoN
-archive remains unsigned. The [installation guide](../user-guide/macos-lite-delivery.md)
-describes the separate trust requirement and local verification limits.
+The assembler compares launchers, adapters and notices with the pinned Git
+revision and reports the version, source revision and archive SHA-256. The
+download-first archive retains the exact vendor locator and integrity checks.
+Use `--python-package /absolute/path/to/python-3.14.11-macos11.pkg` only for a
+private offline rehearsal. That form checks the vendor package in the macOS
+trust system and embeds its original bytes.
+
+### Public authentication protocol
+
+The intended release assets are `AreXoN-Lite-macOS-arm64.zip`,
+`AreXoN-Lite-macOS-arm64.zip.sha256`, its detached `.sig`,
+`install_lite.sh` and its detached `.sig`. The external ZIP manifest has
+exactly two lines and a line ending after each:
+
+```text
+release RELEASE_TAG
+64-lowercase-hex-digits  AreXoN-Lite-macOS-arm64.zip
+```
+
+Sign the external ZIP manifest with the owner-approved key using OpenSSH
+namespace `arexon-lite-release-v1`. Sign the exact bootstrap bytes under the
+separate namespace `arexon-lite-bootstrap-v1`. The independently delivered
+`allowed_signers` file maps the `arexon-lite-release` principal to the approved
+publisher key. The installer fetches no trust key from the release. Preserve
+tag, archive digest and reviewed source as one published unit. Only the owner
+can approve key creation, actual signing and release publication.
+
+This path requires no Apple Developer Program account. The separate PSF package
+retains its native Apple trust. Gatekeeper remains enabled. A standalone signed
+and notarized PKG remains an optional downstream packaging choice.

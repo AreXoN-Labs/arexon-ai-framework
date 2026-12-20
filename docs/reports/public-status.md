@@ -56,6 +56,35 @@ redistribution and notices review, and owner release authorization remain open.
 The [installation guide](../user-guide/macos-lite-delivery.md) documents the
 current route and trust requirements.
 
+## Download-first closed macOS arm64 candidate
+
+The exact closed-test ZIP, assembled from
+`bb9331e43c97c5003698d68cf9e05020c1cd143f`, has SHA-256
+`9a4500d7df59f5c3fed1e3222a97fca045b123aa3fb068e23de1369670ef5cc4`.
+It contains 25 files, four lifecycle commands, 840 original MIT library entries
+and the delivery notices. The default archive contains no Python binaries.
+The supplied Terminal bootstrap checks a release-tag-bound archive signature
+using an independently provisioned OpenSSH publisher key before extraction.
+The local intake rejects missing trust before any download. The live signed
+GitHub route remains pending publisher identity and release authorization.
+
+The original PSF package was inspected by component and downloaded through the
+exact closed-test command. The run verified its native signature and notarization,
+then declined the native Installer prompt. It took 1.70 seconds through refusal.
+See the [delivery notices](../legal/macos-lite-delivery-notices.md) for the exact
+artifact's redistribution boundary.
+
+An isolated user-home rehearsal on a Mac with a retained runtime measured
+3.577 seconds for AreXoN application installation and 1.170 seconds for project
+registration and process-scoped Codex setup. These single observations do not
+include installing Python, first-time Codex sign-in or human interaction.
+Local update took 5.169 seconds and rollback took 3.460 seconds. Owned uninstall
+kept the registry, cited memory, dashboard and an unrelated test file.
+The installed adapter negotiated MCP and returned support in 1.072 seconds.
+Codex CLI 0.179.0 confirmed the effective profile. The separate test home was
+signed out of Codex. The model-backed task and full test on a clean macOS
+guest remain NOT_RUN.
+
 ## Foundation and qualification packages
 
 | Package | Observed delivery and limits |

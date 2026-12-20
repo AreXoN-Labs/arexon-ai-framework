@@ -28,12 +28,15 @@ def build(artifact, python_package, destination):
     if version != build_record['version']:
         raise ValueError('Build record version differs from wheel')
     delivery.storage(destination.absolute().parent)
-    macos_release.verify_runtime(python_package)
+    if python_package is not None:
+        macos_release.verify_runtime(python_package)
     adapters = lifecycle.DAILY_ADAPTER_FILES + delivery.EXTRA_COMPONENTS
     manifest = dict(format=1,wheel=wheel.name,sha256=pin,source=head,version=version,
                     adapter=lifecycle.adapter_inventory(ROOT, adapters))
     sources = {}
-    for path in (*adapters, 'tools/macos_install.command', 'docs/user-guide/macos-lite-delivery.md'):
+    extras = ('tools/macos_install.command', 'docs/user-guide/macos-lite-delivery.md',
+              'docs/legal/macos-lite-delivery-notices.md')
+    for path in (*adapters, *extras):
         raw = delivery.read(ROOT/path, 1024*1024)
         committed = subprocess.check_output(['git','-C',str(ROOT),'show',f'{head}:{path}'])
         if raw != committed:
@@ -42,20 +45,27 @@ def build(artifact, python_package, destination):
     for name in adapters:
         if delivery.digest(sources[name]) != manifest['adapter'][name]:
             raise ValueError(f'Adapter changed during assembly: {name}')
-    package = delivery.read(python_package, 100_000_000)
-    if hashlib.sha256(package).hexdigest() != macos_release.RUNTIME_SHA256:
-        raise ValueError('Python package changed after vendor verification')
     wheel_body = delivery.read(wheel, 8_388_608)
     if delivery.digest(wheel_body) != pin:
         raise ValueError('Wheel changed after lifecycle verification')
     content = {'adapter/'+path: sources[path] for path in adapters}
     content.update({
-        'Install AreXoN Lite.command': sources['tools/macos_install.command'],
         'INSTALL.md': sources['docs/user-guide/macos-lite-delivery.md'],
-        delivery.PACKAGE: package,
+        'LICENSE': sources['LICENSE'],
+        'THIRD-PARTY-NOTICES.md': sources['docs/legal/macos-lite-delivery-notices.md'],
         wheel.name: wheel_body,
         'bundle.json': delivery.encoded(manifest),
     })
+    for action in ('INSTALL', 'UPDATE', 'UNINSTALL', 'ROLLBACK'):
+        content[action+'.command'] = sources['tools/macos_install.command']
+    if python_package is not None:
+        package = delivery.read(python_package, 100_000_000)
+        if hashlib.sha256(package).hexdigest() != macos_release.RUNTIME_SHA256:
+            raise ValueError('Python package changed after vendor verification')
+        content[delivery.PACKAGE] = package
+    content['SHA256SUMS'] = ''.join(
+        f'{hashlib.sha256(body).hexdigest()}  {name}\n' for name, body in sorted(content.items())
+    ).encode()
     package_root = 'AreXoN Lite macOS arm64/'
     with zipfile.ZipFile(destination, 'x', compression=zipfile.ZIP_DEFLATED) as archive:
         for name, body in sorted(content.items()):
@@ -73,7 +83,7 @@ def build(artifact, python_package, destination):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--artifact',type=Path,required=True)
-    parser.add_argument('--python-package',type=Path,required=True)
+    parser.add_argument('--python-package',type=Path,help='Include the vendor package in a private rehearsal archive')
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
     try:
