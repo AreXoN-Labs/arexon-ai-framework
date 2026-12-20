@@ -6,6 +6,14 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Add opt-in read-only native task execution with a digest-bound process exit
+  receipt and separate observation of native terminal events.
+- Use native instruction and user-text provenance in job observations. Record
+  ordered instruction item digests with explicit unknown source coverage.
+- Publish the MCP tool-result schema version when it fits the byte budget.
+- Copy only the requested catalog page and reuse the validated project catalog
+  sources when planning an explicit library import.
+
 - Link opt-in job observations to the exact native terminal turn event. Withhold
   the turn status when the project, prompt or event is ambiguous or incomplete.
 - Return a typed MCP validation result before invoking a tool with invalid

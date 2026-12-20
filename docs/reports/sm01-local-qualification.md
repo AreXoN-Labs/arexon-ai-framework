@@ -19,12 +19,12 @@ qualify the stated observations. All 18 formal register entries remain PARTIAL.
 
 | Capability and C1 | Satisfied in the observed scope | C1 still open | C2 evidence and remaining limit |
 | --- | --- | --- | --- |
-| **UCF-001** Task interface. Handle code and document tasks through the same command, deny invalid or unauthorized actions, and link outcomes to evidence. | The native CLI completed a code and document pair through the same command with observed process exits and turn receipts. An out-of-scope source was refused at the native MCP boundary. | Broader input and write-denial coverage across task entry points. | Native CLI 0.179.0 plus the development observer; exact installed a8 and development behavior remain distinct. |
-| **UCF-006** Tool contracts. Reject invalid input before invocation and distinguish typed execution and validation outcomes. | Native App Server relayed separate typed results for pre-invocation validation and a callback refusal, then accepted a valid call. Installed batch memory retains a bounded oversized-response refusal. | Equivalent typed checks at the remaining supported native entry points. | Development wheel, native App Server and direct stdio regressions. Interactive presentation and the wider native surface remain open. |
-| **UCF-010** Instruction discovery. Enumerate applicable sources in exact order and withhold completeness when effective overrides are unresolved. | Native trusted and untrusted fixture behavior, project-root lookup and scoped AreXoN selection are demonstrated. | Actual ordered nested discovery with conflicting native settings or overrides in a representative project. | Native fixture and registry regressions exist. Review the full effective source list once that fixture runs. |
-| **UCF-011** Bundle manifests. Validate supported versioned manifests and reject unknown mandatory fields and undeclared executables. | Admitted inventory of 840 original resources, pinned bundle paths and explicit rejection tests for undeclared executables. | Confirm manifest and provenance over every supported local import and removal path. | Bundle regressions and admitted library checks cover exact mechanisms. Consolidated operator lifecycle case remains open. |
-| **UCF-012** Skill metadata. Reject invalid names, paths, incompatible schemas and absent mandatory provenance. | Closed catalog and metadata checks cover malformed paths, versions, duplicate aliases, stale pins and mandatory references. | Exercise the malformed license/provenance and version cases through supported operator commands. | Source checks establish schema behavior. Exact operator and client evidence is incomplete. |
-| **UCF-019** Permission policy. Evaluate explicit grants with default denial and prevent authority escalation via imported data. | BP02 grant, wrong-scope, revocation and untrusted instruction cases. Native Codex still starts when optional support fails. | Collect operator-visible denial evidence for all remaining locally supported writes. | Scoped independent review and offline regressions. Denial coverage of the full operator surface remains open. |
+| **UCF-001** Task interface. Handle code and document tasks through the same command, deny invalid or unauthorized actions, and link outcomes to evidence. | Native read-only execution completed the code and document fixture through the same command. An unknown flag and invalid preparation failed before launch. The native sandbox denied a write. Process exits and native turns have separate digest evidence. | Interactive and writable entry points retain their separate limits. | Native CLI 0.179.0, installed baseline for guidance, exact source launcher and read-only sandbox observations. |
+| **UCF-006** Tool contracts. Reject invalid input before invocation and distinguish typed execution and validation outcomes. | Real stdio and native App Server preserved versioned success and error envelopes. Invalid input was rejected before invocation, with a different result for a callback refusal. Exact-fit replies retain their previous byte budget. | Interactive display and other clients remain outside the observed transport scope. | Isolated admitted development artifact and native CLI 0.179.0 App Server; retained counters also cover pre-invocation validation. |
+| **UCF-010** Instruction discovery. Enumerate applicable sources in exact order and withhold completeness when effective overrides are unresolved. | A native nested fixture delivered root, overriding middle and leaf guidance in order, and excluded the shadowed middle file. The job observer pinned the resulting native instruction item. | Effective source coverage beyond the bounded fixture, including unresolved managed or profile overrides, remains unknown. | Both native task logs were checked against distinct fixture markers; C03 synthetic adapter fixtures retain separate evidence. |
+| **UCF-011** Bundle manifests. Validate supported versioned manifests and reject unknown mandatory fields and undeclared executables. | The 840-resource installed inventory was verified. The operator refused incompatible and unknown catalog fields, imported a valid selected skill and preserved the project on repeat. | Removal and other supported bundle lifecycle paths retain their existing evidence limits. | C04 closed manifest and executable-denial fixtures plus an admitted daily operator run. |
+| **UCF-012** Skill metadata. Reject invalid names, paths, incompatible schemas and absent mandatory provenance. | Actual operator calls rejected invalid skill identity, path, schema and missing license. C04 and the packed manifest enforce source and author declarations before use. | Broader external origins and metadata at other entry points require their own evidence. | Installed operator regression and supplied bundle checks. Syntactic acceptance makes no task quality claim. |
+| **UCF-019** Permission policy. Evaluate explicit grants with default denial and prevent authority escalation via imported data. | Scoped grants, revocation and untrusted instruction cases retain their BP02 evidence. Native App Server read the fixture and denied a write under the read-only policy. | Remaining writable operator paths retain scoped qualification. | Installed contracts, grant regressions and an actual native no-effect denial. |
 | **UCF-043** Completion gates. Reject missing, stale, mismatched and failed evidence. Preserve unknown outcomes and scoped owner decisions. | Installed BP06 tests reject incomplete evidence and revalidate durable review. Cancellation leaves uncertain effects visible. | Complete a reviewed end-to-end operator action with all required adverse outcomes recorded in the same fixture. | BP06 behavior ran on installed a7. The full operator sequence and review are pending. |
 | **UCF-044** Configuration trust. Bind capabilities to canonical configuration and re-evaluate changes without activating discovery. | Exact launcher and installation consent, controlled OFF, and reversible owned project config. Native trust was observed separately. | Reverify every supported native activation/override path against the exact admitted installation. | Native trust and profile tests cover the observed local path. Managed settings and wider clients remain open. |
 | **UCF-051** Instruction hierarchy. Resolve sources deterministically with scope and conflict records; keep unknown precedence unresolved. | Scoped framework policy orders mandatory prerequisites, deduplicates aliases and preserves native authority. | Compare actually observed native hierarchy, conflicts and consumption in a nested fixture. | Rule regressions cover framework ordering. Native combined hierarchy evidence is still partial. |
@@ -207,6 +207,46 @@ The 18 formal capabilities remain PARTIAL. The improved UCF-001 and UCF-006
 evidence applies to the observed local entry points. Public macOS runtime
 qualification and signed distribution, and qualification on other platforms,
 have separate evidence requirements.
+
+## Local qualification of read-only tasks and tool transport
+
+Two distinct fixture tasks used one read-only AreXoN command and the same native
+Codex CLI 0.179.0. The code check returned 42 and the documentation check
+returned the expected color. Both process exits were zero, both native turns
+completed, and the fixture files retained their bytes. The native logs show the
+requested read-only sandbox and denial of approval requests. A separate
+model-free App Server command confirmed a permitted read and a refused write
+with the target still absent. The process receipt is independent of task
+verification and uses the exact manifest and prompt digests.
+
+The same client carried the tool-result schema version for a normal result and
+both validation and callback errors. A subsequent valid call succeeded.
+Transport regression covers preserving the original result at the exact byte
+boundary. This qualification covers stdio and the native App Server transport.
+
+The native instruction item contained the three fixture markers in root-to-leaf
+order. It omitted the middle default instructions when a middle override was
+present. The observer retains the actual native item digest, preserving the
+distinction between an observed ordered fixture and a complete inventory.
+
+The library tests exercised admitted project import with a valid bundle,
+idempotent repeat, and refusal of malformed fields, paths and license
+declarations. Paged catalog results copy only selected entries. Import planning
+reuses captured project bodies and the exact manifest; the existing owned
+change operation still checks the manifest it replaces. The scope was
+functional qualification and deterministic operation checks. No token or
+elapsed-time improvement was measured.
+
+The isolated development regression group passed 205 checks, with two
+Windows-only denial cases skipped on macOS. This included the contract and
+grant suite; discovery and original instruction pages; project memory,
+verification and durable task state; privacy preview, scoped project writes,
+recovery, registry and rule selection; transport and observation. Two
+separate installed operator checks passed for read-only execution and library
+intake. An independent source and evidence review covered result boundaries,
+native instruction provenance, the response budget and retained project data.
+These observations supplement the 18-row matrix. The central a8 artifact and
+its existing lifecycle evidence remain the controlled daily baseline.
 
 ## Optional local order
 

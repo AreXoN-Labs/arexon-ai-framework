@@ -46,9 +46,11 @@ class JobTurn:
   self.prompt_sha256=prompt_sha256
   self.root=project_root
   self.active=None
+  self.instructions=[]
   self.turn_cwd=None
   self.conflicting_cwd=False
   self.match=None
+  self.match_root=False
   self.terminal=None
   self.ambiguous=False
 
@@ -59,6 +61,7 @@ class JobTurn:
   if event in ('task_started','turn_started'):
    if turn==self.match:self.ambiguous=True
    self.active=turn
+   self.instructions=[]
    self.turn_cwd=None
    self.conflicting_cwd=False
   elif kind=='turn_context' and turn==self.active:
@@ -66,13 +69,41 @@ class JobTurn:
    if type(cwd) is not str or self.turn_cwd is not None and cwd!=self.turn_cwd:
     self.conflicting_cwd=True
    self.turn_cwd=cwd
+   if turn==self.match:self.match_root=(cwd==self.root and not self.conflicting_cwd)
   elif event in ('task_complete','task_completed','turn_complete','turn_completed','turn_aborted'):
    if turn==self.match:
     if self.terminal is not None:self.ambiguous=True
     elif turn==self.active and self.turn_cwd==self.root and not self.conflicting_cwd:
      status='ABORTED' if event=='turn_aborted' else 'COMPLETED'
-     self.terminal=(status,hashlib.sha256(raw).hexdigest())
+     self.terminal=(status,hashlib.sha256(raw).hexdigest(),self.instructions.copy())
    if turn==self.active:self.active=None
+
+ def user_item(self,payload):
+  parts=payload.get('content')
+  if self.active is None or type(parts) is not list:return
+  if 'turn_id' in payload and payload['turn_id']!=self.active:return
+  key='internal_chat_message_metadata_passthrough'
+  if key not in payload:
+   if len(parts)==1 and type(parts[0]) is dict and parts[0].get('type')=='input_text':
+    text=parts[0].get('text')
+    if type(text) is str:self.prompt(hashlib.sha256(text.encode()).hexdigest(),payload)
+   return
+  meta=payload[key]
+  if type(meta) is not dict or meta.get('turn_id')!=self.active:return
+  kinds=meta.get('content_item_kinds');details=meta.get('content_item_metadata')
+  if type(kinds) is not list or type(details) is not list or len(parts)!=len(kinds) or len(parts)!=len(details):
+   return
+  for part,kind,detail in zip(parts,kinds,details):
+   if type(part) is not dict or part.get('type')!='input_text' or type(detail) is not dict:continue
+   text=part.get('text');provenance=detail.get('provenance')
+   if type(text) is not str or type(provenance) is not dict:continue
+   role=provenance.get('type')
+   if kind=='agents_md.instructions' and role=='agents_md':
+    if len(self.instructions)>=64:raise ValueError('Native instruction frame limit')
+    raw=text.encode()
+    self.instructions.append(dict(sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw)))
+   elif len(parts)==1 and kind=='user.text' and role=='user':
+    self.prompt(hashlib.sha256(text.encode()).hexdigest(),payload)
 
  def prompt(self,digest,payload):
   if digest!=self.prompt_sha256 or self.active is None:return
@@ -81,14 +112,16 @@ class JobTurn:
    return
   if self.match is not None and self.match!=self.active:self.ambiguous=True
   self.match=self.active
+  self.match_root=(self.turn_cwd==self.root and not self.conflicting_cwd)
 
  def receipt(self,report,complete):
   identity=report['session_identity']
-  verified=(complete and report['status']=='OBSERVED' and report['session_role']=='root'
-            and identity['cwd']==self.root and not self.ambiguous and self.terminal is not None)
-  status,terminal=self.terminal if verified else ('UNKNOWN',None)
-  return dict(status=status,turn_id=self.match if verified else None,
+  bound=(complete and report['status']=='OBSERVED' and report['session_role']=='root'
+         and identity['cwd']==self.root and not self.ambiguous and self.match_root)
+  status,terminal,instructions=self.terminal if bound and self.terminal else ('UNKNOWN',None,None)
+  return dict(status=status,turn_id=self.match if terminal else None,observed_prompt=bound,
               terminal_event_sha256=terminal,prompt_sha256=self.prompt_sha256,
+              native_instruction_observation=dict(frames=instructions or None,effective_source_coverage='UNKNOWN'),
               scope='Native turn lifecycle only; process exit and task correctness are unverified')
 
 class SessionMonitor:
@@ -134,14 +167,15 @@ class SessionMonitor:
    if self.job_header:self.job_turn.record(kind,p,raw)
    if not self.metrics_only and kind=='event_msg' and p.get('type')=='user_message' and type(p.get('message')) is str:
     if len(self.prompt_pins)>=64:raise ValueError('Prompt limit')
-    self._prompt(p['message'],p)
+    digest=self._prompt(p['message'])
+    if self.job_header:self.job_turn.prompt(digest,p)
    if not self.metrics_only and kind=='response_item' and p.get('type')=='message' and p.get('role')=='user':
     content=p.get('content',[])
+    if self.job_header:self.job_turn.user_item(p)
     for part in content:
      if type(part) is dict and type(part.get('text')) is str:
       if len(self.prompt_pins)>=64:raise ValueError('Prompt limit')
-      exact=p if type(content) is list and len(content)==1 and part.get('type')=='input_text' else None
-      self._prompt(part['text'],exact)
+      self._prompt(part['text'])
       if 'AREXON-INSTRUCTION-ACQUISITION:BEGIN' in part['text']:self.instruction_pins.add(hashlib.sha256(part['text'].encode()).hexdigest())
    if kind=='response_item' and p.get('type') in ('function_call','custom_tool_call','mcp_tool_call'):
     call_id=p.get('call_id')
@@ -238,10 +272,10 @@ class SessionMonitor:
     else:self.anonymous_completion=True
   except BaseException:
    self.invalid=True;raise
- def _prompt(self,text,job_event):
+ def _prompt(self,text):
   digest=hashlib.sha256(text.encode()).hexdigest()
   self.prompt_pins.add(digest)
-  if self.job_header and job_event is not None:self.job_turn.prompt(digest,job_event)
+  return digest
  def context(self,*,skills,agents,instructions,context_bytes):
   if type(skills) is not list or type(agents) is not list or not all(type(v) is str for v in skills+agents):raise ValueError('Invalid selection')
   if any(type(v) is not int or not 0<=v<=MAX for v in (instructions,context_bytes)):raise ValueError('Invalid context count')

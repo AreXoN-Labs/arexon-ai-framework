@@ -58,7 +58,9 @@ class GuidanceCatalog:
         payload=json.dumps(dict(version='guidance-catalog-v1',project=project,entries=self._rows),sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
         _need(len(payload)<=8*1024*1024)
         self.digest='sha256:'+hashlib.sha256(payload).hexdigest()
-    def rows(self):return deepcopy(list(self._rows))
+    def rows(self, *, ids=None):
+        rows = self._rows if ids is None else [self._table[key] for key in ids]
+        return deepcopy(list(rows))
     def page(self,*,offset=0,limit=50,expected=None):
         _need(type(offset) is int and 0<=offset<=len(self._rows) and type(limit) is int and 1<=limit<=100)
         _need(expected is None or expected==self.digest)

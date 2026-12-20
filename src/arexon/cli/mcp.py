@@ -114,11 +114,26 @@ class RequestContext:
 DEFAULT_MAX_WIRE_BYTES = 262144
 
 
+def _tool_response(text, *, is_error=False, structured=None):
+    value = dict(content=[dict(type='text',text=text)],isError=is_error)
+    if structured is not None:value['structuredContent']=structured
+    return value
+
+
 def tool_result(value):
     value = _copy(value)
     _need(type(value) is dict, 'INVALID_RESULT')
-    return dict(content=[dict(type='text', text=canonical(value).decode())],
-                structuredContent=value, isError=False)
+    return _tool_response(canonical(value).decode(),structured=value)
+
+
+def _tool_reply(identifier,result,limit):
+    reply=dict(jsonrpc='2.0',id=identifier,result=result | {
+        '_meta':{'io.github.arexon-labs/tool-result-version':'1.0'}})
+    if len(canonical(reply))>limit:
+        # Keep the existing payload when optional metadata cannot fit.
+        reply['result']=result
+        _need(len(canonical(reply))<=limit,'RESPONSE_LIMIT')
+    return reply
 
 
 class MCPServer:
@@ -191,15 +206,14 @@ class MCPServer:
                 try:check(params.get('arguments',{}),registration.input_schema,registration.input_schema,{})
                 except (ValueError,TypeError,KeyError,RecursionError):
                     row['state']='INVALID_ARGUMENTS'
-                    return dict(jsonrpc='2.0',id=identifier,result=dict(
-                        content=[dict(type='text',text='Invalid supported tool arguments.')],
-                        structuredContent=dict(error='INVALID_ARGUMENTS',effects='NOT_INVOKED'),
-                        isError=True))
+                    result=_tool_response('Invalid supported tool arguments.',is_error=True,
+                                          structured=dict(error='INVALID_ARGUMENTS',effects='NOT_INVOKED'))
+                    return _tool_reply(identifier,result,self.max_wire_bytes)
                 with self._lock:self._callback_calls+=1
                 value=registration.callback(deepcopy(params.get('arguments',{})),ctx)
                 if registration.text_output:
                     _need(type(value) is str, 'INVALID_RESULT')
-                    result=dict(content=[dict(type='text',text=value)],isError=False)
+                    result=_tool_response(value)
                 else:
                     result=tool_result(value)
             else:
@@ -208,8 +222,11 @@ class MCPServer:
                 _need(type(value) is str,'INVALID_RESULT');value.encode('utf-8',errors='strict')
                 result=dict(contents=[dict(uri=name,mimeType=self._resources[name].mime_type,text=value)])
             ctx.check_cancelled();self._allowed(method,name)
-            reply=dict(jsonrpc='2.0',id=identifier,result=result)
-            _need(len(canonical(reply)) <= self.max_wire_bytes,'RESPONSE_LIMIT')
+            if method=='tools/call':
+                reply=_tool_reply(identifier,result,self.max_wire_bytes)
+            else:
+                reply=dict(jsonrpc='2.0',id=identifier,result=result)
+                _need(len(canonical(reply)) <= self.max_wire_bytes,'RESPONSE_LIMIT')
             with self._lock:row['state']='SUCCEEDED'
             return reply
         except BaseException as error:
@@ -218,7 +235,8 @@ class MCPServer:
             if cancelled:return None
             code=error.code if type(error) is MCPError and error.code in {'DENIED','RESPONSE_LIMIT','INVALID_RESULT'} else 'CALLBACK_FAILED'
             if method=='tools/call':
-                return dict(jsonrpc='2.0',id=identifier,result=dict(content=[dict(type='text',text='Tool execution failed.')],structuredContent=dict(error=code,effects='UNKNOWN'),isError=True))
+                result=_tool_response('Tool execution failed.',is_error=True,structured=dict(error=code,effects='UNKNOWN'))
+                return _tool_reply(identifier,result,self.max_wire_bytes)
             return _error(identifier,-32003 if code=='DENIED' else -32603,'Resource operation failed')
         finally:
             with self._lock:

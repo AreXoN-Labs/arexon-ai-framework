@@ -62,6 +62,18 @@ class PackedLibraryTests(unittest.TestCase):
         self.assertEqual(self.reads, [])
         self.assertEqual(first['routing'][first['entries'][0]['id']]['activation'], ['A requested scoped fixture'])
 
+    def test_metadata_page_copies_only_selected_rows(self):
+        from unittest.mock import patch
+        library = self.library()
+        with patch.object(library._catalog, 'rows', wraps=library._catalog.rows) as rows:
+            page = library.catalog(domain='engineering', limit=1)
+        self.assertEqual([entry['id'] for entry in page['entries']], ['specialist-python'])
+        rows.assert_called_once_with(ids=['specialist-python'])
+        page['entries'][0]['requires'].clear()
+        self.assertEqual(library.catalog(domain='engineering', limit=1)['entries'][0]['requires'],
+                         ['specialist-testing'])
+        self.assertEqual(self.reads, [])
+
     def test_pagination_pin_cannot_mix_domains_or_kinds(self):
         library = self.library()
         page = library.catalog(domain='engineering',limit=1)

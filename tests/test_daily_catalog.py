@@ -53,6 +53,46 @@ class DailyCatalogTests(unittest.TestCase):
   r=subprocess.run(argv+['prepare','Task B','--selection',str(bad),'--guidance-license','MIT','--output',str(self.base/'rejected')],capture_output=True,timeout=30)
   self.assertNotEqual(r.returncode,0);self.assertFalse((self.base/'rejected').exists())
   self.assertEqual(json.loads(r.stdout)['status'],'FAILED')
+ def test_operator_import_preserves_project_and_refuses_malformed_metadata(self):
+  from copy import deepcopy
+  path=self.root/'guidance/catalog.json'
+  original=json.loads(path.read_bytes())
+  argv=[sys.executable,'-I','-S','-B',str(ROOT/'tools/daily.py'),'--app',str(self.app),'--project-root',str(self.root)]
+  operation=['library','import','--skill','specialist-python']
+  def snapshot():
+   return {item.relative_to(self.root):item.read_bytes() for item in self.root.rglob('*') if item.is_file()}
+  for case in ('version','license','name','path','required_field'):
+   with self.subTest(case=case):
+    bad=deepcopy(original)
+    if case=='version':bad['format_version']='999.0'
+    if case=='license':del bad['license_expression']
+    if case=='name':bad['entries'][0]['id']='Bad name'
+    if case=='path':bad['entries'][0]['path']='outside.md'
+    if case=='required_field':bad['entries'][0]['install']='fixture-denied'
+    path.write_text(json.dumps(bad))
+    before=snapshot()
+    result=subprocess.run(argv+operation,capture_output=True,timeout=30)
+    self.assertNotEqual(result.returncode,0)
+    self.assertEqual(json.loads(result.stdout)['status'],'FAILED')
+    self.assertEqual(snapshot(),before)
+  source=self.root
+  self.root=self.base/'owned-project';(self.root/'guidance').mkdir(parents=True)
+  (self.root/'guidance/catalog.json').write_text(json.dumps(original))
+  for entry in original['entries']:
+   dest=self.root/entry['path'];dest.parent.mkdir(parents=True,exist_ok=True)
+   dest.write_bytes((source/entry['path']).read_bytes())
+  argv[-1]=str(self.root)
+  before=snapshot()
+  result=subprocess.run(argv+operation,capture_output=True,timeout=30)
+  self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+  self.assertEqual(json.loads(result.stdout)['status'],'APPLIED')
+  after=snapshot()
+  self.assertTrue(set(before)<set(after))
+  self.assertTrue(all(after[name]==data for name,data in before.items() if name!=Path('guidance/catalog.json')))
+  result=subprocess.run(argv+operation,capture_output=True,timeout=30,check=True)
+  self.assertEqual(json.loads(result.stdout)['status'],'UNCHANGED')
+  self.assertEqual(snapshot(),after)
+
  def test_auto_inherits_model_and_never_grants_rights(self):
   h=d.auto_handoff(self.root,'Implement a trusted project change')
   self.assertEqual(h['provider_api_calls'],0);self.assertEqual(h['model'],'INHERIT_CURRENT');self.assertLessEqual(len(h['prompt'].encode()),1000)

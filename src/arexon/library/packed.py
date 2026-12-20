@@ -121,9 +121,8 @@ class PackedLibrary(SkillLibrary):
                       (kind is None or row['kind'] == kind))
         _need(offset <= len(keys))
         selected = keys[offset:offset+limit]
-        rows = {row['id']:row for row in self._catalog.rows()}
         end = offset+len(selected)
-        return dict(library_digest=self.digest,view_digest=view,total=len(keys),entries=[rows[key] for key in selected],
+        return dict(library_digest=self.digest,view_digest=view,total=len(keys),entries=self._catalog.rows(ids=selected),
             routing={key:dict(kind=self._table[key]['kind'],domain=self._table[key]['domain'],activation=deepcopy(self._table[key]['activation'])) for key in selected},
             next_offset=end if end < len(keys) else None,quality='CONTENT_CANDIDATE_NOT_PARITY_QUALIFICATION',
             provenance='ORIGINAL_MIT_WITH_DESIGN_REFERENCES',instruction_bodies='NOT_ACQUIRED')

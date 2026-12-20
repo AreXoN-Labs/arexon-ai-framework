@@ -5,7 +5,9 @@ groups source-checked decision recall and records remaining criteria for all 18
 core capabilities. The controlled central installation now uses a8. The
 [follow-up local checks](docs/reports/sm01-local-qualification.md#central-a8-and-native-development-checks)
 add digest-linked turn receipts and typed MCP validation in the development
-branch.
+branch. The [local task and tool checks](docs/reports/sm01-local-qualification.md#local-qualification-of-read-only-tasks-and-tool-transport)
+extend this work to a read-only native entry, versioned MCP results, native
+instruction-item observation and bounded catalog import.
 
 The [memory recall follow-up](docs/reports/sm01-local-qualification.md#targeted-memory-recall)
 extends opted-in memory with exact, source-checked decision retrieval.

@@ -72,6 +72,27 @@ and retains a state-effects journal. Confirmed partial metadata is inspectable
 on failure. Without that option, preparation creates no SQLite state. Completed
 model work does not automatically change the product Task from PLANNED.
 
+## Read-only native task execution
+
+```sh
+./arexon codex "Review the example" --read-only-exec \
+  --instruction guide.md --guidance-license MIT --output JOB_DIRECTORY
+```
+
+This optional entry sends the exact prepared task to native `codex exec` through
+standard input. It requests Codex's read-only sandbox and denial of approval
+requests. The job directory must be new. Selection and instruction preparation
+use the read-only local catalog. The launcher writes the manifest and process
+receipt to the supplied job directory. Codex writes JSONL events to standard
+output. Standard interactive launch still uses the regular `codex` entry.
+
+The versioned process receipt records the native return code and launcher exit
+code, or an explicit unavailable outcome. It ties those values to the same
+manifest and prompt by digest. `observe` verifies the receipt against that
+manifest and reports process status separately from a native turn. Missing
+receipt data leaves process status unobserved. Review the actual task result
+independently.
+
 ## Available measurements
 
 ```sh
@@ -105,6 +126,12 @@ session log by digest and saves no prompt text. A turn status alone grants no
 approval, proves no process exit code and does not qualify the result. Older
 manifests without a binding still return the existing metrics.
 
+When native session events label instruction items and user text separately,
+the observer retains the ordered instruction-item digests and byte lengths for
+the observed job turn. The digest list covers those observed items. Effective
+instruction-source coverage remains `UNKNOWN`, including when the client
+combines several discovered files into a single item.
+
 [Official CLI flags](https://learn.chatgpt.com/docs/developer-commands) and
 [App Server](https://learn.chatgpt.com/docs/app-server) support normal client use,
 explicit model/effort and usage events. The included App Server request builder
@@ -121,6 +148,11 @@ extra treatment. The prepared27trial order/tasks remain unchanged; no superiorit
 or whole-token-cost claim follows from the two real documentation tasks.
 
 ## Project-local Codex MCP and passive rollups
+
+Tool replies carry the AreXoN result schema version in MCP `_meta` when it
+fits the configured byte budget. The text, structured tool payload, validation
+classification and execution classification retain their existing fields.
+Version metadata is optional at the wire-size boundary. [MCP base protocol](https://modelcontextprotocol.io/specification/2025-11-25/basic)
 
 The [project-local guide](../user/codex-project.md) uses Codex's trusted
 `.codex/config.toml`. A single verified registration can expose a read-only

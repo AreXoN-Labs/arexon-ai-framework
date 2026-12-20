@@ -24,7 +24,7 @@ def fixture_server():
     def wait(args,ctx):
         while not ctx.cancelled:time.sleep(.005)
         ctx.check_cancelled()
-    return MCPServer([RegisteredTool('echo','Echo owned text.',ARG,echo),RegisteredTool('wait','Cooperative fixture.',EMPTY,wait),RegisteredTool('large','Large bounded reply.',EMPTY,lambda a,c:dict(text='x'*100000))],
+    return MCPServer([RegisteredTool('echo','Echo owned text.',ARG,echo),RegisteredTool('wait','Cooperative fixture.',EMPTY,wait),RegisteredTool('large','Large bounded reply.',EMPTY,lambda a,c:dict(text='x'*150000))],
         [RegisteredResource('arexon://owned','Owned fixture','text/plain',lambda ctx:'Original owned resource.')],
         client_id='owned-test',allowed_tools=['echo','wait','large'],allowed_resources=['arexon://owned'])
 
@@ -43,7 +43,9 @@ class MCPPipeTests(unittest.TestCase):
         p=self.child();client=MCPStdioClient(p.stdout,p.stdin,allowed_tools=['echo'],allowed_resources=['arexon://owned'])
         init=client.initialize();self.assertEqual(init['protocolVersion'],'2025-11-25')
         self.assertIn('echo',[row['name'] for row in client.list_tools()['tools']])
-        self.assertEqual(client.call_tool('echo',dict(text='Hello'))['structuredContent'],dict(echo='Hello',call=1))
+        success=client.call_tool('echo',dict(text='Hello'))
+        self.assertEqual(success['structuredContent'],dict(echo='Hello',call=1))
+        self.assertEqual(success['_meta'],{'io.github.arexon-labs/tool-result-version':'1.0'})
         self.assertEqual(client.read_resource('arexon://owned')['contents'][0]['text'],'Original owned resource.')
         client.close();p.stdin.close();self.assertEqual(p.wait(timeout=3),0)
 
@@ -52,8 +54,29 @@ class MCPPipeTests(unittest.TestCase):
         with self.assertRaises(MCPError):client.call_tool('wait',{})
         result=client.call_tool('echo',{'text':False});self.assertTrue(result['isError'])
         self.assertEqual(result['structuredContent'],dict(error='INVALID_ARGUMENTS',effects='NOT_INVOKED'))
+        self.assertEqual(result['_meta'],{'io.github.arexon-labs/tool-result-version':'1.0'})
         self.assertEqual(result['content'][0]['text'],'Invalid supported tool arguments.')
         self.assertEqual(client.call_tool('echo',dict(text='after'))['structuredContent']['call'],1)
+
+    def test_execution_error_uses_the_same_versioned_envelope(self):
+        p=self.child()
+        client=MCPStdioClient(p.stdout,p.stdin,allowed_tools=['large'],max_wire_bytes=262144)
+        client.initialize()
+        result=client.call_tool('large',{})
+        self.assertTrue(result['isError'])
+        self.assertEqual(result['structuredContent'],dict(error='RESPONSE_LIMIT',effects='UNKNOWN'))
+        self.assertEqual(result['_meta'],{'io.github.arexon-labs/tool-result-version':'1.0'})
+
+    def test_result_metadata_does_not_consume_a_previously_available_response_budget(self):
+        tool=RegisteredTool('bounded','Bounded text.',EMPTY,lambda a,c:'x'*935,text_output=True)
+        server=MCPServer([tool],[],client_id='owned',allowed_tools=['bounded'],max_wire_bytes=1024)
+        server.accept(dict(jsonrpc='2.0',id=1,method='initialize',
+                           params=dict(protocolVersion='2025-11-25',capabilities={},clientInfo=dict(name='inert',version='1'))))
+        server.accept(dict(jsonrpc='2.0',method='notifications/initialized'))
+        result=server.accept(dict(jsonrpc='2.0',id=2,method='tools/call',params=dict(name='bounded',arguments={})))['result']
+        self.assertFalse(result['isError'])
+        self.assertEqual(len(result['content'][0]['text']),935)
+        self.assertNotIn('_meta',result)
 
     def test_protocol_rejects_before_ready_unknown_resource_and_reused_id(self):
         p=self.child()

@@ -89,7 +89,7 @@ def prepare(app,root,task,paths,output,*,state_parent=None,license_expression='M
   if selection['task_digest']!=task_digest(task):raise ValueError('Selection task drift')
  start=time.monotonic_ns();epoch=time.time_ns()//1000;app=Path(app);root=Path(root).absolute();output=Path(output).absolute()
  rules=None
- if output.exists() or output.is_symlink():raise ValueError('New owned context job required')
+ if os.path.lexists(output):raise FileExistsError('New owned context job required')
  if (app/'arexon/library/rule-policy.json').is_file():
   if license_expression!='MIT':raise ValueError('Original MIT guidance declaration required')
   selection,paths,rules=apply_task_rules(app,root,task,selection,paths,rule_paths=rule_paths,rule_technologies=rule_technologies,rule_custom=rule_custom,native_choice=native_choice)
@@ -178,7 +178,7 @@ def knowledge(root,query,*,recipient=None,max_bytes=65536):
  if len(canonical(result))>max_bytes:raise ValueError('Final knowledge envelope exceeds byte budget')
  return result
 
-def project_catalog(root):
+def project_catalog(root, *, include_sources=False):
  """Only original project guidance declared under guidance/; no library sweep."""
  from arexon.extensions.catalog import GuidanceCatalog
  from arexon.policies import TrustedOperation,portable_path
@@ -187,25 +187,30 @@ def project_catalog(root):
  from arexon.cli.local import POLICY,CONFIG,ACTOR
  root=Path(root).absolute()
  # Host fixes the root ceiling before reading inert descriptors.
+ project=_catalog_project(root)
  manifest='guidance/catalog.json'
  def read(path):
   parts=portable_path(path)
   if parts[0]!='guidance':raise ValueError('Outside approved project guidance root')
   key=('source.read',path,identity({'catalog':'v1','path':path}))
-  with TrustedOperation(project=_catalog_project(root),root=root,actor=ACTOR,grants=[key],host_ceiling=[key],policy_digest=POLICY,config_digest=CONFIG,deadline_ms=30000) as op:
+  with TrustedOperation(project=project,root=root,actor=ACTOR,grants=[key],host_ceiling=[key],policy_digest=POLICY,config_digest=CONFIG,deadline_ms=30000) as op:
    return _read(op,parts,1024*1024)
- data=strict_json(read(manifest))
+ raw_manifest=read(manifest)
+ data=strict_json(raw_manifest)
  if type(data) is not dict or set(data)!={'format_version','license_expression','entries'} or data['format_version']!='1.0' or data['license_expression']!='MIT':raise ValueError('Original MIT guidance catalog required')
  if type(data['entries']) is not list or not 1<=len(data['entries'])<=1024:raise ValueError('Catalog bound')
  rows=[];total=0
+ bodies={} if include_sources else None
  for row in data['entries']:
   if type(row) is not dict or set(row)!={'id','kind','path','description','requires','mandatory'}:raise ValueError('Catalog fields')
   raw=read(row['path']);total+=len(raw)
   if total>4*1024*1024:raise ValueError('Catalog byte limit')
   raw.decode('utf-8',errors='strict')
   if not raw or b'\0' in raw:raise ValueError('Invalid guidance bytes')
+  if bodies is not None:bodies[row['path']]=raw
   rows.append(dict(row,digest='sha256:'+hashlib.sha256(raw).hexdigest()))
- return GuidanceCatalog(rows,project=hashlib.sha256(str(root).encode()).hexdigest())
+ catalog=GuidanceCatalog(rows,project=hashlib.sha256(str(root).encode()).hexdigest())
+ return (raw_manifest,bodies) if include_sources else catalog
 
 def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),custom_rules=(),minimum=None,without_optional=False,expanded=False):
  if type(task) is not str or not task.strip() or len(task)>16000:raise ValueError('Task bound')
@@ -237,12 +242,67 @@ def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),cu
  return dict(prompt=prompt,title='AreXoN '+task[:48],model='INHERIT_CURRENT',provider_api_calls=0,
              mode='ADAPTIVE_LOCAL_SUPPORT' if adaptive else 'HOST_MODEL_CATALOG_SELECTION')
 
-def startup_support(support,app,root,task,*,sources,technologies,custom_rules,minimum,without_optional,text_transport=True,expanded=False,with_receipt=False):
+def startup_support(support,app,root,task,*,sources,technologies,custom_rules,minimum,without_optional,text_transport=True,expanded=False,with_receipt=False,explicit_paths=()):
+ from functools import partial
  context=support.prepare(app,root,task,sources,technologies,custom_rules,minimum,
                          load_library=lambda app: specialist_library(app,snapshot=True),
-                         select_rules=rule_selection,
+                         select_rules=partial(rule_selection,explicit_paths=explicit_paths) if explicit_paths else rule_selection,
                          without_optional=without_optional,text_transport=text_transport,expanded=expanded,with_receipt=with_receipt)
  return context,support.render(context)
+
+
+
+def run_read_only_job(app, args):
+ from arexon.contracts.validation import canonical
+ root=args.project_root.resolve(strict=True)
+ root_stat=root.stat(follow_symlinks=False)
+ output=args.output.absolute()
+ if os.path.lexists(output):raise ValueError('New owned context job required')
+ support=load('daily_read_only_support',REPO/'tools/task_support.py')
+ if len(set(args.instruction))!=len(args.instruction):raise ValueError('Distinct instruction paths required')
+ context,body=startup_support(support,app,root,args.task,sources=args.source,
+                             technologies=args.technology,custom_rules=args.custom_rules,
+                             minimum=args.minimum,without_optional=args.without_optional,
+                             expanded=args.expanded,with_receipt=True,explicit_paths=args.instruction)
+ guidance=support.delivery_receipt(context)
+ prompt='Task\n\n'+args.task+'\n\n'+body
+ created=time.time_ns()//1000
+ manifest=canonical(dict(format_version='1.0',project_root=str(root),prompt=prompt,
+                         selected_skill_ids=context['optional_skill_roots'],selected_agent_ids=[],
+                         instructions=len(guidance['instructions']),context_bytes=guidance['packet_bytes'],
+                         created_epoch_us=created,guidance=guidance))
+ output.mkdir(mode=0o700,parents=True,exist_ok=False)
+ with (output/'manifest.json').open('xb') as stream:stream.write(manifest)
+ current=root.stat(follow_symlinks=False)
+ if root.resolve(strict=True)!=root or (current.st_dev,current.st_ino)!=(root_stat.st_dev,root_stat.st_ino):
+  raise ValueError('Project root changed before native startup')
+ returncode=None
+ try:
+  native=subprocess.Popen(['codex','exec','--json','--sandbox','read-only','-c','approval_policy="never"','-'],
+                          cwd=root,stdin=subprocess.PIPE)
+ except OSError:
+  status='NOT_STARTED'
+  exit_code=2
+  print('Native Codex could not be started in the requested project directory.',file=sys.stderr)
+ else:
+  try:
+   with native:native.communicate(prompt.encode())
+   returncode=native.returncode
+   status='EXITED'
+   exit_code=returncode if returncode>=0 else 128-returncode
+  except (OSError,KeyboardInterrupt) as error:
+   status='UNKNOWN'
+   exit_code=130 if isinstance(error,KeyboardInterrupt) else 2
+   print('Native Codex process status could not be observed.',file=sys.stderr)
+ receipt=dict(format_version='1.0',status=status,returncode=returncode,exit_code=exit_code,
+              manifest_sha256=hashlib.sha256(manifest).hexdigest(),
+              prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
+              scope='Native process exit observation; task correctness is unverified')
+ try:
+  with (output/'native-exit.json').open('xb') as stream:stream.write(canonical(receipt))
+ except OSError:
+  print('AreXoN could not record the native exit. The process status is preserved.',file=sys.stderr)
+ return exit_code
 
 
 def specialist_library(app,*,snapshot=False):
@@ -301,13 +361,13 @@ def init_guidance(app,root):
   plan=manager.plan('init-'+uuid.uuid4().hex,changes,publication_order=[change.path for change in changes]);result=manager.apply(plan)
  return dict(status=result['status'],operation_id=result['operation_id'],scope='ORIGINAL_PROJECT_GUIDANCE_ONLY')
 
-def import_specialists(app,root,selected):
+def import_specialists(app,root,selected,*,library=None):
  """Explicit project import; existing rules and user edits remain owned by them."""
  from arexon.workflows.operations import OwnedChanges
- root=Path(root).absolute();catalog=project_catalog(root)
- existing=read_project_bytes(root,'guidance/catalog.json',1048576)
- files={row['path']:read_project_bytes(root,row['path'],1048576) for row in catalog.rows()}
- changes,observation=specialist_library(app).import_changes(existing,files,selected)
+ root=Path(root).absolute()
+ existing,files=project_catalog(root,include_sources=True)
+ if library is None:library=specialist_library(app)
+ changes,observation=library.import_changes(existing,files,selected)
  if not changes:return dict(status='UNCHANGED',**observation)
  with OwnedChanges(str(root),'specialist-library') as manager:
   categories={change.path.split('/')[1] for change in changes if len(change.path.split('/'))==3}
@@ -426,8 +486,7 @@ def apply_task_rules(app,root,task,selection,paths,*,rule_paths=(),rule_technolo
  library=specialist_library(app)
  # Simulate the exact initial catalog and all requested imports before any write.
  if os.path.lexists(root/'guidance/catalog.json'):
-  existing=read_project_bytes(root,'guidance/catalog.json',1048576);catalog=project_catalog(root)
-  files={row['path']:read_project_bytes(root,row['path'],1048576) for row in catalog.rows()}
+  existing,files=project_catalog(root,include_sources=True)
  else:
   existing=json.dumps(dict(format_version='1.0',license_expression='MIT',entries=[dict(id='arexon-scope',kind='SKILL',path='guidance/arexon-scope.md',description='Preserve current task, host permissions and project rules.',requires=[],mandatory=True)])).encode()
   files={'guidance/arexon-scope.md':read_project_bytes(app,'arexon/library/project-quality.md',16384)}
@@ -459,7 +518,8 @@ def main():
   parser.add_argument('--without-optional',action='store_true')
   parser.add_argument('--expanded',action='store_true',help='Opt into broader advisory guidance')
  for name in ('prepare','codex'):
-  q=sub.add_parser(name);q.add_argument('task');q.add_argument('--instruction',action='append');q.add_argument('--selection',type=Path);q.add_argument('--output',type=Path);q.add_argument('--state-parent',type=Path);q.add_argument('--guidance-license',choices=('MIT',));support_options(q)
+  q=sub.add_parser(name,allow_abbrev=False);q.add_argument('task');q.add_argument('--instruction',action='append');q.add_argument('--selection',type=Path);q.add_argument('--output',type=Path);q.add_argument('--state-parent',type=Path);q.add_argument('--guidance-license',choices=('MIT',));support_options(q)
+  if name=='codex':q.add_argument('--read-only-exec',action='store_true',help='Run a read-only native task and record the process exit')
  q=sub.add_parser('state');q.add_argument('operation',choices=('init','inspect','checkpoint','verify','restore','operation'));q.add_argument('--state-dir',type=Path,required=True);q.add_argument('--snapshot',type=Path);q.add_argument('--destination',type=Path);q.add_argument('--operation-id')
  sub.add_parser('init')
  sub.add_parser('monitor',help='Summarize selected native Codex log snapshots without a model')
@@ -484,6 +544,10 @@ def main():
  q=sub.add_parser('map');q.add_argument('--source',required=True);q.add_argument('--query',default='');q.add_argument('--language',default='python')
  q=sub.add_parser('compact');q.add_argument('--input',required=True);q.add_argument('--output',type=Path,required=True);q.add_argument('--max-bytes',type=int,required=True)
  args=p.parse_args()
+ read_only_exec=args.command=='codex' and args.read_only_exec
+ if read_only_exec and (not args.output or not args.instruction or args.guidance_license!='MIT'
+                        or args.selection or args.state_parent):
+  p.error('--read-only-exec requires --output, --instruction and --guidance-license MIT')
  explicit_root=args.project_root is not None
  args.project_root=args.project_root or Path.cwd()
  native_started=False
@@ -511,13 +575,31 @@ def main():
     skills=manifest['selected_skill_ids'],agents=manifest['selected_agent_ids'],
     instructions=manifest['instructions'],context_bytes=manifest['context_bytes']),**binding)
    if 'job_turn' in r:r['job_turn']['manifest_sha256']=manifest_sha256
+   exit_path=args.job/'native-exit.json'
+   if exit_path.exists():
+    with exit_path.open('rb') as source:native_exit=monitor.strict(source.read(4097))
+    if type(native_exit) is not dict or set(native_exit)!={
+        'format_version','status','returncode','exit_code','manifest_sha256','prompt_sha256','scope'}:
+     raise ValueError('Invalid native process receipt')
+    if (native_exit['format_version']!='1.0' or native_exit['manifest_sha256']!=manifest_sha256
+        or prompt_sha256 is None or native_exit['prompt_sha256']!=prompt_sha256):
+     raise ValueError('Native process receipt binding drift')
+    status=native_exit['status'];code=native_exit['returncode'];exit_code=native_exit['exit_code']
+    if type(exit_code) is not int or not (
+        status=='EXITED' and type(code) is int and -127<=code<=255 and exit_code==(code if code>=0 else 128-code)
+        or status=='NOT_STARTED' and code is None and exit_code==2
+        or status=='UNKNOWN' and code is None and exit_code in (2,130)):
+     raise ValueError('Invalid native process outcome')
+    r['native_process']=dict(status=status,returncode=code,exit_code=exit_code,
+                             source='Local launcher receipt bound to this manifest')
    r['job_linkage']='CALLER_SUPPLIED_UNVERIFIED'
    launch_path=args.job/('launch-confirmed.json' if (args.job/'launch-confirmed.json').exists() else 'launch.json')
    if launch_path.exists():
     with launch_path.open('rb') as source:launch=monitor.strict(source.read(2097153))
     if type(launch) is not dict:raise ValueError('Job launch record requires an object')
     if launch.get('thread_id')!=args.thread or launch.get('manifest_sha256')!=manifest_sha256:raise ValueError('Launch binding drift')
-    r['job_linkage']='RECORDED_LAUNCH_AND_OBSERVED_PROMPT' if prompt_sha256 in r['user_prompt_sha256'] else 'RECORDED_LAUNCH_PROMPT_NOT_OBSERVED'
+    observed_prompt=(r['job_turn']['observed_prompt'] if 'job_turn' in r else prompt_sha256 in r['user_prompt_sha256'])
+    r['job_linkage']='RECORDED_LAUNCH_AND_OBSERVED_PROMPT' if observed_prompt else 'RECORDED_LAUNCH_PROMPT_NOT_OBSERVED'
     if prompt_sha256 is not None and launch.get('observed_client_preview_sha256')==prompt_sha256:r['job_linkage']='RECORDED_LAUNCH_AND_CLIENT_PREVIEW'
     r['job_linkage_source']='Root-recorded native client response, not a cryptographic receipt'
    if r.get('last_record_epoch_us') is not None:r['job_to_last_record_wall_ns']=(r['last_record_epoch_us']-manifest['created_epoch_us'])*1000
@@ -532,6 +614,7 @@ def main():
   config=REPO/'.local/arexon/config.json';app=args.app or (Path(json.loads(config.read_bytes())['app']) if config.exists() else None)
   if app is None:raise ValueError('Supply --app or local .local/arexon/config.json')
   app=admit(app)
+  if read_only_exec:return run_read_only_job(app,args)
   if args.command in ('project','mcp-lite'):
    bridge=load('daily_codex_project',REPO/'tools/codex_project.py')
    root=bridge.project_root(args.project_root,explicit=explicit_root)
@@ -646,7 +729,7 @@ def main():
      if not hasattr(library,'select'):raise ValueError('Native decision import not shipped in this admitted profile')
      from arexon.contracts.validation import strict_json
      decision=library.select(strict_json(args.selection.read_bytes()),task=args.task);selected=decision['skill_ids']+decision['agent_ids']
-    result=import_specialists(app,args.project_root,selected)
+    result=import_specialists(app,args.project_root,selected,library=library)
    print(json.dumps(result,indent=2));return 0 if result.get('status') in (None,'APPLIED','UNCHANGED','PASS_DATA_INTEGRITY_ONLY','VERIFIED_LOCAL_LICENSE_INVENTORY') else 2
   if args.command=='command':
    from arexon.extensions.catalog import task_digest
@@ -728,7 +811,7 @@ def main():
   if args.command=='codex':return run_native(['--',m['prompt']])
   return 0
  except (ValueError,OSError,TypeError,KeyError,ImportError,subprocess.SubprocessError) as error:
-  if args.command=='codex' and not native_started:
+  if args.command=='codex' and not native_started and not read_only_exec:
    print('AreXoN: preparation failed. Opening native Codex without submitting the task; project instructions still apply.',file=sys.stderr)
    try:return run_native([])
    except OSError:
@@ -737,5 +820,5 @@ def main():
   diagnostic={'status':'FAILED','error_class':type(error).__name__,'message':'Local request rejected; existing files preserved, inspect owned job metadata. No automatic retry.'}
   rule_module=sys.modules.get('arexon.library.rule_management')
   if rule_module is not None and type(error) is rule_module.RuleSelectionError:diagnostic['rule_diagnostics']=error.diagnostics
-  print(json.dumps(diagnostic),file=sys.stderr if args.command in ('mcp','mcp-lite') else sys.stdout);return 1
+  print(json.dumps(diagnostic),file=sys.stderr if read_only_exec or args.command in ('mcp','mcp-lite') else sys.stdout);return 1
 if __name__=='__main__':raise SystemExit(main())

@@ -103,6 +103,8 @@ class SessionMonitorTests(unittest.TestCase):
      receipt=report['job_turn']
      self.assertEqual(receipt['status'],expected)
      self.assertEqual(receipt['turn_id'],None if expected=='UNKNOWN' else 'first')
+     if any(b'elsewhere' in item for item in records):
+      self.assertFalse(receipt['observed_prompt'])
      if expected!='UNKNOWN':
       self.assertEqual(receipt['terminal_event_sha256'],hashlib.sha256(records[3]+b'\n').hexdigest())
      self.assertNotIn(prompt,json.dumps(report))
@@ -110,6 +112,54 @@ class SessionMonitorTests(unittest.TestCase):
    file.write_bytes(b'\n'.join([*first,event('task_complete','first'),header])+b'\n')
    report=m.observe_file(file,'thread-1',job_prompt_sha256=match,job_project_root='/project')
    self.assertEqual(report['job_turn']['status'],'UNKNOWN')
+
+
+ def test_native_user_item_provenance_separates_instruction_frames_from_the_task(self):
+  import hashlib
+  import tempfile
+  root='/project'
+  turn='turn-1'
+  prompt='Owner request exactly'
+  def native_message(parts,*,turn_id=turn,outer_turn=None):
+   content=[]; kinds=[]; metadata=[]
+   for text,kind,role in parts:
+    content.append(dict(type='input_text',text=text))
+    kinds.append(kind);metadata.append(dict(provenance=dict(type=role)))
+   return line('response_item',dict(type='message',role='user',content=content,**({} if outer_turn is None else {'turn_id':outer_turn}),
+        internal_chat_message_metadata_passthrough=dict(turn_id=turn_id,content_item_kinds=kinds,
+                                                       content_item_metadata=metadata)))
+  header=line('session_meta',dict(id='thread-1',thread_source='user',source='cli',cwd=root))
+  start=line('event_msg',dict(type='task_started',turn_id=turn))
+  context=line('turn_context',dict(turn_id=turn,cwd=root))
+  end=line('event_msg',dict(type='task_complete',turn_id=turn))
+  frames=native_message([('Root fixture','agents_md.instructions','agents_md'),
+                         ('Leaf fixture','agents_md.instructions','agents_md'),
+                         ('Other environment','environments.environment_context','harness')])
+  actual=native_message([(prompt,'user.text','user')])
+  cases=[
+   ([frames,actual],'COMPLETED',2),
+   ([native_message([(prompt,'agents_md.instructions','agents_md')])],'UNKNOWN',None),
+   ([native_message([(prompt,'user.text','user')],turn_id='another-turn')],'UNKNOWN',None),
+   ([native_message([(prompt,'user.text','harness')])],'UNKNOWN',None),
+   ([native_message([('Foreign frame','agents_md.instructions','agents_md')],
+                    outer_turn='another-turn'),actual],'COMPLETED',None),
+  ]
+  with tempfile.TemporaryDirectory() as name:
+   file=Path(name)/'session.jsonl'
+   for events,expected,count in cases:
+    with self.subTest(expected=expected,events=len(events)):
+     file.write_bytes(b'\n'.join([header,start,context,*events,end])+b'\n')
+     report=m.observe_file(file,'thread-1',job_prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
+                           job_project_root=root)
+     self.assertEqual(report['job_turn']['status'],expected)
+     native=report['job_turn']['native_instruction_observation']
+     self.assertEqual(native['effective_source_coverage'],'UNKNOWN')
+     observed=native['frames']
+     self.assertEqual(None if observed is None else len(observed),count)
+     if count:
+      self.assertEqual([x['sha256'] for x in observed],
+          [hashlib.sha256(x).hexdigest() for x in (b'Root fixture',b'Leaf fixture')])
+      self.assertNotIn('Root fixture',json.dumps(native))
 
  def test_daily_observe_retains_legacy_metrics_and_rejects_non_object_manifest(self):
   import subprocess
