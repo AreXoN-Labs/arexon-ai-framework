@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 from datetime import date, datetime, timezone
 from html import escape
+import tempfile
 import json
 import os
 from pathlib import Path
@@ -12,8 +13,8 @@ import sys
 
 
 _FIELDS = ('total_tokens', 'uncached_input_tokens', 'cached_input_tokens', 'output_tokens',
-           'wall_ms', 'tool_calls', 'arexon_mcp_calls', 'agents', 'review_requests', 'memory_calls')
-_LABELS = ('Total tokens', 'Uncached input', 'Cached input', 'Output tokens', 'Recorded span (ms)',
+           'wall_ms', 'task_wall_ms', 'tasks', 'tool_calls', 'arexon_mcp_calls', 'agents', 'review_requests', 'memory_calls')
+_LABELS = ('Total tokens', 'Uncached input', 'Cached input', 'Output tokens', 'Recorded span (ms)', 'Completed-task time (ms)', 'Completed tasks',
            'Model tool calls', 'Observed AreXoN MCP calls', 'Observed agents', 'Review requests', 'Memory calls')
 _ROLLOUT = re.compile(r'rollout-.*-([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})\.jsonl')
 _MAX_LOGS = 100
@@ -49,7 +50,7 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None):
         relative = path.relative_to(root) if path.is_absolute() else path
         try:
             descriptor = observer._open_beneath(root, relative)
-            result = observer._observe_descriptor(descriptor, thread, reserve=reserve)
+            result = observer._observe_descriptor(descriptor, thread, reserve=reserve, metrics_only=True)
         except (OSError, ValueError, UnicodeError, KeyError) as error:
             failures.append(dict(session=thread, status=type(error).__name__))
             continue
@@ -77,12 +78,16 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None):
                                 uncached_input_tokens=(tokens['input_tokens']-tokens['cached_input_tokens']) if tokens else None,
                                 cached_input_tokens=tokens.get('cached_input_tokens'), output_tokens=tokens.get('output_tokens'),
                                 wall_ms=None if span is None else span//1_000_000,
+                                tasks=result.get('completed_tasks') if current else None,
+                                task_wall_ms=result.get('completed_task_wall_ms') if current else None,
                                 tool_calls=operations.get('tool_calls'),arexon_mcp_calls=operations.get('arexon_mcp_calls'),
                                 agents=(len(result['observed_child_ids']) or None) if current else None,
                                 review_requests=operations.get('review_requests'), memory_calls=operations.get('memory_calls'))
     rows = sorted(sessions.values(), key=lambda row: (row['day'],row['project'],row['session']))
     return dict(sessions=rows, failures=failures, unknown_roles=sum(row['role']=='UNKNOWN' for row in rows), projects=rollup(rows, 'project'), periods=rollup(rows, 'day'),
                 bytes_read_budget_used=_MAX_BYTES-budget,
+                capture=dict(since=since.isoformat() if since else None, until=until.isoformat() if until else None,
+                             generated_utc=datetime.now(timezone.utc).isoformat(timespec='seconds')),
                 scope='Native local logs, totals by UTC session start, root sessions only in rollups')
 
 
@@ -120,15 +125,53 @@ def render(report):
             f"UNKNOWN ({entry['observed']}/{entry['sessions']} observed)" if entry['value'] is None else entry['value']
             for entry in row['metrics'].values())) for row in report[section]))
 
-    excluded = f"{report['unknown_roles']} sessions with unknown roles and {len(report['failures'])} unreadable logs are excluded from project and day totals."
     session_headers = ('Project','Session','UTC start','Role','Status','Models','Reasoning','Skills',*_LABELS)
     session_fields = ('project','session','day','role','status','models','reasoning','skills',*_FIELDS)
-    return '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>AreXoN Performance Monitor</title><style>
-    body{margin:2rem auto;padding:0 1rem;max-width:85rem;background:#f5f4ee;color:#192d24;font:16px/1.5 system-ui,sans-serif}h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em}div{overflow:auto}table{border-collapse:collapse;width:100%;margin-bottom:1.75rem;background:#fffdf6}td,th{text-align:left;vertical-align:top;padding:.45rem .7rem;border-bottom:1px solid #d5ded5}th{background:#e2ede3}p{max-width:80ch}</style>
-    <h1>AreXoN Performance Monitor</h1><p>Native Codex session counters. Cache and reasoning are token subsets. Sessions are grouped by their UTC start date. Recorded spans can include idle time. Model tool calls and observed AreXoN child tool calls are separate counters. Child sessions are visible separately to avoid overlap in totals.</p>''' + (
-        '<p>'+escape(excluded)+'</p><h2>Projects</h2>'+summary('projects')+'<h2>UTC days</h2>'+summary('periods')
-        +'<h2>Sessions</h2>'+table(session_headers, ([row[field] for field in session_fields] for row in report['sessions']))
-        +'<h2>Unreadable or unqualified logs</h2>'+table(('Session','Status'), ((row['session'],row['status']) for row in report['failures'])))
+    fallback = ('<p>Enable JavaScript for date filters and charts. The complete snapshot is below.</p>'
+                + '<h2>Projects</h2>'+summary('projects')+'<h2>Sessions</h2>'
+                + table(session_headers, ([row[field] for field in session_fields] for row in report['sessions'])))
+    # JSON inside an HTML script element must not let log fields terminate the element.
+    payload = json.dumps(report, ensure_ascii=True).replace('<', r'\u003c')
+    template = Path(__file__).with_name('monitor_dashboard.html').read_text(encoding='utf-8')
+    return template.replace('/*DATA*/',payload,1).replace('<!--NOSCRIPT-->',fallback,1)
+
+
+def write_html(path, report, *, refresh=False):
+    data = render(report).encode()
+    if not refresh:
+        descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(descriptor, 'wb') as output:
+            output.write(data)
+        return
+    import stat
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        info = None
+    if info is not None:
+        if not (stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid() and not info.st_mode & 0o077):
+            raise ValueError('Refresh only a private, regular owner file')
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(descriptor, 'rb') as current:
+            if not os.path.samestat(info, os.fstat(current.fileno())) or current.readline(80) != data.splitlines(keepends=True)[0]:
+                raise ValueError('Refresh only an existing private AreXoN dashboard')
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix='.arexon-monitor-', delete=False) as output:
+        staged = Path(output.name)
+        try:
+            output.write(data)
+            output.flush()
+            os.fsync(output.fileno())
+            if info is None:
+                os.link(staged, path, follow_symlinks=False)
+            else:
+                # The destination directory is operator-owned. Refuse an observed
+                # change to the original before replacing the dashboard.
+                fresh = path.lstat()
+                if not os.path.samestat(info, fresh) or (info.st_mtime_ns, info.st_size) != (fresh.st_mtime_ns, fresh.st_size):
+                    raise ValueError('The dashboard changed during refresh')
+                os.replace(staged, path)
+        finally:
+            staged.unlink(missing_ok=True)
 
 
 def main(argv=None):
@@ -142,14 +185,15 @@ def main(argv=None):
     parser.add_argument('--since', type=date.fromisoformat)
     parser.add_argument('--until', type=date.fromisoformat)
     parser.add_argument('--html', type=Path)
+    parser.add_argument('--refresh', action='store_true', help='Atomically refresh an existing private dashboard')
     args = parser.parse_args(argv)
+    if args.refresh and args.html is None:
+        parser.error('--refresh requires --html')
     try:
         report = inspect_logs(args.session_log, log_root=args.log_root, observer=observer,
                               since=args.since, until=args.until)
         if args.html:
-            descriptor = os.open(args.html, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-            with os.fdopen(descriptor,'w',encoding='utf-8') as output:
-                output.write(render(report))
+            write_html(args.html, report, refresh=args.refresh)
         else:
             print(json.dumps(report,indent=2))
     except (ValueError, OSError) as error:

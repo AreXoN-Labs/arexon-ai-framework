@@ -6,6 +6,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Add an offline Performance Dashboard with project/date filters, daily through
+  monthly totals, cache share and observed completed-task counts and durations.
+  Atomically refresh one private HTML file and keep incomplete counters unknown.
+- Align UCF-086 and the functional matrix with the accepted 27-trial baseline.
+
 - Add a project-local Codex Lite MCP registration with one text support tool and
   opt-in cited memory. Generate pooled passive session and project reports from
   explicitly selected logs. Prepare authenticated macOS intake without publishing.

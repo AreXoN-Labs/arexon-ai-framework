@@ -123,7 +123,11 @@ class DailyIntegrationTests(unittest.TestCase):
                 data = event('session_meta',meta)+event('turn_context',dict(model='fixture',effort='high'))
                 if i != 1:
                     data += event('event_msg',dict(type='token_count',info=dict(total_token_usage=dict(input_tokens=6,cached_input_tokens=2,output_tokens=2,reasoning_output_tokens=1,total_tokens=8))))
-                data += event('event_msg',dict(type='task_complete'))
+                if i == 0:
+                    data += event('event_msg',dict(type='task_complete',turn_id='turn-one',duration_ms=812))
+                    data += event('event_msg',dict(type='turn_completed',turn_id='turn-one',duration_ms=812))
+                else:
+                    data += event('event_msg',dict(type='task_complete'))
                 path.write_text(data);paths.append(path)
             observed = report.inspect_logs(paths,log_root=root,observer=monitor,since=date(2026,12,20))
             aggregate, = observed['projects']
@@ -131,6 +135,65 @@ class DailyIntegrationTests(unittest.TestCase):
             self.assertEqual(aggregate['metrics']['total_tokens'],dict(value=None,observed=1,sessions=2))
             self.assertIn('/owned/&lt;project&gt;',report.render(observed))
             self.assertIn('UNKNOWN',report.render(observed))
+            complete = next(row for row in observed['sessions'] if row['session'].endswith('0'))
+            self.assertEqual((complete['tasks'],complete['task_wall_ms']),(1,812))
+            self.assertEqual(aggregate['metrics']['tasks'],dict(value=None,observed=1,sessions=2))
+            observed['project_profiles']=[dict(project='</script><img src=x>',name='unsafe')]
+
+            dashboard = root/'dashboard.html'
+            report.write_html(dashboard, observed)
+            self.assertNotIn('</script><img',dashboard.read_text())
+            self.assertIn(r'\u003c/script>',dashboard.read_text())
+            self.assertEqual(dashboard.stat().st_mode & 0o777, 0o600)
+            observed['project_profiles'][0]['name']='Changed'
+            report.write_html(dashboard, observed, refresh=True)
+            self.assertIn('Changed',dashboard.read_text())
+            with self.assertRaises(FileExistsError):
+                report.write_html(dashboard, observed)
+            unrelated = root/'unrelated.html'
+            unrelated.touch(mode=0o600)
+            with self.assertRaises(ValueError):
+                report.write_html(unrelated, observed, refresh=True)
+            self.assertEqual(unrelated.read_bytes(),b'')
+            with self.assertRaises(FileExistsError):
+                from unittest.mock import patch
+                original_link = report.os.link
+                def create_before_publish(src,dst,**kwargs):
+                    dst.write_text('other writer')
+                    original_link(src,dst,**kwargs)
+                target = root/'concurrent.html'
+                with patch.object(report.os, 'link', side_effect=create_before_publish):
+                    report.write_html(target, observed, refresh=True)
+            self.assertEqual(target.read_text(),'other writer')
+
+    def test_passive_metrics_do_not_apply_benchmark_prompt_pin_limits(self):
+        monitor = load('session_monitor')
+        passive = monitor.SessionMonitor('fixture',metrics_only=True)
+        benchmark = monitor.SessionMonitor('fixture')
+        for index in range(64):
+            row = json.dumps(dict(type='event_msg',payload=dict(type='user_message',message=str(index)))).encode()
+            passive.accept(row)
+            benchmark.accept(row)
+        row = json.dumps(dict(type='event_msg',payload=dict(type='user_message',message='more'))).encode()
+        passive.accept(row)
+        self.assertEqual(passive.report()['user_prompt_sha256'],[])
+        with self.assertRaisesRegex(ValueError,'Prompt limit'):
+            benchmark.accept(row)
+
+    def test_completed_turn_counter_preserves_partial_and_conflicting_records(self):
+        monitor = load('session_monitor')
+        observer = monitor.SessionMonitor('fixture')
+        def completed(turn=None,duration=15):
+            event = dict(type='event_msg',payload=dict(type='task_complete',turn_id=turn,duration_ms=duration))
+            observer.accept(json.dumps(event).encode())
+        completed('a')
+        self.assertEqual(observer.report()['completed_task_wall_ms'],15)
+        completed('a',16)
+        self.assertEqual(observer.report()['completed_tasks'],1)
+        self.assertIsNone(observer.report()['completed_task_wall_ms'])
+        completed()
+        self.assertIsNone(observer.report()['completed_tasks'])
+
 
 
 if __name__ == '__main__':

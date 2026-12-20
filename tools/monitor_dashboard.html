@@ -1,0 +1,193 @@
+<!doctype html><!-- AreXoN Performance Dashboard -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AreXoN Performance Dashboard</title>
+<style>
+:root{color-scheme:light;--text:#142926;--muted:#46635e;--canvas:#eff4f1;--surface:#fff;--line:#cbdad4;--accent:#176d56;--cached:#80bfad;--output:#b88535;--input:#185c4b}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+header{background:#122f27;color:#fff;padding:1.55rem max(1.2rem,calc((100vw - 83rem)/2));border-bottom:4px solid #6cb19d}
+header h1{font-size:clamp(1.7rem,3vw,2.4rem);margin:.1rem 0;letter-spacing:-.04em}header p{margin:0;color:#d4ede4}
+main{width:min(86rem,100%);margin:auto;padding:1.2rem clamp(.8rem,2.4vw,2.2rem) 2rem}section{margin-bottom:1.3rem}
+.filters,.kpi,.panel{background:var(--surface);border:1px solid var(--line);border-radius:.7rem}.filters{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap;padding:1rem}
+label{display:grid;gap:.3rem;font-weight:650}input,select,button{font:inherit;color:var(--text);background:#fff;border:1px solid #8da49b;border-radius:.35rem;padding:.5rem .65rem;min-height:44px;max-width:100%}
+button{color:#fff;background:var(--accent);border-color:var(--accent);cursor:pointer}select#project{width:min(20rem,80vw)}
+:focus-visible{outline:3px solid #267f69;outline-offset:3px}.status{margin:.65rem .1rem;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr));gap:.75rem}.kpi{padding:.75rem 1rem;margin:0}
+.kpi dt{color:var(--muted);font-size:.87rem;font-weight:650}.kpi dd{font-size:1.4rem;font-weight:730;margin:.2rem 0 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.panel{padding:1rem;min-width:0}h2{font-size:1.18rem;line-height:1.2;margin:.1rem 0 .75rem}.panel p{color:var(--muted)}
+.scroll{overflow:auto}table{width:100%;min-width:max-content;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;vertical-align:top;padding:.55rem .65rem;border-bottom:1px solid var(--line)}thead{background:#e8f1ed}th{font-size:.83rem;color:#31514a}td{white-space:nowrap}td:first-child{max-width:18rem;white-space:normal;overflow-wrap:anywhere}
+.legend{display:flex;gap:.9rem;flex-wrap:wrap;color:var(--muted);margin:0 0 .7rem}.legend span::before,.part{display:inline-block;background:var(--series);width:.8rem;height:.8rem;border-radius:.1rem;margin-right:.35rem}
+.uncached_input_tokens{--series:var(--input)}.cached_input_tokens{--series:var(--cached)}.output_tokens{--series:var(--output)}
+.trend{display:grid;gap:.45rem;max-height:24rem;overflow:auto;margin-bottom:.75rem}.bar-row{display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;align-items:center;gap:.55rem;font-size:.85rem}
+.track{display:flex;align-items:center;min-height:1rem;background:#eaf1ee;border-radius:.25rem;overflow:hidden}.track .part{margin:0;border-radius:0;height:1rem}
+small{color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:480px){.filters label{flex:1 1 43%}.filters label:first-child{flex-basis:100%}.bar-row{grid-template-columns:6rem minmax(0,1fr);gap:.35rem}.bar-row strong{grid-column:2}.panel{padding:.75rem}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>AreXoN Performance Dashboard</h1><p>Native Codex session telemetry · UTC <span id="capture"></span></p></header>
+<main>
+<noscript><!--NOSCRIPT--></noscript>
+<section id="dashboard" hidden>
+<form class="filters" id="filters" aria-label="Dashboard filters">
+<label>Project <select id="project"><option value="">All projects</option></select></label>
+<label>From <input id="since" type="date"></label>
+<label>Through <input id="until" type="date"></label>
+<label>Group by <select id="period"><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select></label>
+<button type="reset">Reset</button>
+</form>
+<p class="status" id="scope" role="status"></p>
+<section class="kpis" id="kpis" aria-label="Selected totals"></section>
+<section class="panel" aria-labelledby="tokens-heading">
+<h2 id="tokens-heading">Token usage over time</h2>
+<p class="legend"><span class="uncached_input_tokens">Uncached input</span><span class="cached_input_tokens">Cached input</span><span class="output_tokens">Output</span></p>
+<div id="trend" class="trend"></div><div id="periods"></div>
+</section>
+<section class="panel" aria-labelledby="project-heading"><h2 id="project-heading">Project comparison</h2><div id="projects"></div></section>
+<section class="panel" aria-labelledby="session-heading"><h2 id="session-heading">Sessions</h2><div id="sessions"></div></section>
+<details class="panel" id="failures" hidden><summary>Unqualified or unreadable logs</summary><div id="failure-rows"></div></details>
+<p><small>Periods use the session’s UTC start date (weeks begin Monday). Session spans may include idle time and pauses. Completed-task time sums native durations where reported. Child and unknown-role sessions stay visible and are excluded from totals. Cache share uses cached divided by all input tokens. UNKNOWN means incomplete evidence. Counts cover recognized native events. Availability is a local profile observation at generation time, and usage requires an observed MCP event. Counters describe Codex sessions and do not estimate Framework overhead or savings.</small></p>
+</section>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+"use strict";
+const report = JSON.parse(document.getElementById("data").textContent);
+const node = id => document.getElementById(id);
+const fmt = new Intl.NumberFormat(undefined,{maximumFractionDigits:1});
+const tokenFields = ["uncached_input_tokens","cached_input_tokens","output_tokens"];
+const metrics = [
+  ["total_tokens","Total tokens"], ["uncached_input_tokens","Uncached input"], ["cached_input_tokens","Cached input"],
+  ["output_tokens","Output"], ["cache","Cache share"], ["wall_ms","Session span"], ["task_wall_ms","Task time"],
+  ["tasks","Completed tasks"], ["tool_calls","Model tools"], ["arexon_mcp_calls","AreXoN MCP"],
+  ["agents","Agents"], ["review_requests","Reviews"], ["memory_calls","Memory"]
+];
+const roster = new Map((report.project_profiles || []).map(p => [p.project,p]));
+const projects = [...new Set([...roster.keys(), ...report.sessions.map(s => s.project)])].sort();
+function el(tag, text) {
+  const part = document.createElement(tag);
+  if (text !== undefined) part.textContent = text;
+  return part;
+}
+function name(project) {
+  return roster.get(project)?.name || project;
+}
+function total(rows, key) {
+  if (!rows.length || rows.some(row => row[key] == null)) return null;
+  return rows.reduce((value,row) => value + row[key],0);
+}
+function ratio(cached, uncached) {
+  return cached == null || uncached == null || cached + uncached === 0 ? null : 100 * cached / (cached + uncached);
+}
+function show(value, key) {
+  if (value == null) return "UNKNOWN";
+  if (Array.isArray(value)) return value.length ? value.join(", ") : "None observed";
+  if (typeof value !== "number") return value;
+  if (key === "cache") return fmt.format(value) + "%";
+  if (key.endsWith("_ms")) return fmt.format(value / 1000) + " s";
+  return fmt.format(value);
+}
+function cellMetric(rows, key) {
+  if (key === "cache") return show(ratio(total(rows,"cached_input_tokens"), total(rows,"uncached_input_tokens")),key);
+  const known = rows.filter(row => row[key] != null).length;
+  return known < rows.length ? "UNKNOWN (" + known + "/" + rows.length + ")" : show(total(rows,key),key);
+}
+function activity(rows) {
+  const count = rows.reduce((n,row) => n + (row.arexon_mcp_calls || 0),0);
+  return count ? "Observed · " + fmt.format(count) : rows.length ? "No recorded use" : "UNKNOWN";
+}
+function table(container, headers, rows) {
+  const wrapper = el("div"); wrapper.className = "scroll"; wrapper.tabIndex = 0;
+  wrapper.setAttribute("role","region"); wrapper.setAttribute("aria-label","Scrollable data table");
+  const table = el("table"); const head = table.createTHead().insertRow();
+  for (const label of headers) { const th = el("th",label); th.scope = "col"; head.append(th); }
+  const body = table.createTBody();
+  for (const row of rows) {
+    const tr = body.insertRow();
+    for (const value of row) tr.append(el("td",value));
+  }
+  if (!rows.length) {
+    const cell = body.insertRow().insertCell(); cell.colSpan = headers.length;
+    cell.textContent = "No sessions in this selection.";
+  }
+  wrapper.append(table); node(container).replaceChildren(wrapper);
+}
+function bucket(day, scale) {
+  if (scale === "month") return day.slice(0,7);
+  if (scale === "week") {
+    const date = new Date(day + "T00:00:00Z");
+    date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
+    return date.toISOString().slice(0,10);
+  }
+  return day;
+}
+function chart(groups) {
+  const known = groups.map(([key,rows]) => [key,tokenFields.map(field => total(rows,field))]);
+  const max = Math.max(1,...known.map(([,v]) => v.every(n => n != null) ? v.reduce((a,b) => a+b,0) : 0));
+  const fragment = document.createDocumentFragment();
+  for (const [label,values] of known) {
+    const line = el("div"); line.className = "bar-row";
+    const bar = el("div"); bar.className = "track"; bar.setAttribute("aria-hidden","true");
+    const complete = values.every(value => value != null);
+    if (complete) values.forEach((value,i) => {
+      const part = el("span"); part.className = "part " + tokenFields[i];
+      part.style.width = (100 * value / max) + "%"; bar.append(part);
+    });
+    line.append(el("span",label),bar,el("strong",complete ? fmt.format(values.reduce((a,b) => a+b,0)) : "UNKNOWN"));
+    fragment.append(line);
+  }
+  if (!known.length) fragment.append(el("p","No sessions in this selection."));
+  node("trend").replaceChildren(fragment);
+}
+function update() {
+  const selected = node("project").value, since = node("since").value, until = node("until").value;
+  const scale = node("period").value, invalid = since && until && since > until;
+  const accepted = report.sessions.filter(s => !invalid && (!selected || s.project === selected) &&
+       (!since || s.day >= since) && (!until || s.day <= until));
+  const roots = accepted.filter(s => s.role === "root");
+  node("scope").textContent = invalid ? "From must be on or before Through." :
+    `${roots.length} root sessions · ${accepted.length-roots.length} non-root or unknown-role · ${report.failures.length} log issues`;
+  const cards = [["Sessions",fmt.format(roots.length)], ...[0,1,2,3,4,6,7].map(i => {
+    const [key,title] = metrics[i]; return [title,cellMetric(roots,key)];
+  })];
+  node("kpis").replaceChildren(...cards.map(([label,value]) => {
+    const card = el("dl"); card.className = "kpi"; card.append(el("dt",label),el("dd",value)); return card;
+  }));
+  const time = new Map();
+  for (const row of roots) {
+    const key = bucket(row.day,scale);
+    if (!time.has(key)) time.set(key,[]);
+    time.get(key).push(row);
+  }
+  const grouped = [...time].sort(([a],[b]) => a.localeCompare(b));
+  chart(grouped);
+  const headings = metrics.map(([,title]) => title);
+  const values = rows => metrics.map(([key]) => cellMetric(rows,key));
+  table("periods",[scale === "week" ? "Week from" : scale === "month" ? "Month" : "UTC day","Sessions",...headings],
+        grouped.map(([key,rows]) => [key,fmt.format(rows.length),...values(rows)]));
+  table("projects",["Project","Availability","MCP activity","Sessions",...headings],
+        projects.filter(key => !selected || selected === key).map(key => {
+          const rows = roots.filter(row => row.project === key);
+          return [name(key),roster.get(key)?.availability || "UNKNOWN",activity(rows),fmt.format(rows.length),...values(rows)];
+        }));
+  table("sessions",["Project","Session","UTC start","Role","Status","Model","Reasoning","AreXoN skills",...headings],
+        accepted.map(s => [name(s.project),s.session,s.day,s.role,s.status,show(s.models),show(s.reasoning),show(s.skills),
+          ...metrics.map(([key]) => show(key === "cache" ? ratio(s.cached_input_tokens,s.uncached_input_tokens) : s[key],key))]));
+}
+for (const project of projects) {
+  const option = el("option",name(project)); option.value = project; node("project").append(option);
+}
+if (report.capture?.generated_utc) {
+  node("capture").textContent = " · Updated " + report.capture.generated_utc.slice(0,16).replace("T"," ") + " UTC";
+}
+node("filters").addEventListener("change",update);
+node("filters").addEventListener("reset",() => setTimeout(update,0));
+node("failures").hidden = !report.failures.length;
+if (report.failures.length) table("failure-rows",["Session","Status"],report.failures.map(f => [f.session,f.status]));
+update();
+node("dashboard").hidden = false;
+</script>
+</body>
+</html>

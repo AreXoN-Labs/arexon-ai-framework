@@ -87,3 +87,18 @@ optional rows remain opt-in in the capability register. This package advances
 native MCP, source-cited memory, local diagnostics, token monitoring and the
 release intake. It does not activate scheduling, automatic execution or review
 in the default path.
+
+## Passive dashboard follow-up
+
+The local dashboard keeps the two-token-subset accounting and excludes child
+rollouts from root totals. It supports project and date filters, day/week/month
+grouping, cache share and observed completed-turn counts and durations. The
+dashboard reads aggregate native event fields without retaining prompt or
+instruction hashes. Benchmark parity checks retain their original admission
+and prompt-hash rules. An explicitly requested refresh replaces one private
+report. Keep the report in an operator-owned directory and use one writer.
+
+The 27-slot native comparison is available in the
+[observed baseline](observed-client-comparison.md). The functional matrix records
+this completed historical experiment without promoting reusable orchestration,
+platform coverage or provider-cost attribution to full qualification.

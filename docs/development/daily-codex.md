@@ -124,15 +124,18 @@ Codex retains native instruction discovery and task execution.
 
 ```sh
 ./arexon monitor --session-log "$NATIVE_ROLLOUT" --since 2026-12-20 \
-  --until 2026-12-20 --html "$NEW_PRIVATE_REPORT"
+  --until 2026-12-20 --html "$PRIVATE_DASHBOARD" --refresh
 ```
 
 Repeat `--session-log` for explicitly selected native logs. The default log
 root is Codex's local sessions directory and can be overridden with `--log-root`.
-The report groups observed root sessions by recorded project directory and UTC
-start date. Child and unknown-role sessions stay visible without adding their
+The dashboard filters by project and UTC start date and groups root sessions
+by day, Monday-based week or month. The date filters work on the captured
+snapshot. Use the same command to refresh the file after new sessions finish. Child and unknown-role sessions stay visible without adding their
 costs to the root totals. The monitor reports incomplete records and unknown
 measurements explicitly, including unavailable review or skill attribution.
-It counts recognized native invocation records, not provider requests. Recorded
-wall time can include idle time. No daemon, raw-log copy or model call is
+It shows cache share using all input tokens as the denominator, plus distinct
+completed turns and summed task durations where native records provide them.
+Recorded session spans can include idle time. Optional profile status describes
+availability at generation time. An observed native MCP event records use. No daemon, raw-log copy or model call is
 required. The bounded invocation consumes at most 64 MiB from 100 selected logs.

@@ -1,5 +1,10 @@
 # AreXoN AI Framework — Development Roadmap
 
+The local [Performance Dashboard](docs/development/daily-codex.md#project-local-codex-mcp-and-passive-rollups)
+extends daily SM-01 observability. The [accepted native baseline](docs/reports/observed-client-comparison.md)
+covers the 27 planned trials. General experiment orchestration and public
+distribution qualification remain open.
+
 AreXoN Lite is the owner-approved execution architecture of the first Alpha.
 Performance Recovery is closed and the [benchmark evidence](docs/reports/execution-efficiency.md)
 remains available. The [verification slice](docs/development/bp06-verification.md),

@@ -362,7 +362,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Native project registration, App Server direct calls and interactive Codex CLI 0.179.0 passed for the exact bounded read-only fixture. The repeated prompt used MCP, read the source and produced 42.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted.",
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained.",
         "pre_alpha_assessment": {
           "score": 75,
           "basis": "Repository daily launcher reuses accepted C09/FILE/context APIs; explicit guidance preparation and existing Codex task handoff. Session monitor observes actual local Codex input/output/cache/reasoning totals and settings history; no new model API or permissions. INTENSIVE-01 adds task/project-pinned lightweight project catalog selection, dependency closure and original skill/agent instruction pages through the installed candidate; current host model supplies the choice without a separate API.",
@@ -489,7 +489,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -607,7 +607,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -725,7 +725,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -844,7 +844,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -965,7 +965,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Native App Server enumerated two configured tools and returned one plain-text packet. Existing malformed schemas and wire limits remain covered.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -1083,7 +1083,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -1228,7 +1228,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -1375,7 +1375,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -1497,7 +1497,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Native Codex loaded the trusted project MCP configuration verified by server status and a successful interactive tool call. Native inherited skill and AGENTS discovery is separate from the AreXoN guidance selection.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -1614,7 +1614,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Admitted install retains the exact catalog and resource asset inventory of the accepted product.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -1733,7 +1733,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "The accepted baseline already contains 27 matched tasks. They are separate from full semantic skill-selection and provenance qualification.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -1853,7 +1853,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -1997,7 +1997,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -2115,7 +2115,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Native App Server negotiated and used the AreXoN service, then the interactive CLI used the same project-local connection. The test covered local stdio.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted.",
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained.",
         "pre_alpha_assessment": {
           "score": null,
           "basis": "No sufficient positive absence evidence for this exact common scope was established by the targeted API review. Existing related primitives or native inheritance do not by themselves establish the requested add-on feature; completeness is UNKNOWN rather than zero.",
@@ -2246,7 +2246,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Native App Server discovery and model-free callbacks succeeded. The interactive CLI also executed the text tool successfully after normalizing the absolute project path.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted.",
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained.",
         "pre_alpha_assessment": {
           "score": null,
           "basis": "No sufficient positive absence evidence for this exact common scope was established by the targeted API review. Existing related primitives or native inheritance do not by themselves establish the requested add-on feature; completeness is UNKNOWN rather than zero.",
@@ -2403,7 +2403,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -2521,7 +2521,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -2641,7 +2641,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Local exclusion and scope checks are exercised before owner-owned configuration or memory effects.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -2779,7 +2779,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -2899,7 +2899,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -3018,7 +3018,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -3137,7 +3137,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -3255,7 +3255,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -3408,7 +3408,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted.",
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained.",
         "pre_alpha_assessment": {
           "score": 25,
           "basis": "The compact CLI preserves supplied ordered conversation messages in a checksummed original archive in a newly owned output; no automatic native session capture, stable session-ID history store or client conversation reload. ProjectStore task journals are NOT counted as conversation history.",
@@ -3539,7 +3539,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Native MCP search was exercised and the a5 cold-start, changed source and forget cases are retained.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted.",
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained.",
         "pre_alpha_assessment": {
           "score": 50,
           "basis": "Bounded project/scope memory, deterministic lexical retrieval and bounded query cache; no embedding or semantic model.",
@@ -3665,7 +3665,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -3812,7 +3812,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -3931,7 +3931,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -4077,7 +4077,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -4225,7 +4225,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -4372,7 +4372,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -4518,7 +4518,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -4634,7 +4634,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -4751,7 +4751,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -4895,7 +4895,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -5014,7 +5014,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -5162,7 +5162,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "The official installer matched the upstream SHA-256 and passed native Apple signing and notarization assessment.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -5280,7 +5280,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -5399,7 +5399,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -5514,7 +5514,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -5649,7 +5649,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -5768,7 +5768,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Verification cancellation now preserves uncertainty about a write that may already have committed. Prior installed exact-check evidence is retained.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted.",
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained.",
         "pre_alpha_assessment": {
           "score": 75,
           "basis": "Exact required acceptance checks and optional artifact-bound distinct-reviewer gates; evidence mutation invalidates downstream completion.",
@@ -5926,7 +5926,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Local TOML status and actual client registration were observed independently. Trusted admission APIs retain their exact bindings.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted.",
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained.",
         "pre_alpha_assessment": {
           "score": 50,
           "basis": "Host-local digest-bound configuration trust invalidated by context drift/revocation; discovery never enables configuration.",
@@ -6081,7 +6081,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -6232,7 +6232,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -6351,7 +6351,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -6497,7 +6497,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -6619,7 +6619,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -6763,7 +6763,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -6882,7 +6882,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "The one-packet path enforces existing required support locally and never changes AGENTS.md.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -7001,7 +7001,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "The successful interactive native MCP response contained one 7,582-byte LIGHT text body, all expected markers and no duplicated structured envelope. The large-frame regression preserved completion by paging.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -7120,7 +7120,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "A previously unscannable combined diff can be partitioned by literal path while reaching the complete original byte inventory.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -7240,7 +7240,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -7360,7 +7360,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -7449,9 +7449,10 @@
           "docs/reports/intensive-01.json",
           "docs/reports/capability-progress.csv",
           "tools/session_monitor.py",
-          "src/arexon/performance/usage.py"
+          "src/arexon/performance/usage.py",
+          "tools/monitor_report.py"
         ],
-        "basis": "The passive monitor aggregates native snapshots by project and UTC start date with visible unknowns and without copying logs.",
+        "basis": "The passive monitor aggregates native snapshots by project and UTC start date with visible unknowns and without copying logs. The passive dashboard supports project and UTC period filters, cache share and observed completed-turn counts and durations. Missing or partial native observations stay UNKNOWN.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -7488,7 +7489,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Actual interactive CLI 0.179.0 yielded 218,886 parent-session tokens and 51.391 seconds for the bounded fixture. The monitor recorded native tool events and omitted unknown measurements from numerical aggregation.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted.",
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained.",
         "pre_alpha_assessment": {
           "score": 75,
           "basis": "Repository daily launcher reuses accepted C09/FILE/context APIs; explicit guidance preparation and existing Codex task handoff. Session monitor observes actual local Codex input/output/cache/reasoning totals and settings history; no new model API or permissions.",
@@ -7628,7 +7629,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -7757,7 +7758,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -7878,7 +7879,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Local configuration and reversible changes were tested with exact prior bytes. Interrupted verification reports uncertain effects where applicable.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -7999,7 +8000,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Independent follow-up on PR 18 reproduced and verified the cancellation and MCP paging fixes.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted.",
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained.",
         "pre_alpha_assessment": {
           "score": 75,
           "basis": "Author/reviewer distinction and declared assurance bound to exact artifact and acceptance digest; does not authenticate real reviewers.",
@@ -8127,7 +8128,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -8244,7 +8245,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -8406,7 +8407,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -8524,7 +8525,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -8672,7 +8673,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Installed a6 passed local lifecycle regression; verified a5-to-a6 switch, fresh bootstrap, exact rollback and removal of the staged copy.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted.",
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained.",
         "pre_alpha_assessment": {
           "score": 50,
           "basis": "Closed96-file local C09 install/uninstall recipe plus non-overwriting built-in skill import; historical recipes retained, migration/update apply not complete. The newer exact 654-artifact wheel has its own installed-flow evidence and digest.",
@@ -8804,7 +8805,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Actual a5-to-a6 update completed in a side-by-side installation. Exact rollback restored the prior app selection, and a synthetic signature test exercised the local verifier.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted.",
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained.",
         "pre_alpha_assessment": {
           "score": 0,
           "basis": "The exposed update inspect command is explicitly offline installed-version inspection; update apply is unsupported. Install only accepts a fresh owned target, not an in-place verified update/rollback engine.",
@@ -8935,7 +8936,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Official upstream hash, PSF Developer ID and Apple notarization match the downloaded package.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -9083,7 +9084,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Regression preserves both content and history coverage, including intermediate-only artifacts and literal unusual path names.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted.",
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained.",
         "pre_alpha_assessment": {
           "score": 50,
           "basis": "Exact-byte finite secret/path/canary scanner plus filtered export validation; outgoing history enumeration and final human review remain host responsibilities.",
@@ -9216,7 +9217,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "Existing scripts keep task state and backup behavior; MCP activation requires native client trust.",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -9336,7 +9337,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted.",
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained.",
         "pre_alpha_assessment": {
           "score": 75,
           "basis": "Immutable work items, explicit criteria/dependencies, deterministic plan and bounded decision history in memory.",
@@ -9466,7 +9467,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -9583,7 +9584,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -9700,7 +9701,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -9818,7 +9819,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -9936,7 +9937,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -10055,7 +10056,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -10200,7 +10201,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -10320,7 +10321,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -10437,7 +10438,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -10564,7 +10565,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -10682,7 +10683,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -10801,7 +10802,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -10922,7 +10923,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -11061,7 +11062,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -11207,7 +11208,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -11293,10 +11294,11 @@
           "tools/session_monitor.py",
           "tools/daily.py",
           "examples/client-comparison/plan.json",
-          "docs/development/client-comparison.md"
+          "docs/development/client-comparison.md",
+          "docs/reports/observed-client-comparison.md"
         ],
-        "basis": "Actual task handoff/observation and compare_settings provide reusable experiment input/usage/settings comparison primitives for the preregistered plan. Trial scheduling/arm materialization remain incomplete and all27 matched trials remain NOT_RUN; a plan alone is not being scored as implementation.",
-        "qualification": "WORKING_COMPARISON_INSTRUMENTATION_NOT_COMPLETED_EXPERIMENT",
+        "basis": "The accepted 27-trial native baseline contains nine matched Codex/ECC/AreXoN trios and six excluded attempts. The observer and settings comparison supply reusable instrumentation. General-purpose trial scheduling, arm materialization and complete provider/child cost attribution remain partial.",
+        "qualification": "ACCEPTED_27_TRIAL_BASELINE_PARTIAL_GENERAL_ORCHESTRATION",
         "canonical_progress_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
         "source_pins": [
@@ -11335,11 +11337,11 @@
           },
           "current": false
         },
-        "implementation_status": "NOT_STARTED",
+        "implementation_status": "IN_PROGRESS",
         "canonical_snapshot_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214",
         "canonical_qualification": {
           "status": "PARTIAL",
-          "scope": "Full original capability acceptance not executed. Deterministic source tests cover metadata/accounting/reporting. No new matched benchmark series was run for this candidate.",
+          "scope": "The original 27-trial baseline was observed and accepted. This qualification snapshot did not repeat the series. Full reusable orchestration and cost attribution remain partial.",
           "platform_macos": "NOT_RUN",
           "platform_linux": "NOT_RUN",
           "platform_windows": "NOT_RUN",
@@ -11347,7 +11349,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -11501,7 +11503,7 @@
           "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
         },
         "functional_qualification_scope": "BOUNDED_COMPARISON_SUBSET; see canonical_qualification for full original capability status",
-        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. Current654 evidence is the pinned native-library wheel/report; working840 hashes are not substituted."
+        "source_pin_scope": "Any source_pins below are historical03 at the explicitly recorded immutable revision. The 654-resource snapshot is historical. The current native delivery contains 840 resources. Immutable historical source pins are retained."
       },
       "target_arexon": {
         "score": 100,
@@ -12908,12 +12910,12 @@
     "canonical_implementation_snapshot_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214"
   },
   "limits": [
-    "This is a functional inventory/completeness comparison, not the unexecuted27-trial performance benchmark.",
+    "This functional inventory complements the separately published and accepted 27-trial native performance baseline. Benchmark results do not set feature completeness scores.",
     "All87 product IDs and11 foundation limitations remain unchanged.",
     "Claims describe trusted local DEV/MVP under SM-01; no new native isolation layer or multi-platform qualification is inferred.",
     "An extensible native mechanism is not automatically credited as every feature that user-written code could implement.",
     "Missing evidence is UNKNOWN; non-implementation refers to accepted product baseline only, not a statement that a capable model cannot perform the task.",
-    "Current official native docs can differ from installed CLI0.177.4; local invocation availability, entitlement and supported surface remain independent.",
+    "The historical matrix baseline used Codex CLI 0.177.4. The later native daily qualification used 0.179.0. Entitlements and supported surfaces remain independent.",
     "Instruction-only content100 means artifact availability, not guaranteed model delivery, enforcement, correctness or task outcome. All arms use the same row scope.",
     "Comparison scope may credit working C09/CLI/security/documentation primitives even when the stricter full-UCF canonical implementation status is NOT_STARTED. These are independent axes; the canonical87 register is unchanged.",
     "The existing1644-row ECC association matrix retains UNKNOWN native parity and the progress ledger remains NOT_RUN.",

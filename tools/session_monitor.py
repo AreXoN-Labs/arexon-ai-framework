@@ -37,13 +37,14 @@ def counts(v):
  return out
 
 class SessionMonitor:
- def __init__(self,thread_id):
+ def __init__(self,thread_id,*,metrics_only=False):
   if type(thread_id) is not str or re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',thread_id) is None:raise ValueError('Invalid thread identity')
-  self.thread=thread_id;self.start=time.monotonic_ns();self.usage=None;self.settings={};self.context_info=None
+  self.thread=thread_id;self.metrics_only=metrics_only;self.start=time.monotonic_ns();self.usage=None;self.settings={};self.context_info=None
   self.samples=0;self.events=0;self.tests=[];self.errors=[];self.corrections=[];self.invalid=False;self.meta=False;self.completed=False
   self.session_role=None
   self.tool_calls=set();self.observed_memory_calls=set();self.review_requests=set()
   self.support_skills=None;self.mcp_calls=set();self.native_memory_calls=set()
+  self.completed_turns=set();self.completed_turn_ms={};self.anonymous_completion=False;self.conflicting_duration=False
   self.first_pin=None;self.last_pin=None;self.models=set();self.turns=set();self.first_time=None;self.last_time=None;self.prompt_pins=set();self.instruction_pins=set();self.setting_pins=[];self.efforts=set();self.session_identity=None;self.children=set();self.own_start=None;self.own_started=False;self.last_ordinal=None
  def accept(self,raw):
   if self.invalid:raise ValueError('Invalidated telemetry')
@@ -73,10 +74,10 @@ class SessionMonitor:
     total=a['tokenUsage']['total']
     p={'type':'token_count','info':{'total_token_usage':{snake:total[camel] for snake,camel in zip(COUNTS,('inputTokens','cachedInputTokens','outputTokens','reasoningOutputTokens','totalTokens'))}}};kind='event_msg'
    if type(p) is not dict:return
-   if kind=='event_msg' and p.get('type')=='user_message' and type(p.get('message')) is str:
+   if not self.metrics_only and kind=='event_msg' and p.get('type')=='user_message' and type(p.get('message')) is str:
     if len(self.prompt_pins)>=64:raise ValueError('Prompt limit')
     self.prompt_pins.add(hashlib.sha256(p['message'].encode()).hexdigest())
-   if kind=='response_item' and p.get('type')=='message' and p.get('role')=='user':
+   if not self.metrics_only and kind=='response_item' and p.get('type')=='message' and p.get('role')=='user':
     for part in p.get('content',[]):
      if type(part) is dict and type(part.get('text')) is str:
       if len(self.prompt_pins)>=64:raise ValueError('Prompt limit')
@@ -138,17 +139,19 @@ class SessionMonitor:
     self.session_identity=identity;self.meta=True
     for key in ('cli_version','originator','model_provider'):
      if key in p:self.settings[key]=p[key]
-    if p.get('base_instructions') is not None:self.settings['base_instructions_sha256']=pin(p['base_instructions'])
+    if not self.metrics_only and p.get('base_instructions') is not None:self.settings['base_instructions_sha256']=pin(p['base_instructions'])
    elif kind=='turn_context':
-    for key in ('model','effort','approval_policy','approvals_reviewer','permission_profile','sandbox_policy','file_system_sandbox_policy','cwd'):
-     if key in p:self.settings[key]=p[key]
-    for key in ('developer_instructions','instructions','base_instructions'):
-     if key in p:self.settings[key+'_sha256']=pin(p[key])
+    if not self.metrics_only:
+     for key in ('model','effort','approval_policy','approvals_reviewer','permission_profile','sandbox_policy','file_system_sandbox_policy','cwd'):
+      if key in p:self.settings[key]=p[key]
+     for key in ('developer_instructions','instructions','base_instructions'):
+      if key in p:self.settings[key+'_sha256']=pin(p[key])
     if type(p.get('model')) is str:self.models.add(p['model'])
     if type(p.get('effort')) is str:self.efforts.add(p['effort'])
-    if len(self.setting_pins)>=1024:raise ValueError('Setting history limit')
-    self.setting_pins.append(pin(self.settings))
-    if type(p.get('turn_id')) is str:self.turns.add(p['turn_id'])
+    if not self.metrics_only:
+     if len(self.setting_pins)>=1024:raise ValueError('Setting history limit')
+     self.setting_pins.append(pin(self.settings))
+     if type(p.get('turn_id')) is str:self.turns.add(p['turn_id'])
    elif kind=='event_msg' and p.get('type')=='token_count':
     info=p.get('info')
     if info is not None:
@@ -158,7 +161,16 @@ class SessionMonitor:
      self.usage=current;self.samples+=1;self.last_pin=hashlib.sha256(raw).hexdigest()
      if self.first_pin is None:self.first_pin=self.last_pin
    elif kind=='event_msg' and p.get('type') in ('task_started','turn_started'):self.completed=False
-   elif kind=='event_msg' and p.get('type') in ('task_complete','task_completed','turn_complete','turn_completed'):self.completed=True
+   elif kind=='event_msg' and p.get('type') in ('task_complete','task_completed','turn_complete','turn_completed'):
+    self.completed=True
+    turn=p.get('turn_id');duration=p.get('duration_ms')
+    if type(turn) is str and 0<len(turn)<=256:
+     if len(self.completed_turns)>=1024 and turn not in self.completed_turns:raise ValueError('Completed turn limit')
+     self.completed_turns.add(turn)
+     if type(duration) is int and 0<=duration<=MAX:
+      previous=self.completed_turn_ms.setdefault(turn,duration)
+      if previous!=duration:self.conflicting_duration=True
+    else:self.anonymous_completion=True
   except BaseException:
    self.invalid=True;raise
  def context(self,*,skills,agents,instructions,context_bytes):
@@ -176,7 +188,8 @@ class SessionMonitor:
   target.append(label)
  def report(self):
   return dict(thread_id=self.thread,status='INVALIDATED' if self.invalid else 'INCOMPLETE_OWN_HISTORY' if self.own_start is not None and not self.own_started else 'OBSERVED' if self.meta else 'UNCONFIRMED_SESSION',usage=None if self.invalid else self.usage,
-   history_scope='CANONICAL_HEADER_AND_OWN_ORDINAL_RANGE' if self.own_start is not None else 'DECLARED_SESSION_RECORDS',own_history_start_ordinal=self.own_start,session_identity=self.session_identity,session_role=self.session_role,observed_child_ids=sorted(self.children),usage_scope='CODEX_REPORTED_SESSION_TOTAL',usage_samples=self.samples,usage_source='Owner-local Codex session event records; no provider cryptographic/billing attestation',
+   history_scope='CANONICAL_HEADER_AND_OWN_ORDINAL_RANGE' if self.own_start is not None else 'DECLARED_SESSION_RECORDS',own_history_start_ordinal=self.own_start,session_identity=self.session_identity,session_role=self.session_role,observed_child_ids=sorted(self.children),usage_scope='CODEX_REPORTED_SESSION_TOTAL',usage_samples=self.samples,completed_tasks=None if self.anonymous_completion else len(self.completed_turns) or None,
+   completed_task_wall_ms=sum(self.completed_turn_ms.values()) if not (self.anonymous_completion or self.conflicting_duration) and self.completed_turns and self.completed_turns==self.completed_turn_ms.keys() else None,usage_source='Owner-local Codex session event records; no provider cryptographic/billing attestation',
    observed_operations=dict(tool_calls=len(self.tool_calls) or None,
                             memory_calls=len(self.native_memory_calls or self.observed_memory_calls) or None,
                             arexon_mcp_calls=len(self.mcp_calls) or None,
@@ -224,12 +237,12 @@ def _open_beneath(root,relative):
  finally:os.close(current)
 
 
-def _observe_descriptor(fd,thread_id,*,context=None,max_bytes=32*1024*1024,reserve=None,admit_header=None):
+def _observe_descriptor(fd,thread_id,*,context=None,max_bytes=32*1024*1024,reserve=None,admit_header=None,metrics_only=False):
  from pathlib import Path
  import stat,os
  try:
   if type(max_bytes) is not int or not 1<=max_bytes<=32*1024*1024:raise ValueError('Snapshot byte bound')
-  observer=SessionMonitor(thread_id);digest=hashlib.sha256();complete=True
+  observer=SessionMonitor(thread_id,metrics_only=metrics_only);digest=hashlib.sha256();complete=True
   info=os.fstat(fd)
   if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size>max_bytes:raise ValueError('Invalid session log')
   if reserve is not None:reserve(info.st_size)
