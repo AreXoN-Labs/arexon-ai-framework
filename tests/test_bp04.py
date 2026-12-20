@@ -148,7 +148,9 @@ class StateBehavior(unittest.TestCase):
         with self.assertRaises((ContractError,FileNotFoundError)):ProjectStore.open(self.op,self.target,self.scope,self.read,build=self.build)
         self.assertFalse(p.exists())
     def test_busy_bounded_conflict(self):
-        from arexon.state import _connect
+        from types import SimpleNamespace
+        from unittest.mock import Mock, patch
+        import arexon.state as state
 
         path = self.target/'state.sqlite3'
         with closing(sqlite3.connect(path,autocommit=True)) as con:
@@ -158,13 +160,41 @@ class StateBehavior(unittest.TestCase):
 
             con.execute('BEGIN EXCLUSIVE')
             start = time.monotonic()
-            self.assertCode('CONFLICT', lambda: _connect(path, 'rw', lock_deadline=start + 0.25))
+            self.assertCode('CONFLICT', lambda: state._connect(path, 'rw', lock_deadline=start + 0.25))
             self.assertLess(time.monotonic() - start, 1.5)
             start = time.monotonic()
             self.assertCode('CONFLICT', self.append)
             self.assertLess(time.monotonic() - start, 3.5)
             con.execute('ROLLBACK')
         self.assertEqual(self.store.inspect(self.read)['generation'],1)
+
+        busy = sqlite3.OperationalError('database is locked')
+        busy.sqlite_errorcode = sqlite3.SQLITE_BUSY
+        connection = Mock()
+        connection.execute.side_effect = [busy, None]
+        clock = SimpleNamespace(monotonic=Mock(side_effect=[0.0, 0.125]), sleep=Mock())
+        with patch.object(state, 'time', clock), self.assertRaises(sqlite3.OperationalError):
+            state._lock_statement(connection, 'BEGIN IMMEDIATE', 0.1)
+        connection.execute.assert_called_once_with('BEGIN IMMEDIATE')
+        clock.sleep.assert_called_once_with(0.05)
+
+        with closing(sqlite3.connect(path,autocommit=True)) as reader:
+            reader.execute('BEGIN')
+            self.assertEqual(reader.execute('SELECT generation FROM projects').fetchone(), (1,))
+
+            def revoke_while_waiting(delay):
+                self.op.revoke()
+                reader.execute('ROLLBACK')
+
+            sleep = Mock(side_effect=revoke_while_waiting)
+            clock = SimpleNamespace(monotonic=time.monotonic, sleep=sleep)
+            grant = (self.write, 'state.write', self.project['project_id'], self.sd)
+            with patch.object(state, 'time', clock), self.assertRaises(ContractError) as revoked:
+                with self.store._connection(True, write_grant=grant) as writer:
+                    writer.execute('UPDATE projects SET generation=2')
+            self.assertEqual(revoked.exception.code, 'DENIED')
+            sleep.assert_called_once()
+            self.assertEqual(reader.execute('SELECT generation FROM projects').fetchone(), (1,))
     def test_backup_manifest_and_corruption(self):
         self.append();cap=self.op.authorize('state.create','backup-'+identity(str(self.backup))[7:],self.sd)
         manifest=self.store.backup(self.read,self.backup,cap);self.assertTrue(self.check_backup(manifest))
@@ -362,9 +392,9 @@ class StateBehavior(unittest.TestCase):
         import arexon.state as state
         original=state._validate_db;seen=[]
         code="import sqlite3,sys;c=sqlite3.connect(sys.argv[1],timeout=0.1,autocommit=True)\ntry:r=c.execute('PRAGMA journal_mode=WAL').fetchone();sys.exit(0 if r==('wal',) else 7)\nexcept sqlite3.OperationalError as e:sys.exit(5 if e.sqlite_errorcode&255==sqlite3.SQLITE_BUSY else 7)\nfinally:c.close()"
-        def validate(con,*args):
+        def validate(con,*args,**options):
             self.assertTrue(con.in_transaction,'Schema validation has no transaction')
-            result=original(con,*args)
+            result=original(con,*args,**options)
             path=con.execute('PRAGMA database_list').fetchone()[2]
             child=subprocess.run([sys.executable,'-I','-S','-c',code,path],capture_output=True,timeout=10)
             self.assertEqual(child.returncode,5,'Validation released its snapshot')
@@ -386,8 +416,8 @@ class StateBehavior(unittest.TestCase):
         import arexon.state as state
         original=state._validate_db;observed=[]
         code="import sqlite3,sys;c=sqlite3.connect(sys.argv[1],timeout=0.1,autocommit=True)\ntry:r=c.execute('PRAGMA journal_mode=WAL').fetchone();sys.exit(0 if r==('wal',) else 7)\nexcept sqlite3.OperationalError as e:sys.exit(5 if e.sqlite_errorcode&255==sqlite3.SQLITE_BUSY else 7)\nfinally:c.close()"
-        def validate(con,*args):
-            value=original(con,*args)
+        def validate(con,*args,**options):
+            value=original(con,*args,**options)
             child=subprocess.run([sys.executable,'-I','-S','-c',code,str(self.target/'state.sqlite3')],capture_output=True,timeout=10)
             observed.append(child.returncode)
             self.assertEqual(child.returncode,5,'Journal mode changed after validation; snapshot not held')

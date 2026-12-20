@@ -12,9 +12,9 @@ The format follows the principles of Keep a Changelog. The project intends to us
 - Prepare the hosted BP04 cells with isolated, digest-verified SQLite 3.55.0.
   Add an NTFS state namespace with native directory identity and access checks.
   The BP04 floor and mandatory cases remain in force.
-- Bound SQLite wait during connection setup and transaction admission. Report
-  busy locks consistently as conflicts and remove the repeated validation of
-  the same admission snapshot.
+- Bound SQLite lock waits with a monotonic deadline for connection setup and
+  transaction entry. Verify permissions again on a retried commit, report busy
+  locks consistently as conflicts, and validate each admission snapshot once.
 - Record the observed SQLite extension digest and sanitized failure phase for
   the separate, stock-runtime native-helper research.
 

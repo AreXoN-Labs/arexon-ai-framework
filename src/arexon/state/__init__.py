@@ -434,13 +434,27 @@ def plan(project, root, target, *, actor, policy_digest=None, config_digest=None
 def _schema():return (Path(__file__).parent/'001-initial.sql').read_bytes()
 
 
-def _lock_seconds(deadline):
-    return _SQLITE_BUSY_SECONDS if deadline is None else max(0, deadline - time.monotonic())
+def _lock_statement(connection, sql, deadline, *, before_attempt=None):
+    """Retry only admission, transaction entry and a blocked COMMIT.
 
-
-def _set_lock_budget(connection, deadline):
-    if deadline is not None:
-        connection.execute(f'PRAGMA busy_timeout={int(_lock_seconds(deadline) * 1_000)}')
+    The scoped connection has its native busy handler disabled. SQLite's
+    handler accounts requested sleeps, which can run longer on a loaded host.
+    Measure retries against actual monotonic time and never rerun task DML.
+    """
+    if deadline is None:
+        return connection.execute(sql)
+    while True:
+        if before_attempt is not None:
+            before_attempt()
+        try:
+            return connection.execute(sql)
+        except _sqlite().Error as error:
+            remaining = deadline - time.monotonic()
+            if (getattr(error, 'sqlite_errorcode', 0) & 255) != _sqlite().SQLITE_BUSY or remaining <= 0:
+                raise
+            time.sleep(min(0.05, remaining))
+            if time.monotonic() >= deadline:
+                raise
 
 
 def _configure(connection, writable=False, lock_deadline=None):
@@ -462,12 +476,10 @@ def _configure(connection, writable=False, lock_deadline=None):
     connection.execute('PRAGMA foreign_keys=ON')
     connection.execute('PRAGMA trusted_schema=OFF')
     if writable:
-        _set_lock_budget(connection, lock_deadline)
-        connection.execute('PRAGMA synchronous=FULL')
+        _lock_statement(connection, 'PRAGMA synchronous=FULL', lock_deadline)
     if connection.execute('PRAGMA foreign_keys').fetchone()!=(1,) or connection.execute('PRAGMA trusted_schema').fetchone()!=(0,):_fail('UNAVAILABLE')
     if writable:
-        _set_lock_budget(connection, lock_deadline)
-        if connection.execute('PRAGMA synchronous').fetchone()!=(2,):_fail('UNAVAILABLE')
+        if _lock_statement(connection, 'PRAGMA synchronous', lock_deadline).fetchone()!=(2,):_fail('UNAVAILABLE')
     def authorize(action,arg1,arg2,*unused):
         if action in (sqlite.SQLITE_ATTACH,sqlite.SQLITE_DETACH) or action==sqlite.SQLITE_FUNCTION and arg2=='load_extension':return sqlite.SQLITE_DENY
         if action==sqlite.SQLITE_PRAGMA:
@@ -521,15 +533,15 @@ def _connect_owned(path, mode, directory_pin=None, *, lock_deadline=None):
         connection._owned_inode=key;connection._owned_cursors=weakref.WeakSet();opened.append(connection)
         return connection
     try:
-        try:con=sqlite.connect(Path(path).as_uri()+'?mode='+mode,uri=True,timeout=_lock_seconds(lock_deadline),autocommit=True,factory=factory)
+        timeout = _SQLITE_BUSY_SECONDS if lock_deadline is None else 0.0
+        try:con=sqlite.connect(Path(path).as_uri()+'?mode='+mode,uri=True,timeout=timeout,autocommit=True,factory=factory)
         except BaseException:
             if opened:opened[0].close()
             else:_release_inode(key)
             raise
         try:
             _configure(con,mode!='ro',lock_deadline)
-            _set_lock_budget(con, lock_deadline)
-            if con.execute('PRAGMA journal_mode').fetchone()!=('delete',):_fail('UNSUPPORTED')
+            if _lock_statement(con, 'PRAGMA journal_mode', lock_deadline).fetchone()!=('delete',):_fail('UNSUPPORTED')
         except BaseException:con.close();raise
         return con
     except (sqlite.Error,OSError) as error:
@@ -549,10 +561,10 @@ def _error(error):
     _fail('FAILED')
 
 
-def _validate_db(con, project, binding):
+def _validate_db(con, project, binding, *, lock_deadline=None):
     """Validate the actual held snapshot before own DML or an accepted result."""
     if not con.in_transaction:_fail('INCOMPLETE')
-    if con.execute('PRAGMA application_id').fetchone()!=(APPLICATION_ID,):_fail()
+    if _lock_statement(con, 'PRAGMA application_id', lock_deadline).fetchone()!=(APPLICATION_ID,):_fail()
     if con.execute('PRAGMA user_version').fetchone()!=(1,):_fail('UNSUPPORTED')
     if con.execute('PRAGMA journal_mode').fetchone()!=('delete',):_fail('UNSUPPORTED')
     actual=con.execute("SELECT type,name,tbl_name,sql FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%' ORDER BY name").fetchall()
@@ -733,22 +745,23 @@ class ProjectStore:
         try:
             if write:
                 self.writing=True
-                # Share one lock-wait budget from setup through transaction entry.
-                _set_lock_budget(con, lock_deadline)
-                con.execute('BEGIN IMMEDIATE')
+                _lock_statement(con, 'BEGIN IMMEDIATE', lock_deadline)
             else:
                 con.execute('BEGIN')
-            _set_lock_budget(con, lock_deadline)
             # The first metadata read pins the read transaction. Keep this same
             # snapshot/lock from validation through the accepted operation.
-            _validate_db(con,self.op.project,self.scope['root_binding'])
+            _validate_db(con,self.op.project,self.scope['root_binding'],lock_deadline=lock_deadline)
             yield con
             if write:
-                self._files();self.op.check_current()
-                if write_grant is not None:self.op.require(*write_grant)
-                if read_cap is not None:self._require(read_cap,'state.read')
-                _set_lock_budget(con, lock_deadline)
-                con.execute('COMMIT')
+                def verify_commit_scope():
+                    if read_cap is None:
+                        self._files()
+                    else:
+                        self._require(read_cap,'state.read')
+                    if write_grant is not None:
+                        self.op.require(*write_grant)
+
+                _lock_statement(con, 'COMMIT', lock_deadline, before_attempt=verify_commit_scope)
             elif read_cap is not None:self._require(read_cap,'state.read')
             else:self.op.check_current()
             if not write:con.execute('COMMIT')
