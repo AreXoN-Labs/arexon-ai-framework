@@ -8,6 +8,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ### Changed
 
+- Add a reproducible dispatch project for continuity evaluation and a compact
+  text view of an already validated memory receipt. Record source freshness
+  and whole-project efficiency in the existing benchmark report.
+
 - Use AreXoN Lite by default on the native packed profile. Limit automatic
   advisory selection to one skill, prefer native execution and retain mandatory
   rules and independent review requirements. Use `--expanded` for broader

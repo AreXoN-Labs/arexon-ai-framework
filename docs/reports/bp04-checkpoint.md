@@ -3,8 +3,9 @@
 The owner accepted the 27-trial baseline, the performance recovery report
 and the 22-mechanism audit. AreXoN Lite is now the default native handoff on
 the development branch. BP06–BP08 expansion and library growth remain paused.
-See the [efficiency report](execution-efficiency.md) for measurements and the
-limits of qualification.
+See the [efficiency report](execution-efficiency.md) for the SQLite trace
+analysis, dispatch project cycle and memory qualification. The accepted
+Lite default continues to use native task execution and textual instructions.
 
 ## Current — independent BP05 implementation resumed
 

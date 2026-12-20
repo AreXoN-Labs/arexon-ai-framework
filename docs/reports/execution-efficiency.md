@@ -396,3 +396,89 @@ Scoped library metadata passed, and the passive observer accepted one
 completed Lite trace and one completed ECC trace through the existing CLI.
 The optional commands and compatibility limits are in the
 [local functional core guide](../development/functional-core.md).
+
+## Native project continuity benchmark
+
+One three-session sequence per arm on separate copies of the original
+[dispatch fixture](../../examples/project-continuity/README.md). Each fresh
+native session used GPT-6.2 Sol, high reasoning and client 0.179.0 within
+the observed scope. A used common native instructions, B used pinned
+task-scoped ECC 2.2.3 guidance, and C used Lite with explicit ProjectMemory
+handoff. Every arm authored its own notes. Before session three the
+owner changed the public cap from 1400 to 1250 cents in contracts.md.
+The three session groups matched observed settings and common instruction
+hashes. One sequence per arm cannot establish causal savings or statistical
+parity. Only parent tokens are summed. Child ledger overlap is unresolved.
+Metered time includes observed preparation and save costs. Uniform
+preparation timing began after first-session setup. The first totals are
+lower bounds for elapsed plus preparation. Independent grading is excluded.
+File-read counts use explicit command evidence and can miss dynamic reads.
+
+| Arm | Tokens | Uncached | Cached | Output | Native s | Metered s | Repeated reads | Cross-session | Checks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Codex | 2,412,545 | 148,363 | 2,247,703 | 16,479 | 409.752 | 409.752 | 10 | 10 | 20/20 |
+| Codex + ECC | 2,446,120 | 132,021 | 2,296,351 | 17,748 | 429.025 | 429.026 | 2 | 2 | 20/20 |
+| Codex + AreXoN Lite | 2,713,757 | 142,416 | 2,555,069 | 16,272 | 436.347 | 447.474 | 6 | 6 | 20/20 |
+
+| Session | Tokens | Uncached | Cached | Output | Native s | Prep s | Save s | Tools | Nonzero | Edits | Children | Checks | Including closeout s | Including closeout tokens |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A1 | 482,628 | 43,747 | 434,112 | 4,769 | 110.500 | 0.000* | 0.000 | 12 | 2 | 1 | 0 | 6/6 | 11.702 | 87,883 |
+| B1 | 915,988 | 53,846 | 856,380 | 5,762 | 144.914 | 0.000* | 0.000 | 17 | 2 | 2 | 1 | 6/6 | 7.937 | 105,518 |
+| C1 | 661,727 | 45,536 | 611,749 | 4,442 | 119.924 | 1.932* | 1.755 | 16 | 1 | 1 | 1 | 6/6 | 9.183 | 91,063 |
+| A2 | 867,202 | 47,556 | 813,247 | 6,399 | 164.370 | 0.000 | 0.000 | 20 | 5 | 3 | 1 | 6/6 | 13.687 | 94,082 |
+| B2 | 617,780 | 27,920 | 584,213 | 5,647 | 130.187 | 0.001 | 0.000 | 14 | 3 | 3 | 0 | 6/6 | 11.209 | 101,296 |
+| C2 | 1,077,933 | 63,400 | 1,008,631 | 5,902 | 161.343 | 2.958 | 1.687 | 19 | 1 | 3 | 1 | 6/6 | 10.962 | 188,965 |
+| A3 | 1,062,715 | 57,060 | 1,000,344 | 5,311 | 134.882 | 0.000 | 0.000 | 20 | 2 | 2 | 1 | 8/8 | 8.051 | 112,299 |
+| B3 | 912,352 | 50,255 | 855,758 | 6,339 | 153.924 | 0.000 | 0.000 | 21 | 1 | 2 | 1 | 8/8 | 9.816 | 99,852 |
+| C3 | 974,097 | 33,480 | 934,689 | 5,928 | 155.080 | 2.795 | 0.000 | 20 | 4 | 1 | 1 | 8/8 | 8.326 | 111,344 |
+
+| Sessions | A cumulative | B cumulative | C cumulative | Tokens B/A | Tokens C/A | Tokens C/B | Native time B/A | Native time C/A | Native time C/B |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 482,628 | 915,988 | 661,727 | +89.79% | +37.11% | -27.76% | +31.14% | +8.53% | -17.24% |
+| 2 | 1,349,830 | 1,533,768 | 1,739,660 | +13.63% | +28.88% | +13.42% | +0.08% | +2.33% | +2.24% |
+| 3 | 2,412,545 | 2,446,120 | 2,713,757 | +1.39% | +12.49% | +10.94% | +4.70% | +6.49% | +1.71% |
+
+The prior SQLite migration difference of 675,548 parent tokens consists
+of 683,299 additional cached input tokens, 12,377 fewer uncached input
+tokens and 4,626 additional output tokens. The root ledger contained
+23 usage records in Lite and 12 in ECC. The explicit review wait was
+3.909 s. The independently linked review ledger reported 893,624 tokens
+and the child was active for 109.318 s. Do not add these to the root
+ledger without overlap evidence. No causal provider cache or review cost
+can be isolated from one trial. The Lite packet was observed once.
+
+All three arms passed the 20 fixed checks. Independent review of anonymized
+artifacts found equivalent supported behavior, including the 1250-cent public
+cap and uncapped private and batch quotes. Only Lite explicitly identified
+both stale facts and their resolution. A and B recorded the current value
+without explicitly identifying the stale knowledge required by phase five. The
+fixed scores did not distinguish that difference.
+
+The restoration test retains independent source-pinned fact groups.
+A caller must make source-to-fact links explicit and reacquire fresh pins.
+Checksums do not prove truth, authority or completeness.
+
+A single project snapshot rejected the changed pin. Per-fact validation
+recovered 2 current facts while suppressing 2 stale facts. Per-request pin
+reuse reduced the observed source reads from 7 to 3 and preserved the
+outcomes.
+
+The final edit to dispatch.py invalidated 4/4 earlier facts because each cited
+that source. The existing API detects whole-source freshness drift. A caller
+must refresh the content from current sources.
+
+The offline handoff text projection keeps full fact text, source names,
+and stale markers. Store the validated JSON for full pins. The measured
+sizes below describe the same preserved receipts in two formats.
+
+| Lite session | JSON bytes | Text bytes | Facts | Stale markers |
+| --- | --- | --- | --- | --- |
+| 2 | 2774 | 1042 | 4 | 0 |
+| 3 | 1395 | 663 | 2 | 2 |
+
+Use validated memory handoffs when continuity and source freshness matter.
+In this sequence Lite improved explicit stale-fact reporting and used more
+parent tokens than both comparison arms. The initial advantage over ECC
+reversed in session two and did not return over the full cycle.
+Keep the accepted native Lite default and optional memory interface.
+The existing resource library and qualification limits are unchanged.

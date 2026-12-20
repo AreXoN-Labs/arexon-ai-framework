@@ -2,7 +2,8 @@
 
 AreXoN Lite is the owner-approved default for the native macOS handoff. Keep
 the 840-entry library and optional modules accessible. BP06–BP08 expansion
-remains paused. See the [recovery and Lite evidence](docs/reports/execution-efficiency.md).
+remains paused. The next qualification evidence covers a linked project cycle,
+fresh-session handoff and source freshness. See the [Lite benchmark evidence](docs/reports/execution-efficiency.md).
 
 
 Current [DAILY-01](docs/reports/daily-01.md): accepted SM-01 reference preserved;
