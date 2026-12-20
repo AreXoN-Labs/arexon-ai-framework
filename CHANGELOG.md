@@ -6,6 +6,13 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Copy only metadata in the selected guidance dependency closure and validate
+  dependency membership directly against the catalog index.
+- Add read-only lifecycle preflight for an explicit wheel, trusted runtime and
+  fresh target, with separate Python, SQLite and Codex availability observations.
+- Assess a potential Claude Code integration without changing the Codex client
+  path. Record a five-scenario pre-release comparison protocol for later approval.
+
 - Refresh cited workspace memory from scoped source metadata without
   serializing the full fact snapshot. Fresh FILE reads and stale-fact checks
   still run for each refresh.

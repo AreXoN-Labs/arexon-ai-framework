@@ -203,6 +203,30 @@ def new_target(value):
     return path
 
 
+def preflight(wheel, target, expected, *, profile='bp04'):
+    """Inspect an explicit artifact, interpreter and fresh target without writing."""
+    import shutil
+
+    data = read_wheel(wheel, expected, profile=profile, allow_previous=True)
+    version = wheel_version(data, profile, allow_previous=True)
+    new_target(target)
+    runtime = load_bootstrap().fingerprint()
+    sqlite = {'version': None, 'state_version_floor': 'UNKNOWN'}
+    try:
+        import sqlite3
+    except ImportError:
+        sqlite['state_version_floor'] = 'UNAVAILABLE'
+    else:
+        sqlite = {'version': sqlite3.sqlite_version,
+                  'state_version_floor': 'MET' if sqlite3.sqlite_version_info >= (3, 51, 3) else 'BELOW_MINIMUM'}
+    return {'status': 'PRECONDITIONS_CHECKED', 'application_version': version,
+            'artifact_digest': expected, 'payload_profile': profile,
+            'platform': {key: runtime[key] for key in ('os', 'architecture', 'python_version', 'implementation')},
+            'sqlite': sqlite, 'codex_on_path': shutil.which('codex') is not None,
+            'target': 'ABSENT', 'installation': 'NOT_RUN', 'publisher_authentication': 'NOT_RUN',
+            'platform_qualification': 'NOT_RUN'}
+
+
 def install(wheel, target, expected, *, profile='bp04'):
     payload_files(profile)  # Reject unknown scope before runtime inspection or IO.
     bootstrap=load_bootstrap()
@@ -345,13 +369,21 @@ class Parser(argparse.ArgumentParser):
 def main():
     parser=Parser(description='BP01 owned wheel lifecycle; requires trusted -I -S startup')
     sub=parser.add_subparsers(dest='operation',required=True)
-    ins=sub.add_parser('install');ins.add_argument('--wheel',type=Path,required=True);ins.add_argument('--target',required=True);ins.add_argument('--sha256',required=True)
-    ins.add_argument('--payload-profile', choices=tuple(_PAYLOAD_PROFILES), default='bp04')
+    for action in ('install', 'preflight'):
+        command = sub.add_parser(action)
+        command.add_argument('--wheel', type=Path, required=True)
+        command.add_argument('--target', required=True)
+        command.add_argument('--sha256', required=True)
+        command.add_argument('--payload-profile', choices=tuple(_PAYLOAD_PROFILES), default='bp04')
     rem=sub.add_parser('uninstall');rem.add_argument('--target',required=True)
     try:
         if not (sys.flags.isolated and sys.flags.no_site):raise ValueError('Isolated startup required')
         args=parser.parse_args()
-        value=install(args.wheel,args.target,args.sha256,profile=args.payload_profile) if args.operation=='install' else uninstall(args.target)
+        if args.operation == 'uninstall':
+            value = uninstall(args.target)
+        else:
+            operation = preflight if args.operation == 'preflight' else install
+            value = operation(args.wheel, args.target, args.sha256, profile=args.payload_profile)
         output(value)
         return 6 if value.get('state')=='INCOMPLETE' else 0
     except (ValueError,OSError,KeyError,TypeError,zipfile.BadZipFile,csv.Error,UnicodeError,RecursionError):

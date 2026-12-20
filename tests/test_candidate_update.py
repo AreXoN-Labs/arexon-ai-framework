@@ -72,6 +72,21 @@ class CandidateUpdateTests(unittest.TestCase):
         plan = self.plan(**kwargs)
         return self.host.apply(plan, self.host.authorize(plan))
 
+    def test_distribution_preflight_reports_exact_wheel_and_never_installs(self):
+        lifecycle, _ = self.tool._helpers()
+        before = set(self.base.iterdir())
+        result = lifecycle.preflight(self.wheel, self.target, self.pin, profile=self.profile)
+        self.assertEqual(result['artifact_digest'], self.pin)
+        self.assertEqual(result['application_version'], self.wheel.name.split('-')[1])
+        self.assertEqual(result['status'], 'PRECONDITIONS_CHECKED')
+        self.assertEqual(result['installation'], 'NOT_RUN')
+        self.assertEqual(result['publisher_authentication'], 'NOT_RUN')
+        with self.assertRaises(ValueError):
+            lifecycle.preflight(self.wheel, self.target, digest(b'wrong'), profile=self.profile)
+        with self.assertRaises(ValueError):
+            lifecycle.preflight(self.wheel, self.controls, self.pin, profile=self.profile)
+        self.assertEqual(set(self.base.iterdir()), before)
+
     def assert_code(self, code, callback):
         with self.assertRaises(self.tool.UpdateError) as caught:
             callback()

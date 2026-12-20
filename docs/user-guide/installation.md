@@ -52,3 +52,22 @@ and can produce `INCOMPLETE`. Preserve the control records while investigating
 such a result. For source-build inputs and trusted lifecycle boundaries see
 [BP01 technical scope](../development/bp01.md#build-inputs). For CLI examples see
 [usage](usage.md).
+
+## Development Lite preflight
+
+From the reviewed source checkout for a retained Lite candidate, use the same
+owned path and trusted interpreter you intend to use for installation:
+
+```sh
+"$PYTHON" -I -S -B tools/lifecycle.py preflight --payload-profile daily-local \
+  --wheel "$WHEEL" --target "$AREXON_APP" --sha256 "sha256:$WHEEL_SHA256"
+```
+
+The command checks the exact allowlisted package, fingerprints the interpreter
+and checks that the target is absent under an existing ordinary parent. It
+reports the loaded SQLite version and whether it meets the metadata-state
+version floor. A Codex executable on PATH is only a discovery observation.
+Preflight creates no installation or profiles and grants no trust. An explicit
+install or update repeats its own validation. Keep the report private if used
+with an actual installation. The public release and native integration each
+have their own authentication and qualification requirements.

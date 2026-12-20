@@ -436,8 +436,9 @@ in force. The formal overall status has separate evidence requirements.
 
 UCF-001 retains separate writable and interactive evidence. UCF-010, UCF-044
 and UCF-051 retain unresolved effective native configuration and precedence
-outside the observed fixtures. UCF-043 still needs separate PARTIAL, BLOCKED
-and NOT_RUN outcomes, plus a verified recorded owner decision scope. UCF-059
+outside the observed fixtures. UCF-043 subsequently gained separate PARTIAL,
+BLOCKED and NOT_RUN outcomes. Its live, independently attested owner decision
+scope remains open. See [task verification](../development/bp06-verification.md). UCF-059
 retains journal coverage limits across optional operations. UCF-060 needs
 distinct live identities with recorded approval. UCF-067 retains external
 rights and distribution limits. The independent automated review included the
