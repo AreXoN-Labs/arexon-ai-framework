@@ -10,8 +10,8 @@ from pathlib import Path
 import stat
 import uuid
 
-from arexon.cli.mcp import MCPServer,RegisteredTool
-from arexon.contracts.validation import identity
+from arexon.cli.mcp import DEFAULT_MAX_WIRE_BYTES, MCPServer, RegisteredTool, tool_result
+from arexon.contracts.validation import canonical, identity
 from arexon.context.workspace_memory import WorkspaceMemory
 
 INSTRUCTIONS = ('For a project task, first use arexon_catalog to inspect relevant paged native metadata. '
@@ -96,8 +96,18 @@ class ProjectServices:
             if len(raw)!=source['byte_length'] or 'sha256:'+hashlib.sha256(raw).hexdigest()!=source['digest']:raise ValueError('Context source changed')
         frames=value['frames'];offset=args.get('offset',0);count=args.get('count',1)
         if type(offset) is not int or not 0<=offset<=len(frames) or type(count) is not int or not 1<=count<=3:raise ValueError('Context page bounds')
-        end=min(offset+count,len(frames));ctx.check_cancelled()
-        return dict(job_id=key,context_digest=digest,task=value['task'],frames=frames[offset:end],total_frames=len(frames),next_offset=end if end<len(frames) else None,delivery='RETURNED_ORIGINAL_FRAMES_NOT_CLIENT_COMPLIANCE',actual_model_tokens=None)
+        end=min(offset+count,len(frames))
+        while end >= offset:
+            page = dict(job_id=key, context_digest=digest, task=value['task'], frames=frames[offset:end],
+                        total_frames=len(frames), next_offset=end if end<len(frames) else None,
+                        delivery='RETURNED_ORIGINAL_FRAMES_NOT_CLIENT_COMPLIANCE', actual_model_tokens=None)
+            if len(canonical(tool_result(page))) <= DEFAULT_MAX_WIRE_BYTES - 2048:
+                if end == offset < len(frames):
+                    raise ValueError('One context frame exceeds the wire limit')
+                ctx.check_cancelled()
+                return page
+            end -= 1
+        raise ValueError('Context page metadata exceeds the wire limit')
 
     def memory(self,args,ctx):
         from arexon.cli.local import ACTOR,POLICY,CONFIG
@@ -121,6 +131,9 @@ class ProjectServices:
         catalog=_object(dict(operation=dict(type='string',enum=['domains','list']),domain=_text(48),kind=dict(type='string',enum=['SKILL','AGENT','RULE','PROCEDURE','TEMPLATE','COMMAND','WORKFLOW']),offset=dict(type='integer',minimum=0,maximum=1024),limit=dict(type='integer',minimum=1,maximum=50),expected_view=_text(80)),[])
         prepare=_object(dict(task=_text(),catalog_digest=_text(80),skills=_list(),agents=_list(),reason=_text(2048),confidence=dict(type='string',enum=['HIGH'])),['task','catalog_digest','reason','confidence'])
         context=_object(dict(operation=dict(type='string',enum=['read','release']),job_id=_text(64),context_digest=_text(80),offset=dict(type='integer',minimum=0),count=dict(type='integer',minimum=1,maximum=3)),['job_id','context_digest'])
-        memory=_object(dict(operation=dict(type='string',enum=['search','remember','forget']),sources=_list(width=1024),query=_text(4096),entry_id=_text(128),text=_text(65536),parents=_list(),limit=dict(type='integer',minimum=1,maximum=20)),['operation','sources'])
-        tools=[RegisteredTool('arexon_catalog','Inspect only relevant paged native resource metadata; never load the whole instruction library.',catalog,self.catalog),RegisteredTool('arexon_prepare','Prepare task-bound selected guidance; may initialize/import owned project guidance. Does not execute the task or launch roles.',prepare,self.prepare),RegisteredTool('arexon_context','Read every original context frame in order; fresh source hashes checked on each call.',context,self.context),RegisteredTool('arexon_memory','Store/search/forget explicitly provided cited project facts; requires current source paths and preserves owner edits.',memory,self.memory)]
+        tools=[RegisteredTool('arexon_catalog','Inspect only relevant paged native resource metadata; never load the whole instruction library.',catalog,self.catalog),RegisteredTool('arexon_prepare','Prepare task-bound selected guidance; may initialize/import owned project guidance. Does not execute the task or launch roles.',prepare,self.prepare),RegisteredTool('arexon_context','Read every original context frame in order; fresh source hashes checked on each call.',context,self.context),self.memory_tool()]
         return MCPServer(tools,[],client_id='local-codex-project',allowed_tools=[t.name for t in tools],instructions=INSTRUCTIONS)
+
+    def memory_tool(self):
+        memory=_object(dict(operation=dict(type='string',enum=['search','remember','forget']),sources=_list(width=1024),query=_text(4096),entry_id=_text(128),text=_text(65536),parents=_list(),limit=dict(type='integer',minimum=1,maximum=20)),['operation','sources'])
+        return RegisteredTool('arexon_memory', 'Store, search or forget explicit facts with current project sources.', memory, self.memory)

@@ -10,6 +10,11 @@ qualification](docs/reports/local-alpha-qualification.md), [local scope](docs/pl
 and [capability register](docs/reports/capability-progress.md). Earlier package
 checkpoints below retain their original scope.
 
+The owner accepted `0.1.0a5` in SM-01. The [daily Codex follow-up](docs/reports/daily-codex-qualification.md)
+records project-local activation, exact limits of native MCP verification, the
+passive monitor and official macOS runtime intake. Public release and vendor
+runtime qualification remain owner-gated.
+
 Current [DAILY-01](docs/reports/daily-01.md): accepted SM-01 reference preserved;
 repository daily launcher and actual existing-client handoff work, with two real
 project tasks and observed session tokens/model/effort. Whole product qualification

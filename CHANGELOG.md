@@ -6,6 +6,12 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Add a project-local Codex Lite MCP registration with one text support tool and
+  opt-in cited memory. Generate pooled passive session and project reports from
+  explicitly selected logs. Prepare authenticated macOS intake without publishing.
+- Preserve possibly committed effects in verification cancellation; page MCP
+  context by encoded size and split oversized Git diffs by literal path.
+
 ### Changed
 
 - Add a reproducible dispatch project for continuity evaluation and a compact

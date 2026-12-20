@@ -41,6 +41,9 @@ class SessionMonitor:
   if type(thread_id) is not str or re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',thread_id) is None:raise ValueError('Invalid thread identity')
   self.thread=thread_id;self.start=time.monotonic_ns();self.usage=None;self.settings={};self.context_info=None
   self.samples=0;self.events=0;self.tests=[];self.errors=[];self.corrections=[];self.invalid=False;self.meta=False;self.completed=False
+  self.session_role=None
+  self.tool_calls=set();self.observed_memory_calls=set();self.review_requests=set()
+  self.support_skills=None;self.mcp_calls=set();self.native_memory_calls=set()
   self.first_pin=None;self.last_pin=None;self.models=set();self.turns=set();self.first_time=None;self.last_time=None;self.prompt_pins=set();self.instruction_pins=set();self.setting_pins=[];self.efforts=set();self.session_identity=None;self.children=set();self.own_start=None;self.own_started=False;self.last_ordinal=None
  def accept(self,raw):
   if self.invalid:raise ValueError('Invalidated telemetry')
@@ -79,8 +82,37 @@ class SessionMonitor:
       if len(self.prompt_pins)>=64:raise ValueError('Prompt limit')
       self.prompt_pins.add(hashlib.sha256(part['text'].encode()).hexdigest())
       if 'AREXON-INSTRUCTION-ACQUISITION:BEGIN' in part['text']:self.instruction_pins.add(hashlib.sha256(part['text'].encode()).hexdigest())
+   if kind=='response_item' and p.get('type') in ('function_call','custom_tool_call','mcp_tool_call'):
+    call_id=p.get('call_id')
+    if type(call_id) is str and 0<len(call_id)<=256:
+     self.tool_calls.add(call_id)
+     name=p.get('name')
+     if type(name) is str and (name=='arexon_memory' or name.endswith('__arexon_memory')):
+      self.observed_memory_calls.add(call_id)
+     if type(name) is str and (name=='spawn_agent' or name.endswith('__spawn_agent')):
+      arguments=p.get('arguments')
+      if type(arguments) is str and len(arguments)<=8192:
+       try: role=json.loads(arguments)
+       except (ValueError, RecursionError): role=None
+       if type(role) is dict and role.get('agent_type') in ('arexon_reviewer','reviewer'):
+        self.review_requests.add(call_id)
    if kind=='event_msg' and p.get('type')=='item_completed':
     item=p.get('item',{})
+    if type(item) is dict and item.get('type')=='McpToolCall' and item.get('server')=='arexon_lite':
+     item_id=item.get('id'); tool=item.get('tool')
+     if type(item_id) is str and 0<len(item_id)<=256:
+      self.mcp_calls.add(item_id)
+      if tool=='arexon_memory': self.native_memory_calls.add(item_id)
+      result=item.get('result')
+      if tool=='arexon_support' and item.get('status')=='completed' and type(result) is dict and result.get('isError') is not True:
+       content=result.get('content')
+       if type(content) is list and len(content)==1 and type(content[0]) is dict:
+        text=content[0].get('text')
+        if type(text) is str:
+         match=re.fullmatch(r'AreXoN Lite (?:LIGHT|SMART|DEEP) · optional skills: (none|[a-z0-9,-]+(?: [a-z0-9,-]+)*)',text.partition('\n')[0])
+         if match:
+          if self.support_skills is None:self.support_skills=set()
+          if match[1]!='none':self.support_skills.update(match[1].split(', '))
     if type(item) is dict and item.get('type')=='SubAgentActivity' and item.get('kind')=='started':
      child=item.get('agent_thread_id')
      if type(child) is not str or re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',child) is None or child==self.thread:raise ValueError('Invalid native child identity')
@@ -88,6 +120,14 @@ class SessionMonitor:
      self.children.add(child)
    if kind=='session_meta':
     if p.get('id')!=self.thread:raise ValueError('Foreign session')
+    parent = p.get('parent_thread_id')
+    source = p.get('source')
+    role = ('child' if isinstance(parent,str) or isinstance(source,dict) and 'subagent' in source
+            else 'root' if 'parent_thread_id' in p and parent is None or
+                p.get('thread_source')=='user' and isinstance(source,str) and source in ('exec','cli','vscode','appServer')
+            else None)
+    if self.meta and self.session_role != role:raise ValueError('Session role changed')
+    self.session_role=role
     identity={k:p.get(k) for k in ('id','cwd','parent_thread_id')}
     if any(v is not None and type(v) is not str for v in identity.values()):raise ValueError('Invalid session identity')
     if self.session_identity is not None and self.session_identity!=identity:raise ValueError('Session identity changed')
@@ -136,7 +176,12 @@ class SessionMonitor:
   target.append(label)
  def report(self):
   return dict(thread_id=self.thread,status='INVALIDATED' if self.invalid else 'INCOMPLETE_OWN_HISTORY' if self.own_start is not None and not self.own_started else 'OBSERVED' if self.meta else 'UNCONFIRMED_SESSION',usage=None if self.invalid else self.usage,
-   history_scope='CANONICAL_HEADER_AND_OWN_ORDINAL_RANGE' if self.own_start is not None else 'DECLARED_SESSION_RECORDS',own_history_start_ordinal=self.own_start,session_identity=self.session_identity,observed_child_ids=sorted(self.children),usage_scope='CODEX_REPORTED_SESSION_TOTAL',usage_samples=self.samples,usage_source='Owner-local Codex session event records; no provider cryptographic/billing attestation',
+   history_scope='CANONICAL_HEADER_AND_OWN_ORDINAL_RANGE' if self.own_start is not None else 'DECLARED_SESSION_RECORDS',own_history_start_ordinal=self.own_start,session_identity=self.session_identity,session_role=self.session_role,observed_child_ids=sorted(self.children),usage_scope='CODEX_REPORTED_SESSION_TOTAL',usage_samples=self.samples,usage_source='Owner-local Codex session event records; no provider cryptographic/billing attestation',
+   observed_operations=dict(tool_calls=len(self.tool_calls) or None,
+                            memory_calls=len(self.native_memory_calls or self.observed_memory_calls) or None,
+                            arexon_mcp_calls=len(self.mcp_calls) or None,
+                            arexon_selected_skills=None if self.support_skills is None else sorted(self.support_skills),
+                            review_requests=len(self.review_requests) or None),
    cache_accounting='cached_input subset of input; reasoning subset of output; neither added to totals',child_usage='UNKNOWN',model_history=sorted(self.models),
    settings=self.settings,setting_history_sha256=list(self.setting_pins),effort_history=sorted(self.efforts),settings_scope='Observed session_meta/turn_context records; no guarantee of provider-side reroute reporting',user_prompt_sha256=sorted(self.prompt_pins),instruction_message_sha256=sorted(self.instruction_pins),completed_event_observed=self.completed,context=self.context_info,monitor_wall_ns=time.monotonic_ns()-self.start,
    session_record_wall_ns=None if self.first_time is None else self.last_time-self.first_time,first_record_epoch_us=None if self.first_time is None else self.first_time//1000,last_record_epoch_us=None if self.last_time is None else self.last_time//1000,

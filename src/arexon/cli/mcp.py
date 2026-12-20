@@ -75,9 +75,11 @@ class RegisteredTool:
     description: str
     input_schema: dict
     callback: object
+    text_output: bool = False
 
     def __post_init__(self):
-        _need(_name(self.name) and _text(self.description,2048) and callable(self.callback))
+        _need(_name(self.name) and _text(self.description,2048) and callable(self.callback)
+              and type(self.text_output) is bool)
         schema = _schema(self.input_schema)
         _need(schema['type'] == 'object', 'UNSUPPORTED_SCHEMA')
         object.__setattr__(self,'input_schema',schema)
@@ -109,6 +111,16 @@ class RequestContext:
         _need(not self.cancelled,'CANCELLED')
 
 
+DEFAULT_MAX_WIRE_BYTES = 262144
+
+
+def tool_result(value):
+    value = _copy(value)
+    _need(type(value) is dict, 'INVALID_RESULT')
+    return dict(content=[dict(type='text', text=canonical(value).decode())],
+                structuredContent=value, isError=False)
+
+
 class MCPServer:
     """One host-scoped connection; at most one trusted callback at a time.
 
@@ -120,11 +132,11 @@ class MCPServer:
     """
     def __init__(self, tools, resources, *, client_id, allowed_tools,
                  allowed_resources=(), authorize=None, page_size=32,
-                 max_messages=1024, max_wire_bytes=262144, max_call_seconds=60,instructions=None):
+                 max_messages=1024, max_wire_bytes=DEFAULT_MAX_WIRE_BYTES, max_call_seconds=60,instructions=None):
         _need(_name(client_id) and type(tools) in (list,tuple) and len(tools) <= 256 and
               type(resources) in (list,tuple) and len(resources) <= 4096)
         _need(all(type(t) is RegisteredTool for t in tools) and all(type(r) is RegisteredResource for r in resources))
-        self._tools = {t.name:RegisteredTool(t.name,t.description,deepcopy(t.input_schema),t.callback) for t in tools};self._resources = {r.uri:r for r in resources}
+        self._tools = {t.name:RegisteredTool(t.name,t.description,deepcopy(t.input_schema),t.callback,t.text_output) for t in tools};self._resources = {r.uri:r for r in resources}
         _need(len(self._tools)==len(tools) and len(self._resources)==len(resources))
         for names,table in ((allowed_tools,self._tools),(allowed_resources,self._resources)):
             _need(type(names) in (list,tuple) and all(type(n) is str and n in table for n in names) and len(names)==len(set(names)))
@@ -181,9 +193,12 @@ class MCPServer:
                     row['state']='INVALID_ARGUMENTS'
                     return dict(jsonrpc='2.0',id=identifier,result=dict(content=[dict(type='text',text='Invalid supported tool arguments.')],isError=True))
                 with self._lock:self._callback_calls+=1
-                value=_copy(registration.callback(deepcopy(params.get('arguments',{})),ctx))
-                _need(type(value) is dict,'INVALID_RESULT')
-                result=dict(content=[dict(type='text',text=canonical(value).decode())],structuredContent=value,isError=False)
+                value=registration.callback(deepcopy(params.get('arguments',{})),ctx)
+                if registration.text_output:
+                    _need(type(value) is str, 'INVALID_RESULT')
+                    result=dict(content=[dict(type='text',text=value)],isError=False)
+                else:
+                    result=tool_result(value)
             else:
                 with self._lock:self._callback_calls+=1
                 value=self._resources[name].reader(ctx)
@@ -376,7 +391,7 @@ class MCPStdioClient:
     connection and never retries an uncertain call. No process launch, network or
     discovered-tool activation occurs. Host allowlists govern call/read admission.
     """
-    def __init__(self,binary_input,binary_output,*,allowed_tools=(),allowed_resources=(),timeout_seconds=30,max_wire_bytes=262144,max_requests=1024):
+    def __init__(self,binary_input,binary_output,*,allowed_tools=(),allowed_resources=(),timeout_seconds=30,max_wire_bytes=DEFAULT_MAX_WIRE_BYTES,max_requests=1024):
         _need(type(allowed_tools) in (list,tuple) and len(allowed_tools)<=256 and all(_name(n) for n in allowed_tools) and len(set(allowed_tools))==len(allowed_tools))
         _need(type(allowed_resources) in (list,tuple) and len(allowed_resources)<=4096 and all(_text(n,2048) for n in allowed_resources) and len(set(allowed_resources))==len(allowed_resources))
         _need(type(max_wire_bytes) is int and 1024 <= max_wire_bytes <= 1048576 and type(max_requests) is int and 1 <= max_requests <= 4096)

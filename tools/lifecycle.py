@@ -21,6 +21,7 @@ import zipfile
 REPO = Path(__file__).resolve().parents[1]
 VERSION = '0.1.0a4'  # Preserved recipes and receipts.
 ALPHA_VERSION = '0.1.0a5'
+DAILY_VERSION = '0.1.0a6'
 DIST = 'arexon_ai_framework-0.1.0a4.dist-info'
 APP_FILES = {'arexon_bootstrap.py','arexon/__init__.py','arexon/cli/__init__.py',
              'arexon/installation/__init__.py','arexon/contracts/__init__.py',
@@ -95,6 +96,7 @@ _PAYLOAD_PROFILES = {
     'local-assurance': LOCAL_ASSURANCE_APP_FILES,
     'automation-local': AUTOMATION_LOCAL_APP_FILES,
     'alpha-local': ALPHA_APP_FILES,
+    'daily-local': ALPHA_APP_FILES,
 }
 
 def payload_files(profile='bp04'):
@@ -110,7 +112,7 @@ def payload_files(profile='bp04'):
 
 def payload_version(profile):
     payload_files(profile)
-    return ALPHA_VERSION if profile == 'alpha-local' else VERSION
+    return {'alpha-local': ALPHA_VERSION, 'daily-local': DAILY_VERSION}.get(profile, VERSION)
 
 
 def metadata_files(profile):
@@ -217,7 +219,7 @@ def validate_uninstall_plan(root, receipt, admission):
               'bootstrap_digest','file_changes','lifecycle_state','rights_status','qualified_entrypoint'}
     if type(receipt) is not dict or set(receipt)!=required:
         raise ValueError('Unknown receipt shape')
-    if (receipt['record_type']!='InstallReceipt' or receipt['schema_version']!='1.0' or receipt['application_version'] not in (VERSION,ALPHA_VERSION)
+    if (receipt['record_type']!='InstallReceipt' or receipt['schema_version']!='1.0' or receipt['application_version'] not in (VERSION,ALPHA_VERSION,DAILY_VERSION)
             or receipt['project_id'] is not None or type(receipt['revision']) is not int or receipt['revision']!=1
             or receipt['lifecycle_state']!='APPLIED' or receipt['rights_status']!='PASS'
             or type(receipt['record_id']) is not str or not re.fullmatch('rcp-[0-9a-f]{32}',receipt['record_id'])):

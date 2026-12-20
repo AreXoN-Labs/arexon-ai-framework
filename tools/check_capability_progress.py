@@ -18,6 +18,9 @@ PLATFORMS=('linux','macos','windows')
 ECC_STATUSES=('NOT_RUN','PARTIAL','BLOCKED','FAIL')
 ALPHA_SCOPES=('SM01_CORE','OPTIONAL_LOCAL','PUBLIC_MACOS_PREREQUISITE','DEFERRED')
 
+CODEX_SCOPE=('NATIVE_BOUNDED','NATIVE_EXPLICIT_ABSENCE','UNKNOWN')
+PRACTICAL=('OBSERVED_BOUNDARY','HISTORICAL_BOUNDED','UNKNOWN')
+
 
 def percentage(count,total):
     return str((Decimal(count)*100/Decimal(total)).quantize(Decimal('.01'),rounding=ROUND_HALF_UP))
@@ -38,6 +41,7 @@ def load():
         assert r['phase']==PHASES[s['milestone']] and r['status'] in STATUSES
         assert r['qualification_status'] in QUALIFICATIONS
         assert r['alpha_scope'] in ALPHA_SCOPES
+        assert r['codex_inheritance'] in CODEX_SCOPE and r['practical_effectiveness'] in PRACTICAL
         assert r['acceptance_locator']==f"docs/research/unified-capabilities/capability-catalog.json#/{int(r['capability_id'][4:])-1}/acceptance_criteria"
         assert r['implementation_scope'] and r['qualification_scope'] and r['limitations']
         for locator in filter(None,r['evidence_paths'].split(';')):assert (ROOT/locator).is_file(),locator
@@ -89,13 +93,14 @@ def summaries(rows):
 
 def render(rows):
     summary=summaries(rows)
-    payload={'format_version':'1.1','package_checkpoint':'ALPHA_LOCAL_CANDIDATE','product_denominator':87,
+    payload={'format_version':'1.1','package_checkpoint':'DAILY_CODEX_LOCAL','product_denominator':87,
              'source_catalog_sha256':hashlib.sha256((BASE/'capability-catalog.csv').read_bytes()).hexdigest(),
              'source_ecc_ledger_sha256':hashlib.sha256((REPORTS/'ecc-parity-progress.csv').read_bytes()).hexdigest(),
              'excluded_source_ids':{'UCF-087':'Approved REMOVE; upstream-exclusive commercial branding distribution is outside the planned product.'},
              'rounding':'Two decimal places, half up; sums may differ from 100.00 by rounding.',
              'scope':'Product capability progress only. Structural validation does not qualify behavior; no weighted completion score.',
              'alpha_scope_counts':{scope:sum(row['alpha_scope']==scope for row in rows) for scope in ALPHA_SCOPES},
+             'practical_counts':{scope:sum(row['practical_effectiveness']==scope for row in rows) for scope in PRACTICAL},
              'summary':summary,'capabilities':rows}
     lines=['# Product capability progress','',
            '**Trusted local macOS Alpha candidate. Original full-capability criteria remain tracked separately.**', '',
@@ -128,6 +133,10 @@ def render(rows):
               '- DEFERRED rows can mature after this local candidate.', '',
               '| Scope | Count |', '| --- | ---: |']
     lines.extend(f"| {key} | {count} |" for key, count in payload['alpha_scope_counts'].items())
+    lines += ['', 'The CSV and JSON identify native inheritance and observed practical behavior',
+              'on separate axes. `OBSERVED_BOUNDARY` refers to an actual supported',
+              'slice. `HISTORICAL_BOUNDED` references earlier evidence. `UNKNOWN`',
+              'means practical effectiveness lacks sufficient evidence.', '']
     lines += ['', '## Functional qualification (separate axis)','',
               'PASS requires full original criteria in declared scope; positive subset tests',
               'and green CI jobs do not qualify an entire capability. NOT_RUN means the',

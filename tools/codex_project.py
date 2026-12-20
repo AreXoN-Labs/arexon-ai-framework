@@ -1,0 +1,228 @@
+"""Opt-in registration of one project-scoped Codex stdio server."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+import tomllib
+from uuid import uuid4
+
+
+NAME = 'arexon_lite'
+LIMIT = 65536
+_BEGIN = b'# AreXoN Lite managed MCP '
+_END = b'# End AreXoN Lite managed MCP\n'
+_BLOCK = re.compile(rb'\n# AreXoN Lite managed MCP (absent|existing) ([a-f0-9]{64})\n(.*?)# End AreXoN Lite managed MCP\n', re.S)
+
+
+def project_root(path, *, explicit=False):
+    """Choose the nearest Git root, or an explicitly supplied standalone folder."""
+    path = Path(path).resolve(strict=True)
+    if not path.is_dir() or path == path.parent:
+        raise ValueError('A project directory is required')
+    if explicit:
+        if path == Path.home().resolve():
+            raise ValueError('Choose a project folder below the home directory')
+        return path
+    for candidate in (path, *path.parents):
+        marker = candidate / '.git'
+        try:
+            info = marker.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISDIR(info.st_mode) or stat.S_ISREG(info.st_mode):
+            return candidate
+        raise ValueError('Unsupported Git project marker')
+    raise ValueError('Supply --project-root for a standalone folder')
+
+
+def _server_block(root, app, launcher, memory):
+    args = ['-I', '-S', '-B', str(launcher), '--app', str(app), '--project-root', str(root), 'mcp-lite']
+    if memory:
+        args.append('--memory')
+    settings = {'command': str(Path(sys.executable).absolute()), 'args': args, 'cwd': str(root)}
+    # ASCII-safe TOML basic strings encode the same escapes as JSON when non-ASCII is literal.
+    return (f'[mcp_servers.{NAME}]\n' + ''.join(
+        f'{key} = {json.dumps(value, ensure_ascii=False)}\n' for key, value in settings.items()
+    )).encode('utf-8')
+
+
+def _read_config(raw):
+    decoded = tomllib.loads((raw or b'').decode('utf-8'))
+    servers = decoded.get('mcp_servers', {})
+    if type(servers) is not dict:
+        raise ValueError('Malformed MCP server table')
+    return servers
+
+
+def _plan(raw, action, desired):
+    servers = _read_config(raw)
+    name_present = NAME in servers
+    block = _BLOCK.search(raw or b'')
+    if block is None:
+        if name_present or any(mark in (raw or b'') for mark in (_BEGIN, _END)):
+            raise ValueError('Existing AreXoN MCP configuration is not owned by this command')
+        if action != 'enable':
+            return 'DISABLED', raw
+        origin = b'absent' if raw is None else b'existing'
+        after = (raw or b'') + b'\n' + _BEGIN + origin + b' ' + hashlib.sha256(desired).hexdigest().encode() + b'\n' + desired + _END
+        _read_config(after)
+        return 'ENABLED', after
+    origin, claimed, body = block.groups()
+    if (hashlib.sha256(body).hexdigest().encode() != claimed or
+            _read_config(body) != {NAME: servers.get(NAME)} or
+            (raw or b'').count(_BEGIN) != 1 or (raw or b'').count(_END) != 1):
+        raise ValueError('Managed server block has changed; inspect it in Codex settings')
+    if action == 'disable':
+        remainder = raw[:block.start()] + raw[block.end():]
+        if NAME in _read_config(remainder):
+            raise ValueError('An external configuration still defines this server name')
+        return 'DISABLED', remainder if remainder or origin == b'existing' else None
+    if action == 'enable' and body != desired:
+        raise ValueError('Disable the earlier registration before selecting a different app or memory scope')
+    return 'ENABLED', raw
+
+
+def inspect_registration(root):
+    """Inspect the owned settings without requiring any installed wheel."""
+    controls = root / '.codex'
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    try:
+        directory = os.open(controls, flags)
+    except FileNotFoundError:
+        return dict(project=str(root), registration='DISABLED', client_observation='UNKNOWN')
+    try:
+        try:
+            fd = os.open('config.toml',os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,dir_fd=directory)
+        except FileNotFoundError:
+            raw = None
+        else:
+            with os.fdopen(fd,'rb') as stream:
+                info = os.fstat(stream.fileno())
+                if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size>LIMIT:
+                    raise ValueError('Project configuration is not an ordinary bounded file')
+                raw = stream.read(LIMIT+1)
+                if len(raw)>LIMIT:
+                    raise ValueError('Project configuration exceeds the supported size')
+    finally:
+        os.close(directory)
+    status, _ = _plan(raw,'status',None)
+    return dict(project=str(root), registration=status, client_observation='UNKNOWN')
+
+
+def require_local_exclusions(root, *, memory=False):
+    if not any(os.path.lexists(parent/'.git') for parent in (root, *root.parents)):
+        return
+    directories = ['.codex/.arexon-operations/']
+    if memory:
+        directories.append('.arexon-session/')
+    paths = ['.codex/config.toml', *directories]
+    environment = {name: value for name,value in os.environ.items() if not name.startswith('GIT_')}
+    environment.update(GIT_OPTIONAL_LOCKS='0')
+    invocation = ['git','-C',str(root)]
+    expected = [name.encode() for name in paths]
+    try:
+        result = subprocess.run(invocation+['check-ignore','-z','--stdin'],input=b'\0'.join(expected)+b'\0',
+                                capture_output=True,env=environment,timeout=10,check=False)
+        indexed = subprocess.run(invocation+['ls-files','-z','--',*directories],capture_output=True,
+                                 env=environment,timeout=10,check=False)
+    except subprocess.TimeoutExpired as error:
+        raise ValueError('Git exclusion check timed out') from error
+    if (result.returncode != 0 or result.stdout.split(b'\0')[:-1] != expected or
+            indexed.returncode != 0 or indexed.stdout):
+        raise ValueError('Keep project config, journals and enabled memory local and ignored by Git')
+
+
+def configure(action, root, *, app=None, launcher=None, memory=False):
+    from arexon.workflows.operations import Change, OwnedChanges
+
+    controls = root / '.codex'
+    if action=='enable' or action=='disable' and os.path.lexists(controls/'config.toml'):
+        require_local_exclusions(root,memory=memory)
+    desired = _server_block(root, app, launcher, memory) if action == 'enable' else None
+    if not os.path.lexists(controls):
+        if action != 'enable':
+            return dict(project=str(root), registration='DISABLED', client_observation='UNKNOWN')
+        controls.mkdir(mode=0o700)
+    with OwnedChanges(str(controls), 'arexon-codex-project', max_files=1, max_bytes=4*LIMIT) as owner:
+        current = owner._observe('config.toml')
+        if current is not None and len(current) > LIMIT:
+            raise ValueError('Project configuration exceeds the supported size')
+        status, after = _plan(current, action, desired)
+        result = dict(project=str(root), registration=status, client_observation='UNKNOWN')
+        if after != current:
+            change = Change('config.toml', current, after)
+            observed = owner.apply(owner.plan('codex-'+uuid4().hex, [change]))
+            if observed['status'] != 'APPLIED':
+                return dict(result, registration='UNKNOWN', operation=observed['status'])
+        return result
+
+
+def supports_lite(app):
+    if not (app/'arexon/cli/mcp.py').is_file():
+        return False
+    from arexon.cli.mcp import RegisteredTool
+    return 'text_output' in RegisteredTool.__dataclass_fields__
+
+
+def support_paths(root, sources):
+    """Normalize exact in-project absolute paths without following input paths."""
+    from arexon.policies import portable_path
+
+    paths = []
+    for source in sources:
+        candidate = Path(source)
+        if candidate.is_absolute():
+            if not candidate.is_relative_to(root):
+                raise ValueError('Absolute source is outside the configured project')
+            source = candidate.relative_to(root).as_posix()
+        portable_path(source)
+        paths.append(source)
+    if len(set(paths)) != len(paths):
+        raise ValueError('Distinct source paths required')
+    return paths
+
+
+def lite_server(adapter, app, root, *, memory=False):
+    from arexon.cli.mcp import MCPServer, RegisteredTool
+    from arexon.cli.services import ProjectServices
+    support = adapter.load('codex_project_support', adapter.REPO/'tools/task_support.py')
+
+    def guide(args, ctx):
+        ctx.check_cancelled()
+        paths = support_paths(root, args['sources'])
+        result, body = adapter.startup_support(
+            support, app, root, args['task'], sources=paths, technologies=(), custom_rules=(),
+            minimum=args.get('minimum'), without_optional=args.get('without_optional', False),
+        )
+        ctx.check_cancelled()
+        selected = ', '.join(result['optional_skill_roots']) or 'none'
+        return f"AreXoN Lite {result['mode']} · optional skills: {selected}\n\n{body}"
+
+    schema = dict(type='object', additionalProperties=False, required=['task','sources'], properties={
+        'task': dict(type='string', minLength=1, maxLength=16000),
+        'sources': dict(type='array', minItems=1, maxItems=32,
+                        items=dict(type='string', minLength=1, maxLength=1024)),
+        'minimum': dict(type='string', enum=['LIGHT','SMART','DEEP']),
+        'without_optional': dict(type='boolean'),
+    })
+    tools = [RegisteredTool('arexon_support', 'Get one scoped text packet for the task and affected project paths.',
+                            schema, guide, text_output=True)]
+    if memory:
+        service = ProjectServices(app, root, adapter).memory_tool()
+
+        def cited_memory(args, ctx):
+            require_local_exclusions(root,memory=True)
+            return service.callback(dict(args,sources=support_paths(root,args['sources'])),ctx)
+
+        tools.append(RegisteredTool(service.name,service.description,service.input_schema,cited_memory))
+    instructions = ('Follow native project instructions. For an implementation or review task with known affected '
+                    'paths, request one arexon_support packet and apply its relevant guidance. Repeat only if the scope '
+                    'changes. Codex executes the task using its existing permissions. Use project memory only when '
+                    'explicitly needed and enabled; cite current project sources.')
+    return MCPServer(tools, [], client_id='codex-lite-project', allowed_tools=[tool.name for tool in tools],
+                     instructions=instructions)

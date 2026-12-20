@@ -111,3 +111,28 @@ context treatments, identical tasks/fixtures and fresh conversations. Mandatory
 common instructions remain in every arm; inherited ECC rules cannot count as B's
 extra treatment. The prepared27trial order/tasks remain unchanged; no superiority
 or whole-token-cost claim follows from the two real documentation tasks.
+
+## Project-local Codex MCP and passive rollups
+
+The [project-local guide](../user/codex-project.md) uses Codex's trusted
+`.codex/config.toml`. A single verified registration can expose a read-only
+text tool and, by explicit opt-in, the existing cited-memory tool. The
+reviewed launcher checks private file exclusions for Git projects before
+creating or changing configuration or writing memory. The default tool does
+not import guidance into the project or introduce an additional model call.
+Codex retains native instruction discovery and task execution.
+
+```sh
+./arexon monitor --session-log "$NATIVE_ROLLOUT" --since 2026-12-20 \
+  --until 2026-12-20 --html "$NEW_PRIVATE_REPORT"
+```
+
+Repeat `--session-log` for explicitly selected native logs. The default log
+root is Codex's local sessions directory and can be overridden with `--log-root`.
+The report groups observed root sessions by recorded project directory and UTC
+start date. Child and unknown-role sessions stay visible without adding their
+costs to the root totals. The monitor reports incomplete records and unknown
+measurements explicitly, including unavailable review or skill attribution.
+It counts recognized native invocation records, not provider requests. Recorded
+wall time can include idle time. No daemon, raw-log copy or model call is
+required. The bounded invocation consumes at most 64 MiB from 100 selected logs.

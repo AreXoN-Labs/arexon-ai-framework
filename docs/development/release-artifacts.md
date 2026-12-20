@@ -41,3 +41,48 @@ Future accepted versions repeat this procedure. Publication is an externally
 performed maintainer action, not an automatic framework update or grant.
 Accepted BP01–BP03 are archived in their explicit Pre-releases. BP04 remains a
 PR candidate until owner acceptance; no alpha4 release is implied.
+
+## macOS arm64 public intake preparation
+
+Keep Python and AreXoN as separately authenticated artifacts. The candidate
+uses the runtime delivered directly by the Python Software Foundation for a
+future public macOS route. Review the [upstream CPython release](https://www.python.org/downloads/release/python-31411/)
+and [publisher signing identity](https://www.python.org/downloads/#macos) independently.
+The framework currently ships no bundled Python, Apple libraries or ECC assets.
+
+1. Acquire the official CPython 3.14.11 macOS installer in an owned stable
+   download directory. Use `tools/macos_release.py runtime PACKAGE` to verify
+   the pinned SHA-256, native Developer ID issuer and notarized Gatekeeper result.
+2. In the future delivery workflow install the unchanged verified package in its
+   intended system location using the official Apple installer, with owner or
+   administrator approval. The extracted framework retains absolute load paths.
+   Qualify Python and its SQLite extension in that exact distribution before
+   opening product state. The retained local CPython remains the SM-01 runtime.
+3. Acquire an AreXoN allowed-signers file and maintainer principal from an
+   independently trusted source. The maintainer signs the manifest bytes using
+   the installed OpenSSH tool and namespace `arexon-macos-alpha`. The signed
+   manifest pins the exact immutable source SHA, target, recipe and wheel digest.
+   The following verifier uses that external trust anchor and the closed recipe.
+
+```sh
+python3.14 -I -S -B tools/macos_release.py wheel "$WHEEL" \
+  --manifest "$MANIFEST" --signature "$SIGNATURE" \
+  --allowed-signers "$ALLOWED_SIGNERS" --signer "$SIGNER"
+```
+
+The manifest is a JSON object with `schema: arexon-release-1`, `revision` (the
+40-hex source commit), `target: macos-arm64`, `wheel` (exact filename),
+`sha256` (with the `sha256:` prefix) and `profile: daily-local`. The signed
+manifest is an exact artifact authorization. An independently installed trusted
+verifier and allowlist are required; do not treat a key delivered beside the
+unsigned wheel as an established identity. Keep each verified artifact in an
+owned stable directory until install.
+
+Use the existing pinned lifecycle and explicit side-by-side updater after
+verification. Check fresh startup, exercise rollback to the retained admitted
+application, then use ownership-aware uninstall for the staged copy. The PSF
+runtime follows the vendor's lifecycle and license notices and is outside
+AreXoN's uninstall plan. The PSF installer and MIT candidate remain separate.
+Linux and Windows have separate acceptance scopes. A public release still needs
+an owner-approved signing identity, independent artifact review and an actual
+runtime/product qualification in the vendor-installed environment.

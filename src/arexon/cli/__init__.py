@@ -71,8 +71,11 @@ def result_for(args, observation, project_host=None, *, workflow_host=None, work
 def main(arguments=None, *, project_host=None, workflow_host=None, verification_host=None):
     arguments = sys.argv[1:] if arguments is None else arguments
     fallback_format = 'json' if any(a in ('json','jsonl') for a in arguments) else 'human'
+    may_write = project_host is not None
     try:
         options, args = parse(arguments)
+        may_write = may_write or (verification_host is not None and args[:2] in
+                                  (['verify','record'], ['verify','complete']))
         fallback_format = options['format']
         from arexon.installation import observe_runtime
         observation = observe_runtime()
@@ -85,10 +88,10 @@ def main(arguments=None, *, project_host=None, workflow_host=None, verification_
     except ValueError:
         value, human = envelope('cli.parse', 'INVALID_INPUT', message='Invalid command or arguments.', remedy='Use --help; do not repeat incompatible flags.'), None
     except KeyboardInterrupt:
-        value, human = envelope('cli.run', 'CANCELLED', message='Operation cancelled; inspect project effects before any retry.' if project_host is not None else 'Operation cancelled; no project state was changed.'), None
+        value, human = envelope('cli.run', 'CANCELLED', message='Operation cancelled; inspect project effects before any retry.' if may_write else 'Operation cancelled; no project state was changed.'), None
     except Exception:
         value, human = envelope('cli.run', 'FAILED', message='Runtime inspection failed; details were withheld.'), None
-    if project_host is not None and value['outcome']!='OK':value['scope']='BP04 operator request; effects may require inspection, no automatic replay or rollback claim'
+    if may_write and value['outcome']!='OK':value['scope']='Trusted operator request; inspect effects before retrying'
     try:
         if fallback_format in ('json','jsonl'):
             sys.stdout.buffer.write(encode(value))

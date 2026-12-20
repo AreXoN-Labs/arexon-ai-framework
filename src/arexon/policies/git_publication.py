@@ -22,7 +22,8 @@ def _git(root, *args, limit=MAX_BYTES, deadline):
     # Avoid caller-injected worktrees, replacement refs and partial-clone fetches.
     env = {key: value for key, value in os.environ.items() if not key.startswith('GIT_')}
     env.update(GIT_OPTIONAL_LOCKS='0', GIT_NO_REPLACE_OBJECTS='1', GIT_NO_LAZY_FETCH='1',
-               GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull)
+               GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull,
+               GIT_LITERAL_PATHSPECS='1')
     with subprocess.Popen(['git', '-C', str(root), *args], env=env,
                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                           stderr=subprocess.DEVNULL) as process, selectors.DefaultSelector() as ready:
@@ -83,25 +84,43 @@ def preview_git(root, *, base, head, destination, canaries=()):
         raw = run(*command)
         if raw is None:
             unavailable += 1
-            return
+            return False
         subject_digest = identity(subject)
         entries.append(dict(view=view, subject_digest=subject_digest,
                             byte_digest='sha256:'+hashlib.sha256(raw).hexdigest()))
         commands[subject_digest] = command
+        return True
 
     direct = ('diff', '--binary', '--full-index', '--no-ext-diff', '--no-textconv',
               '--no-renames', base, head, '--')
-    add('OUTGOING_CONTENT', ['diff', base, head], direct)
+    if add('OUTGOING_CONTENT', ['diff', base, head], direct):
+        content_inventory = 'BINARY_DIFF'
+    else:
+        unavailable = 0
+        names = run('diff', '--name-only', '-z', '--no-renames', base, head, '--')
+        if names is None or names and not names.endswith(b'\0'):
+            unavailable = 1
+        else:
+            paths = names.split(b'\0')[:-1]
+            require(len(paths) <= 4096 and len(paths) == len(set(paths)) and all(paths),
+                    'INCOMPLETE Git path inventory')
+            for index, name in enumerate(paths):
+                if expired():
+                    unavailable += len(paths) - index
+                    break
+                add('OUTGOING_CONTENT', ['diff', base, head, name.hex()], (*direct, os.fsdecode(name)))
+        content_inventory = 'PARTITIONED_BY_LITERAL_PATH'
     if not unavailable:
         views.append('OUTGOING_CONTENT')
+    remaining_entries = 4096-len(entries)
     history = run('rev-list', '--objects', '--no-object-names', head, '^'+base,
-                   limit=4095*41)
+                  limit=remaining_entries*41)
     before = unavailable
     if history is None:
         unavailable += 1
     else:
         ids = history.decode('ascii').splitlines()
-        require(len(ids) <= 4095 and len(ids) == len(set(ids)) and
+        require(len(ids) <= remaining_entries and len(ids) == len(set(ids)) and
                 all(_OID.fullmatch(value) for value in ids), 'INCOMPLETE Git object inventory')
         for index, object_id in enumerate(ids):
             if expired():
@@ -120,4 +139,5 @@ def preview_git(root, *, base, head, destination, canaries=()):
         destination_digest=identity({'label': destination, 'base': base, 'head': head}),
         read_exact=lambda row: run(*commands[row['subject_digest']]),
         complete_views=tuple(views), canaries=canaries, is_cancelled=expired)
-    return dict(report, base=base, head=head, inventory_unavailable=unavailable)
+    return dict(report, base=base, head=head, inventory_unavailable=unavailable,
+                outgoing_content_inventory=content_inventory)

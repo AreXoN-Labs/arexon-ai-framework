@@ -27,10 +27,10 @@ no fabricated aggregate percentage of completion.
 
 | Phase | Total | NOT_STARTED | IN_PROGRESS | IMPLEMENTED | VERIFIED | PARTIAL | BLOCKED |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Overall | 87 | 21 (24.14%) | 60 (68.97%) | 0 (0.00%) | 0 (0.00%) | 6 (6.90%) | 0 (0.00%) |
+| Overall | 87 | 20 (22.99%) | 61 (70.11%) | 0 (0.00%) | 0 (0.00%) | 6 (6.90%) | 0 (0.00%) |
 | Foundation | 9 | 0 (0.00%) | 3 (33.33%) | 0 (0.00%) | 0 (0.00%) | 6 (66.67%) | 0 (0.00%) |
 | MVP | 8 | 0 (0.00%) | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Alpha | 32 | 3 (9.38%) | 29 (90.63%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 2 (6.25%) | 30 (93.75%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Beta | 24 | 8 (33.33%) | 16 (66.67%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | RC | 2 | 1 (50.00%) | 1 (50.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
@@ -50,6 +50,12 @@ no fabricated aggregate percentage of completion.
 | PUBLIC_MACOS_PREREQUISITE | 1 |
 | DEFERRED | 32 |
 
+The CSV and JSON identify native inheritance and observed practical behavior
+on separate axes. `OBSERVED_BOUNDARY` refers to an actual supported
+slice. `HISTORICAL_BOUNDED` references earlier evidence. `UNKNOWN`
+means practical effectiveness lacks sufficient evidence.
+
+
 ## Functional qualification (separate axis)
 
 PASS requires full original criteria in declared scope; positive subset tests
@@ -61,10 +67,10 @@ Percentages use each phase denominator and independent rounding.
 
 | Phase | Total | NOT_RUN | PARTIAL | BLOCKED | FAIL | PASS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Overall | 87 | 21 (24.14%) | 63 (72.41%) | 3 (3.45%) | 0 (0.00%) | 0 (0.00%) |
+| Overall | 87 | 20 (22.99%) | 64 (73.56%) | 3 (3.45%) | 0 (0.00%) | 0 (0.00%) |
 | Foundation | 9 | 0 (0.00%) | 6 (66.67%) | 3 (33.33%) | 0 (0.00%) | 0 (0.00%) |
 | MVP | 8 | 0 (0.00%) | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Alpha | 32 | 3 (9.38%) | 29 (90.63%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 2 (6.25%) | 30 (93.75%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Beta | 24 | 8 (33.33%) | 16 (66.67%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | RC | 2 | 1 (50.00%) | 1 (50.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
@@ -94,10 +100,10 @@ macOS BP04 PARTIAL includes local3.54 observations; hosted3.50 remains blocked.
 
 | Phase | Total | NOT_RUN | PARTIAL | BLOCKED | FAIL | PASS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Overall | 87 | 21 (24.14%) | 66 (75.86%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Overall | 87 | 20 (22.99%) | 67 (77.01%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Foundation | 9 | 0 (0.00%) | 9 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | MVP | 8 | 0 (0.00%) | 8 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
-| Alpha | 32 | 3 (9.38%) | 29 (90.63%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
+| Alpha | 32 | 2 (6.25%) | 30 (93.75%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Beta | 24 | 8 (33.33%) | 16 (66.67%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | RC | 2 | 1 (50.00%) | 1 (50.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | Stable | 1 | 1 (100.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |

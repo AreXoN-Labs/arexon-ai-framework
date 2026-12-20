@@ -417,7 +417,9 @@ def apply_task_rules(app,root,task,selection,paths,*,rule_paths=(),rule_technolo
 
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--app',type=Path);p.add_argument('--project-root',type=Path,default=Path.cwd())
+ if sys.argv[1:2]==['monitor']:
+  return load('daily_monitor_report',REPO/'tools/monitor_report.py').main(sys.argv[2:])
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--app',type=Path);p.add_argument('--project-root',type=Path)
  sub=p.add_subparsers(dest='command',required=True)
  def support_options(parser):
   parser.add_argument('--source',action='append',default=[])
@@ -430,7 +432,10 @@ def main():
   q=sub.add_parser(name);q.add_argument('task');q.add_argument('--instruction',action='append');q.add_argument('--selection',type=Path);q.add_argument('--output',type=Path);q.add_argument('--state-parent',type=Path);q.add_argument('--guidance-license',choices=('MIT',));support_options(q)
  q=sub.add_parser('state');q.add_argument('operation',choices=('init','inspect','checkpoint','verify','restore','operation'));q.add_argument('--state-dir',type=Path,required=True);q.add_argument('--snapshot',type=Path);q.add_argument('--destination',type=Path);q.add_argument('--operation-id')
  sub.add_parser('init')
+ sub.add_parser('monitor',help='Summarize selected native Codex log snapshots without a model')
  sub.add_parser('mcp')
+ q=sub.add_parser('mcp-lite');q.add_argument('--memory',action='store_true')
+ q=sub.add_parser('project');q.add_argument('action',choices=('enable','disable','status'));q.add_argument('--memory',action='store_true')
  preview=sub.add_parser('publication-preview');preview.add_argument('--base',required=True)
  preview.add_argument('--head',required=True);preview.add_argument('--destination',required=True)
  task_state=sub.add_parser('task-state');task_state.add_argument('--state-dir',type=Path,required=True);task_state.add_argument('--task',required=True)
@@ -448,6 +453,8 @@ def main():
  q=sub.add_parser('map');q.add_argument('--source',required=True);q.add_argument('--query',default='');q.add_argument('--language',default='python')
  q=sub.add_parser('compact');q.add_argument('--input',required=True);q.add_argument('--output',type=Path,required=True);q.add_argument('--max-bytes',type=int,required=True)
  args=p.parse_args()
+ explicit_root=args.project_root is not None
+ args.project_root=args.project_root or Path.cwd()
  try:
   if args.command=='observe-tree':
    monitor=load('daily_monitor_tree',REPO/'tools/session_monitor.py');r=monitor.observe_tree(args.session_log,args.thread,log_root=args.log_root,project_root=args.project_root)
@@ -468,9 +475,24 @@ def main():
    target=args.output or args.job/'usage.json'
    with target.open('x') as out:json.dump(r,out,indent=2);out.write('\n')
    print(json.dumps(r,indent=2));return 0
+  if args.command=='project' and args.action=='status':
+   bridge=load('daily_codex_project',REPO/'tools/codex_project.py')
+   root=bridge.project_root(args.project_root,explicit=explicit_root)
+   print(json.dumps(bridge.inspect_registration(root),indent=2));return 0
   config=REPO/'.local/arexon/config.json';app=args.app or (Path(json.loads(config.read_bytes())['app']) if config.exists() else None)
   if app is None:raise ValueError('Supply --app or local .local/arexon/config.json')
   app=admit(app)
+  if args.command in ('project','mcp-lite'):
+   bridge=load('daily_codex_project',REPO/'tools/codex_project.py')
+   root=bridge.project_root(args.project_root,explicit=explicit_root)
+   if args.command=='project':
+    if args.action=='enable' and not bridge.supports_lite(app):raise ValueError('Desktop integration requires the daily-local profile')
+    value=bridge.configure(args.action,root,app=app,launcher=Path(__file__).absolute(),memory=args.memory)
+    print(json.dumps(value,indent=2));return 2 if value['registration']=='UNKNOWN' else 0
+   if not bridge.supports_lite(app):raise ValueError('Desktop integration requires the daily-local profile')
+   from arexon.cli.mcp import serve_stdio
+   result=serve_stdio(bridge.lite_server(sys.modules[__name__],app,root,memory=args.memory),sys.stdin.buffer,sys.stdout.buffer)
+   return 0 if result['status']=='CLOSED' else 1
   if args.command=='mcp':
    if not (app/'arexon/cli/services.py').is_file():raise ValueError('Project MCP services not shipped in this admitted profile')
    from arexon.cli.services import ProjectServices
@@ -636,5 +658,5 @@ def main():
   diagnostic={'status':'FAILED','error_class':type(error).__name__,'message':'Local request rejected; existing files preserved, inspect owned job metadata. No automatic retry.'}
   rule_module=sys.modules.get('arexon.library.rule_management')
   if rule_module is not None and type(error) is rule_module.RuleSelectionError:diagnostic['rule_diagnostics']=error.diagnostics
-  print(json.dumps(diagnostic),file=sys.stderr if args.command=='mcp' else sys.stdout);return 1
+  print(json.dumps(diagnostic),file=sys.stderr if args.command in ('mcp','mcp-lite') else sys.stdout);return 1
 if __name__=='__main__':raise SystemExit(main())
