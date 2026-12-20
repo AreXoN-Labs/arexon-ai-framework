@@ -10,6 +10,9 @@ builds. The integrated hosted BP04 matrix passed on `d0ab724`. The next
 pre-release depends on exact artifact and platform qualification, preserved
 local rollback, independent review and separate publication approval. Public
 platform installers still need authenticated runtime and lifecycle checks.
+The [controlled local a10 rollout](docs/reports/public-status.md#controlled-local-a10-rollout)
+verified the local development package and a9 rollback path. The next
+distribution milestone is a working public Lite installer.
 The [local rule-validation measurements](docs/reports/lite-efficiency-evidence.md#unchanged-rule-graph) guide further work on
 catalog preparation. Native task-level measurement remains a separate step.
 The Codex-first work proceeds independently of the read-only
