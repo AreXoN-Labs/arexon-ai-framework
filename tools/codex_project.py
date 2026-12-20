@@ -139,7 +139,7 @@ def require_local_exclusions(root, *, memory=False):
         raise ValueError('Keep project config, journals and enabled memory local and ignored by Git')
 
 
-def configure(action, root, *, app=None, launcher=None, memory=False, expected=None):
+def configure(action, root, *, app=None, launcher=None, memory=False, expected=None, operation_id=None):
     from arexon.workflows.operations import Change, OwnedChanges
 
     controls = root / '.codex'
@@ -160,10 +160,20 @@ def configure(action, root, *, app=None, launcher=None, memory=False, expected=N
         result = dict(project=str(root), registration=status, client_observation='UNKNOWN')
         if after != current:
             change = Change('config.toml', current, after)
-            observed = owner.apply(owner.plan('codex-'+uuid4().hex, [change]))
+            operation_id = operation_id or 'codex-'+uuid4().hex
+            result['operation_id'] = operation_id
+            observed = owner.apply(owner.plan(operation_id, [change]))
             if observed['status'] != 'APPLIED':
                 return dict(result, registration='UNKNOWN', operation=observed['status'])
         return result
+
+
+def registration_evidence(root, operation_id):
+    from arexon.workflows.operations import OwnedChanges
+    if not hasattr(OwnedChanges,'evidence'):
+        raise ValueError('Operation evidence is not shipped in this admitted profile')
+    with OwnedChanges(str(root/'.codex'),'arexon-codex-project',max_files=1,max_bytes=4*LIMIT) as owner:
+        return owner.evidence(operation_id,allowed_paths={'config.toml'})
 
 
 def supports_lite(app):
@@ -191,7 +201,7 @@ def support_paths(root, sources):
     return paths
 
 
-def lite_server(adapter, app, root, *, memory=False):
+def lite_server(adapter, app, root, *, memory=False, authorize=None):
     from arexon.cli.mcp import MCPServer, RegisteredTool
     from arexon.cli.services import ProjectServices
     support = adapter.load('codex_project_support', adapter.REPO/'tools/task_support.py')
@@ -227,6 +237,7 @@ def lite_server(adapter, app, root, *, memory=False):
     instructions = ('Follow native project instructions. For an implementation or review task with known affected '
                     'paths, request one arexon_support packet and apply its relevant guidance. Repeat only if the scope '
                     'changes. Codex executes the task using its existing permissions. Use project memory only when '
-                    'explicitly needed and enabled; cite current project sources.')
+                    'explicitly needed and enabled; cite current project sources. If optional AreXoN support is '
+                    'unavailable, continue using native Codex and applicable mandatory project rules.')
     return MCPServer(tools, [], client_id='codex-lite-project', allowed_tools=[tool.name for tool in tools],
-                     instructions=instructions)
+                     authorize=authorize,instructions=instructions)

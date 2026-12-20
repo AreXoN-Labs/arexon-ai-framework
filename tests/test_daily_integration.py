@@ -7,9 +7,11 @@ import io
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from arexon.cli import main
 from arexon.cli.mcp import DEFAULT_MAX_WIRE_BYTES, tool_result
@@ -27,6 +29,32 @@ def load(name):
 
 
 class DailyIntegrationTests(unittest.TestCase):
+    def test_optional_prepare_failure_opens_native_without_submitting_task(self):
+        daily=load('daily')
+        with tempfile.TemporaryDirectory() as work:
+            root=Path(work)
+            args=['daily','--app',str(root/'app'),'--project-root',work,'codex','original task']
+            for failure in (FileNotFoundError('missing runtime'), ValueError('selector integrity'), KeyError('bad settings')):
+                diagnostic=io.StringIO()
+                with (patch.object(sys,'argv',args), patch.object(daily,'admit',side_effect=failure),
+                      patch.object(daily.subprocess,'call',return_value=9) as call,
+                      contextlib.redirect_stderr(diagnostic)):
+                    self.assertEqual(daily.main(),9)
+                call.assert_called_once_with(['codex'],cwd=root)
+                self.assertIn('without submitting the task',diagnostic.getvalue())
+
+    def test_native_launch_error_does_not_replay_a_task(self):
+        daily=load('daily')
+        with tempfile.TemporaryDirectory() as work:
+            root=Path(work)
+            args=['daily','--app',str(root),'--project-root',work,'codex','original task']
+            with (patch.object(sys,'argv',args),patch.object(daily,'admit',return_value=root),
+                  patch.object(daily,'auto_handoff',return_value={'prompt':'prepared task'}),
+                  patch.object(daily.subprocess,'call',side_effect=OSError('launch error')) as call,
+                  contextlib.redirect_stdout(io.StringIO())):
+                self.assertEqual(daily.main(),1)
+            call.assert_called_once_with(['codex','--','prepared task'],cwd=root)
+
     def test_native_client_absolute_sources_are_bound_to_the_project(self):
         bridge = load('codex_project')
         root = Path('/owned/fixture')

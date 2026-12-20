@@ -100,6 +100,19 @@ class NativeSourceHelpers(unittest.TestCase):
         self.assertEqual(old['mode'], 'HOST_MODEL_CATALOG_SELECTION')
         self.assertIn('library import --selection FILE --task TASK', old['prompt'])
 
+    def test_delivery_receipt_checks_real_prepared_packet_and_rejects_changed_bodies(self):
+        import hashlib
+        support=daily.load('test_delivery_receipt',ROOT/'tools/task_support.py')
+        context,body=daily.startup_support(support,self.app,self.root,'Review the README read-only.',
+            sources=['README.md'],technologies=[],custom_rules=[],minimum=None,without_optional=True,with_receipt=True)
+        proof=support.delivery_receipt(context)
+        self.assertEqual(proof['packet_sha256'],'sha256:'+hashlib.sha256(body.encode()).hexdigest())
+        self.assertEqual(proof['client_delivery'],'NOT_OBSERVED')
+        self.assertTrue(proof['mandatory_aliases'])
+        self.assertNotIn('body',proof['instructions'][0])
+        context['instructions'][0]['body']='Edited.'
+        with self.assertRaises(support.CompactDeliveryError):support.delivery_receipt(context)
+
     def test_deep_keeps_required_packet_when_advisory_guidance_overflows(self):
         support = daily.load('test_daily_support_limit', ROOT/'tools/task_support.py')
         task = 'Review the PostgreSQL schema migration'
@@ -165,7 +178,8 @@ class NativeSourceHelpers(unittest.TestCase):
             with patch.object(daily.sys, 'argv', args + ['codex'] + options):
                 with patch.object(daily.subprocess, 'call', return_value=0) as launch:
                     self.assertEqual(daily.main(), 0)
-                    native_prompt = launch.call_args.args[0][1]
+                    self.assertEqual(launch.call_args.args[0][:2], ['codex', '--'])
+                    native_prompt = launch.call_args.args[0][2]
             with patch.object(daily.sys, 'argv', args + ['auto'] + options):
                 with contextlib.redirect_stdout(io.StringIO()) as capture:
                     self.assertEqual(daily.main(), 0)

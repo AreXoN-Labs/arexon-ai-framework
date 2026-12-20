@@ -1,5 +1,10 @@
 # AreXoN AI Framework — Development Roadmap
 
+The [SM-01 continuity and local qualification](docs/reports/sm01-local-qualification.md)
+records the 18 core capabilities, the optional development order and the
+native-client recovery contract. Native Codex remains the execution path when
+optional support is unavailable.
+
 The local registry and dashboard completed owner acceptance in the verified
 SM-01 slice. Additional project rollout follows local availability, and the
 public macOS route remains separately gated on the vendor-installed runtime,

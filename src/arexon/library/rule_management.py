@@ -223,16 +223,23 @@ class RuleManager:
             by_digest={};aliases={}
             for key in sorted(selected,key=self._order):
                 pin=(self._rows[key]['kind'],self._rows[key]['digest'],key if self._rows[key]['kind']=='AGENT' else None);aliases[key]=by_digest.setdefault(pin,key)
-            delivery=sorted(set(aliases.values()),key=self._order)
             entries=[]
-            for key in delivery:
+            for key in sorted(set(aliases.values()),key=self._order):
                 row=deepcopy(self._rows[key]);members=[member for member,target in aliases.items() if target==key]
                 row['mandatory']=any(member in mandatory for member in members)
                 row['requires']=sorted({aliases[dep] for member in members for dep in self._rows[member]['requires'] if aliases[dep]!=key})
                 entries.append(row)
-            if sum(len(bodies[k]) for k in delivery)>max_bytes:raise RuleSelectionError('INCOMPLETE',reason='Delivered guidance exceeds byte ceiling')
             try:GuidanceCatalog(entries,project=self.digest) if entries else None
             except ValueError:raise RuleSelectionError('CONFLICT',reason='Exact content aliases form a contradictory dependency order') from None
+            # Preserve precedence among ready instructions. A dependent body must
+            # never be delivered before the prerequisite it refers to.
+            ordered=[];emitted=set()
+            while entries:
+                index=next(i for i,row in enumerate(entries) if emitted.issuperset(row['requires']))
+                row=entries.pop(index);ordered.append(row);emitted.add(row['id'])
+            entries=ordered
+            delivery=[row['id'] for row in entries]
+            if sum(len(bodies[k]) for k in delivery)>max_bytes:raise RuleSelectionError('INCOMPLETE',reason='Delivered guidance exceeds byte ceiling')
             result=dict(selection_digest=cache_key,policy_digest=self.digest,task_digest=task_digest(task),facts=facts,
                 selected_ids=sorted(selected),selected_entries=[deepcopy(self._rows[k]) for k in sorted(selected)],delivery_ids=delivery,mandatory_ids=sorted(mandatory),aliases=aliases,entries=entries,
                 conservative_mandatory_ids=sorted(k for k in mandatory if k in self._rules and self._applicable(self._rules[k],facts)[1]),

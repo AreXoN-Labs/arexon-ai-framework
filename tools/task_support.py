@@ -1,5 +1,6 @@
 """Choose bounded local guidance for a daily handoff using the existing library."""
 
+import hashlib
 import re
 
 
@@ -74,8 +75,30 @@ def render(context):
     ])
 
 
+def delivery_receipt(context):
+    """Describe the exact prepared packet without claiming client delivery."""
+    binding = context['receipt_binding']
+    ordered = []
+    observed = set()
+    for frame, entry in zip(context['instructions'], binding['entries'], strict=True):
+        raw = frame['body'].encode('utf-8')
+        digest = 'sha256:'+hashlib.sha256(raw).hexdigest()
+        if (frame['id']!=entry['id'] or digest!=frame['sha256'] or digest!=entry['digest']
+            or not observed.issuperset(entry['requires']) or frame['id'] in observed):
+            raise CompactDeliveryError('Prepared instruction identities or delivery order do not match')
+        ordered.append(dict(id=frame['id'],sha256=digest,bytes=len(raw)))
+        observed.add(frame['id'])
+    aliases = binding['mandatory_aliases']
+    if not observed.issuperset(aliases.values()):
+        raise CompactDeliveryError('Required instructions are absent from the prepared packet')
+    body = render(context).encode('utf-8')
+    return dict(status='PREPARED',client_delivery='NOT_OBSERVED',mode=context['mode'],
+                task_digest=context['task_digest'],policy_digest=binding['policy_digest'],
+                mandatory_aliases=aliases,instructions=ordered,packet_bytes=len(body),
+                packet_sha256='sha256:'+hashlib.sha256(body).hexdigest())
+
 def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
-            load_library, select_rules, without_optional=False, text_transport=False, expanded=False):
+            load_library, select_rules, without_optional=False, text_transport=False, expanded=False, with_receipt=False):
     from arexon.contracts.validation import canonical
     from arexon.extensions.catalog import task_digest
 
@@ -102,8 +125,12 @@ def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
             recommendations=recommendations, native_choice=choice,
             library=library, include_bodies=True,
         )
-        return dict(mode=mode, task_digest=task_pin, native_workflow=workflow,
-                    optional_skill_roots=roots, instructions=result['instruction_frames'])
+        context = dict(mode=mode, task_digest=task_pin, native_workflow=workflow,
+                       optional_skill_roots=roots, instructions=result['instruction_frames'])
+        if with_receipt:
+            context['receipt_binding'] = dict(policy_digest=result['policy_digest'],entries=result['entries'],
+                 mandatory_aliases={key:result['aliases'][key] for key in result['mandatory_ids']})
+        return context
 
     def fits(context):
         if text_transport:

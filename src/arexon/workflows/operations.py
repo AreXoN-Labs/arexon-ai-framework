@@ -264,9 +264,13 @@ class OwnedChanges:
         _need(type(plan) is _Plan and plan.binding is self._binding and self._plans.get(plan.operation_id) is plan, 'UNADMITTED_PLAN')
         self._current()
 
-    @contextmanager
     def _journal(self, plan, *, create):
+        return self._journal_named(plan.operation_id, create=create)
+
+    @contextmanager
+    def _journal_named(self, operation_id, *, create=False, read_only=False):
         import fcntl
+        _name(operation_id)
         self._current()
         marker = _raw(dict(format='arexon-owned-operations-1', owner=self.owner, root=list(self._root_id)))
         base = lock = journal = None
@@ -282,12 +286,13 @@ class OwnedChanges:
             if base is None:
                 base = os.open('.arexon-operations', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=self._fd)
             _need(_read(base, 'owner.json', 4096) == marker, 'UNOWNED_METADATA')
-            flags = os.O_RDWR | os.O_NOFOLLOW | (os.O_CREAT if create else 0)
+            access = os.O_RDONLY if read_only else os.O_RDWR
+            flags = access | os.O_NOFOLLOW | os.O_NONBLOCK | (os.O_CREAT if create else 0)
             lock = os.open('lock', flags, 0o600, dir_fd=base)
             info = os.fstat(lock)
             _need(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, 'UNOWNED_METADATA')
             try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                fcntl.flock(lock, (fcntl.LOCK_SH if read_only else fcntl.LOCK_EX) | fcntl.LOCK_NB)
             except BlockingIOError:
                 raise OperationError('BUSY') from None
             if create:
@@ -295,11 +300,12 @@ class OwnedChanges:
                     for count, unused in enumerate(entries, 1):
                         _need(count < self._max_operations + 2, 'OPERATION_LIMIT')
                 try:
-                    os.mkdir(plan.operation_id, 0o700, dir_fd=base)
+                    os.mkdir(operation_id, 0o700, dir_fd=base)
                 except FileExistsError:
                     raise OperationError('ALREADY_RECORDED') from None
                 os.fsync(base)
-            journal = os.open(plan.operation_id, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=base)
+            _exact(base, operation_id)
+            journal = os.open(operation_id, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=base)
             yield journal
         except OSError:
             raise OperationError('JOURNAL_UNAVAILABLE') from None
@@ -317,11 +323,10 @@ class OwnedChanges:
         os.replace('journal.next', 'journal.json', src_dir_fd=fd, dst_dir_fd=fd)
         os.fsync(fd)
 
-    def _load(self, fd, plan):
+    def _load_receipt(self, fd, operation_id):
         body = _read(fd, 'journal.json', 1_048_576)
         _need(body is not None, 'RECOVERY_UNAVAILABLE')
         value = strict_json(body)
-        expected = [dict(path=c.path, before=_hash(c.before), after=_hash(c.after)) for c in plan.changes]
         fields = {'format','operation_id','owner','plan_digest','status','error',
                   'external_effects','atomicity','files'}
         _need(type(value) is dict and fields <= set(value) <= fields | {'journal_status'}, 'JOURNAL_DRIFT')
@@ -331,14 +336,64 @@ class OwnedChanges:
               value['atomicity'] == 'PER_FILE_ONLY_NOT_CROSS_FILE' and
               (value['error'] is None or type(value['error']) is str and
                value['error'] in _REPORT_CODES | {'FILESYSTEM_OR_CALLBACK_FAILURE'}) and
-              value.get('journal_status','UNKNOWN_RECONCILE_REQUIRED') == 'UNKNOWN_RECONCILE_REQUIRED', 'JOURNAL_DRIFT')
-        _need(type(value) is dict and value.get('plan_digest') == plan.digest and value.get('operation_id') == plan.operation_id and value.get('owner') == self.owner, 'JOURNAL_DRIFT')
-        files = value.get('files')
-        _need(type(files) is list and len(files) == len(expected), 'JOURNAL_DRIFT')
-        for row, descriptor in zip(files, expected):
-            _need(type(row) is dict and set(row) == {'path','before','after','state'} and
-                  {key:row.get(key) for key in descriptor} == descriptor and row.get('state') in ('PENDING','APPLYING','APPLIED','ROLLED_BACK','UNKNOWN','CONFLICT'), 'JOURNAL_DRIFT')
+              value.get('journal_status','UNKNOWN_RECONCILE_REQUIRED') == 'UNKNOWN_RECONCILE_REQUIRED',
+              'JOURNAL_DRIFT')
+        _need(value['operation_id'] == operation_id and value['owner'] == self.owner, 'JOURNAL_DRIFT')
+        files = value['files']
+        _need(type(files) is list and 0 < len(files) <= self._max_files, 'JOURNAL_DRIFT')
+        descriptors, paths = [], set()
+        for row in files:
+            _need(type(row) is dict and set(row) == {'path','before','after','state'}
+                  and row['state'] in ('PENDING','APPLYING','APPLIED','ROLLED_BACK','UNKNOWN','CONFLICT'),
+                  'JOURNAL_DRIFT')
+            _path(row['path'])
+            key = row['path'].casefold()
+            _need(key not in paths and row['before'] != row['after'] and all(
+                item is None or type(item) is str and re.fullmatch(r'sha256:[a-f0-9]{64}',item)
+                for item in (row['before'],row['after'])), 'JOURNAL_DRIFT')
+            paths.add(key)
+            descriptors.append(dict(path=row['path'],before=row['before'],after=row['after']))
+        pin = _hash(_raw(dict(owner=self.owner,root=list(self._root_id),changes=descriptors)))
+        _need(value['plan_digest']==pin, 'JOURNAL_DRIFT')
         return value
+
+    def _load(self, fd, plan):
+        value = self._load_receipt(fd, plan.operation_id)
+        _need(value['plan_digest'] == plan.digest, 'JOURNAL_DRIFT')
+        return value
+
+    def evidence(self, operation_id, *, allowed_paths=None):
+        """Observe recorded digests and current named files without creating a plan."""
+        with self._journal_named(operation_id, read_only=True) as journal:
+            receipt = self._load_receipt(journal, operation_id)
+            if allowed_paths is not None:
+                _need(all(row['path'] in allowed_paths for row in receipt['files']), 'EVIDENCE_SCOPE')
+            receipt['recorded_status'] = receipt['status']
+            try:
+                os.stat('journal.next', dir_fd=journal, follow_symlinks=False)
+            except FileNotFoundError:
+                pending = False
+            else:
+                pending = True
+            if pending or receipt.get('journal_status'):
+                receipt['status'] = 'PARTIAL'
+            remaining = self._max_bytes
+            for row in receipt['files']:
+                try:
+                    with self._parent(row['path']) as (fd, name):
+                        data = _read(fd, name, remaining)
+                    digest = _hash(data)
+                    remaining -= len(data) if data is not None else 0
+                    observed = ('BEFORE' if digest == row['before'] else
+                                'AFTER' if digest == row['after'] else 'OTHER')
+                except (OSError, ValueError):
+                    observed, digest = 'UNAVAILABLE', None
+                row.update(observed=observed, current_digest=digest)
+                expected = {'APPLIED': 'AFTER', 'ROLLED_BACK': 'BEFORE'}.get(receipt['recorded_status'])
+                if expected is None or row['state'] != receipt['recorded_status'] or observed != expected:
+                    receipt['status'] = 'PARTIAL'
+            receipt.update(scope='LOCAL_EVIDENCE_ONLY_NO_AUTHORITY_OR_REPLAY', pending_journal_write=pending)
+            return receipt
 
     def _notify(self, phase, path):
         if self._event is not None:

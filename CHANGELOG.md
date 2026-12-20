@@ -6,6 +6,13 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Keep native Codex available when optional Lite setup fails. Require a
+  verifiable clean mode when reopening an existing native conversation and
+  revoke further calls after an owner disables a session profile.
+- Add read-only configuration operation receipts and verified text delivery
+  receipts. Verify the admitted original library inventory on demand.
+
+
 - Add an owner-operated cited project memory command with separate private state.
 - Show capability evidence and installed version separately in the passive
   dashboard, preserving unavailable counters and coverage as UNKNOWN.

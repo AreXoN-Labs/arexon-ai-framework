@@ -237,11 +237,11 @@ def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),cu
  return dict(prompt=prompt,title='AreXoN '+task[:48],model='INHERIT_CURRENT',provider_api_calls=0,
              mode='ADAPTIVE_LOCAL_SUPPORT' if adaptive else 'HOST_MODEL_CATALOG_SELECTION')
 
-def startup_support(support,app,root,task,*,sources,technologies,custom_rules,minimum,without_optional,text_transport=True,expanded=False):
+def startup_support(support,app,root,task,*,sources,technologies,custom_rules,minimum,without_optional,text_transport=True,expanded=False,with_receipt=False):
  context=support.prepare(app,root,task,sources,technologies,custom_rules,minimum,
                          load_library=lambda app: specialist_library(app,snapshot=True),
                          select_rules=rule_selection,
-                         without_optional=without_optional,text_transport=text_transport,expanded=expanded)
+                         without_optional=without_optional,text_transport=text_transport,expanded=expanded,with_receipt=with_receipt)
  return context,support.render(context)
 
 
@@ -259,6 +259,32 @@ def specialist_library(app,*,snapshot=False):
                        cache(read_pack) if snapshot else read_pack)
  from arexon.library import SkillLibrary
  return SkillLibrary(read_project_bytes(app,base+'catalog.json'),lambda path:read_project_bytes(app,base+path,16384))
+
+def library_rights(app, library):
+ """Inspect the admitted original inventory and installed license, not a rights grant."""
+ from email.parser import BytesParser
+ lifecycle=load('rights_lifecycle',REPO/'tools/lifecycle.py')
+ bootstrap=lifecycle.load_bootstrap()
+ receipt=bootstrap.read_control(app/'.arexon-receipt.json')
+ admission=bootstrap.read_control(app/'.arexon-admission.json')
+ lifecycle.validate_uninstall_plan(app,receipt,admission)
+ version=receipt['application_version']
+ metadata_root='arexon_ai_framework-'+version+'.dist-info/'
+ metadata=BytesParser().parsebytes(read_project_bytes(app,metadata_root+'METADATA',16384))
+ if (metadata.get_all('Name')!=['arexon-ai-framework'] or metadata.get_all('Version')!=[version]
+     or metadata.get_all('License-Expression')!=['MIT'] or metadata.get_all('License-File')!=['LICENSE']):
+  raise ValueError('Installed metadata does not declare the original MIT distribution')
+ license_path=metadata_root+'licenses/LICENSE'
+ license_bytes=read_project_bytes(app,license_path,16384)
+ license_digest='sha256:'+hashlib.sha256(license_bytes).hexdigest()
+ if license_digest!=admission['payload'][license_path]:
+  raise ValueError('Installed license changed after admission')
+ inventory=library.verify_all()
+ return dict(status='VERIFIED_LOCAL_LICENSE_INVENTORY',version=version,library_digest=inventory['library_digest'],
+             entries=inventory['entries'],origin='ORIGINAL',license_expression='MIT',
+             license_sha256=license_digest,
+             artifact_digest=receipt['artifact_digest'],scope='ADMITTED_BUNDLED_LIBRARY_ONLY',
+             external_rights='NOT_EVALUATED',grants_created=0)
 
 def init_guidance(app,root):
  """Explicit native setup, preserving any existing project guidance catalog."""
@@ -439,16 +465,17 @@ def main():
  sub.add_parser('monitor',help='Summarize selected native Codex log snapshots without a model')
  sub.add_parser('mcp')
  q=sub.add_parser('mcp-lite');q.add_argument('--memory',action='store_true')
- q=sub.add_parser('project');q.add_argument('action',choices=('enable','disable','status'));q.add_argument('--memory',action='store_true')
+ q.add_argument('--registry-control',type=Path);q.add_argument('--registry-id')
+ q=sub.add_parser('project');q.add_argument('action',choices=('enable','disable','status','evidence'));q.add_argument('--memory',action='store_true');q.add_argument('--operation-id')
  preview=sub.add_parser('publication-preview');preview.add_argument('--base',required=True)
  preview.add_argument('--head',required=True);preview.add_argument('--destination',required=True)
  task_state=sub.add_parser('task-state');task_state.add_argument('--state-dir',type=Path,required=True);task_state.add_argument('--task',required=True)
  task_state.add_argument('--to',choices=('PLANNED','STARTED','CLAIMED','BLOCKED','CANCELLED','FAILED','UNKNOWN_EFFECT'));task_state.add_argument('--expected-revision',type=int)
- q=sub.add_parser('library');q.add_argument('operation',choices=('domains','list','info','verify','import'));q.add_argument('--skill',action='append');q.add_argument('--domain');q.add_argument('--kind',choices=('SKILL','AGENT','PROCEDURE','COMMAND','RULE','TEMPLATE','WORKFLOW'));q.add_argument('--offset',type=int,default=0);q.add_argument('--limit',type=int,default=50);q.add_argument('--expected-view');q.add_argument('--id');q.add_argument('--selection',type=Path);q.add_argument('--task')
+ q=sub.add_parser('library');q.add_argument('operation',choices=('domains','list','info','verify','rights','import'));q.add_argument('--skill',action='append');q.add_argument('--domain');q.add_argument('--kind',choices=('SKILL','AGENT','PROCEDURE','COMMAND','RULE','TEMPLATE','WORKFLOW'));q.add_argument('--offset',type=int,default=0);q.add_argument('--limit',type=int,default=50);q.add_argument('--expected-view');q.add_argument('--id');q.add_argument('--selection',type=Path);q.add_argument('--task')
  q=sub.add_parser('rules');q.add_argument('task');q.add_argument('--source',action='append',default=[]);q.add_argument('--technology',action='append',default=[]);q.add_argument('--custom-rules',action='append',default=[]);q.add_argument('--candidate',action='append',default=[]);q.add_argument('--optional',action='append',default=[])
  q=sub.add_parser('support',help='Read-only task support with full selected instruction bodies')
  q.add_argument('task');support_options(q)
- q.add_argument('--format',choices=('json','text'),default='json')
+ q.add_argument('--format',choices=('json','text','receipt'),default='json')
  q=sub.add_parser('command');q.add_argument('command_id');q.add_argument('task');q.add_argument('--output',type=Path);q.add_argument('--state-parent',type=Path)
  q=sub.add_parser('observe-tree');q.add_argument('--thread',required=True);q.add_argument('--session-log',type=Path,required=True);q.add_argument('--log-root',type=Path,default=Path.home()/'.codex/sessions');q.add_argument('--output',type=Path,required=True)
  q=sub.add_parser('observe');q.add_argument('--thread',required=True);q.add_argument('--session-log',type=Path,required=True);q.add_argument('--job',type=Path,required=True);q.add_argument('--output',type=Path)
@@ -459,6 +486,11 @@ def main():
  args=p.parse_args()
  explicit_root=args.project_root is not None
  args.project_root=args.project_root or Path.cwd()
+ native_started=False
+ def run_native(arguments):
+  nonlocal native_started
+  native_started=True
+  return subprocess.call(['codex',*arguments],cwd=args.project_root)
  try:
   if args.command=='observe-tree':
    monitor=load('daily_monitor_tree',REPO/'tools/session_monitor.py');r=monitor.observe_tree(args.session_log,args.thread,log_root=args.log_root,project_root=args.project_root)
@@ -480,6 +512,7 @@ def main():
    with target.open('x') as out:json.dump(r,out,indent=2);out.write('\n')
    print(json.dumps(r,indent=2));return 0
   if args.command=='project' and args.action=='status':
+   if args.operation_id is not None:raise ValueError('Operation ID applies to changes or evidence')
    bridge=load('daily_codex_project',REPO/'tools/codex_project.py')
    root=bridge.project_root(args.project_root,explicit=explicit_root)
    print(json.dumps(bridge.inspect_registration(root),indent=2));return 0
@@ -490,12 +523,29 @@ def main():
    bridge=load('daily_codex_project',REPO/'tools/codex_project.py')
    root=bridge.project_root(args.project_root,explicit=explicit_root)
    if args.command=='project':
+    if args.action=='evidence':
+     if not args.operation_id or args.memory:raise ValueError('Evidence requires one exact operation ID')
+     result=bridge.registration_evidence(root,args.operation_id)
+     print(json.dumps(result,indent=2));return 2 if result['status']=='PARTIAL' else 0
     if args.action=='enable' and not bridge.supports_lite(app):raise ValueError('Desktop integration requires the daily-local profile')
-    value=bridge.configure(args.action,root,app=app,launcher=Path(__file__).absolute(),memory=args.memory)
+    operation_id=args.operation_id or 'codex-'+uuid.uuid4().hex
+    try:
+     value=bridge.configure(args.action,root,app=app,launcher=Path(__file__).absolute(),memory=args.memory,
+                            operation_id=operation_id)
+    except KeyboardInterrupt:
+     print(json.dumps(dict(status='UNKNOWN',operation_id=operation_id,scope='INSPECT_BEFORE_RETRY')),file=sys.stderr)
+     return 130
     print(json.dumps(value,indent=2));return 2 if value['registration']=='UNKNOWN' else 0
    if not bridge.supports_lite(app):raise ValueError('Desktop integration requires the daily-local profile')
+   if bool(args.registry_control)!=bool(args.registry_id) or args.registry_control is not None and args.memory:
+    raise ValueError('Supply a paired registry binding for session support only')
+   authorize=None
+   if args.registry_control is not None:
+    registry=load('daily_mcp_registry',REPO/'tools/project_registry.py')
+    authorize=registry.session_authorizer(args.registry_control,args.registry_id,bridge,root,app,Path(__file__).absolute())
    from arexon.cli.mcp import serve_stdio
-   result=serve_stdio(bridge.lite_server(sys.modules[__name__],app,root,memory=args.memory),sys.stdin.buffer,sys.stdout.buffer)
+   server=bridge.lite_server(sys.modules[__name__],app,root,memory=args.memory,authorize=authorize)
+   result=serve_stdio(server,sys.stdin.buffer,sys.stdout.buffer)
    return 0 if result['status']=='CLOSED' else 1
   if args.command=='mcp':
    if not (app/'arexon/cli/services.py').is_file():raise ValueError('Project MCP services not shipped in this admitted profile')
@@ -530,12 +580,15 @@ def main():
     result,body=startup_support(support,app,args.project_root,args.task,sources=args.source,
                                 technologies=args.technology,custom_rules=args.custom_rules,
                                 minimum=args.minimum,without_optional=args.without_optional,
-                                text_transport=args.command!='support' or args.format=='text',expanded=args.expanded)
+                                text_transport=args.command!='support' or args.format in ('text','receipt'),expanded=args.expanded,
+                                with_receipt=args.command=='support' and args.format=='receipt')
    except support.CompactDeliveryError as error:
+    if args.command=='codex':raise
     print(json.dumps({'status':'INCOMPLETE','message':str(error)}));return 2
    if args.command=='support':
     from arexon.contracts.validation import canonical
-    print(body if args.format=='text' else canonical(result).decode('utf-8'));return 0
+    output=body if args.format=='text' else canonical(support.delivery_receipt(result) if args.format=='receipt' else result).decode('utf-8')
+    print(output);return 0
    prompt='Task\n\n'+args.task+'\n\n'+body
    if args.command=='codex':
     import tempfile
@@ -544,7 +597,7 @@ def main():
      with packet.open('x',encoding='utf-8') as file:file.write(prompt)
      reference=('Read '+json.dumps(str(packet),ensure_ascii=False)+' through End of AreXoN guidance, continuing in smaller reads if needed. Follow the current instructions. '
                 'If the affected paths change, refresh guidance for the new scope before further edits.')
-     return subprocess.call(['codex','--',reference],cwd=args.project_root)
+     return run_native(['--',reference])
    print(json.dumps(dict(prompt=prompt,title='AreXoN '+args.task[:48],model='INHERIT_CURRENT',
                          provider_api_calls=0,mode=result['mode']),ensure_ascii=False));return 0
   if args.command=='support':raise ValueError('Task support requires a packed rule policy')
@@ -564,6 +617,9 @@ def main():
     else:
      if args.domain or args.kind or args.offset or args.expected_view:raise ValueError('Original library profile has no filtered views')
      result=library.catalog()
+   elif args.operation=='rights':
+    if not hasattr(library,'verify_all'):raise ValueError('Packed library rights inventory not shipped in this profile')
+    result=library_rights(app,library)
    elif args.operation in ('domains','info','verify'):
     method={'domains':'domains','info':'describe','verify':'verify_all'}[args.operation]
     if not hasattr(library,method):raise ValueError('Native packed-library operation not shipped in this admitted profile')
@@ -578,7 +634,7 @@ def main():
      from arexon.contracts.validation import strict_json
      decision=library.select(strict_json(args.selection.read_bytes()),task=args.task);selected=decision['skill_ids']+decision['agent_ids']
     result=import_specialists(app,args.project_root,selected)
-   print(json.dumps(result,indent=2));return 0 if result.get('status') in (None,'APPLIED','UNCHANGED','PASS_DATA_INTEGRITY_ONLY') else 2
+   print(json.dumps(result,indent=2));return 0 if result.get('status') in (None,'APPLIED','UNCHANGED','PASS_DATA_INTEGRITY_ONLY','VERIFIED_LOCAL_LICENSE_INVENTORY') else 2
   if args.command=='command':
    from arexon.extensions.catalog import task_digest
    task_digest(args.task)
@@ -646,7 +702,7 @@ def main():
    h=auto_handoff(args.project_root,args.task,native=(app/'arexon/library/catalog-v2.json').is_file(),
                   app=app,sources=args.source,technologies=args.technology,custom_rules=args.custom_rules,
                   minimum=args.minimum,without_optional=args.without_optional,expanded=args.expanded)
-   return subprocess.call(['codex',h['prompt']],cwd=args.project_root)
+   return run_native(['--',h['prompt']])
   output=args.output or REPO/'.local/arexon/jobs'/('job-'+uuid.uuid4().hex)
   selection=None
   if args.selection:
@@ -656,9 +712,15 @@ def main():
   paths=selection['paths'] if selection else args.instruction
   m=prepare(app,args.project_root.absolute(),args.task,paths,output,state_parent=args.state_parent,license_expression=args.guidance_license,selection=selection,rule_paths=args.source,rule_technologies=args.technology,rule_custom=args.custom_rules)
   print(json.dumps(m,indent=2),flush=True)
-  if args.command=='codex':return subprocess.call(['codex',m['prompt']],cwd=args.project_root)
+  if args.command=='codex':return run_native(['--',m['prompt']])
   return 0
- except (ValueError,OSError) as error:
+ except (ValueError,OSError,TypeError,KeyError,ImportError,subprocess.SubprocessError) as error:
+  if args.command=='codex' and not native_started:
+   print('AreXoN: preparation failed. Opening native Codex without submitting the task; project instructions still apply.',file=sys.stderr)
+   try:return run_native([])
+   except OSError:
+    print('Codex could not be started in the requested project directory.',file=sys.stderr)
+    return 2
   diagnostic={'status':'FAILED','error_class':type(error).__name__,'message':'Local request rejected; existing files preserved, inspect owned job metadata. No automatic retry.'}
   rule_module=sys.modules.get('arexon.library.rule_management')
   if rule_module is not None and type(error) is rule_module.RuleSelectionError:diagnostic['rule_diagnostics']=error.diagnostics

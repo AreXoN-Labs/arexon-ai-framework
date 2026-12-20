@@ -1,6 +1,8 @@
 """Registry consent, project isolation, and native-dashboard regressions."""
 
+from contextlib import redirect_stderr
 import importlib.util
+from io import StringIO
 import json
 from pathlib import Path
 import sys
@@ -54,23 +56,52 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'confirmation'):
             change(False)
         settings=dict(command=str(Path(sys.executable).absolute()),
-            args=['-I','-S','-B',str(self.daily),'--app',str(self.app),'--project-root',str(self.root),'mcp-lite'],
+            args=['-I','-S','-B',str(self.daily),'--app',str(self.app),'--project-root',str(self.root),'mcp-lite','--registry-control',str(self.store.path),'--registry-id','p'],
             cwd=str(self.root),type='stdio')
         with patch.object(self.registry,'native_presence',side_effect=[None,{'enabled':True,'transport':settings},None,None]):
             self.assertEqual(change(True),'ENABLED')
             entry=self.store.get(self.store.read(),'p')
-            self.assertIn('-c',self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily))
+            command=self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,registry=self.store)
+            self.assertIn('required=false',command[-1])
+            self.assertIn('--registry-control',command[-1])
             self.assertNotIn('-c',self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,plain=True))
-        with patch.object(self.registry,'native_presence',return_value={'enabled':True}):
-            with self.assertRaisesRegex(ValueError,'defines'):
-                self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily)
-            plain=self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,plain=True)
+        warning=StringIO()
+        with patch.object(self.registry,'native_presence',side_effect=[{'enabled':True},{'enabled':True},{'enabled':False}]), redirect_stderr(warning):
+            self.assertEqual(['codex','--cd',str(self.root)],
+                self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily))
+            thread='00000000-0000-0000-0000-000000000001'
+            plain=self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,plain=True,resume=thread)
+            self.assertEqual(plain[:3],['codex','resume',thread])
             self.assertIn('mcp_servers.arexon_lite.enabled=false',plain)
-        (self.app/'.arexon-receipt.json').write_text('{"updated":true}')
-        with self.assertRaisesRegex(ValueError,'confirm activation'):
-            self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily)
+        self.assertIn('optional profile unavailable',warning.getvalue())
+        live=self.registry.session_authorizer(self.store.path,'p',self.bridge,self.root,self.app,self.daily)
+        self.assertTrue(live('tools/call','arexon_support','client'))
+        (self.app/'.arexon-receipt.json').unlink()
+        warning=StringIO()
+        with redirect_stderr(warning):
+            self.assertNotIn('-c',self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily))
+        self.assertIn('Starting Codex',warning.getvalue())
         self.assertEqual(change(True,False),'DISABLED')
         self.assertIsNone(self.store.get(self.store.read(),'p')['pin'])
+        self.assertFalse(live('tools/call','arexon_support','client'))
+
+    def test_explicit_clean_request_does_not_launch_when_presence_is_unknown(self):
+        entry=self.store.add('p','Project',self.root)
+        thread='00000000-0000-0000-0000-000000000001'
+        with patch.object(self.registry,'native_presence',side_effect=ValueError('unknown')):
+            with self.assertRaisesRegex(ValueError,'verify a clean'):
+                self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,plain=True,resume=thread)
+        with patch.object(self.registry,'native_presence',return_value={'enabled':True}):
+            with self.assertRaisesRegex(ValueError,'verify a clean'):
+                self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,plain=True,resume=thread)
+        with self.assertRaisesRegex(ValueError,'with --plain'):
+            self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,resume=thread)
+
+    def test_unavailable_registry_revokes_only_optional_callback(self):
+        gate=self.registry.session_authorizer(self.store.path,'p',self.bridge,self.root,self.app,self.daily)
+        self.store.path.write_text('{')
+        self.store.path.chmod(0o600)
+        self.assertFalse(gate('tools/call','arexon_support','client'))
 
     def test_native_malformed_result_rolls_back_only_expected_block(self):
         self.store.add('p','Project',self.root,'native')

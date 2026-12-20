@@ -85,6 +85,15 @@ class RuleBoundaryTests(unittest.TestCase):
         manager=RuleManager(catalog,policy,bodies.__getitem__)
         with self.assertRaises(ValueError):manager.select('Work',candidates=[[]])
 
+    def test_prerequisite_precedes_higher_priority_dependent_in_delivery(self):
+        catalog,policy,bodies=fixtures([
+            ('rule-parent','Parent.',{'level':'MANDATORY','priority':90,'requires':['rule-leaf']}),
+            ('rule-leaf','Leaf.',{'level':'RECOMMENDED','priority':1}),
+        ])
+        result=RuleManager(catalog,policy,bodies.__getitem__).select('Work',max_recommended=0)
+        self.assertEqual(result['mandatory_ids'],['rule-parent'])
+        self.assertEqual(result['delivery_ids'],['rule-leaf','rule-parent'])
+
     def test_duplicate_context_budget_counts_unique_bytes_and_preserves_every_alias(self):
         catalog,policy,bodies=fixtures([('rule-first','Identical.',{'level':'MANDATORY'}),('rule-next','Identical.',{'level':'MANDATORY'})])
         result=RuleManager(catalog,policy,bodies.__getitem__).select('Work',max_bytes=len(b'Identical.'))

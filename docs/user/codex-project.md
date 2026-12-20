@@ -60,8 +60,9 @@ and [Config basics](https://learn.chatgpt.com/docs/config-file/config-basic).
 ./arexon --project-root "$PROJECT" project status
 ```
 
-Open a new local task after disconnecting. Existing client sessions may retain
-connections until they close. The command removes its unchanged block and
+Resume the same conversation after disconnecting if the active client retains
+its existing MCP connection. Use the thread ID reported by Codex. The command
+removes its unchanged block and
 preserves other settings. If the installed app is missing or the managed block
 has been edited, use the project's `.codex/config.toml` directly. Review and
 remove only the AreXoN block between `# AreXoN Lite managed MCP` and
@@ -75,6 +76,21 @@ The recommended first pilot is an isolated AreXoN Framework documentation task
 with a single known file. Adoption in another project starts with its owner's
 approval and a task safe to run under the existing project configuration.
 
+To inspect a managed change, copy its returned operation ID and read the private
+journal evidence. This compares the recorded before/after digests with the
+current file. A partial result can mean a later edit or an operation still
+awaiting recovery. Inspect before deciding whether any new change is needed.
+
+```sh
+./arexon --app "$AREXON_APP" --project-root "$PROJECT" project evidence --operation-id "$OPERATION"
+./arexon --app "$AREXON_APP" --project-root "$PROJECT" support "Describe the selected source" --source README.md --format receipt
+./arexon --app "$AREXON_APP" library rights
+```
+
+The support receipt verifies the local rendered text and frame digests. Native
+delivery and adherence require separate observation. The rights inventory verifies
+the admitted original resources and leaves external rights unevaluated.
+
 ## One local registry for several projects
 
 Keep the registry in a private directory (mode 0700 on macOS and Linux). Point
@@ -87,12 +103,25 @@ from its existing directory, then explicitly enable it.
 ./arexon projects --registry "$REGISTRY" --app "$APP" enable sample --confirm
 ./arexon projects --registry "$REGISTRY" --app "$APP" launch sample
 ./arexon projects --registry "$REGISTRY" --app "$APP" launch sample --plain
-./arexon projects --registry "$REGISTRY" --app "$APP" disable sample --confirm
+./arexon projects --registry "$REGISTRY" disable sample --confirm
+./arexon projects --registry "$REGISTRY" launch sample --plain --resume "$THREAD"
 ```
 
 Registration itself leaves the project inactive. The default `session` mode
 adds a native CLI override for the selected process. Consent binds that exact
-installation and launcher. It must be renewed after either changes. For ordinary
+installation and launcher. Renew it only when these identities change. A session
+profile stops authorizing new support calls immediately when disabled. Its
+registry operation leaves the project and Codex session files alone. If Codex
+requires a restart, `--plain --resume "$THREAD"` reopens the existing thread
+without submitting another task. Registry resume always uses `--plain`. If
+Codex cannot confirm its effective MCP registration, inspect it in Codex
+before making a clean-resume claim. A full volume can prevent persisting
+registry changes. In that case the existing profile has not been revoked and
+the operator can use native clean resume. Native mode also requires `--app` when
+disabling its owned project configuration. A failed optional setup opens
+Codex with native settings and reports why support could not be enabled. The
+[native MCP setting](https://learn.chatgpt.com/docs/config-file/config-reference)
+keeps the session server optional. For ordinary
 `codex` startup from a Git project, use `add ... --mode native`. This uses the
 existing managed, Git-ignored project configuration. Codex loads it only after
 the user trusts the project through Codex. The registry checks effective native

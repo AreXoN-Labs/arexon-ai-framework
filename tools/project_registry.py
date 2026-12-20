@@ -142,11 +142,19 @@ def assert_root(entry):
     return root
 
 
-def server_override(bridge, root, app, daily):
+def _session_settings(bridge, root, app, daily, binding=None):
     raw = bridge._server_block(root, app, daily, False)
     settings = tomllib.loads(raw.decode())['mcp_servers'][bridge.NAME]
+    if binding is not None:
+        registry, key = binding
+        settings['args'] += ['--registry-control',str(registry),'--registry-id',key]
+    return settings
+
+
+def server_override(bridge, root, app, daily, binding=None):
+    settings = _session_settings(bridge,root,app,daily,binding)
     values = ','.join(f'{key}={json.dumps(value,ensure_ascii=False)}' for key,value in settings.items())
-    return f'mcp_servers.{bridge.NAME}={{{values}}}'
+    return f'mcp_servers.{bridge.NAME}={{{values},required=false}}'
 
 
 def native_presence(executable, root, override):
@@ -166,8 +174,8 @@ def native_presence(executable, root, override):
     raise ValueError('Native Codex could not confirm MCP configuration')
 
 
-def expected_present(actual, bridge, root, app, daily, *, enabled=True):
-    expected = tomllib.loads(bridge._server_block(root,app,daily,False).decode())['mcp_servers'][bridge.NAME]
+def expected_present(actual, bridge, root, app, daily, *, enabled=True, binding=None):
+    expected = _session_settings(bridge,root,app,daily,binding)
     transport = actual.get('transport') if isinstance(actual,dict) else None
     return (isinstance(transport,dict) and actual.get('enabled') is enabled and transport.get('type')=='stdio'
             and all(transport.get(key)==value for key,value in expected.items()))
@@ -177,7 +185,7 @@ def consent_pin(bridge, root, app, daily):
     daily = Path(daily).absolute()
     digest = hashlib.sha256(bridge._server_block(root,app,daily,False))
     for file in (daily,daily.with_name('codex_project.py'),daily.with_name('task_support.py'),
-                 app/'.arexon-admission.json',app/'.arexon-receipt.json'):
+                 daily.with_name('project_registry.py'),app/'.arexon-admission.json',app/'.arexon-receipt.json'):
         with file.open('rb') as stream:
             raw=stream.read(2*1024*1024+1)
         if len(raw)>2*1024*1024:
@@ -191,24 +199,24 @@ def change_integration(registry, key, enable, *, bridge, adapter, app, executabl
         raise ValueError('Explicit owner confirmation is required')
     with registry.edit() as rows:
         entry = registry.get(rows,key)
-        root = assert_root(entry)
         mode = entry['mode']
+        if mode == 'session' and not enable:
+            entry.update(enabled=False,pin=None)
+            return 'DISABLED'
+        root = assert_root(entry)
         if mode not in ('session','native'):
             raise ValueError('This project is deferred or has its own integration owner')
         if enable:
             adapter.admit(app)
         if mode == 'session':
-            if enable:
-                override = server_override(bridge,root,app,Path(adapter.__file__).absolute())
-                existing = native_presence(executable,root,None)
-                if existing is not None or not expected_present(native_presence(executable,root,override),
-                    bridge,root,app,adapter.__file__):
-                    raise ValueError('Native server conflict or unconfirmed session configuration')
-            if enable:
-                entry['activated'] = True
-            entry['enabled'] = enable
-            entry['pin'] = consent_pin(bridge,root,app,adapter.__file__) if enable else None
-            return 'ENABLED' if enable else 'DISABLED'
+            binding = (registry.path,key)
+            override = server_override(bridge,root,app,Path(adapter.__file__).absolute(),binding)
+            existing = native_presence(executable,root,None)
+            if existing is not None or not expected_present(native_presence(executable,root,override),
+                bridge,root,app,adapter.__file__,binding=binding):
+                raise ValueError('Native server conflict or unconfirmed session configuration')
+            entry.update(activated=True,enabled=True,pin=consent_pin(bridge,root,app,adapter.__file__))
+            return 'ENABLED'
         if bridge.project_root(root) != root:
             raise ValueError('Native registration needs the canonical Git root')
         current = bridge.inspect_registration(root)['registration']
@@ -239,19 +247,52 @@ def change_integration(registry, key, enable, *, bridge, adapter, app, executabl
         return result['registration']
 
 
-def launch_command(executable, entry, bridge, app, daily, *, plain=False):
+def session_authorizer(path, key, bridge, root, app, daily):
+    registry = Registry(path)
+    expected = consent_pin(bridge,root,app,daily)
+    def allowed(*unused):
+        try:
+            row = registry.get(registry.read(),key)
+            return (row['mode']=='session' and row['enabled'] and row['project']==str(root)
+                    and row['pin']==expected and assert_root(row)==root)
+        except (OSError,ValueError,TypeError):
+            return False
+    return allowed
+
+
+def launch_command(executable, entry, bridge, app, daily, *, plain=False,
+                   resume=None, registry=None):
     root = assert_root(entry)
-    command = [executable,'--cd',str(root)]
-    if plain:
-        existing = native_presence(executable,root,None)
-        if existing is not None and existing.get('enabled') is not False:
-            command += ['-c',f'mcp_servers.{bridge.NAME}.enabled=false']
-    elif entry['mode'] == 'session' and entry['enabled']:
-        if entry['pin'] != consent_pin(bridge,root,app,daily):
-            raise ValueError('The installed profile changed; confirm activation again')
-        if native_presence(executable,root,None) is not None:
-            raise ValueError('Another native configuration already defines this server')
-        command += ['-c',server_override(bridge,root,app,daily)]
+    command = [executable]
+    if resume is not None:
+        if resume!='--last' and not re.fullmatch(r'[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}',resume):
+            raise ValueError('Specify an exact native conversation ID or --last')
+        if not plain:
+            raise ValueError('Resume an existing conversation with --plain to retain native project scope')
+        command += ['resume',resume]
+    command += ['--cd',str(root)]
+    try:
+        if plain:
+            existing = native_presence(executable,root,None)
+            if existing is not None and existing['enabled']:
+                override = f'mcp_servers.{bridge.NAME}.enabled=false'
+                observed = native_presence(executable,root,override)
+                if observed is not None and observed['enabled']:
+                    raise ValueError('The effective AreXoN server is still enabled')
+                command += ['-c',override]
+        elif entry['mode'] == 'session' and entry['enabled']:
+            if app is None or entry['pin'] != consent_pin(bridge,root,app,daily):
+                raise ValueError('The installed profile changed; confirm activation again')
+            if native_presence(executable,root,None) is not None:
+                raise ValueError('Another native configuration already defines this server')
+            if registry is None:
+                raise ValueError('The session profile requires its registry binding')
+            command += ['-c',server_override(bridge,root,app,daily,(registry.path,entry['id']))]
+    except (OSError,ValueError,TypeError,KeyError,ImportError,subprocess.SubprocessError):
+        if plain:
+            raise ValueError('Could not verify a clean AreXoN override. Inspect native MCP settings before resuming.') from None
+        print('AreXoN: optional profile unavailable. Starting Codex with its native configuration.',
+              file=sys.stderr)
     return command
 
 
@@ -272,6 +313,10 @@ def main(argv, adapter):
         action = sub.add_parser(operation)
         action.add_argument('id')
         action.add_argument('--plain' if operation == 'launch' else '--confirm',action='store_true')
+        if operation=='launch':
+            resume=action.add_mutually_exclusive_group()
+            resume.add_argument('--resume',metavar='THREAD')
+            resume.add_argument('--resume-last',action='store_true')
     args = parser.parse_args(argv)
     registry = Registry(args.registry)
     try:
@@ -282,14 +327,15 @@ def main(argv, adapter):
         elif args.operation == 'add':
             value = registry.add(args.id,args.name,args.root,args.mode)
         else:
-            if args.app is None:
-                raise ValueError('Supply --app for the admitted installation')
-            app = Path(args.app).resolve(strict=True)
+            app = Path(args.app).resolve() if args.app is not None else None
             bridge = adapter.load('registry_codex_project',adapter.REPO/'tools/codex_project.py')
             if args.operation == 'launch':
                 entry = registry.get(registry.read(),args.id)
-                command = launch_command('codex',entry,bridge,app,adapter.__file__,plain=args.plain)
+                command = launch_command('codex',entry,bridge,app,adapter.__file__,plain=args.plain,
+                                         resume='--last' if args.resume_last else args.resume,registry=registry)
                 return subprocess.call(command,cwd=entry['project'])
+            if app is None and (args.operation!='disable' or registry.get(registry.read(),args.id)['mode']!='session'):
+                raise ValueError('Supply --app for the admitted installation')
             value = dict(integration=change_integration(registry,args.id,args.operation=='enable',bridge=bridge,
                          adapter=adapter,app=app,executable='codex',confirmed=args.confirm))
         print(json.dumps(value,ensure_ascii=False))

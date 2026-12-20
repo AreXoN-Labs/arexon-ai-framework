@@ -6,6 +6,43 @@ may have its own costs and terms. No provider, editor, hosted control plane,
 subscription, account, global skill installation or private project is required by
 the offline core. See [ADRs 001–003](adrs/README.md) and [source evidence](evidence-register.csv).
 
+## Governing contract for native clients
+
+AreXoN Lite gives Codex optional, project-scoped assistance. Codex owns task
+execution, its own approvals and sandbox, and the discovery and precedence of
+mandatory project instructions. This contract governs all native integrations
+and takes precedence over optional framework workflows described below.
+
+- A component failure affects only the requested AreXoN operation. A missing
+  or failed MCP server, selector, memory store or Dashboard must leave native
+  startup and native work available. The integration reports the loss of
+  support concisely. The launcher can start native Codex before submitting a
+  task when it cannot safely prepare the requested packet. Once Codex starts,
+  the launcher preserves its exit status and never resubmits work automatically.
+- Mandatory rules and native trust, permissions and resource protections still
+  apply. Incomplete mandatory AreXoN guidance cannot be emitted as complete.
+  Refuse an unsafe framework operation within its exact scope. This refusal
+  grants no new permission and does not stop or govern the whole project.
+- Storage, locks and admission govern AreXoN's own writes and effects. A project
+  failure or optional component error must not create a global work lock.
+  AreXoN never stops production generators, workers, services, other projects
+  or unrelated Codex sessions. Monitoring and the Dashboard report observations
+  independently of task execution.
+- Simple work stays native. Extra agents, review, checkpoints and workflow are
+  justified by the task, an existing mandatory rule or an explicit operator
+  request. Reuse an existing approval within its exact scope. Request new
+  approval when scope, authority or material evidence changes.
+- The owner can disable project assistance while a session continues. A
+  revocable session profile denies subsequent support requests after disabling;
+  the client may still display that session's old tool listing. For native
+  config already loaded by a client, reopen the same conversation without the
+  AreXoN server if a client restart is needed. The integration retains the
+  conversation, project memory and prior outputs. A disabled tool cannot
+  retract guidance already delivered.
+- Qualification tests faults at the affected boundary. Verify lost startup
+  support, failed optional operations, continuation or exact native resume,
+  and preservation of neighboring projects, mandatory rules and project state.
+
 ## Deployment and responsibility
 
 One trusted per-user CLI application loads original vetted core modules. It uses

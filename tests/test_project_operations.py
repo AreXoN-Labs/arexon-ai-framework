@@ -16,6 +16,42 @@ class ProjectOperationsTests(unittest.TestCase):
         self.manager = OwnedChanges(self.root, 'author')
         self.addCleanup(self.manager.close)
 
+    def test_evidence_after_restart_requires_no_plan_and_preserves_drift(self):
+        target=self.root/'config.txt'
+        target.write_bytes(b'old')
+        plan=self.manager.plan('inspect-change',[Change('config.txt',b'old',b'new')])
+        self.assertEqual(self.manager.apply(plan)['status'],'APPLIED')
+        self.manager.close()
+        journal=self.root/'.arexon-operations/inspect-change/journal.json'
+        original=journal.read_bytes()
+        with OwnedChanges(self.root,'author') as reader:
+            completed=reader.evidence('inspect-change')
+            self.assertEqual((completed['status'],completed['files'][0]['observed']),('APPLIED','AFTER'))
+            self.assertNotIn('old',str(completed))
+            with self.assertRaises(OperationError) as outside:
+                reader.evidence('inspect-change',allowed_paths={'other.txt'})
+            self.assertEqual(outside.exception.code,'EVIDENCE_SCOPE')
+            target.write_bytes(b'user edit')
+            partial=reader.evidence('inspect-change')
+            self.assertEqual((partial['status'],partial['recorded_status'],partial['files'][0]['observed']),
+                             ('PARTIAL','APPLIED','OTHER'))
+            self.assertEqual(target.read_bytes(),b'user edit')
+            self.assertEqual(journal.read_bytes(),original)
+            changed=original.replace(b'config.txt',b'other.txt')
+            journal.write_bytes(changed)
+            with self.assertRaises(OperationError) as caught:reader.evidence('inspect-change')
+            self.assertEqual(caught.exception.code,'JOURNAL_DRIFT')
+
+    def test_pending_journal_does_not_claim_success_on_matching_after_bytes(self):
+        plan=self.manager.plan('inspect-pending',[Change('config.txt',None,b'written')])
+        self.manager.apply(plan)
+        path=self.root/'.arexon-operations/inspect-pending/journal.next'
+        path.write_bytes(b'incomplete')
+        observed=self.manager.evidence('inspect-pending')
+        self.assertTrue(observed['pending_journal_write'])
+        self.assertEqual(observed['status'],'PARTIAL')
+        self.assertEqual(path.read_bytes(),b'incomplete')
+
     def test_apply_and_rollback_exact_files_with_receipts(self):
         (self.root/'a.txt').write_bytes(b'before')
         p = self.manager.plan('op-one', [Change('a.txt', b'before', b'after'), Change('new.txt', None, b'new')])
