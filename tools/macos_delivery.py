@@ -395,12 +395,27 @@ def dashboard(home, args):
     return code
 
 
+def native_codex(home, adapter=None):
+    executable = shutil.which('codex')
+    if executable is not None:
+        return executable
+    if adapter is None:
+        _, adapter, _ = active(home)
+    vendor = adapter/'tools/macos_codex.py'
+    return module(vendor).installed_client(home/'clients') if vendor.is_file() else None
+
+
+def open_native_codex(home):
+    executable = native_codex(home)
+    if executable is None:
+        raise ValueError('Codex CLI was not found. Use the verified setup to obtain it first.')
+    return subprocess.call([executable])
+
+
 def project_setup(home, root):
     root = root.resolve(strict=True)
-    app, adapter, _ = active(home)
-    vendor_path = adapter/'tools/macos_codex.py'
-    if (shutil.which('codex') is None and (not vendor_path.is_file()
-            or module(vendor_path).installed_client(home/'clients') is None)):
+    _, adapter, _ = active(home)
+    if native_codex(home,adapter) is None:
         print('Codex CLI was not found. Lite is installed. Rerun setup with --with-codex to obtain it, '
               'or enable this project later from the manager.')
         return
@@ -436,7 +451,7 @@ def menu(home):
             subprocess.run(['/usr/bin/open',str(report)],check=False)
         return code
     elif choice=='4':
-        return subprocess.call(['codex'])
+        return open_native_codex(home)
     elif choice=='5':
         return projects(home,['list'])
     elif choice=='6' and input('Restore the prior version? [y/N] ').strip().lower()=='y':
@@ -468,7 +483,7 @@ def main():
     os.umask(0o077)
     try:
         if args.operation=='plain':
-            return subprocess.call(['codex'])
+            return open_native_codex(home)
         if not (sys.flags.isolated and sys.flags.no_site):
             raise ValueError('Use Python in isolated, no-site mode')
         if args.operation in ('install','update'):
@@ -480,9 +495,10 @@ def main():
                     _, adapter, _ = active(home)
                     client = module(adapter/'tools/macos_codex.py')
                     with lifecycle_lock(home):
-                        client_directory = private_directory(home/'clients',create=True)
+                        client_directory = home/'clients'
                         if client.installed_client(client_directory) is None:
                             storage(home,1024**3)
+                            private_directory(client_directory,create=True)
                             client.acquire(client_directory)
                     print('Codex terminal components are ready. Sign in through Codex before the first task.')
             if args.project is not None:

@@ -57,6 +57,11 @@ def read_only_mount(dmg, target):
         vendor_run('/usr/bin/hdiutil','detach',str(target))
 
 
+def verify_layout(directory):
+    manifest = directory/'codex-package.json'
+    if (manifest.resolve(strict=True) != manifest or not manifest.is_file()
+            or manifest.stat().st_size > 4096 or json.loads(manifest.read_bytes()) != PACKAGE):
+        raise ValueError('Unexpected Codex terminal package layout')
 def installed_client(client_directory):
     target = client_directory/VERSION
     if not os.path.lexists(target):
@@ -66,7 +71,9 @@ def installed_client(client_directory):
         if (place.resolve(strict=True) != place or not stat.S_ISDIR(info.st_mode)
                 or info.st_uid != os.getuid() or info.st_mode & 0o022):
             raise ValueError('Managed Codex directories are not safely owned')
-    verify_code(target/'bin/codex')
+    verify_layout(target)
+    for name in TERMINAL_FILES:
+        verify_code(target/name)
     return str(target/'bin/codex')
 
 
@@ -90,10 +97,8 @@ def acquire(client_directory):
         (staged/'codex-path').mkdir()
         (staged/'codex-resources').mkdir()
         with read_only_mount(dmg,scratch/'mounted') as mounted:
+            verify_layout(mounted)
             manifest = mounted/'codex-package.json'
-            if (manifest.resolve(strict=True) != manifest or manifest.stat().st_size > 4096
-                    or json.loads(manifest.read_bytes()) != PACKAGE):
-                raise ValueError('Unexpected Codex terminal package layout')
             for name in TERMINAL_FILES:
                 source = mounted/name
                 if source.stat().st_size > 310_000_000:

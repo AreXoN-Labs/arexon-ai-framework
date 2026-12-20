@@ -85,6 +85,24 @@ class RegistryTests(unittest.TestCase):
         self.assertIsNone(self.store.get(self.store.read(),'p')['pin'])
         self.assertFalse(live('tools/call','arexon_support','client'))
 
+    def test_scoped_registry_launch_uses_a_verified_managed_client_when_path_is_empty(self):
+        self.store.add('p','Project',self.root)
+        home = self.store.path.parent
+        app = home/'versions'/'qualified'/'app'
+        expected = str(home/'clients'/'0.179.0'/'bin'/'codex')
+        local_client = SimpleNamespace(installed_client=lambda candidate:
+                                       expected if candidate == home/'clients' else None)
+        adapter = SimpleNamespace(REPO=ROOT, __file__=str(self.daily),
+                                  load=lambda name,path: local_client if path.stem=='macos_codex' else self.bridge)
+        with (patch.object(self.registry.sys,'platform','darwin'),
+              patch.object(self.registry.shutil,'which',return_value=None),
+              patch.object(self.registry,'launch_command',return_value=[expected]) as compose,
+              patch.object(self.registry.subprocess,'call',return_value=0) as execute):
+            self.assertEqual(self.registry.main(['--registry',str(self.store.path),'--app',
+                                                str(app),'launch','p'],adapter),0)
+        self.assertEqual(compose.call_args.args[0],expected)
+        execute.assert_called_once_with([expected],cwd=str(self.root))
+
     def test_explicit_clean_request_does_not_launch_when_presence_is_unknown(self):
         entry=self.store.add('p','Project',self.root)
         thread='00000000-0000-0000-0000-000000000001'
