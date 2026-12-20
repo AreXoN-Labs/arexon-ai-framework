@@ -55,12 +55,12 @@
           "percent": "22.99"
         },
         "PARTIAL": {
-          "count": 64,
-          "percent": "73.56"
+          "count": 65,
+          "percent": "74.71"
         },
         "BLOCKED": {
-          "count": 3,
-          "percent": "3.45"
+          "count": 2,
+          "percent": "2.30"
         },
         "FAIL": {
           "count": 0,
@@ -192,12 +192,12 @@
           "percent": "0.00"
         },
         "PARTIAL": {
-          "count": 6,
-          "percent": "66.67"
+          "count": 7,
+          "percent": "77.78"
         },
         "BLOCKED": {
-          "count": 3,
-          "percent": "33.33"
+          "count": 2,
+          "percent": "22.22"
         },
         "FAIL": {
           "count": 0,
@@ -1370,7 +1370,7 @@
       "status": "PARTIAL",
       "implementation_scope": "Codex discovers AGENTS.md and native skills under its own rules. AreXoN resolves the local project and selects only relevant framework guidance within the admitted scope.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "Native Codex loaded the trusted project MCP configuration verified by server status and a successful interactive tool call. Native inherited skill and AGENTS discovery is separate from the AreXoN guidance selection.",
+      "qualification_scope": "Native Codex loaded the trusted project MCP configuration verified by server status and a successful interactive tool call. Native inherited skill and AGENTS discovery is separate from the AreXoN guidance selection. Registry lookup resolves the nearest registered ancestor. Native CLI 0.179.0 admitted the existing trusted fixture and skipped an untrusted fixture without changing global trust.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json;docs/reports/bp03.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/9/acceptance_criteria",
@@ -2610,7 +2610,7 @@
       "phase": "Alpha",
       "source_milestone": "Alpha",
       "status": "IN_PROGRESS",
-      "implementation_scope": "The passive dashboard filters native observations by project and UTC date, and shows day, week and month totals, cache share and available completed-turn counts and durations.",
+      "implementation_scope": "The passive dashboard filters native observations by project and UTC date, and shows day, week and month totals, cache share and available completed-turn counts and durations. Main sessions and native automatic reviews now have separate views and counter scope.",
       "qualification_status": "PARTIAL",
       "qualification_scope": "Actual interactive CLI 0.179.0 yielded 218,886 parent-session tokens and 51.391 seconds for the bounded fixture. The monitor recorded native tool events and omitted unknown measurements from numerical aggregation.",
       "last_package": "DAILY-CODEX-LOCAL",
@@ -2961,9 +2961,9 @@
       "phase": "Foundation",
       "source_milestone": "Foundation",
       "status": "IN_PROGRESS",
-      "implementation_scope": "Approved project configuration binds one exact local project folder. Optional cited memory and C06 state remain separate local namespaces.",
-      "qualification_status": "BLOCKED",
-      "qualification_scope": "Existing scripts keep task state and backup behavior; MCP activation requires native client trust.",
+      "implementation_scope": "An owner-local catalog binds exact project roots to session or native integration. New profiles are inactive until confirmed. The existing managed project entry and optional cited memory retain separate scopes.",
+      "qualification_status": "PARTIAL",
+      "qualification_scope": "macOS source tests and native CLI probes cover exact project lookup, session activation and native rollback for missing trust. General workspace and state acceptance, additional production integrations and other platforms remain pending.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/bp04.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md;docs/reports/bp04-fs-p03-a.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/68/acceptance_criteria",

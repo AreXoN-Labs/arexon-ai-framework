@@ -13,7 +13,12 @@ main{width:min(86rem,100%);margin:auto;padding:1.2rem clamp(.8rem,2.4vw,2.2rem) 
 .filters,.kpi,.panel{background:var(--surface);border:1px solid var(--line);border-radius:.7rem}.filters{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap;padding:1rem}
 label{display:grid;gap:.3rem;font-weight:650}input,select,button{font:inherit;color:var(--text);background:#fff;border:1px solid #8da49b;border-radius:.35rem;padding:.5rem .65rem;min-height:44px;max-width:100%}
 button{color:#fff;background:var(--accent);border-color:var(--accent);cursor:pointer}select#project{width:min(20rem,80vw)}
-:focus-visible{outline:3px solid #267f69;outline-offset:3px}.status{margin:.65rem .1rem;color:var(--muted)}
+:focus-visible{outline:3px solid #267f69;outline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}
+nav button{background:var(--surface);color:var(--text);border-color:#8da49b}
+nav button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.language{display:inline-flex;margin-top:.7rem;align-items:center;gap:.5rem}.language select{min-height:36px}
+.management-tools{margin:.65rem 0}.management-tools pre{overflow:auto;padding:.65rem;background:var(--canvas);white-space:pre-wrap;overflow-wrap:anywhere}
+.status{margin:.65rem .1rem;color:var(--muted)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr));gap:.75rem}.kpi{padding:.75rem 1rem;margin:0}
 .kpi dt{color:var(--muted);font-size:.87rem;font-weight:650}.kpi dd{font-size:1.4rem;font-weight:730;margin:.2rem 0 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .panel{padding:1rem;min-width:0}h2{font-size:1.18rem;line-height:1.2;margin:.1rem 0 .75rem}.panel p{color:var(--muted)}
@@ -27,28 +32,41 @@ small{color:var(--muted)}[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><h1>AreXoN Performance Dashboard</h1><p>Native Codex session telemetry · UTC <span id="capture"></span></p></header>
+<header><h1>AreXoN Performance Dashboard</h1><p><span data-label="Native Codex session telemetry · UTC">Native Codex session telemetry · UTC</span> <span id="capture"></span></p>
+<label class="language"><span data-label="Language">Language</span><select id="language"><option value="pl">Polski</option><option value="en">English</option></select></label></header>
 <main>
 <noscript><!--NOSCRIPT--></noscript>
 <section id="dashboard" hidden>
+<nav id="tabs" aria-label="Dashboard sections"></nav>
 <form class="filters" id="filters" aria-label="Dashboard filters">
-<label>Project <select id="project"><option value="">All projects</option></select></label>
-<label>From <input id="since" type="date"></label>
-<label>Through <input id="until" type="date"></label>
-<label>Group by <select id="period"><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select></label>
-<button type="reset">Reset</button>
+<label><span data-label="Project">Project</span> <select id="project"><option value="" data-label="All projects">All projects</option></select></label>
+<label><span data-label="From">From</span> <input id="since" type="date"></label>
+<label><span data-label="Through">Through</span> <input id="until" type="date"></label>
+<label><span data-label="Group by">Group by</span> <select id="period"><option value="day" data-label="Day">Day</option><option value="week" data-label="Week">Week</option><option value="month" data-label="Month">Month</option></select></label>
+<button type="reset" data-label="Reset">Reset</button>
 </form>
 <p class="status" id="scope" role="status"></p>
-<section class="kpis" id="kpis" aria-label="Selected totals"></section>
-<section class="panel" aria-labelledby="tokens-heading">
-<h2 id="tokens-heading">Token usage over time</h2>
-<p class="legend"><span class="uncached_input_tokens">Uncached input</span><span class="cached_input_tokens">Cached input</span><span class="output_tokens">Output</span></p>
+<section class="kpis" data-panel="overview" id="kpis" aria-label="Selected totals"></section>
+<section class="panel" data-panel="performance" aria-labelledby="tokens-heading">
+<h2 id="tokens-heading" data-label="Token usage over time">Token usage over time</h2>
+<p class="legend"><span class="uncached_input_tokens" data-label="Uncached input">Uncached input</span><span class="cached_input_tokens" data-label="Cached input">Cached input</span><span class="output_tokens" data-label="Output">Output</span></p>
 <div id="trend" class="trend"></div><div id="periods"></div>
 </section>
-<section class="panel" aria-labelledby="project-heading"><h2 id="project-heading">Project comparison</h2><div id="projects"></div></section>
-<section class="panel" aria-labelledby="session-heading"><h2 id="session-heading">Sessions</h2><div id="sessions"></div></section>
-<details class="panel" id="failures" hidden><summary>Unqualified or unreadable logs</summary><div id="failure-rows"></div></details>
-<p><small>Periods use the session’s UTC start date (weeks begin Monday). Session spans may include idle time and pauses. Completed-task time sums native durations where reported. Child and unknown-role sessions stay visible and are excluded from totals. Cache share uses cached divided by all input tokens. UNKNOWN means incomplete evidence. Counts cover recognized native events. Availability is a local profile observation at generation time, and usage requires an observed MCP event. Counters describe Codex sessions and do not estimate Framework overhead or savings.</small></p>
+<section class="panel" data-panel="projects">
+<h2 data-label="Project management">Project management</h2>
+<div class="management-tools" id="management-tools" hidden>
+<p data-label="Open the local project manager to change integration. This report only displays records.">Open the local project manager to change integration. This report only displays records.</p>
+<pre id="manage-command"></pre>
+</div><div id="management"></div></section>
+<section class="panel" data-panel="performance"><h2 data-label="Project comparison">Project comparison</h2><div id="projects"></div></section>
+<section class="panel" data-panel="sessions"><h2 data-label="Main sessions">Main sessions</h2><div id="sessions"></div></section>
+<section class="panel" data-panel="sessions"><h2 data-label="Auxiliary sessions">Auxiliary sessions</h2><div id="auxiliary"></div></section>
+<section class="panel" data-panel="agents"><h2 data-label="Agents and reviews">Agents and reviews</h2><p data-label="Auxiliary counters are shown per session. They are never added to main-session totals.">Auxiliary counters are shown per session. They are never added to main-session totals.</p><div id="aux-overview"></div><div id="agents"></div></section>
+<section class="panel" data-panel="skills"><h2 data-label="Observed AreXoN skills">Observed AreXoN skills</h2><div id="skills"></div></section>
+<section class="panel" data-panel="memory"><h2 data-label="Project memory">Project memory</h2><div id="memory"></div></section>
+<section class="panel" data-panel="framework"><h2 data-label="Framework">Framework</h2><div id="framework"></div></section>
+<details class="panel" id="failures" hidden><summary data-label="Unqualified or unreadable logs">Unqualified or unreadable logs</summary><div id="failure-rows"></div></details>
+<p><small id="method"></small></p>
 </section>
 </main>
 <script type="application/json" id="data">/*DATA*/</script>
@@ -64,6 +82,40 @@ const metrics = [
   ["tasks","Completed tasks"], ["tool_calls","Model tools"], ["arexon_mcp_calls","AreXoN MCP"],
   ["agents","Agents"], ["review_requests","Reviews"], ["memory_calls","Memory"]
 ];
+const sections = {overview:"Overview",projects:"Projects",performance:"Performance",sessions:"Sessions",
+  agents:"Agents and reviews",skills:"Skills",memory:"Memory",framework:"Framework"};
+const PL = {
+  "Overview":"Przegląd","Projects":"Projekty","Performance":"Wydajność","Sessions":"Sesje",
+  "Agents and reviews":"Agenci i recenzje","Skills":"Skille","Memory":"Pamięć","Framework":"Framework",
+  "Native Codex session telemetry · UTC":"Natywna telemetria sesji Codexa · UTC","Language":"Język",
+  "Project":"Projekt","All projects":"Wszystkie projekty","From":"Od","Through":"Do","Group by":"Grupuj",
+  "Day":"Dzień","Week":"Tydzień","Month":"Miesiąc","Reset":"Wyczyść","Updated":"Zaktualizowano",
+  "Main sessions":"Sesje główne","Auxiliary sessions":"Sesje pomocnicze","Project management":"Zarządzanie projektami",
+  "Project comparison":"Porównanie projektów","Token usage over time":"Zużycie tokenów w czasie",
+  "Total tokens":"Tokeny łącznie","Uncached input":"Wejście bez cache","Cached input":"Wejście z cache","Output":"Wyjście",
+  "Cache share":"Udział cache","Session span":"Czas sesji","Task time":"Czas zadań","Completed tasks":"Ukończone zadania",
+  "Model tools":"Wywołania narzędzi","AreXoN MCP":"MCP AreXoN","Agents":"Agenci","Reviews":"Recenzje",
+  "UTC day":"Dzień UTC","Week from":"Tydzień od","Availability":"Dostępność","MCP activity":"Użycie MCP",
+  "Session":"Sesja","UTC start":"Start UTC","Role":"Rola","Status":"Status","Model":"Model","Reasoning":"Reasoning",
+  "AreXoN skills":"Skille AreXoN","Observed AreXoN skills":"Zaobserwowane skille AreXoN","Project memory":"Pamięć projektowa",
+  "Unqualified or unreadable logs":"Zapisy niezakwalifikowane lub nieczytelne","No sessions in this selection.":"Brak sesji w tym zakresie.",
+  "None observed":"Nie zaobserwowano","No recorded use":"Brak odnotowanego użycia","Observed":"Potwierdzono",
+  "From must be on or before Through.":"Data początkowa nie może być późniejsza od końcowej.",
+  "Auxiliary or unknown":"Pomocnicze lub o nieznanej roli","Log issues":"Problemy z zapisami",
+  "Working directory":"Katalog roboczy","Integration":"Integracja","Version":"Wersja","Last activity":"Ostatnia aktywność",
+  "Active":"Aktywny","Disabled":"Wyłączony","Deferred":"Oczekuje na wdrożenie","New project":"Nowy projekt",
+  "Integration error":"Błąd integracji","On demand":"Na żądanie","Disabled by default":"Domyślnie wyłączona",
+  "Library resources":"Zasoby biblioteki","Local registry":"Lokalny rejestr","Recorded scope":"Zakres obserwacji",
+  "main":"główna","subagent":"podagent","codex-auto-review":"codex-auto-review (recenzja)","child":"pomocnicza","root":"główna","PARTIAL":"CZĘŚCIOWA","OBSERVED":"ZAOBSERWOWANA",
+  "Open the local project manager to change integration. This report only displays records.":"Aby włączyć lub wyłączyć integrację, otwórz lokalny menedżer. Ten raport tylko wyświetla dane.",
+  "Auxiliary counters are shown per session. They are never added to main-session totals.":"Liczniki pomocnicze są dostępne osobno dla każdej sesji. Sumy główne ich nie obejmują."
+};
+const methodology = {
+ en:"Periods use the session’s UTC start (weeks begin Monday). Session spans may include idle time. Completed-task time sums recorded durations. Auxiliary counters are not added to main counts, and each auto-review session keeps its own native scope. Cache share uses cached divided by all input tokens. UNKNOWN means incomplete evidence. Availability and observed usage are separate.",
+ pl:"Okres wynika ze startu sesji w UTC, a tydzień zaczyna się w poniedziałek. Czas sesji może obejmować przerwy. Czas zadań sumuje zapisane czasy ukończeń. Liczniki pomocnicze mają osobny zakres i nie są dodawane do głównych. Udział cache liczymy względem wszystkich tokenów wejściowych. UNKNOWN oznacza brak pełnych danych. Dostępność i użycie AreXoN są pokazywane oddzielnie."
+};
+let lang = String(report.language || "en") === "pl" ? "pl" : "en", section = "overview";
+const tr = value => lang === "pl" && typeof value === "string" ? Object.hasOwn(PL,value) ? PL[value] : value : value;
 const roster = new Map((report.project_profiles || []).map(p => [p.project,p]));
 const projects = [...new Set([...roster.keys(), ...report.sessions.map(s => s.project)])].sort();
 function el(tag, text) {
@@ -83,7 +135,7 @@ function ratio(cached, uncached) {
 }
 function show(value, key) {
   if (value == null) return "UNKNOWN";
-  if (Array.isArray(value)) return value.length ? value.join(", ") : "None observed";
+  if (Array.isArray(value)) return value.length ? value.join(", ") : tr("None observed");
   if (typeof value !== "number") return value;
   if (key === "cache") return fmt.format(value) + "%";
   if (key.endsWith("_ms")) return fmt.format(value / 1000) + " s";
@@ -96,13 +148,13 @@ function cellMetric(rows, key) {
 }
 function activity(rows) {
   const count = rows.reduce((n,row) => n + (row.arexon_mcp_calls || 0),0);
-  return count ? "Observed · " + fmt.format(count) : rows.length ? "No recorded use" : "UNKNOWN";
+  return count ? tr("Observed") + " · " + fmt.format(count) : rows.length ? tr("No recorded use") : "UNKNOWN";
 }
 function table(container, headers, rows) {
   const wrapper = el("div"); wrapper.className = "scroll"; wrapper.tabIndex = 0;
   wrapper.setAttribute("role","region"); wrapper.setAttribute("aria-label","Scrollable data table");
   const table = el("table"); const head = table.createTHead().insertRow();
-  for (const label of headers) { const th = el("th",label); th.scope = "col"; head.append(th); }
+  for (const label of headers) { const th = el("th",tr(label)); th.scope = "col"; head.append(th); }
   const body = table.createTBody();
   for (const row of rows) {
     const tr = body.insertRow();
@@ -110,7 +162,7 @@ function table(container, headers, rows) {
   }
   if (!rows.length) {
     const cell = body.insertRow().insertCell(); cell.colSpan = headers.length;
-    cell.textContent = "No sessions in this selection.";
+    cell.textContent = tr("No sessions in this selection.");
   }
   wrapper.append(table); node(container).replaceChildren(wrapper);
 }
@@ -138,7 +190,7 @@ function chart(groups) {
     line.append(el("span",label),bar,el("strong",complete ? fmt.format(values.reduce((a,b) => a+b,0)) : "UNKNOWN"));
     fragment.append(line);
   }
-  if (!known.length) fragment.append(el("p","No sessions in this selection."));
+  if (!known.length) fragment.append(el("p",tr("No sessions in this selection.")));
   node("trend").replaceChildren(fragment);
 }
 function update() {
@@ -147,13 +199,13 @@ function update() {
   const accepted = report.sessions.filter(s => !invalid && (!selected || s.project === selected) &&
        (!since || s.day >= since) && (!until || s.day <= until));
   const roots = accepted.filter(s => s.role === "root");
-  node("scope").textContent = invalid ? "From must be on or before Through." :
-    `${roots.length} root sessions · ${accepted.length-roots.length} non-root or unknown-role · ${report.failures.length} log issues`;
+  node("scope").textContent = invalid ? tr("From must be on or before Through.") :
+    `${tr("Main sessions")}: ${roots.length} · ${tr("Auxiliary or unknown")}: ${accepted.length-roots.length} · ${tr("Log issues")}: ${report.failures.length}`;
   const cards = [["Sessions",fmt.format(roots.length)], ...[0,1,2,3,4,6,7].map(i => {
     const [key,title] = metrics[i]; return [title,cellMetric(roots,key)];
   })];
   node("kpis").replaceChildren(...cards.map(([label,value]) => {
-    const card = el("dl"); card.className = "kpi"; card.append(el("dt",label),el("dd",value)); return card;
+    const card = el("dl"); card.className = "kpi"; card.append(el("dt",tr(label)),el("dd",value)); return card;
   }));
   const time = new Map();
   for (const row of roots) {
@@ -170,24 +222,77 @@ function update() {
   table("projects",["Project","Availability","MCP activity","Sessions",...headings],
         projects.filter(key => !selected || selected === key).map(key => {
           const rows = roots.filter(row => row.project === key);
-          return [name(key),roster.get(key)?.availability || "UNKNOWN",activity(rows),fmt.format(rows.length),...values(rows)];
+          return [name(key),tr(roster.get(key)?.availability || "UNKNOWN"),activity(rows),fmt.format(rows.length),...values(rows)];
         }));
-  table("sessions",["Project","Session","UTC start","Role","Status","Model","Reasoning","AreXoN skills",...headings],
-        accepted.map(s => [name(s.project),s.session,s.day,s.role,s.status,show(s.models),show(s.reasoning),show(s.skills),
-          ...metrics.map(([key]) => show(key === "cache" ? ratio(s.cached_input_tokens,s.uncached_input_tokens) : s[key],key))]));
+  const auxiliary = accepted.filter(s => s.role !== "root");
+  const detailed = rows => rows.map(s => [name(s.project),s.session,s.day,tr(s.kind || s.role),tr(s.status),show(s.models),show(s.reasoning),show(s.skills),
+    ...metrics.map(([key]) => show(key === "cache" ? ratio(s.cached_input_tokens,s.uncached_input_tokens) : s[key],key))]);
+  const headers = ["Project","Session","UTC start","Role","Status","Model","Reasoning","AreXoN skills",...headings];
+  table("sessions",headers,detailed(roots));
+  table("auxiliary",headers,detailed(auxiliary));
+  const types = ["codex-auto-review","subagent","UNKNOWN"];
+  table("aux-overview",["Role","Sessions","Recorded scope"],types.map(kind => {
+     const group=auxiliary.filter(s => (s.kind || "UNKNOWN") === kind);
+     return [tr(kind),fmt.format(group.length),tr("Auxiliary counters are shown per session. They are never added to main-session totals.")];
+  }));
+  table("agents",headers,detailed(auxiliary));
+  const priorities=["Active","Deferred","Integration error","New project","Disabled"];
+  const priority=key=>priorities.indexOf(roster.get(key)?.availability);
+  const managed = projects.filter(key => !selected || selected === key)
+    .sort((a,b)=>priority(a)-priority(b) || name(a).localeCompare(name(b),lang));
+  function last(rows) {
+    return rows.map(row => row.last_activity).filter(Boolean).sort().at(-1)?.replace("T"," ").replace("+00:00"," UTC") || "UNKNOWN";
+  }
+  table("management",["Project","Working directory","Integration","Version","Project memory","Last activity","Sessions","MCP activity"],
+    managed.map(key => {
+      const row=roster.get(key) || {}, records=accepted.filter(s => s.project===key);
+      const projectRoots=records.filter(s => s.role==="root");
+      return [name(key),key,tr(row.availability || "UNKNOWN"),row.version || "UNKNOWN",
+        tr(row.memory || "UNKNOWN"),last(records),fmt.format(projectRoots.length),activity(projectRoots)];
+    }));
+  table("skills",["Project","Session","AreXoN skills"],accepted.map(s=>[name(s.project),s.session,show(s.skills)]));
+  table("memory",["Project","Project memory","Memory"],managed.map(key=>[name(key),
+    tr(roster.get(key)?.memory || "UNKNOWN"),cellMetric(roots.filter(s=>s.project===key),"memory_calls")]));
+  const framework=report.framework || {};
+  table("framework",["Version","Library resources","Local registry"],[
+    [framework.version || "UNKNOWN",framework.resources ?? "UNKNOWN",framework.registry || "UNKNOWN"]
+  ]);
 }
 for (const project of projects) {
   const option = el("option",name(project)); option.value = project; node("project").append(option);
 }
-if (report.capture?.generated_utc) {
-  node("capture").textContent = " · Updated " + report.capture.generated_utc.slice(0,16).replace("T"," ") + " UTC";
+function display() {
+  document.documentElement.lang = lang;
+  for (const element of document.querySelectorAll("[data-label]")) element.textContent=tr(element.dataset.label);
+  for (const [id,label] of Object.entries(sections)) {
+    const button=node("tab-"+id);
+    button.textContent=tr(label);
+    button.setAttribute("aria-pressed",String(id===section));
+  }
+  for(const panel of document.querySelectorAll("[data-panel]")) panel.hidden=panel.dataset.panel!==section;
+  if (report.capture?.generated_utc)
+    node("capture").textContent = " · " + tr("Updated") + " " + report.capture.generated_utc.slice(0,16).replace("T"," ") + " UTC";
+  node("method").textContent=methodology[lang];
+  node("failures").hidden=!report.failures.length;
+  if(report.failures.length) table("failure-rows",["Session","Status"],report.failures.map(f=>[f.session,f.status]));
+  update();
+}
+for (const [id,label] of Object.entries(sections)) {
+  const button=el("button",label);
+  button.type="button"; button.id="tab-"+id;
+  button.addEventListener("click",()=>{section=id;display();});
+  node("tabs").append(button);
+}
+node("language").value=lang;
+node("language").addEventListener("change",()=>{lang=node("language").value;display();});
+if(report.manage_command) {
+  node("manage-command").textContent=report.manage_command;
+  node("management-tools").hidden=false;
 }
 node("filters").addEventListener("change",update);
 node("filters").addEventListener("reset",() => setTimeout(update,0));
-node("failures").hidden = !report.failures.length;
-if (report.failures.length) table("failure-rows",["Session","Status"],report.failures.map(f => [f.session,f.status]));
-update();
-node("dashboard").hidden = false;
+display();
+node("dashboard").hidden=false;
 </script>
 </body>
 </html>

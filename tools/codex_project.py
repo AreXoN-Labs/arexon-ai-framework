@@ -87,7 +87,7 @@ def _plan(raw, action, desired):
     return 'ENABLED', raw
 
 
-def inspect_registration(root):
+def inspect_registration(root, *, expected=None):
     """Inspect the owned settings without requiring any installed wheel."""
     controls = root / '.codex'
     flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
@@ -111,6 +111,8 @@ def inspect_registration(root):
     finally:
         os.close(directory)
     status, _ = _plan(raw,'status',None)
+    if status == 'ENABLED' and expected is not None:
+        _plan(raw,'enable',expected)
     return dict(project=str(root), registration=status, client_observation='UNKNOWN')
 
 
@@ -137,7 +139,7 @@ def require_local_exclusions(root, *, memory=False):
         raise ValueError('Keep project config, journals and enabled memory local and ignored by Git')
 
 
-def configure(action, root, *, app=None, launcher=None, memory=False):
+def configure(action, root, *, app=None, launcher=None, memory=False, expected=None):
     from arexon.workflows.operations import Change, OwnedChanges
 
     controls = root / '.codex'
@@ -152,6 +154,8 @@ def configure(action, root, *, app=None, launcher=None, memory=False):
         current = owner._observe('config.toml')
         if current is not None and len(current) > LIMIT:
             raise ValueError('Project configuration exceeds the supported size')
+        if expected is not None and _plan(current,'status',None)[0] == 'ENABLED':
+            _plan(current,'enable',expected)
         status, after = _plan(current, action, desired)
         result = dict(project=str(root), registration=status, client_observation='UNKNOWN')
         if after != current:

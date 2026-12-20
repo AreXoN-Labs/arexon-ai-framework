@@ -417,6 +417,8 @@ def apply_task_rules(app,root,task,selection,paths,*,rule_paths=(),rule_technolo
 
 
 def main():
+ if sys.argv[1:2]==['projects']:
+  return load('daily_project_registry',REPO/'tools/project_registry.py').main(sys.argv[2:],sys.modules[__name__])
  if sys.argv[1:2]==['monitor']:
   return load('daily_monitor_report',REPO/'tools/monitor_report.py').main(sys.argv[2:])
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--app',type=Path);p.add_argument('--project-root',type=Path)

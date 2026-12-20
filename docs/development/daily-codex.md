@@ -139,3 +139,16 @@ completed turns and summed task durations where native records provide them.
 Recorded session spans can include idle time. Optional profile status describes
 availability at generation time. An observed native MCP event records use. No daemon, raw-log copy or model call is
 required. The bounded invocation consumes at most 64 MiB from 100 selected logs.
+
+The private project registry reuses the owned Codex registration and native
+stdio transport. Detection chooses the longest registered ancestor. Sessions
+can be started from a shared entry point or from an existing project-local
+configuration. The register is a local catalog of opt-ins and has no production
+execution or scheduling role.
+
+The dashboard contains eight views in English and Polish. The agents and reviews
+view recognizes native `guardian_review` records as `codex-auto-review`, even
+when a parent ID is absent. Auxiliary sessions show their own token, time and tool
+records. Their counters are kept out of the main-session aggregates. The project
+view displays the registered scope and separates enabled state from observed
+MCP use. Refresh remains a single explicit write to the same report file.

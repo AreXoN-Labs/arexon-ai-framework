@@ -74,3 +74,33 @@ for separate owner-managed retention.
 The recommended first pilot is an isolated AreXoN Framework documentation task
 with a single known file. Adoption in another project starts with its owner's
 approval and a task safe to run under the existing project configuration.
+
+## One local registry for several projects
+
+Keep the registry in a private directory (mode 0700 on macOS and Linux). Point
+all projects at the same admitted daily-local installation. Add a project once
+from its existing directory, then explicitly enable it.
+
+```sh
+./arexon projects --registry "$REGISTRY" add sample "Sample project" "$PROJECT"
+./arexon projects --registry "$REGISTRY" detect "$PROJECT"
+./arexon projects --registry "$REGISTRY" --app "$APP" enable sample --confirm
+./arexon projects --registry "$REGISTRY" --app "$APP" launch sample
+./arexon projects --registry "$REGISTRY" --app "$APP" launch sample --plain
+./arexon projects --registry "$REGISTRY" --app "$APP" disable sample --confirm
+```
+
+Registration itself leaves the project inactive. The default `session` mode
+adds a native CLI override for the selected process. Consent binds that exact
+installation and launcher. It must be renewed after either changes. For ordinary
+`codex` startup from a Git project, use `add ... --mode native`. This uses the
+existing managed, Git-ignored project configuration. Codex loads it only after
+the user trusts the project through Codex. The registry checks effective native
+registration and rolls back a failed first activation. The registry does not
+write user-level configuration. See [Codex configuration precedence](https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence).
+
+The dashboard is a passive snapshot. The project-management tab can show a
+configured operator entry point, where a local host supplies one. Integration
+changes go through the terminal manager and explicit confirmation. Project
+memory and project telemetry retain separate scopes. A configuration or
+registry status is separate from natively observed MCP use.

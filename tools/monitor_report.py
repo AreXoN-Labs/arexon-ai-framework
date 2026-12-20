@@ -72,6 +72,8 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None):
         sessions[thread] = dict(session=thread, project=identity, day=day.isoformat(),
                                 role=result['session_role'] or 'UNKNOWN',
                                 status='OBSERVED' if current else 'PARTIAL',
+                                kind=result.get('session_kind'),
+                                last_activity=datetime.fromtimestamp(result['last_record_epoch_us']/1_000_000,timezone.utc).isoformat(timespec='seconds') if result.get('last_record_epoch_us') is not None else None,
                                 models=result['model_history'] or None,
                                 reasoning=result['effort_history'] or None,
                                 skills=operations.get('arexon_selected_skills',context.get('skills')), total_tokens=tokens.get('total_tokens'),

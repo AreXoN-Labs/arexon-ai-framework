@@ -102,3 +102,19 @@ The 27-slot native comparison is available in the
 [observed baseline](observed-client-comparison.md). The functional matrix records
 this completed historical experiment without promoting reusable orchestration,
 platform coverage or provider-cost attribution to full qualification.
+
+## Local project registry and bilingual dashboard
+
+Codex CLI 0.179.0 discovered the existing trusted Git fixture's managed stdio
+configuration without an override. The same client skipped an untrusted
+fixture's project configuration and respected an explicit clean-launch
+override in the trusted fixture. A separate disposable registry exercised
+session-mode consent, exact nested-root detection and deactivation. A native
+activation without effective project trust was refused and its newly managed
+config block was removed. No model turn was needed for these probes.
+
+The dashboard was exercised in Chrome with English and Polish controls and
+both desktop and mobile layouts. The native guardian-review fixture confirms
+that a review remains outside root totals even with a null parent ID. Project
+status is reported separately from MCP activity. A static dashboard provides
+an operator entry point and has no write or command-execution capability.

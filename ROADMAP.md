@@ -1,5 +1,9 @@
 # AreXoN AI Framework — Development Roadmap
 
+The [local registry](docs/user/codex-project.md#one-local-registry-for-several-projects)
+and bilingual dashboard support supervised SM-01 rollout. Native project trust
+and the actual availability of each client connection remain separate gates.
+
 The local [Performance Dashboard](docs/development/daily-codex.md#project-local-codex-mcp-and-passive-rollups)
 extends daily SM-01 observability. The [accepted native baseline](docs/reports/observed-client-comparison.md)
 covers the 27 planned trials. General experiment orchestration and public

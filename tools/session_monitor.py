@@ -41,7 +41,7 @@ class SessionMonitor:
   if type(thread_id) is not str or re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',thread_id) is None:raise ValueError('Invalid thread identity')
   self.thread=thread_id;self.metrics_only=metrics_only;self.start=time.monotonic_ns();self.usage=None;self.settings={};self.context_info=None
   self.samples=0;self.events=0;self.tests=[];self.errors=[];self.corrections=[];self.invalid=False;self.meta=False;self.completed=False
-  self.session_role=None
+  self.session_role=None;self.session_kind=None
   self.tool_calls=set();self.observed_memory_calls=set();self.review_requests=set()
   self.support_skills=None;self.mcp_calls=set();self.native_memory_calls=set()
   self.completed_turns=set();self.completed_turn_ms={};self.anonymous_completion=False;self.conflicting_duration=False
@@ -123,7 +123,7 @@ class SessionMonitor:
     if p.get('id')!=self.thread:raise ValueError('Foreign session')
     parent = p.get('parent_thread_id')
     source = p.get('source')
-    role = ('child' if isinstance(parent,str) or isinstance(source,dict) and 'subagent' in source
+    role = ('child' if p.get('thread_source')=='guardian_review' or isinstance(parent,str) or isinstance(source,dict) and 'subagent' in source
             else 'root' if 'parent_thread_id' in p and parent is None or
                 p.get('thread_source')=='user' and isinstance(source,str) and source in ('exec','cli','vscode','appServer')
             else None)
@@ -137,6 +137,8 @@ class SessionMonitor:
      if type(boundary) is not int or not 1<=boundary<=MAX or p.get('history_mode')!='paginated' or type(p.get('parent_thread_id')) is not str or v.get('ordinal')!=0:raise ValueError('Unsupported native fork boundary')
      self.own_start=boundary;self.last_ordinal=0
     self.session_identity=identity;self.meta=True
+    self.session_kind=('codex-auto-review' if p.get('thread_source')=='guardian_review'
+                       else 'subagent' if role=='child' else 'main' if role=='root' else None)
     for key in ('cli_version','originator','model_provider'):
      if key in p:self.settings[key]=p[key]
     if not self.metrics_only and p.get('base_instructions') is not None:self.settings['base_instructions_sha256']=pin(p['base_instructions'])
@@ -188,7 +190,7 @@ class SessionMonitor:
   target.append(label)
  def report(self):
   return dict(thread_id=self.thread,status='INVALIDATED' if self.invalid else 'INCOMPLETE_OWN_HISTORY' if self.own_start is not None and not self.own_started else 'OBSERVED' if self.meta else 'UNCONFIRMED_SESSION',usage=None if self.invalid else self.usage,
-   history_scope='CANONICAL_HEADER_AND_OWN_ORDINAL_RANGE' if self.own_start is not None else 'DECLARED_SESSION_RECORDS',own_history_start_ordinal=self.own_start,session_identity=self.session_identity,session_role=self.session_role,observed_child_ids=sorted(self.children),usage_scope='CODEX_REPORTED_SESSION_TOTAL',usage_samples=self.samples,completed_tasks=None if self.anonymous_completion else len(self.completed_turns) or None,
+   history_scope='CANONICAL_HEADER_AND_OWN_ORDINAL_RANGE' if self.own_start is not None else 'DECLARED_SESSION_RECORDS',own_history_start_ordinal=self.own_start,session_identity=self.session_identity,session_role=self.session_role,session_kind=self.session_kind,observed_child_ids=sorted(self.children),usage_scope='CODEX_REPORTED_SESSION_TOTAL',usage_samples=self.samples,completed_tasks=None if self.anonymous_completion else len(self.completed_turns) or None,
    completed_task_wall_ms=sum(self.completed_turn_ms.values()) if not (self.anonymous_completion or self.conflicting_duration) and self.completed_turns and self.completed_turns==self.completed_turn_ms.keys() else None,usage_source='Owner-local Codex session event records; no provider cryptographic/billing attestation',
    observed_operations=dict(tool_calls=len(self.tool_calls) or None,
                             memory_calls=len(self.native_memory_calls or self.observed_memory_calls) or None,

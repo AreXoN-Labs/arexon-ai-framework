@@ -6,6 +6,12 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Add an owner-local project registry with explicit per-project activation,
+  installation-bound session consent and guarded native project registration.
+- Add bilingual dashboard views and keep automatic-review telemetry separate
+  from main Codex session totals.
+
+
 - Add an offline Performance Dashboard with project/date filters, daily through
   monthly totals, cache share and observed completed-task counts and durations.
   Atomically refresh one private HTML file and keep incomplete counters unknown.
