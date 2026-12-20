@@ -574,7 +574,7 @@ class WindowsState(unittest.TestCase):
                                   policy_digest='sha256:' + '1' * 64,
                                   config_digest='sha256:' + '2' * 64) as op:
                 op.require(op.authorize(*state), *state)
-                self.assertEqual(_directory_identity(op._state_root), op._root_identity)
+                self.assertEqual(_directory_identity(op._windows_root), op._root_identity)
                 with self.assertRaises(ContractError) as caught:
                     op.require(op.authorize(*source), *source)
                 self.assertEqual(caught.exception.code, 'UNAVAILABLE')

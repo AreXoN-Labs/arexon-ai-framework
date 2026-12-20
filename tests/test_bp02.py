@@ -134,14 +134,12 @@ class PolicySourceTests(unittest.TestCase):
     def op(self,source=None,**changes):
         source=self.source if source is None else source
         key=('source.read',source['locator'],identity(source))
-        args=dict(project=example('Project'),root=self.root,actor='operator:test',grants=(key,),host_ceiling=(key,),policy_digest=POLICY,config_digest=CONFIG,deadline_ms=10000)
+        args=dict(project=example('Project'),root=self.root,actor='operator:test',grants=(key,),host_ceiling=(key,),policy_digest=POLICY,config_digest=CONFIG,deadline_ms=10000,windows_sources=True)
         args.update(changes);op=TrustedOperation(**args);self.addCleanup(op.close)
         return op
     def cap(self,op,source=None):
         source=self.source if source is None else source
         return op.authorize('source.read',source['locator'],identity(source))
-    def unavailable(self):
-        if os.name!='posix':self.skipTest('SKIP: POSIX no-follow source backend; Windows safe read backend UNAVAILABLE')
 
     def test_default_deny_ceiling_and_unknown_action(self):
         for args in ({'grants':()},{'host_ceiling':()}):
@@ -184,15 +182,12 @@ class PolicySourceTests(unittest.TestCase):
 
     def test_same_handle_snapshot_no_retention_or_execution(self):
         op=self.op();cap=self.cap(op)
-        if os.name!='posix':
-            with self.assertRaises(ContractError) as e:snapshot(op,cap,self.source)
-            self.assertEqual(e.exception.code,'UNAVAILABLE');return
         before=sorted(p.name for p in self.root.iterdir());result=snapshot(op,cap,self.source)
         self.assertEqual(result,self.source);self.assertEqual(before,sorted(p.name for p in self.root.iterdir()))
         self.assertNotIn(self.raw.decode(),str(result));self.assertEqual((self.root/'source.txt').read_bytes(),self.raw)
 
     def test_wrong_digest_and_revision_reject_without_output(self):
-        self.unavailable();op=self.op();cap=self.cap(op)
+        op=self.op();cap=self.cap(op)
         (self.root/'source.txt').write_bytes(b'changed')
         with self.assertRaises(ContractError) as e:snapshot(op,cap,self.source)
         self.assertEqual(e.exception.code,'DRIFT')
@@ -204,28 +199,51 @@ class PolicySourceTests(unittest.TestCase):
             src=copy.deepcopy(self.source);src['locator']=path
             op=self.op(src);cap=self.cap(op,src)
             with self.assertRaises(ContractError):snapshot(op,cap,src)
-        self.unavailable()
-        src=copy.deepcopy(self.source);src['locator']='SOURCE.TXT'
-        op=self.op(src)
-        # Never normalize an input spelling to another path. A case-sensitive FS denies missing paths;
-        # a case-insensitive FS requires a later backend qualification, recorded separately.
-        with self.assertRaises(ContractError):snapshot(op,self.cap(op,src),src)
+        (self.root/'folder').mkdir();(self.root/'folder/source.txt').write_bytes(self.raw)
+        for locator in ('SOURCE.TXT', 'FOLDER/source.txt'):
+            src=copy.deepcopy(self.source);src['locator']=locator
+            op=self.op(src)
+            with self.assertRaises(ContractError):snapshot(op,self.cap(op,src),src)
 
     def test_symlink_intermediate_final_hardlink_and_fifo(self):
-        self.unavailable();outside=self.root/'outside';outside.mkdir();(outside/'source.txt').write_bytes(self.raw)
+        outside=self.root/'outside';outside.mkdir();(outside/'source.txt').write_bytes(self.raw)
         (self.root/'linked').symlink_to(outside,target_is_directory=True)
         (self.root/'file-link').symlink_to(outside/'source.txt')
-        os.link(outside/'source.txt',self.root/'hard-link');os.mkfifo(self.root/'pipe')
-        for path in ('linked/source.txt','file-link','hard-link','pipe'):
+        os.link(outside/'source.txt',self.root/'hard-link')
+        if os.name == 'posix':
+            os.mkfifo(self.root/'nonregular')
+        else:
+            (self.root/'nonregular').mkdir()
+        for path in ('linked/source.txt','file-link','hard-link','nonregular'):
             src=copy.deepcopy(self.source);src['locator']=path;op=self.op(src)
             with self.assertRaises(ContractError):snapshot(op,self.cap(op,src),src)
 
     def test_linked_root_rejected(self):
-        self.unavailable();link=self.root/'root-link';link.symlink_to(self.root,target_is_directory=True)
+        link=self.root/'root-link';link.symlink_to(self.root,target_is_directory=True)
         with self.assertRaises((OSError,ValueError)):self.op(root=link)
 
     def test_actual_swap_during_read_rejected(self):
-        self.unavailable()
+        if os.name == 'nt':
+            from unittest.mock import patch
+            alternate = self.root/'replacement.txt'
+            alternate.write_bytes(b'changed')
+            original_read = os.read
+            attempts = []
+
+            def read(fd, count):
+                if not attempts:
+                    attempts.append(True)
+                    with self.assertRaises(PermissionError):
+                        os.replace(alternate, self.root/'source.txt')
+                    with self.assertRaises(PermissionError):
+                        (self.root/'source.txt').open('r+b').close()
+                return original_read(fd, count)
+
+            with self.op() as op, patch('arexon.readers.snapshot.os.read', read):
+                self.assertEqual(snapshot(op, self.cap(op), self.source), self.source)
+            self.assertEqual(attempts, [True])
+            self.assertTrue(alternate.exists())
+            return
         # Audited real filesystem mutation at open, not mocked file bytes/return values.
         import subprocess,sys
         script=self.root/'race.py';marker=self.root/'race-done'
@@ -264,13 +282,12 @@ with TrustedOperation(project=project,root=root,actor='test',grants=(key,),host_
         return src,('synthetic-repository',fmt,commit)
 
     def test_git_actual_commit_tree_blob_and_raw_sha_both_formats(self):
-        self.unavailable()
         for fmt in ('sha1','sha256'):
             src,repo=self.git_source(fmt);op=self.op(src,repository=repo)
             self.assertEqual(git_snapshot(op,self.cap(op,src),src),src)
 
     def test_git_coordinated_forgery_wrong_revision_tree_path_blob(self):
-        self.unavailable();src,repo=self.git_source()
+        src,repo=self.git_source()
         for field in ('repository_id','commit_oid','tree_oid','blob_oid','path'):
             changed=copy.deepcopy(src);changed['git_provenance'][field]='other' if field in ('path','repository_id') else '0'*40
             if field=='commit_oid':changed['repository_revision']='0'*40
@@ -309,9 +326,7 @@ class AdditionalBoundaryTests(unittest.TestCase):
     setUp=PolicySourceTests.setUp
     op=PolicySourceTests.op
     cap=PolicySourceTests.cap
-    unavailable=PolicySourceTests.unavailable
     def test_limit_binary_utf8_and_nul(self):
-        self.unavailable()
         for raw,encoding,expected in ((b'\x00','UTF-8','INVALID_INPUT'),(b'\xff','UTF-8','INVALID_INPUT'),(b'\x00\xff','BINARY',None)):
             (self.root/'source.txt').write_bytes(raw);src=copy.deepcopy(self.source)
             src.update(byte_length=len(raw),digest='sha256:'+hashlib.sha256(raw).hexdigest(),encoding=encoding)
@@ -327,13 +342,20 @@ class AdditionalBoundaryTests(unittest.TestCase):
         self.assertEqual(e.exception.code,'INCOMPLETE')
 
     def test_failed_enter_closes_actual_descriptor_and_grants(self):
-        self.unavailable();op=self.op();self.cap(op);fd=op._root_fd
+        op=self.op();self.cap(op)
+        if os.name == 'nt':
+            root = op._windows_root
+            verify_handle = root.backend.identity
+            fd = root.handles[-1]
+        else:
+            verify_handle = os.fstat
+            fd = op._root_fd
         op._deadline=time.monotonic()-1
         with self.assertRaises(ContractError):
             with op:pass
         self.assertTrue(op._closed)
         self.assertEqual(len(op._issued),0)
-        with self.assertRaises(OSError):os.fstat(fd)
+        with self.assertRaises(OSError):verify_handle(fd)
 
     def test_project_scope_and_closed_operation(self):
         op=self.op();cap=self.cap(op);changed=copy.deepcopy(self.source);changed['project_id']='prj-'+'f'*32
@@ -342,7 +364,7 @@ class AdditionalBoundaryTests(unittest.TestCase):
         with self.assertRaises(ContractError):snapshot(op,cap,self.source)
 
     def test_project_resolve_is_explicit_and_read_only(self):
-        self.unavailable();project=example('Project');key=('project.resolve',project['root_id'],identity(project))
+        project=example('Project');key=('project.resolve',project['root_id'],identity(project))
         with self.op(grants=(key,),host_ceiling=(key,)) as op:
             self.assertEqual(op.resolve(op.authorize(*key)),project)
         self.assertEqual(sorted(p.name for p in self.root.iterdir()),['source.txt'])

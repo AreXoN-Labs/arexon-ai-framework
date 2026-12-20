@@ -171,7 +171,8 @@ def execute(args,work,artifacts):
     combined=dict(result)
     combined.update(scope='BP02 actual installed contracts/policy/source plus full available BP01 regression; no full UCF/BP08 closure',bp01_regression=tests,bp02_tests=bp02_tests,
                     status='PARTIAL' if tests['status']=='PARTIAL' or bp02_tests['status']=='PARTIAL' else 'PASS',
-                    source_path_backend='POSIX anchored no-follow descriptors; Windows source reads UNAVAILABLE',
+                    source_path_backend=('Explicit read-only local NTFS handle admission; shipped hosts remain opt-out'
+                                         if os.name == 'nt' else 'POSIX anchored no-follow descriptors'),
                     source_git_backend='Local bounded loose sha1/sha256 objects only; packed/worktree/remote backends unqualified')
     (artifacts/'bp02-result.json').write_text(json.dumps(combined,indent=2)+'\n')
     bp03=dict(combined)

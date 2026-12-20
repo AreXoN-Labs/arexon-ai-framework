@@ -56,14 +56,17 @@ class TrustedOperation:
     grants/host_ceiling are exact (action, resource, source/config scope digest)
     triples authenticated outside this process. No wildcards or privilege inference.
     Caller protects root/runtime against hostile concurrent writes. POSIX source
-    reads use anchored no-follow descriptors; Windows reads fail closed in BP02.
+    reads use anchored no-follow descriptors. On Windows the trusted host must
+    explicitly enable the read-only local NTFS backend.
     """
     def __init__(self, *, project, root, actor, grants=(), host_ceiling=(), policy_digest,
-                 config_digest, deadline_ms=1000, repository=None):
+                 config_digest, deadline_ms=1000, repository=None, windows_sources=False):
         validate_record(project)
         if project['record_type'] != 'Project':
             denied()
         if type(deadline_ms) is not int or not 1<=deadline_ms<=600000:
+            raise ContractError()
+        if type(windows_sources) is not bool:
             raise ContractError()
         if type(actor) is not str or not actor or len(actor)>128:
             denied()
@@ -87,7 +90,8 @@ class TrustedOperation:
         if not os.path.isabs(self._root):
             denied()
         self._root_fd = None
-        self._state_root = None
+        self._windows_root = None
+        self._windows_actions = frozenset()
         self._root_identity = None
         if os.name == 'posix' and os.open in os.supports_dir_fd and hasattr(os,'O_NOFOLLOW'):
             fd=os.open('/',os.O_RDONLY|os.O_DIRECTORY)
@@ -101,18 +105,23 @@ class TrustedOperation:
             except BaseException:
                 os.close(fd)
                 raise
-        elif os.name == 'nt' and any(
-                action in ('state.read', 'state.write', 'state.create')
-                for action, _, _ in self._grants & self._ceiling):
-            from arexon.state import _directory, _directory_identity
-            root = _directory(self._root)
-            try:
-                self._root_identity = _directory_identity(root)
-                self._state_root = root
-            except BaseException:
-                root.close()
-                raise
-        # The Windows state root admits only the state actions, never source reads.
+        elif os.name == 'nt':
+            available = {'state.read', 'state.write', 'state.create'}
+            source_actions = {'source.read', 'metadata.read', 'project.resolve'}
+            if windows_sources:
+                available.update(source_actions)
+            self._windows_actions = frozenset(action for action, _, _ in self._grants & self._ceiling
+                                              if action in available)
+            if self._windows_actions:
+                from arexon.state import _windows_backend
+                root = _windows_backend().directory(self._root, False,
+                                                     source=bool(source_actions & self._windows_actions))
+                try:
+                    self._root_identity = root.identity()
+                    self._windows_root = root
+                except BaseException:
+                    root.close()
+                    raise
 
     def __enter__(self):
         try:
@@ -130,7 +139,7 @@ class TrustedOperation:
             self._closed=True
             self._issued.clear()
             if self._root_fd is not None:os.close(self._root_fd)
-            if self._state_root is not None:self._state_root.close()
+            if self._windows_root is not None:self._windows_root.close()
     def revoke(self):
         self._generation+=1
         self._issued.clear()
@@ -144,10 +153,8 @@ class TrustedOperation:
         if self._root_fd is not None:
             info=os.fstat(self._root_fd)
             if (info.st_dev,info.st_ino)!=self._root_identity:denied()
-        if self._state_root is not None:
-            from arexon.state import _directory_identity
-            if _directory_identity(self._state_root) != self._root_identity:
-                denied()
+        if self._windows_root is not None and self._windows_root.identity() != self._root_identity:
+            denied()
         return True
     def authorize(self, action, resource, scope, request=None):
         self.check_current()
@@ -174,8 +181,7 @@ class TrustedOperation:
                 or cap._key!=key or cap._scope!=scope or cap._generation!=self._generation
                 or key not in self._grants or key not in self._ceiling):
             denied()
-        if self._root_fd is None and (self._state_root is None or
-                action not in ('state.read', 'state.write', 'state.create')):
+        if self._root_fd is None and action not in self._windows_actions:
             raise ContractError('UNAVAILABLE')
     def resolve(self, cap):
         self.require(cap,'project.resolve',self.project['root_id'],identity(self.project))

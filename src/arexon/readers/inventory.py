@@ -5,6 +5,11 @@ import os
 import stat
 from arexon.contracts.validation import ContractError
 from arexon.policies import portable_path
+from arexon.readers import windows_entry
+
+_WINDOWS_EXECUTABLE = frozenset({'.bat', '.cmd', '.com', '.cpl', '.dll', '.exe', '.hta',
+                                 '.js', '.jse', '.lnk', '.msi', '.ps1', '.psm1', '.py',
+                                 '.pyw', '.scr', '.sh', '.vbs', '.vbe', '.wsf', '.wsh'})
 
 
 @dataclass(frozen=True)
@@ -14,8 +19,58 @@ class Inventory:
     identity_digest: str
 
 
+def _windows_inventory(operation):
+    root = operation._windows_root
+    backend = root.backend
+    files, directories, identities = [], [], []
+    count = 0
+
+    def walk(path, handle, prefix, depth):
+        nonlocal count
+        operation.check_current()
+        if depth > 32:
+            raise ContractError('INCOMPLETE')
+        before = backend.source_metadata(handle)
+        identities.append((prefix, before))
+        with os.scandir(path) as entries:
+            for entry in entries:
+                operation.check_current()
+                count += 1
+                if count > 4096:
+                    raise ContractError('INCOMPLETE')
+                locator = prefix + entry.name
+                portable_path(locator)
+                directory = entry.is_dir(follow_symlinks=False)
+                child_path, child = windows_entry(backend, path, entry.name, directory=directory)
+                try:
+                    if directory:
+                        directories.append(locator)
+                        walk(child_path, child, locator + '/', depth + 1)
+                    else:
+                        info = backend.source_metadata(child)
+                        if info[4] != 1:
+                            raise ContractError('DENIED')
+                        files.append((locator, child_path.suffix.lower() in _WINDOWS_EXECUTABLE))
+                        identities.append((locator, info))
+                finally:
+                    backend.close_handle(child)
+        if before != backend.source_metadata(handle):
+            raise ContractError('DRIFT')
+
+    walk(root.path, root.handles[-1], '', 0)
+    return files, directories, identities
+
+
 def inventory(operation, capability, scope):
     operation.require(capability,'metadata.read',operation.project['root_id'],scope)
+    if os.name == 'nt':
+        try:
+            files, directories, identities = _windows_inventory(operation)
+        except OSError:
+            raise ContractError('DENIED') from None
+        operation.require(capability, 'metadata.read', operation.project['root_id'], scope)
+        return Inventory(tuple(sorted(files)), tuple(sorted(directories)),
+                         hashlib.sha256(repr(sorted(identities)).encode('utf-8')).hexdigest())
     files=[];directories=[];identities=[];count=0
     def walk(fd,prefix,depth):
         nonlocal count

@@ -211,14 +211,17 @@ class _WindowsState:
         finally:
             self.local_free(descriptor)
 
-    def open(self, path, *, directory=False, private=False, read=False, create=None):
+    def open(self, path, *, directory=False, private=False, read=False, create=None,
+             source=False, exact_name=False):
         c, w = self.c, self.w
         # Data/list access participates in Windows share checks, unlike metadata-only opens.
         access = 0x81 | (0x20000 if private else 0)  # LIST_DIRECTORY or READ_DATA, READ_ATTRIBUTES, READ_CONTROL
         access |= 0x80000000 if read else 0
         access |= 0x40000000 if create is not None else 0
         options = 0x00200000 | (0x02000000 if directory else 0)
-        handle = self.open_file(str(path), access, 3, create, 1 if create is not None else 3, options, None)
+        # Source observations deny new writers as well as rename/delete handles.
+        handle = self.open_file(str(path), access, 1 if source else 3, create,
+                                1 if create is not None else 3, options, None)
         if handle == c.c_void_p(-1).value:
             code = c.get_last_error()
             if code in (2, 3):
@@ -236,6 +239,8 @@ class _WindowsState:
             if (not 0 < count < len(final_name)
                     or final_name.value.casefold() != (r'\\?' + '\\' + str(path)).casefold()):
                 _fail('DRIFT')
+            if exact_name and Path(final_name.value).name != path.name:
+                _fail('DENIED')
             if private:
                 self.validate_private(handle, protected=directory)
             return handle
@@ -254,7 +259,27 @@ class _WindowsState:
             raise c.WinError(c.get_last_error())
         return (f'{value.volume_serial:016x}', bytes(value.identifier).hex())
 
-    def directory(self, path, private):
+    def source_metadata(self, handle):
+        c, w = self.c, self.w
+
+        class FileBasic(c.Structure):
+            _fields_ = [('creation', c.c_int64), ('access', c.c_int64),
+                        ('write', c.c_int64), ('change', c.c_int64), ('attributes', w.DWORD)]
+
+        class FileStandard(c.Structure):
+            _fields_ = [('allocation', c.c_int64), ('size', c.c_int64), ('links', w.DWORD),
+                        ('delete_pending', c.c_ubyte), ('directory', c.c_ubyte)]
+
+        basic, standard = FileBasic(), FileStandard()
+        if (not self.get_attributes(handle, 0, c.byref(basic), c.sizeof(basic))
+                or not self.get_attributes(handle, 1, c.byref(standard), c.sizeof(standard))):
+            raise c.WinError(c.get_last_error())
+        if basic.attributes & 0x440 or standard.delete_pending:
+            _fail()
+        return (self.identity(handle), basic.write, basic.change,
+                standard.size, standard.links, bool(standard.directory), basic.attributes)
+
+    def directory(self, path, private, *, source=False):
         path = Path(path)
         # Reject UNC, devices, DOS aliases and alternate data streams.
         if (not path.is_absolute() or re.fullmatch(r'[A-Za-z]:\\', path.anchor) is None
@@ -269,10 +294,10 @@ class _WindowsState:
         handles = []
         current = Path(path.anchor)
         try:
-            handles.append(self.open(current, directory=True, private=private and current == path))
+            handles.append(self.open(current, directory=True, private=private and current == path, source=source))
             for part in path.parts[1:]:
                 current /= part
-                handles.append(self.open(current, directory=True, private=private and current == path))
+                handles.append(self.open(current, directory=True, private=private and current == path, source=source))
             return _WindowsDirectory(self, path, handles)
         except BaseException:
             for handle in reversed(handles):
