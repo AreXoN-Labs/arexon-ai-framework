@@ -1,0 +1,87 @@
+# Public status and verification
+
+## Version channels
+
+| Channel | Evidence | Scope |
+| --- | --- | --- |
+| GitHub Releases | [Alpha 1](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.1), [Alpha 2](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.2), [Alpha 3](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.3) | Three published pre-releases. Alpha 3 is the most recent published package. |
+| Public baseline for this audit | [`bcb362f`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/bcb362febeeb7ce22f70d8ca3a9fda78ba63292c) | BP01–BP03 merged. Subsequent verified changes are tracked on [`main`](https://github.com/AreXoN-Labs/arexon-ai-framework/commits/main/). A merge does not publish an archive. |
+| Lite development evidence | [PR #19](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/19), [`2e8c49b`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/2e8c49b8d1fa874731062eb92165c8d2046a335a) | The reviewed evidence for the 840-resource Lite build, including the latest retained local checks. |
+| Accepted local macOS arm64 installation | `0.1.0a9`, [installation qualification](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm01-local-qualification.md) | The accepted installation and the later isolated test build share a version label and have different wheel digests. Both are local Alpha evidence. |
+
+## Foundation and qualification packages
+
+| Package | Observed delivery and limits |
+| --- | --- |
+| BP01 | Published Alpha 1. Trusted wheel lifecycle and runtime diagnostics. [Acceptance](bp01-acceptance.md) |
+| BP02 | Published Alpha 2. Typed contracts, default-deny grants and a scoped POSIX source backend. [Acceptance](bp02-acceptance.md) |
+| BP03 | Published Alpha 3. Explicit hierarchy and inert skill and agent metadata inspection. [Implementation evidence](bp03.md) |
+| BP04 | Development project-state, evidence and local storage paths. FILE and SQLite evidence is scoped to the exercised backends and runtimes. [PR #11](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/11) |
+| BP05 | Development installed local MVP, bounded context and read-only native pilot. Published Alpha 3 predates this support. [Local MVP evidence](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm-01-local-mvp.md) |
+| BP06 | Development task transitions and verification bound to review evidence. Live independent-review coverage is partial. [PR #12](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/12) |
+| BP07 | Development scoped Git privacy preview and mandatory profile rules. The preview has a finite inventory and scope. [PR #13](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/13) |
+| BP08 | Development offline evidence gate for page receipts. Integrated public and multi-platform qualification remains open. [PR #14](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/14) |
+
+## Lite execution
+
+Codex owns task execution, native approvals, instruction precedence and the
+conversation. Deterministic local selection delivers bounded text support and
+required rules for admitted requests. Project-local MCP exposes optional
+support through the client. A simple task can stay on the native path without
+a delegated agent or review. If optional support is unavailable, the user
+retains a direct native Codex path. Memory is opt-in and uses cited sources
+with freshness checks. Passive telemetry reads bounded session observations
+without requesting a model turn.
+
+The observed native client was Codex CLI 0.179.0 on macOS arm64. The interactive
+MCP connection and observed invocation have separate evidence from the retained
+App Server transport checks. Configured availability alone does not demonstrate
+use. Effective instruction coverage for unobserved configurations and desktop
+GUI qualification remain open. [Daily Codex integration](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/development/daily-codex.md) · [Local project guide](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/user/codex-project.md)
+
+## Capability register and qualification
+
+The [87-capability research catalog](../research/unified-capabilities/unified-capability-catalog.md)
+describes the requirements. The [development register](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/capability-progress.md)
+tracks implementation, formal qualification, platform scope and comparative
+evidence as separate axes. See its [machine-readable CSV](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/capability-progress.csv)
+and the [104-area comparative matrix](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/functional-comparison.md).
+
+The retained macOS scope records PASS for 10 of the 18 SM01_CORE capabilities
+(UCF-006, 011, 012, 019, 052, 053, 056, 065, 068 and 069). Eight retain local
+limitations. Formal qualification for all 18 and all 36 OPTIONAL_LOCAL
+capabilities remains PARTIAL. The [local qualification report](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm01-local-qualification.md#retained-macos-qualification-follow-up)
+lists observed entry points and unresolved criteria. Public Lite distribution,
+publisher signing and broader platform qualification require separate evidence.
+
+## Tests and performance
+
+- **Published BP03 smoke.** Verified the released macOS archive against the tag's
+  SHA256SUMS and the enclosed wheel against its result manifest. On macOS arm64
+  with CPython 3.14.11, isolated install, version, runtime inspection, supplied
+  skill listing and uninstall all completed successfully. [Release assets and checksums](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.3)
+- **Lite regression.** The retained macOS arm64 run for `2e8c49b` collected 905
+  cases with CPython 3.14.11. This includes source and admitted-package checks,
+  checks on the current isolated 840-resource build, and the previous-to-current
+  lifecycle. Results were 902 passed, three Windows-specific skips and zero
+  failures. The earlier 654-resource regression has its own artifact and is
+  outside this count. [Retained qualification](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm01-local-qualification.md#retained-macos-qualification-follow-up)
+- **Historical comparisons.** The native comparison observed the 27 planned
+  Codex, ECC and AreXoN trial slots under the recorded client configuration. The
+  report records excluded observations and measurement limitations. These
+  comparisons predate the current installed a9. [Trial report](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/observed-client-comparison.md)
+
+One historical three-session project sequence per arm reported the following
+parent-session totals. Metered time included observed setup and save costs and
+has a lower bound for first-session setup. The comparison excludes independent
+grading time. Child overlap was unresolved. [Continuity benchmark](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/execution-efficiency.md#native-project-continuity-benchmark)
+
+| Arm | Parent tokens | Metered seconds | Fixed checks |
+| --- | ---: | ---: | ---: |
+| Codex | 2,412,545 | 409.752 | 20/20 |
+| Codex + ECC | 2,446,120 | 429.026 | 20/20 |
+| Codex + AreXoN Lite | 2,713,757 | 447.474 | 20/20 |
+
+This sample establishes observed outcomes for the specified tasks. General
+token savings and speedups remain unverified. Passive totals belong to the
+observed sessions and may be UNKNOWN where the client supplies no measurement.

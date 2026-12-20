@@ -6,6 +6,10 @@ may have its own costs and terms. No provider, editor, hosted control plane,
 subscription, account, global skill installation or private project is required by
 the offline core. See [ADRs 001–003](adrs/README.md) and [source evidence](evidence-register.csv).
 
+This document records the system design baseline. See the
+[public verification record](../../reports/public-status.md#lite-execution) for
+the accepted Lite execution path and its observed implementation limits.
+
 ## Deployment and responsibility
 
 One trusted per-user CLI application loads original vetted core modules. It uses

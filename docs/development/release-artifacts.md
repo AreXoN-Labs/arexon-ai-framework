@@ -39,5 +39,7 @@ publisher authentication is promised by a checksum.
 
 Future accepted versions repeat this procedure. Publication is an externally
 performed maintainer action, not an automatic framework update or grant.
-The current BP02 candidate remains in PR artifacts until owner acceptance; only
-accepted BP01 is released by this task.
+The published GitHub pre-releases cover BP01–BP03. Use the exact tagged checkout
+and release manifests for each package. Local Lite builds and merged development
+source have their own evidence. See [public status](../reports/public-status.md).
+Official Releases require separate owner approval.

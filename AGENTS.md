@@ -59,6 +59,9 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and
    own work. Delegate only that review when needed; no blanket agent fan-out.
 6. Publish sanitized work on a topic branch and open a PR. Respect all effective
    rulesets and required checks. Do not bypass protections, push to `main`, or
-   enable auto-merge. Owner approval is required before merging the Stage 00 PR.
-7. Update the changelog, roadmap, report and checkpoint. Stop at explicit owner
-   gates; completion requires evidence and acceptance, not just written plans.
+   enable auto-merge. Merge verified stages through their PRs after required
+   tests, independent review, and security and publication review. Official
+   Releases require separate owner approval.
+7. Update the public README, changelog, roadmap, guides, capability records
+   and qualification evidence at every verified stage. Keep the evidence and
+   checkpoint tied to the exact revision and current publication channel.

@@ -14,7 +14,9 @@
    or update a PR using the existing pull request template.
 8. Inspect actual check names and results, mergeability, effective rules and base
    freshness. A local success does not replace GitHub's required checks.
-9. Present the stage report to the owner. For Stage 00, stop before merging.
+9. Recheck the exact head against the current base and merge eligible PRs through
+   the protected GitHub flow. Record the merged revision and final checks.
+10. Publish the stage report. Obtain separate owner approval for an official Release.
 
 Do not disable protection, use an admin bypass, force-push protected history,
 enable auto-merge or test destructive actions on `main`. A ruleset can protect a
@@ -74,7 +76,15 @@ Every completed stage needs:
 - Appropriate tests, results with traceable evidence and known limitations.
 - Dependency/license and publication checks for affected material.
 - Changelog and roadmap updates, a PR, final-revision CI and independent review.
-- A checkpoint with remaining work, and owner acceptance where required.
+- A checkpoint with remaining work and unresolved qualification criteria.
+- A public documentation update on `main` for every verified stage, covering the
+  README, changelog, roadmap, technical and user guides, and the applicable
+  capability and qualification records. Update these in the stage PR or a
+  coordinated documentation PR. Distinguish source on `main`, published releases,
+  and local installations. Cite the tested revisions and limits.
+- Merge completed, verified work after the required checks, independent review,
+  and security and publication review. This synchronization needs no separate
+  owner sign-off. An official Release always needs separate owner approval.
 
 Use `PASS`, `PARTIAL`, `FAIL`, `BLOCKED` and `NOT_RUN` with a precise scope.
 Missing mandatory evidence prevents an overall stage PASS. Explicitly explain
