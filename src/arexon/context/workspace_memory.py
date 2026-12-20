@@ -247,31 +247,68 @@ class WorkspaceMemory:
     def remember(self, entry_id, text, *, paths, transformation='explicit-fact-v1',
                  confidence=100, parents=None):
         """Remember exact explicit text; source support remains the caller's claim."""
-        self.refresh()
-        require(type(paths) in (tuple, list) and 1 <= len(paths) <= 128,
-                'INVALID_INPUT fact source paths')
-        references = dict(self._references)
-        for path in paths:
-            portable_path(path)
-            require(path in self._ceiling, 'DENIED fact source ceiling')
-            references[_source_id(path)] = path
+        return self._remember_facts([(entry_id, text, paths, transformation, confidence, parents)])
+
+    def remember_many(self, facts):
+        """Stage explicit owner facts together using a shared source observation."""
+        require(type(facts) in (tuple, list) and 1 <= len(facts) <= 20, 'INVALID_INPUT fact batch')
+        prepared = []
+        ids = set()
+        for fact in facts:
+            require(type(fact) is dict and set(fact) == {'id', 'text', 'sources'}
+                    and type(fact['id']) is str and fact['id'] not in ids, 'INVALID_INPUT distinct facts')
+            ids.add(fact['id'])
+            prepared.append((fact['id'], fact['text'], fact['sources'], 'explicit-fact-v1', 100, None))
+        try:
+            return self._remember_facts(prepared)
+        except ContractError as error:
+            if len(prepared) == 1 or error.code != 'INCOMPLETE':
+                raise
+
+        # A combined observation can reach capacity while the ordered writes
+        # fit individually (for example a replaced fact frees an old source).
         raw = self._memory.snapshot(**self._access)
-        memory = ProjectMemory.from_snapshot(raw,
-            current_sources=strict_json(raw)['payload']['sources'], **self._access)
-        old = {row['source_id']: row for row in strict_json(raw)['payload']['sources']}
-        pins = self._pins(references, old)
+        original = ProjectMemory.from_snapshot(raw, current_sources=strict_json(raw)['payload']['sources'],
+                                               **self._access)
+        references = dict(self._references)
+        pending = set(self._pending_invalidations)
+        removed = set()
+        try:
+            for fact in prepared:
+                removed.update(self._remember_facts([fact]))
+        except BaseException:
+            self._memory, self._references, self._pending_invalidations = original, references, pending
+            raise
+        return sorted(removed)
+
+    def _remember_facts(self, facts):
+        self.refresh()
+        references = dict(self._references)
+        for _, _, paths, _, _, _ in facts:
+            require(type(paths) in (tuple, list) and 1 <= len(paths) <= 128,
+                    'INVALID_INPUT fact source paths')
+            for path in paths:
+                portable_path(path)
+                require(path in self._ceiling, 'DENIED fact source ceiling')
+                references[_source_id(path)] = path
+        raw = self._memory.snapshot(**self._access)
+        sources = strict_json(raw)['payload']['sources']
+        memory = ProjectMemory.from_snapshot(raw, current_sources=sources, **self._access)
+        pins = self._pins(references, {row['source_id']: row for row in sources})
+        removed = set()
         for pin in pins:
-            memory.set_source(pin, **self._access)
+            removed.update(memory.set_source(pin, **self._access))
         by_id = {pin['source_id']: pin for pin in pins}
-        selected = { _source_id(path) for path in paths }
-        for parent in (() if parents is None else parents):
-            entry = memory.get(parent, **self._access)
-            require(entry is not None, 'INCOMPLETE missing memory parent')
-            selected.update(row['source_id'] for row in entry['sources'])
-        removed = memory.remember(entry_id, text, sources=[by_id[key] for key in sorted(selected)],
-            transformation=transformation, confidence=confidence, parents=parents, **self._access)
+        for entry_id, text, paths, transformation, confidence, parents in facts:
+            selected = {_source_id(path) for path in paths}
+            for parent in (() if parents is None else parents):
+                entry = memory.get(parent, **self._access)
+                require(entry is not None, 'INCOMPLETE missing memory parent')
+                selected.update(row['source_id'] for row in entry['sources'])
+            removed.update(memory.remember(entry_id, text, sources=[by_id[key] for key in sorted(selected)],
+                transformation=transformation, confidence=confidence, parents=parents, **self._access))
         self._memory, self._references = memory, references
-        return removed
+        return sorted(removed)
 
     def search(self, query, *, limit=None):
         removed = self.refresh()

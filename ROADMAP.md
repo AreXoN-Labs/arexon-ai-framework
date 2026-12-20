@@ -5,6 +5,10 @@ qualifies registry-scoped passive observation and optional cited search in an
 isolated macOS installation. The controlled central installation now uses a9.
 The [central check](docs/reports/sm01-local-qualification.md#central-a9-and-passive-usage)
 covers profile compatibility, native fallback and interpretation of the log window.
+The [retained macOS qualification follow-up](docs/reports/sm01-local-qualification.md#retained-macos-qualification-follow-up)
+adds development-only batch note preparation, explicit frame rejection and
+fresh admitted package checks. Central daily use remains on the accepted a9.
+
 The [accepted a9 follow-up](docs/reports/sm01-local-qualification.md#accepted-a9-development-follow-up)
 adds a repeatable retained regression, native ordered delivery evidence and
 more precise passive observation. The remaining scoped criteria retain their

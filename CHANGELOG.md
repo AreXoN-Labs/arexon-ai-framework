@@ -6,6 +6,12 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Stage explicit project memory notes together, sharing the initial reads of
+  cited sources and checking freshness again when saving.
+- Skip optional specialist ranking when fewer than two specific terms remain.
+- Reject missing, truncated or reordered instruction frames with a typed
+  receipt error.
+
 - Run the retained SM-01 regression with explicit admitted fixtures and isolate
   the previous-to-current lifecycle tests from current installation checks.
 - Reject duplicate explicit instruction paths before task preparation takes effect.

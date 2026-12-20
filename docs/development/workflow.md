@@ -69,7 +69,9 @@ interpreters prevent source fixtures from changing a later C09 process.
 Some existing tests create their own temporary subdirectories under the native
 temporary root. Pass `--python-source` with the pinned archive to include the
 optional rebuild boundary test. The runner lists the historical 654-entry suite
-as NOT_RUN because it requires the matching source manifest. OS-specific and
+as NOT_RUN because it requires the matching source manifest. The nine
+historical passes are retained in the [native-library evidence](../reports/native-library.md).
+Current 840-entry checks require their own exact artifact. OS-specific and
 asset-dependent skips retain their reasons.
 Use the existing per-package
 qualification tools for formal package receipts and independent platform claims.

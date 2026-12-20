@@ -45,6 +45,8 @@ def shortlist(library, task, mode, *, expanded=False):
         return set(_terms(value)) - _GENERIC
 
     query = terms(positive_text(task.casefold()))
+    if len(query) < 2:
+        return []
     ranked = []
     for row in library._table.values():
         if row['kind'] != 'SKILL':
@@ -83,9 +85,12 @@ def render(context):
 def delivery_receipt(context):
     """Describe the exact prepared packet without claiming client delivery."""
     binding = context['receipt_binding']
+    frames, entries = context['instructions'], binding['entries']
+    if len(frames) != len(entries):
+        raise CompactDeliveryError('Prepared instruction count does not match the binding')
     ordered = []
     observed = set()
-    for frame, entry in zip(context['instructions'], binding['entries'], strict=True):
+    for frame, entry in zip(frames, entries):
         raw = frame['body'].encode('utf-8')
         digest = 'sha256:'+hashlib.sha256(raw).hexdigest()
         if (frame['id']!=entry['id'] or digest!=frame['sha256'] or digest!=entry['digest']
@@ -101,6 +106,16 @@ def delivery_receipt(context):
                 task_digest=context['task_digest'],policy_digest=binding['policy_digest'],
                 mandatory_aliases=aliases,instructions=ordered,packet_bytes=len(body),
                 packet_sha256='sha256:'+hashlib.sha256(body).hexdigest())
+
+
+def verify_received_packet(context, received):
+    """Compare the full received text; the caller supplies its transport evidence."""
+    receipt = delivery_receipt(context)
+    if type(received) is not str or received != render(context):
+        raise CompactDeliveryError('Received instruction text differs from the prepared packet')
+    return dict(receipt, status='RECEIVED_VERIFIED', client_delivery='EXACT_RECEIVED_TEXT',
+                model_consumption='NOT_OBSERVED')
+
 
 def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
             load_library, select_rules, without_optional=False, text_transport=False, expanded=False, with_receipt=False):

@@ -374,6 +374,69 @@ used while a changed source still fails the original ownership check.
   still need their own evidence. The 36 optional capabilities retain their
   activation rules and individual limits.
 
+## Retained macOS qualification follow-up
+
+An isolated daily-local test build used the retained CPython 3.14.11 on macOS
+arm64 and the existing 840-resource payload. Its test wheel digest was
+`sha256:020a47b4ada3385a698b584fb131a38f35ee184bce8916aee93bd6566b8db01d`.
+This build leaves the centrally accepted a9 installation selected.
+
+- Explicit owner notes can be staged together. Their cited paths share one
+  staging observation, and publication still rechecks source freshness and
+  the stored generation. Invalid input does not stage a prefix of the batch.
+  The exact single-note path remains supported on the installed a9. The
+  three-fact fixture reads its cited files twice during staging, compared with
+  six reads for separate staging. Both variants make two publication reads.
+  The byte-ceiling fallback preserves earlier sequential behavior on a staging
+  snapshot and restores that snapshot when a later fact fails. Token and
+  elapsed-time gains are unmeasured.
+- Tasks with fewer than two specific matching terms skip optional specialist
+  ranking. Mandatory rules still run. Prepared delivery rejects missing,
+  truncated and reordered frames before admitting a receipt.
+- Native Codex CLI 0.179.0 returned a versioned invalid-argument envelope, a
+  versioned callback refusal and a subsequent versioned success from the
+  isolated build. The successful packet contained both original required rule
+  bodies exactly once in order. The verifier compared the received text with
+  the complete prepared text and refused separately omitted, truncated and
+  modified text. The test requested zero model turns.
+- The retained 654-entry qualification is an exact historical result. Its
+  nine successful tests are bound to that profile's source manifest and
+  wheel. All 654 resource IDs also exist in the 840-entry manifest. Current
+  coverage uses the 840-entry installed rules, automation, ownership, paging,
+  stale decision and drift tests. The older source-bound suite remains outside
+  the current runner's denominator. Its result qualifies the historical
+  artifact, including the asset-drift and guarded external-read fixtures.
+- Available native telemetry attributes whole-session measurements to the
+  observed project and recorded client. Independent result checks remain
+  separate from completion markers. Public distribution, other platforms,
+  provider billing and unobserved managed profiles have separate evidence.
+
+### Local qualification decisions
+
+The eight local passes below retain the original behavior criteria within the
+specified macOS entry points. The existing UCF-065 and UCF-068 macOS passes remain
+in force. The formal overall status has separate evidence requirements.
+
+| Capability | Verified local macOS contract |
+| --- | --- |
+| UCF-006 | Versioned MCP response, rejection before invalid invocation, separate callback error and successful follow-up over native App Server. |
+| UCF-011 | Supported versioned local bundle accepts pinned original resources and rejects unknown fields, extra scripts and executable resources. |
+| UCF-012 | Local metadata rejects invalid names, paths, insufficient provenance and incompatible schemas. |
+| UCF-019 | Native read-only boundary and trusted local explicit grants cover default denial, scope, revocation and untrusted instruction data. |
+| UCF-052 | Positive exact received native text and independent verification of missing, reordered, truncated, modified and hash-only evidence. The verified transport scope leaves model consumption unknown. |
+| UCF-053 | Exact FILE and Git snapshots bind claimed repository, revision, path, object and bytes. Drift and wrong identity are rejected. |
+| UCF-056 | Passive native logs report observed totals, input, cache, output and timing with scope and unknowns. Cost estimates retain their estimate status. |
+| UCF-069 | A fresh process recovered only its own cited facts. Peer access, foreign roots and mismatched state identity were denied by installed-code tests. |
+
+UCF-001 retains separate writable and interactive evidence. UCF-010, UCF-044
+and UCF-051 retain unresolved effective native configuration and precedence
+outside the observed fixtures. UCF-043 still needs separate PARTIAL, BLOCKED
+and NOT_RUN outcomes, plus a verified recorded owner decision scope. UCF-059
+retains journal coverage limits across optional operations. UCF-060 needs
+distinct live identities with recorded approval. UCF-067 retains external
+rights and distribution limits. The independent automated review included the
+batch ceiling fallback, exact installed gates and original local criteria.
+
 ## Optional local order
 
 All 36 remain opt-in or context-dependent. This ordering revisits the accepted

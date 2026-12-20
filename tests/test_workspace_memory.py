@@ -76,6 +76,70 @@ class WorkspaceMemoryTests(unittest.TestCase):
         fresh.save()
         self.assertEqual([x['entry_id'] for x in self.open().search('recovery')['entries']], ['safe'])
 
+    def test_batch_reads_shared_source_once_before_publication_and_rechecks_at_save(self):
+        from arexon.context import workspace_memory
+        memory = self.open()
+        facts = [
+            dict(id='first', text='First current code fact.', sources=['code.py']),
+            dict(id='second', text='Second current code fact.', sources=['code.py']),
+            dict(id='recovery', text='Recovery uses the notes.', sources=['notes.md']),
+        ]
+        with patch.object(workspace_memory, '_read', wraps=workspace_memory._read) as observed:
+            memory.remember_many(facts)
+        self.assertCountEqual([row.args[1] for row in observed.call_args_list], [['code.py'], ['notes.md']])
+        (self.root / 'code.py').write_bytes(b'VALUE = 2\n')
+        receipt = memory.save()
+        self.assertEqual(receipt['invalidated_entry_ids'], ['first', 'second'])
+        reopened = WorkspaceMemory(self.project, self.root, self.state, **self.options)
+        self.assertEqual([row['entry_id'] for row in reopened.recall_many(
+            ['first', 'second', 'recovery'])['entries']], ['recovery'])
+
+    def test_batch_can_replace_a_source_before_adding_another_at_the_byte_ceiling(self):
+        for name in ('code.py', 'notes.md', 'extra.md'):
+            (self.root / name).write_bytes(b'123456')
+        memory = self.open(source_paths=['code.py', 'notes.md', 'extra.md'])
+        self.remember(memory, 'replace')
+        memory.save()
+        with patch('arexon.context.workspace_memory._SOURCE_LIMIT', 12):
+            memory.remember_many([
+                dict(id='replace', text='Replacement decision.', sources=['notes.md']),
+                dict(id='other', text='Separate decision.', sources=['extra.md']),
+            ])
+            self.assertEqual(memory.save()['status'], 'SAVED')
+        fresh = WorkspaceMemory(self.project, self.root, self.state,
+                                **(self.options | {'source_paths': ['code.py', 'notes.md', 'extra.md']}))
+        result = fresh.recall_many(['replace','other'])
+        self.assertEqual([row['status'] for row in result['results']], ['CURRENT','CURRENT'])
+        self.assertEqual(set(result['cited_sources'].values()), {'notes.md','extra.md'})
+
+    def test_failed_byte_ceiling_fallback_restores_the_original_staging(self):
+        for name in ('code.py', 'notes.md', 'extra.md'):
+            (self.root / name).write_bytes(b'123456')
+        memory = self.open(source_paths=['code.py', 'notes.md', 'extra.md'])
+        self.remember(memory, 'replace', 'Original decision.')
+        memory.save()
+        with patch('arexon.context.workspace_memory._SOURCE_LIMIT', 12):
+            with self.assertRaises(ContractError):
+                memory.remember_many([
+                    dict(id='replace', text='Replacement decision.', sources=['notes.md']),
+                    dict(id='other', text='', sources=['extra.md']),
+                ])
+            self.assertEqual(memory.save()['status'], 'UNCHANGED')
+        result = memory.recall('replace')
+        self.assertEqual([row['text'] for row in result['entries']], ['Original decision.'])
+        self.assertEqual(set(result['cited_sources'].values()), {'code.py'})
+
+    def test_invalid_batch_leaves_earlier_facts_unstaged(self):
+        memory = self.open()
+        facts = [
+            dict(id='first', text='Valid individual fact.', sources=['code.py']),
+            dict(id='second', text='', sources=['notes.md']),
+        ]
+        with self.assertRaises(ContractError):
+            memory.remember_many(facts)
+        self.assertEqual(memory.search('valid')['entries'], [])
+        self.assertFalse((self.state / 'memory.json').exists())
+
     def test_exact_recall_reads_only_relevant_sources_and_never_returns_stale_facts(self):
         memory = self.open()
         self.remember(memory, 'architecture', 'The original driver remains active.')

@@ -100,8 +100,8 @@
             "percent": "22.99"
           },
           "PARTIAL": {
-            "count": 65,
-            "percent": "74.71"
+            "count": 57,
+            "percent": "65.52"
           },
           "BLOCKED": {
             "count": 0,
@@ -112,8 +112,8 @@
             "percent": "0.00"
           },
           "PASS": {
-            "count": 2,
-            "percent": "2.30"
+            "count": 10,
+            "percent": "11.49"
           }
         },
         "windows": {
@@ -237,8 +237,8 @@
             "percent": "0.00"
           },
           "PARTIAL": {
-            "count": 9,
-            "percent": "100.00"
+            "count": 4,
+            "percent": "44.44"
           },
           "BLOCKED": {
             "count": 0,
@@ -249,8 +249,8 @@
             "percent": "0.00"
           },
           "PASS": {
-            "count": 0,
-            "percent": "0.00"
+            "count": 5,
+            "percent": "55.56"
           }
         },
         "windows": {
@@ -374,8 +374,8 @@
             "percent": "0.00"
           },
           "PARTIAL": {
-            "count": 7,
-            "percent": "87.50"
+            "count": 5,
+            "percent": "62.50"
           },
           "BLOCKED": {
             "count": 0,
@@ -386,8 +386,8 @@
             "percent": "0.00"
           },
           "PASS": {
-            "count": 1,
-            "percent": "12.50"
+            "count": 3,
+            "percent": "37.50"
           }
         },
         "windows": {
@@ -511,8 +511,8 @@
             "percent": "6.25"
           },
           "PARTIAL": {
-            "count": 29,
-            "percent": "90.63"
+            "count": 28,
+            "percent": "87.50"
           },
           "BLOCKED": {
             "count": 0,
@@ -523,8 +523,8 @@
             "percent": "0.00"
           },
           "PASS": {
-            "count": 1,
-            "percent": "3.13"
+            "count": 2,
+            "percent": "6.25"
           }
         },
         "windows": {
@@ -1262,17 +1262,17 @@
       "status": "PARTIAL",
       "implementation_scope": "Closed tool contracts retain typed validation and execution errors. The MCP result version is optional at the existing response-size boundary.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "Exact a9 via native Codex CLI 0.179.0 rejected invalid arguments before invocation, produced a distinct callback refusal and returned an ordered valid text response on the same connection.",
+      "qualification_scope": "Native client observed the versioned success envelope, refusal before invocation and distinct callback error on one connection.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/bp02.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/5/acceptance_criteria",
       "limitations": "Only the documented local stdio transport was exercised.",
-      "acceptance_evidence": "",
-      "independent_review_evidence": "",
+      "acceptance_evidence": "docs/reports/sm01-local-qualification.md",
+      "independent_review_evidence": "docs/reports/sm01-local-qualification.md",
       "platform_linux_status": "PARTIAL",
-      "platform_macos_status": "PARTIAL",
+      "platform_macos_status": "PASS",
       "platform_windows_status": "PARTIAL",
-      "platform_scope": "macOS arm64 retained CPython 3.14.11 and Codex CLI 0.179.0 App Server. Interactive rendering and other client transports remain separate.",
+      "platform_scope": "Retained macOS arm64, native Codex CLI 0.179.0 and exact daily-local App Server MCP result envelopes. Installed stdio validation and execution boundaries.",
       "platform_evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
       "ecc_source_records": "39",
       "ecc_parity_status": "NOT_RUN",
@@ -1343,7 +1343,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "Read-only exact recall and optional lexical search revalidate only the cited lineage of matching project facts. Whole-scope search remains available.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "Selective recall suppressed stale fixtures and kept peer state isolated. Three independently sourced memory preparations were separately reopened with exact citation sets and unchanged source pins.",
+      "qualification_scope": "Installed three-fact test shared the staging read per source and separately rechecked before publication. Exact recall, stale suppression and cross-project refusal passed.",
       "last_package": "INTENSIVE-03",
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/intensive-03.md;docs/reports/intensive-03.json;",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/8/acceptance_criteria",
@@ -1402,13 +1402,13 @@
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md;docs/reports/intensive-core.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json;docs/reports/bp03.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/10/acceptance_criteria",
       "limitations": "Verified resource bytes do not establish effectiveness of every resource or third-party bundle compatibility.",
-      "acceptance_evidence": "",
-      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md",
+      "acceptance_evidence": "docs/reports/sm01-local-qualification.md",
+      "independent_review_evidence": "docs/reports/sm01-local-qualification.md",
       "platform_linux_status": "PARTIAL",
-      "platform_macos_status": "PARTIAL",
+      "platform_macos_status": "PASS",
       "platform_windows_status": "PARTIAL",
-      "platform_scope": "Retained Python3.14.11 macOS arm64, exact admitted96-file candidate; real local FILE/SQLite/lifecycle where tested, not full platform support.",
-      "platform_evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md",
+      "platform_scope": "Retained macOS arm64, supported local versioned bundle manifest intake with pinned original resources and executable/field denial.",
+      "platform_evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-core.md;docs/reports/sm01-local-qualification.md",
       "ecc_source_records": "748",
       "ecc_parity_status": "NOT_RUN",
       "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv",
@@ -1429,13 +1429,13 @@
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json;docs/reports/sm-01-local-mvp.md;docs/reports/sm-01-local-mvp.json;docs/reports/bp05-authoring-11.md;docs/reports/bp05-authoring-11.json;docs/development/macos-pilot.md;docs/reports/bp05-authoring-10.md;docs/reports/bp05-authoring-10.json;docs/reports/bp05-authoring-09.md;docs/reports/bp05-authoring-09.json;docs/development/client-comparison.md;docs/reports/bp05-authoring-08.md;docs/reports/bp05-authoring-08.json;docs/development/bp05-hybrid-selection.md;docs/reports/bp05-authoring-07.md;docs/reports/bp05-authoring-07.json;docs/reports/bp05-authoring-07-errors.json;docs/reports/bp05-authoring-06.md;docs/reports/bp05-authoring-06.json;docs/reports/bp05-authoring-05.md;docs/reports/bp05-authoring-05.json;docs/reports/bp05-authoring-04.md;docs/reports/bp05-authoring-04.json;docs/reports/bp05-authoring-03.md;docs/reports/bp05-authoring-03.json;docs/reports/bp05-authoring-02.md;docs/reports/foundation-limitations.json",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/11/acceptance_criteria",
       "limitations": "Content correctness and the frozen semantic selection targets remain independent of metadata validation.",
-      "acceptance_evidence": "",
-      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md",
+      "acceptance_evidence": "docs/reports/sm01-local-qualification.md",
+      "independent_review_evidence": "docs/reports/sm01-local-qualification.md",
       "platform_linux_status": "NOT_RUN",
-      "platform_macos_status": "PARTIAL",
+      "platform_macos_status": "PASS",
       "platform_windows_status": "NOT_RUN",
-      "platform_scope": "Actual retained3.14.11 macOS arm64 candidate native FILE/SQLite/operator/lifecycle subset; generic client/platform/full capability acceptance remains incomplete.",
-      "platform_evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/sm-01-local-mvp.md",
+      "platform_scope": "Retained macOS arm64, local versioned skill and agent metadata, paths, origin and required license checks within supported intake.",
+      "platform_evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/sm-01-local-mvp.md;docs/reports/sm01-local-qualification.md",
       "ecc_source_records": "48",
       "ecc_parity_status": "NOT_RUN",
       "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv",
@@ -1618,13 +1618,13 @@
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/bp02.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/18/acceptance_criteria",
       "limitations": "The host still enforces native permissions. General sandbox enforcement is outside the product.",
-      "acceptance_evidence": "",
-      "independent_review_evidence": "",
+      "acceptance_evidence": "docs/reports/sm01-local-qualification.md",
+      "independent_review_evidence": "docs/reports/sm01-local-qualification.md",
       "platform_linux_status": "PARTIAL",
-      "platform_macos_status": "PARTIAL",
+      "platform_macos_status": "PASS",
       "platform_windows_status": "PARTIAL",
-      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
-      "platform_evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
+      "platform_scope": "Retained macOS arm64, explicit scoped local grants, default denial, revocation and untrusted input. Native Codex retains its own sandbox and approvals.",
+      "platform_evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json;docs/reports/sm01-local-qualification.md",
       "ecc_source_records": "65",
       "ecc_parity_status": "NOT_RUN",
       "ecc_evidence_path": "docs/reports/ecc-parity-progress.csv",
@@ -2504,17 +2504,17 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "A scoped text body and receipt verify exact frames and required aliases. Lite abstains at an ambiguous specialist cutoff while retaining mandatory guidance. Original-frame paging remains optional.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "Native a9 returned two mandatory project bodies intact and in dependency order, once each, in one packet. Prepared frame regressions retain exact identities; model consumption remains unknown.",
+      "qualification_scope": "Native CLI returned two complete required rules in dependency order. A verifier compared exact received text and rejected truncated, missing and changed text. Prepared frame regressions also cover reordered frames.",
       "last_package": "DAILY-CODEX-LOCAL",
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json;docs/reports/daily-01.md;docs/reports/daily-01.json;docs/development/daily-codex.md;docs/reports/sm-01-local-mvp.md;docs/reports/sm-01-local-mvp.json;docs/reports/bp05-authoring-11.md;docs/reports/bp05-authoring-11.json;docs/development/macos-pilot.md;docs/reports/bp05-authoring-10.md;docs/reports/bp05-authoring-10.json;docs/reports/bp05-authoring-09.md;docs/reports/bp05-authoring-09.json;docs/development/client-comparison.md;docs/reports/bp05-authoring-08.md;docs/reports/bp05-authoring-08.json;docs/development/bp05-hybrid-selection.md;docs/reports/bp05-authoring-07.md;docs/reports/bp05-authoring-07.json;docs/reports/bp05-authoring-07-errors.json;docs/reports/bp05-authoring-06.md;docs/reports/bp05-authoring-06.json;docs/reports/bp05-authoring-05.md;docs/reports/bp05-authoring-05.json;docs/reports/bp05-authoring-04.md;docs/reports/bp05-authoring-04.json;docs/reports/bp05-authoring-03.md;docs/reports/bp05-authoring-03.json;docs/reports/bp05-authoring-02.md;docs/reports/foundation-limitations.json",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/51/acceptance_criteria",
       "limitations": "Delivery bytes and instructions actually applied are separate measurements.",
-      "acceptance_evidence": "",
-      "independent_review_evidence": "docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md",
+      "acceptance_evidence": "docs/reports/sm01-local-qualification.md",
+      "independent_review_evidence": "docs/reports/sm01-local-qualification.md",
       "platform_linux_status": "NOT_RUN",
-      "platform_macos_status": "PARTIAL",
+      "platform_macos_status": "PASS",
       "platform_windows_status": "NOT_RUN",
-      "platform_scope": "macOS arm64 retained3.14.11 and existing Codex0.177.4 task API/local session observations only.",
+      "platform_scope": "Retained macOS arm64, exact prepared and actual received MCP text through Codex CLI 0.179.0, with missing, reordered, truncated and changed cases checked. Client compliance remains separate.",
       "platform_evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/daily-01.md",
       "ecc_source_records": "1",
       "ecc_parity_status": "NOT_RUN",
@@ -2536,12 +2536,12 @@
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/bp02.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/52/acceptance_criteria",
       "limitations": "Large single views and nonlocal Git objects still have explicit coverage limits.",
-      "acceptance_evidence": "",
-      "independent_review_evidence": "",
+      "acceptance_evidence": "docs/reports/sm01-local-qualification.md",
+      "independent_review_evidence": "docs/reports/sm01-local-qualification.md",
       "platform_linux_status": "PARTIAL",
-      "platform_macos_status": "PARTIAL",
+      "platform_macos_status": "PASS",
       "platform_windows_status": "BLOCKED",
-      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_scope": "Retained macOS arm64, same-handle local FILE and claimed Git repository/revision/path/blob/bytes checks, with drift refused before exposing a snapshot.",
       "platform_evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
       "ecc_source_records": "32",
       "ecc_parity_status": "NOT_RUN",
@@ -2558,7 +2558,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "Cited facts retain source fingerprints and relative paths. Batched recall links per-fact status to affected shared sources.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "The exact CLI and MCP results exposed relevant citations, and the controlled fixture verified inherited provenance and one read per shared path.",
+      "qualification_scope": "Installed batch fact staging preserves citations and has a contained fallback under the existing source-byte ceiling. A failed stage cannot publish an accepted prefix.",
       "last_package": "ALPHA-LOCAL",
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/53/acceptance_criteria",
@@ -2585,7 +2585,7 @@
       "status": "IN_PROGRESS",
       "implementation_scope": "Read-only retrieval suppresses stale data and leaves unrelated facts usable. Batched recall distinguishes changed or missing cited paths from unknown decision IDs.",
       "qualification_status": "PARTIAL",
-      "qualification_scope": "The a9 candidate checks matching cited sources in one generation, suppresses stale matches and rejects concurrent fact withdrawal. Existing full-scope source invalidation remains covered.",
+      "qualification_scope": "In the admitted batch fixture a changed source made both affected facts stale and preserved the independent current fact. Read-back did not alter persisted state.",
       "last_package": "ALPHA-LOCAL",
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intelligent-rules.md;docs/reports/intelligent-rules.json;docs/reports/intensive-01.md;docs/reports/intensive-01.json",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/54/acceptance_criteria",
@@ -2617,12 +2617,12 @@
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/intensive-02.md;docs/reports/daily-01.md;docs/reports/daily-01.json;docs/development/daily-codex.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/55/acceptance_criteria",
       "limitations": "Billing, incomplete logs, all-agent overlap and unseen activity remain unknown.",
-      "acceptance_evidence": "",
-      "independent_review_evidence": "docs/reports/daily-01.md",
+      "acceptance_evidence": "docs/reports/sm01-local-qualification.md",
+      "independent_review_evidence": "docs/reports/sm01-local-qualification.md",
       "platform_linux_status": "NOT_RUN",
-      "platform_macos_status": "PARTIAL",
+      "platform_macos_status": "PASS",
       "platform_windows_status": "NOT_RUN",
-      "platform_scope": "macOS arm64 retained3.14.11 and existing Codex0.177.4 task API/local session observations only.",
+      "platform_scope": "Retained macOS arm64, passive native local JSONL token observation and explicit unknown or estimated values, cache scope, and auxiliary-session separation.",
       "platform_evidence_paths": "docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/daily-01.md;docs/reports/sm01-local-qualification.md",
       "ecc_source_records": "141",
       "ecc_parity_status": "NOT_RUN",
@@ -2968,12 +2968,12 @@
       "evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/bp04.md;docs/reports/foundation-limitations.json;docs/specification/stage-05/foundation-implementation-backlog.md;docs/reports/bp04-fs-p03-a.md",
       "acceptance_locator": "docs/research/unified-capabilities/capability-catalog.json#/68/acceptance_criteria",
       "limitations": "State migration beyond the admitted local macOS namespace and unattended workspace access remain unqualified.",
-      "acceptance_evidence": "",
-      "independent_review_evidence": "",
+      "acceptance_evidence": "docs/reports/sm01-local-qualification.md",
+      "independent_review_evidence": "docs/reports/sm01-local-qualification.md",
       "platform_linux_status": "BLOCKED",
-      "platform_macos_status": "PARTIAL",
+      "platform_macos_status": "PASS",
       "platform_windows_status": "BLOCKED",
-      "platform_scope": "Bounded package observations only; no full UCF/OS support. macOS BP04 uses admitted local3.54 control; hosted3.50 state blocked. Windows native SQLite research is separate from safe source/state backend.",
+      "platform_scope": "Retained macOS arm64, canonical project roots, isolated SQLite state and explicit cited project memory. Unrelated projects cannot open the same private state.",
       "platform_evidence_paths": "docs/reports/sm01-local-qualification.md;docs/reports/daily-codex-qualification.md;docs/reports/local-alpha-qualification.md;docs/reports/bp04-integrity-platforms.json;docs/reports/foundation-limitations.json",
       "ecc_source_records": "126",
       "ecc_parity_status": "NOT_RUN",

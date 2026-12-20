@@ -131,8 +131,37 @@ class NativeSourceHelpers(unittest.TestCase):
         self.assertEqual(proof['client_delivery'],'NOT_OBSERVED')
         self.assertTrue(proof['mandatory_aliases'])
         self.assertNotIn('body',proof['instructions'][0])
-        context['instructions'][0]['body']='Edited.'
-        with self.assertRaises(support.CompactDeliveryError):support.delivery_receipt(context)
+        from copy import deepcopy
+        for change in ('missing', 'truncated', 'reordered'):
+            changed = deepcopy(context)
+            if change == 'missing':
+                changed['instructions'].pop()
+            elif change == 'truncated':
+                changed['instructions'][0]['body'] = changed['instructions'][0]['body'][:-1]
+            else:
+                changed['instructions'][:2] = reversed(changed['instructions'][:2])
+            with self.subTest(change=change), self.assertRaises(support.CompactDeliveryError):
+                support.delivery_receipt(changed)
+
+    def test_observed_packet_verification_requires_exact_received_text(self):
+        support=daily.load('test_received_receipt',ROOT/'tools/task_support.py')
+        context,body=daily.startup_support(support,self.app,self.root,'Review the README read-only.',
+            sources=['README.md'],technologies=[],custom_rules=[],minimum=None,without_optional=True,with_receipt=True)
+        proof=support.verify_received_packet(context, body)
+        self.assertEqual(proof['status'], 'RECEIVED_VERIFIED')
+        self.assertEqual(proof['client_delivery'], 'EXACT_RECEIVED_TEXT')
+        self.assertEqual(proof['model_consumption'], 'NOT_OBSERVED')
+        for received in ('', body[:-1], body.replace('End of AreXoN guidance.', 'Different frame.'), body+'\n'):
+            with self.subTest(length=len(received)), self.assertRaises(support.CompactDeliveryError):
+                support.verify_received_packet(context, received)
+
+    def test_generic_prompt_needs_no_optional_metadata_scan(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        support=daily.load('test_support_generic',ROOT/'tools/task_support.py')
+        table=Mock()
+        self.assertEqual(support.shortlist(SimpleNamespace(_table=table), 'Check code.', 'SMART'), [])
+        table.values.assert_not_called()
 
     def test_deep_keeps_required_packet_when_advisory_guidance_overflows(self):
         support = daily.load('test_daily_support_limit', ROOT/'tools/task_support.py')

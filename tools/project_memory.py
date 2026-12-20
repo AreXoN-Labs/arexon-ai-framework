@@ -51,7 +51,11 @@ def remember(memory, path):
             or not isinstance(fact['sources'],list) or not 1<=len(fact['sources'])<=24):
             raise ValueError('Invalid or duplicate explicit fact')
         entries.add(fact['id'])
-        memory.remember(fact['id'],fact['text'],paths=fact['sources'])
+    if hasattr(memory, 'remember_many'):
+        memory.remember_many(facts)
+    else:
+        for fact in facts:
+            memory.remember(fact['id'],fact['text'],paths=fact['sources'])
     return memory.save()
 
 
