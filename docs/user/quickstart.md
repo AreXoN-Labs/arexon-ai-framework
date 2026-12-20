@@ -5,11 +5,9 @@ accepted [SM-01 DEV/MVP scope](../planning/local-macos-mvp-simplification.md).
 Keep normal macOS and Codex permissions. No ECC installation, second computer,
 VM, additional model API or system Python change is required.
 
-This is an operator-provided local candidate, not an official public Release.
-It requires the existing qualified CPython 3.14.11 runtime and a reviewed checkout.
-The runtime is not included in the wheel. An unattended runtime download/install
-is not available; the proposed PBS distribution remains BLOCKED. This guide does
-not ask the user to compile Python or substitute another interpreter.
+The local candidate requires the qualified CPython 3.14.11 runtime and a reviewed
+checkout. Obtain the wheel and its provenance separately. Use the
+[published Alpha 3 guide](../user-guide/installation.md) for the public archive.
 
 ## Install the exact candidate
 
@@ -19,15 +17,16 @@ Use absolute paths for `AREXON_PYTHON` (the qualified interpreter),
 trusted project). Its installation parent must already exist and be owned by you.
 These are local shell variables, not public settings or credentials.
 
-Use `0.1.0a5` with the `alpha-local` recipe. Set `AREXON_WHEEL_SHA256` to the
-`sha256:` value from the [qualification record](../reports/local-alpha-qualification.md).
-The checksum identifies the tested artifact and is separate from publisher authentication.
+Use the `daily-local` recipe for a9. Set `AREXON_WHEEL_SHA256` from the receipt
+for the exact reviewed wheel. The [qualification report](../reports/sm01-local-qualification.md)
+records both the accepted local a9 and later development test artifacts. Match
+the digest for your intended artifact because they share a version label.
 
 ```sh
 shasum -a 256 "$AREXON_WHEEL"
 "$AREXON_PYTHON" -I -S -B "$AREXON_CHECKOUT/tools/lifecycle.py" install \
   --wheel "$AREXON_WHEEL" --sha256 "$AREXON_WHEEL_SHA256" \
-  --target "$AREXON_APP" --payload-profile alpha-local
+  --target "$AREXON_APP" --payload-profile daily-local
 ```
 
 Proceed only when the exact checksum matches. The installer checks the closed
@@ -75,12 +74,12 @@ native CLI session whose standard input accepts a task. When the scope changes,
 request support again with the current paths. Optional `prepare` can materialize
 owned guidance and an inspectable job. Read all required instruction pages.
 
-The [project MCP host](../development/local-automation.md) provides catalog,
-preparation, paged context and cited-memory tools over stdio. Four actual installed
-process-pipe integration tests passed. Native Codex MCP negotiation and automatic
-end-to-end use are **NOT_RUN**; this host has not been activated in the owner's
-Codex configuration. Use the existing handoff route until that integration is
-tested. Do not retry a refused platform operation through another launcher.
+For ordinary interactive Codex startup, see [project-local MCP configuration](codex-project.md).
+Codex CLI 0.179.0 negotiated the Lite connection and the session log recorded a
+real support call. Effective availability and use depend on the trusted client
+configuration and the task. Native Codex can continue if optional support is
+unavailable. The [on-demand tools](../development/local-automation.md) are
+available through a separately scoped local host.
 
 ## Memory, state and measurements
 

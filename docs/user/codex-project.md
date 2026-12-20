@@ -1,6 +1,7 @@
 # Use AreXoN Lite in a local Codex project
 
-The `daily-local` candidate exposes one local `arexon_support` tool. Codex
+The `daily-local` candidate exposes `arexon_support` for text guidance and can
+expose `arexon_memory` when memory is explicitly enabled. Codex
 continues to discover the project's own `AGENTS.md` and native skills and runs
 the task under its existing permissions. Once Codex trusts the project and
 loads its configuration, it starts the AreXoN stdio server on demand. The tool
@@ -13,9 +14,10 @@ Memory is an explicit opt-in and uses the existing source-cited project store.
 1. Use the already admitted CPython 3.14.11 interpreter and install the
    exact daily-local wheel in a new owned path from the reviewed checkout. Set
    `AREXON_WHEEL` to the artifact and `AREXON_WHEEL_SHA256` to the
-   `sha256:` value in the [daily qualification record](../reports/daily-codex-qualification.md).
-   This profile is `daily-local`. The accepted installation can stay installed.
-   The [a7 evidence](../reports/sm01-local-qualification.md#local-alpha-010a7) records the current local candidate.
+   `sha256:` value for the exact build in the [local qualification report](../reports/sm01-local-qualification.md).
+   Use the `daily-local` profile. The accepted installation can stay installed.
+   Match the intended wheel by digest because more than one test artifact carries
+   the local a9 version label.
 
    ```sh
    "$AREXON_PYTHON" -I -S -B tools/lifecycle.py install \
