@@ -9,6 +9,8 @@ The format follows the principles of Keep a Changelog. The project intends to us
 - Refresh cited workspace memory from scoped source metadata without
   serializing the full fact snapshot. Fresh FILE reads and stale-fact checks
   still run for each refresh.
+- Reconstruct retained facts with a single aggregate capacity check and copy
+  only the fresh fact bodies selected for a bounded lexical response.
 - Add explicit local NTFS source snapshots and inventory to trusted Windows
   operations. Keep separate source and state grants and the existing daily host scope.
 - Identify Lite development wheels as `0.1.0a10.dev0` with a local source label.

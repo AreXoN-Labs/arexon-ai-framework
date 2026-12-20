@@ -124,6 +124,24 @@ class ProjectMemory:
         establish that a factual claim is supported by those sources.
         """
         self._access(project_id, current_scope)
+        value = self._validated_entry(entry_id, text, sources, transformation, confidence, parents)
+        old = self._entries.get(entry_id)
+        if old == value:
+            return []
+        require(old is not None or len(self._entries) < self._max_entries,
+                'INCOMPLETE entry capacity')
+        retained = [item for key, item in self._entries.items() if key != entry_id] + [value]
+        self._text_capacity(retained)
+        self._checkpoint_capacity(self._sources.values(), retained)
+        removed = self._invalidate([entry_id] if old else [])
+        self._entries[entry_id] = value
+        return [key for key in removed if key != entry_id]
+
+    def _text_capacity(self, entries):
+        size = sum(len(item['text'].encode('utf-8')) for item in entries)
+        require(size <= self._max_text_bytes, 'INCOMPLETE text capacity')
+
+    def _validated_entry(self, entry_id, text, sources, transformation, confidence, parents):
         _name(entry_id)
         _name(transformation)
         canonical(text)  # Reject malformed Unicode and custom Python values safely.
@@ -155,23 +173,9 @@ class ProjectMemory:
             if parent not in seen:
                 seen.add(parent)
                 pending.extend(self._entries[parent]['parents'])
-        value = dict(entry_id=entry_id, text=text, sources=sorted(pins, key=lambda p:p['source_id']),
-                     parents=sorted(parents), transformation=transformation, confidence=confidence,
-                     project_id=self._project, permission_scope=self._scope)
-        value['text_digest'] = identity(text)
-        old = self._entries.get(entry_id)
-        if old == value:
-            return []
-        require(old is not None or len(self._entries) < self._max_entries,
-                'INCOMPLETE entry capacity')
-        size = sum(len(item['text'].encode('utf-8')) for key, item in self._entries.items()
-                   if key != entry_id) + len(text.encode('utf-8'))
-        require(size <= self._max_text_bytes, 'INCOMPLETE text capacity')
-        self._checkpoint_capacity(self._sources.values(),
-                                  [item for key, item in self._entries.items() if key != entry_id] + [value])
-        removed = self._invalidate([entry_id] if old else [])
-        self._entries[entry_id] = value
-        return [key for key in removed if key != entry_id]
+        return dict(entry_id=entry_id, text=text, sources=sorted(pins, key=lambda p:p['source_id']),
+                    parents=sorted(parents), transformation=transformation, confidence=confidence,
+                    project_id=self._project, permission_scope=self._scope, text_digest=identity(text))
 
     def get(self, entry_id, *, project_id, current_scope):
         self._access(project_id, current_scope)
@@ -185,7 +189,7 @@ class ProjectMemory:
         _name(entry_id)
         return self._invalidate([entry_id] if entry_id in self._entries else [])
 
-    def search(self, query, *, limit=None, project_id, current_scope):
+    def _ranked_ids(self, query, *, limit, project_id, current_scope):
         self._access(project_id, current_scope)
         canonical(query)
         require(type(query) is str and len(query.encode('utf-8')) <= 4096,
@@ -202,17 +206,29 @@ class ProjectMemory:
         else:
             self._misses += 1
             ranked = []
+            query_terms = set(terms)
             for entry_id, value in self._entries.items():
-                score = len(set(terms).intersection(_terms(value['text'])))
+                score = len(query_terms.intersection(_terms(value['text'])))
                 if score:
                     ranked.append((-score, entry_id))
             ids = tuple(eid for _, eid in sorted(ranked)[:limit])
         self._cache[key] = ids
         while len(self._cache) > self._max_cache:
             self._cache.popitem(last=False)
+        return ids, hit
+
+    def search(self, query, *, limit=None, project_id, current_scope):
+        ids, hit = self._ranked_ids(query, limit=limit, project_id=project_id, current_scope=current_scope)
         return dict(entries=[_copy(self._entries[eid]) for eid in ids], cache_hit=hit,
                     retrieval='DETERMINISTIC_LEXICAL', current_authority='NOT_ADMITTED',
                     client_delivery='UNKNOWN', native_token_usage=None)
+
+    def _cited_candidates(self, query, *, project_id, current_scope):
+        """Return ranked fact IDs and detached pins, without copying fact bodies."""
+        ids, _ = self._ranked_ids(query, limit=self._max_entries,
+                                  project_id=project_id, current_scope=current_scope)
+        return [(entry_id, tuple(pin.copy() for pin in self._entries[entry_id]['sources']))
+                for entry_id in ids]
 
     def _source_pins(self, *, project_id, current_scope):
         self._access(project_id, current_scope)
@@ -272,9 +288,9 @@ class ProjectMemory:
         require(len({pin['source_id'] for pin in stored}) == len(stored), 'CONFLICT duplicate source')
         require(sorted(stored, key=lambda p:p['source_id']) == sorted(fresh, key=lambda p:p['source_id']),
                 'DRIFT snapshot source freshness')
-        access = dict(project_id=project_id, current_scope=current_scope)
-        for source in fresh:
-            memory.set_source(source, **access)
+        # Pins are already independently validated and unique. This is a new
+        # private instance, so no established facts or cache entries can change.
+        memory._sources = {source['source_id']: source for source in fresh}
         require(type(payload['entries']) is list and len(payload['entries']) <= memory._max_entries,
                 'INVALID_INPUT snapshot entries')
         pending = {}
@@ -296,6 +312,11 @@ class ProjectMemory:
             require(bool(ready), 'INCOMPLETE missing or cyclic snapshot parents')
             for key in ready:
                 value = pending.pop(key)
-                memory.remember(key, value['text'], sources=value['sources'], parents=value['parents'],
-                                transformation=value['transformation'], confidence=value['confidence'], **access)
+                memory._entries[key] = memory._validated_entry(
+                    key, value['text'], value['sources'], value['transformation'],
+                    value['confidence'], value['parents'])
+        # Capacity grows monotonically during reconstruction. Check the same
+        # bounds once before publishing the private instance to the caller.
+        memory._text_capacity(memory._entries.values())
+        memory._checkpoint_capacity(memory._sources.values(), memory._entries.values())
         return memory
