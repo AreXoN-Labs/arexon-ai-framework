@@ -52,7 +52,10 @@ class LocalDeliveryTests(unittest.TestCase):
         wheel=self.directory/'fixture.whl'
         wheel.write_bytes(b'wheel fixture')
         destination=self.directory/'unsigned.json'
-        with patch.object(release,'_lifecycle',return_value=SimpleNamespace(read_wheel=lambda *_args,**_kwargs:None)):
+        release_lifecycle = SimpleNamespace(
+            read_wheel=lambda *_args, **_kwargs: None,
+            wheel_version=lambda *_args, **_kwargs: '0.1.0a9')
+        with patch.object(release,'_lifecycle',return_value=release_lifecycle):
             result=release.prepare_signing_request(wheel,'1'*40,destination)
             prior=destination.read_bytes()
             with self.assertRaises(FileExistsError):
@@ -60,6 +63,19 @@ class LocalDeliveryTests(unittest.TestCase):
         self.assertEqual(result['provenance'],'CALLER_SUPPLIED_REVISION_NOT_VERIFIED')
         self.assertEqual(json.loads(prior)['revision'],'1'*40)
         self.assertEqual(destination.read_bytes(),prior)
+
+    def test_release_request_rejects_development_versions(self):
+        release = tool('macos_release')
+        wheel = self.directory / 'development.whl'
+        wheel.write_bytes(b'wheel fixture')
+        destination = self.directory / 'unsigned.json'
+        lifecycle = SimpleNamespace(
+            read_wheel=lambda *_args, **_kwargs: None,
+            wheel_version=lambda *_args, **_kwargs: '0.1.0a10.dev0+g0123456789ab')
+        with patch.object(release, '_lifecycle', return_value=lifecycle):
+            with self.assertRaisesRegex(ValueError, 'development artifact'):
+                release.prepare_signing_request(wheel, '1' * 40, destination)
+        self.assertFalse(destination.exists())
 
     def test_runtime_choices_only_select_the_standard_framework(self):
         release=tool('macos_release')

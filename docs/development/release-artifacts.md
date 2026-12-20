@@ -44,6 +44,17 @@ Development source and installed Lite builds have separate evidence. See
 [public status](../reports/public-status.md). An official Release always needs
 separate owner approval.
 
+## Development build identity
+
+`0.1.0a9` identifies the retained accepted local app. The next development
+base is `0.1.0a10.dev0`. The admitted local builder adds a PEP 440 local label
+`+g<12 hex>` when the copied inputs match one Git tree, or `+d<16 hex>` from
+their digest when they do not. Retain the build output with the full Git SHA
+when available, the source fingerprint and the wheel SHA-256. A missing Git
+match is recorded as `null`. The wheel checksum also distinguishes rebuilt
+bytes produced from the same source. The local signing-request command rejects
+development versions. [PEP 440 version specification](https://packaging.python.org/en/latest/specifications/version-specifiers/)
+
 ## macOS arm64 public intake preparation
 
 Keep Python and AreXoN as separately authenticated artifacts. The candidate

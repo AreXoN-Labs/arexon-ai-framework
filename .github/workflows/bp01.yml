@@ -11,7 +11,7 @@ jobs:
   product:
     name: bp04 / ${{ matrix.os }} / Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -37,9 +37,12 @@ jobs:
         run: |
           python -I -S -B tests/test_qualification_gate.py
           python -I -S -B -O tests/test_qualification_gate.py
+      - name: Prepare the isolated interpreter with digest-verified upstream SQLite
+        shell: bash
+        run: python -I -S -B tools/hosted_sqlite_runtime.py --work-dir "$RUNNER_TEMP/arexon-bp04-runtime" --github-env "$GITHUB_ENV"
       - name: Verify actual interpreter, build and test installed BP04 and BP01-BP03 regressions
         shell: bash
-        run: python -I -S tools/ci.py --work-dir .local/bp01-ci
+        run: '"$BP04_PYTHON" -I -S tools/ci.py --work-dir .local/bp01-ci --backend-wheel "$BP04_BUILD_BACKEND"'
       - name: Research exact SQLite native helpers without product admission
         if: matrix.python == '3.14.11'
         shell: bash

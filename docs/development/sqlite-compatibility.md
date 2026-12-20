@@ -6,6 +6,27 @@ capability checks. This document proposes a bounded way to qualify older native
 builds, not an exception that declares them safe. No system library is replaced.
 No architecture component, record, interface, table or ADR is added or removed.
 
+
+## Hosted BP04 product runtime
+
+The hosted matrix prepares isolated interpreter inputs for BP04 without
+changing the product minimum. POSIX compiles the digest-pinned SQLite 3.55.0
+amalgamation into the matching pinned CPython source build. Windows copies the
+hosted x64 interpreter and checks the location and digest of the official
+SQLite DLL inside that copy. Neither input replaces the system interpreter or
+the stock runner SQLite used for the separate historical experiments. The
+workflow checks the loaded source ID, provider version and the explicitly
+compiled POSIX options. The native source and runtime licenses remain separate
+from the AreXoN wheel. [SQLite 3.55.0 source identity](https://sqlite.org/releaselog/3_55_0.html)
+
+The Windows product path is for locally attached NTFS and an operator-admitted
+owner-only directory. It holds directory handles across the namespace, rejects
+reparse points and verifies the owner and protected DACL at private directory
+boundaries. It does not expose a generic Windows source reader. Scope still
+requires a trusted host that excludes hostile same-user writers. The
+[qualification PR](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/21)
+records executed checks and their limits.
+
 ## Why the current product refuses stock runtimes
 
 [Stage05 technology policy](../specification/stage-05/technology-qualification.md)

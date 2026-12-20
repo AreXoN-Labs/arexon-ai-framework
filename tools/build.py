@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -25,6 +26,39 @@ def clean_environment(temp):
     result.update(HOME=str(temp),USERPROFILE=str(temp),TMPDIR=str(temp),TMP=str(temp),TEMP=str(temp),
                   SOURCE_DATE_EPOCH='1767225600',SETUPTOOLS_USE_DISTUTILS='local')
     return result
+
+
+def source_provenance(repository, staged_source, names):
+    """Match the copied bytes to one Git tree, even if a concurrent edit occurs."""
+    fingerprint = hashlib.sha256()
+    blobs = {}
+    for name in sorted(names):
+        raw = (staged_source / name).read_bytes()
+        fingerprint.update(name.encode() + b'\0' + hashlib.sha256(raw).digest())
+        blobs[name] = hashlib.sha1(f'blob {len(raw)}\0'.encode() + raw, usedforsecurity=False).hexdigest()
+    revision = None
+    try:
+        candidate = subprocess.run(
+            ['git', '-C', str(repository), 'rev-parse', '--verify', 'HEAD'],
+            check=True, capture_output=True, timeout=15, text=True).stdout.strip()
+        if re.fullmatch(r'[0-9a-f]{40}', candidate):
+            listing = subprocess.run(
+                ['git', '-C', str(repository), 'ls-tree', '-r', '-z', candidate],
+                check=True, capture_output=True, timeout=15).stdout
+            entries = {}
+            for row in listing.split(b'\0'):
+                if not row:
+                    continue
+                metadata, path = row.split(b'\t', 1)
+                mode, kind, object_id = metadata.decode('ascii').split()
+                name = path.decode('utf-8', errors='surrogateescape')
+                if name in blobs and mode in ('100644', '100755') and kind == 'blob':
+                    entries[name] = object_id
+            if entries == blobs:
+                revision = candidate
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    return dict(source_revision=revision, source_fingerprint='sha256:' + fingerprint.hexdigest())
 
 
 def build(backend_wheel, work, *, profile='bp04'):
@@ -47,13 +81,23 @@ def build(backend_wheel, work, *, profile='bp04'):
     for relative in sorted(files):
         target=source/'src'/relative;target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(REPO/'src'/relative,target)
-    for name in ('pyproject.toml','README.md','LICENSE'):shutil.copyfile(REPO/name,source/name)
-    if profile != 'daily-local':
-        for path, anchor in ((source/'pyproject.toml','version = "'), (source/'src/arexon/__init__.py',"__version__ = '")):
-            text=path.read_text()
-            previous=anchor+lifecycle.DAILY_VERSION
-            if text.count(previous)!=1:raise ValueError('Historical build version source drift')
-            path.write_text(text.replace(previous,anchor+lifecycle.payload_version(profile),1))
+    root_files = ('pyproject.toml', 'README.md', 'LICENSE')
+    for name in root_files:
+        shutil.copyfile(REPO / name, source / name)
+    names = (*root_files, *(f'src/{name}' for name in files))
+    provenance = source_provenance(REPO, source, names)
+    version = lifecycle.payload_version(profile)
+    if profile == 'daily-local' and '.dev' in version:
+        revision = provenance['source_revision']
+        suffix = 'g' + revision[:12] if revision else 'd' + provenance['source_fingerprint'][7:23]
+        version += '+' + suffix
+    for path, anchor in ((source / 'pyproject.toml', 'version = "'),
+                         (source / 'src/arexon/__init__.py', "__version__ = '")):
+        text = path.read_text()
+        previous = anchor + lifecycle.DAILY_VERSION
+        if text.count(previous) != 1:
+            raise ValueError('Build version source drift')
+        path.write_text(text.replace(previous, anchor + version, 1))
     runner=work/'build_backend.py'
     runner.write_text('import sys,os\nsys.dont_write_bytecode=True\nsys.path.insert(0,sys.argv[1])\nos.chdir(sys.argv[2])\nfrom setuptools.build_meta import build_wheel\nprint(build_wheel(sys.argv[3],config_settings={"--global-option":["--no-user-cfg"]}))\n')
     result=subprocess.run([sys.executable,'-I','-S',str(runner),str(backend),str(source),str(output)],
@@ -64,7 +108,8 @@ def build(backend_wheel, work, *, profile='bp04'):
     if len(wheels)!=1:raise ValueError('Expected exactly one wheel')
     wheel=wheels[0];digest='sha256:'+hashlib.sha256(wheel.read_bytes()).hexdigest()
     lifecycle.read_wheel(wheel,digest,profile=profile)
-    return {'wheel':str(wheel),'sha256':digest,'bytes':wheel.stat().st_size,'runtime_dependencies':0,'payload_profile':profile}
+    return {'wheel':str(wheel),'sha256':digest,'bytes':wheel.stat().st_size,
+            'runtime_dependencies':0,'payload_profile':profile,'version':version, **provenance}
 
 
 def main():

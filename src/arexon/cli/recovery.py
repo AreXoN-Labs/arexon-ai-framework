@@ -69,14 +69,17 @@ class ProjectRecovery:
     def read_manifest(self,snapshot):
         """Read only the explicit snapshot's bounded original manifest via C02."""
         from arexon.readers.snapshot import _read
-        from arexon.state import _directory
+        from arexon.state import _directories, _read_state_file
         import os
         from arexon.contracts.validation import strict_json
-        snapshot=Path(snapshot).absolute();directory=_directory(snapshot,True);os.close(directory)
+        snapshot=Path(snapshot).absolute()
         sd=identity({'purpose':'snapshot-manifest','project_id':self.project['project_id'],'snapshot':str(snapshot)})
-        key=('source.read','backup.json',sd)
+        action = 'state.read' if os.name == 'nt' else 'source.read'
+        key=(action,'backup.json',sd)
         with TrustedOperation(project=self.project,root=snapshot,actor=ACTOR,grants=[key],host_ceiling=[key],policy_digest=POLICY,config_digest=CONFIG,deadline_ms=30000) as op:
-            op.require(op.authorize(*key),*key);raw=_read(op,('backup.json',),4096)
+            op.require(op.authorize(*key),*key)
+            with _directories((snapshot, True)) as (directory,):
+                raw = _read_state_file(directory, 'backup.json', 4096) if os.name == 'nt' else _read(op,('backup.json',),4096)
         manifest=strict_json(raw)
         if type(manifest) is not dict or set(manifest)!={'format_version','project_id','database_digest','bytes','objects','scope'} or manifest.get('project_id')!=self.project['project_id']:raise ContractError('DENIED')
         return manifest

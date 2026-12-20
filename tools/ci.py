@@ -153,7 +153,9 @@ def execute(args,work,artifacts):
     for name in ['pyproject.toml','README.md','LICENSE']+['src/'+n for n in files]:
         source_identity.update(name.encode()+b'\0'+hashlib.sha256((REPO/name).read_bytes()).digest())
     result={'status':tests['status'],'scope':'BP01 actual applicable product cases only; no full framework/client/security certification',
-            'package_source_fingerprint_sha256':source_identity.hexdigest(),'package_version':lifecycle.VERSION,'python':runtime['python_version'],'implementation':runtime['implementation'],
+            'package_source_fingerprint_sha256':source_identity.hexdigest(),
+            'package_source_revision':built['source_revision'],'build_input_fingerprint':built['source_fingerprint'],
+            'package_version':built['version'],'python':runtime['python_version'],'implementation':runtime['implementation'],
             'os':platform.system(),'os_release':platform.release(),'architecture':platform.machine(),
             'wheel_name':wheel.name,'wheel_sha256':built['sha256'],'wheel_bytes':built['bytes'],
             'installed_logical_bytes':installed_bytes,'runtime_dependencies':0,'build_backend':'setuptools84.2.1 (build-only; vendors separately licensed)',

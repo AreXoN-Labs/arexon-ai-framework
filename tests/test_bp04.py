@@ -17,14 +17,19 @@ def build_witness(test):
     with sqlite3.connect(':memory:',autocommit=True) as con:
         return SQLiteBuild(con.execute('SELECT sqlite_source_id()').fetchone()[0],[r[0] for r in con.execute('PRAGMA compile_options')])
 
-@unittest.skipUnless(os.name=='posix','BLOCKED: Windows safe state namespace backend unavailable')
+def create_owned_parent(parent):
+    from arexon.state import _directories, _owned_mkdir
+    with _directories((parent.parent, False)) as (base,):
+        _owned_mkdir(base, parent.name)
+
+
 class StoreTests(unittest.TestCase):
     def test_create_and_read_private_project_store(self):
         from arexon.state import ProjectStore, plan
         from arexon.policies import TrustedOperation
         from arexon.contracts.validation import identity
         with tempfile.TemporaryDirectory(dir=os.environ['AREXON_TEST_TEMP']) as temp:
-            base=Path(temp).resolve();root=base/'source';root.mkdir();parent=base/'owned';parent.mkdir(mode=0o700)
+            base=Path(temp).resolve();root=base/'source';root.mkdir();parent=base/'owned';create_owned_parent(parent)
             build=build_witness(self)
             project=example('Project');scope=plan(project,root,parent/'state',actor='fixture:operator',policy_digest='sha256:'+'1'*64,config_digest='sha256:'+'2'*64,build=build)
             grants=[(action,project['project_id'],identity(scope)) for action in ('state.create','state.read','state.write')]
@@ -45,12 +50,11 @@ from arexon.contracts.validation import ContractError,identity
 from arexon.policies import TrustedOperation
 from arexon.state import ProjectStore,plan,verify_backup,restore,append_intent,restore_intent,backup_intent
 
-@unittest.skipUnless(os.name=='posix','BLOCKED: Windows safe state namespace backend unavailable')
 class StateBehavior(unittest.TestCase):
     def setUp(self):
         self.build=build_witness(self)
         self.temp=tempfile.TemporaryDirectory(dir=os.environ['AREXON_TEST_TEMP']);self.addCleanup(self.temp.cleanup)
-        self.base=Path(self.temp.name).resolve();self.root=self.base/'source';self.root.mkdir();self.parent=self.base/'owned';self.parent.mkdir(mode=0o700)
+        self.base=Path(self.temp.name).resolve();self.root=self.base/'source';self.root.mkdir();self.parent=self.base/'owned';create_owned_parent(self.parent)
         self.target=self.parent/'state';self.project=example('Project');self.scope=plan(self.project,self.root,self.target,actor='fixture:operator',policy_digest='sha256:'+'1'*64,config_digest='sha256:'+'2'*64,build=self.build);self.sd=identity(self.scope)
         self.grants=[(a,self.project['project_id'],self.sd) for a in ('state.create','state.read','state.write')]
         self.backup=self.parent/'backup';self.grants.append(('state.create','backup-'+identity(str(self.backup))[7:],self.sd))
@@ -78,8 +82,13 @@ class StateBehavior(unittest.TestCase):
         with self.assertRaises(ContractError) as caught:callback()
         self.assertEqual(caught.exception.code,code)
     def test_exact_schema_and_project_metadata(self):
-        self.assertEqual((self.target/'state.sqlite3').stat().st_mode&0o777,0o600)
-        self.assertEqual(self.target.stat().st_mode&0o777,0o700)
+        if os.name == 'nt':
+            from arexon.state import _directories, _private_file, _state_member
+            with _directories((self.target, True)) as (namespace,):
+                self.assertTrue(_private_file(_state_member(namespace, 'state.sqlite3')))
+        else:
+            self.assertEqual((self.target/'state.sqlite3').stat().st_mode&0o777,0o600)
+            self.assertEqual(self.target.stat().st_mode&0o777,0o700)
         self.assertEqual((REPO/'src/arexon/state/001-initial.sql').read_bytes(),(REPO/'docs/specification/stage-05/sql/001-initial.sql').read_bytes())
         status=self.store.inspect(self.read);self.assertEqual(status['records'],1);self.assertEqual(status['historical_eligibility'],'UNVERIFIED')
         self.assertEqual(self.store.get(self.read,self.project['record_id']),self.project)
@@ -118,8 +127,14 @@ class StateBehavior(unittest.TestCase):
         with sqlite3.connect(self.target/'state.sqlite3',autocommit=True) as con:con.execute('CREATE TABLE intruder(x)')
         original=(self.target/'state.sqlite3').read_bytes();self.assertCode('DRIFT',lambda:self.store.inspect(self.read));self.assertEqual((self.target/'state.sqlite3').read_bytes(),original)
     def test_namespace_swap_and_sidecar_links(self):
-        moved=self.parent/'moved';self.target.rename(moved);self.target.mkdir(mode=0o700)
-        self.assertCode('DRIFT',lambda:self.store.inspect(self.read));self.target.rmdir();moved.rename(self.target)
+        moved=self.parent/'moved'
+        if os.name == 'nt':
+            with self.assertRaises(PermissionError):
+                self.target.rename(moved)
+            self.assertFalse(moved.exists())
+        else:
+            self.target.rename(moved);self.target.mkdir(mode=0o700)
+            self.assertCode('DRIFT',lambda:self.store.inspect(self.read));self.target.rmdir();moved.rename(self.target)
         (self.target/'state.sqlite3-journal').symlink_to(self.root/'canary')
         self.assertCode('INCOMPLETE',lambda:self.store.inspect(self.read));self.assertFalse((self.root/'canary').exists())
     def test_database_symlink_and_hardlink_reject(self):
@@ -242,7 +257,12 @@ class StateBehavior(unittest.TestCase):
                 yield con
                 self.target.rename(self.parent/'moved');self.target.mkdir(mode=0o700)
         with patch.object(self.store,'_connection',drift_after_query):
-            self.assertCode('DRIFT',lambda:self.store.get(self.read,self.project['record_id']))
+            if os.name == 'nt':
+                with self.assertRaises(PermissionError):
+                    self.store.get(self.read,self.project['record_id'])
+                self.assertFalse((self.parent/'moved').exists())
+            else:
+                self.assertCode('DRIFT',lambda:self.store.get(self.read,self.project['record_id']))
     def test_operation_envelope_refs_require_exact_edges(self):
         record=example('OperationEnvelope');record['project_id']=self.project['project_id'];record['record_refs']=[self.project['record_id']]
         record['records']=[];record['page']=None;record['next_cursor']=None;record['data_digest']=identity({'records':[],'page':None,'next_cursor':None})
@@ -448,8 +468,13 @@ class StateBehavior(unittest.TestCase):
             self.assertEqual(child.returncode,5,'Another process acquired the live writer lock')
 
     def test_source_root_swap_rejects_old_scope(self):
-        self.root.rename(self.base/'old-source');self.root.mkdir()
-        self.assertCode('DRIFT',lambda:self.store.inspect(self.read))
+        if os.name == 'nt':
+            with self.assertRaises(PermissionError):
+                self.root.rename(self.base/'old-source')
+            self.assertFalse((self.base/'old-source').exists())
+        else:
+            self.root.rename(self.base/'old-source');self.root.mkdir()
+            self.assertCode('DRIFT',lambda:self.store.inspect(self.read))
 
     def test_skill_dependency_requires_exact_record_edge(self):
         source=example('Source');self.append(source)
@@ -466,10 +491,52 @@ class StateBehavior(unittest.TestCase):
 @unittest.skipUnless(os.name=='nt','N/A: Windows-specific backend denial')
 class WindowsState(unittest.TestCase):
     def test_no_path_fallback(self):
-        with self.assertRaises(ContractError) as caught:__import__('arexon.state',fromlist=['_directory'])._directory(Path('C:/owned'))
-        self.assertEqual(caught.exception.code,'UNAVAILABLE')
+        from arexon.state import _directory
+        for path in (r'\\server\share\owned', r'\\.\C:\owned',
+                     r'C:\owned:stream', r'C:\owned\NUL'):
+            with self.subTest(path=path), self.assertRaises(ContractError):
+                _directory(Path(path), True)
 
-@unittest.skipUnless(os.name=='posix','BLOCKED: Windows safe state namespace backend unavailable')
+        import subprocess
+        from arexon.state import _directories, _directory_identity, _owned_mkdir
+
+        with tempfile.TemporaryDirectory(dir=os.environ['AREXON_TEST_TEMP']) as temporary:
+            base = Path(temporary).resolve()
+            project_root = base / 'project'
+            project_root.mkdir()
+            private = base / 'private'
+            broad = base / 'broad'
+            with _directories((base, False)) as (parent,):
+                _owned_mkdir(parent, private.name)
+                _owned_mkdir(parent, broad.name)
+            subprocess.run(
+                ['icacls', str(broad), '/grant', '*S-1-1-0:(OI)(CI)RX'],
+                check=True, capture_output=True, timeout=10)
+            with self.assertRaises(ContractError):
+                _directory(broad, True)
+
+            alias = base / 'junction'
+            subprocess.run(
+                [os.environ['COMSPEC'], '/d', '/c', 'mklink', '/J', str(alias), str(private)],
+                check=True, capture_output=True, timeout=10)
+            with self.assertRaises(ContractError):
+                _directory(alias, True)
+            alias.rmdir()
+
+            project = example('Project')
+            state = ('state.read', project['project_id'], 'sha256:' + '3' * 64)
+            source = ('source.read', 'example.txt', 'sha256:' + '4' * 64)
+            with TrustedOperation(project=project, root=project_root, actor='fixture:operator',
+                                  grants=(state, source), host_ceiling=(state, source),
+                                  policy_digest='sha256:' + '1' * 64,
+                                  config_digest='sha256:' + '2' * 64) as op:
+                op.require(op.authorize(*state), *state)
+                self.assertEqual(_directory_identity(op._state_root), op._root_identity)
+                with self.assertRaises(ContractError) as caught:
+                    op.require(op.authorize(*source), *source)
+                self.assertEqual(caught.exception.code, 'UNAVAILABLE')
+
+
 class InstalledCLI(unittest.TestCase):
     setUp=StateBehavior.setUp
     assertCode=StateBehavior.assertCode

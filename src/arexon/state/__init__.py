@@ -2,10 +2,11 @@
 
 SQLite reopens canonical paths: the operator must exclude hostile same-user/native
 writers to the private namespace and its ancestors. This is not a custom safe VFS.
-Windows and network filesystems have not been qualified. No arbitrary DB imports.
+Only the current local filesystem profile is admitted. No arbitrary DB imports.
 """
 from contextlib import contextmanager, ExitStack
 from datetime import datetime, timezone
+from functools import cache
 import hashlib
 import os
 from pathlib import Path
@@ -80,7 +81,251 @@ class SQLiteBuild:
 def _identity(info):return (info.st_dev,info.st_ino)
 
 
+def _windows_component(name):
+    if (not re.fullmatch(r'[A-Za-z0-9_. -]+', name) or name.endswith(('.', ' '))
+            or re.fullmatch(r'(?i:CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])', name.split('.')[0])):
+        _fail()
+    return name
+
+
+@cache
+def _windows_backend():
+    return _WindowsState()
+
+
+class _WindowsState:
+    """Hold each NTFS ancestor against rename and inspect the opened objects.
+
+    The caller still excludes hostile processes running as the same user.
+    SQLite owns its usual native VFS and opens names inside the pinned namespace.
+    """
+
+    def __init__(self):
+        import ctypes as c
+        from ctypes import wintypes as w
+
+        self.c, self.w = c, w
+        kernel = c.WinDLL('kernel32', use_last_error=True)
+        advapi = c.WinDLL('advapi32', use_last_error=True)
+        ptr, dword, boolean = c.c_void_p, w.DWORD, w.BOOL
+        outptr, outdword = c.POINTER(ptr), c.POINTER(dword)
+
+        def bind(library, name, result, *args):
+            function = getattr(library, name)
+            function.argtypes, function.restype = args, result
+            return function
+
+        self.open_file = bind(kernel, 'CreateFileW', ptr, w.LPCWSTR, dword, dword, ptr, dword, dword, ptr)
+        self.close_handle = bind(kernel, 'CloseHandle', boolean, ptr)
+        self.get_attributes = bind(kernel, 'GetFileInformationByHandleEx', boolean, ptr, c.c_int, ptr, dword)
+        self.create_directory = bind(kernel, 'CreateDirectoryW', boolean, w.LPCWSTR, ptr)
+        self.drive_type = bind(kernel, 'GetDriveTypeW', w.UINT, w.LPCWSTR)
+        self.final_name = bind(kernel, 'GetFinalPathNameByHandleW', dword, ptr, w.LPWSTR, dword, dword)
+        self.volume_info = bind(kernel, 'GetVolumeInformationW', boolean, w.LPCWSTR, w.LPWSTR, dword,
+                                outdword, outdword, outdword, w.LPWSTR, dword)
+        self.local_free = bind(kernel, 'LocalFree', ptr, ptr)
+        process = bind(kernel, 'GetCurrentProcess', ptr)
+        open_token = bind(advapi, 'OpenProcessToken', boolean, ptr, dword, outptr)
+        get_token = bind(advapi, 'GetTokenInformation', boolean, ptr, c.c_int, ptr, dword, outdword)
+        self.equal_sid = bind(advapi, 'EqualSid', boolean, ptr, ptr)
+        sid_string = bind(advapi, 'ConvertSidToStringSidW', boolean, ptr, outptr)
+        self.security_info = bind(advapi, 'GetSecurityInfo', dword, ptr, c.c_int, dword,
+                                  outptr, outptr, outptr, outptr, outptr)
+        self.get_ace = bind(advapi, 'GetAce', boolean, ptr, dword, outptr)
+        self.descriptor_control = bind(advapi, 'GetSecurityDescriptorControl', boolean, ptr,
+                                       c.POINTER(w.WORD), outdword)
+        self.convert = bind(advapi, 'ConvertStringSecurityDescriptorToSecurityDescriptorW',
+                            boolean, w.LPCWSTR, dword, outptr, outdword)
+
+        token = ptr()
+        if not open_token(process(), 8, c.byref(token)):
+            raise c.WinError(c.get_last_error())
+        try:
+            size = dword()
+            get_token(token, 1, None, 0, c.byref(size))  # TokenUser
+            if not 0 < size.value <= 4096:
+                _fail('UNAVAILABLE')
+            self.token_user = c.create_string_buffer(size.value)
+            if not get_token(token, 1, self.token_user, size.value, c.byref(size)):
+                raise c.WinError(c.get_last_error())
+            self.user_sid = ptr.from_buffer(self.token_user).value
+            sid = ptr()
+            if not sid_string(self.user_sid, c.byref(sid)):
+                raise c.WinError(c.get_last_error())
+            try:
+                self.user_text = c.wstring_at(sid)
+            finally:
+                self.local_free(sid)
+        finally:
+            self.close_handle(token)
+
+    def validate_private(self, handle, *, protected=False):
+        c = self.c
+        owner, acl, descriptor = (c.c_void_p() for _ in range(3))
+        status = self.security_info(handle, 1, 5, c.byref(owner), None,
+                                    c.byref(acl), None, c.byref(descriptor))
+        try:
+            if status or not owner.value or not acl.value or not self.equal_sid(owner, self.user_sid):
+                _fail()
+            if protected:
+                control, revision = self.w.WORD(), self.w.DWORD()
+                if not self.descriptor_control(descriptor, c.byref(control), c.byref(revision)) or not control.value & 0x1000:
+                    _fail()
+            size = c.c_ushort.from_address(acl.value + 2).value
+            count = c.c_ushort.from_address(acl.value + 4).value
+            if size < 8 or not 1 <= count <= 32:
+                _fail()
+            for index in range(count):
+                ace = c.c_void_p()
+                if not self.get_ace(acl, index, c.byref(ace)):
+                    _fail()
+                # Ordinary ACCESS_ALLOWED_ACE only, with SID immediately after mask.
+                if not acl.value + 8 <= ace.value <= acl.value + size - 16:
+                    _fail()
+                length = c.c_ushort.from_address(ace.value + 2).value
+                if (c.c_ubyte.from_address(ace.value).value != 0
+                        or not 16 <= length <= acl.value + size - ace.value
+                        or 16 + 4 * c.c_ubyte.from_address(ace.value + 9).value != length
+                        or not self.equal_sid(ace.value + 8, self.user_sid)):
+                    _fail()
+        finally:
+            if descriptor.value:
+                self.local_free(descriptor)
+
+    @contextmanager
+    def attributes(self, directory):
+        c, w = self.c, self.w
+
+        class SecurityAttributes(c.Structure):
+            _fields_ = [('size', w.DWORD), ('descriptor', c.c_void_p), ('inherit', w.BOOL)]
+
+        descriptor = c.c_void_p()
+        inheritance = 'OICI' if directory else ''
+        sddl = f'O:{self.user_text}D:P(A;{inheritance};FA;;;{self.user_text})'
+        if not self.convert(sddl, 1, c.byref(descriptor), None):
+            raise c.WinError(c.get_last_error())
+        try:
+            attrs = SecurityAttributes(c.sizeof(SecurityAttributes), descriptor, False)
+            yield c.byref(attrs)
+        finally:
+            self.local_free(descriptor)
+
+    def open(self, path, *, directory=False, private=False, read=False, create=None):
+        c, w = self.c, self.w
+        # Data/list access participates in Windows share checks, unlike metadata-only opens.
+        access = 0x81 | (0x20000 if private else 0)  # LIST_DIRECTORY or READ_DATA, READ_ATTRIBUTES, READ_CONTROL
+        access |= 0x80000000 if read else 0
+        access |= 0x40000000 if create is not None else 0
+        options = 0x00200000 | (0x02000000 if directory else 0)
+        handle = self.open_file(str(path), access, 3, create, 1 if create is not None else 3, options, None)
+        if handle == c.c_void_p(-1).value:
+            code = c.get_last_error()
+            if code in (2, 3):
+                raise FileNotFoundError(str(path))
+            if code in (80, 183):
+                raise FileExistsError(str(path))
+            raise c.WinError(code)
+        try:
+            tag = (w.DWORD * 2)()
+            if (not self.get_attributes(handle, 9, tag, c.sizeof(tag))
+                    or tag[0] & 0x440 or bool(tag[0] & 0x10) != directory):
+                _fail()  # Reparse and device entries are never used.
+            final_name = c.create_unicode_buffer(512)
+            count = self.final_name(handle, final_name, len(final_name), 0)
+            if (not 0 < count < len(final_name)
+                    or final_name.value.casefold() != (r'\\?' + '\\' + str(path)).casefold()):
+                _fail('DRIFT')
+            if private:
+                self.validate_private(handle, protected=directory)
+            return handle
+        except BaseException:
+            self.close_handle(handle)
+            raise
+
+    def identity(self, handle):
+        c = self.c
+
+        class FileId(c.Structure):
+            _fields_ = [('volume_serial', c.c_uint64), ('identifier', c.c_ubyte * 16)]
+
+        value = FileId()
+        if not self.get_attributes(handle, 18, c.byref(value), c.sizeof(value)):
+            raise c.WinError(c.get_last_error())
+        return (f'{value.volume_serial:016x}', bytes(value.identifier).hex())
+
+    def directory(self, path, private):
+        path = Path(path)
+        # Reject UNC, devices, DOS aliases and alternate data streams.
+        if (not path.is_absolute() or re.fullmatch(r'[A-Za-z]:\\', path.anchor) is None
+                or len(str(path)) > 240):
+            _fail()
+        for part in path.parts[1:]:
+            _windows_component(part)
+        fs = self.c.create_unicode_buffer(16)
+        if (self.drive_type(path.anchor) != 3 or not self.volume_info(path.anchor, None, 0, None, None, None, fs, len(fs))
+                or fs.value != 'NTFS'):
+            _fail('UNAVAILABLE')
+        handles = []
+        current = Path(path.anchor)
+        try:
+            handles.append(self.open(current, directory=True, private=private and current == path))
+            for part in path.parts[1:]:
+                current /= part
+                handles.append(self.open(current, directory=True, private=private and current == path))
+            return _WindowsDirectory(self, path, handles)
+        except BaseException:
+            for handle in reversed(handles):
+                self.close_handle(handle)
+            raise
+
+
+class _WindowsDirectory:
+    def __init__(self, backend, path, handles):
+        self.backend, self.path, self.handles = backend, path, handles
+
+    def close(self):
+        for handle in reversed(self.handles):
+            self.backend.close_handle(handle)
+        self.handles.clear()
+
+    def identity(self):
+        return self.backend.identity(self.handles[-1])
+
+    def file_info(self, name):
+        path = self.path / _windows_component(name)
+        handle = self.backend.open(path, private=True)
+        try:
+            return os.stat(path, follow_symlinks=False)
+        finally:
+            self.backend.close_handle(handle)
+
+    def file(self, name, *, create=False):
+        import msvcrt
+
+        path = self.path / _windows_component(name)
+        if create:
+            with self.backend.attributes(False) as attrs:
+                handle = self.backend.open(path, private=True, create=attrs)
+        else:
+            handle = self.backend.open(path, private=True, read=True)
+        try:
+            return msvcrt.open_osfhandle(handle, os.O_BINARY | (os.O_WRONLY if create else os.O_RDONLY))
+        except BaseException:
+            self.backend.close_handle(handle)
+            raise
+
+    def mkdir(self, name):
+        with self.backend.attributes(True) as attrs:
+            if not self.backend.create_directory(str(self.path / _windows_component(name)), attrs):
+                code = self.backend.c.get_last_error()
+                if code == 183:
+                    raise FileExistsError(name)
+                raise self.backend.c.WinError(code)
+
+
 def _directory(path, private=False):
+    if os.name == 'nt':
+        return _windows_backend().directory(path, private)
     if os.name!='posix' or not hasattr(os,'O_NOFOLLOW') or os.open not in os.supports_dir_fd:_fail('UNAVAILABLE')
     path=os.fspath(path)
     if not os.path.isabs(path) or len(path)>2048:_fail()
@@ -98,6 +343,57 @@ def _directory(path, private=False):
         raise
 
 
+def _close_directory(directory):
+    if os.name == 'nt':
+        directory.close()
+    else:
+        os.close(directory)
+
+
+def _directory_identity(directory):
+    return directory.identity() if os.name == 'nt' else _identity(os.fstat(directory))
+
+
+def _owned_mkdir(directory, name):
+    if os.name == 'nt':
+        directory.mkdir(name)
+    else:
+        os.mkdir(name, 0o700, dir_fd=directory)
+
+
+def _list_state(directory):
+    return os.listdir(directory.path if os.name == 'nt' else directory)
+
+
+def _state_member(directory, name):
+    if os.name == 'nt':
+        return directory.file_info(name)
+    return os.stat(name, dir_fd=directory, follow_symlinks=False)
+
+
+def _state_member_exists(directory, name):
+    try:
+        if os.name == 'nt':
+            os.lstat(directory.path / _windows_component(name))
+        else:
+            os.stat(name, dir_fd=directory, follow_symlinks=False)
+    except FileNotFoundError:
+        return False
+    return True
+
+
+def _private_file(info):
+    return (stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+            and (os.name == 'nt' or info.st_uid == os.geteuid() and not stat.S_IMODE(info.st_mode) & 0o077))
+
+
+def _state_file(directory, name, create=False):
+    if os.name == 'nt':
+        return directory.file(name, create=create)
+    flags = os.O_RDWR | os.O_CREAT | os.O_EXCL if create else os.O_RDONLY
+    return os.open(name, flags | os.O_NOFOLLOW, 0o600, dir_fd=directory)
+
+
 @contextmanager
 def _directories(*paths):
     handles=[]
@@ -105,7 +401,7 @@ def _directories(*paths):
         for path,private in paths:handles.append(_directory(path,private))
         yield handles
     finally:
-        for handle in reversed(handles):os.close(handle)
+        for handle in reversed(handles):_close_directory(handle)
 
 
 def plan(project, root, target, *, actor, policy_digest=None, config_digest=None, must_be_absent=True, build=None):
@@ -122,18 +418,16 @@ def plan(project, root, target, *, actor, policy_digest=None, config_digest=None
     try:
         pfd=_directory(target.parent,True)
         # lstat must distinguish an absent entry from a broken link.
-        if must_be_absent:
-            try:os.stat(target.name,dir_fd=pfd,follow_symlinks=False)
-            except FileNotFoundError:pass
-            else:_fail('CONFLICT')
+        if must_be_absent and _state_member_exists(pfd, target.name):
+            _fail('CONFLICT')
         return dict(version='1.0',sqlite_build_digest=build.digest,project_digest=identity(project),project_id=project['project_id'],actor=actor,
-                    root_identity=list(_identity(os.fstat(rfd))),parent_identity=list(_identity(os.fstat(pfd))),
-                    root_binding=identity({'root':str(root),'identity':list(_identity(os.fstat(rfd)))}),
+                    root_identity=list(_directory_identity(rfd)),parent_identity=list(_directory_identity(pfd)),
+                    root_binding=identity({'root':str(root),'identity':list(_directory_identity(rfd))}),
                     target_digest=identity(str(target)),policy_digest=policy_digest,config_digest=config_digest,
                     changes=['new private namespace','new schema v1','initial Project revision'])
     finally:
-        os.close(rfd)
-        if pfd is not None:os.close(pfd)
+        _close_directory(rfd)
+        if pfd is not None:_close_directory(pfd)
 
 
 def _schema():return (Path(__file__).parent/'001-initial.sql').read_bytes()
@@ -170,6 +464,17 @@ def _configure(connection, writable=False):
 
 
 def _connect(path, mode):
+    if os.name != 'nt':
+        return _connect_owned(path, mode)
+    pin = _directory(Path(path).parent)
+    try:
+        return _connect_owned(path, mode, pin)
+    except BaseException:
+        _close_directory(pin)
+        raise
+
+
+def _connect_owned(path, mode, directory_pin=None):
     sqlite=_sqlite()
     with _SQLITE_FILES:
         info=os.stat(path,follow_symlinks=False)
@@ -192,9 +497,10 @@ def _connect(path, mode):
                 # zombie connection retaining a native file/lock reference.
                 for cursor in list(self._owned_cursors):cursor.close()
                 super().close()  # SQLite coordinates its own shared descriptors.
-                if registered is not None:
-                    self._owned_inode=None
-                    _release_inode(registered)
+                self._owned_inode=None
+                _release_inode(registered)
+                if directory_pin is not None:
+                    _close_directory(directory_pin)
     opened=[]
     def factory(*args,**kwargs):
         connection=ManagedConnection(*args,**kwargs)
@@ -275,7 +581,7 @@ class ProjectStore:
     def close(self):
         if not self.closed:
             self.closed=True
-            os.close(self.fd);os.close(self.parent_fd)
+            _close_directory(self.fd);_close_directory(self.parent_fd)
 
     @classmethod
     def _admit(cls, operation, target, scope, build):
@@ -292,10 +598,10 @@ class ProjectStore:
         self=object.__new__(cls);self.closed=True;self.op=operation;self.build=build;self.path=target;self.scope=strict_json(canonical(scope));self.scope_digest=identity(scope)
         self.parent_fd=_directory(target.parent,True)
         try:
-            if scope['parent_identity']!=list(_identity(os.fstat(self.parent_fd))):_fail('DRIFT')
+            if scope['parent_identity']!=list(_directory_identity(self.parent_fd)):_fail('DRIFT')
             self.fd=_directory(target,True)
-        except BaseException:os.close(self.parent_fd);raise
-        self.ns_identity=_identity(os.fstat(self.fd));self.closed=False
+        except BaseException:_close_directory(self.parent_fd);raise
+        self.ns_identity=_directory_identity(self.fd);self.closed=False
         self.epoch=uuid.uuid4().hex;self.db_identity=None
         return self
 
@@ -306,12 +612,12 @@ class ProjectStore:
         fresh=plan(operation.project,operation._root,target,actor=operation.actor,policy_digest=scope['policy_digest'],config_digest=scope['config_digest'],build=build)
         if fresh!=scope:_fail('DRIFT')
         pfd=_directory(Path(target).parent,True)
-        try:os.mkdir(Path(target).name,0o700,dir_fd=pfd)
+        try:_owned_mkdir(pfd, Path(target).name)
         except FileExistsError:_fail('CONFLICT')
-        finally:os.close(pfd)
+        finally:_close_directory(pfd)
         self=cls._admit(operation,target,scope,build)
         try:
-            fd=os.open('state.sqlite3',os.O_CREAT|os.O_EXCL|os.O_RDWR|os.O_NOFOLLOW,0o600,dir_fd=self.fd);os.close(fd)
+            os.close(_state_file(self.fd, 'state.sqlite3', create=True))
             self.db_identity=self._files(new=True)
             con=_connect(self.path/'state.sqlite3','rw')
             try:
@@ -359,18 +665,18 @@ class ProjectStore:
         if self.closed:_fail()
         self.op.check_current()
         with _directories((self.path,True),(self.path.parent,True),(self.op._root,False)) as (fresh,parent,root):
-            if _identity(os.fstat(root))!=self.op._root_identity:_fail('DRIFT')
-            if _identity(os.fstat(fresh))!=self.ns_identity or _identity(os.fstat(parent))!=_identity(os.fstat(self.parent_fd)):_fail('DRIFT')
-        names=set(os.listdir(self.fd))
+            if _directory_identity(root)!=self.op._root_identity:_fail('DRIFT')
+            if _directory_identity(fresh)!=self.ns_identity or _directory_identity(parent)!=_directory_identity(self.parent_fd):_fail('DRIFT')
+        names=set(_list_state(self.fd))
         if names-{'state.sqlite3','state.sqlite3-journal'}:_fail('DRIFT')
         # A journal is accepted only while our active writer owns the transaction.
         # An abandoned/hot journal is explicit recovery-required, never auto-repaired.
         if 'state.sqlite3-journal' in names and not getattr(self,'writing',False):_fail('INCOMPLETE')
         for name in names:
-            info=os.stat(name,dir_fd=self.fd,follow_symlinks=False)
-            if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_uid!=os.geteuid() or stat.S_IMODE(info.st_mode)&0o077:_fail()
+            info=_state_member(self.fd, name)
+            if not _private_file(info):_fail()
         with _SQLITE_FILES:
-            info=os.stat('state.sqlite3',dir_fd=self.fd,follow_symlinks=False)
+            info=_state_member(self.fd, 'state.sqlite3')
             if info.st_size>67108864:_fail()
             dbid=_identity(info)
             if self.db_identity is not None and dbid!=self.db_identity:_fail('DRIFT')
@@ -378,7 +684,7 @@ class ProjectStore:
                 # Header was admitted before a managed connection opened it.
                 # During SQLite lifetime use stat only: no open/dup/close of DB.
                 return dbid
-            fd=os.open('state.sqlite3',os.O_RDONLY|os.O_NOFOLLOW,dir_fd=self.fd)
+            fd=_state_file(self.fd, 'state.sqlite3')
             try:
                 info=os.fstat(fd)
                 if _identity(info)!=dbid or not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size>67108864:_fail()
@@ -503,33 +809,31 @@ class ProjectStore:
         try:
             with self._connection(True,read_cap=cap) as owner:
                 if owner.execute('SELECT count(*) FROM artifact_objects').fetchone()[0] or owner.execute("SELECT count(*) FROM operations WHERE state IN ('INTENT','OBSERVED','UNKNOWN')").fetchone()[0]:_fail('INCOMPLETE')
-                os.mkdir(target.name,0o700,dir_fd=parent)
-                target_fd=_directory(target,True)
-                try:
-                    fd=os.open('state.sqlite3',os.O_CREAT|os.O_EXCL|os.O_RDWR|os.O_NOFOLLOW,0o600,dir_fd=target_fd);os.close(fd)
-                finally:os.close(target_fd)
-                with ExitStack() as connections:
-                    source=_connect(self.path/'state.sqlite3','ro');connections.callback(source.close)
-                    dest=_connect(target/'state.sqlite3','rw');connections.callback(dest.close)
-                    deadline=time.monotonic()+2
-                    def progress(*args):
-                        self._require(cap,'state.read')
-                        if time.monotonic()>deadline:_fail('CONFLICT')
-                    source.backup(dest,pages=64,progress=progress,sleep=0.01)
-                    dest.execute('BEGIN')
-                    _validate_db(dest,self.op.project,self.scope['root_binding'])
-                    dest.execute('COMMIT')
-                self.op.require(target_cap,'state.create','backup-'+identity(str(target))[7:],self.scope_digest)
-                with _SQLITE_FILES:
-                    if _LIVE_INODES.get(_identity(os.stat(target/'state.sqlite3',follow_symlinks=False))):_fail('CONFLICT')
-                    raw=(target/'state.sqlite3').read_bytes()
-                manifest={'format_version':'1.0','project_id':self.op.project['project_id'],'database_digest':identity_bytes(raw),'bytes':len(raw),'objects':[],'scope':'metadata-only; grants and eligibility not activated'}
-                mfd=os.open(str(target/'backup.json'),os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
-                try:
-                    with os.fdopen(os.dup(mfd),'wb') as stream:stream.write(canonical(manifest));stream.flush();os.fsync(stream.fileno())
-                finally:os.close(mfd)
-                return manifest
-        finally:os.close(parent)
+                _owned_mkdir(parent, target.name)
+                with _directories((target, True)) as (target_dir,):
+                    os.close(_state_file(target_dir, 'state.sqlite3', create=True))
+                    with ExitStack() as connections:
+                        source=_connect(self.path/'state.sqlite3','ro');connections.callback(source.close)
+                        dest=_connect(target/'state.sqlite3','rw');connections.callback(dest.close)
+                        deadline=time.monotonic()+2
+
+                        def progress(*args):
+                            self._require(cap,'state.read')
+                            if time.monotonic()>deadline:_fail('CONFLICT')
+
+                        source.backup(dest,pages=64,progress=progress,sleep=0.01)
+                        dest.execute('BEGIN')
+                        _validate_db(dest,self.op.project,self.scope['root_binding'])
+                        dest.execute('COMMIT')
+                    self.op.require(target_cap,'state.create','backup-'+identity(str(target))[7:],self.scope_digest)
+                    with _SQLITE_FILES:
+                        if _LIVE_INODES.get(_identity(_state_member(target_dir, 'state.sqlite3'))):_fail('CONFLICT')
+                        raw = _read_state_file(target_dir, 'state.sqlite3', 67108864)
+                    manifest={'format_version':'1.0','project_id':self.op.project['project_id'],'database_digest':identity_bytes(raw),'bytes':len(raw),'objects':[],'scope':'metadata-only; grants and eligibility not activated'}
+                    with os.fdopen(_state_file(target_dir, 'backup.json', create=True), 'wb') as stream:
+                        stream.write(canonical(manifest));stream.flush();os.fsync(stream.fileno())
+                    return manifest
+        finally:_close_directory(parent)
 
     def operation(self,cap,operation_id):
         self._require(cap,'state.read')
@@ -540,37 +844,43 @@ class ProjectStore:
             return dict(zip(('operation_id','state','result_record_id','result_revision'),row))
 
 
+def _read_state_file(directory, name, limit):
+    with os.fdopen(_state_file(directory, name), 'rb') as stream:
+        handle = stream.fileno()
+        info = os.fstat(handle)
+        if not _private_file(info) or info.st_size > limit:
+            _fail()
+        raw = stream.read(limit + 1)
+        after = os.fstat(handle)
+        stamp = lambda f: (f.st_ino, f.st_size, f.st_mtime_ns, f.st_ctime_ns)
+        if len(raw) > limit or stamp(info) != stamp(after):
+            _fail('DRIFT')
+        return raw
+
+
 def _backup_bytes_unlocked(target,manifest,project_id):
     """Closed snapshot intake shared by verify and restore, after exact admission."""
     fd=_directory(target,True)
     try:
-        if set(os.listdir(fd))!={'state.sqlite3','backup.json'}:_fail('DRIFT')
-        data={}
-        for name,limit in (('state.sqlite3',67108864),('backup.json',1048576)):
-            handle=os.open(name,os.O_RDONLY|os.O_NOFOLLOW,dir_fd=fd)
-            try:
-                info=os.fstat(handle)
-                if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_uid!=os.geteuid() or stat.S_IMODE(info.st_mode)&0o077 or info.st_size>limit:_fail()
-                with os.fdopen(os.dup(handle),'rb') as stream:data[name]=stream.read(limit+1)
-                after=os.fstat(handle)
-                if (info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns)!=(after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns):_fail('DRIFT')
-            finally:os.close(handle)
+        if set(_list_state(fd))!={'state.sqlite3','backup.json'}:_fail('DRIFT')
+        data={name: _read_state_file(fd, name, limit) for name, limit in
+              (('state.sqlite3', 67108864), ('backup.json', 1048576))}
         if type(manifest) is not dict or set(manifest)!={'format_version','project_id','database_digest','bytes','objects','scope'} or strict_json(data['backup.json'])!=manifest:_fail('DRIFT')
         raw=data['state.sqlite3']
         if manifest['format_version']!='1.0' or manifest['project_id']!=project_id or manifest['objects']!=[] or manifest['database_digest']!=identity_bytes(raw) or type(manifest['bytes']) is not int or manifest['bytes']!=len(raw) or manifest['scope']!='metadata-only; grants and eligibility not activated':_fail('DRIFT')
         if len(raw)<100 or raw[:16]!=b'SQLite format 3\0' or raw[18:20]!=b'\1\1' or int.from_bytes(raw[68:72],'big')!=APPLICATION_ID or int.from_bytes(raw[60:64],'big')!=1:_fail('UNSUPPORTED')
         return raw
-    finally:os.close(fd)
+    finally:_close_directory(fd)
 
 
 def _backup_bytes(target,manifest,project_id):
     with _SQLITE_FILES:
         fd=_directory(target,True)
         try:
-            info=os.stat('state.sqlite3',dir_fd=fd,follow_symlinks=False)
+            info=_state_member(fd, 'state.sqlite3')
             if _LIVE_INODES.get(_identity(info)):_fail('CONFLICT')
             return _backup_bytes_unlocked(target,manifest,project_id)
-        finally:os.close(fd)
+        finally:_close_directory(fd)
 
 
 def verify_backup(operation,target,manifest,capability,*,build):

@@ -145,10 +145,13 @@ def _admit(app, lifecycle, bootstrap, *, profile=None, expected=None):
     admission_raw = _read(app / '.arexon-admission.json', 1048576)
     receipt_raw = _read(app / '.arexon-receipt.json', 1048576)
     admission = bootstrap.strict_json(admission_raw)
-    lifecycle.validate_uninstall_plan(app, bootstrap.strict_json(receipt_raw), admission)
+    receipt = bootstrap.strict_json(receipt_raw)
+    lifecycle.validate_uninstall_plan(app, receipt, admission)
     if profile is not None:
-        _need(set(admission['payload']) ==
-              lifecycle.payload_files(profile) | lifecycle.metadata_files(profile), 'PROFILE_DRIFT')
+        version = receipt['application_version']
+        _need(lifecycle.supported_version(profile, version) and set(admission['payload']) ==
+              lifecycle.payload_files(profile) | lifecycle.metadata_files(profile, version=version),
+              'PROFILE_DRIFT')
     info = app.stat()
     result = dict(app=str(app), root=[info.st_dev, info.st_ino],
                   admission_digest=_hash(admission_raw), receipt_digest=_hash(receipt_raw),
@@ -158,14 +161,14 @@ def _admit(app, lifecycle, bootstrap, *, profile=None, expected=None):
     return result
 
 
-def _check_entrypoint(app, lifecycle, profile):
+def _check_entrypoint(app, version):
     """A fresh process cannot resolve a CLI already imported from the baseline."""
     result = subprocess.run([sys.executable, '-I', '-S', '-B',
                              str(app / 'arexon_bootstrap.py'), '--format', 'json', '--version'],
                             stdin=subprocess.DEVNULL, capture_output=True, timeout=30, check=False)
     _need(result.returncode == 0 and len(result.stdout) <= LIMIT, 'CANDIDATE_STARTUP_FAILED')
     observed = json.loads(result.stdout)
-    _need(observed['runtime_observation']['application_version'] == lifecycle.payload_version(profile),
+    _need(observed['runtime_observation']['application_version'] == version,
           'CANDIDATE_STARTUP_FAILED')
 
 
@@ -330,10 +333,10 @@ def _update(config, wheel, new_target, wheel_sha256, profile, expected_config_sh
         _need(not (config.parent / '.arexon-operations' / operation_id).exists(), 'ALREADY_RECORDED')
         installed = False
         try:
-            lifecycle.install(wheel, new_target, wheel_sha256, profile=profile)
+            receipt = lifecycle.install(wheel, new_target, wheel_sha256, profile=profile)
             installed = True
             candidate = _admit(new_target, lifecycle, bootstrap, profile=profile)
-            _check_entrypoint(new_target, lifecycle, profile)
+            _check_entrypoint(new_target, receipt['application_version'])
             # Reacquire the previous application too, before committing either pointer.
             _admit(current['app'], lifecycle, bootstrap, expected=current)
             after = _raw(dict(value, app=str(new_target)))
@@ -480,7 +483,8 @@ class CandidateUpdates:
                 _need(previous['kind'] == 'UPDATE' and previous['request_digest'] == request,
                       'OPERATION_CONFLICT')
             else:
-                _need(lifecycle.metadata_files(profile) <= data.keys(), 'HISTORICAL_WHEEL_REQUIRES_ROLLBACK')
+                version = lifecycle.wheel_version(data, profile, allow_previous=True)
+                _need(lifecycle.supported_version(profile, version), 'HISTORICAL_WHEEL_REQUIRES_ROLLBACK')
                 _need(_hash(raw) == expected_config_sha256, 'CONFIG_PRECONDITION_FAILED')
                 lifecycle.new_target(new_target)
                 _need(not new_target.is_relative_to(self.config.parent / '.arexon-operations') and

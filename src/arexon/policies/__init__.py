@@ -87,6 +87,7 @@ class TrustedOperation:
         if not os.path.isabs(self._root):
             denied()
         self._root_fd = None
+        self._state_root = None
         self._root_identity = None
         if os.name == 'posix' and os.open in os.supports_dir_fd and hasattr(os,'O_NOFOLLOW'):
             fd=os.open('/',os.O_RDONLY|os.O_DIRECTORY)
@@ -100,7 +101,18 @@ class TrustedOperation:
             except BaseException:
                 os.close(fd)
                 raise
-        # No pathname-based open fallback on a platform without safe directory handles.
+        elif os.name == 'nt' and any(
+                action in ('state.read', 'state.write', 'state.create')
+                for action, _, _ in self._grants & self._ceiling):
+            from arexon.state import _directory, _directory_identity
+            root = _directory(self._root)
+            try:
+                self._root_identity = _directory_identity(root)
+                self._state_root = root
+            except BaseException:
+                root.close()
+                raise
+        # The Windows state root admits only the state actions, never source reads.
 
     def __enter__(self):
         try:
@@ -118,6 +130,7 @@ class TrustedOperation:
             self._closed=True
             self._issued.clear()
             if self._root_fd is not None:os.close(self._root_fd)
+            if self._state_root is not None:self._state_root.close()
     def revoke(self):
         self._generation+=1
         self._issued.clear()
@@ -131,6 +144,10 @@ class TrustedOperation:
         if self._root_fd is not None:
             info=os.fstat(self._root_fd)
             if (info.st_dev,info.st_ino)!=self._root_identity:denied()
+        if self._state_root is not None:
+            from arexon.state import _directory_identity
+            if _directory_identity(self._state_root) != self._root_identity:
+                denied()
         return True
     def authorize(self, action, resource, scope, request=None):
         self.check_current()
@@ -157,7 +174,9 @@ class TrustedOperation:
                 or cap._key!=key or cap._scope!=scope or cap._generation!=self._generation
                 or key not in self._grants or key not in self._ceiling):
             denied()
-        if self._root_fd is None:raise ContractError('UNAVAILABLE')
+        if self._root_fd is None and (self._state_root is None or
+                action not in ('state.read', 'state.write', 'state.create')):
+            raise ContractError('UNAVAILABLE')
     def resolve(self, cap):
         self.require(cap,'project.resolve',self.project['root_id'],identity(self.project))
         return self.project.copy()

@@ -145,6 +145,14 @@ def _lifecycle():
     return lifecycle
 
 
+def _release_wheel(lifecycle, wheel, digest):
+    data = lifecycle.read_wheel(wheel, digest, profile='daily-local', allow_previous=True)
+    version = lifecycle.wheel_version(data, 'daily-local', allow_previous=True)
+    if re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+a[0-9]+', version) is None:
+        raise ValueError('A development artifact is ineligible for a release signing request')
+    return version
+
+
 def verify_wheel(wheel, manifest, signature, allowed_signers, signer):
     lifecycle = _lifecycle()
     for path in (manifest, signature, allowed_signers):
@@ -162,7 +170,7 @@ def verify_wheel(wheel, manifest, signature, allowed_signers, signer):
             or type(document['sha256']) is not str or not re.fullmatch(r'sha256:[a-f0-9]{64}',document['sha256'])):
         raise ValueError('Signed manifest does not describe this macOS release recipe')
     _regular(wheel, 8_388_608)
-    lifecycle.read_wheel(wheel,document['sha256'],profile=document['profile'])
+    _release_wheel(lifecycle, wheel, document['sha256'])
     return dict(status='VERIFIED_WHEEL', signer=signer, revision=document['revision'],
                 sha256=document['sha256'], profile=document['profile'], installed=False)
 
@@ -173,7 +181,7 @@ def prepare_signing_request(wheel, revision, destination):
         raise ValueError('Supply the independently accepted immutable source revision')
     _, digest = _bounded(wheel,8_388_608,digest=True)
     stamped = 'sha256:'+digest
-    _lifecycle().read_wheel(wheel,stamped,profile='daily-local')
+    _release_wheel(_lifecycle(), wheel, stamped)
     document = dict(schema='arexon-release-1',revision=revision,target='macos-arm64',
                     wheel=wheel.name,sha256=stamped,profile='daily-local')
     data = (json.dumps(document,sort_keys=True,indent=2)+'\n').encode()

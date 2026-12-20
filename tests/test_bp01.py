@@ -29,12 +29,18 @@ import hashlib
 import importlib.util
 import io
 import os
+import re
 import tempfile
 import zipfile
 
 WHEEL = Path(os.environ['AREXON_TEST_WHEEL']).resolve() if os.environ.get('AREXON_TEST_WHEEL') else None
 PAYLOAD_PROFILE = os.environ.get('AREXON_TEST_PAYLOAD','bp04')
-APP_VERSION = {'alpha-local': '0.1.0a5', 'daily-local': '0.1.0a9'}.get(PAYLOAD_PROFILE, '0.1.0a4')
+APP_VERSION = {'alpha-local': '0.1.0a5', 'daily-local': '0.1.0a10.dev0'}.get(PAYLOAD_PROFILE, '0.1.0a4')
+if WHEEL is not None and PAYLOAD_PROFILE == 'daily-local':
+    match = re.fullmatch(r'arexon_ai_framework-(0\.1\.0a10\.dev0\+(?:g[0-9a-f]{12}|d[0-9a-f]{16}))-py3-none-any\.whl',
+                         WHEEL.name)
+    if match:
+        APP_VERSION = match.group(1)
 TEMP_ROOT = Path(os.environ.get('AREXON_TEST_TEMP') or tempfile.gettempdir()).resolve()
 
 

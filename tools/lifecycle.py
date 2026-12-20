@@ -14,6 +14,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import re
 from pathlib import Path
 import stat
 import zipfile
@@ -21,8 +22,8 @@ import zipfile
 REPO = Path(__file__).resolve().parents[1]
 VERSION = '0.1.0a4'  # Preserved recipes and receipts.
 ALPHA_VERSION = '0.1.0a5'
-DAILY_VERSION = '0.1.0a9'
-PREVIOUS_DAILY_VERSIONS = ('0.1.0a8', '0.1.0a7', '0.1.0a6')
+DAILY_VERSION = '0.1.0a10.dev0'
+PREVIOUS_DAILY_VERSIONS = ('0.1.0a9', '0.1.0a8', '0.1.0a7', '0.1.0a6')
 DIST = 'arexon_ai_framework-0.1.0a4.dist-info'
 APP_FILES = {'arexon_bootstrap.py','arexon/__init__.py','arexon/cli/__init__.py',
              'arexon/installation/__init__.py','arexon/contracts/__init__.py',
@@ -116,9 +117,27 @@ def payload_version(profile):
     return {'alpha-local': ALPHA_VERSION, 'daily-local': DAILY_VERSION}.get(profile, VERSION)
 
 
-def supported_versions(profile):
+def supported_version(profile, version, *, allow_previous=False):
     current = payload_version(profile)
-    return (current, *PREVIOUS_DAILY_VERSIONS) if profile == 'daily-local' else (current,)
+    if type(version) is not str:
+        return False
+    if profile != 'daily-local':
+        return version == current
+    if allow_previous and version in PREVIOUS_DAILY_VERSIONS:
+        return True
+    if '.dev' not in current:
+        return version == current
+    return re.fullmatch(re.escape(current) + r'\+(?:g[0-9a-f]{12}|d[0-9a-f]{16})', version) is not None
+
+
+def wheel_version(names, profile, *, allow_previous=False):
+    metadata = [name for name in names if re.fullmatch(r'arexon_ai_framework-[^/]+\.dist-info/METADATA', name)]
+    if len(metadata) != 1:
+        raise ValueError('Missing or ambiguous wheel version')
+    version = metadata[0].removeprefix('arexon_ai_framework-').removesuffix('.dist-info/METADATA')
+    if not supported_version(profile, version, allow_previous=allow_previous):
+        raise ValueError('Unsupported wheel version for the selected profile')
+    return version
 
 
 def metadata_files(profile, *, version=None):
@@ -141,7 +160,6 @@ def output(value):
 
 def read_wheel(path, expected_digest, *, profile='bp04', allow_previous=False):
     payload = payload_files(profile)
-    versions = supported_versions(profile) if allow_previous else (payload_version(profile),)
     if path.is_symlink() or not path.is_file() or path.stat().st_size>8388608:
         raise ValueError('Non-regular or oversized artifact')
     with path.open('rb') as stream:raw = stream.read(8388609)
@@ -150,10 +168,9 @@ def read_wheel(path, expected_digest, *, profile='bp04', allow_previous=False):
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         infos=archive.infolist();names=[i.filename for i in infos]
         members = set(names)
-        versions = [v for v in versions if members == payload | metadata_files(profile,version=v)]
-        if len(members)!=len(names) or len(versions)!=1:
+        version = wheel_version(names, profile, allow_previous=allow_previous)
+        if len(members)!=len(names) or members != payload | metadata_files(profile, version=version):
             raise ValueError('Unexpected wheel payload')
-        version, = versions
         dist = 'arexon_ai_framework-' + version + '.dist-info'
         if any(i.file_size>1048576 or i.compress_size>8388608 or stat.S_ISLNK(i.external_attr>>16) for i in infos):
             raise ValueError('Unsupported wheel member')
@@ -191,7 +208,7 @@ def install(wheel, target, expected, *, profile='bp04'):
     bootstrap=load_bootstrap()
     runtime=bootstrap.fingerprint()
     data=read_wheel(wheel,expected,profile=profile,allow_previous=True)
-    version, = (v for v in supported_versions(profile) if metadata_files(profile,version=v) <= data.keys())
+    version = wheel_version(data, profile, allow_previous=True)
     target=new_target(target)
     # mkdir is exclusive. No overwrite of an existing destination, including races.
     target.mkdir(mode=0o700)
@@ -231,7 +248,8 @@ def validate_uninstall_plan(root, receipt, admission):
               'bootstrap_digest','file_changes','lifecycle_state','rights_status','qualified_entrypoint'}
     if type(receipt) is not dict or set(receipt)!=required:
         raise ValueError('Unknown receipt shape')
-    if (receipt['record_type']!='InstallReceipt' or receipt['schema_version']!='1.0' or receipt['application_version'] not in (VERSION,ALPHA_VERSION,*supported_versions('daily-local'))
+    if (receipt['record_type']!='InstallReceipt' or receipt['schema_version']!='1.0' or not any(supported_version(profile, receipt['application_version'], allow_previous=True)
+                       for profile in _PAYLOAD_PROFILES)
             or receipt['project_id'] is not None or type(receipt['revision']) is not int or receipt['revision']!=1
             or receipt['lifecycle_state']!='APPLIED' or receipt['rights_status']!='PASS'
             or type(receipt['record_id']) is not str or not re.fullmatch('rcp-[0-9a-f]{32}',receipt['record_id'])):
@@ -255,7 +273,7 @@ def validate_uninstall_plan(root, receipt, admission):
     payload=admission['payload'];runtime=admission['runtime']
     version = receipt['application_version']
     allowed_file_sets = tuple(files | metadata_files(profile,version=version) for profile,files in _PAYLOAD_PROFILES.items()
-                              if version in supported_versions(profile))
+                              if supported_version(profile, version, allow_previous=True))
     if (type(payload) is not dict or set(payload) not in allowed_file_sets or any(not hash_value(v) for v in payload.values())
             or type(runtime) is not dict or runtime.get('executable_digest')!=receipt['runtime_artifact_digest']
             or runtime.get('python_version')!=receipt['runtime_version'] or payload['arexon_bootstrap.py']!=receipt['bootstrap_digest']):
