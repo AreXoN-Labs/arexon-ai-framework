@@ -26,7 +26,17 @@ relevant optional material from the 840-resource library. Source-cited memory,
 specialists and reviews are available when the task calls for them. The
 monitor reads native session evidence without requesting model turns. A user
 can continue directly in Codex when optional support is unavailable.
-[Architecture, verification and measured results](docs/architecture/arexon-lite.md)
+
+Lite reduces execution overhead rather than available capabilities. This
+describes the design of the reviewed Lite build. Configuration and platform
+limits still apply, and the published BP03 package predates Lite.
+
+| In an existing Codex project | Native Codex | Codex with ECC | Codex with AreXoN Lite |
+| --- | --- | --- | --- |
+| Execution and guidance | Codex owns execution, approvals and native project guidance. | ECC adds configurable guidance and integrations on the chosen client. | Codex keeps execution and approvals. AreXoN adds bounded local selection, optional cited memory and passive telemetry. |
+| Evidence baseline | Codex CLI 0.179.0 for the retained macOS observations. | ECC 2.2.3, configured per fixture. | Local macOS 0.1.0a9 and separate reviewed development source. |
+
+[Architecture and measured results](docs/architecture/arexon-lite.md) · [Detailed technical comparison and evidence](docs/architecture/codex-ecc-lite-comparison.md)
 
 ## Choose a version
 
