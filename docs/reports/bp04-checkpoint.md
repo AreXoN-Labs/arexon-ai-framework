@@ -1,11 +1,14 @@
 # BP04 continuity checkpoint
 
-The owner accepted the 27-trial baseline, the performance recovery report
-and the 22-mechanism audit. AreXoN Lite is now the default native handoff on
-the development branch. BP06–BP08 expansion and library growth remain paused.
-See the [efficiency report](execution-efficiency.md) for the SQLite trace
-analysis, dispatch project cycle and memory qualification. The accepted
-Lite default continues to use native task execution and textual instructions.
+The owner accepted AreXoN Lite as the execution architecture of the first Alpha.
+Performance Recovery is closed. The [efficiency report](execution-efficiency.md)
+retains the 27-trial baseline, the 22-mechanism audit, the SQLite trace and the
+dispatch project cycle with memory qualification. The existing native Codex
+handoff, text instruction format and 840-resource library are preserved.
+
+BP06–BP08 work resumes from the stacked source and installed evidence. The
+[scenario notes](../development/bp08-offline-gate.md) describe the gate, the
+independent review evidence and the remaining product integration.
 
 ## Current — independent BP05 implementation resumed
 

@@ -1,10 +1,11 @@
 # AreXoN AI Framework — Development Roadmap
 
-AreXoN Lite is the owner-approved default for the native macOS handoff. Keep
-the 840-entry library and optional modules accessible. BP06–BP08 expansion
-remains paused. The next qualification evidence covers a linked project cycle,
-fresh-session handoff and source freshness. See the [Lite benchmark evidence](docs/reports/execution-efficiency.md).
-
+AreXoN Lite is the owner-approved execution architecture of the first Alpha.
+Performance Recovery is closed and the [benchmark evidence](docs/reports/execution-efficiency.md)
+remains available. The [verification slice](docs/development/bp06-verification.md),
+[publication preview](docs/development/bp07-publication-preview.md) and
+[offline gate scenario](docs/development/bp08-offline-gate.md) are the resumed
+BP06–BP08 baseline for the SM-01 macOS candidate.
 
 Current [DAILY-01](docs/reports/daily-01.md): accepted SM-01 reference preserved;
 repository daily launcher and actual existing-client handoff work, with two real

@@ -64,7 +64,7 @@ def build(backend_wheel, work, *, profile='bp04'):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--backend-wheel',type=Path,required=True);parser.add_argument('--work-dir',type=Path,required=True)
-    parser.add_argument('--payload-profile',choices=('bp04','bp05','mvp-next','intensive-02','intensive-03','intensive-core','native-library','intelligent-rules'),default='bp04')
+    parser.add_argument('--payload-profile',choices=('bp04','bp05','mvp-next','intensive-02','intensive-03','intensive-core','native-library','intelligent-rules','local-assurance'),default='bp04')
     args=parser.parse_args()
     print(json.dumps(build(args.backend_wheel,args.work_dir,profile=args.payload_profile),sort_keys=True))
 

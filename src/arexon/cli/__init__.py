@@ -10,6 +10,7 @@ Usage: arexon [--format human|json|jsonl] [--profile PROFILE] COMMAND
        arexon --help
 Commands: doctor runtime, status runtime, update inspect
 Admitted operator only: init plan/apply, doctor/status project, task decision
+Explicit verification host: verify evaluate --task ID
 Metadata: skills/agents list --input -; skills/agents show --id ID --input -
 Explicit supplied-data WorkflowHost: task prepare/show/handoff, status task,
 context recommend/plan/show, read page, skills validate, agents plan
@@ -38,7 +39,8 @@ def parse(arguments):
     return options, args
 
 
-def result_for(args, observation, project_host=None, *, workflow_host=None, workflow_stream=None):
+def result_for(args, observation, project_host=None, *, workflow_host=None, workflow_stream=None,
+               verification_host=None):
     if args == ['--help'] or not args:
         return envelope('cli.help'), HELP
     if args == ['--version']:
@@ -59,12 +61,14 @@ def result_for(args, observation, project_host=None, *, workflow_host=None, work
     if len(args)>=2 and args[0] in ('skills','agents') and args[1] in ('list','show'):
         from arexon.cli.metadata import inspect
         return inspect(args,sys.stdin.buffer)
+    if args[:2] == ['verify', 'evaluate'] and verification_host is not None:
+        return verification_host.run(args)
     if args and (args[0] in FUTURE or args[0] in ('doctor','status','update') and len(args) == 2 and args[1] in ('project','task','adapter','plan','apply')):
         return envelope('cli.dispatch', 'UNSUPPORTED', message='This operation belongs to a later package.', remedy='Use --help for BP01 commands.'), None
     return envelope('cli.parse', 'INVALID_INPUT', message='Invalid command or arguments.', remedy='Use --help; global options precede the command.'), None
 
 
-def main(arguments=None, *, project_host=None, workflow_host=None):
+def main(arguments=None, *, project_host=None, workflow_host=None, verification_host=None):
     arguments = sys.argv[1:] if arguments is None else arguments
     fallback_format = 'json' if any(a in ('json','jsonl') for a in arguments) else 'human'
     try:
@@ -72,7 +76,8 @@ def main(arguments=None, *, project_host=None, workflow_host=None):
         fallback_format = options['format']
         from arexon.installation import observe_runtime
         observation = observe_runtime()
-        value, human = result_for(args, observation, project_host,workflow_host=workflow_host)
+        value, human = result_for(args, observation, project_host, workflow_host=workflow_host,
+                                  verification_host=verification_host)
     except ContractError as error:
         value,human=envelope('cli.operation',error.code,message='Operation rejected in the stated scope.',remedy='Use the reviewed operator entry for project state; strict input, current scope and backend are required.'),None
     except OSError:
