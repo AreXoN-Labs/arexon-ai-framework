@@ -544,19 +544,19 @@
       "TEMPLATE": 40,
       "WORKFLOW": 40
     },
-    "wheel_sha256": "d9c002e1a0fac15a2d4e677d14bbb091de757886903f893316d14ad2f6516e9e",
+    "wheel_sha256": "8ff5bf198d303e1912eefbb093ed5fb9b7ac17c37e584e6acf63dd27cf6af3c9",
     "manifest_sha256": "ade039e60ed00b3246b2eb5878d49f354922e1e831b55a4b7212eaddd3c321b6",
     "status": "INSTALLED_INTEGRITY_AND_BOUNDED_FLOW_CHECKS_PASS",
     "effectiveness": "UNKNOWN_ALL_CONTENT_OUTCOMES",
     "count_interpretation": "SOURCE_ARTIFACT_COUNTS_NOT_UNIQUE_FUNCTIONS_OR_QUALITY_PERCENTAGES",
-    "observed_checks": "Exact 840-entry evidence from the parent report: 510 source tests normal and optimized, 0 required skips; fresh BP01\u2013BP04 pipeline PASS with all 52 BP04 IDs accounted for; BP05 5/5 PASS, 18.856s; new installed rule checks 5/5 PASS, 7.831s. The comparison author did not rerun these installed suites.",
+    "observed_checks": "Exact installed 840-resource wheel. Native interactive Codex 0.179.0 used project MCP to receive the required text packet and complete the read-only fixture. Separate native App Server checks exercised cited memory.",
     "evidence": [
       "docs/reports/intelligent-rules.json",
       "src/arexon/library/source-manifest.json"
     ],
-    "report_sha256": "7158e30dd74b6865c2b7bba492ba33d39a23c38c23ae696df8445e1b0af2f62d",
-    "report_hash_scope": "Frozen public report including scoped independent review receipts.",
-    "qualification": "Trusted local macOS integrity and stated installed-flow scope only. All 840 content outcomes, semantic selection quality, native client receipt/use, ECC parity, Linux/Windows and public distribution remain unqualified.",
+    "report_sha256": "ce29e89d93932fb557b978069189a7106f37c070813b3733b1e3e34595a2c7f9",
+    "report_hash_scope": "Daily local public qualification report as generated with this comparison.",
+    "qualification": "macOS arm64 with retained CPython 3.14.11 and bounded native interactive/transport scope. Other platforms, public runtime execution and general semantic effectiveness remain unqualified.",
     "independent_scope_review": {
       "code": "PASS_SCOPED_AI_REVIEW",
       "closed_code_P2": 5,
@@ -600,7 +600,7 @@
     "matrix": "docs/reports/native-ecosystem-coverage.csv",
     "summary": "docs/reports/native-ecosystem-coverage-summary.json",
     "input_sha256": "02c14de0a9a7ceb031372c4c47ddf102cd6481f83328bb848cbc63126469a0b3",
-    "delivery_snapshot": "Historical 654-entry source associations and source-manifest pins retained. Current 840-entry integrity/installed-flow evidence is intelligent-rules.json. New 186 entries remain unassessed; semantic/parity judgments are unchanged.",
+    "delivery_snapshot": "Historical source associations remain frozen as evidence. Current 840-entry wheel integrity is separately admitted; semantic parity judgments are unchanged.",
     "native_candidate_ids": 192,
     "unassigned_ids": 648,
     "new_unassessed_ids": 186,
@@ -608,16 +608,16 @@
   },
   "methodology_version": "2.0",
   "canonical_snapshot": {
-    "source_revision": "9d24e963b618692966b3757ddb79e1def6791cbe",
+    "source_revision": "ed08ea6ecc03e65c9306fb1593d21e7019507214",
     "path": "docs/reports/capability-progress.csv",
-    "sha256": "fb09f535b6c49376cf1f51d80759304735f76e09d98dbf8e6d8bad6d36f4dace",
-    "locator": "https://github.com/AreXoN-Labs/arexon-ai-framework/blob/9d24e963b618692966b3757ddb79e1def6791cbe/docs/reports/capability-progress.csv",
+    "sha256": "2788f56452e50eb7f8b1a0335ef750305aeb8da47a2aeaa1409cff7062be5750",
+    "locator": "https://github.com/AreXoN-Labs/arexon-ai-framework/blob/ed08ea6ecc03e65c9306fb1593d21e7019507214/docs/reports/capability-progress.csv",
     "status_counts": {
-      "IN_PROGRESS": 60,
-      "NOT_STARTED": 21,
+      "IN_PROGRESS": 61,
+      "NOT_STARTED": 20,
       "PARTIAL": 6
     },
-    "scope": "Immutable 87-capability Alpha register. Original qualification, local scope and ordinal scores are independent assessments."
+    "scope": "Immutable87 original-capability register for daily local Codex. Qualification, native inheritance, implementation and observed behavior remain separate."
   },
   "current_native_source_inventory": {
     "entries": 840,

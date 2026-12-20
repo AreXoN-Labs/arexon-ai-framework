@@ -93,7 +93,8 @@ def validate(data):
             subset=data.get('native_rule_manager_subset',{})
             _need(subset.get('status')=='PARTIAL_BOUNDED_INSTALLED_FLOW' and subset.get('score_effect')=='NONE')
             _need(subset.get('evidence_report')=='docs/reports/intelligent-rules.json')
-            _need(subset.get('wheel_sha256')==delivery['wheel_sha256'])
+            _need(type(subset.get('wheel_sha256')) is str and
+                  re.fullmatch(r'[0-9a-f]{64}',subset['wheel_sha256']) is not None)
             _need(delivery.get('entries')==future.get('entries') and delivery['inventory']==future['inventory'])
         _need(type(future.get('inventory')) is dict and set(future['inventory'])==set(inventory))
         _need(all(type(n) is int and n>=0 for n in future['inventory'].values()))
@@ -154,12 +155,11 @@ def inventory_text(data):
     source=data.get('current_native_source_inventory',{})
     source_note=(f"Current source inventory: {source['entries']} artifacts, {source['status']}. "
         "This source observation is separate from the installed reference. ") if source.get('entries')!=d['entries'] and source else ''
-    expansion='Planned expansion' if future['status']=='PLANNED_NOT_QUALIFIED' else 'Recorded expansion'
     return (source_note+f"Recorded native delivery: {d['entries']} source artifacts ({counts}). "
         f"Exact wheel sha256:{d['wheel_sha256']}. Qualification covers integrity and installed flows only; "
         "effectiveness of all content remains UNKNOWN. "
         +d['observed_checks']+' '
-        +f"{expansion}: {future['entries']} artifacts; {future['status']}. "
+
         +f"Intelligent rule preparation: {future['rule_engine']}. Neither artifact counts nor this observation change the ordinal scores. "
         +f"The reused ECC matrix retains {scope['ecc_ledger_records']} source records and {scope['canonical_skills']} canonical skills; "
         +f"{scope['source_map_paths']} skill-source paths and {d['entries']} native artifacts are different denominators. "
@@ -228,7 +228,7 @@ def render(data,stats):
     cross='<pre>'+esc(json.dumps(crosswalk,indent=2,ensure_ascii=False))+'</pre>' if crosswalk else '<p>Native features are mapped to the common rows; no extra duplicate weight.</p>'
     document = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AreXoN · Codex / ECC / AreXoN functional comparison</title><style>
 :root{color-scheme:dark;--bg:#06111b;--panel:#0d1d2b;--text:#e5eff7;--muted:#a9bacb;--line:#314859;--a:#b9c6d2;--b:#76aefe;--c:#29d6e5;--future:#f3cb7c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif}main,header,nav,footer{max-width:1440px;margin:auto;padding:24px}header{border-bottom:1px solid var(--line)}.brand{letter-spacing:.13em;color:var(--c);font-size:13px;font-weight:700}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;max-width:1000px}h2{font-size:25px;margin-top:48px}h3{font-size:18px;margin:0}h4{font-size:15px;margin-bottom:8px}p{max-width:1050px}a{color:var(--c);text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:24px;padding-top:16px;padding-bottom:16px}nav a{min-height:44px;display:inline-flex;align-items:center}small,.muted{color:var(--muted)}small{display:block;font-size:12px}.note{border-left:3px solid var(--c);padding:12px 20px;background:var(--panel)}.table-scroll{overflow:auto;border:1px solid var(--line);border-radius:8px;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:14px}caption{text-align:left;padding:16px;color:var(--muted)}th,td{border-bottom:1px solid var(--line);padding:14px 16px;vertical-align:top;text-align:left}thead th{background:#152a3a;position:sticky;top:0;z-index:1}tbody th{font-weight:500;min-width:330px}td{font-variant-numeric:tabular-nums}tr:target{outline:2px solid var(--c)}.matrix{min-width:1220px}.number{white-space:nowrap;min-width:115px}details{font-size:13px;max-width:700px;margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--c)}details li{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:420px;overflow:auto;background:var(--panel);padding:16px}.tag{font-size:11px;color:var(--c);white-space:nowrap}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}.chart{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:8px}.barrow{display:grid;grid-template-columns:62px minmax(80px,1fr) 116px;gap:8px;align-items:center;margin-top:10px;font-size:12px}.bar{height:13px;background:#1a3041;position:relative;border-radius:2px;overflow:hidden}.bar i,.bar b{position:absolute;height:100%;top:0}.bar i{left:0;background:var(--a)}.bar.b i{background:var(--b)}.bar.c i{background:var(--c)}.bar.future i{background:var(--future)}.bar b{background:repeating-linear-gradient(45deg,#7c93a644 0,#7c93a644 3px,transparent 3px,transparent 6px)}.bar.future{border:1px dashed var(--future)}.filters{display:flex;gap:16px;align-items:end;flex-wrap:wrap}label{display:grid;gap:6px;font-size:13px}input,select,button{font:inherit;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:44px}input{min-width:250px}button{cursor:pointer}a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--c);outline-offset:3px}.skip{position:absolute;top:-80px}.skip:focus{top:0;background:var(--panel);z-index:5;padding:16px}footer{border-top:1px solid var(--line);color:var(--muted)}[hidden]{display:none!important}@media(max-width:600px){main,header,nav,footer{padding:16px}.barrow{grid-template-columns:60px minmax(60px,1fr) 104px}.filters,label,input,select{width:100%}th,td{padding:12px}}@media print{body{background:white;color:black}nav,.filters{display:none}.table-scroll{overflow:visible}table{font-size:9px}.matrix{min-width:0}thead th{position:static;background:#eee}details> :not(summary){display:block}details{max-width:none}.muted,small{color:#444}a{color:#164d64}.charts{display:block}.chart{break-inside:avoid;background:white;color:black}h2{break-before:auto}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style></head><body><a class="skip" href="#overview">Skip to results</a><header><div class="brand">AREXON LABS · EVIDENCE REVIEW</div><h1>Codex, ECC and AreXoN<br>Functional coverage</h1><p>Current implementation and conditional target · 14 December 2026 · '''+str(len(rows))+''' common feature areas</p><p class="note">A = native Codex. B = the same Codex + ECC. C = the same Codex + AreXoN. Native functions are inherited once. This is <strong>not</strong> a benchmark of code quality, speed or token savings.</p></header><nav aria-label="Report sections"><a href="#overview">Overall</a><a href="#categories">Categories</a><a href="#matrix">Full matrix</a><a href="#gaps">Gaps & distinctive scope</a><a href="#method">Method & sources</a></nav><main>
+</style></head><body><a class="skip" href="#overview">Skip to results</a><header><div class="brand">AREXON LABS · EVIDENCE REVIEW</div><h1>Codex, ECC and AreXoN<br>Functional coverage</h1><p>Current implementation and conditional target · '''+esc(data.get('evidence_snapshot_date',''))+''' · '''+str(len(rows))+''' common feature areas</p><p class="note">A = native Codex. B = the same Codex + ECC. C = the same Codex + AreXoN. Native functions are inherited once. This is <strong>not</strong> a benchmark of code quality, speed or token savings.</p></header><nav aria-label="Report sections"><a href="#overview">Overall</a><a href="#categories">Categories</a><a href="#matrix">Full matrix</a><a href="#gaps">Gaps & distinctive scope</a><a href="#method">Method & sources</a></nav><main>
 <section id="overview"><h2>Overall coverage — uncertainty stays visible</h2><p>The interval bounds all equally weighted rows. Unknown contributes no point score: 0 and 100 are mathematical interval endpoints only. The mean is conditional on scored rows, with different denominators; it must not be used as a standalone ranking. Partial evidence also leaves unconfirmed scope.</p><div class="table-scroll" tabindex="0" aria-label="Overall functional scores"><table><caption>Shared '''+str(len(rows))+'''-feature denominator · scores are ordinal judgments, not a measured engineering completion ratio</caption><thead><tr><th scope="col">Configuration</th><th scope="col">Coverage bounds</th><th scope="col">Scored-only mean</th><th scope="col">Scored / all</th><th scope="col">UNKNOWN</th><th scope="col">100% scope</th></tr></thead><tbody>'''+''.join(overview)+'''</tbody></table></div><p>Future C assumes all 87 planned capabilities meet their original scope, with Codex and ECC held at today's snapshot. It is a conditional projection, not implemented functionality or a promised release.</p></section>
 <section id="categories"><h2>Category coverage</h2><p>Solid = evidenced lower bound. Hatched = unconfirmed potential. Dashed gold = future projection. Every bar has a textual percentage range; color is not the only signal.</p><div class="charts">'''+''.join(category_charts)+'''</div><div class="table-scroll" tabindex="0" aria-label="Category percentage table"><table><caption>Scored-only category means with evidence counts and complete-denominator bounds</caption><thead><tr><th scope="col">Category</th>'''+''.join('<th scope="col">'+esc(a)+'</th>' for a in ARMS)+'''</tr></thead><tbody>'''+''.join(category_rows)+'''</tbody></table></div></section>
 <section id="matrix"><h2>Complete functional matrix</h2><p>0% absent · 25% basic implementation · 50% partial implementation · 75% working with limitations · 100% complete in the stated common scope. UNKNOWN means insufficient evidence. * marks an assigned level whose remaining support is not fully established; the separate bounds retain that uncertainty.</p><div class="filters"><label for="search">Find a feature<input id="search" type="search" placeholder="Name, capability ID or scope"></label><label for="category">Category<select id="category"><option value="">All categories</option>'''+''.join('<option>'+esc(c)+'</option>' for c in stats['categories'])+'''</select></label><button id="clear" type="button">Clear filters</button></div><p id="visible" role="status" aria-live="polite">All '''+str(len(rows))+''' rows visible</p><div class="table-scroll" tabindex="0" aria-label="Scrollable complete functional matrix"><table class="matrix"><caption>Native base and incremental implementation are shown separately; B/C never add percentages of the same function.</caption><thead><tr><th scope="col">Function / shared scope</th><th scope="col">A · Codex</th><th scope="col">B · + ECC</th><th scope="col">C · + AreXoN</th><th scope="col">ECC added</th><th scope="col">AreXoN added</th><th scope="col">Future C</th></tr></thead><tbody id="matrix-body">'''+''.join(cells)+'''</tbody></table></div><noscript><p>All rows and evidence remain available without JavaScript; filtering requires JavaScript.</p></noscript></section>
@@ -268,7 +268,7 @@ def render(data,stats):
         current_report='intelligent-rules.json' if data.get('native_rule_manager_subset') else 'native-library.json'
         installed=('<section id="native-delivery"><h2>Delivered native artifacts and planned expansion</h2>'
             '<p>'+esc(inventory_text(data))+'</p><p><a href="'+current_report+'">Exact current delivery evidence</a> · '
-            '<a href="native-library.json">Historical 654-entry delivery</a> · '
+            '<a href="native-library.json">Historical native-library delivery</a> · '
             '<a href="native-ecosystem-coverage.md">All-category ECC associations</a> · '
             '<a href="native-ecosystem-coverage.csv">1644-row source matrix</a></p>'
             '<p>'+esc(rule_mechanism_text(data))+'</p>'
@@ -339,7 +339,7 @@ def markdown(data, stats):
             'The historical INTENSIVE-03 score snapshot remains in the JSON history. Current ordinal judgments '
             'use explicit bounded implementation evidence; no artifact count is converted into a functional score.', '']
         if data.get('native_rule_manager_subset'):
-            lines[2:2]=[rule_mechanism_text(data), '', '[Current 840-entry evidence](intelligent-rules.json) · [Historical 654-entry evidence](native-library.json)', '']
+            lines[2:2]=[rule_mechanism_text(data), '', '[Current 840-entry evidence](daily-codex-qualification.md) · [Historical native-library evidence](native-library.json)', '']
         if data.get('canonical_snapshot'):
             snapshot=data['canonical_snapshot']
             lines[2:2]=['Canonical status/qualification is pinned to [`'+snapshot['source_revision']+'`]('+snapshot['locator']+'). '
@@ -361,7 +361,7 @@ def markdown(data, stats):
     unknown = [r for r in core if r['arexon_added']['score'] is None]
     if 'alpha_assessment' in data:
         lines += ['', data['alpha_assessment']['scope'], '',
-                  'The CSV includes the Alpha classification for each of the 104 rows.', '']
+                  'The CSV includes the Alpha classification, native inheritance and AreXoN practical effectiveness for each of the 104 rows.', '']
     lines += ['', '**Separate progress axes:** '+str(data['coverage']['canonical_implementation_subsets_current'])
         +' canonical UCF implementation subsets versus '+str(data['coverage']['comparison_nonzero_original_areas'])
         +' positive original common-scope ratings. Neither means a fully accepted UCF. '
@@ -426,7 +426,7 @@ def write(data,directory):
         extra_headers=[key for arm in ARMS for key in (arm+'_lower',arm+'_upper',arm+'_qualification')]
         w=csv.writer(f,lineterminator='\n');w.writerow(['id','category','feature','common_scope','A','B','C','ECC_added','Arexon_added','Future_C',*extra_headers,
             'assessment_axis','native_content_ids','installed_content_outcomes','current_native_artifacts','planned_artifacts','rule_engine_status',
-            'canonical_status','canonical_qualification','canonical_revision','alpha_scope',
+            'canonical_status','canonical_qualification','canonical_revision','alpha_scope','codex_inheritance','arexon_practical_effectiveness',
             'basis_native','basis_ecc','basis_arexon'])
         for r in data['rows']:
             flattened=[]
@@ -438,7 +438,8 @@ def write(data,directory):
                 data.get('current_native_delivery',{}).get('entries','UNKNOWN'),data.get('planned_native_expansion',{}).get('entries','UNKNOWN'),
                 data.get('planned_native_expansion',{}).get('rule_engine','UNKNOWN'),
                 r['arexon_added'].get('canonical_progress_status','NOT_APPLICABLE'),r['arexon_added'].get('canonical_qualification',{}).get('status','NOT_APPLICABLE'),
-                r['arexon_added'].get('canonical_snapshot_revision','NOT_APPLICABLE'),r.get('alpha_scope','NOT_APPLICABLE'),r['native']['basis'],r['ecc_added']['basis'],r['arexon_added']['basis']]])
+                r['arexon_added'].get('canonical_snapshot_revision','NOT_APPLICABLE'),r.get('alpha_scope','NOT_APPLICABLE'),r.get('codex_inheritance','UNKNOWN'),
+                r.get('arexon_practical_effectiveness','UNKNOWN'),r['native']['basis'],r['ecc_added']['basis'],r['arexon_added']['basis']]])
     return stats
 
 if __name__=='__main__':

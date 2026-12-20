@@ -1,14 +1,14 @@
 # Functional comparison — Codex, ECC and AreXoN
 
-Canonical status/qualification is pinned to [`9d24e963b618692966b3757ddb79e1def6791cbe`](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/9d24e963b618692966b3757ddb79e1def6791cbe/docs/reports/capability-progress.csv). The register retains 27 NOT_STARTED, 54 IN_PROGRESS and 6 PARTIAL; these statuses are independent of ordinal scope ratings. Earlier 03 source pins identify immutable historical bytes, never current 840-entry working files.
+Canonical status/qualification is pinned to [`ed08ea6ecc03e65c9306fb1593d21e7019507214`](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/ed08ea6ecc03e65c9306fb1593d21e7019507214/docs/reports/capability-progress.csv). The register retains 27 NOT_STARTED, 54 IN_PROGRESS and 6 PARTIAL; these statuses are independent of ordinal scope ratings. Earlier 03 source pins identify immutable historical bytes, never current 840-entry working files.
 
 One additional bounded mechanism is observed: task-scoped inert rule preparation. It preserves mandatory project guidance, declared dependencies/conflicts and exact-content aliases; rechecks selected bytes on process-RAM cache hits; and preflights imports before effects. Prepared context keeps all applicable mandatory guidance and dependencies; recommendations require an explicit choice by the current host model. The read-only candidate plan is advisory. Five installed checks passed on the exact intelligent-rules wheel. Lexical applicability is not semantic AI understanding, declared-edge conflict checks are not general prose contradiction detection, and prepared frames are not native client receipt or instruction-use compliance. This is one scoped observation linked to existing UCF areas; no new UCF, ordinal point, or all-resource quality claim is added. Process timing and RSS samples are observations of the read-only recommendation preview with tracing enabled. The final single prepared-context pilot is reported separately; neither observation is a matched speed, token-saving or quality comparison.
 
-[Current 840-entry evidence](intelligent-rules.json) · [Historical 654-entry evidence](native-library.json)
+[Current 840-entry evidence](daily-codex-qualification.md) · [Historical native-library evidence](native-library.json)
 
 Methodology 2.0 · evidence snapshot 2026-12-20.
 
-Recorded native delivery: 840 source artifacts (360 skill, 90 agent, 120 command, 40 procedure, 150 rule, 40 template, 40 workflow). Exact wheel sha256:d9c002e1a0fac15a2d4e677d14bbb091de757886903f893316d14ad2f6516e9e. Qualification covers integrity and installed flows only; effectiveness of all content remains UNKNOWN. Exact 840-entry evidence from the parent report: 510 source tests normal and optimized, 0 required skips; fresh BP01–BP04 pipeline PASS with all 52 BP04 IDs accounted for; BP05 5/5 PASS, 18.856s; new installed rule checks 5/5 PASS, 7.831s. The comparison author did not rerun these installed suites. Recorded expansion: 840 artifacts; BOUNDED_DELIVERY_OBSERVED_OUTCOMES_UNKNOWN. Intelligent rule preparation: BOUNDED_RULE_PREPARATION_INSTALLED_OUTCOMES_UNKNOWN. Neither artifact counts nor this observation change the ordinal scores. The reused ECC matrix retains 1644 source records and 293 canonical skills; 1035 skill-source paths and 840 native artifacts are different denominators. Associations are not functional parity, unique-feature counts, or a quality percentage.
+Recorded native delivery: 840 source artifacts (360 skill, 90 agent, 120 command, 40 procedure, 150 rule, 40 template, 40 workflow). Exact wheel sha256:8ff5bf198d303e1912eefbb093ed5fb9b7ac17c37e584e6acf63dd27cf6af3c9. Qualification covers integrity and installed flows only; effectiveness of all content remains UNKNOWN. Exact installed 840-resource wheel. Native interactive Codex 0.179.0 used project MCP to receive the required text packet and complete the read-only fixture. Separate native App Server checks exercised cited memory. Intelligent rule preparation: BOUNDED_RULE_PREPARATION_INSTALLED_OUTCOMES_UNKNOWN. Neither artifact counts nor this observation change the ordinal scores. The reused ECC matrix retains 1644 source records and 293 canonical skills; 1035 skill-source paths and 840 native artifacts are different denominators. Associations are not functional parity, unique-feature counts, or a quality percentage.
 
 [Exact native-library evidence](native-library.json) · [All-category association report](native-ecosystem-coverage.md) · [1644-row source matrix](native-ecosystem-coverage.csv)
 
@@ -16,7 +16,7 @@ The historical INTENSIVE-03 score snapshot remains in the JSON history. Current 
 
 Status: PARTIAL evidence-scoped implementation comparison. This is not the 27-trial performance benchmark.
 
-Current bounded implementation through the reviewed combined local core and exact installed840-artifact intelligent-rules wheel. INTENSIVE-03 and the654-artifact native-library delivery remain explicit historical snapshots. Canonical statuses are pinned to ce9d988; no current ordinal score is derived from source counts or the new rule-preparation observation.
+Current scope is local daily Codex with 840 installed resources and a separate history of earlier native-library delivery. The accepted 27-task benchmark is complete and remains a separate quality/efficiency evidence set.
 
 A = native Codex; B = the same Codex + ECC; C = the same Codex + AreXoN. Future C is conditional on completion of all 87 original capabilities. Each row has one shared scope and equal weight. Inheritance uses MAX, never addition.
 
@@ -54,12 +54,12 @@ Category cells show bounds; scored-only mean (scored/all).
 | Security and rights | 64.58–100.00; 64.58 (12/12) | 64.58–100.00; 64.58 (12/12) | 70.83–100.00; 70.83 (12/12) | 100.00–100.00; 100.00 (12/12) |
 | Specialist instruction content | 0.00–100.00; UNKNOWN (0/14) | 100.00–100.00; 100.00 (14/14) | 48.21–100.00; 61.36 (11/14) | 48.21–100.00; 61.36 (11/14) |
 
-Alpha updates assess the SM-01 macOS scope and the reviewed optional modules. Native Codex and ECC retain their prior evidence baselines. Content topics are comparison-only rows and have no inferred product acceptance.
+The current local comparison separates native inheritance, incremental AreXoN behavior, implementation, qualification and measured practical evidence. UNKNOWN has no assigned point. The accepted matched 27-task report is separate.
 
-The CSV includes the Alpha classification for each of the 104 rows.
+The CSV includes the Alpha classification, native inheritance and AreXoN practical effectiveness for each of the 104 rows.
 
 
-**Separate progress axes:** 66 canonical UCF implementation subsets versus 71 positive original common-scope ratings. Neither means a fully accepted UCF. CLI/C09/security/documentation primitives may contribute before full capability acceptance.
+**Separate progress axes:** 67 canonical UCF implementation subsets versus 71 positive original common-scope ratings. Neither means a fully accepted UCF. CLI/C09/security/documentation primitives may contribute before full capability acceptance.
 
 **Current installed evidence:** the exact wheel and observed checks are recorded above and in [intelligent-rules.json](intelligent-rules.json). They qualify integrity and bounded installed flows, with all-content outcomes UNKNOWN. Earlier INTENSIVE-02/03 receipts remain historical.
 
