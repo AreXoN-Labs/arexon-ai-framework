@@ -83,6 +83,27 @@ describes independent enrollment as a future boundary.
 
 ## Clean installation rehearsal and publisher choice
 
+Use a fresh macOS arm64 guest on Apple silicon and create a clean snapshot
+before installing dependencies. An existing clean guest minimizes extra disk
+use. Otherwise use the free release of [UTM](https://docs.getutm.app/installation/macos/)
+with the Apple virtualization backend and an official compatible restore image.
+Check eligibility against the [macOS license](https://www.apple.com/legal/sla/).
+Ensure the host and guest each satisfy the storage floor after accounting for
+the restore image, writable guest disk growth and snapshot space. Keep host
+project folders and account credentials outside the guest.
+
+Run the authenticated ZIP route and Terminal route from separate restores.
+Use a new guest-local project with a single README and an independently
+authenticated candidate. Start separate timers for vendor setup, AreXoN
+application installation, Codex project activation and the first task. Start
+the task from the manager and request the exact marker in the README. Check
+that search paths and credentials remain within the guest. Record the observed
+model output, project file digest before and after, runtime origin, SQLite
+version, native MCP verification, Gatekeeper behavior and user-visible issues.
+Then test update, rollback and uninstall with a config, memory and unrelated
+file canary. A signed-in Codex test context is required for the first model
+turn. An isolated user-home run on the host is recorded separately.
+
 Exercise preflight, `install --verify-startup`, the exact bootstrap, optional
 project registration, candidate update/rollback, and owned uninstall from an
 empty user configuration and an absent application target. Check with an
