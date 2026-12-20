@@ -74,7 +74,7 @@ if [ ! -f "$package" ]; then
     trap 'exit 143' TERM
     package="$download/python-3.14.11-macos11.pkg"
     printf '%s\n' 'Downloading Python from python.org for signature verification.'
-    /usr/bin/curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+    /usr/bin/curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
         --connect-timeout 15 --max-time 240 --max-filesize 100000000 --output "$package" \
         'https://www.python.org/ftp/python/3.14.11/python-3.14.11-macos11.pkg'
 fi

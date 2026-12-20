@@ -100,7 +100,7 @@ class LocalDeliveryTests(unittest.TestCase):
     def test_terminal_bootstrap_refuses_missing_trust_and_bad_tag_before_download(self):
         command = ['/bin/sh', str(ROOT/'tools/install_lite.sh')]
         env = dict(os.environ, HOME=str(self.directory))
-        for tag, message in (('v0.1.0-alpha.4', 'trusted publisher allowed_signers'),
+        for tag, message in (('v0.1.0-alpha.4', 'trusted publisher directory'),
                              ('v0.1.0-alpha.4\nunexpected', 'unsupported character')):
             with self.subTest(tag=tag):
                 result = subprocess.run(command+[tag, 'install'], env=env, text=True,

@@ -19,8 +19,10 @@ for installing the framework and browsing the available tooling.
 Obtain the release tag and the publisher's `allowed_signers` file from an
 independent authenticated channel. The file identifies the approved key under the
 principal `arexon-lite-release`. Place it at
-`~/.config/arexon-lite/allowed_signers`. The release asset, its sidecar and a key
-delivered solely by the same download do not establish independent trust.
+`~/.config/arexon-lite/allowed_signers`. Use ordinary user-owned directories for `$HOME/.config/arexon-lite` and
+protect them and the file from group and other writers. The release asset, its
+sidecar and a key delivered solely by the same download do not establish
+independent trust.
 The repository publishes neither installer assets nor a publisher key in this
 development stage.
 
@@ -38,9 +40,9 @@ Extract the verified ZIP and open **INSTALL.command**. Choose a Codex project
 folder or press Return to skip. If asked to install Python, the command confirms
 the original package's checksum and signature before showing the consent prompt.
 Choose **Python Framework** only in the vendor's Customize screen, finish setup
-and quit Installer. Follow macOS trust controls. If Finder cannot open the
-launcher, the authenticated Terminal intake below is available with the same
-owned application lifecycle.
+and quit Installer. Follow macOS trust controls. A system or organization trust refusal stops that
+attempt. Choose the independently authenticated Terminal intake below as a
+separate installation route.
 
 ## Install or update from Terminal
 
@@ -62,14 +64,25 @@ command. Replace the placeholder tag.
 ( set -eu
   umask 077
   tag=RELEASE_TAG
+  case "$(/usr/bin/uname -s):$(/usr/bin/uname -m)" in Darwin:arm64) ;; *) exit 2 ;; esac
+  case "$tag" in ''|*[!A-Za-z0-9.+-]*) exit 2 ;; esac
+  owner=$(/usr/bin/id -u)
+  trust="$HOME/.config/arexon-lite/allowed_signers"
+  for dir in "$HOME" "$HOME/.config" "$HOME/.config/arexon-lite"; do
+    [ -d "$dir" ] && [ ! -L "$dir" ] || exit 2
+    case "$(/usr/bin/stat -f '%u %Lp' "$dir")" in "$owner "[0-7][0145][0145]) ;; *) exit 2 ;; esac
+  done
+  [ -f "$trust" ] && [ ! -L "$trust" ] || exit 2
+  case "$(/usr/bin/stat -f '%u %Lp' "$trust")" in "$owner "[0-7][0145][0145]) ;; *) exit 2 ;; esac
   base="https://github.com/AreXoN-Labs/arexon-ai-framework/releases/download/$tag"
   temp=$(/usr/bin/mktemp -d /private/tmp/arexon-bootstrap.XXXXXXXX)
   trap '/bin/rm -rf -- "$temp"' EXIT
+  /bin/cp "$trust" "$temp/allowed_signers"
   for file in install_lite.sh install_lite.sh.sig; do
-    /usr/bin/curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+    /usr/bin/curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
       --connect-timeout 15 --max-time 60 --max-filesize 32768 --output "$temp/$file" "$base/$file"
   done
-  /usr/bin/ssh-keygen -Y verify -f "$HOME/.config/arexon-lite/allowed_signers" \
+  /usr/bin/ssh-keygen -Y verify -f "$temp/allowed_signers" \
     -I arexon-lite-release -n arexon-lite-bootstrap-v1 -s "$temp/install_lite.sh.sig" \
     < "$temp/install_lite.sh"
   /bin/sh "$temp/install_lite.sh" "$tag" install "$PWD"

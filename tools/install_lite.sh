@@ -23,12 +23,23 @@ esac
 for tool in /usr/bin/curl /usr/bin/ssh-keygen /usr/bin/shasum /usr/bin/ditto; do
     [ -x "$tool" ] || die "Required macOS tool is unavailable: $tool"
 done
-trust="$HOME/.config/arexon-lite/allowed_signers"
+trust_dir="$HOME/.config/arexon-lite"
+trust="$trust_dir/allowed_signers"
+owner=$(/usr/bin/id -u)
+for parent in "$HOME" "$HOME/.config" "$trust_dir"; do
+    [ -d "$parent" ] && [ ! -L "$parent" ] ||
+        die 'Set up the trusted publisher directory independently, using ordinary local directories.'
+    trust_info=$(/usr/bin/stat -f '%u %Lp' "$parent")
+    case "$trust_info" in
+        "$owner "[0-7][0145][0145]) ;;
+        *) die 'The trusted publisher directory must be protected from other writers.' ;;
+    esac
+done
 [ -f "$trust" ] && [ -r "$trust" ] && [ ! -L "$trust" ] ||
     die 'Set up the trusted publisher allowed_signers file from an independent channel first.'
 trust_info=$(/usr/bin/stat -f '%u %Lp' "$trust")
 case "$trust_info" in
-    "$(/usr/bin/id -u) "[0-7][0145][0145]) ;;
+    "$owner "[0-7][0145][0145]) ;;
     *) die 'The trusted publisher file must be owned by this user and protected from other writers.' ;;
 esac
 available=$(/bin/df -Pk /private/tmp | /usr/bin/awk 'NR == 2 {print $4}')
@@ -38,15 +49,16 @@ tmp=$(/usr/bin/mktemp -d /private/tmp/arexon-download.XXXXXXXX)
 trap '/bin/rm -rf -- "$tmp"' EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
+/bin/cp "$trust" "$tmp/allowed_signers"
 base="https://github.com/AreXoN-Labs/arexon-ai-framework/releases/download/$tag"
 download() {
-    /usr/bin/curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+    /usr/bin/curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
         --connect-timeout 15 --max-time 240 --max-filesize "$2" --output "$tmp/$1" "$base/$1"
 }
 printf 'Verifying the publisher manifest for %s (%s).\n' "$tag" "$asset"
 download "$asset.sha256" 4096
 download "$asset.sha256.sig" 8192
-/usr/bin/ssh-keygen -Y verify -f "$trust" -I arexon-lite-release -n arexon-lite-release-v1 \
+/usr/bin/ssh-keygen -Y verify -f "$tmp/allowed_signers" -I arexon-lite-release -n arexon-lite-release-v1 \
     -s "$tmp/$asset.sha256.sig" < "$tmp/$asset.sha256" || die 'Publisher signature verification failed.'
 pin=$(/usr/bin/awk -v wanted_tag="$tag" -v wanted_asset="$asset" '
     NR == 1 { good_tag = ($0 == "release " wanted_tag) }
