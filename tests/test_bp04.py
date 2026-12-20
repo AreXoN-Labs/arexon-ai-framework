@@ -1,5 +1,6 @@
 """BP04 actual installed state behavior; owned synthetic local fixtures."""
 import copy
+from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,7 @@ def build_witness(test):
     import sqlite3
     from arexon.state import SQLiteBuild
     if sqlite3.sqlite_version_info<(3,51,3):test.skipTest('BLOCKED: SQLite below required3.51.3; no fallback')
-    with sqlite3.connect(':memory:',autocommit=True) as con:
+    with closing(sqlite3.connect(':memory:',autocommit=True)) as con:
         return SQLiteBuild(con.execute('SELECT sqlite_source_id()').fetchone()[0],[r[0] for r in con.execute('PRAGMA compile_options')])
 
 def create_owned_parent(parent):
@@ -124,7 +125,7 @@ class StateBehavior(unittest.TestCase):
             p=self.target/'state.sqlite3';original=p.read_bytes();changed=bytearray(original);changed[offset:offset+len(raw)]=raw;p.write_bytes(changed)
             self.assertCode(code,lambda:self.store.inspect(self.read));self.assertEqual(p.read_bytes(),changed);p.write_bytes(original)
     def test_schema_tamper_no_migration(self):
-        with sqlite3.connect(self.target/'state.sqlite3',autocommit=True) as con:con.execute('CREATE TABLE intruder(x)')
+        with closing(sqlite3.connect(self.target/'state.sqlite3',autocommit=True)) as con:con.execute('CREATE TABLE intruder(x)')
         original=(self.target/'state.sqlite3').read_bytes();self.assertCode('DRIFT',lambda:self.store.inspect(self.read));self.assertEqual((self.target/'state.sqlite3').read_bytes(),original)
     def test_namespace_swap_and_sidecar_links(self):
         moved=self.parent/'moved'
@@ -201,7 +202,7 @@ class StateBehavior(unittest.TestCase):
             original=state._schema()
             with patch.object(state,'_schema',return_value=original+b';THIS IS NOT SQL;'):
                 with self.assertRaises((sqlite3.Error,ContractError)):ProjectStore.create(op,target,scope,op.authorize(*grants[0]),build=self.build)
-        with sqlite3.connect(target/'state.sqlite3',autocommit=True) as con:
+        with closing(sqlite3.connect(target/'state.sqlite3',autocommit=True)) as con:
             self.assertEqual(con.execute('SELECT name FROM sqlite_schema').fetchall(),[])
             self.assertEqual(con.execute('PRAGMA application_id').fetchone(),(0,))
             self.assertEqual(con.execute('PRAGMA user_version').fetchone(),(0,))
@@ -312,7 +313,7 @@ class StateBehavior(unittest.TestCase):
         with TrustedOperation(project=project,root=self.root,actor=self.op.actor,grants=keys,host_ceiling=keys,policy_digest=self.op.policy_digest,config_digest=self.op.config_digest) as op:
             changed=dict(manifest,bytes=manifest['bytes']+1)
             self.assertCode('DENIED',lambda:restore(op,self.backup,changed,target,scope,op.authorize(*keys[0]),op.authorize(*keys[1]),op.authorize(*keys[2]),build=self.build));self.assertFalse(target.exists())
-        with sqlite3.connect(self.backup/'state.sqlite3',autocommit=True) as con:con.execute('INSERT INTO artifact_objects VALUES(?,?,?,?)',(project['project_id'],'sha256:'+'1'*64,1,'PUBLISHED'))
+        with closing(sqlite3.connect(self.backup/'state.sqlite3',autocommit=True)) as con:con.execute('INSERT INTO artifact_objects VALUES(?,?,?,?)',(project['project_id'],'sha256:'+'1'*64,1,'PUBLISHED'))
         raw=(self.backup/'state.sqlite3').read_bytes();import hashlib
         changed=dict(manifest,database_digest='sha256:'+hashlib.sha256(raw).hexdigest(),bytes=len(raw));(self.backup/'backup.json').write_bytes(json.dumps(changed,sort_keys=True,separators=(',',':')).encode())
         rd=restore_intent(scope,self.backup,changed);keys=[('state.create',project['project_id'],identity(scope)),('state.read','backup-'+identity(str(self.backup))[7:],rd),('state.write','restore-'+project['project_id'],rd)]
@@ -584,6 +585,6 @@ class InstalledCLI(unittest.TestCase):
         with patch.object(sys,'stdin',stdin),patch.object(sys,'stdout',stdout),patch.object(ProjectStore,'inspect',side_effect=KeyboardInterrupt):
             code=main(['--format','json','init','apply','--expected-plan',identity(scope),'--input','-'],project_host=ProjectHost(self.root,target,self.build))
         stdout.flush();value=json.loads(output.getvalue());self.assertEqual(code,130);self.assertIn('inspect project effects',value['diagnostics'][0]['message']);self.assertNotIn('no project state was changed',value['diagnostics'][0]['message'])
-        with sqlite3.connect(target/'state.sqlite3',autocommit=True) as con:self.assertEqual(con.execute('SELECT generation FROM projects').fetchone(),(1,))
+        with closing(sqlite3.connect(target/'state.sqlite3',autocommit=True)) as con:self.assertEqual(con.execute('SELECT generation FROM projects').fetchone(),(1,))
 
 if __name__=='__main__':unittest.main()

@@ -98,10 +98,24 @@ def prepare_windows(work, prefix):
     candidate = work / 'sqlite3.dll'
     extract_zip_member(archive, 'sqlite3.dll', candidate, 4_000_000)
     stock = Path(sys.base_prefix).resolve(strict=True)
-    shutil.copytree(stock, prefix, ignore=shutil.ignore_patterns(
-        'site-packages', 'Scripts', '__pycache__', 'sqlite3.dll'))
+    def exclude(directory, names):
+        # Keep the vendor bytecode inventory and Lib/venv/scripts launcher
+        # templates. Exclude only the top-level tooling or replaced DLL.
+        relative = Path(directory).relative_to(stock)
+        excluded = {
+            Path('.'): {'scripts', 'sqlite3.dll'},
+            Path('Lib'): {'site-packages'},
+            Path('DLLs'): {'sqlite3.dll'},
+        }.get(relative, set())
+        return {name for name in names if name.casefold() in excluded}
+
+    shutil.copytree(stock, prefix, ignore=exclude)
     shutil.copyfile(candidate, prefix / 'DLLs' / candidate.name)
-    return prefix / 'python.exe'
+    executable = prefix / 'python.exe'
+    # Populate any missing early startup caches before runtime admission.
+    subprocess.run([str(executable), '-I', '-S', '-c', 'pass'],
+                   check=True, timeout=30)
+    return executable
 
 
 CHECK = """
