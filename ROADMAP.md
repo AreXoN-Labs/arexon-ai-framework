@@ -144,6 +144,9 @@ The [SM-01 report](docs/reports/sm01-local-qualification.md) tracks the remainin
 criteria, the [capability register](docs/reports/capability-progress.md) covers
 all 87 planned capabilities, and the [comparison](docs/reports/functional-comparison.md)
 covers the separate 104-area assessment. The
+[isolated owner-attested trial](docs/reports/sm01-local-qualification.md#isolated-owner-attested-task-trial)
+adds local UCF-043 and UCF-060 evidence. Interactive client and distribution
+qualification remain separate. The
 [pre-integration roadmap](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/ROADMAP.md)
 preserves the historical package checkpoints and gate decisions.
 

@@ -28,14 +28,14 @@ Missing evidence in the stated macOS path is listed in the relevant row.
 | **UCF-011** Bundle manifests. Validate supported versioned manifests and reject unknown mandatory fields and undeclared executables. | The 840-resource installed inventory was verified. The operator refused incompatible and unknown catalog fields, imported a valid selected skill and preserved the project on repeat. | Removal and other supported bundle lifecycle paths retain their existing evidence limits. | C04 closed manifest and executable-denial fixtures plus an admitted daily operator run. |
 | **UCF-012** Skill metadata. Reject invalid names, paths, incompatible schemas and absent mandatory provenance. | Actual operator calls rejected invalid skill identity, path, schema and missing license. C04 and the packed manifest enforce source and author declarations before use. | Broader external origins and metadata at other entry points require their own evidence. | Installed operator regression and supplied bundle checks. Syntactic acceptance makes no task quality claim. |
 | **UCF-019** Permission policy. Evaluate explicit grants with default denial and prevent authority escalation via imported data. | Scoped grants, revocation and untrusted instruction cases retain their BP02 evidence. Native App Server read the fixture and denied a write under the read-only policy. | Remaining writable operator paths retain scoped qualification. | Installed contracts, grant regressions and an actual native no-effect denial. |
-| **UCF-043** Completion gates. Reject missing, stale, mismatched and failed evidence. Preserve unknown outcomes and scoped owner decisions. | The durable operator fixture rejects missing, stale and mismatched evidence before transition, then records an eligible result with a reference to the durable record. Required-check failure remains a separate tested outcome. | Interactive and writable client orchestration retains its own qualification. | The a9 candidate passes the local verification and task-state tests. The attestation fixture uses explicit synthetic identities. |
+| **UCF-043** Completion gates. Reject missing, stale, mismatched and failed evidence. Preserve unknown outcomes and scoped owner decisions. | The durable operator fixture rejects missing, stale and mismatched evidence before transition, then records an eligible result with a reference to the durable record. Required-check failure remains a separate tested outcome. | Interactive and writable client orchestration retains its own qualification. | Earlier a9 tests used synthetic identities. The development build later passed an isolated owner-attested stale-file refusal and durable completion trial. |
 | **UCF-044** Configuration trust. Bind capabilities to canonical configuration and re-evaluate changes without activating discovery. | Exact launcher and installation consent, controlled OFF, and reversible owned project config. Native trust was observed separately. | Reverify every supported native activation/override path against the exact admitted installation. | Native trust and profile tests cover the observed local path. Managed settings and wider clients remain open. |
 | **UCF-051** Instruction hierarchy. Resolve sources deterministically with scope and conflict records; keep unknown precedence unresolved. | Scoped framework policy orders mandatory prerequisites, deduplicates aliases and preserves native authority. | Native nesting and framework dependency ordering have separate observations. Combined conflicts across all effective managed and profile sources remain open. | Rule regressions cover framework ordering. Native combined hierarchy evidence is still partial. |
 | **UCF-052** Complete delivery. Verify ordered full text, original boundaries and reject missing, truncated or changed frames. | Ordered prepared receipts, changed-frame rejection and encoded-size pagination. Native a9 returned both mandatory fixture bodies once, in dependency order, with intact original boundaries. | Delivery of the fixed a9 MCP packet is observed. Model consumption and complete delivery across other effective native profiles remain open. | The a9 native response had one text packet and a terminal marker. Earlier a6/a7 evidence remains separately pinned. |
 | **UCF-053** Snapshot identity. Bind revision/path/content and reject drift without changing outputs. | FILE snapshots, Git object identity, missing and changed sources, and ancestor replacement are covered. Batch recall reports affected sources and keeps storage unchanged. | Exercise all supported source types, revisions and large individual source boundaries through actual local clients. | FILE behavior is covered in regression and installed memory tests. Broad adapter and revision coverage remains open. |
 | **UCF-056** Token telemetry. Report measured input/output/cache with provenance and preserve unknown or estimated values. | The registry observer assigns native log sessions by canonical header and nested project scope regardless of integration state. Auxiliary, partial and unknown scopes retain separate treatment. A validated MCP success remains visible in a partial log without asserting complete session counters. | Measured native counters are distinguished from estimates. Provider billing and sessions outside the available records remain unobserved. | A full local header audit and a bounded UTC-day metrics capture ran without a model. |
 | **UCF-059** Operation journal. Record task, action, result, environment and limits with digest-linked evidence and separate states. | Managed-operation IDs, exact before/after pins and pending effects remain visible. Successful verification CLI results now reference the persisted review or task record. | General evidence export across optional operations remains open. | Durable review, cancellation and scoped journal regressions cover the stated local operations. |
-| **UCF-060** Independent review. Record distinct authorship/review, exact version and loss of approval on drift. | An archived review retains distinct scoped identities and remains historical after reopen. Missing or changed evidence prevents completion; an eligible operator receipt points to the durable task record. | Use of real owner and independent reviewer identities remains a distinct live qualification. | The a9 verification fixture uses synthetic host-attested identities and a real isolated store. |
+| **UCF-060** Independent review. Record distinct authorship/review, exact version and loss of approval on drift. | An archived review retains distinct scoped identities and remains historical after reopen. Missing or changed evidence prevents completion; an eligible operator receipt points to the durable task record. | Standalone client attestation and broader usage remain unqualified. | The isolated development trial used an independent human operator attestation. Framework account authentication was outside the trial. |
 | **UCF-065** Lifecycle. Plan owned changes before apply; reject unsafe paths and preserve unrelated files across install, rollback and uninstall. | Exact lifecycle tests install a9 over a8 in an isolated configuration, exercise rollback, and preserve the original installation. The controlled central a9 install retains a prepared exact a8 rollback. | **Local PASS** for the owner-operated macOS lifecycle using a pinned daily-local wheel and owned state. Public signing, official runtime redistribution and broader system deployment have separate evidence. | BP01 29/29 and update/rollback 20/20 on the retained macOS arm64 runtime. |
 | **UCF-067** Rights intake. Record exact artifacts, notices and boundaries; pending rights block reuse. | Checked MIT original inventory, 840 pinned resources and separate authenticated vendor intake. | External resources, data, models and redistribution rights need their own approvals and evidence. | Admitted local bundle verified. Third-party rights and redistribution stay open. |
 | **UCF-068** Privacy. Scan exact outgoing bytes and history without exposing suspected values and state the detector limits. | Complete local Git content/history checks, synthetic fixtures, bounded literal-path partitioning and manual publication review. | **Local PASS** for the bounded Git diff/history scanner with manual review of its findings. Other destinations and formats have separate evidence. | BP07 and repeat exact outgoing reviews qualify this publication path. The scanner has finite coverage. |
@@ -436,12 +436,10 @@ in force. The formal overall status has separate evidence requirements.
 
 UCF-001 retains separate writable and interactive evidence. UCF-010, UCF-044
 and UCF-051 retain unresolved effective native configuration and precedence
-outside the observed fixtures. UCF-043 subsequently gained separate PARTIAL,
-BLOCKED and NOT_RUN outcomes. Its live, independently attested owner decision
-scope remains open. See [task verification](../development/bp06-verification.md). UCF-059
-retains journal coverage limits across optional operations. UCF-060 needs
-distinct live identities with recorded approval. UCF-067 retains external
-rights and distribution limits. The independent automated review included the
+outside the observed fixtures. UCF-043 distinguishes PARTIAL, BLOCKED and
+NOT_RUN outcomes. UCF-043 and UCF-060 gained an isolated trial on a development
+build. UCF-059 retains journal coverage limits across optional operations.
+UCF-067 retains external rights and distribution limits. The independent automated review included the
 batch ceiling fallback, exact installed gates and original local criteria.
 
 ## Optional local order
@@ -461,3 +459,27 @@ triage without increasing the library or introducing new dispatch infrastructure
 No whole-capability percentage is inferred here. The exact local evidence
 updates the product register. Public distribution, additional platform
 qualification and production integration remain separate.
+
+## Isolated owner-attested task trial
+
+One run on 20 December 2026 at 18:10 UTC used macOS arm64, retained
+CPython 3.14.11, SQLite 3.54.0 and
+`0.1.0a10.dev0+gf4cfce839df1` from source
+[`f4cfce839df1`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/f4cfce839df1f8954ab880334959714d855d05e8).
+A separate technical readiness review preceded the human operator's decision.
+The operator personally checked the exact fixture output and criterion and
+attested independently of the task author. The trusted local host issued the
+approval for that observed task revision. Framework account authentication
+was outside the trial.
+
+| Check | Observed outcome |
+| --- | --- |
+| Review persistence | One human `VerificationResult` was recorded against the exact evidence. |
+| Changed working copy | `DRIFT`. The task stayed `OBSERVED` at revision 3. Database bytes and generation 8 stayed identical. |
+| Exact original bytes | Both criteria passed. Completion produced `VERIFIED` at revision 4 and advanced generation 8 to 9. |
+| Reopen | The terminal task and its required human review were present. SQLite `quick_check` returned `ok`. |
+
+The trusted host read the explicit fixture instructions. Native interactive
+instruction discovery, standalone review issuance and other platforms were
+outside this scope. No model was called. This trial adds local evidence for
+UCF-043 and UCF-060. Their wider qualification remains PARTIAL.
