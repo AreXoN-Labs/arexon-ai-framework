@@ -1,5 +1,6 @@
 import hashlib
 import unittest
+from unittest.mock import Mock
 
 from test_bp05_task_metadata import DOCUMENTS, task_fixture
 
@@ -85,10 +86,25 @@ class TaskGateTests(unittest.TestCase):
 
     def test_missing_bytes_and_instruction_observation_remain_incomplete(self):
         self.coverage = None
-        self.assertEqual(self.gate.evaluate(self.current)["status"], "INCOMPLETE")
+        result = self.gate.evaluate(self.current)
+        self.assertEqual((result["status"], result["reason"]), ("INCOMPLETE", "INSTRUCTIONS_UNOBSERVED"))
+        self.assertEqual(result["checks"], {"acceptance-1": "PASS"})
         self.coverage = identity("new coverage")
         self.bodies.pop(self.current["acceptance_artifact_id"])
-        self.assertEqual(self.gate.evaluate(self.current)["status"], "INCOMPLETE")
+        result = self.gate.evaluate(self.current)
+        self.assertEqual((result["status"], result["reason"]), ("INCOMPLETE", "SUBJECT_UNAVAILABLE"))
+
+    def test_unobserved_tasks_do_not_read_subjects_or_mint_review_intent(self):
+        self.gate._read_subject = Mock(side_effect=AssertionError("Unexpected source read"))
+        for state, reason in (("PLANNED", "TASK_NOT_OBSERVED"), ("BLOCKED", "TASK_BLOCKED")):
+            with self.subTest(state=state):
+                task = dict(self.current, state=state)
+                self.assertEqual(self.gate.evaluate(task), {
+                    "status": "INCOMPLETE", "reason": reason, "checks": {},
+                })
+                with self.assertRaises(ContractError):
+                    self.gate.review_intent(task)
+        self.gate._read_subject.assert_not_called()
 
     def test_review_is_invalidated_by_changed_instruction_evidence(self):
         intent = self.gate.review_intent(self.current)
@@ -149,3 +165,13 @@ class TaskGateTests(unittest.TestCase):
         result = gate.evaluate(dict(baseline, state="OBSERVED", revision=2))
         self.assertEqual(result["status"], "FAIL")
         self.assertEqual(result["checks"], {"acceptance-1": "PASS", "output": "FAIL"})
+
+        criteria['checks'][0]['literal'] = 'required marker absent from the source'
+        for order in (subjects, [sidecar, source, output]):
+            with self.subTest(first_subject=order[0]['record_type']):
+                gate = self.make_gate(baseline, criteria, order, sidecar)
+                self.bodies.pop(sidecar['record_id'])
+                result = gate.evaluate(dict(baseline, state='OBSERVED', revision=2))
+                self.assertEqual(result['status'], 'FAIL')
+                self.assertEqual(result['checks'], {'acceptance-1': 'FAIL', 'output': 'FAIL'})
+                self.assertNotIn('evidence_digest', result)
