@@ -1,5 +1,10 @@
 # AreXoN AI Framework — Development Roadmap
 
+The local registry and dashboard completed owner acceptance in the verified
+SM-01 slice. Additional project rollout follows local availability, and the
+public macOS route remains separately gated on the vendor-installed runtime,
+signed build provenance and the owner-selected publisher identity.
+
 The [local registry](docs/user/codex-project.md#one-local-registry-for-several-projects)
 and bilingual dashboard support supervised SM-01 rollout. Native project trust
 and the actual availability of each client connection remain separate gates.

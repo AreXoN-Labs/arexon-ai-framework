@@ -86,3 +86,40 @@ AreXoN's uninstall plan. The PSF installer and MIT candidate remain separate.
 Linux and Windows have separate acceptance scopes. A public release still needs
 an owner-approved signing identity, independent artifact review and an actual
 runtime/product qualification in the vendor-installed environment.
+
+### Prepare installation choices and an offline signing request
+
+The standard framework can be selected without installing the bundled profile
+updater, command-line aliases, applications, documentation, pip or the
+free-threaded framework. Verify the installer and ask macOS to preview the
+proposed choices before scheduling an installation in the approved environment.
+
+```sh
+python3.14 -I -S -B tools/macos_release.py runtime-choices "$PYTHON_PKG" \
+  --output "$CHOICES"
+installer -showChoicesAfterApplyingChangesXML "$CHOICES" \
+  -target / -pkg "$PYTHON_PKG"
+python3.14 -I -S -B tools/macos_release.py runtime-installed "$PYTHON_PKG"
+```
+
+The last command requires the vendor framework at its normal system location.
+It checks the package receipt location and the signed framework, then checks
+the actual arm64 Python version and a SQLite in-memory query. Product lifecycle
+tests under that exact interpreter remain a separate qualification.
+
+Prepare an unsigned manifest by validating the closed daily-local wheel.
+Use the revision from independently reviewed build provenance for that exact
+wheel. The request binds the bytes to the supplied revision and does not
+verify the source-to-wheel relationship by itself.
+
+```sh
+python3.14 -I -S -B tools/macos_release.py signing-request "$WHEEL" \
+  --revision "$ACCEPTED_COMMIT" --output "$MANIFEST"
+```
+
+The owner selects the release principal and trust anchor before any signing.
+The signing station, separate from this utility, signs the reviewed manifest
+using its owner-selected identity and the namespace `arexon-macos-alpha`.
+For a future AreXoN native installer, Developer ID Installer signing and Apple
+notarization are separate from the wheel manifest signature. Keep the vendor
+installer intact. See [Apple's notarization procedure](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).

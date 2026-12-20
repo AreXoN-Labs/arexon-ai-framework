@@ -104,3 +104,22 @@ configured operator entry point, where a local host supplies one. Integration
 changes go through the terminal manager and explicit confirmation. Project
 memory and project telemetry retain separate scopes. A configuration or
 registry status is separate from natively observed MCP use.
+
+## Maintain a short, source-cited local memory
+
+The explicit memory command operates outside the project tree and requires
+an existing, owner-only directory outside Git worktrees and synchronized
+folders. Repeat the same approved source list when reopening the store.
+A facts file is a JSON array of records with `id`, `text` and `sources`;
+each source is a relative path from the explicit allowlist.
+
+```sh
+./arexon project-memory --app "$APP" --project-root "$PROJECT" \
+  --state-dir "$PRIVATE_MEMORY" --source README.md remember "$FACTS"
+./arexon project-memory --app "$APP" --project-root "$PROJECT" \
+  --state-dir "$PRIVATE_MEMORY" --source README.md search "maintainer workflow"
+```
+
+The command stores only supplied facts. It rechecks current source fingerprints
+on retrieval and returns source paths for matching facts. This owner operation
+does not activate MCP, call a model or import conversation history.

@@ -6,6 +6,13 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Add an owner-operated cited project memory command with separate private state.
+- Show capability evidence and installed version separately in the passive
+  dashboard, preserving unavailable counters and coverage as UNKNOWN.
+- Prepare macOS framework-only installer choices and an unsigned wheel manifest
+  for independent provenance review and later publisher signing.
+
+
 - Add an owner-local project registry with explicit per-project activation,
   installation-bound session consent and guarded native project registration.
 - Add bilingual dashboard views and keep automatic-review telemetry separate

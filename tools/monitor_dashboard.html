@@ -64,7 +64,11 @@ small{color:var(--muted)}[hidden]{display:none!important}
 <section class="panel" data-panel="agents"><h2 data-label="Agents and reviews">Agents and reviews</h2><p data-label="Auxiliary counters are shown per session. They are never added to main-session totals.">Auxiliary counters are shown per session. They are never added to main-session totals.</p><div id="aux-overview"></div><div id="agents"></div></section>
 <section class="panel" data-panel="skills"><h2 data-label="Observed AreXoN skills">Observed AreXoN skills</h2><div id="skills"></div></section>
 <section class="panel" data-panel="memory"><h2 data-label="Project memory">Project memory</h2><div id="memory"></div></section>
-<section class="panel" data-panel="framework"><h2 data-label="Framework">Framework</h2><div id="framework"></div></section>
+<section class="panel" data-panel="framework">
+<h2 data-label="Framework">Framework</h2><div id="framework"></div>
+<details open><summary data-label="SM01 core">SM01 core</summary><div id="core-capabilities"></div></details>
+<details><summary data-label="Optional local capabilities">Optional local capabilities</summary><div id="optional-capabilities"></div></details>
+</section>
 <details class="panel" id="failures" hidden><summary data-label="Unqualified or unreadable logs">Unqualified or unreadable logs</summary><div id="failure-rows"></div></details>
 <p><small id="method"></small></p>
 </section>
@@ -102,9 +106,16 @@ const PL = {
   "None observed":"Nie zaobserwowano","No recorded use":"Brak odnotowanego użycia","Observed":"Potwierdzono",
   "From must be on or before Through.":"Data początkowa nie może być późniejsza od końcowej.",
   "Auxiliary or unknown":"Pomocnicze lub o nieznanej roli","Log issues":"Problemy z zapisami",
+  "Observed sessions":"Zaobserwowane sesje","No records in the snapshot":"Brak zapisów w migawce",
+  "Partial counters":"Niepełne liczniki","Installed version":"Wersja zainstalowana","Source revision":"Rewizja źródłowa",
+  "Update availability":"Dostępna aktualizacja","SM01 core":"Podstawa SM-01","Optional local capabilities":"Funkcje opcjonalne",
+  "Latest public tag":"Najnowszy publiczny tag","Update last checked":"Ostatnie sprawdzenie",
+  "Newer public version in cached listing":"Nowsza wersja według zapisu","No newer public version in cached listing":"Brak nowszej wersji w zapisanej obserwacji",
+  "Capability":"Funkcjonalność","Name":"Nazwa","Implementation":"Implementacja","Qualification":"Kwalifikacja","macOS qualification":"Kwalifikacja macOS",
+  "IN_PROGRESS":"W toku","BLOCKED":"Zablokowana","NOT_RUN":"NIEWYKONANA","IMPLEMENTED":"Zaimplementowana",
   "Working directory":"Katalog roboczy","Integration":"Integracja","Version":"Wersja","Last activity":"Ostatnia aktywność",
   "Active":"Aktywny","Disabled":"Wyłączony","Deferred":"Oczekuje na wdrożenie","New project":"Nowy projekt",
-  "Integration error":"Błąd integracji","On demand":"Na żądanie","Disabled by default":"Domyślnie wyłączona",
+  "Integration error":"Błąd integracji","On demand":"Na żądanie","Prepared locally":"Przygotowana lokalnie","Disabled by default":"Domyślnie wyłączona",
   "Library resources":"Zasoby biblioteki","Local registry":"Lokalny rejestr","Recorded scope":"Zakres obserwacji",
   "main":"główna","subagent":"podagent","codex-auto-review":"codex-auto-review (recenzja)","child":"pomocnicza","root":"główna","PARTIAL":"CZĘŚCIOWA","OBSERVED":"ZAOBSERWOWANA",
   "Open the local project manager to change integration. This report only displays records.":"Aby włączyć lub wyłączyć integrację, otwórz lokalny menedżer. Ten raport tylko wyświetla dane.",
@@ -147,8 +158,14 @@ function cellMetric(rows, key) {
   return known < rows.length ? "UNKNOWN (" + known + "/" + rows.length + ")" : show(total(rows,key),key);
 }
 function activity(rows) {
-  const count = rows.reduce((n,row) => n + (row.arexon_mcp_calls || 0),0);
-  return count ? tr("Observed") + " · " + fmt.format(count) : rows.length ? tr("No recorded use") : "UNKNOWN";
+  const known = rows.filter(row => row.arexon_mcp_calls != null);
+  const count = known.reduce((n,row) => n + row.arexon_mcp_calls,0);
+  if (!known.length) return "UNKNOWN";
+  if (known.length === rows.length) return count ? tr("Observed") + " · " + fmt.format(count) : "0";
+  return count ? "≥" + fmt.format(count) + " · " + tr("Partial counters") : "UNKNOWN";
+}
+function sessionsCount(rows, scopeKnown) {
+  return rows.length || scopeKnown ? fmt.format(rows.length) : "UNKNOWN";
 }
 function table(container, headers, rows) {
   const wrapper = el("div"); wrapper.className = "scroll"; wrapper.tabIndex = 0;
@@ -199,9 +216,17 @@ function update() {
   const accepted = report.sessions.filter(s => !invalid && (!selected || s.project === selected) &&
        (!since || s.day >= since) && (!until || s.day <= until));
   const roots = accepted.filter(s => s.role === "root");
+  const scanned = new Set(report.scanned_projects || []);
+  const firstDay = report.capture?.since, lastDay = report.capture?.until;
+  const inside = (!since || (firstDay && lastDay && since >= firstDay && since <= lastDay)) &&
+                 (!until || (firstDay && lastDay && until >= firstDay && until <= lastDay));
+  const unknownRole = key => accepted.some(row => row.role === "UNKNOWN" && (!key || row.project === key));
+  const covered = key => !invalid && inside && report.failures.length === 0 && scanned.has(key) && !unknownRole(key);
+  const allCovered = selected ? covered(selected) : scanned.size > 0 && !invalid && inside &&
+    !report.failures.length && !unknownRole();
   node("scope").textContent = invalid ? tr("From must be on or before Through.") :
-    `${tr("Main sessions")}: ${roots.length} · ${tr("Auxiliary or unknown")}: ${accepted.length-roots.length} · ${tr("Log issues")}: ${report.failures.length}`;
-  const cards = [["Sessions",fmt.format(roots.length)], ...[0,1,2,3,4,6,7].map(i => {
+    `${tr("Main sessions")}: ${sessionsCount(roots,allCovered)} · ${tr("Auxiliary or unknown")}: ${sessionsCount(accepted.filter(s=>s.role!=="root"),allCovered)} · ${tr("Log issues")}: ${report.failures.length}`;
+  const cards = [["Observed sessions",sessionsCount(roots,allCovered)], ...[0,1,2,3,4,6,7].map(i => {
     const [key,title] = metrics[i]; return [title,cellMetric(roots,key)];
   })];
   node("kpis").replaceChildren(...cards.map(([label,value]) => {
@@ -222,7 +247,7 @@ function update() {
   table("projects",["Project","Availability","MCP activity","Sessions",...headings],
         projects.filter(key => !selected || selected === key).map(key => {
           const rows = roots.filter(row => row.project === key);
-          return [name(key),tr(roster.get(key)?.availability || "UNKNOWN"),activity(rows),fmt.format(rows.length),...values(rows)];
+          return [name(key),tr(roster.get(key)?.availability || "UNKNOWN"),activity(rows),sessionsCount(rows,covered(key)),...values(rows)];
         }));
   const auxiliary = accepted.filter(s => s.role !== "root");
   const detailed = rows => rows.map(s => [name(s.project),s.session,s.day,tr(s.kind || s.role),tr(s.status),show(s.models),show(s.reasoning),show(s.skills),
@@ -233,7 +258,7 @@ function update() {
   const types = ["codex-auto-review","subagent","UNKNOWN"];
   table("aux-overview",["Role","Sessions","Recorded scope"],types.map(kind => {
      const group=auxiliary.filter(s => (s.kind || "UNKNOWN") === kind);
-     return [tr(kind),fmt.format(group.length),tr("Auxiliary counters are shown per session. They are never added to main-session totals.")];
+     return [tr(kind),sessionsCount(group,allCovered),tr("Auxiliary counters are shown per session. They are never added to main-session totals.")];
   }));
   table("agents",headers,detailed(auxiliary));
   const priorities=["Active","Deferred","Integration error","New project","Disabled"];
@@ -248,15 +273,25 @@ function update() {
       const row=roster.get(key) || {}, records=accepted.filter(s => s.project===key);
       const projectRoots=records.filter(s => s.role==="root");
       return [name(key),key,tr(row.availability || "UNKNOWN"),row.version || "UNKNOWN",
-        tr(row.memory || "UNKNOWN"),last(records),fmt.format(projectRoots.length),activity(projectRoots)];
+        tr(row.memory || "UNKNOWN"),last(records),sessionsCount(projectRoots,covered(key)),activity(projectRoots)];
     }));
   table("skills",["Project","Session","AreXoN skills"],accepted.map(s=>[name(s.project),s.session,show(s.skills)]));
   table("memory",["Project","Project memory","Memory"],managed.map(key=>[name(key),
     tr(roster.get(key)?.memory || "UNKNOWN"),cellMetric(roots.filter(s=>s.project===key),"memory_calls")]));
   const framework=report.framework || {};
-  table("framework",["Version","Library resources","Local registry"],[
-    [framework.version || "UNKNOWN",framework.resources ?? "UNKNOWN",framework.registry || "UNKNOWN"]
+  const release = framework.update || {};
+  const compatible = release.installed_version_checked === framework.version;
+  const update = compatible && typeof release.newer_published === "boolean" ?
+    tr(release.newer_published ? "Newer public version in cached listing" : "No newer public version in cached listing") : "UNKNOWN";
+  table("framework",["Installed version","Library resources","Source revision","Update availability","Latest public tag","Update last checked","Local registry"],[
+    [framework.version || "UNKNOWN",framework.resources ?? "UNKNOWN",framework.revision || "UNKNOWN",
+     update,release.latest_public_tag || "UNKNOWN",release.observed_utc || "UNKNOWN",framework.registry || "UNKNOWN"]
   ]);
+  const capRows=rows=>(rows || []).map(row=>[row.capability_id,row.name,tr(row.status),
+    tr(row.qualification_status),tr(row.platform_macos_status)]);
+  const capHead=["Capability","Name","Implementation","Qualification","macOS qualification"];
+  table("core-capabilities",capHead,capRows(framework.capabilities?.SM01_CORE));
+  table("optional-capabilities",capHead,capRows(framework.capabilities?.OPTIONAL_LOCAL));
 }
 for (const project of projects) {
   const option = el("option",name(project)); option.value = project; node("project").append(option);

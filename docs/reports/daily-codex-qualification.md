@@ -118,3 +118,30 @@ both desktop and mobile layouts. The native guardian-review fixture confirms
 that a review remains outside root totals even with a null parent ID. Project
 status is reported separately from MCP activity. A static dashboard provides
 an operator entry point and has no write or command-execution capability.
+
+## Accepted local integration and next qualification boundary
+
+The owner accepted the registry, profile manager and dashboard at `5401076`.
+The completed local scope covers registry-based opt-in, a reversible project
+profile, native trusted-project discovery and passive bilingual monitoring.
+Further project rollout and system-runtime qualification are separate.
+
+The follow-up keeps observed zeros distinct from unavailable records. The
+Framework tab reads the same capability register as the product report. It
+keeps installed version, source revision, qualification and any cached
+release observation separate. Explicit project memory is now usable from an
+owner command using a separate private state directory and current citations.
+
+A native Apple Installer preview selected the signed PSF framework alone.
+Runtime execution on that exact system framework remains blocked until an
+approved installation is present. The unsigned signing preparation was tested
+on the admitted wheel. It leaves publisher identity and independent
+source-to-wheel provenance to later release approval.
+
+### OPTIONAL_LOCAL priorities
+
+| Next action | Original capability IDs |
+| --- | --- |
+| Prioritize local quality, continuity and recovery | UCF-007, UCF-009, UCF-020, UCF-024, UCF-032, UCF-033, UCF-045, UCF-054, UCF-055, UCF-057, UCF-058, UCF-066, UCF-085 |
+| Retain explicit opt-in and improve when real tasks expose a gap | UCF-008, UCF-013, UCF-014, UCF-015, UCF-016, UCF-023, UCF-036, UCF-046, UCF-048, UCF-050, UCF-070, UCF-071, UCF-076, UCF-082, UCF-083 |
+| Defer added complexity pending concrete evidence | UCF-022, UCF-025, UCF-026, UCF-028, UCF-037, UCF-042, UCF-077, UCF-086 |

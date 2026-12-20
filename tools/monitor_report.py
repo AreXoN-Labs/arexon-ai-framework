@@ -1,6 +1,7 @@
 """On-demand private rollup of explicitly selected native Codex logs."""
 
 import argparse
+import csv
 from collections import defaultdict
 from datetime import date, datetime, timezone
 from html import escape
@@ -91,6 +92,27 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None):
                 capture=dict(since=since.isoformat() if since else None, until=until.isoformat() if until else None,
                              generated_utc=datetime.now(timezone.utc).isoformat(timespec='seconds')),
                 scope='Native local logs, totals by UTC session start, root sessions only in rollups')
+
+
+def framework_capabilities(path):
+    """Project the documented release scope without deriving percentage scores."""
+    groups = {'SM01_CORE': [], 'OPTIONAL_LOCAL': []}
+    with Path(path).open(encoding='utf-8',newline='') as stream:
+        reader = csv.DictReader(stream)
+        columns = ('capability_id','name','status','qualification_status','platform_macos_status')
+        required = set(columns) | {'alpha_scope'}
+        if not required <= set(reader.fieldnames or ()):
+            raise ValueError('Missing capability status columns')
+        seen = set()
+        for row in reader:
+            if len(seen)>=256 or row['capability_id'] in seen:
+                raise ValueError('Duplicate or oversized capability register')
+            seen.add(row['capability_id'])
+            if row['alpha_scope'] in groups:
+                if any(not row[key] or len(row[key])>250 for key in columns):
+                    raise ValueError('Invalid capability status value')
+                groups[row['alpha_scope']].append({key:row[key] for key in columns})
+    return groups
 
 
 def rollup(sessions, by):
