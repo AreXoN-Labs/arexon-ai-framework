@@ -127,8 +127,16 @@ profiles, MCP configuration, launchers, dashboard refresh inputs and protected
 home directory metadata. The last process sample before the wizard matched the
 post-install sample. The dashboard output was absent in both snapshots. Evidence
 covers the inert user-home staging transaction. Product activation, system
-dependency installation, LAB removal and graphical product uninstall remain
-separate. See the [lab procedure](../development/release-artifacts.md#isolated-native-pkg-rehearsal).
+dependency installation and graphical product uninstall use separate evidence.
+
+**LAB cleanup PASS, 2026-12-20 at 21:25:35 UTC.** With operator approval,
+only the lab leaf was moved to Trash. Both files retained their exact bytes.
+`pkgutil --forget` cleared the exact lab receipt from Apple Installer's
+user-domain database. Subsequent checks found neither the original leaf nor the receipt in the user or system
+domain. The captured protected state and process sample matched immediately
+before and after cleanup. The operator independently confirmed both receipt
+queries and the original leaf were absent. This closes the isolated LAB trial.
+See the [lab procedure](../development/release-artifacts.md#isolated-native-pkg-rehearsal).
 
 An isolated ZIP activation with no Codex on PATH performed the optional
 download from OpenAI's original disk image, verified its pinned checksum,
@@ -164,12 +172,24 @@ previewed and removed 92 owned application files, preserving the synthetic
 profile and saved memory. This exercise used the command-line helper and did
 not invoke Apple Installer or display graphical uninstall dialogs.
 
-The graphical prompt is an installed macOS entry for the same guided lifecycle.
-The product PKG Finder transaction, graphical end-to-end removal, removal of
-Apple staging receipts, clean OS qualification, macOS Intel, Windows and Linux
-remain open for distribution. Guided installation uses process-scoped MCP.
-Shared dependencies and native client history remain outside the uninstaller's
-removal scope.
+A separate host rehearsal invoked the **installed helper's actual GUI**
+with retained CPython and disposable HOME and CODEX_HOME. The operator chose
+the dialog actions for the expanded product payload at `f3d8b047eb5f`.
+Cancellation after the preliminary data choice preserved the selected app and
+data. **Remove application** removed 92 owned files and preserved the profile
+and memory byte for byte. Reinstalling the same artifact recovered both and
+recalled the saved fact. **Remove with data**, after the second dialog's
+typed confirmation, removed 92 application files and the five intended
+synthetic data files. The unrelated project remained. The action output and
+file checks were observed directly. Launch through Finder with the official
+Python runtime still needs the clean system trial.
+
+The guided remove-with-data mode retains the installed uninstall entry,
+shared dependencies and update records. Full removal of all owned distribution
+components, the product PKG Finder transaction, Apple staging receipt cleanup,
+clean OS qualification, macOS Intel, Windows and Linux remain open for
+distribution. Guided installation uses process-scoped MCP. Native client
+history remains outside the uninstaller's removal scope.
 
 ## Foundation and qualification packages
 
