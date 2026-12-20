@@ -7,7 +7,7 @@
 | GitHub Releases | [Alpha 1](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.1), [Alpha 2](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.2), [Alpha 3](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.3) | Three published pre-releases. Alpha 3 is the most recent published package. |
 | Public baseline for this audit | [`bcb362f`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/bcb362febeeb7ce22f70d8ca3a9fda78ba63292c) | BP01–BP03 merged. Subsequent verified changes are tracked on [`main`](https://github.com/AreXoN-Labs/arexon-ai-framework/commits/main/). A merge does not publish an archive. |
 | Lite development evidence | [PR #19](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/19), [`2e8c49b`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/2e8c49b8d1fa874731062eb92165c8d2046a335a) | The reviewed evidence for the 840-resource Lite build, including the latest retained local checks. |
-| Lite source integration candidate | [PR #21](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/21) | Local regression passed. The hosted BP04 product gate remains open. |
+| Lite source integration candidate | [PR #21](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/21) | Retained local and scoped hosted product evidence are described below. The live PR records the final checked revision. |
 | Accepted local macOS arm64 installation | `0.1.0a9`, [installation qualification](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm01-local-qualification.md) | The accepted installation and the later isolated test build share a version label and have different wheel digests. Both are local Alpha evidence. |
 
 ## Foundation and qualification packages
@@ -89,6 +89,18 @@ publisher signing and broader platform qualification require separate evidence.
   inventory cases were skipped. The macOS BP04 suite in that run exposed two
   timing failures. This evidence is scoped to the exercised test steps and
   does not qualify public platform packages. [Hosted product run](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/50640166096)
+- **Windows source and inventory recovery.** At `1d905b1`, the installed Windows
+  job passed 29 BP02 source and policy cases, 24 BP03 hierarchy and inventory
+  cases and all 52 BP04 state cases, with zero required skips in those suites.
+  The new source adapter requires a trusted in-process host to opt in on local
+  NTFS. This result leaves the shipped daily client scope unchanged.
+  [Exact Windows job](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/50646045362/job/156276761691)
+- **Local follow-ups.** The cited-memory fixture reduced whole-call median
+  elapsed time from 268.5–271.6 ms to 28.6–30.3 ms with 128 matching facts,
+  two cited reads and equivalent result bounds. Task verification now exposes
+  distinct not-run, blocked and partial outcomes while retaining the nonzero
+  incomplete result. Owner-attested live qualification and any whole-task token
+  or elapsed-time benefit remain unobserved. [Cited memory](../development/workspace-memory.md#search-and-reload-cost) · [Task verification](../development/bp06-verification.md)
 - **Historical comparisons.** The native comparison observed the 27 planned
   Codex, ECC and AreXoN trial slots under the recorded client configuration. The
   report records excluded observations and measurement limitations. These

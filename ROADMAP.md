@@ -8,8 +8,9 @@ revision, package and platform boundaries.
 The branch following the accepted local a9 uses `0.1.0a10.dev0` for unpublished
 builds. The next pre-release depends on hosted BP04 qualification, preserved
 local rollback, independent review and separate publication approval.
-Windows state has scoped BP04 evidence. The integrated hosted gate still needs
-the required Windows source-read and inventory regressions.
+The installed Windows library passed the explicit NTFS source, inventory and
+state cases at `1d905b1`. Daily client integration and public installers keep
+their own platform qualification.
 
 ## Vision
 

@@ -65,7 +65,7 @@
       "independent_document_review": "PASS reported by native task; parent package review separate",
       "billing": "NOT_QUALIFIED",
       "native_client_reported_skills": [
-        "smc-nexus-efficient-execution"
+        "redacted-local-skill"
       ],
       "native_review_agents_observed_at_least": 1,
       "native_skill_agent_scope": "Native client self-reported skills and observed child activity; distinct from Framework-selected guidance, not complete activation/usage proof",
@@ -100,7 +100,7 @@
       "independent_document_review": "PASS reported by native task; parent package review separate",
       "billing": "NOT_QUALIFIED",
       "native_client_reported_skills": [
-        "smc-nexus-efficient-execution",
+        "redacted-local-skill",
         "arexon-code-review"
       ],
       "native_review_agents_observed_at_least": 1,

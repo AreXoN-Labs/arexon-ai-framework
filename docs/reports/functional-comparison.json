@@ -1313,9 +1313,10 @@
         "score": 50,
         "evidence": [
           "src/arexon/context/retrieval.py",
-          "tests/test_context_retrieval.py"
+          "tests/test_context_retrieval.py",
+          "docs/development/workspace-memory.md"
         ],
-        "basis": "Bounded project corpus retrieval with exact excerpt/source pins, lexical scoring, provenance and invalidation; no embeddings or native source permission acquisition.",
+        "basis": "Bounded project corpus retrieval with exact excerpt/source pins, lexical scoring, provenance and invalidation; no embeddings or native source permission acquisition. Reviewed local optimization avoids copying out-of-limit matches and preserves validation for their cited sources.",
         "qualification": "INSTALLED_C09_BOUNDED_CONTEXT_SUBSET_WITH_SOURCE_TESTS",
         "implementation_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_SOURCE_ONLY",
@@ -1464,9 +1465,10 @@
           "docs/reports/intensive-01.json",
           "docs/reports/capability-progress.csv",
           "src/arexon/readers/discovery.py",
-          "src/arexon/extensions/catalog.py"
+          "src/arexon/extensions/catalog.py",
+          "docs/reports/public-status.md#tests-and-performance"
         ],
-        "basis": "Codex discovers AGENTS.md and native skills under its own rules. AreXoN resolves the local project and selects only relevant framework guidance within the admitted scope.",
+        "basis": "Codex discovers AGENTS.md and native skills under its own rules. AreXoN resolves the local project and selects only relevant framework guidance within the admitted scope. Hosted Windows passed the explicit NTFS inventory and inert hierarchy cases at 1d905b1. Effective native instruction discovery still has separate qualification.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "PARTIAL",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -1581,9 +1583,10 @@
         "evidence": [
           "docs/reports/daily-codex-qualification.md",
           "docs/reports/native-library.json",
-          "src/arexon/library/source-manifest.json"
+          "src/arexon/library/source-manifest.json",
+          "docs/reports/public-status.md#tests-and-performance"
         ],
-        "basis": "The closed manifest and lossless packed library still provide 840 original resources.",
+        "basis": "The closed manifest and lossless packed library still provide 840 original resources. Hosted Windows passed inert bundle intake with an explicitly admitted NTFS root at 1d905b1. Optional daily import and distribution are separately scoped.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "PARTIAL",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -5735,9 +5738,10 @@
           "docs/reports/intensive-01.md",
           "docs/reports/intensive-01.json",
           "docs/reports/capability-progress.csv",
-          "src/arexon/workflows/engine.py"
+          "src/arexon/workflows/engine.py",
+          "docs/development/bp06-verification.md"
         ],
-        "basis": "Existing exact deterministic gates, trusted review and SQLite generation-bound task completion remain available.",
+        "basis": "Existing exact deterministic gates, trusted review and SQLite generation-bound task completion remain available. The reviewed UCF-043 follow-up distinguishes unrun, blocked and partial observations with the same nonzero incomplete result. A confirmed failure retains priority when another subject is missing.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -6849,9 +6853,10 @@
           "docs/reports/intensive-01.md",
           "docs/reports/intensive-01.json",
           "docs/reports/capability-progress.csv",
-          "src/arexon/readers/discovery.py"
+          "src/arexon/readers/discovery.py",
+          "docs/reports/public-status.md#tests-and-performance"
         ],
-        "basis": "Native Codex retains its instruction hierarchy. AreXoN supplies task guidance under existing instructions and resolves only declared project and bundled rule edges.",
+        "basis": "Native Codex retains its instruction hierarchy. AreXoN supplies task guidance under existing instructions and resolves only declared project and bundled rule edges. Hosted Windows passed inert declared hierarchy with explicit NTFS inventory at 1d905b1. Native precedence across effective client configurations remains separate.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "PARTIAL",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -7087,9 +7092,10 @@
           "docs/reports/intensive-01.md",
           "docs/reports/intensive-01.json",
           "docs/reports/capability-progress.csv",
-          "src/arexon/readers/snapshot.py"
+          "src/arexon/readers/snapshot.py",
+          "docs/reports/public-status.md#tests-and-performance"
         ],
-        "basis": "FILE source identity and optional project memory pin exact snapshots. Git privacy uses immutable commit/object IDs.",
+        "basis": "FILE source identity and optional project memory pin exact snapshots. Git privacy uses immutable commit/object IDs. Hosted Windows passed explicit same-handle local NTFS FILE and bounded loose Git source observations at 1d905b1. Packed and remote Git remain outside the scope.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "PARTIAL",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
@@ -9187,7 +9193,7 @@
           "src/arexon/state/__init__.py",
           "docs/reports/public-status.md#tests-and-performance"
         ],
-        "basis": "Approved project configuration binds one exact local project folder. Optional cited memory and C06 state remain separate local namespaces. The hosted Windows BP04 state suite passed all 52 cases at dfb5caa. The integrated Windows gate still awaits required source and inventory coverage.",
+        "basis": "Approved project configuration binds one exact local project folder. Optional cited memory and C06 state remain separate local namespaces. Hosted Windows passed explicit NTFS sources, inventory and metadata state at 1d905b1. The cited workspace memory and daily client workflow have separate qualification.",
         "qualification": "DAILY_LOCAL_BOUNDED_EVIDENCE",
         "implementation_status": "IN_PROGRESS",
         "functional_qualification": "PARTIAL_EXACT_SUBSET",
