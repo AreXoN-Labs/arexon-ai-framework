@@ -21,9 +21,9 @@ jobs:
         include:
           - {os: macos-latest, python: '3.14.11'}
           - {os: windows-latest, python: '3.14.11'}
+          - {os: ubuntu-latest, python: '3.14.11'}
           - {os: ubuntu-latest, python: '3.12.16'}
           - {os: ubuntu-latest, python: '3.13.18'}
-          - {os: ubuntu-latest, python: '3.14.11'}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -90,14 +90,14 @@ jobs:
             ${{ runner.temp }}/arexon-windows-installer/SHA256SUMS
           if-no-files-found: error
           retention-days: 30
-      - name: Verify actual interpreter, build and test installed BP04 and BP01-BP03 regressions
-        shell: bash
-        run: '"$BP04_PYTHON" -I -S tools/ci.py --work-dir .local/bp01-ci --backend-wheel "$BP04_BUILD_BACKEND"'
       - name: Exercise the Linux x64 ZIP and retained uninstaller
         if: runner.os == 'Linux' && matrix.python == '3.14.11'
         shell: bash
         run: |
           set -eu
+          # Test the admitted runtime with the normal loader, without the
+          # unrelated setup-python runner override. Product guards stay active.
+          unset LD_LIBRARY_PATH
           out="$RUNNER_TEMP/arexon-linux-installer"
           "$BP04_PYTHON" -I -S -B -c 'import shutil,sys; sys.exit(0 if shutil.disk_usage(sys.argv[1]).free >= 30*1024**3 + 128*1024**2 else 1)' "$RUNNER_TEMP" || {
             echo 'NOT_RUN: packaging would breach the hosted storage floor.'
@@ -117,9 +117,13 @@ jobs:
           "$state/uninstall-lite" --preview
           "$state/uninstall-lite" --confirm
           test ! -e "$state/active.json"
-          test -z "$(find "$state/versions" -name app -type d -print)"
+          remaining=$(find "$state/versions" -name app -print)
+          test -z "$remaining"
           test "$(cat "$state/user-canary.txt")" = 'preserve the user state'
           echo 'PASS: Linux x64 ZIP installation and retained uninstaller preserved user state.'
+      - name: Verify actual interpreter, build and test installed BP04 and BP01-BP03 regressions
+        shell: bash
+        run: '"$BP04_PYTHON" -I -S tools/ci.py --work-dir .local/bp01-ci --backend-wheel "$BP04_BUILD_BACKEND"'
       - name: Research exact SQLite native helpers without product admission
         if: matrix.python == '3.14.11'
         shell: bash
