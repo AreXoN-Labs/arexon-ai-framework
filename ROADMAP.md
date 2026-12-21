@@ -138,6 +138,9 @@ source backend and inherited BP01 limits prevent overall PASS. The recorded resu
 
 ## Lite and local qualification
 
+Native PKG payload privacy and merge-identity review have dedicated checks.
+Clean-system installation remains a separate release criterion.
+
 The first Lite release requires one installer or settings opt-in for
 automatic integration and a clean-system acceptance run for every
 advertised platform. Ordinary Codex remains the primary entry point.

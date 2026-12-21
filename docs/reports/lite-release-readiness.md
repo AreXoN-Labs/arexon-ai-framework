@@ -99,8 +99,14 @@ ZIPs. Each component payload also carried AppleDouble entries containing
 opaque value appeared in both packages. The inspection found no path or
 cleartext identity in those values. That observation does not authorize
 redistribution of a build-host correlation identifier. The publication
-checker flags these entries without logging the values. Recheck a clean
-distribution build before offering native PKGs.
+checker flags these entries without logging the values.
+
+Two unsigned replacement wrappers built locally from the reviewed
+`b832534` ZIPs passed the metadata scan. Independent extraction checked zero
+AppleDouble entries, 28 files matching the respective ZIP in bytes and mode,
+six expected directories, normalized ownership, a current-user-only target,
+and no installer scripts. These checks cover archive structure and privacy.
+Clean-system installation and publisher authentication remain release gates.
 
 ## Observed performance
 

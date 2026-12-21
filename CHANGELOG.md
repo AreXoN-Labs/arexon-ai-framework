@@ -6,6 +6,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Build native macOS setup payloads without copying host filesystem metadata.
+- Audit author and committer fields in the incoming PR and actual protected main publication ranges.
+
+
 - Show a model-free terminal startup status for the guided POSIX launcher.
   Require native trust, exact scoped MCP admission and the owned server's
   support-tool response before showing ACTIVE.

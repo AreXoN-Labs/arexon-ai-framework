@@ -4,6 +4,7 @@ import argparse
 import hashlib
 from io import BytesIO
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
@@ -105,6 +106,39 @@ def distribution(version, identifier=IDENTIFIER, *, lab=False, architecture='arm
     return XML.tostring(doc, encoding='utf-8', xml_declaration=True)
 
 
+def build_payload(component, payload, expected, info):
+    """Serialize only admitted file data and normalize installer ownership."""
+    raw_bom = component.parent/'staged.bom'
+    subprocess.run(['/usr/bin/mkbom',str(payload),str(raw_bom)],check=True,timeout=30)
+    raw = subprocess.check_output(['/usr/bin/lsbom',str(raw_bom)],text=True,timeout=15)
+    records = [line.split('\t') for line in raw.splitlines()]
+    names = {row[0].removeprefix('./') for row in records}
+    if names != expected or len(records) != len(expected) or any(len(row) not in (3,5) for row in records):
+        raise ValueError('The staged file list differs from the native package inventory')
+    bom_list = component.parent/'owned-bom.txt'
+    bom_list.write_text(''.join('\t'.join([*row[:2],'0/0',*row[3:]])+'\n'
+                                for row in records),encoding='utf-8')
+    (component/'Bom').unlink()
+    subprocess.run(['/usr/bin/mkbom','-i',str(bom_list),str(component/'Bom')],
+                   check=True,timeout=30)
+    entries = '\n'.join(row[0] for row in records).encode()+b'\n'
+    # Discard filesystem metadata at archive creation. This does not change
+    # flags, provenance, ACLs or extended attributes on any input or host file.
+    environment = dict(os.environ,COPYFILE_DISABLE='1')
+    with (component/'Payload').open('wb') as stream:
+        subprocess.run(['/usr/bin/cpio','-o','--format=odc','--owner','0:0','-z'],
+                       input=entries,stdout=stream,stderr=subprocess.PIPE,cwd=payload,
+                       env=environment,check=True,timeout=30)
+    from check_delivery_privacy import pkg_payload_issues
+    if pkg_payload_issues(component/'Payload',set()):
+        raise ValueError('The staged payload contains unexpected metadata')
+    descriptor = info.find('payload')
+    if descriptor is None:
+        raise ValueError('Native component lacks a payload descriptor')
+    descriptor.set('numberOfFiles',str(len(records)))
+    XML.ElementTree(info).write(component/'PackageInfo',encoding='utf-8',xml_declaration=True)
+
+
 def build(source, pin, output, lab_id=None):
     if sys.platform != 'darwin':
         raise ValueError('The native builder requires macOS')
@@ -186,21 +220,21 @@ def build(source, pin, output, lab_id=None):
         component = work/'verify'
         subprocess.run(['/usr/sbin/pkgutil','--expand',str(work/'setup.pkg'),str(component)],
                        check=True,timeout=30)
-        result = subprocess.check_output(['/usr/bin/lsbom','-s',str(component/'Bom')],
-                                         text=True,timeout=15)
-        names = {line.removeprefix('./') for line in result.splitlines()}
         staged_files = {'LAB.txt','REHEARSAL.zip'} if lab_id else contents.keys()
         required = {'.', *staged_files, *(parent.as_posix() for name in staged_files
                     for parent in PurePosixPath(name).parents if parent != PurePosixPath('.'))}
-        allowed = required | {str(PurePosixPath(name).with_name('._' + PurePosixPath(name).name))
-                              for name in required - {'.'}}
         info = XML.parse(component/'PackageInfo').getroot()
-        if (not required <= names <= allowed or info.get('install-location') != location
-                or info.get('identifier') != identifier or info.find('scripts') is not None
+        if (info.get('install-location') != location or info.get('identifier') != identifier
+                or info.find('scripts') is not None
                 or {entry.name for entry in component.iterdir()} != {'Bom','PackageInfo','Payload'}):
-            raise ValueError('Native BOM or component exceeds the selected HOME leaf')
+            raise ValueError('Native component exceeds the selected HOME leaf')
+        build_payload(component,payload,required,info)
+        normalized = work/'normalized'
+        normalized.mkdir()
+        subprocess.run(['/usr/sbin/pkgutil','--flatten',str(component),str(normalized/'setup.pkg')],
+                       check=True,timeout=30)
         subprocess.run(['/usr/bin/productbuild', '--distribution', str(definition), '--resources',
-                        str(resources), '--package-path', str(work), str(destination)],
+                        str(resources), '--package-path', str(normalized), str(destination)],
                        check=True, stdout=sys.stderr, timeout=60)
     native = delivery.read(destination, 128 * 1024**2)
     return dict(status='UNSIGNED_NATIVE_LAB' if lab_id else 'UNSIGNED_NATIVE_SETUP', version=version, source_revision=manifest['source'],

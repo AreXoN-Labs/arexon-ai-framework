@@ -41,6 +41,36 @@ out of public material. CI artifacts need the same check as committed files.
 If historical material contains sensitive information, follow the private
 reporting route and obtain authorization before rewriting history.
 
+## Verify commit identities at each protected merge
+
+Before merging, fetch the exact current base and reviewed head, run
+`python3 tools/check_delivery_privacy.py --commits "$BASE" "$HEAD"`, and
+require the named GitHub checks and independent review. Resolve the approved
+account's GitHub noreply address before merging. The standard
+`ID+LOGIN@users.noreply.github.com` address must match the authenticated
+account reported by `gh api user`. Keep that address in a shell variable
+and never print an alternative private address.
+
+Pass the approved address explicitly to the protected GitHub operation:
+
+```sh
+gh pr merge "$PR" --merge --match-head-commit "$HEAD" --author-email "$APPROVED_NOREPLY"
+```
+
+Fetch the merge SHA from `gh pr view "$PR" --json mergeCommit` after the
+merge. Run both checks against the server-created object:
+
+```sh
+python3 tools/check_delivery_privacy.py --commits "$BASE" "$MERGE" \
+  --merge-author "$MERGE" "$APPROVED_NOREPLY"
+```
+
+The required PR job scans both identities and trailers of incoming commits.
+The security job also checks the actual published range on each main push.
+If a local or hosted audit fails, stop downstream publication and report the
+affected commit and field privately. Changing an address setting only
+affects later commits. Do not rewrite history as part of this procedure.
+
 ## Run foundation checks
 
 Use GitHub's PR checks for the authoritative three-job result. To run the existing
