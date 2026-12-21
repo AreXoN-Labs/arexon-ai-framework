@@ -1,12 +1,14 @@
 """Model-free scope and startup regressions against the existing project APIs."""
-import hashlib
 import importlib.util
 import io
 import json
 import os
 from pathlib import Path
+import shlex
 import sys
 import tempfile
+import tomllib
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -15,7 +17,7 @@ sys.path.insert(0, str(REPO / 'src'))
 
 from arexon.contracts.validation import ContractError, identity
 from arexon.policies import TrustedOperation
-from arexon.policies import ProjectScope, scoped_directory
+from arexon.policies import ProjectScope, durable_identity, scoped_directory
 from arexon.workflows.operations import Change, OwnedChanges
 
 
@@ -144,13 +146,122 @@ class NativeProjectScopeTests(unittest.TestCase):
             return registry.startup_notice(owner, bridge, io.BytesIO(body), cache)
 
         with patch.object(registry, 'require_space'):
+            self.assertIn('Existing profile', run(self.root / 'details')['systemMessage'])
             self.assertEqual(run(self.root / 'details'), {})
             self.assertEqual(run(newcomer, 'resume'), {})
-            self.assertEqual(set(run(newcomer)), {'systemMessage'})
+            message = run(newcomer)['systemMessage']
+            self.assertIn('New project', message)
+            self.assertIn('To skip', message)
+            self.assertNotIn('\n!', message)
             self.assertEqual(run(newcomer), {})
-        self.assertEqual(cache.read_bytes(), hashlib.sha256(os.fsencode(newcomer)).hexdigest().encode()+b'\n')
+        self.assertEqual(len(cache.read_bytes().splitlines()), 2)
         self.assertEqual(before, owner.path.read_bytes())
         self.assertEqual(list(newcomer.iterdir()), [])
+
+    def test_existing_unregistered_folder_gets_one_quoted_owner_command(self):
+        registry = load('project_registry')
+        bridge = load('codex_project')
+        owner = registry.Registry(self.base / 'projects.json')
+        root = self.base / "existing 'notes' $some-folder"
+        root.mkdir()
+        (root / 'notes.txt').touch()
+        launcher = self.base / 'daily.py'
+        app = self.base / 'qualified app'
+        app.mkdir()
+        cache = self.base / 'native-discovery-notices'
+        body = json.dumps(dict(hook_event_name='SessionStart', source='startup', cwd=str(root))).encode()
+        with patch.object(registry, 'notice_identity', return_value=(1, 2, 3)), patch.object(registry, 'require_space'):
+            message = registry.startup_notice(owner, bridge, io.BytesIO(body), cache,
+                                              launcher=launcher, app=app)['systemMessage']
+            self.assertEqual(registry.startup_notice(owner, bridge, io.BytesIO(body), cache,
+                                                    launcher=launcher, app=app), {})
+        self.assertIn('Existing project (unregistered)', message)
+        command, = (line[1:] for line in message.splitlines() if line.startswith('!'))
+        args = shlex.split(command)
+        self.assertEqual(args[-7:], ['inline-enroll', str(root), '--identity', '1', '2', '3', '--confirm'])
+        self.assertEqual(args[args.index('--app') + 1], str(app))
+        self.assertNotIn('--memory', args)
+        self.assertEqual(owner.read(), [])
+        self.assertEqual({p.name for p in root.iterdir()}, {'notes.txt'})
+
+    def test_inline_enrollment_requires_consent_identity_and_effective_registration(self):
+        try:
+            identity = durable_identity(self.root.stat())
+        except ValueError:
+            self.skipTest('Host does not expose a durable directory birth time')
+        registry = load('project_registry')
+        bridge = load('codex_project')
+        owner = registry.Registry(self.base / 'projects.json')
+        adapter = SimpleNamespace(admit=lambda app: None, __file__=str(self.base / 'daily.py'))
+        config = self.root / '.codex/config.toml'
+        config.parent.mkdir()
+        original = b'# unrelated configuration\n'
+        config.write_bytes(original)
+        options = dict(bridge=bridge, adapter=adapter, app=self.base / 'app', executable='codex')
+        with patch.object(Path, 'cwd', return_value=self.root), patch.object(registry, 'require_space'):
+            with self.assertRaisesRegex(ValueError, 'Explicit owner confirmation'):
+                registry.inline_enroll(owner, self.root, identity, confirmed=False, **options)
+            with self.assertRaisesRegex(ValueError, 'identity changed'):
+                registry.inline_enroll(owner, self.root, (0, 0, 0), confirmed=True, **options)
+            with patch.object(registry, 'native_presence', return_value=None):
+                with self.assertRaisesRegex(ValueError, 'Codex did not admit'):
+                    registry.inline_enroll(owner, self.root, identity, confirmed=True, **options)
+            self.assertEqual(owner.read(), [])
+            self.assertEqual(config.read_bytes(), original)
+
+            def observed(executable, root, override):
+                if bridge.inspect_registration(root)['registration'] == 'DISABLED':
+                    return None
+                settings = tomllib.loads(bridge.owned_server_block(root).decode())['mcp_servers'][bridge.NAME]
+                return dict(enabled=True, transport=dict(type='stdio', command=settings['command'], args=settings['args']))
+
+            with patch.object(registry, 'native_presence', side_effect=observed):
+                self.assertEqual(registry.inline_enroll(owner, self.root, identity, confirmed=True, **options)['integration'], 'ENABLED')
+                with self.assertRaisesRegex(ValueError, 'no longer matches an unregistered project'):
+                    registry.inline_enroll(owner, self.root, identity, confirmed=True, **options)
+        row, = owner.read()
+        self.assertTrue(row['activated'])
+        self.assertTrue(config.read_bytes().startswith(original))
+        self.assertNotIn(b'--memory', config.read_bytes())
+
+    def test_inline_retry_adopts_only_its_exact_journaled_registration(self):
+        try:
+            identity = durable_identity(self.root.stat())
+        except ValueError:
+            self.skipTest('Host does not expose a durable directory birth time')
+        registry = load('project_registry')
+        bridge = load('codex_project')
+        owner = registry.Registry(self.base / 'projects.json')
+        adapter = SimpleNamespace(admit=lambda app: None, __file__=str(self.base / 'daily.py'))
+        import hashlib
+        key = 'project-' + hashlib.sha256(os.fsencode(self.root)).hexdigest()[:16]
+        binding = (identity, self.root, owner.path, key)
+        app = self.base / 'app'
+        launcher = Path(adapter.__file__)
+        exact = bridge._server_block(self.root, app, launcher, False, binding=binding)
+        operation = 'inline-' + hashlib.sha256(exact).hexdigest()[:20] + '-fixture'
+        options = dict(bridge=bridge, adapter=adapter, app=app, executable='codex', confirmed=True)
+        bridge.configure('enable', self.root, app=app, launcher=launcher, binding=binding, operation_id='other-enable')
+        settings = tomllib.loads(exact.decode())['mcp_servers'][bridge.NAME]
+        native = dict(enabled=True,transport=dict(type='stdio', command=settings['command'], args=settings['args']))
+        with patch.object(Path, 'cwd', return_value=self.root), patch.object(registry, 'require_space'), \
+                patch.object(registry, 'native_presence', return_value=native):
+            with self.assertRaisesRegex(ValueError, 'Preserve the existing'):
+                registry.inline_enroll(owner, self.root, identity, **options)
+            self.assertEqual(owner.read(), [])
+            bridge.configure('disable', self.root, expected=exact)
+            bridge.configure('enable', self.root, app=app, launcher=launcher, binding=binding, operation_id=operation)
+            config = self.root / '.codex/config.toml'
+            externally_restored = config.read_bytes()
+            bridge.configure('disable', self.root, expected=exact)
+            config.write_bytes(externally_restored)
+            with self.assertRaisesRegex(ValueError, 'Preserve the existing'):
+                registry.inline_enroll(owner, self.root, identity, **options)
+            self.assertEqual(config.read_bytes(), externally_restored)
+            bridge.configure('disable', self.root, expected=exact)
+            bridge.configure('enable', self.root, app=app, launcher=launcher, binding=binding, operation_id=operation+'-retry')
+            self.assertEqual(registry.inline_enroll(owner, self.root, identity, **options)['integration'], 'ENABLED')
+            self.assertTrue(owner.get(owner.read(),key)['activated'])
 
 
 if __name__ == '__main__':
