@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -239,3 +239,44 @@ class AutomaticCodexTests(unittest.TestCase):
         shim.write_bytes(original)
         self.integration.configure(self.home,self.delivery,'/usr/bin/true',enabled=True)
         self.assertEqual(shim.read_bytes(),original)
+
+    def test_active_requires_the_owned_endpoint_and_native_tool_availability(self):
+        import tomllib
+        root = self.project
+        key = 'project-sample'
+        registry = self.registry.Registry(self.home/'projects.json')
+        identity = (123,456,789)
+        scope = Mock(path=root)
+        scope.durable_identity.return_value = identity
+        raw = self.bridge._server_block(
+            root,self.home,self.home/self.integration.ENTRY,False,
+            binding=(identity,root,registry.path,key),
+        )
+        expected = tomllib.loads(raw.decode())['mcp_servers'][self.bridge.NAME]
+        found = dict(enabled=True,command=expected['command'],args=expected['args'])
+        request = Mock(side_effect=[{}, None, {'tools':[{'name':'arexon_support'}]}])
+        def check(actual, requirements=None):
+            native = dict(requirements=requirements,config={'mcp_servers':{self.bridge.NAME:actual}})
+            return self.integration._confirm_support(
+                self.home,registry,self.bridge,scope,key,native,root,self.codex,
+            )
+        with (patch.object(self.bridge,'owned_server_block',return_value=raw),
+              patch.object(self.integration,'_stdio_rpc') as rpc):
+            for alternate, requirements in (
+                    (dict(found,disabled_tools=['arexon_support']),None),
+                    (dict(found,enabled_tools=['other_tool']),None),
+                    (dict(found,omit_tools_from=['direct']),None),
+                    (dict(found,command='/unexpected/executable'),None),
+                    (dict(found,enabled=False),None),
+                    (found,{'allowLocal':False}),
+            ):
+                with self.subTest(alternate=alternate,requirements=requirements):
+                    self.assertFalse(check(alternate,requirements))
+            rpc.assert_not_called()
+            rpc.return_value.__enter__.return_value = request
+            self.assertTrue(check(found))
+            called = rpc.call_args
+            self.assertEqual(called.args[0],[expected['command'],*expected['args']])
+            self.assertTrue(called.kwargs['mcp'])
+            self.assertEqual(set(called.args[2]),{'HOME','PATH','CODEX_HOME'})
+            self.assertEqual(request.call_args_list[-1].args,('tools/list',{},2))

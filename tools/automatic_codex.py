@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import selectors
 import shlex
+import signal
 import stat
 import subprocess
 import sys
@@ -382,58 +383,77 @@ def _native_reply_reader(stream):
 
 
 @contextmanager
-def _stdio_rpc(command, cwd, environment):
+def _stdio_rpc(command, cwd, environment, *, mcp=False):
     deadline = time.monotonic()+TRUST_TIMEOUT
-    with subprocess.Popen(command,cwd=cwd,env=environment,
-                          stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL) as child:
+    owned_group = os.name=='posix'
+    child = subprocess.Popen(command,cwd=cwd,env=environment,bufsize=0,
+                             stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
+                             start_new_session=owned_group)
+    try:
+        with _native_reply_reader(child.stdout) as read:
+            pending = bytearray()
+
+            def request(method, arguments, identifier=None):
+                payload = dict(method=method,params=arguments)
+                if mcp:
+                    payload['jsonrpc'] = '2.0'
+                if identifier is not None:
+                    payload['id'] = identifier
+                encoded = (json.dumps(payload)+'\n').encode()
+                if os.name == 'nt' and len(encoded)>1024:
+                    raise ValueError('Windows Codex probe path is too long')
+                if child.stdin.write(encoded)!=len(encoded):
+                    raise ValueError('Could not send the complete Codex probe')
+                if identifier is None:
+                    return
+                while time.monotonic() < deadline:
+                    while b'\n' not in pending:
+                        data = read(deadline)
+                        if not data or len(pending)+len(data) > 4*LIMIT:
+                            raise ValueError('Invalid native Codex response')
+                        pending.extend(data)
+                    raw, _, remaining = pending.partition(b'\n')
+                    pending[:] = remaining
+                    response = json.loads(raw)
+                    if response.get('id') == identifier:
+                        return response['result']
+                raise TimeoutError('Codex configuration read timed out')
+
+            yield request
+    finally:
+        mask = signal.pthread_sigmask(signal.SIG_BLOCK,{signal.SIGALRM}) if owned_group else None
         try:
-            with _native_reply_reader(child.stdout) as read:
-                pending = bytearray()
-
-                def request(method, arguments, identifier=None):
-                    payload = dict(jsonrpc='2.0',method=method,params=arguments)
-                    if identifier is not None:
-                        payload['id'] = identifier
-                    encoded = (json.dumps(payload)+'\n').encode()
-                    if os.name == 'nt' and len(encoded)>1024:
-                        raise ValueError('Windows Codex probe path is too long')
-                    child.stdin.write(encoded)
-                    child.stdin.flush()
-                    if identifier is None:
-                        return
-                    while time.monotonic() < deadline:
-                        while b'\n' not in pending:
-                            data = read(deadline)
-                            if not data or len(pending)+len(data) > 4*LIMIT:
-                                raise ValueError('Invalid native Codex response')
-                            pending.extend(data)
-                        raw, _, remaining = pending.partition(b'\n')
-                        pending[:] = remaining
-                        response = json.loads(raw)
-                        if response.get('id') == identifier:
-                            return response['result']
-                    raise TimeoutError('Codex configuration read timed out')
-
-                yield request
-        finally:
             try:
                 child.stdin.close()
+                child.stdout.close()
             finally:
                 try:
                     child.wait(timeout=0.25)
                 except subprocess.TimeoutExpired:
-                    child.kill()
+                    try:
+                        if owned_group:
+                            os.killpg(child.pid,signal.SIGKILL)
+                        else:
+                            child.kill()
+                    except ProcessLookupError:
+                        pass
                     child.wait(timeout=1)
+        finally:
+            if mask is not None:
+                signal.pthread_sigmask(signal.SIG_SETMASK,mask)
 
 
-def read_native_config(executable, cwd, control):
+def read_native_config(executable, cwd, control, *, include_requirements=False):
     """Query the local native App Server without starting a thread or model."""
     environment = dict(os.environ,CODEX_HOME=str(control))
     command = [executable,'app-server','--listen','stdio://']
     with _stdio_rpc(command,cwd,environment) as request:
         request('initialize',{'clientInfo':{'name':'arexon-project-trust','version':'1'}},1)
         request('initialized',{})
-        return request('config/read',{'cwd':str(cwd),'includeLayers':True},2)
+        config = request('config/read',{'cwd':str(cwd),'includeLayers':True},2)
+        if include_requirements:
+            config['requirements'] = request('configRequirements/read',{},3)['requirements']
+        return config
 
 
 def _confirm_support(home, registry, bridge, scope, profile, native, directory, control):
@@ -443,9 +463,12 @@ def _confirm_support(home, registry, bridge, scope, profile, native, directory, 
     if raw is None:
         return False
     actual = native['config'].get('mcp_servers',{}).get(bridge.NAME,{})
-    if (actual.get('enabled') is not True or actual.get('environment_id') not in (None,'local')
+    if (native['requirements'] is not None or actual.get('enabled') is not True
+            or actual.get('environment_id') not in (None,'local')
             or actual.get('cwd') not in (None,str(directory))
-            or actual.get('env') or actual.get('env_vars')):
+            or actual.get('env') or actual.get('env_vars') or actual.get('omit_tools_from')
+            or actual.get('enabled_tools') is not None and 'arexon_support' not in actual['enabled_tools']
+            or 'arexon_support' in (actual.get('disabled_tools') or ())):
         return False
     for memory in (False,True):
         desired = bridge._server_block(root,home,home/ENTRY,memory,
@@ -458,13 +481,14 @@ def _confirm_support(home, registry, bridge, scope, profile, native, directory, 
     if any(actual.get(key)!=expected[key] for key in ('command','args')):
         return False
     scope.check()
-    env = dict(os.environ,CODEX_HOME=str(control))
-    with _stdio_rpc([expected['command'],*expected['args']],directory,env) as request:
+    env = {'HOME':str(Path.home()),'PATH':os.defpath,'CODEX_HOME':str(control)}
+    with _stdio_rpc([expected['command'],*expected['args']],directory,env,mcp=True) as request:
         request('initialize',{'protocolVersion':'2025-03-26','capabilities':{},
                               'clientInfo':{'name':'arexon-local-startup','version':'1'}},1)
         request('notifications/initialized',{})
         result = request('tools/list',{},2)
-        return any(tool.get('name')=='arexon_support' for tool in result['tools'])
+    scope.check()
+    return any(tool.get('name')=='arexon_support' for tool in result['tools'])
 
 
 def exact_trust(result, root):
@@ -558,9 +582,11 @@ def _prepare_project(home, app, adapter, delivery, arguments):
     previous = Path.cwd()
     try:
         with scope.activate():
-            native = read_native_config(value['codex'],directory,value['codex_home'])
+            native = read_native_config(value['codex'],directory,value['codex_home'],include_requirements=True)
             if not exact_trust(native,root):
                 return 'untrusted'
+            if native['requirements'] is not None:
+                return 'unavailable'
             if profile is None:
                 if directory!=root and not exact_trust(
                         read_native_config(value['codex'],root,value['codex_home']),root):
@@ -574,9 +600,12 @@ def _prepare_project(home, app, adapter, delivery, arguments):
                                                 adapter=daily,app=app,executable=value['codex'],
                                                 confirmed=True,transport=(home,home/ENTRY))
                 profile = registry.detect(directory)['id']
-                native = read_native_config(value['codex'],directory,value['codex_home'])
+                native = read_native_config(value['codex'],directory,value['codex_home'],include_requirements=True)
                 if not exact_trust(native,root):
                     return 'untrusted'
+            server = native['config'].get('mcp_servers',{}).get(bridge.NAME,{})
+            if server.get('enabled') is False:
+                return 'disabled'
             confirmed = _confirm_support(home,registry,bridge,scope,profile,native,directory,value['codex_home'])
             return 'active' if confirmed else 'unavailable'
     finally:

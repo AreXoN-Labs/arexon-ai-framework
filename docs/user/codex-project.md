@@ -199,7 +199,10 @@ automatic profiles leave project memory off.
 Fresh POSIX installer setups show a prelaunch status in the terminal.
 `ACTIVE` means the native configuration admitted the exact owned project
 endpoint and that endpoint returned `arexon_support`. This check sends no
-model request. An untrusted folder shows `INACTIVE` and explains the ordinary
+model request. The status describes a fresh local prelaunch check. A running
+shared-server session can retain its own configuration. Managed requirements,
+unsupported transport settings, and tool filters that hide support fail the
+check conservatively. An untrusted folder shows `INACTIVE` and explains the ordinary
 reopen after a native trust decision. Codex 0.179.0 can open a completely
 empty, unmarked folder without a trust prompt. Begin the project normally
 for Codex to recognize its project marker. AreXoN leaves the empty folder

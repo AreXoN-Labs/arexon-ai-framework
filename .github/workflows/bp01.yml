@@ -213,6 +213,7 @@ jobs:
           mkdir "$out" "$out/home" "$out/native"
           export HOME="$out/home" AREXON_PYTHON="$BP04_PYTHON" SHELL=/bin/bash
           export CODEX_HOME="$HOME/.codex" PATH="$out/native:$PATH"
+          PYTHONPATH="$PWD/src" "$BP04_PYTHON" -B -m unittest discover -s tests -p test_automatic_codex.py
           printf '%s\n' '#!/bin/sh' 'printf "%s\n" "fixture Codex"' > "$out/native/codex"
           chmod 700 "$out/native/codex"
           printf '%s\n' '# original synthetic shell configuration' > "$HOME/.bash_profile"
