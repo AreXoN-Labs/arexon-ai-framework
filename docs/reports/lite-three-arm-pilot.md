@@ -59,8 +59,12 @@ be assigned to it alone. Cache state, request count and the chosen
 execution sequence also differ.
 
 The Lite request reached Codex's permission boundary and was cancelled
-before dispatch because interactive approval was unavailable in exec
-mode. No guidance bytes reached the model from that call. In a separate
+before dispatch. In Codex CLI 0.179.0, `exec` resolves the MCP approval
+elicitation as `Cancel` with reason `NonInteractive`. The core maps this
+reason to the message recorded in the native execution trace and skips
+server dispatch. No guidance bytes reached the model from that call.
+See the [versioned exec request handler](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/exec/src/lib.rs#L2526-L2541)
+and [core tool handling](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/mcp_tool_call.rs). In a separate
 offline stdio probe, the same admitted server returned a 9,310 byte SMART
 packet with no optional skills. The request took about 0.16 s after
 initialization, and initialization plus request took about 2.06 s in that
@@ -68,6 +72,6 @@ probe. This distinguishes working guidance generation from client approval.
 The offline result does not fill the missing treatment.
 
 This evidence does not justify a runtime optimization or a change to
-mandatory discovery or approval rules. Before another approved comparison,
-verify the same interactive client surface in all three arms and preserve
-the authorized request outcome. The 24-session run is **NOT_RUN**.
+mandatory discovery or approval rules. The [interactive retry procedure](../planning/lite-pre-release-benchmark.md#interactive-retry-after-exec-cancellation)
+describes the native approval path and separates transport checks from a
+completed model treatment. The retry and the 24-session run are **NOT_RUN**.

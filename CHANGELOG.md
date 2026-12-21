@@ -6,6 +6,9 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Document the confirmed Codex exec MCP cancellation and the native, manually
+  approved interactive benchmark retry procedure.
+
 - Limit short Performance Dashboard date windows to the relevant native log
   directories and their adjacent UTC-boundary days.
 - Prepare seven public comparison scenarios and a passive benchmark intake for
