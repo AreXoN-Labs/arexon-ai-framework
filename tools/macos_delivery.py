@@ -26,7 +26,7 @@ PROJECT_ID = re.compile(r'[a-z0-9][a-z0-9_-]{0,62}\Z')
 STARTUP = ('-I', '-S', '-B')
 EXTRA_COMPONENTS = (
     'tools/macos_release.py', 'tools/macos_delivery.py', 'tools/monitor_report.py',
-    'tools/monitor_dashboard.html', 'tools/session_monitor.py', 'tools/macos_codex.py',
+    'tools/monitor_dashboard.html', 'tools/session_monitor.py', 'tools/macos_codex.py', 'tools/monitor_history.py',
     'tools/automatic_codex.py', 'tools/codex_integration_entry.py',
 )
 LAUNCHER = b'''#!/bin/sh
@@ -822,9 +822,9 @@ def dashboard_profile(row, registry, bridge, version):
 
 
 def dashboard(home, args):
-    if any(a.split('=',1)[0] in ('--project-roots','--project-profiles','--session-log','--html','--refresh') for a in args):
+    if any(a.split('=',1)[0] in ('--project-roots','--project-profiles','--session-log','--html','--refresh','--history-index','--archived-log-root','--resource-inventory') for a in args):
         raise ValueError('Dashboard input projects and output path are scoped to this installation')
-    _, adapter, manifest = active(home)
+    app, adapter, manifest = active(home)
     registry_tool = module(adapter/'tools/project_registry.py')
     registry = registry_tool.Registry(home/'projects.json')
     rows = registry.read()
@@ -837,10 +837,27 @@ def dashboard(home, args):
         profiles_file=Path(scratch)/'profiles.json'
         write_new(roots_file,encoded(roots))
         write_new(profiles_file,encoded(profiles))
+        inventory_args=[]
+        try:
+            catalog_path='arexon/library/catalog-v2.json'
+            admission=read(app/'.arexon-admission.json',131072,private=True)
+            pins=json.loads(admission)['payload']
+            raw_catalog=read(app/catalog_path,1024*1024)
+            if pins[catalog_path]!=digest(raw_catalog):
+                raise ValueError('Installed catalog drift')
+            catalog=json.loads(raw_catalog)['entries']
+            inventory={entry['id']:entry['kind'] for entry in catalog}
+            if len(inventory)!=len(catalog):
+                raise ValueError('Repeated installed resource identity')
+            inventory_file=Path(scratch)/'resource-inventory.json'
+            write_new(inventory_file,encoded(inventory))
+            inventory_args=['--resource-inventory',str(inventory_file)]
+        except (OSError,ValueError,TypeError,KeyError):
+            pass
         report=home/'Performance Dashboard.html'
         before=report.lstat() if report.exists() else None
         code=run_adapter(adapter,['monitor','--project-roots',str(roots_file),'--project-profiles',str(profiles_file),
-                                  '--html',str(report),
+                                  '--html',str(report),*inventory_args,
                                   *(['--refresh'] if before is not None else []),*args])
     if code not in (0,2):
         return code

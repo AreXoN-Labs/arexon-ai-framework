@@ -359,8 +359,9 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilo
         ctx.check_cancelled()
         paths = support_paths(root, args['sources'])
         telemetry = {}
-        def observe_resources(public_ids, count):
-            telemetry.update(selected_resources=public_ids, selected_resource_count=count)
+        def observe_resources(public_ids, count, shortlisted):
+            telemetry.update(selected_resources=public_ids, selected_resource_count=count,
+                             shortlisted_resources=shortlisted)
         started = time.perf_counter_ns() if not claude_pilot else None
         result, body = adapter.startup_support(
             support, app, root, args['task'], sources=paths, technologies=(), custom_rules=(),
@@ -394,8 +395,20 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilo
             normalized=dict(args,sources=support_paths(root,args['sources']))
             if 'fact_sources' in args:
                 normalized['fact_sources']=support_paths(root,args['fact_sources'])
-            ctx.performance = {}
-            return service.callback(normalized,ctx)
+            started=time.perf_counter_ns()
+            result=service.callback(normalized,ctx)
+            elapsed=time.perf_counter_ns()-started
+            seconds,nanos=divmod(elapsed,1_000_000_000)
+            metrics=dict(operation=normalized['operation'],elapsed=dict(secs=seconds,nanos=nanos))
+            if isinstance(result,dict) and result.get('status')!='RESPONSE_TOO_LARGE':
+                for source,target in (('entries','matches'),('invalidated_entry_ids','stale')):
+                    rows=result.get(source)
+                    if isinstance(rows,list):
+                        metrics[target]=len(rows)
+                if type(result.get('cache_hit')) is bool:
+                    metrics['cache_hit']=result['cache_hit']
+            ctx.performance = {'memory':metrics}
+            return result
 
         description = ('Recall or search cited project decisions and handoff facts and check source freshness. '
                        'Save explicit facts within the allowed project file scope.')

@@ -160,18 +160,57 @@ def _mcp_measurement(item, turn, success):
     mode=match[1]
  arguments=item.get('arguments')
  operation=arguments.get('operation') if type(arguments) is dict and item.get('tool')=='arexon_memory' else None
+ memory=metadata.get('memory') if item.get('tool')=='arexon_memory' else None
+ memory=memory if type(memory) is dict else {}
+ if operation is None:operation=memory.get('operation')
  operation=operation if type(operation) is str and operation in _MEMORY_OPERATIONS else None
- resources=metadata.get('selected_resources')
- if not (type(resources) is list and len(resources)<=128 and all(
-         type(key) is str and re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',key) for key in resources)):
-  resources=None
+ def resource_ids(field):
+  values=metadata.get(field)
+  return values if type(values) is list and len(values)<=128 and all(
+      type(key) is str and re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',key) for key in values) else None
  return dict(turn=turn, tool=item['tool'], outcome='success' if success else
              'failed' if item.get('status')=='failed' or type(result) is dict and result.get('isError') is True else 'unknown',
              mcp_wall_ms=_duration_ms(item.get('duration')), text_bytes=text_bytes,
              framework_handler_ms=_duration_ms(metadata.get('handler')),
              context_preparation_ms=_duration_ms(metadata.get('context_preparation')),
-             mode=mode, selected_resources=resources,
-             selected_resource_count=_metric(metadata.get('selected_resource_count')), memory_operation=operation)
+             mode=mode, selected_resources=resource_ids('selected_resources'),
+             shortlisted_resources=resource_ids('shortlisted_resources'),
+             selected_resource_count=_metric(metadata.get('selected_resource_count')),memory_operation=operation,
+             memory_wall_ms=_duration_ms(memory.get('elapsed')),memory_matches=_metric(memory.get('matches')),
+             memory_stale=_metric(memory.get('stale')),
+             memory_cache_hit=memory.get('cache_hit') if type(memory.get('cache_hit')) is bool else None)
+
+
+class DailyUsage:
+ """Attribute adjacent native cumulative samples only within one UTC date."""
+ def __init__(self):
+  self.previous_stamp=None
+  self.high_water_stamp=None
+  self.days={}
+  self.unattributed=0
+
+ def accept(self, previous, current, stamp):
+  from datetime import date,timedelta
+  day_ns=86400*10**9
+  delta={key:current[key]-(previous[key] if previous is not None else 0) for key in COUNTS}
+  prior=self.previous_stamp
+  forward=stamp is not None and (self.high_water_stamp is None or stamp>=self.high_water_stamp)
+  self.previous_stamp=stamp if forward else None
+  if forward:
+   self.high_water_stamp=stamp
+  if not any(delta.values()):
+   return
+  if (prior is None or not forward or stamp//day_ns!=prior//day_ns
+          or delta['total_tokens']!=delta['input_tokens']+delta['output_tokens']
+          or delta['cached_input_tokens']>delta['input_tokens']
+          or delta['reasoning_output_tokens']>delta['output_tokens']):
+   self.unattributed+=delta['total_tokens'];return
+  day=(date(1970,1,1)+timedelta(days=stamp//day_ns)).isoformat()
+  if len(self.days)>=366 and day not in self.days:
+   self.unattributed+=delta['total_tokens'];return
+  totals=self.days.setdefault(day,dict.fromkeys(COUNTS,0))
+  for key in COUNTS:
+   totals[key]+=delta[key]
 
 
 class SessionMonitor:
@@ -188,6 +227,8 @@ class SessionMonitor:
   self.support_skills={};self.mcp_calls=set();self.native_memory_calls=set()
   self.completed_items_observed=False;self.mcp_success_ids=set();self.mcp_success_times={};self.mcp_failure_ids=set()
   self.mcp_started_ids=set();self.mcp_request_ids=set()
+  self.memory_recall_scopes={}
+  self.daily_usage=DailyUsage() if metrics_only else None
   self.completed_turns=set();self.completed_turn_ms={};self.anonymous_completion=False;self.conflicting_duration=False
   self.first_pin=None;self.last_pin=None;self.models=set();self.turns=set();self.first_time=None;self.last_time=None;self.prompt_pins=set();self.instruction_pins=set();self.setting_pins=[];self.efforts=set();self.session_identity=None;self.children=set();self.own_start=None;self.own_started=False;self.last_ordinal=None
  def accept(self,raw):
@@ -293,6 +334,14 @@ class SessionMonitor:
        turn=p.get('turn_id')
        turn=turn if type(turn) is str and 0<len(turn)<=256 else None
        measurement=_mcp_measurement(item,turn,success)
+       arguments=item.get('arguments')
+       operation=measurement['memory_operation']
+       if success and operation in ('recall','recall_many') and type(arguments) is dict:
+        entries=arguments.get('entry_ids') if operation=='recall_many' else [arguments.get('entry_id')]
+        sources=arguments.get('sources')
+        if (type(entries) is list and 0<len(entries)<=8 and type(sources) is list and 0<len(sources)<=64
+                and all(type(value) is str and 0<len(value)<=1024 for value in entries+sources)):
+         self.memory_recall_scopes[item_id]=pin((sorted(entries),sorted(sources)))
        previous=self.native_mcp_metrics.get(item_id)
        if previous is None or previous['outcome']=='unknown' and measurement['outcome']!='unknown':
         self.native_mcp_metrics[item_id]=measurement
@@ -359,6 +408,7 @@ class SessionMonitor:
      if type(info) is not dict:raise ValueError('Invalid usage')
      current=counts(info.get('total_token_usage'))
      if self.usage is not None and (set(current)!=set(self.usage) or any(current[k]<self.usage[k] for k in current)):raise ValueError('Usage reset/schema changed; interval cannot be combined')
+     if self.daily_usage is not None and self.session_role=='root':self.daily_usage.accept(self.usage,current,ns)
      self.usage=current;self.samples+=1;self.last_pin=hashlib.sha256(raw).hexdigest()
      if self.first_pin is None:self.first_pin=self.last_pin
    elif kind=='event_msg' and p.get('type') in ('task_started','turn_started'):self.completed=False
@@ -431,6 +481,7 @@ class SessionMonitor:
   known_success=self.mcp_success_ids-self.mcp_failure_ids
   known_failure=self.mcp_failure_ids-self.mcp_success_ids
   unresolved=self.mcp_calls-known_success-known_failure
+  comparable_recalls=[scope for key,scope in self.memory_recall_scopes.items() if key in known_success and key not in self.conflicting_mcp]
   return dict(thread_id=self.thread,status='INVALIDATED' if self.invalid else 'INCOMPLETE_OWN_HISTORY' if self.own_start is not None and not self.own_started else 'OBSERVED' if self.meta else 'UNCONFIRMED_SESSION',usage=None if self.invalid else self.usage,
    history_scope='CANONICAL_HEADER_AND_OWN_ORDINAL_RANGE' if self.own_start is not None else 'DECLARED_SESSION_RECORDS',own_history_start_ordinal=self.own_start,session_identity=self.session_identity,session_role=self.session_role,session_kind=self.session_kind,observed_child_ids=sorted(self.children),usage_scope='CODEX_REPORTED_SESSION_TOTAL',usage_samples=self.samples,completed_tasks=None if self.anonymous_completion else len(self.completed_turns) or None,
    completed_task_wall_ms=sum(self.completed_turn_ms.values()) if not (self.anonymous_completion or self.conflicting_duration) and self.completed_turns and self.completed_turns==self.completed_turn_ms.keys() else None,usage_source='Owner-local Codex session event records; no provider cryptographic/billing attestation',
@@ -442,9 +493,12 @@ class SessionMonitor:
                             arexon_mcp_succeeded=len(known_success) if known_success or self.mcp_calls and not unresolved else None,
                             arexon_mcp_failed=len(known_failure) if known_failure or self.mcp_calls and not unresolved else None,
                             arexon_mcp_unresolved=len(unresolved) if self.mcp_calls else None,
+                            memory_repeat_reads=len(comparable_recalls)-len(set(comparable_recalls)) if comparable_recalls else None,
                             last_arexon_success_epoch_us=None if last_success is None else last_success//1000,
                             arexon_selected_skills=sorted(set().union(*selected_skills)) if selected_skills else None,
                             review_requests=len(self.review_requests) or None),
+   usage_days=self.daily_usage.days if self.daily_usage is not None else {},
+   unattributed_tokens=self.daily_usage.unattributed if self.daily_usage is not None and self.usage is not None and self.session_role=='root' else None,
    native_origin=self.origin, task_observations=list(self.task_metrics.values()),
    native_mcp_completions=None if not self.metrics_only or self.mcp_bound_exceeded or not self.completed_items_observed else len(self.all_mcp_durations),
    native_mcp_wall_ms=None if (self.mcp_bound_exceeded or self.all_mcp_conflicts or not self.all_mcp_durations
@@ -540,6 +594,82 @@ def _observe_descriptor(fd,thread_id,*,context=None,max_bytes=32*1024*1024,reser
  if not complete:report['status']='INCOMPLETE'
  if job_turn is not None:report['job_turn']=job_turn.receipt(report,complete)
  return report
+
+
+class ArchiveLimit(ValueError):
+ pass
+
+
+class ArchiveUnavailable(ValueError):
+ pass
+
+
+class _ArchiveInput:
+ def __init__(self, stream, remaining):
+  self.stream=stream
+  self.remaining=remaining
+
+ def read(self, size=-1):
+  size=self.remaining if size<0 else min(size,self.remaining)
+  data=self.stream.read(size)
+  self.remaining-=len(data)
+  return data
+
+ def seekable(self):
+  return False
+
+
+def observe_archive_descriptor(fd, thread_id, *, admit_header, reserve, max_bytes=32*1024*1024):
+ """Read an immutable, size-bounded Zstandard snapshot without materializing it."""
+ import os
+ import stat
+
+ with os.fdopen(fd,'rb') as physical:
+  try:
+   from compression import zstd
+  except ImportError as error:
+   raise ArchiveUnavailable('Standard Zstandard reader unavailable') from error
+  info=os.fstat(physical.fileno())
+  if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1:
+   raise ValueError('Invalid session log')
+  if info.st_size>max_bytes:
+   raise ArchiveLimit('Compressed session exceeds its source byte limit')
+  reserve(info.st_size)
+  source=_ArchiveInput(physical,info.st_size)
+  observer=SessionMonitor(thread_id,metrics_only=True)
+  complete=True
+  used=0
+  try:
+   with zstd.ZstdFile(source,options={zstd.DecompressionParameter.window_log_max:23}) as stream:
+    header=stream.readline(min(2097153,max_bytes+1))
+    if not header.endswith(b'\n'):
+     raise ValueError('Incomplete canonical header')
+    admit_header(strict(header))
+    observer.accept(header)
+    used=len(header)
+    while True:
+     raw=stream.readline(min(2097153,max_bytes-used+1))
+     if not raw:
+      break
+     used+=len(raw)
+     if used>max_bytes:
+      raise ArchiveLimit('Decompressed session exceeds its byte limit')
+     if not raw.endswith(b'\n'):
+      complete=False
+      break
+     observer.accept(raw)
+  except (zstd.ZstdError,EOFError) as error:
+   raise ValueError('Invalid or incomplete compressed session') from error
+  after=os.fstat(physical.fileno())
+  if (after.st_size,after.st_mtime_ns,after.st_ctime_ns)!=(info.st_size,info.st_mtime_ns,info.st_ctime_ns):
+   raise ValueError('Session changed during capture')
+ report=observer.report()
+ report['complete_snapshot']=complete
+ report['decoded_log_bytes']=used
+ if not complete:
+  report['status']='INCOMPLETE'
+ return report
+
 
 
 def compare_settings(reports):

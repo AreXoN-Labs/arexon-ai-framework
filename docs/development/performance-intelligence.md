@@ -220,3 +220,54 @@ scope or schema changes. An initial capture or schema upgrade may be cold.
 Unchanged canonical headers and complete session projections can be reused.
 Monitor CPU, RSS and collection time describe the local monitor process.
 They do not measure model inference.
+
+## Indexed history
+
+The existing local observer can persist a compact session projection in a
+private SQLite index. The index inventories regular native JSONL and Zstandard
+rollouts, including the native archive directory when present. It authenticates
+canonical headers before recording registered-project data. The same observer
+used for the recent Dashboard reads the underlying events. The index stores
+project attribution, counters and bounded tool metadata. It stores no prompts,
+log bodies, tool arguments, memory facts or packet text.
+
+A requested update indexes a bounded batch of new or changed files. Each
+successful record commits independently and the next invocation resumes at
+the remaining files. The index compares file identities and the project
+registry scope. It withholds competing files with the same native session
+identity and replaces the projection of a resumed session whose file changed.
+A read-only refresh does not start historical ingestion. This preserves the
+work already done by the recent Dashboard projection and keeps cold indexing
+separate. Files beyond bounds, undecodable archives, competing identities
+and unavailable event channels remain visible as limits. Zstandard decoding
+uses the optional standard Python module with bounded source reads, expansion
+and window size. The index requires an owned private directory and preserves
+the existing 30 GiB disk reserve. A previous Framework version can ignore
+the separate history index when rolled back. It can rebuild a compatible
+recent projection according to its own cache rules.
+
+The native client records cumulative token totals. The observer keeps the
+latest validated session counter and computes calendar intervals by subtraction.
+Reasoning and cached input are subsets. The observer attributes an interval
+only when both recorded endpoints share one UTC date and their timestamps
+belong to the valid chronological sequence. The first cumulative sample,
+cross-midnight intervals and intervals adjacent to invalid timestamps remain
+unassigned. Calendar rows report a count of observed session-days. The
+complete daily denominator is unknown. The all-history total and project,
+model and reasoning cohorts use full measured root counters separately.
+Model and effort cohorts use only a single observed setting per session.
+Mixed and missing settings form a separate cohort. Auxiliary child and review
+counters remain separate because inherited activity may overlap with their
+parents or siblings. This scope cannot establish disjointness for a fork
+whose native records do not identify its lineage. [Codex CLI token protocol](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/protocol/src/protocol.rs)
+
+Catalog inventory is derived from the admitted packed catalog. Selected
+resource IDs and mode come from a recorded support result. The indexed table
+reports successful client results that recorded a selection. An unobserved
+selection does not establish that the resource was unused. Packet bytes are
+measured at the client boundary with no per-resource cost attribution.
+Memory results can carry operation, count-only matches or invalidations and
+timing, subject to client recording. Missing prior metadata stays unknown.
+Presence, a tool description, a request, a result and demonstrated model use
+are separate evidence. Natural timing and quality effects require the
+[separately approved matched comparison](../planning/lite-pre-release-benchmark.md#minimal-screen-for-the-installed-pi01pi05-line).

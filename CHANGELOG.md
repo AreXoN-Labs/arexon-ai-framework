@@ -6,6 +6,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Add an optional private SQLite index over native session projections, bounded
+  archive reading and UTC-attributed token intervals.
+- Show a distinct historical calendar, session cohorts, packed resource
+  observations and optional count-only memory result metadata.
+
 - Show available Dashboard token totals and chart data with explicit measurement
   coverage. Separate auxiliary sessions, read limits and validated capture
   problems. Distinguish MCP attempt, start, completion and known outcome.

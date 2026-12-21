@@ -48,7 +48,8 @@ small{color:var(--muted)}[hidden]{display:none!important}
 <p class="status" id="scope" role="status"></p>
 <section class="kpis" data-panel="overview" id="kpis" aria-label="Selected totals"></section>
 <section class="panel" data-panel="performance" aria-labelledby="tokens-heading">
-<h2 id="tokens-heading" data-label="Token usage over time">Token usage over time</h2>
+<h2 id="tokens-heading" data-label="Recent sessions by UTC start">Recent sessions by UTC start</h2>
+<p data-label="These bars group full session counters by start date. Use the historical calendar below for date-attributed intervals.">These bars group full session counters by start date. Use the historical calendar below for date-attributed intervals.</p>
 <p class="legend"><span class="uncached_input_tokens" data-label="Uncached input">Uncached input</span><span class="cached_input_tokens" data-label="Cached input">Cached input</span><span class="output_tokens" data-label="Output">Output</span></p>
 <div id="trend" class="trend"></div><div id="periods"></div>
 <details><summary data-label="Extended metrics">Extended metrics</summary><div id="period-details"></div></details>
@@ -61,6 +62,21 @@ small{color:var(--muted)}[hidden]{display:none!important}
 <p data-label="Open the local project manager to change integration. This report only displays records.">Open the local project manager to change integration. This report only displays records.</p>
 <pre id="manage-command"></pre>
 </div><div id="management"></div></section>
+<section class="panel" data-panel="performance" aria-labelledby="history-heading">
+<h2 id="history-heading" data-label="Historical usage by UTC date">Historical usage by UTC date</h2>
+<p class="status" id="history-scope"></p><p class="status" id="history-limits"></p>
+<label><span data-label="Historical period">Historical period</span><select id="history-period">
+<option value="today" data-label="Today">Today</option><option value="yesterday" data-label="Yesterday">Yesterday</option>
+<option value="week" data-label="Last 7 days" selected>Last 7 days</option><option value="days30" data-label="Last 30 days">Last 30 days</option>
+<option value="month" data-label="Current month">Current month</option><option value="lastmonth" data-label="Previous month">Previous month</option>
+<option value="all" data-label="All indexed history">All indexed history</option>
+</select></label>
+<div id="history-total"></div><p class="status" id="history-note"></p>
+<details><summary data-label="Daily observations">Daily observations</summary><div id="history-days"></div></details>
+<details><summary data-label="Session cohort comparisons">Session cohort comparisons</summary>
+<p data-label="Session comparisons group full counters by UTC start. Mixed or missing settings stay separate.">Session comparisons group full counters by UTC start. Mixed or missing settings stay separate.</p>
+<div id="history-projects"></div><div id="history-models"></div><div id="history-efforts"></div><div id="history-aux"></div>
+</details></section>
 <section class="panel" data-panel="performance"><h2 data-label="Project comparison">Project comparison</h2><div id="projects"></div>
 <details><summary data-label="Extended metrics">Extended metrics</summary><div id="project-details"></div></details></section>
 <section class="panel" data-panel="sessions"><h2 data-label="Main sessions">Main sessions</h2><div id="sessions"></div></section>
@@ -69,8 +85,9 @@ small{color:var(--muted)}[hidden]{display:none!important}
 <section class="panel" data-panel="sessions"><h2 data-label="Recorded AreXoN MCP results">Recorded AreXoN MCP results</h2>
 <div id="mcp-summary"></div><details><summary data-label="Call outcomes">Call outcomes</summary><div id="mcp-observations"></div></details></section>
 <section class="panel" data-panel="agents"><h2 data-label="Agents and reviews">Agents and reviews</h2><p data-label="Auxiliary counters keep their own native scope and stay separate from main-session totals.">Auxiliary counters keep their own native scope and stay separate from main-session totals.</p><h3 data-label="Tokens per measured session">Tokens per measured session</h3><div id="aux-overview"></div><div id="agents"></div></section>
-<section class="panel" data-panel="skills"><h2 data-label="Observed AreXoN skills">Observed AreXoN skills</h2><div id="skills"></div></section>
-<section class="panel" data-panel="memory"><h2 data-label="Project memory">Project memory</h2><div id="memory"></div></section>
+<section class="panel" data-panel="skills"><h2 data-label="Observed AreXoN skills">Observed AreXoN skills</h2><div id="resource-inventory"></div><details><summary data-label="Most often selected">Most often selected</summary>
+<div id="history-resources"></div></details><div id="skills"></div></section>
+<section class="panel" data-panel="memory"><h2 data-label="Project memory">Project memory</h2><div id="memory"></div><div id="history-memory"></div></section>
 <section class="panel" data-panel="framework">
 <h2 data-label="Framework">Framework</h2><div id="framework"></div>
 <details open><summary data-label="SM01 core">SM01 core</summary><div id="core-capabilities"></div></details>
@@ -111,7 +128,34 @@ const PL = {
   "Reading limits":"Limity odczytu","Capture problems":"Problemy z odczytem","Incomplete sessions":"Niepełne sesje",
   "Observed sample":"Zaobserwowana próbka","Captured session coverage":"Pokrycie przechwyconych sesji",
   "Project MCP tool":"Narzędzie MCP projektu","Not checked":"Nie sprawdzono","Configured":"Skonfigurowano",
-  "Off":"Wyłączono","Managed separately":"Zarządzanie oddzielne","Unresolved AreXoN outcomes":"Nierozstrzygnięte wyniki AreXoN",
+  "Historical usage by UTC date":"Historia zużycia według daty UTC",
+  "Historical period":"Okres historii","Today":"Dzisiaj","Yesterday":"Wczoraj","Last 7 days":"Ostatnie 7 dni",
+  "Last 30 days":"Ostatnie 30 dni","Current month":"Bieżący miesiąc","Previous month":"Poprzedni miesiąc",
+  "All indexed history":"Cała zindeksowana historia","Daily observations":"Pomiary dzienne",
+  "Session cohort comparisons":"Porównania grup sesji","Available native sessions":"Dostępne sesje natywne",
+  "Processed sources":"Przetworzone źródła","Indexed registered sessions":"Zindeksowane sesje zarejestrowanych projektów",
+  "Estimated lower bound":"Potwierdzone minimum","Native source limitations":"Ograniczenia źródeł",
+  "No history index available":"Brak dostępnego indeksu historii",
+  "Observed session-days":"Zaobserwowane sesjodnie", "Calendar coverage denominator unknown":"Brak pełnego mianownika pokrycia dat",
+  "Unassigned root tokens across all indexed dates in this project scope":"Nieprzypisane do daty tokeny główne ze wszystkich zindeksowanych dat w zakresie projektów",
+  "Session comparisons group full counters by UTC start. Mixed or missing settings stay separate.":"Porównania grupują pełne liczniki według startu UTC. Ustawienia mieszane i brakujące są oddzielone.",
+  "Mixed or missing":"Mieszane lub brak danych","Mean per measured session":"Średnia na zmierzoną sesję",
+  "Mean recorded task time":"Średni zmierzony czas zadania","Available resources":"Zasoby dostępne",
+  "Most often selected":"Najczęściej wybierane","Category":"Kategoria","Selected in captured packets":"Wybrane w zapisanych pakietach",
+  "No selection observed in this cohort":"Bez zaobserwowanego wyboru w tej grupie","Resource":"Zasób",
+  "Successful client results with selection":"Udane wyniki po stronie klienta z wyborem",
+  "Memory operations in indexed main sessions":"Operacje pamięci w zindeksowanych sesjach głównych",
+  "Reported matches":"Zgłoszone trafienia","Stale facts rejected":"Odrzucone nieaktualne fakty",
+  "Observed no-match calls":"Zaobserwowane wywołania bez trafień","Memory operation time":"Czas operacji pamięci","Successful client responses":"Udane odpowiedzi po stronie klienta","Reported memory invalidations":"Zgłoszone unieważnienia pamięci",
+  "Complete snapshots":"Pełne migawki","Outside registered projects":"Poza zarejestrowanymi projektami",
+  "Unreadable canonical header":"Nieczytelny nagłówek","Unreadable session":"Nieczytelna sesja",
+  "Archive expansion limit":"Limit dekompresji archiwum","Archive decoder unavailable":"Brak dekodera archiwum",
+  "Projection size limit":"Limit rozmiaru projekcji","Invalid projection":"Nieprawidłowa projekcja","Duplicate native IDs":"Powielone identyfikatory sesji",
+  "Incomplete source inventory":"Niepełna inwentaryzacja źródeł",
+  "Shortlisted by the selector":"Na krótkiej liście selektora",
+  "Repeated exact scoped memory recalls":"Powtórne dokładne odczyty z tym samym zakresem",
+  "Recorded response bytes":"Zapisane bajty odpowiedzi","Indexed subagents":"Zindeksowani podagenci",
+  "Indexed automatic reviews":"Zindeksowane automatyczne recenzje","Off":"Wyłączono","Managed separately":"Zarządzanie oddzielne","Unresolved AreXoN outcomes":"Nierozstrzygnięte wyniki AreXoN",
   "Header read limit reached":"Osiągnięto limit odczytu nagłówków","Measured sessions":"Sesje z pomiarem",
   "Tokens per measured session":"Tokeny na zmierzoną sesję","Smallest":"Minimum","Largest":"Maksimum","Configured for launcher":"Skonfigurowano dla launchera",
   "Owned configuration unavailable":"Brak dostępnej konfiguracji AreXoN","Disabled by default":"Domyślnie wyłączona",
@@ -129,7 +173,8 @@ const PL = {
   "None in recorded completions":"Brak w zapisanych zakończeniach",
   "Unknown role":"Nieznana rola","Reason":"Powód",
   "Main sessions":"Sesje główne","Auxiliary sessions":"Sesje pomocnicze","Project management":"Zarządzanie projektami",
-  "Project comparison":"Porównanie projektów","Token usage over time":"Zużycie tokenów w czasie",
+   "Project comparison":"Porównanie projektów","Recent sessions by UTC start":"Najnowsze sesje według daty startu UTC",
+  "These bars group full session counters by start date. Use the historical calendar below for date-attributed intervals.":"Wykres grupuje pełne liczniki sesji według daty startu. Kalendarz poniżej pokazuje przedziały przypisane do dat.",
   "Total tokens":"Tokeny łącznie","Uncached input":"Wejście bez cache","Cached input":"Wejście z cache","Output":"Wyjście",
   "Cache share":"Udział cache","Session span":"Czas sesji","Task time":"Czas zadań","Completed tasks":"Ukończone zadania",
   "Model tools":"Wywołania narzędzi","AreXoN MCP":"MCP AreXoN","Agents":"Agenci","Reviews":"Recenzje",
@@ -376,8 +421,138 @@ function chart(groups, scopeKnown) {
   if (!points.length) fragment.append(el("p",tr("No sessions in this selection.")));
   node("trend").replaceChildren(fragment);
 }
+function historicalPeriod(preset, reference) {
+  const utc = (year,month,day) => new Date(Date.UTC(year,month,day)).toISOString().slice(0,10);
+  const offset = n => utc(reference.getUTCFullYear(),reference.getUTCMonth(),reference.getUTCDate()+n);
+  const [year,month] = [reference.getUTCFullYear(),reference.getUTCMonth()];
+  const today = offset(0);
+  switch(preset) {
+    case "today": return [today,today];
+    case "yesterday": return [offset(-1),offset(-1)];
+    case "days30": return [offset(-29),today];
+    case "month": return [utc(year,month,1),today];
+    case "lastmonth": return [utc(year,month-1,1),utc(year,month,0)];
+    case "all": return ["",""];
+    default: return [offset(-6),today];
+  }
+}
+function historyTables(project) {
+  const data = report.history;
+  const indexed = data?.sessions;
+  const text = node("history-scope");
+  if (!indexed || data.status === "UNAVAILABLE") {
+    text.textContent = tr("No history index available");
+    return;
+  }
+  const inProject = indexed.filter(row => !project || project === row.project);
+  const roots = inProject.filter(row => row.role === "root");
+  const period = historicalPeriod(node("history-period").value,new Date(report.capture.generated_utc));
+  const inside = day => (!period[0] || day >= period[0]) && (!period[1] || day <= period[1]);
+  text.textContent = `${tr("Available native sessions")}: ${fmt.format(data.available)} · ${tr("Processed sources")}: ${data.available ? coverageLabel(data.processed,data.available) : "UNKNOWN"} · ${tr("Indexed registered sessions")}: ${fmt.format(inProject.length)}`;
+  node("history-limits").textContent=Object.entries(data.states || {}).map(([key,value]) =>
+    `${tr(Object.hasOwn(historyStates,key) ? historyStates[key] : "Invalid projection")} ${fmt.format(value)}`).join(" · ") +
+    (data.duplicates ? " · "+tr("Duplicate native IDs")+" "+fmt.format(data.duplicates) : "") +
+    (data.excluded || data.inventory_truncated || data.render_omitted || data.unavailable_roots ? " · "+tr("Incomplete source inventory") : "");
+  const daily = new Map();
+  for (const row of roots) for (const [day,value] of Object.entries(row.usage_days || {})) {
+    if (!inside(day)) continue;
+    const values=daily.get(day) || [];
+    values.push({...value,uncached_input_tokens:value.input_tokens-value.cached_input_tokens});
+    daily.set(day,values);
+  }
+  const fields=["total_tokens",...tokenFields,"cache","reasoning_output_tokens"];
+  const labels=fields.map(field => metrics.find(([key]) => key===field)[1]);
+  function datedUsage(rows) {
+    return fields.map(field=>{
+      if (field==="cache") return show(ratio(total(rows,"cached_input_tokens"),total(rows,"uncached_input_tokens")),field);
+      const value=total(rows,field);
+      return value == null ? absent("no_usage") : "≥ "+show(value,field);
+    });
+  }
+  const observations=[...daily.values()].flat(), all=node("history-period").value==="all";
+  table("history-total",[all ? "Main sessions" : "Observed session-days",...labels],
+    [[fmt.format(all ? roots.length : observations.length),...(all ? fields.map(field=>cellMetric(roots,field,false)) : datedUsage(observations))]]);
+  table("history-days",["UTC day","Observed session-days",...labels],[...daily].sort(([a],[b]) => a.localeCompare(b))
+    .map(([day,observed]) => [day,fmt.format(observed.length),...datedUsage(observed)]));
+  const excluded=total(roots,"unattributed_tokens");
+  node("history-note").textContent = tr("Calendar coverage denominator unknown") + (excluded>0 ?
+    " · "+tr("Unassigned root tokens across all indexed dates in this project scope")+" "+show(excluded) : "");
+  const cohort=roots.filter(row=>inside(row.day));
+  const group = (target,title,selector) => {
+    const groups=new Map();
+    for (const row of cohort) {
+      const key=selector(row);
+      if(!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(row);
+    }
+    const summarized=[...groups].map(([key,rows])=>{
+      const measured=rows.filter(row=>Number.isFinite(row.total_tokens));
+      const timed=rows.filter(row=>Number.isFinite(row.tasks)&&row.tasks>0&&Number.isFinite(row.task_wall_ms));
+      return [key,cellMetric(rows,"total_tokens",false),
+        measured.length ? show(total(measured,"total_tokens")/measured.length)+" · "+coverageLabel(measured.length,rows.length) : absent("no_usage"),
+        timed.length ? show(total(timed,"task_wall_ms")/total(timed,"tasks"),"task_wall_ms")+" · "+coverageLabel(timed.length,rows.length) : absent("no_task_time"),
+        cellMetric(rows,"cache",false)];
+    });
+    table(target,[title,"Total tokens","Mean per measured session","Mean recorded task time","Cache share"],summarized);
+  };
+  group("history-projects","Project",row=>name(row.project));
+  group("history-models","Model",row=>row.models?.length===1 ? row.models[0] : tr("Mixed or missing"));
+  group("history-efforts","Reasoning",row=>row.reasoning?.length===1 ? row.reasoning[0] : tr("Mixed or missing"));
+  const aux = inProject.filter(row=>row.role==="child" && inside(row.day));
+  table("history-aux",["Role","Sessions","Measured sessions","Smallest","Largest"],
+    [["Indexed subagents","subagent"],["Indexed automatic reviews","codex-auto-review"]].map(([label,kind])=>{
+      const rows=aux.filter(row=>row.kind===kind);
+      const measured=rows.map(row=>row.total_tokens).filter(Number.isFinite);
+      return [tr(label),fmt.format(rows.length),rows.length ? coverageLabel(measured.length,rows.length) : absent("no_usage"),
+              measured.length ? show(Math.min(...measured)) : absent("no_usage"),
+              measured.length ? show(Math.max(...measured)) : absent("no_usage")];
+    }));
+  const catalog=report.resource_inventory || {};
+  const selected=new Map(), shortlisted=new Set();
+  let shortlistKnown=false;
+  for (const row of cohort) for (const call of row.mcp_details || []) {
+    if (call.outcome!=="success" || call.tool!=="arexon_support") continue;
+    for (const id of new Set(call.selected_resources || [])) selected.set(id,(selected.get(id)||0)+1);
+    if (Array.isArray(call.shortlisted_resources)) {
+      shortlistKnown=true;
+      for (const id of call.shortlisted_resources) shortlisted.add(id);
+    }
+  }
+  const inventory=Object.entries(catalog);
+  const categories=["SKILL","AGENT","COMMAND","RULE","PROCEDURE","TEMPLATE","WORKFLOW"];
+  table("resource-inventory",["Category","Available resources","Shortlisted by the selector","Selected in captured packets","No selection observed in this cohort"],
+    categories.map(category=>{
+      const ids=inventory.filter(([,kind])=>kind===category).map(([id])=>id);
+      const measured=ids.filter(id=>selected.has(id)).length;
+      return [category,inventory.length ? fmt.format(ids.length) : absent("no_profile_metadata"),
+              shortlistKnown ? fmt.format(ids.filter(id=>shortlisted.has(id)).length) : absent("no_packet_metadata"),
+              selected.size ? fmt.format(measured) : absent("no_support"),
+              inventory.length ? fmt.format(ids.length-measured) : absent("no_profile_metadata")];
+    }));
+  table("history-resources",["Resource","Category","Successful client results with selection"],
+    [...selected].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0])).slice(0,100)
+      .map(([id,count])=>[id,catalog[id] || absent("no_packet_metadata"),fmt.format(count)]));
+  const memory=cohort.flatMap(row=>row.mcp_details || []).filter(call=>call.tool==="arexon_memory" && call.outcome==="success");
+  const operations=["search","search_relevant","recall","recall_many","remember","forget"];
+  table("history-memory",["Memory operations in indexed main sessions","Successful client responses","Reported matches","Observed no-match calls","Reported memory invalidations","Memory operation time","Recorded response bytes"],
+    operations.map(operation=>{
+      const calls=memory.filter(row=>row.memory_operation===operation);
+      const known=calls.filter(row=>Number.isFinite(row.memory_matches));
+      return [operation,calls.length ? fmt.format(calls.length) : absent("no_mcp"),
+          cellMetric(calls,"memory_matches",false),known.length ? fmt.format(known.filter(row=>row.memory_matches===0).length)+" · "+coverageLabel(known.length,calls.length) : absent("no_mcp"),
+          cellMetric(calls,"memory_stale",false),cellMetric(calls,"memory_wall_ms",false),cellMetric(calls,"text_bytes",false)];
+    }));
+}
+const historyStates={
+ observed:"Complete snapshots",partial:"Incomplete sessions",outside_registered_projects:"Outside registered projects",
+ unreadable_header:"Unreadable canonical header",unreadable_session:"Unreadable session",session_byte_limit:"Reading limits",
+ archive_decoded_byte_limit:"Archive expansion limit",archive_reader_unavailable:"Archive decoder unavailable",
+ projection_byte_limit:"Projection size limit"
+};
+
 function update() {
   const selected = node("project").value, since = node("since").value, until = node("until").value;
+  if (["performance","memory","skills"].includes(section)) historyTables(selected);
   const scale = node("period").value, invalid = since && until && since > until;
   const accepted = report.sessions.filter(s => !invalid && (!selected || s.project === selected) &&
        (!since || s.day >= since) && (!until || s.day <= until));
@@ -504,8 +679,9 @@ function update() {
         show(inventory.get(key)?.matched),show(inventory.get(key)?.reported)];
     }));
   table("skills",["Project","Session","Selected AreXoN skills"],accepted.map(s=>[name(s.project),s.session,show(s.skills,"",s.missing?.skills)]));
-  table("memory",["Project","Project memory","Memory"],managed.map(key=>[name(key),
-    tr(roster.get(key)?.memory || absent("no_profile_metadata")),cellMetric(roots.filter(s=>s.project===key),"memory_calls",!report.coverage || covered(key))]));
+  table("memory",["Project","Project memory","Memory","Repeated exact scoped memory recalls"],managed.map(key=>[name(key),
+    tr(roster.get(key)?.memory || absent("no_profile_metadata")),cellMetric(roots.filter(s=>s.project===key),"memory_calls",!report.coverage || covered(key)),
+    cellMetric(roots.filter(s=>s.project===key),"memory_repeat_reads",!report.coverage || covered(key))]));
   const framework=report.framework || {};
   const release = framework.update || {};
   const compatible = release.installed_version_checked === framework.version;
@@ -555,6 +731,7 @@ if(report.manage_command) {
   node("management-tools").hidden=false;
 }
 node("filters").addEventListener("change",update);
+node("history-period").addEventListener("change",update);
 node("filters").addEventListener("reset",() => setTimeout(update,0));
 display();
 node("dashboard").hidden=false;
