@@ -77,6 +77,9 @@ inspects supplied metadata. [Usage and lifecycle limits](docs/user-guide/usage.m
 
 Start with the [Lite user guide](docs/user-guide/lite-start-here.md) for platform
 choices, first launch, troubleshooting and project recovery.
+The [first-release onboarding contract](docs/planning/lite-public-delivery.md#first-release-onboarding-contract)
+sets the acceptance gate for installer-led integration and ordinary Codex
+startup without per-project AreXoN setup commands.
 
 The [local macOS quick start](docs/user/quickstart.md) covers the exact build
 inputs, lifecycle and opt-in support. The [project integration guide](docs/user/codex-project.md)

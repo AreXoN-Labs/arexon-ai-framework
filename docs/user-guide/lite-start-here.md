@@ -22,6 +22,10 @@ before relying on installer features in a production environment.
 
 ## Open your first project
 
+The steps below describe the current preview. Installer-led automatic
+integration is tracked separately in the
+[first-release onboarding contract](../planning/lite-public-delivery.md#first-release-onboarding-contract).
+
 1. Open a terminal in a project you recognize, for example
    `~/work/sample-notes`, and start Codex. If Codex asks whether to trust
    it, review the project and decide in the native client.
