@@ -6,6 +6,9 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Route the private Windows project registry through the shared guarded NTFS file publisher without changing C09 selector and rollback data.
+
+
 - Show a model-free terminal startup status for the guided POSIX launcher.
   Require native trust, exact scoped MCP admission and the owned server's
   support-tool response before showing ACTIVE.

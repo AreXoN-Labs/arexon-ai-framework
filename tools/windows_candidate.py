@@ -134,7 +134,11 @@ def digest(raw):
     return 'sha256:' + hashlib.sha256(raw).hexdigest()
 
 
-class Session:
+class _OwnedFile:
+    limit = MAX_FRAME
+    lock_name = 'candidate-switch.lock'
+    stage_prefix = 'candidate-stage-'
+
     def __init__(self, config, *, initial=False):
         self.config = path(config)
         self.directory = _backend().directory(self.config.parent, True)
@@ -143,7 +147,7 @@ class Session:
             self._root_id = directory_identity(self.config.parent)
             backend = self.directory.backend
             with backend.attributes(False) as attrs:
-                handle = backend.open_file(str(self.config.parent/'candidate-switch.lock'),
+                handle = backend.open_file(str(self.config.parent/self.lock_name),
                                            0x80020000, 0, attrs, 4, 0x00200000, None)
             if handle == ctypes.c_void_p(-1).value:
                 raise ctypes.WinError(ctypes.get_last_error())
@@ -152,9 +156,9 @@ class Session:
             if metadata[4] != 1 or metadata[5]:
                 raise ValueError('UNSAFE_CANDIDATE_LOCK')
             backend.validate_private(handle)
-            self.frame, self.stamp = _observe(self.config, MAX_FRAME, missing=initial, private=True)
+            self.frame, self.stamp = _observe(self.config, self.limit, missing=initial, private=True)
             if self.frame is not None:
-                decode(self.frame)
+                self.check(self.frame)
                 self.verify()
         except BaseException:
             self.close()
@@ -166,15 +170,10 @@ class Session:
             self.lock = None
         self.directory.close()
 
-    def observed(self):
-        if self.frame is None:
-            return None, None
-        return decode(self.frame)
-
     def verify(self):
         if directory_identity(self.config.parent) != self._root_id:
             raise ValueError('CONFIG_ROOT_DRIFT')
-        frame, stamp = _observe(self.config, MAX_FRAME, missing=self.frame is None, private=True)
+        frame, stamp = _observe(self.config, self.limit, missing=self.frame is None, private=True)
         if frame != self.frame:
             raise ValueError('CONFIG_PRECONDITION_FAILED')
         if stamp != self.stamp:
@@ -184,10 +183,9 @@ class Session:
         self.verify()
         return (None if self.frame is None else digest(self.frame), self.stamp)
 
-    def replace(self, config, receipt, *, on_event=None):
-        output = encode(config, receipt)
-        decode(output)
-        staged = self.config.parent / ('candidate-stage-' + uuid.uuid4().hex)
+    def publish(self, output, *, on_event=None):
+        self.check(output)
+        staged = self.config.parent / (self.stage_prefix + uuid.uuid4().hex)
         fd = self.directory.file(staged.name, create=True)
         try:
             with os.fdopen(fd, 'wb') as stream:
@@ -197,7 +195,7 @@ class Session:
             if on_event is not None:
                 on_event('BEFORE_PUBLISH', self.config.name)
             self.verify()
-            if read(staged, MAX_FRAME) != output:
+            if _observe(staged,self.limit,private=True)[0] != output:
                 raise ValueError('CANDIDATE_STAGE_DRIFT')
             kernel = ctypes.WinDLL('kernel32', use_last_error=True)
             move = kernel.MoveFileExW
@@ -208,9 +206,40 @@ class Session:
             flags = 0x8 | (0x1 if self.frame is not None else 0)
             if not move(str(staged), str(self.config), flags):
                 raise ctypes.WinError(ctypes.get_last_error())
-            observed, stamp = _observe(self.config, MAX_FRAME, private=True)
+            observed, stamp = _observe(self.config, self.limit, private=True)
             if observed != output:
                 raise ValueError('CANDIDATE_PUBLICATION_DRIFT')
             self.frame, self.stamp = observed, stamp
         finally:
             staged.unlink(missing_ok=True)
+
+
+class Session(_OwnedFile):
+    """Keep the existing candidate and rollback receipt in one atomic frame."""
+
+    check = staticmethod(decode)
+
+    def observed(self):
+        if self.frame is None:
+            return None, None
+        return decode(self.frame)
+
+    def replace(self, config, receipt, *, on_event=None):
+        self.publish(encode(config,receipt),on_event=on_event)
+
+
+class ProjectRegistryFile(_OwnedFile):
+    """Reuse the pinned NTFS transaction for raw registry JSON."""
+
+    limit = 256 * 1024
+    lock_name = 'projects.json.lock'
+    stage_prefix = 'projects-stage-'
+
+    @classmethod
+    def read(cls, target):
+        return _observe(target,cls.limit,missing=True,private=True)[0]
+
+    @classmethod
+    def check(cls, body):
+        if not isinstance(body,bytes) or not 1<=len(body)<=cls.limit:
+            raise ValueError('REGISTRY_LIMIT')
