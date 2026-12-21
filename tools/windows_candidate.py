@@ -243,3 +243,17 @@ class ProjectRegistryFile(_OwnedFile):
     def check(cls, body):
         if not isinstance(body,bytes) or not 1<=len(body)<=cls.limit:
             raise ValueError('REGISTRY_LIMIT')
+
+
+class ProjectConfigFile(ProjectRegistryFile):
+    """Single exact Windows project configuration in an owner-private directory."""
+
+    lock_name = '.arexon-mcp.lock'
+    stage_prefix = '.arexon-mcp-stage-'
+
+    def remove(self):
+        self.verify()
+        if self.frame is not None:
+            self.config.unlink()
+        self.frame, self.stamp = None, None
+        self.verify()

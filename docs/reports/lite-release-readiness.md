@@ -45,14 +45,17 @@ ordinary launch.
 | macOS Intel | **NOT_RUN** for the automatic journey. |
 | Linux x64 | POSIX adapter present. Full native Codex and installer journey **NOT_RUN**. |
 | Linux arm64 | POSIX adapter present. Full native Codex and installer journey **NOT_RUN**. |
-| Windows x64 | **BLOCKED** for automatic enrollment. The Windows installer lifecycle has separate historical evidence. A held NTFS project scope and focused regressions are available. The project configuration and registry writer and the native launch opt-in remain outside the automatic path. |
+| Windows x64 | **BLOCKED** for automatic enrollment. The Windows installer lifecycle has separate historical evidence. A held NTFS project scope and focused regressions are available. The candidate writer and PowerShell opt-in require a physical qualification. |
 
 Windows project registry reads and writes now have a candidate private NTFS
 backend using the same checked atomic file publication as the installer
 selector, with separate locks. The installer selector and rollback format
 are unchanged. Hosted Windows regressions cover the new registry scope.
-A safeguarded project-level MCP writer, an opted-in Windows launch route
-and the native Windows trust walkthrough remain open.
+The qualification candidate adds a private NTFS project MCP writer and an
+explicit session-scoped PowerShell route for ordinary Codex startup at the
+exact project root. [Physical Windows qualification](../user-guide/physical-windows-qualification.md)
+is outstanding. [Clean graphical macOS qualification](../user-guide/physical-macos-qualification.md)
+remains a separate acceptance step.
 
 The macOS behavioral rehearsal used the unsigned ZIP from `62c7876`,
 SHA-256 `e4211abd90c2749c81cee749a4312594b4e1f67133c8710e394e7703cb9ce97a`,

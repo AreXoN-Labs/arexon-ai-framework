@@ -38,6 +38,7 @@ DAILY_ADAPTER_FILES = (
 
 WINDOWS_CANDIDATE_FILES = (
     'tools/windows_candidate.py', 'tools/windows_delivery.py',
+    'tools/windows_onboarding.py', 'tools/windows_enable_codex.ps1',
     'src/arexon/__init__.py', 'src/arexon/state/__init__.py',
     'src/arexon/contracts/validation.py',
 )
