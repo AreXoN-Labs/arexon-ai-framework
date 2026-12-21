@@ -117,6 +117,10 @@ class ProjectServices:
                 'remember':['entry_id','text'],'forget':['entry_id']}
         if operation not in needed or any(key not in args for key in needed[operation]):raise ValueError('Missing operation-specific memory fields')
         if type(sources) is not list or not 1<=len(sources)<=64:raise ValueError('Explicit current source ceiling required')
+        fact_sources=args.get('fact_sources',sources)
+        if 'fact_sources' in args and (operation!='remember' or type(fact_sources) is not list
+                or not fact_sources or any(path not in sources for path in fact_sources)):
+            raise ValueError('Fact citations require remember and must use the explicit source scope')
         private=_private_child(self.root,'.arexon-session',self.adapter);state=_private_child(private,'memory',self.adapter)
         project=self.adapter._catalog_project(self.root);scope=identity(dict(project=project['project_id'],purpose='explicit-workspace-facts-v1',policy=POLICY,owner=ACTOR))
         memory=WorkspaceMemory(project,self.root,state,owner=ACTOR,permission_scope=scope,source_paths=sources,actor=ACTOR,policy_digest=POLICY,config_digest=CONFIG)
@@ -130,7 +134,7 @@ class ProjectServices:
                             remedy='Request fewer results or use the owner CLI.')
             return result
         if operation=='remember':
-            memory.remember(args['entry_id'],args['text'],paths=sources,parents=args.get('parents',[]));result=memory.save()
+            memory.remember(args['entry_id'],args['text'],paths=fact_sources,parents=args.get('parents',[]));result=memory.save()
         elif operation=='forget':memory.forget(args['entry_id']);result=memory.save()
         else:raise ValueError('Unsupported memory operation')
         ctx.check_cancelled();return dict(result,observations=memory.statistics(),scope='EXPLICIT_CITED_FACTS_NOT_CONVERSATION_MINING')
@@ -143,5 +147,5 @@ class ProjectServices:
         return MCPServer(tools,[],client_id='local-codex-project',allowed_tools=[t.name for t in tools],instructions=INSTRUCTIONS)
 
     def memory_tool(self):
-        memory=_object(dict(operation=dict(type='string',enum=['search','search_relevant','recall','recall_many','remember','forget']),sources=_list(width=1024),query=_text(4096),entry_id=_text(128),entry_ids=_list(8),text=_text(65536),parents=_list(),limit=dict(type='integer',minimum=1,maximum=20)),['operation','sources'])
+        memory=_object(dict(operation=dict(type='string',enum=['search','search_relevant','recall','recall_many','remember','forget']),sources=_list(width=1024),fact_sources=_list(width=1024),query=_text(4096),entry_id=_text(128),entry_ids=_list(8),text=_text(65536),parents=_list(),limit=dict(type='integer',minimum=1,maximum=20)),['operation','sources'])
         return RegisteredTool('arexon_memory', 'Store, search, recall by one or more exact IDs or forget explicit facts with current project sources.', memory, self.memory)

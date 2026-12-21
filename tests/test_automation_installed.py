@@ -72,9 +72,9 @@ class AutomationInstalledTests(unittest.TestCase):
         client=self.client_type(process.stdout,process.stdin,allowed_tools=['arexon_support'],timeout_seconds=30)
         self.addCleanup(self.close,client,process)
         instructions=client.initialize()['instructions']
-        self.assertIn('Handle routine, self-contained tasks natively',instructions)
-        self.assertIn('unless the project requires AreXoN guidance',instructions)
-        self.assertNotIn('obtain the registered project guidance',instructions)
+        self.assertIn('Use arexon_support for required project guidance or targeted specialist help.',instructions[:250])
+        self.assertIn('Handle routine work natively when no extra guidance is needed.',instructions[:250])
+        self.assertNotIn('arexon_memory',instructions)
         task='Correct the function so it returns the first matching item for a duplicate key.'
         result=client.call_tool('arexon_support',{'task':task,'sources':['lookup.py']})
         self.assertFalse(result['isError'])
@@ -96,8 +96,66 @@ class AutomationInstalledTests(unittest.TestCase):
         client=self.client_type(process.stdout,process.stdin,allowed_tools=['arexon_support'],timeout_seconds=30)
         self.addCleanup(self.close,client,process)
         instructions=client.initialize()['instructions']
-        self.assertIn('For implementation or review with known paths, obtain the registered project guidance.',instructions)
+        self.assertIn('Obtain registered guidance with arexon_support for implementation or review with known paths.',instructions[:250])
         self.assertIn('Surface unavailable required guidance before affected work.',instructions)
+
+    def test_codex_lite_memory_and_required_guidance_fit_deferred_namespace_preview(self):
+        self.daily.init_guidance(self.app, self.root)
+        argv = [sys.executable, '-I', '-S', '-B', str(ROOT/'tools/daily.py'), '--app', str(self.app),
+                '--project-root', str(self.root), 'mcp-lite', '--memory']
+        process = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        client = self.client_type(process.stdout, process.stdin, allowed_tools=['arexon_support','arexon_memory'], timeout_seconds=30)
+        self.addCleanup(self.close, client, process)
+        instructions = client.initialize()['instructions']
+        preview = instructions.splitlines()[0][:250]
+        self.assertIn('arexon_memory can recall source-checked decisions and handoff facts.', preview)
+        self.assertIn('Obtain registered guidance with arexon_support for implementation or review with known paths.', preview)
+        self.assertIn('Handle routine work natively', preview)
+        tools = {row['name']:row for row in client.list_tools()['tools']}
+        self.assertEqual(set(tools), {'arexon_support','arexon_memory'})
+        self.assertIn('source freshness', tools['arexon_memory']['description'])
+        self.assertIn('fact_sources', tools['arexon_memory']['description'])
+        self.assertIn('fact_sources', tools['arexon_memory']['inputSchema']['properties'])
+
+    def test_codex_lite_memory_can_save_independent_citations_within_one_scope(self):
+        peer = self.root/'peer.md'
+        peer.write_text('The current formatter decision.')
+        argv = [sys.executable, '-I', '-S', '-B', str(ROOT/'tools/daily.py'), '--app', str(self.app),
+                '--project-root', str(self.root), 'mcp-lite', '--memory']
+
+        def connect():
+            process = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            client = self.client_type(process.stdout, process.stdin, allowed_tools=['arexon_memory'], timeout_seconds=30)
+            self.addCleanup(self.close, client, process)
+            client.initialize()
+            return client, process
+
+        client, process = connect()
+        paths = ['note.md', 'peer.md']
+        first = self.call(client, 'arexon_memory', dict(operation='remember', entry_id='prior',
+                          text='Formatter prior decision.', sources=paths, fact_sources=['note.md']))
+        self.assertEqual(first['status'], 'SAVED')
+        denied = client.call_tool('arexon_memory', dict(operation='remember', entry_id='outside',
+                                  text='No permission.', sources=['note.md'], fact_sources=['peer.md']))
+        self.assertTrue(denied['isError'])
+        denied = client.call_tool('arexon_memory', dict(operation='recall', entry_id='prior',
+                                  sources=paths, fact_sources=['note.md']))
+        self.assertTrue(denied['isError'])
+        current = self.call(client, 'arexon_memory', dict(operation='remember', entry_id='current',
+                            text='Formatter current decision.', sources=paths, fact_sources=[str(peer)]))
+        self.assertEqual(current['status'], 'SAVED')
+        client.close()
+        if not process.stdin.closed:
+            process.stdin.close()
+        self.assertEqual(process.wait(timeout=5), 0)
+        (self.root/'note.md').write_text('Prior decision superseded.')
+        again, _ = connect()
+        read = self.call(again, 'arexon_memory', dict(operation='recall_many',
+                         entry_ids=['prior','current'], sources=paths))
+        self.assertEqual({row['entry_id']:row['status'] for row in read['results']},
+                         {'prior':'STALE','current':'CURRENT'})
+        self.assertEqual(set(read['cited_sources'].values()), {'peer.md'})
+        self.assertEqual([row['entry_id'] for row in read['entries']], ['current'])
 
     def test_exact_installed_modules_and_840_inert_resources(self):
         import importlib

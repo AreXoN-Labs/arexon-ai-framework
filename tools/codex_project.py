@@ -235,17 +235,29 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilo
 
         def cited_memory(args, ctx):
             require_local_exclusions(root,memory=True)
-            return service.callback(dict(args,sources=support_paths(root,args['sources'])),ctx)
+            normalized=dict(args,sources=support_paths(root,args['sources']))
+            if 'fact_sources' in args:
+                normalized['fact_sources']=support_paths(root,args['fact_sources'])
+            return service.callback(normalized,ctx)
 
-        tools.append(RegisteredTool(service.name,service.description,service.input_schema,cited_memory))
-    instructions = ('Follow native project instructions. Handle routine, self-contained tasks natively '
-                    'unless the project requires AreXoN guidance. Request one arexon_support packet when '
-                    'guidance is required or project-specific or specialist context would help. Request it '
-                    'again only when scope changes. Use project memory only when needed and enabled, and cite '
-                    'current project sources. Continue natively under existing permissions when optional support '
-                    'is unavailable. Surface unavailable required guidance before affected work.')
+        description = ('Recall or search cited project decisions and handoff facts and check source freshness. '
+                       'Save explicit facts within the allowed project file scope.')
+        if 'fact_sources' in service.input_schema['properties']:
+            description += ' Use sources for the full file scope and fact_sources for the citations of one fact.'
+        tools.append(RegisteredTool(service.name,description,service.input_schema,cited_memory))
+    instructions = 'Follow native project instructions. '
+    # Codex can show only a short first-line summary before the tools are discovered.
+    if memory:
+        instructions += 'On resumption, arexon_memory can recall source-checked decisions and handoff facts. '
     if os.path.lexists(root/'guidance/catalog.json'):
-        instructions += ' For implementation or review with known paths, obtain the registered project guidance.'
+        instructions += 'Obtain registered guidance with arexon_support for implementation or review with known paths. '
+    else:
+        instructions += 'Use arexon_support for required project guidance or targeted specialist help. '
+    instructions += ('Handle routine work natively when no extra guidance is needed. '
+                     'Repeat support only when scope changes. Continue natively under existing permissions '
+                     'if optional support is unavailable. Surface unavailable required guidance before affected work.')
+    if memory:
+        instructions += ' Use memory only when useful, cite current sources, and verify any stale or missing fact directly.'
     if claude_pilot:
         instructions = ('Follow native project instructions. Request one arexon_support packet for the known task and '
                         'paths when it helps. Claude Code runs tasks under its own permissions. Continue natively if '

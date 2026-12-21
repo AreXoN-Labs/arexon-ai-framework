@@ -130,3 +130,42 @@ packet is a local context measurement. Model quality, session tokens and
 runtime with the candidate are **NOT_RUN**. Skipping optional work for a
 routine task is a documented client behavior choice and has no measured
 candidate adherence or savings yet.
+
+
+## Natural use in the scoped candidate screen
+
+The later screen used Codex CLI 0.179.0 with the same model and high reasoning
+throughout. Nine completed sessions covered a simple repair and a two-session
+SQLite continuation. The candidate's MCP namespace was present as deferred in
+the three Lite sessions. None issued an AreXoN MCP request. The simple job passed
+3/3 checks in every arm. All arms received the same handoff route and current
+source files for the continuation and passed 12/12 checks.
+
+| Workload and arm | Total tokens | Uncached input | Cached input | Output | Task wall time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Simple, native | 189,684 | 34,097 | 153,786 | 1,801 | 45.59 s |
+| Simple, ECC | 199,979 | 39,716 | 158,458 | 1,805 | 51.17 s |
+| Simple, Lite unused | 233,819 | 37,895 | 194,036 | 1,888 | 51.73 s |
+| Continuation, native | 348,385 | 59,729 | 283,187 | 5,469 | 137.51 s |
+| Continuation, ECC | 656,304 | 98,068 | 552,360 | 5,876 | 146.33 s |
+| Continuation, Lite unused | 339,962 | 70,116 | 265,531 | 4,315 | 107.03 s |
+
+The continuation metrics sum the pair of sessions in each arm. The Lite
+simple session explicitly found the namespace listing and continued natively.
+The Lite continuation read ordinary handoff notes plus both authoritative
+decision files. The deferred namespace preview capped the older server description at
+250 characters including the truncation suffix. It mentioned guidance and cut off the memory
+cue even in the two memory-enabled sessions. This identifies a visibility
+defect. The traces do not identify why the model declined to call a tool or
+what it would do with a different preview. Compare the pinned client
+[preview rendering](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/context/world_state/tools.rs#L105-L130).
+
+The description now introduces the source-checked resumption use case when
+memory is enabled, while continuing to direct routine operations to native
+Codex. Separate per-fact citations keep independent facts current after an
+unrelated allowed source changes. The model-free tests cover transport, restart
+and drift. A model's use of the patched memory result is **NOT_RUN**. This
+screen's task-level differences do not establish savings from a smaller packet
+or from memory, because neither was delivered. The
+[pre-release protocol](../planning/lite-pre-release-benchmark.md#separate-the-four-evidence-lanes)
+specifies the evidence needed for those claims.

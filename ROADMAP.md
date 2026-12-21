@@ -161,8 +161,9 @@ seven scenarios for offline preparation and requires separate approval before
 model execution. The [completed pilot](docs/reports/lite-three-arm-pilot.md)
 records the three outcomes, including the later interactive run with successful
 Lite MCP delivery. The [scoped candidate screen](docs/planning/lite-pre-release-benchmark.md#scoped-candidate-screen)
-uses that evidence to guide local context reduction. Its model runs await
-separate authorization.
+covered nine sessions. The three Lite sessions used native work without MCP.
+A follow-up separates natural use from a controlled proof of cited memory,
+which awaits separate authorization.
 Publisher authentication and clean-system
 qualification remain release gates. [Architecture and evidence](docs/reports/public-status.md#lite-execution)
 The [SM-01 report](docs/reports/sm01-local-qualification.md) tracks the remaining
