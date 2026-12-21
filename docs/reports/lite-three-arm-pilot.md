@@ -161,11 +161,40 @@ what it would do with a different preview. Compare the pinned client
 [preview rendering](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/context/world_state/tools.rs#L105-L130).
 
 The description now introduces the source-checked resumption use case when
-memory is enabled, while continuing to direct routine operations to native
-Codex. Separate per-fact citations keep independent facts current after an
-unrelated allowed source changes. The model-free tests cover transport, restart
-and drift. A model's use of the patched memory result is **NOT_RUN**. This
-screen's task-level differences do not establish savings from a smaller packet
-or from memory, because neither was delivered. The
-[pre-release protocol](../planning/lite-pre-release-benchmark.md#separate-the-four-evidence-lanes)
-specifies the evidence needed for those claims.
+memory is enabled. Routine work remains native. Separate per-fact citations
+keep independent facts current after an unrelated allowed source changes.
+The [pre-release protocol](../planning/lite-pre-release-benchmark.md#separate-the-four-evidence-lanes)
+keeps natural use, controlled feature tests, comparative memory evidence,
+and loaded-but-unused overhead distinct.
+
+## Controlled cited-memory proof
+
+On macOS arm64, one new Codex CLI 0.179.0 thread used GPT-6.1 Sol with high
+reasoning and the isolated
+[`f72094e` candidate](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/f72094e5b0b5b0e106f87a9a7a801e4fb0b53db9).
+After a native approval prompt, the single `recall_many` response appeared
+byte-for-byte in the model history. The final answer used the current
+synthetic decision, cited its source, and marked the prior decision
+`STALE`. The retired fact's content was absent. Source and memory files
+kept their original hashes. Independent review confirmed the trace and
+the final response.
+
+| Measure | Observed value |
+| --- | ---: |
+| Text delivered through MCP | 1,341 bytes |
+| Root session tokens | 123,655 |
+| Uncached input | 35,912 |
+| Cached input | 87,094 |
+| Output | 649 |
+| Native task wall time | 26.838 s |
+| Operator time at the approval prompt | 5.021 s |
+| MCP tool duration | 11.06 ms |
+
+The token counts cover the whole task. This test explicitly requested the
+memory operation. It verifies source-cited recovery and stale-fact suppression
+on the controlled task. Natural adoption and comparative token or task-speed
+effects remain unmeasured. The
+[additional BP04 matrix](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/50771898388)
+passed all five hosted jobs at the candidate revision. This covers the hosted
+test scope. It does not extend the native model or clean-install findings to
+other platforms.

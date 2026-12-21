@@ -6,6 +6,9 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Record the controlled Codex cited-memory proof, including source freshness,
+  actual model delivery, and the five completed BP04 hosted jobs.
+
 - Lead the optional Codex MCP preview with the cited-memory use case when
   enabled. Let an opted-in memory save cite only the relevant files within the
   caller's explicit source scope. Record the distinction between availability,

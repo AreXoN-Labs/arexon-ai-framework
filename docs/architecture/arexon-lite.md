@@ -4,8 +4,8 @@ AreXoN Lite gives a native Codex session focused, project-scoped support.
 Codex owns the task, tool execution, approvals, sandbox, native instruction
 discovery and conversation. AreXoN supplies local guidance, optional
 source-cited memory and passive evidence. The [public status record](../reports/public-status.md)
-identifies the published package, the local a9 installation and the reviewed
-Lite development source.
+identifies the published package, the controlled local a10 installation and
+the reviewed Lite development source.
 
 ## Why the execution path changed
 
@@ -75,6 +75,10 @@ applies to the named components and recorded configuration. [Detailed technical 
   receipt path. The observation establishes the text received by the client.
 - Local tests verified the 840-resource catalog's integrity and source-scoped
   freshness, including affected and unaffected facts after a source changed.
+- A controlled interactive Codex task requested the optional memory tool.
+  The native trace recorded the exact response received by the model. The
+  final answer cited the current source and identified the superseded fact as
+  stale. [Controlled memory proof](../reports/lite-three-arm-pilot.md#controlled-cited-memory-proof)
 - A native App Server check opened a thread while the optional endpoint was
   unavailable. Passive observation was exercised on actual retained session
   logs without requesting a model turn.
@@ -109,6 +113,12 @@ arms passed 20/20 fixed checks. One sequence per arm produced these totals.
 These historical results do not establish an overall time, token or quality
 advantage. The continuity comparison did not resolve child-ledger overlap
 and had a lower bound for first-session preparation. [Baseline](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/observed-client-comparison.md) · [Lite decision screen](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/execution-efficiency.md#arexon-lite-decision-benchmark) · [Continuity measurements](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/execution-efficiency.md#native-project-continuity-benchmark)
+
+In the bounded local selector checks, a simple repair moved from SMART to
+LIGHT and its MCP text fell from 9,310 to 7,324 bytes. It retained the same
+six required frames. Larger requests still selected SMART or DEEP. These
+are packet-level results. The screen without an MCP invocation cannot
+measure savings from that packet. [Local packet measurements](../reports/lite-three-arm-pilot.md#offline-candidate-comparison)
 
 ## Current limitations
 

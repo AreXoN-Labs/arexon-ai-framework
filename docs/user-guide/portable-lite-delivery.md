@@ -1,5 +1,9 @@
 # Portable installer candidates
 
+The [qualification record](../reports/lite-release-readiness.md) identifies the
+current candidate archives, the separately built Windows pair and the scope
+checked on each platform. These are development qualification packages.
+
 The Linux and Windows archives are development candidates. The macOS Intel
 archive uses the existing guided macOS setup and its user-home PKG wrapper.
 Exact native lifecycle qualification remains open for all three targets.

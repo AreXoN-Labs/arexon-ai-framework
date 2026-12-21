@@ -8,7 +8,7 @@
 | Public baseline for this audit | [`bcb362f`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/bcb362febeeb7ce22f70d8ca3a9fda78ba63292c) | BP01–BP03 merged. Subsequent verified changes are tracked on [`main`](https://github.com/AreXoN-Labs/arexon-ai-framework/commits/main/). A merge does not publish an archive. |
 | Lite development evidence | [PR #19](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/19), [`2e8c49b`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/2e8c49b8d1fa874731062eb92165c8d2046a335a) | The reviewed evidence for the 840-resource Lite build, including the latest retained local checks. |
 | Lite source integration candidate | [PR #21](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/21) | Retained local and scoped hosted product evidence are described below. The live PR records the final checked revision. |
-| Controlled local macOS arm64 installation | `0.1.0a10.dev0+g8eda4013d72c`, [rollout evidence](#controlled-local-a10-rollout) | Unpublished Lite development wheel. The prior accepted a9 installation is retained as the rollback target. |
+| Controlled local macOS arm64 installation | `0.1.0a10.dev0+gf72094e5b0b5`, [rollout evidence](#controlled-a10-follow-up) | Unpublished Lite development wheel. The earlier a10 installation is the immediate rollback target. The a9 installation is also retained. |
 | Prior accepted local macOS arm64 installation | `0.1.0a9`, [installation qualification](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm01-local-qualification.md) | The accepted a9 installation and a later isolated test build share a version label and have different wheel digests. |
 
 ## Controlled local a10 rollout
@@ -29,6 +29,26 @@ native operation with unavailable optional MCP. It used zero model turns.
 Existing sessions remained running. The local observation does not add
 public platform qualification, publisher authentication, interactive model
 coverage, or a published release.
+
+## Controlled a10 follow-up
+
+The macOS arm64 installation was updated to
+[`f72094e`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/f72094e5b0b5b0e106f87a9a7a801e4fb0b53db9)
+using the unpublished `0.1.0a10.dev0+gf72094e5b0b5` wheel with SHA-256
+`52837a859bd90a7f7b900c8f614120d2ff1792fda9f6cd8003282e9c616323ed`.
+The isolated C09 update and rollback restored the prior a10 pointer exactly.
+The ten adapter files and 840 resource entries were verified. The deployed
+update retained project and user data, and new launches were checked in three
+existing profiles without starting any model turns. The two session-scoped
+profiles kept their settings and received installation-specific bindings.
+The delegated profile returned source-cited memory through its existing
+search route. Native Codex opened a thread when the optional server was
+unavailable.
+
+A separate [controlled memory proof](lite-three-arm-pilot.md#controlled-cited-memory-proof)
+establishes model use of current and stale memory status in the isolated
+candidate. The [installer readiness record](lite-release-readiness.md) keeps
+platform, clean-system and distribution evidence separate.
 
 ## Guided macOS arm64 delivery
 
