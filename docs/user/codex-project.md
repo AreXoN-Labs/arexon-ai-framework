@@ -164,6 +164,23 @@ on retrieval and returns source paths for matching facts. This owner operation
 does not activate MCP, call a model or import conversation history.
 
 
+When you resume a task and need to recover a prior decision, an opted-in
+`arexon_memory` tool can retrieve the saved fact and recheck its citations.
+Routine work can continue natively. Codex may show only a short MCP
+description until the tools are discovered. An advertised tool does not
+indicate that it has been called or that Codex used its result.
+
+For an MCP `remember` request, keep `sources` as the complete current allowed
+file scope for the store and use the optional `fact_sources` array for the
+files supporting that one fact. Each fact citation must be in `sources`.
+For example, if the existing store uses `design.md` and `operations.md`,
+a new fact supported only by `operations.md` can set
+`sources: ["design.md", "operations.md"]` and
+`fact_sources: ["operations.md"]`. Older requests that omit `fact_sources`
+still cite every supplied source. The read operations accept only the
+explicit `sources` scope.
+
+
 When you already know the ID of an earlier decision, use exact recall instead
 of a text search. Recall returns the explicit fact and its citations after
 rechecking the source files for its full lineage. A fresh recall reads only

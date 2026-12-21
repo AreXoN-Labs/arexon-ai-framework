@@ -130,8 +130,8 @@ reached the native approval and received a model-delivered Lite response.
 
 ## Scoped candidate screen
 
-This separate, pending screen covers two workloads. Freeze both before obtaining
-model approval. Its results cannot replace the seven-scenario qualification.
+This screen covered two workloads. The [observed outcomes](../reports/lite-three-arm-pilot.md#natural-use-in-the-scoped-candidate-screen)
+remain separate from the seven-scenario qualification.
 
 - Run the existing defect-repair fixture in one fresh session per arm. Leave
   the candidate free to work without requesting `arexon_support`. If a request
@@ -155,13 +155,35 @@ model approval. Its results cannot replace the seven-scenario qualification.
   files. Account for all arm-specific memory preparation, recording, retrieval
   and approvals. Observe whether any optional mechanism was actually used.
 
-Budget for **nine primary sessions** in total. The prior interactive simple
+The original budget covered **nine primary sessions** in total. The prior interactive simple
 triad consumed 0.60 million observed root tokens and about four minutes. Using
 historical continuity mean costs for six more sessions gives a planning
 reference of about **5.65 million root tokens and 18 minutes** overall, with
 operator time and per-task variation still uncertain. A separate authorization
 must define session, observed-token and wall-time stops and the exact build
 and tool pins. Do not start the full 24-session comparison from this screen.
+
+## Separate the four evidence lanes
+
+| Lane | What to measure | Acceptance boundary |
+| --- | --- | --- |
+| Natural use | Tool visibility, voluntary discovery and calls, approval wait, received output and later use | A correct answer without optional calls is a valid outcome. Record whether the task actually needed support. |
+| Controlled feature verification | One explicitly requested, bounded operation with pinned inputs and an output oracle | Record a successful response, actual delivery to the model, and a final answer using the returned evidence. Local tests establish transport behavior only. |
+| Effective memory comparison | Identical authoritative sources and accessible handoff notes. Compare freshness, citations, repeated content reads, quality, tokens and time including preparation. | Allow ordinary notes and the appropriate tools in every arm. Record whether the named memory feature was used. |
+| Loaded but unused overhead | Matched tool-disabled/tool-available trials with no actual invocation. Include setup and cache counters. | Count context advertisement if observable. Treat a single differing trace as observational and report task quality. |
+
+The minimal controlled proof starts with two independently cited synthetic
+facts written through the installed server. Close the server, update only
+the source for the obsolete fact, and open one new interactive Codex thread
+with opt-in memory. Ask for one `recall_many` using the two IDs and both
+approved source paths. Keep the fixture files equally readable. Approve only
+that call through the native one-time consent flow if prompted. Require a
+successful tool response in the native trace and a final answer with the
+current fact, its exact citation and the obsolete fact's `STALE` status.
+The obsolete text must be absent from the returned packet and final answer.
+An answer obtained solely from file reads does not establish MCP use. This
+single-thread proof requires separate owner authorization and cannot establish
+spontaneous adoption, comparative savings or the full benchmark result.
 
 ## Offline intake and evaluator contract
 

@@ -6,6 +6,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Lead the optional Codex MCP preview with the cited-memory use case when
+  enabled. Let an opted-in memory save cite only the relevant files within the
+  caller's explicit source scope. Record the distinction between availability,
+  natural use, and verified delivery in the Lite pilot protocol.
+
 - Keep routine Codex work native, route bounded local repairs to LIGHT when no
   specialist is needed, and compact verified bundled rule text in Codex MCP
   replies. Explicit guidance, required rule content and receipt bodies remain
