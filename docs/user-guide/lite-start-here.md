@@ -119,3 +119,23 @@ adjacent coverage shows how many captured sessions supplied that measurement.
 Auto-reviews and subagents retain their individual scope. The
 [measurement guide](../development/performance-intelligence.md#dashboard-totals-and-refresh)
 explains token accounting, cache and remaining telemetry limits.
+
+
+### Use indexed history
+
+The Performance tab includes UTC calendar views of the indexed history and a
+separate comparison of sessions grouped by start date. Choose a project and a
+preset such as Today, Last 7 days or All indexed history. The overview keeps
+recent session counters and scope unchanged. History shows availability across
+native sources separately from measured sessions. An interval whose endpoint
+dates differ remains unassigned. Rollback preserves the local history file.
+
+Refresh keeps using the same installed Dashboard entry. To extend the index,
+use a supported local dashboard command with an explicit bounded batch,
+such as `dashboard -- --history-step 50`, then repeat as required. The exact
+entry point is the installed delivery adapter. Indexing compressed rollouts
+requires a Python interpreter that includes the optional standard Zstandard
+module. An ordinary refresh can read the existing index with the selected
+Framework runtime even when that runtime lacks the archive decoder. The
+report lists read limits, unavailable archive formats and duplicates. Keep the
+report, projection cache and SQLite index private.

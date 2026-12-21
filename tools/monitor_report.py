@@ -21,12 +21,12 @@ _FIELDS = ('total_tokens', 'uncached_input_tokens', 'cached_input_tokens', 'outp
            'wall_ms', 'task_wall_ms', 'tasks', 'tool_calls', 'arexon_mcp_calls', 'agents', 'review_requests', 'memory_calls',
            'input_tokens', 'reasoning_output_tokens', 'mcp_wall_ms', 'framework_handler_ms',
            'context_preparation_ms', 'support_text_bytes', 'model_wall_ms','native_mcp_completions','native_mcp_wall_ms',
-           'arexon_mcp_requests','arexon_mcp_started','arexon_mcp_succeeded','arexon_mcp_failed','arexon_mcp_unresolved')
+           'arexon_mcp_requests','arexon_mcp_started','arexon_mcp_succeeded','arexon_mcp_failed','arexon_mcp_unresolved','memory_repeat_reads')
 _LABELS = ('Total tokens', 'Uncached input', 'Cached input', 'Output tokens', 'Recorded span (ms)', 'Completed-task time (ms)', 'Completed tasks',
            'Model tool calls', 'Observed AreXoN MCP calls', 'Observed agents', 'Review requests', 'Memory calls',
            'Input tokens', 'Reasoning output tokens', 'AreXoN MCP wall time', 'Framework handler time',
            'Context preparation time', 'Support response text bytes', 'Model-only time','Native MCP completions','Native MCP wall time',
-           'AreXoN MCP requests','AreXoN MCP starts','Successful AreXoN calls','Failed AreXoN calls','Unresolved AreXoN outcomes')
+           'AreXoN MCP requests','AreXoN MCP starts','Successful AreXoN calls','Failed AreXoN calls','Unresolved AreXoN outcomes','Repeated exact scoped memory recalls')
 _ROLLOUT = re.compile(r'rollout-.*-([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})\.jsonl')
 _MAX_LOGS = 100
 _MAX_BYTES = 64 * 1024 * 1024
@@ -36,8 +36,8 @@ _MAX_DISCOVERY_BYTES = 16 * 1024 * 1024
 _EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 
 
-_CACHE_VERSION = 2
-_MONITOR_VERSION = 'PI06'
+_CACHE_VERSION = 3
+_MONITOR_VERSION = 'PI07'
 _CACHE_LIMIT = 8 * 1024 * 1024
 _CACHE_ENTRIES = _MAX_HEADERS + _MAX_LOGS
 _STORAGE_RESERVE = 30 * 1024**3
@@ -46,7 +46,7 @@ _METRIC_SOURCE = dict.fromkeys(_FIELDS, 'observed') | dict.fromkeys(
     ('uncached_input_tokens','wall_ms','task_wall_ms','tasks','tool_calls','arexon_mcp_calls','agents',
      'review_requests','memory_calls','mcp_wall_ms','framework_handler_ms','context_preparation_ms',
      'support_text_bytes','native_mcp_completions','native_mcp_wall_ms','arexon_mcp_requests','arexon_mcp_started',
-     'arexon_mcp_succeeded','arexon_mcp_failed','arexon_mcp_unresolved'), 'derived') | {'model_wall_ms':'unavailable'}
+     'arexon_mcp_succeeded','arexon_mcp_failed','arexon_mcp_unresolved','memory_repeat_reads'), 'derived') | {'model_wall_ms':'unavailable'}
 
 _MISSING = {
     'incomplete_snapshot':'The captured session has no verified terminal boundary or a complete record.',
@@ -87,7 +87,7 @@ def _metric_gaps(row, current):
                    model_wall_ms='no_model_time', origin='no_origin', native_mcp_completions='no_operation',
                    native_mcp_wall_ms='no_mcp_time')
     reasons.update(dict.fromkeys(('tool_calls','arexon_mcp_calls','agents','review_requests','memory_calls',
-                                  'arexon_mcp_requests','arexon_mcp_started','arexon_mcp_succeeded','arexon_mcp_failed','arexon_mcp_unresolved'),
+                                  'arexon_mcp_requests','arexon_mcp_started','arexon_mcp_succeeded','arexon_mcp_failed','arexon_mcp_unresolved','memory_repeat_reads'),
                                 'no_operation'))
     if row['arexon_use'] in ('UNKNOWN','NO_CALL_OBSERVED'):
         reasons.update(dict.fromkeys(('mcp_wall_ms','framework_handler_ms'), 'no_mcp'))
@@ -118,7 +118,8 @@ def _descriptor_key(fd, root, relative, label):
 _ROW_STRINGS = frozenset(('session','project','day','role','status','kind','last_activity','last_arexon_use','origin','arexon_use'))
 _ROW_LISTS = frozenset(('models','reasoning','skills'))
 _TASK_NUMBERS = frozenset(('task_wall_ms','first_token_ms'))
-_MCP_NUMBERS = frozenset(('mcp_wall_ms','text_bytes','framework_handler_ms','context_preparation_ms','selected_resource_count'))
+_MCP_NUMBERS = frozenset(('mcp_wall_ms','text_bytes','framework_handler_ms','context_preparation_ms','selected_resource_count',
+                          'memory_wall_ms','memory_matches','memory_stale'))
 _MCP_STRINGS = frozenset(('turn','tool','outcome','mode','memory_operation'))
 
 
@@ -136,13 +137,19 @@ def _list_of_text(data, limit=128):
 
 def _cached_row(row, thread, binding):
     if (type(row) is not dict or set(row)!=_ROW_STRINGS|_ROW_LISTS|set(_FIELDS)|
-            {'task_observations','mcp_observations','recorded_partial_usage','missing'} or
+            {'task_observations','mcp_observations','recorded_partial_usage','missing','usage_days','unattributed_tokens'} or
             row['session']!=thread or row['status']!='OBSERVED' or row['recorded_partial_usage'] is not None or
             row['role'] not in ('root','child','UNKNOWN') or
             binding is None or (row['project'],row['day'])!=(binding[0],binding[2].isoformat()) or
             not all(_small_text(row[key],4096 if key=='project' else 256) for key in _ROW_STRINGS) or
             not all(_number(row[key]) for key in _FIELDS) or
             not all(_list_of_text(row[key]) for key in _ROW_LISTS)):
+        return False
+    days=row['usage_days']
+    if (type(days) is not dict or len(days)>366 or not _number(row['unattributed_tokens']) or
+            not all(re.fullmatch(r'\d{4}-\d{2}-\d{2}',day) and type(frame) is dict and
+                    set(frame)=={'total_tokens','input_tokens','cached_input_tokens','output_tokens','reasoning_output_tokens'} and
+                    all(value is not None and _number(value) for value in frame.values()) for day,frame in days.items())):
         return False
     tasks,mcp=row['task_observations'],row['mcp_observations']
     if not (type(tasks) is list and len(tasks)<=128 and type(mcp) is list and len(mcp)<=128):
@@ -151,9 +158,10 @@ def _cached_row(row, thread, binding):
                all(_number(v[key]) for key in _TASK_NUMBERS) and _small_text(v['turn']) and
                v['outcome'] in ('completed','error','unknown','aborted') for v in tasks):
         return False
-    if not all(type(v) is dict and set(v)==_MCP_NUMBERS|_MCP_STRINGS|{'selected_resources'} and
+    if not all(type(v) is dict and set(v)==_MCP_NUMBERS|_MCP_STRINGS|{'selected_resources','shortlisted_resources','memory_cache_hit'} and
+               (v['memory_cache_hit'] is None or type(v['memory_cache_hit']) is bool) and
                all(_number(v[key]) for key in _MCP_NUMBERS) and all(_small_text(v[key]) for key in _MCP_STRINGS) and
-               _list_of_text(v['selected_resources']) for v in mcp):
+               _list_of_text(v['selected_resources']) and _list_of_text(v['shortlisted_resources']) for v in mcp):
         return False
     return row['missing']==_metric_gaps(row,True)
 
@@ -176,7 +184,7 @@ class ProjectionCache:
                 raw=stream.read(_CACHE_LIMIT+1)
                 data=json.loads(raw)
                 if (type(data) is not dict or set(data)!={'version','entries'} or type(data['version']) is not int
-                        or data['version'] not in (1,_CACHE_VERSION)
+                        or data['version'] not in (1,2,_CACHE_VERSION)
                         or type(data['entries']) is not dict or len(data['entries'])>_CACHE_ENTRIES):
                     raise ValueError('Invalid projection version or size')
                 self.identity=info
@@ -254,7 +262,7 @@ def _failure_reason(error):
 
 
 def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_bindings=None, cache=None,
-                 projection=None, collection=None):
+                 projection=None, collection=None, allow_archives=False, verify_descriptor=None):
     if len(paths) > _MAX_LOGS or not paths and project_bindings is None:
         raise ValueError(f'Select 1–{_MAX_LOGS} session logs')
     if since and until and since > until:
@@ -265,6 +273,7 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
     seen = set()
     failures = []
     skips = defaultdict(int)
+    archive_decoded_bytes=0
     collection = collection if collection is not None else dict(header_hits=0,session_hits=0,body_snapshots=0)
     projection = projection if projection is not None else {}
 
@@ -276,7 +285,8 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
 
     for path in paths:
         path = Path(path)
-        match = _ROLLOUT.fullmatch(path.name)
+        archived = allow_archives and path.name.endswith('.zst')
+        match = _ROLLOUT.fullmatch(path.name.removesuffix('.zst') if archived else path.name)
         if match is None:
             raise ValueError('Expected native rollout filename with session ID')
         thread = match[1]
@@ -309,8 +319,11 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
                     os.close(descriptor)
                     raise
             try:
-                oversized = os.fstat(descriptor).st_size > 32*1024*1024
-            except OSError:
+                info=os.fstat(descriptor)
+                oversized = info.st_size > 32*1024*1024
+                if verify_descriptor is not None:
+                    verify_descriptor(info)
+            except (OSError,ValueError):
                 os.close(descriptor)
                 raise
             if oversized:
@@ -318,14 +331,25 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
                 skips['session_byte_limit'] += 1
                 continue
             collection['body_snapshots']+=1
-            result = observer._observe_descriptor(descriptor, thread, reserve=reserve, metrics_only=True,
-                                                  admit_header=admit_header)
+            if archived:
+                result=observer.observe_archive_descriptor(descriptor,thread,reserve=reserve,admit_header=admit_header)
+                archive_decoded_bytes+=result['decoded_log_bytes']
+            else:
+                result=observer._observe_descriptor(descriptor,thread,reserve=reserve,metrics_only=True,
+                                                    admit_header=admit_header)
             last_us = result.get('last_record_epoch_us')
             success_us = result['observed_operations'].get('last_arexon_success_epoch_us')
             last_arexon_use = None if success_us is None else (
                 _EPOCH + timedelta(microseconds=success_us)).isoformat(timespec='microseconds')
             last_activity = None if last_us is None else (
                 _EPOCH + timedelta(microseconds=last_us)).isoformat(timespec='seconds')
+        except observer.ArchiveUnavailable:
+            skips['archive_reader_unavailable'] += 1
+            continue
+        except observer.ArchiveLimit:
+            archive_decoded_bytes+=32*1024**2
+            skips['archive_decoded_byte_limit'] += 1
+            continue
         except ScanLimit:
             skips['batch_byte_limit'] += 1
             continue
@@ -367,6 +391,7 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
                                 cached_input_tokens=tokens.get('cached_input_tokens'), output_tokens=tokens.get('output_tokens'),
                                 input_tokens=tokens.get('input_tokens'),reasoning_output_tokens=tokens.get('reasoning_output_tokens'),
                                 recorded_partial_usage=live_usage,origin=result['native_origin'],model_wall_ms=None,
+                                usage_days=result['usage_days'],unattributed_tokens=result['unattributed_tokens'],
                                 native_mcp_completions=result['native_mcp_completions'] if current else None,
                                 native_mcp_wall_ms=result['native_mcp_wall_ms'] if current else None,
                                 task_observations=result['task_observations'],mcp_observations=mcp,
@@ -384,6 +409,7 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
                                 arexon_mcp_succeeded=observed.get('arexon_mcp_succeeded'),
                                 arexon_mcp_failed=observed.get('arexon_mcp_failed'),
                                 arexon_mcp_unresolved=observed.get('arexon_mcp_unresolved'),
+                                memory_repeat_reads=observed.get('memory_repeat_reads'),
                                 agents=(len(result['observed_child_ids']) or None) if current else None,
                                 review_requests=operations.get('review_requests'), memory_calls=operations.get('memory_calls'))
         row['missing'] = _metric_gaps(row,current)
@@ -396,7 +422,7 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
                 arexon_usage_scope=('Descriptive grouping by observed arexon_lite MCP evidence in root-session logs. '
                                     'No observed call leaves historical availability unknown. Session totals include all work.'),
                 bytes_read_budget_used=_MAX_BYTES-budget, collection=collection, missing_reasons=_MISSING,
-                scan_limits=dict(skips), monitor_version=_MONITOR_VERSION,
+                scan_limits=dict(skips), monitor_version=_MONITOR_VERSION, archive_decoded_bytes=archive_decoded_bytes,
                 metric_sources=_METRIC_SOURCE,
                 capture=dict(since=since.isoformat() if since else None, until=until.isoformat() if until else None,
                              generated_utc=datetime.now(timezone.utc).isoformat(timespec='seconds')),
@@ -758,6 +784,10 @@ def main(argv=None):
     parser.add_argument('--html', type=Path)
     parser.add_argument('--refresh', action='store_true', help='Atomically refresh an existing private dashboard')
     parser.add_argument('--cache', type=Path, help='Private bounded projection cache for registered logs')
+    parser.add_argument('--history-index', type=Path, help='Private SQLite index for the registered session projection')
+    parser.add_argument('--history-step', type=int, default=0, help='Index a bounded batch of newly observed or changed logs')
+    parser.add_argument('--archived-log-root', type=Path, help='Optional local archive root')
+    parser.add_argument('--resource-inventory', type=Path, help='Private admitted resource ID-to-category projection')
     args = parser.parse_args(argv)
     if args.refresh and args.html is None:
         parser.error('--refresh requires --html')
@@ -769,6 +799,14 @@ def main(argv=None):
         parser.error('--cache requires --project-roots')
     if args.cache is not None and args.cache in (args.html,args.project_roots,args.project_profiles):
         parser.error('Choose a dedicated cache path')
+    if (args.history_index is not None or args.history_step or args.archived_log_root is not None) and args.project_roots is None:
+        parser.error('History requires registered project roots')
+    if not 0<=args.history_step<=100:
+        parser.error('Choose a history step from 0 to 100 sources')
+    if args.project and args.history_step and args.history_index is None:
+        parser.error('A project-scoped history update needs a dedicated index')
+    if args.history_step and args.history_index is None and args.html is None:
+        parser.error('Provide a private history index or Dashboard path for ingestion')
     started=time.perf_counter_ns()
     started_cpu=time.process_time_ns()
     try:
@@ -803,6 +841,54 @@ def main(argv=None):
                         or row['project'] not in roots.values() for row in profiles)):
                     raise ValueError('Project profiles must match the private registered roots')
                 report['project_profiles']=[row for row in profiles if row['project'] in allowed]
+        history_path=args.history_index
+        if history_path is None and args.html and args.project_roots and not (args.headers_only or args.project):
+            history_path=args.html.with_name('.'+args.html.name+'.history-v1.sqlite3').absolute()
+        if history_path is not None and (args.history_step or history_path.is_file()):
+            if history_path in (args.html,args.project_roots,args.project_profiles,cache_path):
+                parser.error('Choose a dedicated history path')
+            try:
+                from sqlite3 import Error as SqliteError
+            except ImportError:
+                SqliteError=ImportError
+            try:
+                history_spec=importlib.util.spec_from_file_location('passive_monitor_history',Path(__file__).with_name('monitor_history.py'))
+                history=importlib.util.module_from_spec(history_spec)
+                sys.modules[history_spec.name]=history
+                history_spec.loader.exec_module(history)
+                log_roots=[args.log_root.absolute()]
+                archive=args.archived_log_root
+                if archive is None and args.log_root==Path.home()/'.codex/sessions':
+                    default_archive=args.log_root.with_name('archived_sessions')
+                    if os.path.lexists(default_archive):
+                        archive=default_archive
+                if archive is not None and archive.absolute() not in log_roots:
+                    log_roots.append(archive.absolute())
+                from types import SimpleNamespace
+                monitor_api=SimpleNamespace(_session_paths=_session_paths,_project_header=_project_header,
+                    inspect_logs=inspect_logs,observe_collection=observe_collection,
+                    _ROLLOUT=_ROLLOUT,_MAX_HEADER_BYTES=_MAX_HEADER_BYTES)
+                history_roots=roots if args.project is None else {args.project:roots[args.project]}
+                report['history']=history.inspect(history_path.absolute(),history_roots,log_roots,monitor_api,observer,
+                                                  step=args.history_step)
+            except (OSError,ValueError,ImportError,SqliteError) as error:
+                if args.history_step:
+                    raise ValueError('History update unavailable; the current Dashboard was preserved') from error
+                report['history']=dict(status='UNAVAILABLE',sessions=[])
+        if args.resource_inventory is not None:
+            fd=os.open(args.resource_inventory,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+            with os.fdopen(fd,'rb') as stream:
+                info=os.fstat(stream.fileno())
+                if (not stat.S_ISREG(info.st_mode) or info.st_uid!=os.getuid() or info.st_mode&0o077
+                        or info.st_nlink!=1 or info.st_size>128*1024):
+                    raise ValueError('Private bounded resource inventory required')
+                inventory=observer.strict(stream.read(128*1024+1))
+            categories={'SKILL','AGENT','RULE','PROCEDURE','TEMPLATE','COMMAND','WORKFLOW'}
+            if (type(inventory) is not dict or len(inventory)>1024 or
+                    not all(re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',key) and type(value) is str and value in categories
+                            for key,value in inventory.items())):
+                raise ValueError('Invalid resource inventory')
+            report['resource_inventory']=inventory
         report['collection']['cache_status']=None if cache is None else cache.status
         observe_collection(report, args.log_root, started, started_cpu)
         if args.html:

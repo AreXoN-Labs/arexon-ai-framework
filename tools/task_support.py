@@ -206,7 +206,7 @@ def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
                 key for key in result['native_ids'] if library._table[key]['kind'] == 'RULE'
             )
         if observe_resources is not None:
-            observe_resources(result['native_ids'], len(context['instructions']))
+            observe_resources(result['native_ids'], len(context['instructions']), skills)
         if with_receipt:
             context['receipt_binding'] = dict(policy_digest=result['policy_digest'],entries=result['entries'],
                  mandatory_aliases={key:result['aliases'][key] for key in result['mandatory_ids']})

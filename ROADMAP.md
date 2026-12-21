@@ -23,6 +23,9 @@ Native retention of the new MCP timings remains a separate qualification gate.
 [PI06 presentation and refresh](docs/development/performance-intelligence.md#dashboard-totals-and-refresh)
 preserve measured totals for incomplete captures. Scope and read limits remain
 visible. Individual auxiliary counters remain separate.
+[PI07 indexed history](docs/development/performance-intelligence.md#indexed-history)
+extends bounded local coverage with resumable ingest. Calendar attribution,
+per-session coverage and resource consumption have separate evidence scopes.
 The [nine-session screen](docs/planning/lite-pre-release-benchmark.md#minimal-screen-for-the-installed-pi01pi05-line)
 proposes a matched comparison for the PI01–PI05 line. Execution awaits separate
 owner approval. Optional tool visibility, completion and contribution are

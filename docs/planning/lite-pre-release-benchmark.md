@@ -282,3 +282,34 @@ before starting the next. In-flight model work and delayed counters can cross
 an observation boundary. Neither the ceiling nor root counters bound
 unobserved charges. Report this as a screen for a prospective decision. A
 general efficiency claim needs independently repeated matched tasks.
+
+### PI07 fixture acceptance and evidence
+
+Keep the nine-session protocol above. The first proposed fixture is a small
+configuration parser whose documented default fails for an explicit empty
+value. Tests cover omission, the empty value, malformed input and a valid
+existing configuration. The second fixture is a two-module queue with a
+persisted retry policy. One session adds a bounded retry delay under the
+original contract. A deterministic fixture edit then makes a replacement
+decision discoverable beside a superseded handoff. The continuation must
+reconcile both sources, preserve the first session's product work, cite the
+current decision and satisfy untouched compatibility tests.
+
+Pin equivalent approvals and the same Codex model, reasoning level and
+available project material for all three arms. Use native Codex alone, a
+specific ECC revision and configuration, and the exact installed AreXoN
+package plus catalog digest. Use fresh conversations and identical fixture
+trees, prompts and hidden oracle. Evaluate correctness and quality before
+examining cost. Count recorded tool calls, errors, corrections, repeated
+content reads, context bytes, external approvals and framework setup
+separately. Resource and memory transport remain distinct from demonstrated
+contribution to the solution. Session totals do not identify per-task tokens
+by themselves. Use only a verified one-task observation interval or sound
+explicit native task attribution for that distinction.
+
+This is a proposal awaiting separate authorization. The historical screen
+is a planning reference of about 1.97 million observed root tokens and nine
+minutes of task wall time. The proposed stops remain nine primary sessions,
+3 million observed root tokens or twenty minutes elapsed. Counters can lag
+and cannot cap unobserved charges. The historical trials are evidence for
+their own pinned configurations.
