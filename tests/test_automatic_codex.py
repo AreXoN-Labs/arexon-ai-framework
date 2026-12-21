@@ -1,5 +1,7 @@
 """Automatic Codex configuration and trust regressions."""
+from contextlib import redirect_stdout
 import importlib.util
+from io import StringIO
 import json
 import os
 import shutil
@@ -192,12 +194,48 @@ class AutomaticCodexTests(unittest.TestCase):
         self.addCleanup(os.chdir,directory)
         os.chdir(self.project)
         with patch.object(self.integration,'read_native_config',return_value={'config':{},'layers':[]}) as probe:
-            with self.assertRaisesRegex(PermissionError,'exact project root'):
-                attempt()
+            with redirect_stdout(StringIO()) as output:
+                with self.assertRaisesRegex(PermissionError,'enrollment was deferred'):
+                    attempt()
+            self.assertEqual(output.getvalue().strip(),'untrusted')
             probe.assert_called_once()
-        with patch.object(self.integration,'read_native_config',side_effect=AssertionError('unexpected probe')):
-            self.assertIsNone(attempt('-c','projects.test.trust_level="untrusted"'))
+        with (patch.object(self.integration,'read_native_config',side_effect=AssertionError('unexpected probe')),
+              redirect_stdout(StringIO()) as output):
+            attempt('-c','projects.test.trust_level="untrusted"')
             with patch.dict(os.environ, {'AREXON_NATIVE_ONLY':'1'}):
-                self.assertIsNone(attempt())
+                attempt()
+        self.assertEqual(output.getvalue().splitlines(),['skipped','disabled'])
         self.assertFalse((self.project/'.codex').exists())
         self.assertFalse((self.home/'projects.json').exists())
+
+    def test_terminal_status_is_whitelisted_and_forwards_native_launch(self):
+        native = self.root/'native-codex'
+        native.write_text('#!/bin/sh\nprintf "%s\\n" native "$@"\n')
+        native.chmod(0o700)
+        prepare = self.home/self.integration.ENTRY
+        self.integration.configure(self.home,self.delivery,str(native),enabled=True)
+        shim = self.home/'codex-bin/codex'
+        for status, exit_code, label, explanation in (
+                ('active',0,'ACTIVE','Project integration: OK'),
+                ('untrusted',2,'INACTIVE','exit and reopen Codex'),
+                ('disabled',0,'INACTIVE','Integration is disabled'),
+                ('active\nforged status',0,'INACTIVE','could not be verified'),
+                ('',2,'INACTIVE','could not be verified'),
+        ):
+            with self.subTest(status=status):
+                prepare.write_text(f'print({status!r})\nraise SystemExit({exit_code})\n')
+                result = subprocess.run([str(shim),'--no-daemon'],capture_output=True,check=True)
+                self.assertEqual(result.stdout.decode().splitlines(),['native','--no-daemon'])
+                self.assertIn(f'AreXoN Framework: {label}\n',result.stderr.decode())
+                self.assertIn(explanation,result.stderr.decode())
+                self.assertNotIn('forged status',result.stderr.decode())
+        result = subprocess.run([str(shim),'--version'],capture_output=True,check=True)
+        self.assertEqual(result.stderr,b'')
+
+    def test_accepts_legacy_launcher_without_replacing_it(self):
+        self.integration.configure(self.home,self.delivery,'/usr/bin/true',enabled=True)
+        shim = self.home/'codex-bin/codex'
+        original = self.integration._launcher(self.home,'/usr/bin/true',legacy=True)
+        shim.write_bytes(original)
+        self.integration.configure(self.home,self.delivery,'/usr/bin/true',enabled=True)
+        self.assertEqual(shim.read_bytes(),original)

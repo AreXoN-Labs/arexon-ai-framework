@@ -140,9 +140,10 @@ A user-level MCP declaration has broader scope than a trusted project layer.
 A globally configured server alone therefore cannot establish project trust
 or isolation. The supported Codex hook output does not declare or reload an
 MCP server. Validate first-session visibility on each client independently.
-Allow an ordinary reopen or resume as an interim preview fallback if a
-client keeps its startup configuration. A candidate that needs this extra
-step for routine first use has not met the first-release contract.
+When Codex saves a new trust decision after the launcher check, one ordinary
+reopen is allowed if the launcher explains it. The next ordinary start for the
+trusted eligible folder must enroll it automatically. A routine start for an
+already trusted folder must not require a second launch.
 [Codex configuration precedence](https://learn.chatgpt.com/docs/config-file/config-basic) ·
 [Native hook review](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks) ·
 [Codex App Server MCP operations](https://learn.chatgpt.com/docs/app-server)
@@ -160,6 +161,8 @@ fixture are different scopes from a complete clean-system test.
 | Download | Fetch the actual user-facing artifact and verify its publisher, integrity and advertised platform. |
 | Install | On a machine without AreXoN, detect Codex or offer to install it, set up integration through the installer, and verify native hooks and MCP. Preserve pre-existing client configuration. |
 | First ordinary start | Start plain `codex`, complete only required native decisions, and confirm AreXoN support is available without an AreXoN command. |
+| Empty unmarked folder (required) | Start ordinary Codex with no saved trust, project marker, or project configuration. If native Codex starts without a trust prompt, verify the INACTIVE notice and unchanged project, trust and registry. No user confirmation may be inferred from native startup. |
+| Native project trust (required) | Use a separate newly initialized project with a marker recognized by Codex. Verify the native consent screen. Decline in one run and verify the folder stays unenrolled. In a separate run, accept in Codex and reopen once if the prelaunch notice instructs it. Verify automatic enrollment and ACTIVE without an AreXoN command, a manual MCP check or a model message. |
 | New project | Observe registration, memory off, one bounded resource selection, usable MCP, and the same project in the registry and refreshed Dashboard. A declined or unavailable native trust decision leaves the project unenrolled. |
 | Existing project | Use ordinary Codex, an individual launcher, the Project Manager and native resume. Exercise LIGHT, SMART and DEEP. Confirm one project identity, unchanged per-project settings, retained history, memory access only when enabled, and no duplicate MCP server. |
 | Disable and failure | Disable the integration, then make optional AreXoN support unavailable in an isolated case. Confirm normal Codex startup and resume in both cases. |

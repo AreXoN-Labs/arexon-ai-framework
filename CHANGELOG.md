@@ -6,6 +6,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Show a model-free terminal startup status for the guided POSIX launcher.
+  Require native trust, exact scoped MCP admission and the owned server's
+  support-tool response before showing ACTIVE.
+
+
 - Check outgoing commit identities and installer metadata for private identifiers.
 - Report deferred automatic enrollment when native Codex has not approved the exact project.
 - Add a bounded native Codex configuration probe for Windows subprocess pipes.

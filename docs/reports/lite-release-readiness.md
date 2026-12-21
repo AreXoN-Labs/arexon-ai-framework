@@ -80,6 +80,12 @@ not visible in that trial. This confirms shared-server MCP visibility
 and keeps representative conversation restoration **NOT_RUN**. No model
 turn ran.
 
+The clean-system sequence now requires both empty unmarked folder startup and a
+separate native trust-and-reopen trial. Record the startup notice before any
+model turn. Check exact native configuration admission and the owned MCP
+handshake before accepting an ACTIVE status. Keep this trial separate from
+an installer fixture that seeds trust in advance.
+
 ## Observed performance
 
 On the retained CPython 3.14.11 MacBook, the same two-day scope admitted 326
