@@ -143,8 +143,9 @@ project memory. Qualify per-operation scope, move/rebind and rollback against
 the interactive client before migrating existing profiles. Track host runtime
 checks independently of installer and public distribution qualification.
 The [native CLI guide](docs/user/codex-project.md#native-project-discovery-preview)
-records the operator-observed suggestion and the isolated same-session
-enrollment check. A built-in confirmation action remains outside the preview.
+records the operator-observed suggestion and the isolated check of the
+same-session command emitted by the hook. The preview uses explicit user
+input in Codex CLI and requires the native trust and review flow.
 
 The accepted Lite direction keeps Codex native and makes context, memory, review,
 and telemetry support bounded or optional. Current priorities are the remaining

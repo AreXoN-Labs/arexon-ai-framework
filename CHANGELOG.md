@@ -6,6 +6,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Offer a scoped same-session enrollment command from the opt-in discovery
+  hook. Display the project name and application state, retain a skip path,
+  and preserve memory and native Codex trust settings.
+
 - Record the operator-observed native discovery notice and an isolated
   manager-free enrollment check on Codex CLI 0.179.0. Add a regression for
   approval and sandbox fields remaining outside installer-generated MCP setup.

@@ -260,6 +260,48 @@ def registration_evidence(root, operation_id):
         return owner.evidence(operation_id,allowed_paths={'config.toml'})
 
 
+def interrupted_enrollment(root, prefix, expected):
+    """Verify an exact owned registration left by a prior inline attempt."""
+    from arexon.workflows.operations import OwnedChanges
+
+    with OwnedChanges(str(root/'.codex'), 'arexon-codex-project', max_files=1, max_bytes=4*LIMIT) as owner:
+        raw = owner._observe('config.toml')
+        if _plan(raw, 'enable', expected) != ('ENABLED', raw):
+            return False
+        current = os.stat('config.toml', dir_fd=owner._fd, follow_symlinks=False)
+        fd = os.open('.arexon-operations', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=owner._fd)
+        try:
+            with os.scandir(fd) as entries:
+                operations = []
+                for index, entry in enumerate(entries):
+                    if index >= 34:
+                        raise ValueError('Owned registration history exceeds its configured limit')
+                    if entry.is_dir(follow_symlinks=False):
+                        operation = entry.stat(follow_symlinks=False)
+                        operations.append((operation.st_mtime_ns, entry.name))
+        finally:
+            os.close(fd)
+        if not operations:
+            return False
+        operations.sort(reverse=True)
+        published, name = operations[0]
+        birth = getattr(current, 'st_birthtime_ns', None)
+        if birth is None and hasattr(current, 'st_birthtime'):
+            birth = int(current.st_birthtime * 1_000_000_000)
+        if (not name.startswith(prefix) or len(operations) > 1 and operations[1][0] == published
+                or birth is None or max(birth, current.st_mtime_ns) > published):
+            return False
+        proof = owner.evidence(name, allowed_paths={'config.toml'})
+        if (proof['recorded_status'] not in ('STAGED', 'APPLIED') or proof['error'] is not None
+                or proof.get('journal_status') or len(proof['files']) != 1):
+            return False
+        file, = proof['files']
+        latest = os.stat('config.toml', dir_fd=owner._fd, follow_symlinks=False)
+        return (os.path.samestat(current, latest) and current.st_mtime_ns == latest.st_mtime_ns
+                and file['state'] in ('APPLYING', 'APPLIED') and file['observed'] == 'AFTER'
+                and file['after'] == 'sha256:' + hashlib.sha256(raw).hexdigest())
+
+
 def supports_lite(app):
     if not (app/'arexon/cli/mcp.py').is_file():
         return False

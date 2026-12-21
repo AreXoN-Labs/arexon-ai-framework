@@ -1,7 +1,7 @@
 """Owner-local project catalog for the existing Lite Codex registration."""
 
 import argparse
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import fcntl
 import hashlib
 import json
@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import tomllib
+from uuid import uuid4
 
 LIMIT = 256 * 1024
 MODES = ('session', 'native', 'delegated', 'deferred')
@@ -364,7 +365,8 @@ def native_authorizer(path, key, bridge, scope, expected):
     return allowed
 
 
-def configure_native(registry, key, *, bridge, adapter, app, executable, confirmed, memory=False, destination=None):
+def configure_native(registry, key, *, bridge, adapter, app, executable, confirmed, memory=False,
+                     destination=None, enrollment=None):
     """Enable or rebind one explicitly selected native profile, retaining the existing registry schema."""
     if not confirmed:
         raise ValueError('Explicit owner confirmation is required')
@@ -375,8 +377,13 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
         raise ValueError('This admitted runtime does not support native project binding') from None
 
     launcher = Path(adapter.__file__).absolute()
-    with registry.edit() as rows:
-        row = Registry.get(rows, key)
+    with ExitStack() as cleanup, registry.edit() as rows:
+        if enrollment is None:
+            row = Registry.get(rows, key)
+        else:
+            row, expected_identity = enrollment
+            registry.validate([*rows, row])
+            rows.append(row)
         if row['mode'] != 'native':
             raise ValueError('Only a native profile can be bound here')
         old = Path(row['project'])
@@ -390,6 +397,8 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
         try:
             with scope.activate():
                 observed_identity = durable_identity(os.fstat(scope.fd))
+                if enrollment is not None and observed_identity != expected_identity:
+                    raise ValueError('Project identity changed since discovery')
                 origin = old
                 before = None
                 if destination is not None:
@@ -452,8 +461,46 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                     previous_settings = tomllib.loads(body.decode())['mcp_servers'][bridge.NAME]
                     if not _matches_native(existing, previous_settings):
                         raise ValueError('Different effective Codex configuration is present')
-                status = bridge.configure('enable', root, app=app, launcher=launcher, memory=memory,
-                                          binding=pin, replace=before)
+                recovering = False
+                operation = None
+                if enrollment is not None:
+                    prefix = 'inline-' + hashlib.sha256(desired).hexdigest()[:20] + '-'
+                    operation = prefix + uuid4().hex[:16]
+                    controls = root / '.codex'
+                    require_space(registry.path.parent, 2 * LIMIT)
+                    if os.path.lexists(controls):
+                        if controls.is_symlink() or not controls.is_dir():
+                            raise ValueError('Project configuration path is redirected')
+                        require_space(controls,4*1024*1024)
+                    bridge.require_local_exclusions(root, memory=memory)
+                    if bridge.inspect_registration(root)['registration'] != 'DISABLED':
+                        recovering = bridge.interrupted_enrollment(root, prefix, desired)
+                        if not recovering:
+                            raise ValueError('Preserve the existing project MCP registration')
+
+                    def recover(exc_type, *_):
+                        if exc_type is None or any(current == row and current['activated'] for current in registry.read()):
+                            return
+                        # The registry transaction has ended. Reopen the exact
+                        # scoped directory before compensating our owned write.
+                        with registry.edit(write=False) as latest:
+                            if any(current['project'] == str(root) for current in latest):
+                                raise ValueError('Project registry changed; inspect the owned MCP registration')
+                            recovery = ProjectScope(root)
+                            try:
+                                with recovery.activate():
+                                    if durable_identity(os.fstat(recovery.fd)) != expected_identity:
+                                        raise ValueError('Project moved; inspect the owned MCP registration')
+                                    outcome = bridge.configure('disable', root, expected=desired, memory=memory)
+                                    if outcome['registration'] != 'DISABLED':
+                                        raise ValueError('Enrollment rollback requires inspection')
+                            finally:
+                                recovery.close()
+
+                    cleanup.push(recover)
+                status = (dict(registration='ENABLED') if recovering else
+                          bridge.configure('enable', root, app=app, launcher=launcher, memory=memory,
+                                           binding=pin, replace=before, operation_id=operation))
                 native = native_presence(executable, root, None)
                 if status['registration'] != 'ENABLED' or not _matches_native(native, expected):
                     raise ValueError('Native Codex did not admit scoped configuration. Check project trust.')
@@ -484,8 +531,33 @@ def _matches_native(actual, settings):
             and transport.get('cwd') == settings.get('cwd'))
 
 
-def startup_notice(registry, bridge, stream, cache):
-    """A one-time, user-facing suggestion. Never enroll or visit other project trees."""
+def inline_enroll(registry, path, identity, *, bridge, adapter, app, executable, confirmed):
+    if not confirmed:
+        raise ValueError('Explicit owner confirmation is required')
+    root = canonical(path)
+    detected = discover_project(registry, bridge, Path.cwd())
+    if detected != dict(status='UNREGISTERED', root=str(root), profile_id=None):
+        raise ValueError('The current Codex directory no longer matches an unregistered project')
+    key = 'project-' + hashlib.sha256(os.fsencode(root)).hexdigest()[:16]
+    entry = dict(id=key, name=root.name[:120], project=str(root), mode='native',
+                 enabled=False, pin=None, activated=False)
+    return configure_native(registry, key, bridge=bridge, adapter=adapter, app=app,
+                            executable=executable, confirmed=confirmed, enrollment=(entry, tuple(identity)))
+
+
+def notice_identity(info):
+    # The notice does not load the admitted application. Enrollment compares
+    # these values to the policy layer's durable identity on the held directory.
+    birth = getattr(info, 'st_birthtime_ns', None)
+    if birth is None and hasattr(info, 'st_birthtime'):
+        birth = int(info.st_birthtime * 1_000_000_000)
+    if birth is None or info.st_ino <= 0 or not stat.S_ISDIR(info.st_mode):
+        return None
+    return (info.st_dev, info.st_ino, birth)
+
+
+def startup_notice(registry, bridge, stream, cache, *, launcher=None, app=None):
+    """Offer a user command once per observed state without enrolling a project."""
     raw = stream.read(8193)
     if len(raw) > 8192:
         return {}
@@ -495,16 +567,37 @@ def startup_notice(registry, bridge, stream, cache):
             or not Path(event['cwd']).is_absolute()):
         return {}
     result = discover_project(registry, bridge, event['cwd'])
-    if result['status'] != 'UNREGISTERED':
-        return {}
     root = Path(result['root'])
-    if root in (Path.home().resolve(), Path(root.anchor)) or not take_notice(registry, cache, root):
+    if root in (Path.home().resolve(), Path(root.anchor)):
         return {}
+    if result['status'] == 'REGISTERED':
+        if not take_notice(registry, cache, root, 'registered'):
+            return {}
+        name = registry.get(registry.read(), result['profile_id'])['name']
+        return {'systemMessage': f'AreXoN project: {name}\nStatus: Existing profile. Its integration settings apply.'}
+
+    with os.scandir(root) as entries:
+        status = 'New project' if next(entries, None) is None else 'Existing project (unregistered)'
     name = ''.join(ch if ch.isprintable() else ' ' for ch in root.name)[:80]
-    return {'systemMessage': f'Suggested AreXoN profile: {name}. Open AreXoN Project Manager to confirm integration.'}
+    message = f'AreXoN project: {name}\nStatus: {status}'
+    offered = False
+    if launcher is not None and app is not None and app.is_dir() and os.name == 'posix':
+        binding = notice_identity(root.stat(follow_symlinks=False))
+        if binding is not None:
+            arguments = [sys.executable, '-I', '-S', '-B', str(launcher), 'projects', '--registry',
+                         str(registry.path), '--app', str(app), 'inline-enroll', str(root),
+                         '--identity', *map(str, binding), '--confirm']
+            if all(value.isprintable() for value in arguments):
+                offered = True
+                message += '\nTo approve in this Codex, enter:\n!' + shlex.join(arguments)
+                message += '\nRequires native Codex project trust. Memory stays off.'
+    message += '\nTo skip, ignore this notice. Project Launcher is also available.'
+    if not take_notice(registry, cache, root, 'inline' if offered else 'advisory'):
+        return {}
+    return {'systemMessage': message}
 
 
-def take_notice(registry, cache, root):
+def take_notice(registry, cache, root, state):
     if cache.name != 'native-discovery-notices' or cache.parent != registry.path.parent:
         return False
     registry._parent()
@@ -519,7 +612,7 @@ def take_notice(registry, cache, root):
         current = os.read(fd, limit + 1)
         if len(current) >= limit or not re.fullmatch(rb'(?:[a-f0-9]{64}\n)*', current):
             return False
-        record = hashlib.sha256(os.fsencode(root)).hexdigest().encode() + b'\n'
+        record = hashlib.sha256(state.encode() + b'\0' + os.fsencode(root)).hexdigest().encode() + b'\n'
         return record not in current.splitlines(keepends=True) and os.write(fd, record) == len(record)
     finally:
         os.close(fd)
@@ -573,6 +666,10 @@ def main(argv, adapter):
     discover.add_argument('path', nargs='?', default='.')
     sub.add_parser('session-start', allow_abbrev=False)
     sub.add_parser('session-start-config', allow_abbrev=False)
+    inline = sub.add_parser('inline-enroll', allow_abbrev=False)
+    inline.add_argument('root', type=Path)
+    inline.add_argument('--identity', type=int, nargs=3, required=True)
+    inline.add_argument('--confirm', action='store_true')
     for operation in ('native-enable','native-rebind'):
         native = sub.add_parser(operation, allow_abbrev=False)
         native.add_argument('id')
@@ -605,7 +702,10 @@ def main(argv, adapter):
         if args.operation == 'session-start-config':
             registry._parent()
             command = [str(Path(sys.executable).absolute()), '-I', '-S', '-B', str(Path(adapter.__file__).absolute()),
-                       'projects', '--registry', str(registry.path), 'session-start']
+                       'projects', '--registry', str(registry.path)]
+            if args.app is not None:
+                command.extend(['--app', str(args.app.resolve(strict=True))])
+            command.append('session-start')
             value = {'hooks': {'SessionStart': [
                 {'matcher': 'startup', 'hooks': [{'type': 'command', 'command': shlex.join(command), 'timeout': 1}]}
             ]}}
@@ -615,7 +715,8 @@ def main(argv, adapter):
             try:
                 bridge = adapter.load('registry_codex_project',adapter.REPO/'tools/codex_project.py')
                 result = startup_notice(registry, bridge, sys.stdin.buffer,
-                                        registry.path.with_name('native-discovery-notices'))
+                                        registry.path.with_name('native-discovery-notices'),
+                                        launcher=Path(adapter.__file__).absolute(), app=args.app)
             except Exception:
                 result = {}
             print(json.dumps(result, ensure_ascii=True))
@@ -650,6 +751,10 @@ def main(argv, adapter):
                 print(json.dumps(configure_native(registry, args.id, bridge=bridge, adapter=adapter,
                       app=app, executable=executable, confirmed=args.confirm, memory=getattr(args,'memory',False),
                       destination=getattr(args,'destination',None)), ensure_ascii=False))
+                return 0
+            if args.operation == 'inline-enroll':
+                print(json.dumps(inline_enroll(registry, args.root, args.identity, bridge=bridge, adapter=adapter,
+                                               app=app, executable=executable, confirmed=args.confirm)))
                 return 0
             if args.operation == 'enroll':
                 entry = enroll_session(registry, args.id, args.name, args.root, bridge=bridge, adapter=adapter,

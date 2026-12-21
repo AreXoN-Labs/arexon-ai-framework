@@ -191,27 +191,28 @@ Use exactly the existing Codex project trust UI for the directory. Include
 explicit cited memory. Codex retains its native approval rules. When optional
 support is unavailable, the client can continue natively.
 
-Running `projects --registry "$REGISTRY" session-start-config` with the
-same adapter outputs one optional Codex hook definition. Review the
+Running `projects --registry "$REGISTRY" --app "$APP" session-start-config`
+with the same adapter outputs one optional Codex hook definition. Review the
 definition and add the single handler to the user hook configuration without
 discarding any existing handlers. Review and approve it through Codex
-`/hooks`. The startup handler emits a one-time notice for an unknown directory
-and leaves the project and registry untouched. The notice opens no project
-and consumes no model context. It can be disabled from the native hook menu.
+`/hooks`. A changed command definition needs a fresh review in Codex.
 
-On macOS arm64, an operator confirmed that ordinary Codex CLI 0.179.0
-startup in a new directory displayed the suggested profile. The verified hook
-still points to Project Manager for confirmation.
+The startup notice names the project and distinguishes a new directory, an
+existing unregistered directory and an existing profile. It leaves project
+files and the registry untouched. If an enrollment command is displayed,
+enter the whole `!` line as user input in the current Codex CLI. The command
+rechecks the directory identity, requires native Codex project trust and
+leaves memory off. If Git applies to the project, prepare the required local
+exclusions first. Ignore the notice to skip integration. The Project Launcher
+remains an alternative. Existing profiles keep their current settings.
 
-The same CLI also supports a manual, manager-free path. In an isolated
-project with existing native Codex trust, the test sent a `!` shell command
-through the current CLI's user input to run the two adapter commands above. Run them
-as one command joined with `&&` only after reviewing the directory, profile
-name and arguments. Omit `--memory` unless you want to enable it for that
-project. `/mcp verbose` in the same CLI listed `arexon_support` and no memory
-tool after registration. No model turn was sent. The installed startup notice
-has no built-in confirmation action. If the running client has not picked up
-the new server, resume the same conversation with native `codex resume`.
+On macOS arm64, an operator observed the preceding suggestion in ordinary
+Codex CLI 0.179.0. In a separate fixture with native Codex trust, the exact `!`
+command from the new notice enrolled the project. `/mcp verbose` in the same
+CLI listed `arexon_support`; memory was absent. The fixture used no model
+turn. If the running client has not picked up the new server, resume the same
+conversation with native `codex resume`. Update the separate hook definition
+only when you are ready to review it in `/hooks`.
 
 For a same-filesystem move of an enrolled project, close the affected
 sessions, ensure the old path is absent, then explicitly confirm:
