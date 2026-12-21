@@ -6,6 +6,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Show available Dashboard token totals and chart data with explicit measurement
+  coverage. Separate auxiliary sessions, read limits and validated capture
+  problems. Distinguish MCP attempt, start, completion and known outcome.
+
 - Document what bounded native rollouts can establish about optional MCP
   adoption and propose a matched nine-session comparison for PI01–PI05.
 

@@ -104,3 +104,18 @@ causes the relevant history to be checked again.
 - Need to report an issue? Include the public build identifier, platform and
   minimal synthetic reproduction. Keep real session logs, registry data and
   local configurations private. [Security reporting](../../SECURITY.md)
+
+
+## Refresh the Performance Dashboard
+
+Use the installed manager's Dashboard option to regenerate the private report.
+Where an **AreXoN Performance Dashboard.command** shortcut is supplied, opening
+it refreshes the report using the selected local release and opens it in your
+browser. Use the project and date controls, select a table heading to sort, and
+expand detailed measurements as needed.
+
+A **≥** value is the confirmed minimum for an incomplete selection. The
+adjacent coverage shows how many captured sessions supplied that measurement.
+Auto-reviews and subagents retain their individual scope. The
+[measurement guide](../development/performance-intelligence.md#dashboard-totals-and-refresh)
+explains token accounting, cache and remaining telemetry limits.

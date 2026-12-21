@@ -20,6 +20,9 @@ per-task token attribution remain separate follow-up work.
 PI03 and PI04 add measured local selection reuse and scoped read improvements.
 PI05 adds faster catalog validation and scoped Dashboard header reuse.
 Native retention of the new MCP timings remains a separate qualification gate.
+[PI06 presentation and refresh](docs/development/performance-intelligence.md#dashboard-totals-and-refresh)
+preserve measured totals for incomplete captures. Scope and read limits remain
+visible. Individual auxiliary counters remain separate.
 The [nine-session screen](docs/planning/lite-pre-release-benchmark.md#minimal-screen-for-the-installed-pi01pi05-line)
 proposes a matched comparison for the PI01–PI05 line. Execution awaits separate
 owner approval. Optional tool visibility, completion and contribution are

@@ -187,7 +187,7 @@ class SessionMonitor:
   self.tool_calls=set();self.observed_memory_calls=set();self.review_requests=set()
   self.support_skills={};self.mcp_calls=set();self.native_memory_calls=set()
   self.completed_items_observed=False;self.mcp_success_ids=set();self.mcp_success_times={};self.mcp_failure_ids=set()
-  self.mcp_started_ids=set();self.mcp_request_observed=False
+  self.mcp_started_ids=set();self.mcp_request_ids=set()
   self.completed_turns=set();self.completed_turn_ms={};self.anonymous_completion=False;self.conflicting_duration=False
   self.first_pin=None;self.last_pin=None;self.models=set();self.turns=set();self.first_time=None;self.last_time=None;self.prompt_pins=set();self.instruction_pins=set();self.setting_pins=[];self.efforts=set();self.session_identity=None;self.children=set();self.own_start=None;self.own_started=False;self.last_ordinal=None
  def accept(self,raw):
@@ -240,7 +240,7 @@ class SessionMonitor:
      self.tool_calls.add(call_id)
      name=p.get('name')
      if name in ('mcp__arexon_lite__arexon_support','mcp__arexon_lite__arexon_memory'):
-      self.mcp_request_observed=True
+      self.mcp_request_ids.add(call_id)
      if type(name) is str and (name=='arexon_memory' or name.endswith('__arexon_memory')):
       self.observed_memory_calls.add(call_id)
      if type(name) is str and (name=='spawn_agent' or name.endswith('__spawn_agent')):
@@ -416,7 +416,7 @@ class SessionMonitor:
  def report(self):
   if self.mcp_success_ids-self.mcp_failure_ids:
    arexon_use='SUCCESS_OBSERVED'
-  elif self.mcp_started_ids-self.mcp_calls or self.mcp_request_observed and not self.mcp_calls:
+  elif self.mcp_started_ids-self.mcp_calls or self.mcp_request_ids and not self.mcp_calls:
    arexon_use='OUTCOME_UNKNOWN'
   elif self.mcp_calls and self.mcp_failure_ids-self.mcp_success_ids == self.mcp_calls:
    arexon_use='FAILURE_OBSERVED'
@@ -428,12 +428,20 @@ class SessionMonitor:
                     if item_id not in self.mcp_failure_ids),default=None)
   selected_skills=[skills for item_id,skills in self.support_skills.items()
                    if skills is not None and item_id not in self.mcp_failure_ids]
+  known_success=self.mcp_success_ids-self.mcp_failure_ids
+  known_failure=self.mcp_failure_ids-self.mcp_success_ids
+  unresolved=self.mcp_calls-known_success-known_failure
   return dict(thread_id=self.thread,status='INVALIDATED' if self.invalid else 'INCOMPLETE_OWN_HISTORY' if self.own_start is not None and not self.own_started else 'OBSERVED' if self.meta else 'UNCONFIRMED_SESSION',usage=None if self.invalid else self.usage,
    history_scope='CANONICAL_HEADER_AND_OWN_ORDINAL_RANGE' if self.own_start is not None else 'DECLARED_SESSION_RECORDS',own_history_start_ordinal=self.own_start,session_identity=self.session_identity,session_role=self.session_role,session_kind=self.session_kind,observed_child_ids=sorted(self.children),usage_scope='CODEX_REPORTED_SESSION_TOTAL',usage_samples=self.samples,completed_tasks=None if self.anonymous_completion else len(self.completed_turns) or None,
    completed_task_wall_ms=sum(self.completed_turn_ms.values()) if not (self.anonymous_completion or self.conflicting_duration) and self.completed_turns and self.completed_turns==self.completed_turn_ms.keys() else None,usage_source='Owner-local Codex session event records; no provider cryptographic/billing attestation',
    observed_operations=dict(tool_calls=len(self.tool_calls) or None,
                             memory_calls=len(self.native_memory_calls or self.observed_memory_calls) or None,
                             arexon_mcp_calls=len(self.mcp_calls) or None,arexon_use=arexon_use,
+                            arexon_mcp_requests=len(self.mcp_request_ids) or None,
+                            arexon_mcp_started=len(self.mcp_started_ids) or None,
+                            arexon_mcp_succeeded=len(known_success) if known_success or self.mcp_calls and not unresolved else None,
+                            arexon_mcp_failed=len(known_failure) if known_failure or self.mcp_calls and not unresolved else None,
+                            arexon_mcp_unresolved=len(unresolved) if self.mcp_calls else None,
                             last_arexon_success_epoch_us=None if last_success is None else last_success//1000,
                             arexon_selected_skills=sorted(set().union(*selected_skills)) if selected_skills else None,
                             review_requests=len(self.review_requests) or None),

@@ -791,6 +791,36 @@ def memory(home, args):
                                 '--state-dir',str(state),*rest])
 
 
+def dashboard_profile(row, registry, bridge, version):
+    """Describe configured scope without probing or starting Codex."""
+    directory = registry.directory_status(row)
+    configuration, memory = 'Not checked', 'Not checked'
+    if directory != 'AVAILABLE':
+        status = 'Unavailable' if directory == 'UNAVAILABLE' else 'UNKNOWN'
+    elif row['mode'] in ('deferred','delegated'):
+        status = 'Managed separately' if row['mode']=='delegated' else 'Deferred'
+    elif row['activated'] and (row['mode'] == 'native' or row['enabled']):
+        status = 'Registered'
+        if row['mode'] == 'session':
+            configuration, memory = 'Configured for launcher', 'Disabled by default'
+        else:
+            import tomllib
+
+            try:
+                raw = bridge.owned_server_block(Path(row['project']))
+                args = tomllib.loads(raw.decode())['mcp_servers'][bridge.NAME]['args']
+                if type(args) is list and all(type(value) is str for value in args):
+                    configuration = 'Configured'
+                    memory = 'On demand' if '--memory' in args else 'Disabled by default'
+            except (OSError,ValueError,TypeError,KeyError):
+                configuration = 'Owned configuration unavailable'
+    else:
+        status = 'Disabled'
+        configuration = 'Off'
+    return dict(name=row['name'],project=row['project'],availability=status,version=version,
+                mcp_configuration=configuration,memory=memory)
+
+
 def dashboard(home, args):
     if any(a.split('=',1)[0] in ('--project-roots','--project-profiles','--session-log','--html','--refresh') for a in args):
         raise ValueError('Dashboard input projects and output path are scoped to this installation')
@@ -799,19 +829,8 @@ def dashboard(home, args):
     registry = registry_tool.Registry(home/'projects.json')
     rows = registry.read()
     roots = {row['id']:row['project'] for row in rows}
-    profiles = []
-    for row in rows:
-        directory = registry_tool.directory_status(row)
-        if directory != 'AVAILABLE':
-            status = 'Unavailable' if directory == 'UNAVAILABLE' else 'UNKNOWN'
-        elif row['mode'] in ('deferred','delegated'):
-            status = 'Deferred'
-        elif row['activated'] and (row['mode'] == 'native' or row['enabled']):
-            status = 'Registered'
-        else:
-            status = 'Disabled'
-        profiles.append(dict(name=row['name'],project=row['project'],availability=status,
-                             version=manifest['version']))
+    bridge=module(adapter/'tools/codex_project.py')
+    profiles=[dashboard_profile(row,registry_tool,bridge,manifest['version']) for row in rows]
     storage(home)
     with tempfile.TemporaryDirectory(prefix='.dashboard-',dir=home) as scratch:
         roots_file=Path(scratch)/'roots.json'
@@ -819,11 +838,19 @@ def dashboard(home, args):
         write_new(roots_file,encoded(roots))
         write_new(profiles_file,encoded(profiles))
         report=home/'Performance Dashboard.html'
+        before=report.lstat() if report.exists() else None
         code=run_adapter(adapter,['monitor','--project-roots',str(roots_file),'--project-profiles',str(profiles_file),
                                   '--html',str(report),
-                                  *(['--refresh'] if report.exists() else []),*args])
-    if report.is_file():
-        print(report)
+                                  *(['--refresh'] if before is not None else []),*args])
+    if code not in (0,2):
+        return code
+    try:
+        after=report.lstat()
+    except FileNotFoundError:
+        return 1
+    if not stat.S_ISREG(after.st_mode) or before is not None and os.path.samestat(before,after):
+        return 1
+    print(report)
     return code
 
 
