@@ -8,6 +8,7 @@ import re
 import stat
 import subprocess
 import sys
+import time
 import tomllib
 from uuid import uuid4
 
@@ -356,13 +357,21 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilo
     def guide(args, ctx):
         ctx.check_cancelled()
         paths = support_paths(root, args['sources'])
+        telemetry = {}
+        def observe_resources(public_ids, count):
+            telemetry.update(selected_resources=public_ids, selected_resource_count=count)
+        started = time.perf_counter_ns() if not claude_pilot else None
         result, body = adapter.startup_support(
             support, app, root, args['task'], sources=paths, technologies=(), custom_rules=(),
             minimum=args.get('minimum'), without_optional=args.get('without_optional', False),
             claude_pilot=claude_pilot,
             compact_rules=not claude_pilot,
+            observe_resources=None if claude_pilot else observe_resources,
         )
         ctx.check_cancelled()
+        if started is not None:
+            secs, nanos = divmod(time.perf_counter_ns() - started, 1_000_000_000)
+            ctx.performance = dict(telemetry, mode=result['mode'], context_preparation=dict(secs=secs,nanos=nanos))
         selected = ', '.join(result['optional_skill_roots']) or 'none'
         return f"AreXoN Lite {result['mode']} · optional skills: {selected}\n\n{body}"
 
@@ -383,6 +392,7 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilo
             normalized=dict(args,sources=support_paths(root,args['sources']))
             if 'fact_sources' in args:
                 normalized['fact_sources']=support_paths(root,args['fact_sources'])
+            ctx.performance = {}
             return service.callback(normalized,ctx)
 
         description = ('Recall or search cited project decisions and handoff facts and check source freshness. '

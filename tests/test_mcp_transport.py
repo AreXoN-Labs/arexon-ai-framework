@@ -78,6 +78,20 @@ class MCPPipeTests(unittest.TestCase):
         self.assertEqual(len(result['content'][0]['text']),935)
         self.assertNotIn('_meta',result)
 
+    def test_performance_metadata_preserves_existing_version_at_wire_limit(self):
+        def measured(args,ctx):
+            ctx.performance=dict(selected_resources=['rule-synthetic']*32)
+            return 'x'*860
+
+        tool=RegisteredTool('bounded','Bounded text.',EMPTY,measured,text_output=True)
+        server=MCPServer([tool],[],client_id='owned',allowed_tools=['bounded'],max_wire_bytes=1024)
+        server.accept(dict(jsonrpc='2.0',id=1,method='initialize',
+                           params=dict(protocolVersion='2025-11-25',capabilities={},clientInfo=dict(name='inert',version='1'))))
+        server.accept(dict(jsonrpc='2.0',method='notifications/initialized'))
+        result=server.accept(dict(jsonrpc='2.0',id=2,method='tools/call',params=dict(name='bounded',arguments={})))['result']
+        self.assertEqual(result['content'][0]['text'],'x'*860)
+        self.assertEqual(result['_meta'],{'io.github.arexon-labs/tool-result-version':'1.0'})
+
     def test_protocol_rejects_before_ready_unknown_resource_and_reused_id(self):
         p=self.child()
         def exchange(value):

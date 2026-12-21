@@ -158,7 +158,7 @@ def verify_received_packet(context, received):
 
 def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
             load_library, select_rules, without_optional=False, text_transport=False, expanded=False, with_receipt=False,
-            claude_pilot=False, compact_rules=False):
+            claude_pilot=False, compact_rules=False, observe_resources=None):
     from arexon.contracts.validation import canonical
     from arexon.extensions.catalog import task_digest
 
@@ -198,6 +198,8 @@ def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
             context['compact_rule_ids'] = frozenset(
                 key for key in result['native_ids'] if library._table[key]['kind'] == 'RULE'
             )
+        if observe_resources is not None:
+            observe_resources(result['native_ids'], len(context['instructions']))
         if with_receipt:
             context['receipt_binding'] = dict(policy_digest=result['policy_digest'],entries=result['entries'],
                  mandatory_aliases={key:result['aliases'][key] for key in result['mandatory_ids']})

@@ -102,6 +102,7 @@ class RequestContext:
     def __init__(self, client_id, request_id, method, name, token, deadline):
         self.client_id,self.request_id,self.method,self.name = client_id,request_id,method,name
         self._token,self._deadline = token,deadline
+        self.performance = None
 
     @property
     def cancelled(self):
@@ -126,9 +127,14 @@ def tool_result(value):
     return _tool_response(canonical(value).decode(),structured=value)
 
 
-def _tool_reply(identifier,result,limit):
-    reply=dict(jsonrpc='2.0',id=identifier,result=result | {
-        '_meta':{'io.github.arexon-labs/tool-result-version':'1.0'}})
+def _tool_reply(identifier,result,limit,performance=None):
+    version = {'io.github.arexon-labs/tool-result-version':'1.0'}
+    reply=dict(jsonrpc='2.0',id=identifier,result=result | {'_meta':version})
+    if performance is not None:
+        reply['result']['_meta']=version | {'io.github.arexon-labs/performance-v1':performance}
+        if len(canonical(reply))<=limit:
+            return reply
+        reply['result']['_meta']=version
     if len(canonical(reply))>limit:
         # Keep the existing payload when optional metadata cannot fit.
         reply['result']=result
@@ -210,7 +216,11 @@ class MCPServer:
                                           structured=dict(error='INVALID_ARGUMENTS',effects='NOT_INVOKED'))
                     return _tool_reply(identifier,result,self.max_wire_bytes)
                 with self._lock:self._callback_calls+=1
+                callback_start=time.perf_counter_ns()
                 value=registration.callback(deepcopy(params.get('arguments',{})),ctx)
+                if ctx.performance is not None:
+                    secs,nanos=divmod(time.perf_counter_ns()-callback_start,1000000000)
+                    ctx.performance['handler']=dict(secs=secs,nanos=nanos)
                 if registration.text_output:
                     _need(type(value) is str, 'INVALID_RESULT')
                     result=_tool_response(value)
@@ -223,7 +233,7 @@ class MCPServer:
                 result=dict(contents=[dict(uri=name,mimeType=self._resources[name].mime_type,text=value)])
             ctx.check_cancelled();self._allowed(method,name)
             if method=='tools/call':
-                reply=_tool_reply(identifier,result,self.max_wire_bytes)
+                reply=_tool_reply(identifier,result,self.max_wire_bytes,ctx.performance)
             else:
                 reply=dict(jsonrpc='2.0',id=identifier,result=result)
                 _need(len(canonical(reply)) <= self.max_wire_bytes,'RESPONSE_LIMIT')

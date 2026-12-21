@@ -1,0 +1,80 @@
+# Performance Intelligence PI01 and PI02
+
+The existing Performance Dashboard reads bounded local Codex rollout snapshots
+on demand. A project may appear before any session has been observed. Current
+registry availability and historically observed MCP results have separate
+columns. The monitor sends no model requests and starts no background service.
+
+Installer qualification, physical-platform test gates and publisher approval
+remain in the [public verification record](../reports/public-status.md).
+
+## Source and attribution
+
+| Source | What it establishes | Boundary |
+| --- | --- | --- |
+| Canonical rollout header | Session ID, starting directory, declared origin and main or auxiliary role where present | Path attribution uses the nearest registered ancestor. An unregistered path, a moved directory or a capture outside the configured window may leave no match. Current registry status supplies no history. |
+| Native origin | CLI, exec, VS Code or App Server when declared | Launcher, Project Manager and a direct CLI start can share the same origin. A resumed conversation may keep its original header. A conflicting origin remains unknown. |
+| Turn settings | Recorded model and reasoning effort | Provider reroutes and settings outside retained events remain unobserved. Reasoning effort and reasoning output tokens are separate measures. |
+| Native counters | Latest valid cumulative input, output, cached input, reasoning output and total | Cache is part of input, reasoning is part of output. Uncached input subtracts cached from input. Cumulative samples are never summed. A partial snapshot can expose its last observed counter in JSON and is excluded from completed-session totals. |
+| Native window grouping | Main-session totals by registered project and UTC session-start day | Codex auto-review and subagent sessions appear separately. Unknown roles and possible parent-child overlap prevent combined totals. These are native usage observations, with no billing or whole-environment completeness claim. |
+| Turn records | Completed or aborted identifiers, recorded duration, first-token latency and explicit terminal error presence | Dashboard retains up to 128 recent task records per session. A missing or conflicting terminal duration remains unknown. First-token latency includes setup. Per-task tokens and model-only wall time have no reliable attribution in this native history. |
+| Native tool events | Model tool request IDs, native MCP completions and available call durations, subagent starts and selected review requests | Incomplete or unrecognized event channels cannot establish a zero. Native and AreXoN MCP totals sum individual measured durations, which may overlap. |
+| AreXoN support and memory results | Outcome, support mode, recorded UTF-8 response text bytes and allowlisted memory operation names when present | Rejected, absent and unrecognized results can leave measurements unknown. The native result establishes recorded delivery at the client boundary. How much text the model received after client handling, or relied on, requires separate evidence. Memory text, queries, fact IDs and tool arguments are excluded from projections. |
+| Optional AreXoN MCP result metadata | Callback duration and support preparation duration, bundled selected resource IDs and total selection count | Older records and clients that drop metadata cannot supply it retroactively. Preparation is contained in the handler, which is contained in the MCP call. Owner resource IDs and bodies stay out of measurement metadata. A selection does not establish a skill, agent, rule or procedure was followed. |
+| Local monitor process | Scan CPU and wall time, process peak RSS on Darwin/Linux, free bytes on the log volume | These are measurements of the monitor and its volume. Historical Codex task CPU, RAM, disk activity and pure model time require separate instrumentation. |
+
+Source shape follows the pinned [Codex protocol events](https://raw.githubusercontent.com/openai/codex/rust-v0.179.0/codex-rs/protocol/src/protocol.rs)
+and [native item structures](https://raw.githubusercontent.com/openai/codex/rust-v0.179.0/codex-rs/protocol/src/items.rs).
+The [native tool output path](https://raw.githubusercontent.com/openai/codex/rust-v0.179.0/codex-rs/tools/src/tool_output.rs)
+treats result metadata as client data. AreXoN adds it to the optional local
+Codex tools and preserves the original response and envelope when metadata
+exceeds the wire limit. Changing client versions or output modes needs
+separate checks.
+
+## Missing values and recovery
+
+- Missing header, role or directory binding can be recovered only from a valid
+  native header or a separately verified project mapping. A current profile is
+  insufficient to reconstruct past launch state.
+- A session with no matched header may have work outside the captured dates, in
+  a different Codex home, or in archived history. Point the log-root option at a
+  separate archive directory for a separate report. Duplicate session IDs
+  within a capture are excluded. Export totals from different captures stay separate.
+- A recent-session, file-size, byte or event limit leaves incomplete coverage.
+  Narrow the date range or select one project and rerun. Broken JSON, a counter
+  reset or a conflicting observation is isolated to the affected evidence.
+- Missing counters, durations, model or effort require the corresponding valid
+  native records. Missing preparation and handler time require retained result
+  metadata from a measured operation. The collector does not estimate them.
+- No observed call, review, agent or memory operation is scoped to the retained
+  stream. ACTIVE establishes present availability only. Unknown metrics retain
+  reasons and are excluded from complete totals.
+
+## Refresh, privacy and resource limits
+
+A registered HTML refresh reuses a single private, disposable projection beside
+the report. A caller may use the cache option explicitly. The cache is bounded
+to 8 MiB and retains only current-scope registry path evidence and numeric or
+categorical projections. Prompt text, tool payloads and memory entries stay in
+their original source. Reuse requires the same scoped path and open regular-file
+identity, size and timestamps. Changed files are revalidated and read within the
+existing byte budget. An unchanged completed session can skip the log body.
+Growing files are re-read as bounded snapshots. There is no tailing service.
+
+The report and its cache include project paths and operational metadata. Keep
+them local and private. Dashboard and cache writes respect the 30 GiB free-space
+floor on their destination. The native client can continue running during an
+unavailable monitor or refresh.
+
+## Verification scope and next work
+
+Synthetic regressions cover native counters, zero versus absent data,
+conflicting observations, exact project matching, disclosure boundaries, cache
+reuse, append and file replacement. Source and installed MCP tests use no model
+calls. [Open the user guide](../user-guide/lite-start-here.md#review-the-performance-dashboard).
+
+For a later **PI03**, consider explicit capture of task-linked native counters
+if a qualified client surface gives reliable correlation. Design comparisons
+with equivalent tasks and current client evidence. For **PI04**, consider
+privacy-safe cross-platform drift validation and append-only cursors if measured
+cost justifies their complexity. These follow-up stages are outside PI01 and PI02.

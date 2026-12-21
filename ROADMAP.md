@@ -14,7 +14,9 @@ The [controlled local a10 rollout](docs/reports/public-status.md#controlled-loca
 verified the local development package and a9 rollback path. The next
 distribution milestone is a working public Lite installer.
 The [local rule-validation measurements](docs/reports/lite-efficiency-evidence.md#unchanged-rule-graph) guide further work on
-catalog preparation. Native task-level measurement remains a separate step.
+catalog preparation. The [Performance Intelligence implementation](docs/development/performance-intelligence.md)
+projects available native task and tool timings. Model-only timing and validated
+per-task token attribution remain separate follow-up work.
 The Codex-first work proceeds independently of the read-only
 [multi-client assessment](docs/architecture/multi-client-readiness.md).
 The [pre-release benchmark protocol](docs/planning/lite-pre-release-benchmark.md)
