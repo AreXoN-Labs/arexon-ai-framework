@@ -138,6 +138,11 @@ source backend and inherited BP01 limits prevent overall PASS. The recorded resu
 
 ## Lite and local qualification
 
+Native project discovery preview uses the existing registry and optional
+project memory. Qualify per-operation scope, move/rebind and rollback against
+the interactive client before migrating existing profiles. Track host runtime
+checks independently of installer and public distribution qualification.
+
 The accepted Lite direction keeps Codex native and makes context, memory, review,
 and telemetry support bounded or optional. Current priorities are the remaining
 SM01_CORE criteria, verified continuity and privacy, and separately qualified
