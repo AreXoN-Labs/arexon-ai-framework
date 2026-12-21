@@ -271,5 +271,64 @@ class NativeProjectScopeTests(unittest.TestCase):
             self.assertTrue(owner.get(owner.read(),key)['activated'])
 
 
+@unittest.skipUnless(os.name == 'nt', 'requires local NTFS')
+class WindowsProjectScopeTests(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name).resolve() / 'original'
+        self.root.mkdir()
+
+    def test_handles_keep_root_identity_and_release_it_on_close(self):
+        scope = ProjectScope(self.root)
+        self.addCleanup(scope.close)
+        expected = scope.durable_identity()
+        self.assertEqual(len(expected), 3)
+        self.assertGreater(expected[1], 0)
+        self.assertGreater(expected[2], 0)
+        peer = ProjectScope(self.root, expected=expected)
+        peer.close()
+        with scope.activate():
+            with self.assertRaises(PermissionError):
+                self.root.rename(self.root.with_name('while-open'))
+        scope.close()
+        with self.assertRaises(ContractError):
+            scope.check()
+        moved = self.root.with_name('retired')
+        self.root.rename(moved)
+        self.root.mkdir()
+        with self.assertRaises(ContractError):
+            ProjectScope(self.root, expected=expected)
+        reopened = ProjectScope(moved, expected=expected)
+        reopened.close()
+
+    def test_operation_holds_its_own_namespace_after_scope_closes(self):
+        scope = ProjectScope(self.root)
+        self.addCleanup(scope.close)
+        child = self.root / 'working'
+        child.mkdir()
+        directory = scope.windows_directory(child, source=True)
+        try:
+            scope.close()
+            with self.assertRaises(PermissionError):
+                self.root.rename(self.root.with_name('before-release'))
+            with self.assertRaises(ContractError):
+                scope.windows_directory(child, source=True)
+        finally:
+            directory.close()
+        self.root.rename(self.root.with_name('after-release'))
+
+    def test_reparse_root_is_not_admitted(self):
+        import subprocess
+        alias = self.root.with_name('junction')
+        result = subprocess.run(['cmd.exe','/d','/c','mklink','/j',str(alias),str(self.root)],
+                                capture_output=True,check=False)
+        if result.returncode:
+            self.skipTest('Host could not create the synthetic NTFS junction')
+        self.addCleanup(alias.rmdir)
+        with self.assertRaises((ContractError, OSError)):
+            ProjectScope(alias)
+
+
 if __name__ == '__main__':
     unittest.main()
