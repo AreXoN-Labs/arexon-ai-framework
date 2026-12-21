@@ -160,12 +160,12 @@ class DailyIntegrationTests(unittest.TestCase):
             observed = report.inspect_logs(paths,log_root=root,observer=monitor,since=date(2026,12,20))
             aggregate, = observed['projects']
             self.assertEqual(aggregate['sessions'],2)
-            self.assertEqual(aggregate['metrics']['total_tokens'],dict(value=None,observed=1,sessions=2))
+            self.assertEqual(aggregate['metrics']['total_tokens'],dict(value=8,status='PARTIAL',observed=1,sessions=2))
             self.assertIn('/owned/&lt;project&gt;',report.render(observed))
             self.assertIn('UNKNOWN',report.render(observed))
             complete = next(row for row in observed['sessions'] if row['session'].endswith('0'))
             self.assertEqual((complete['tasks'],complete['task_wall_ms']),(1,812))
-            self.assertEqual(aggregate['metrics']['tasks'],dict(value=None,observed=1,sessions=2))
+            self.assertEqual(aggregate['metrics']['tasks'],dict(value=1,status='PARTIAL',observed=1,sessions=2))
             observed['project_profiles']=[dict(project='</script><img src=x>',name='unsafe')]
 
             dashboard = root/'dashboard.html'

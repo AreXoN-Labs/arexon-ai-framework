@@ -22,7 +22,7 @@ nav button[aria-pressed=true]{color:white;background:var(--accent);border-color:
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr));gap:.75rem}.kpi{padding:.75rem 1rem;margin:0}
 .kpi dt{color:var(--muted);font-size:.87rem;font-weight:650}.kpi dd{font-size:1.4rem;font-weight:730;margin:.2rem 0 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .panel{padding:1rem;min-width:0}h2{font-size:1.18rem;line-height:1.2;margin:.1rem 0 .75rem}.panel p{color:var(--muted)}
-.scroll{overflow:auto}table{width:100%;min-width:max-content;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;vertical-align:top;padding:.55rem .65rem;border-bottom:1px solid var(--line)}thead{background:#e8f1ed}th{font-size:.83rem;color:#31514a}td{white-space:nowrap}td:first-child{max-width:18rem;white-space:normal;overflow-wrap:anywhere}
+.scroll{overflow:auto}table{width:100%;min-width:max-content;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;vertical-align:top;padding:.55rem .65rem;border-bottom:1px solid var(--line)}thead{background:#e8f1ed}th{font-size:.83rem;color:#31514a}.sort{font:inherit;font-weight:650;background:transparent;color:inherit;border:0;text-align:left;padding:.15rem;min-height:1.75rem}th[aria-sort=ascending] .sort::after{content:" ↑"}th[aria-sort=descending] .sort::after{content:" ↓"}td{white-space:nowrap}td:first-child{max-width:18rem;white-space:normal;overflow-wrap:anywhere}.compact table{min-width:0}.compact td{white-space:normal;overflow-wrap:anywhere}.coverage{font-size:.875rem}
 .legend{display:flex;gap:.9rem;flex-wrap:wrap;color:var(--muted);margin:0 0 .7rem}.legend span::before,.part{display:inline-block;background:var(--series);width:.8rem;height:.8rem;border-radius:.1rem;margin-right:.35rem}
 .uncached_input_tokens{--series:var(--input)}.cached_input_tokens{--series:var(--cached)}.output_tokens{--series:var(--output)}
 .trend{display:grid;gap:.45rem;max-height:24rem;overflow:auto;margin-bottom:.75rem}.bar-row{display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;align-items:center;gap:.55rem;font-size:.85rem}
@@ -51,6 +51,7 @@ small{color:var(--muted)}[hidden]{display:none!important}
 <h2 id="tokens-heading" data-label="Token usage over time">Token usage over time</h2>
 <p class="legend"><span class="uncached_input_tokens" data-label="Uncached input">Uncached input</span><span class="cached_input_tokens" data-label="Cached input">Cached input</span><span class="output_tokens" data-label="Output">Output</span></p>
 <div id="trend" class="trend"></div><div id="periods"></div>
+<details><summary data-label="Extended metrics">Extended metrics</summary><div id="period-details"></div></details>
 <h3 data-label="Monitor refresh">Monitor refresh</h3><div id="collection"></div>
 <details><summary data-label="Sources and calculations">Sources and calculations</summary><div id="metric-sources"></div></details>
 </section>
@@ -60,12 +61,14 @@ small{color:var(--muted)}[hidden]{display:none!important}
 <p data-label="Open the local project manager to change integration. This report only displays records.">Open the local project manager to change integration. This report only displays records.</p>
 <pre id="manage-command"></pre>
 </div><div id="management"></div></section>
-<section class="panel" data-panel="performance"><h2 data-label="Project comparison">Project comparison</h2><div id="projects"></div></section>
+<section class="panel" data-panel="performance"><h2 data-label="Project comparison">Project comparison</h2><div id="projects"></div>
+<details><summary data-label="Extended metrics">Extended metrics</summary><div id="project-details"></div></details></section>
 <section class="panel" data-panel="sessions"><h2 data-label="Main sessions">Main sessions</h2><div id="sessions"></div></section>
 <section class="panel" data-panel="sessions"><h2 data-label="Auxiliary sessions">Auxiliary sessions</h2><div id="auxiliary"></div></section>
 <section class="panel" data-panel="sessions"><h2 data-label="Recorded tasks">Recorded tasks</h2><div id="task-observations"></div></section>
-<section class="panel" data-panel="sessions"><h2 data-label="Recorded AreXoN MCP results">Recorded AreXoN MCP results</h2><div id="mcp-observations"></div></section>
-<section class="panel" data-panel="agents"><h2 data-label="Agents and reviews">Agents and reviews</h2><p data-label="Auxiliary counters are shown per session. They are never added to main-session totals.">Auxiliary counters are shown per session. They are never added to main-session totals.</p><div id="aux-overview"></div><div id="agents"></div></section>
+<section class="panel" data-panel="sessions"><h2 data-label="Recorded AreXoN MCP results">Recorded AreXoN MCP results</h2>
+<div id="mcp-summary"></div><details><summary data-label="Call outcomes">Call outcomes</summary><div id="mcp-observations"></div></details></section>
+<section class="panel" data-panel="agents"><h2 data-label="Agents and reviews">Agents and reviews</h2><p data-label="Auxiliary counters keep their own native scope and stay separate from main-session totals.">Auxiliary counters keep their own native scope and stay separate from main-session totals.</p><h3 data-label="Tokens per measured session">Tokens per measured session</h3><div id="aux-overview"></div><div id="agents"></div></section>
 <section class="panel" data-panel="skills"><h2 data-label="Observed AreXoN skills">Observed AreXoN skills</h2><div id="skills"></div></section>
 <section class="panel" data-panel="memory"><h2 data-label="Project memory">Project memory</h2><div id="memory"></div></section>
 <section class="panel" data-panel="framework">
@@ -93,7 +96,9 @@ const metrics = [
   ["native_mcp_completions","Native MCP completions"], ["native_mcp_wall_ms","Native MCP wall time"],
   ["mcp_wall_ms","AreXoN MCP wall time"], ["framework_handler_ms","Framework handler time"],
   ["context_preparation_ms","Context preparation time"], ["support_text_bytes","Support response text bytes"],
-  ["model_wall_ms","Model-only time"]
+  ["model_wall_ms","Model-only time"], ["arexon_mcp_requests","Recorded AreXoN attempts"],
+  ["arexon_mcp_started","AreXoN MCP starts"], ["arexon_mcp_succeeded","Successful AreXoN calls"],
+  ["arexon_mcp_failed","Failed AreXoN calls"], ["arexon_mcp_unresolved","Unresolved AreXoN outcomes"]
 ];
 const sections = {overview:"Overview",projects:"Projects",performance:"Performance",sessions:"Sessions",
   agents:"Agents and reviews",skills:"Skills",memory:"Memory",framework:"Framework"};
@@ -103,6 +108,26 @@ const PL = {
   "Native Codex session telemetry · UTC":"Natywna telemetria sesji Codexa · UTC","Language":"Język",
   "Project":"Projekt","All projects":"Wszystkie projekty","From":"Od","Through":"Do","Group by":"Grupuj",
   "Day":"Dzień","Week":"Tydzień","Month":"Miesiąc","Reset":"Wyczyść","Updated":"Zaktualizowano",
+  "Reading limits":"Limity odczytu","Capture problems":"Problemy z odczytem","Incomplete sessions":"Niepełne sesje",
+  "Observed sample":"Zaobserwowana próbka","Captured session coverage":"Pokrycie przechwyconych sesji",
+  "Project MCP tool":"Narzędzie MCP projektu","Not checked":"Nie sprawdzono","Configured":"Skonfigurowano",
+  "Off":"Wyłączono","Managed separately":"Zarządzanie oddzielne","Unresolved AreXoN outcomes":"Nierozstrzygnięte wyniki AreXoN",
+  "Header read limit reached":"Osiągnięto limit odczytu nagłówków","Measured sessions":"Sesje z pomiarem",
+  "Tokens per measured session":"Tokeny na zmierzoną sesję","Smallest":"Minimum","Largest":"Maksimum","Configured for launcher":"Skonfigurowano dla launchera",
+  "Owned configuration unavailable":"Brak dostępnej konfiguracji AreXoN","Disabled by default":"Domyślnie wyłączona",
+  "On demand":"Na żądanie","Extended metrics":"Rozszerzone pomiary","AreXoN MCP starts":"Rozpoczęte wywołania MCP AreXoN",
+  "Invalid or inconsistent native token counters":"Nieprawidłowe lub niespójne natywne liczniki tokenów",
+  "Session changed during capture":"Sesja zmieniła się podczas odczytu",
+  "Invalid native JSON record":"Nieprawidłowy natywny zapis JSON",
+  "Native file could not be opened or read":"Nie udało się otworzyć lub odczytać zapisu",
+  "Native record exceeds supported numeric bounds":"Zapis przekracza dozwolony zakres liczb",
+  "Native file or canonical header failed validation":"Plik lub nagłówek nie przeszedł walidacji",
+  "Native record failed validation":"Natywny zapis nie przeszedł walidacji","Memory on demand":"Pamięć na żądanie","Monitor version":"Wersja monitora",
+  "Cache status":"Stan cache","Archived sessions":"Sesje zarchiwizowane",
+  "Recorded AreXoN attempts":"Zapisane próby AreXoN","Successful AreXoN calls":"Udane wywołania AreXoN",
+  "Failed AreXoN calls":"Nieudane wywołania AreXoN","Call outcomes":"Wyniki wywołań",
+  "None in recorded completions":"Brak w zapisanych zakończeniach",
+  "Unknown role":"Nieznana rola","Reason":"Powód",
   "Main sessions":"Sesje główne","Auxiliary sessions":"Sesje pomocnicze","Project management":"Zarządzanie projektami",
   "Project comparison":"Porównanie projektów","Token usage over time":"Zużycie tokenów w czasie",
   "Total tokens":"Tokeny łącznie","Uncached input":"Wejście bez cache","Cached input":"Wejście z cache","Output":"Wyjście",
@@ -149,10 +174,11 @@ const PL = {
   "No qualifying records":"Brak kwalifikujących się zapisów","No input tokens for cache share":"Brak tokenów wejściowych do obliczenia udziału cache",
   "Selected AreXoN skills":"Skille wybrane przez AreXoN","Recorded":"Zapisane","Derived":"Wyliczone","Unavailable":"Niedostępne",
   "No call observed":"Brak wywołania w logu",
-  "Auxiliary counters are shown per session. They are never added to main-session totals.":"Liczniki pomocnicze są dostępne osobno dla każdej sesji. Sumy główne ich nie obejmują."
+  "Auxiliary counters keep their own native scope and stay separate from main-session totals.":"Liczniki pomocnicze są dostępne osobno dla każdej sesji. Sumy główne ich nie obejmują."
 };
 const missingPL = {
   incomplete_snapshot:"Brak potwierdzonego końca sesji lub kompletnego zapisu.",
+  no_input_tokens:"Brak tokenów wejściowych do obliczenia udziału cache.",
   no_usage:"Brak natywnego licznika tokenów.",no_model:"Brak identyfikatora modelu w ustawieniach zadania.",
   no_reasoning:"Brak poziomu reasoning w ustawieniach zadania.",no_timestamp:"Brak poprawnego czasu w logu.",
   no_tasks:"Brak kompletnego, jednoznacznego zapisu zadania.",no_task_time:"Brak lub sprzeczność pomiaru czasu zadania.",
@@ -189,8 +215,11 @@ function name(project) {
   return roster.get(project)?.name || project;
 }
 function total(rows, key) {
-  if (!rows.length || rows.some(row => row[key] == null)) return null;
-  return rows.reduce((value,row) => value + row[key],0);
+  const values = rows.map(row => row[key]).filter(Number.isFinite);
+  return values.length ? values.reduce((sum,value) => sum + value,0) : null;
+}
+function coverageLabel(observed, available) {
+  return `${fmt.format(observed)}/${fmt.format(available)} (${fmt.format(100 * observed / available)}%)`;
 }
 function ratio(cached, uncached) {
   return cached == null || uncached == null || cached + uncached === 0 ? null : 100 * cached / (cached + uncached);
@@ -207,16 +236,24 @@ function show(value, key = "", reason) {
   return fmt.format(value);
 }
 function cellMetric(rows, key, scopeKnown = true) {
-  if (!scopeKnown) return "UNKNOWN · " + tr("Outside complete capture scope");
-  if (!rows.length) return "UNKNOWN · " + tr("No qualifying records");
+  if (!rows.length) return "UNKNOWN · " + tr(scopeKnown ? "No qualifying records" : "Outside complete capture scope");
   if (key === "cache") {
-    const cached = total(rows,"cached_input_tokens"), uncached = total(rows,"uncached_input_tokens");
-    return cached === 0 && uncached === 0 ? "UNKNOWN · " + tr("No input tokens for cache share") :
-      show(ratio(cached,uncached),key,rows.find(r => r.missing?.cached_input_tokens)?.missing.cached_input_tokens);
+    const paired = rows.filter(row => Number.isFinite(row.cached_input_tokens) && Number.isFinite(row.uncached_input_tokens));
+    const share = ratio(total(paired,"cached_input_tokens"),total(paired,"uncached_input_tokens"));
+    if (share == null) return absent(paired.length ? "no_input_tokens" : rows.find(r => r.missing?.cached_input_tokens)?.missing.cached_input_tokens);
+    return show(share,key) + " · " + coverageLabel(paired.length,rows.length) +
+      (scopeKnown && paired.length === rows.length ? "" : " · " + tr("Observed sample"));
   }
-  const known = rows.filter(row => row[key] != null).length;
-  const gaps = [...new Set(rows.filter(r => r[key] == null).map(r => r.missing?.[key]))];
-  return known < rows.length ? gaps.map(absent).join(" / ") + " (" + known + "/" + rows.length + ")" : show(total(rows,key),key);
+  const known = rows.filter(row => Number.isFinite(row[key])).length;
+  const coverage = coverageLabel(known,rows.length);
+  if (!known) {
+    const gaps = [...new Set(rows.map(row => row.missing?.[key]))];
+    return gaps.map(reason => absent(reason)).join(" / ") + " · " + coverage;
+  }
+  const outcomes = key === "arexon_mcp_succeeded" || key === "arexon_mcp_failed";
+  const partial = !scopeKnown || known !== rows.length || rows.some(row => row.status === "PARTIAL" ||
+    outcomes && row.arexon_mcp_unresolved > 0);
+  return (partial ? "≥ " : "") + show(total(rows,key),key) + " · " + coverage;
 }
 function activity(rows, scopeKnown = true) {
   const known = rows.filter(row => row.arexon_mcp_calls != null);
@@ -240,12 +277,44 @@ function sessionsCount(rows, scopeKnown) {
   if (report.coverage && !scopeKnown) return rows.length ? "≥" + fmt.format(rows.length) : "UNKNOWN · " + tr("Outside complete capture scope");
   return rows.length || scopeKnown ? fmt.format(rows.length) : "UNKNOWN · " + tr("No qualifying records");
 }
-function table(container, headers, rows) {
-  const wrapper = el("div"); wrapper.className = "scroll"; wrapper.tabIndex = 0;
+const sorts = new Map();
+const separators = Object.fromEntries(fmt.formatToParts(10000.5).map(part => [part.type,part.value]));
+function numericCell(value) {
+  const clean = String(value).trim().replace(/^≥\s*/, "").split(" · ",1)[0].replaceAll(separators.group,"").replace(separators.decimal,".");
+  const match = /^(\d+(?:\.\d+)?)(?: ?(ms|s|%))?$/.exec(clean);
+  return match ? Number(match[1]) * (match[2] === "s" ? 1000 : 1) : null;
+}
+function orderedRows(container, rows) {
+  const sort = sorts.get(container);
+  if (!sort) return rows;
+  const order = new Intl.Collator(lang,{numeric:true,sensitivity:"base"});
+  return [...rows].sort((a,b) => {
+    const left = a[sort.index], right = b[sort.index];
+    const x = numericCell(left), y = numericCell(right);
+    if (x != null && y != null) return sort.direction * (x-y);
+    if (x != null || y != null) return x != null ? -1 : 1;
+    return sort.direction * order.compare(String(left),String(right));
+  });
+}
+function table(container, headers, rows, repaint) {
+  const wrapper = el("div"); wrapper.className = headers.length <= 9 ? "scroll compact" : "scroll"; wrapper.tabIndex = 0;
   wrapper.setAttribute("role","region"); wrapper.setAttribute("aria-label","Scrollable data table");
-  const table = el("table"); const head = table.createTHead().insertRow();
-  for (const label of headers) { const th = el("th",tr(label)); th.scope = "col"; head.append(th); }
-  const body = table.createTBody();
+  const grid = el("table"); const head = grid.createTHead().insertRow();
+  const sort = sorts.get(container);
+  for (const [index,label] of headers.entries()) {
+    const th = el("th"); th.scope = "col";
+    const button = el("button",tr(label)); button.type = "button"; button.className = "sort";
+    if (sort?.index===index) th.setAttribute("aria-sort",sort.direction===1 ? "ascending" : "descending");
+    button.addEventListener("click",() => {
+      sorts.set(container,{index,direction:sort?.index===index ? -sort.direction : 1});
+      if (repaint) repaint();
+      else table(container,headers,rows);
+      node(container).querySelectorAll(".sort")[index].focus();
+    });
+    th.append(button); head.append(th);
+  }
+  if (!repaint) rows = orderedRows(container,rows);
+  const body = grid.createTBody();
   for (const row of rows) {
     const tr = body.insertRow();
     for (const value of row) tr.append(el("td",value));
@@ -254,12 +323,12 @@ function table(container, headers, rows) {
     const cell = body.insertRow().insertCell(); cell.colSpan = headers.length;
     cell.textContent = tr("No sessions in this selection.");
   }
-  wrapper.append(table); node(container).replaceChildren(wrapper);
+  wrapper.append(grid); node(container).replaceChildren(wrapper);
 }
 function pagedTable(container, headers, rows) {
   const size=100;
   const page=(start,focusDirection) => {
-    table(container,headers,rows.slice(start,start+size));
+    table(container,headers,orderedRows(container,rows).slice(start,start+size),()=>page(0));
     if (rows.length<=size) return;
     const toolbar=el("div");
     const previous=el("button",tr("Previous")), next=el("button",tr("Next"));
@@ -285,21 +354,26 @@ function bucket(day, scale) {
   return day;
 }
 function chart(groups, scopeKnown) {
-  const known = groups.map(([key,rows]) => [key,tokenFields.map(field => scopeKnown ? total(rows,field) : null)]);
-  const max = Math.max(1,...known.map(([,v]) => v.every(n => n != null) ? v.reduce((a,b) => a+b,0) : 0));
+  const points = groups.map(([key,rows]) => {
+    const measured = rows.filter(row => tokenFields.every(field => Number.isFinite(row[field])));
+    return {key,rows,measured,values:tokenFields.map(field => total(measured,field))};
+  });
+  const max = Math.max(1,...points.map(({values}) => values.reduce((sum,value) => sum+(value ?? 0),0)));
   const fragment = document.createDocumentFragment();
-  for (const [label,values] of known) {
+  for (const {key,rows,measured,values} of points) {
     const line = el("div"); line.className = "bar-row";
     const bar = el("div"); bar.className = "track"; bar.setAttribute("aria-hidden","true");
-    const complete = values.every(value => value != null);
-    if (complete) values.forEach((value,i) => {
+    if (measured.length) values.forEach((value,i) => {
       const part = el("span"); part.className = "part " + tokenFields[i];
       part.style.width = (100 * value / max) + "%"; bar.append(part);
     });
-    line.append(el("span",label),bar,el("strong",complete ? fmt.format(values.reduce((a,b) => a+b,0)) : "UNKNOWN · " + tr("Missing source data")));
+    const text = measured.length ?
+      (!scopeKnown || measured.length !== rows.length ? "≥ " : "") + fmt.format(values.reduce((sum,value) => sum+value,0)) +
+      " · " + coverageLabel(measured.length,rows.length) : absent("no_usage");
+    line.append(el("span",key),bar,el("strong",text));
     fragment.append(line);
   }
-  if (!known.length) fragment.append(el("p",tr("No sessions in this selection.")));
+  if (!points.length) fragment.append(el("p",tr("No sessions in this selection.")));
   node("trend").replaceChildren(fragment);
 }
 function update() {
@@ -316,15 +390,19 @@ function update() {
   const covered = key => !invalid && inside && scanned.has(key) && !unknownRole(key);
   const allCovered = selected ? covered(selected) : projects.length > 0 && projects.every(covered);
   const metricsCovered = !report.coverage || allCovered;
-  const countIssues = report.failures.length + (report.coverage?.unknown_headers || 0) +
-    (report.coverage?.discovery_limit_reached ? 1 : 0);
+  const countIssues = report.failures.filter(f => f.status !== "RECENT_SESSIONS_LIMIT").length + (report.coverage?.unknown_headers || 0);
+  const limits = Object.values(report.scan_limits || {}).reduce((sum,value) => sum + value,0);
+  const bounded = report.scan_limits ? limits : report.failures.filter(f => f.status === "RECENT_SESSIONS_LIMIT").length;
+  const partial = accepted.filter(session => session.status === "PARTIAL").length;
   node("scope").textContent = invalid ? tr("From must be on or before Through.") :
-    `${tr("Main sessions")}: ${sessionsCount(roots,allCovered)} · ${tr("Auxiliary or unknown")}: ${sessionsCount(accepted.filter(s=>s.role!=="root"),allCovered)} · ${tr("Log issues")}: ${countIssues}`;
+    `${tr("Main sessions")}: ${sessionsCount(roots,allCovered)} · ${tr("Auxiliary or unknown")}: ${sessionsCount(accepted.filter(s=>s.role!=="root"),allCovered)} · ${tr("Capture problems")}: ${fmt.format(countIssues)} · ${tr("Reading limits")}: ${fmt.format(bounded)} · ${tr("Incomplete sessions")}: ${fmt.format(partial)}`;
+  if (report.coverage?.discovery_limit_reached) node("scope").textContent += " · " + tr("Header read limit reached");
   if (report.coverage?.compressed_native_archives) {
     node("scope").textContent += " · " + tr("Compressed archives outside this capture") +
       ": " + (report.coverage.compressed_inventory_truncated ? "≥" : "") + fmt.format(report.coverage.compressed_native_archives);
   }
-  const cards = [["Observed sessions",sessionsCount(roots,allCovered)], ...[0,1,2,3,4,6,7].map(i => {
+  const cards = [["Observed sessions",sessionsCount(roots,allCovered)],
+     ["Captured session coverage", roots.length ? coverageLabel(roots.filter(row => Number.isFinite(row.total_tokens)).length,roots.length) : absent("no_usage")], ...[0,1,2,3,4,6,7].map(i => {
     const [key,title] = metrics[i]; return [title,cellMetric(roots,key,metricsCovered)];
   })];
   node("kpis").replaceChildren(...cards.map(([label,value]) => {
@@ -336,17 +414,29 @@ function update() {
     if (!time.has(key)) time.set(key,[]);
     time.get(key).push(row);
   }
+  const mcpSummary = ["arexon_mcp_requests","arexon_mcp_started","arexon_mcp_calls","arexon_mcp_succeeded","arexon_mcp_failed","arexon_mcp_unresolved"];
+  table("mcp-summary",["Role",...mcpSummary.map(field => metrics.find(([key]) => key===field)[1])],[
+    [tr("Main sessions"),...mcpSummary.map(field => cellMetric(roots,field,metricsCovered))]
+  ]);
   const grouped = [...time].sort(([a],[b]) => a.localeCompare(b));
   chart(grouped,metricsCovered);
   const headings = metrics.map(([,title]) => title);
-  const values = (rows,scopeKnown) => metrics.map(([key]) => cellMetric(rows,key,scopeKnown));
-  table("periods",[scale === "week" ? "Week from" : scale === "month" ? "Month" : "UTC day","Sessions",...headings],
-        grouped.map(([key,rows]) => [key,sessionsCount(rows,allCovered),...values(rows,metricsCovered)]));
-  table("projects",["Project","Availability","MCP activity","Sessions",...headings],
-        projects.filter(key => !selected || selected === key).map(key => {
-          const rows = roots.filter(row => row.project === key);
-          return [name(key),tr(roster.get(key)?.availability || absent("no_profile_metadata")),activity(rows,!report.coverage || covered(key)),sessionsCount(rows,covered(key)),...values(rows,!report.coverage || covered(key))];
-        }));
+  const primary = metrics.slice(0,5);
+  const values = (rows,scopeKnown,fields=metrics) => fields.map(([key]) => cellMetric(rows,key,scopeKnown));
+  const periodLabel = scale === "week" ? "Week from" : scale === "month" ? "Month" : "UTC day";
+  const periodTable = (container,fields) => table(container,[periodLabel,"Sessions",...fields.map(([,label]) => label)],
+    grouped.map(([key,rows]) => [key,sessionsCount(rows,allCovered),...values(rows,metricsCovered,fields)]));
+  periodTable("periods",primary);
+  periodTable("period-details",metrics.slice(primary.length));
+  const projectTable = (container,fields) => table(container,["Project","Availability","MCP activity","Sessions",...fields.map(([,label]) => label)],
+    projects.filter(key => !selected || selected === key).map(key => {
+      const rows = roots.filter(row => row.project === key);
+      const scopeKnown = !report.coverage || covered(key);
+      return [name(key),tr(roster.get(key)?.availability || absent("no_profile_metadata")),activity(rows,scopeKnown),
+        sessionsCount(rows,scopeKnown),...values(rows,scopeKnown,fields)];
+    }));
+  projectTable("projects",primary);
+  projectTable("project-details",metrics.slice(primary.length));
   const auxiliary = accepted.filter(s => s.role !== "root");
   const detailed = rows => rows.map(s => [name(s.project),s.session,s.day,s.missing?.role ? absent(s.missing.role) : tr(s.kind || s.role),
     show(s.origin,"",s.missing?.origin),tr(s.status),show(s.models,"",s.missing?.models),
@@ -375,17 +465,27 @@ function update() {
   const collection=report.collection || {};
   const collectFields=[["wall_ms","Collection time"],["cpu_ms","Monitor CPU time"],["process_peak_rss_bytes","Monitor peak RSS"],
     ["log_volume_free_bytes","Free log volume bytes"],["header_hits","Header cache hits"],["session_hits","Session cache hits"],
-    ["body_snapshots","Body snapshots"]];
+    ["body_snapshots","Body snapshots"],["cache_status","Cache status"]];
   table("collection",collectFields.map(([,label])=>label),[collectFields.map(([key])=>show(collection[key],key))]);
   const sourceNames={observed:"Recorded",derived:"Derived",unavailable:"Unavailable"};
   table("metric-sources",["Metric","Evidence"],metrics.map(([key,label])=>[
     tr(label),tr(sourceNames[report.metric_sources?.[key]] || (key==="cache"?"Derived":"Missing source data"))
   ]));
-  const types = ["codex-auto-review","subagent","UNKNOWN"];
-  table("aux-overview",["Role","Sessions","Recorded scope"],types.map(kind => {
-     const group=auxiliary.filter(s => (s.kind || "UNKNOWN") === kind);
-     return [tr(kind),sessionsCount(group,allCovered),tr("Auxiliary counters are shown per session. They are never added to main-session totals.")];
-  }));
+  const auxiliaryGroups = new Map([
+    ["codex-auto-review",[]],["subagent",[]],["Unknown role",[]]
+  ]);
+  for (const row of auxiliary) {
+    const group = row.role === "UNKNOWN" ? "Unknown role" : row.kind || "subagent";
+    if (!auxiliaryGroups.has(group)) auxiliaryGroups.set(group, []);
+    auxiliaryGroups.get(group).push(row);
+  }
+  table("aux-overview",["Role","Sessions","Measured sessions","Smallest","Largest"],
+    [...auxiliaryGroups].map(([group,rows]) => {
+      const measured = rows.map(row => row.total_tokens).filter(Number.isFinite);
+      return [tr(group),sessionsCount(rows,allCovered),rows.length ? coverageLabel(measured.length,rows.length) : absent("no_usage"),
+        measured.length ? show(Math.min(...measured)) : absent("no_usage"),
+        measured.length ? show(Math.max(...measured)) : absent("no_usage")];
+    }));
   table("agents",headers,detailed(auxiliary));
   const priorities=["Active","Deferred","Integration error","New project","Disabled"];
   const priority=key=>priorities.indexOf(roster.get(key)?.availability);
@@ -394,11 +494,12 @@ function update() {
   function last(rows, field = "last_activity") {
     return rows.map(row => row[field]).filter(Boolean).sort().at(-1)?.replace("T"," ").replace("+00:00"," UTC") || absent(field === "last_arexon_use" ? "no_mcp" : "no_timestamp");
   }
-  table("management",["Project","Working directory","Integration","Version","Project memory","Last activity","Last confirmed AreXoN use","Sessions","MCP activity","Matched native headers","Reported sessions"],
+  table("management",["Project","Working directory","Integration","Project MCP tool","Version","Project memory","Last activity","Last confirmed AreXoN use","Sessions","MCP activity","Matched native headers","Reported sessions"],
     managed.map(key => {
       const row=roster.get(key) || {}, records=accepted.filter(s => s.project===key);
       const projectRoots=records.filter(s => s.role==="root");
-      return [name(key),key,tr(row.availability || absent("no_profile_metadata")),row.version || absent("no_install_metadata"),
+      return [name(key),key,tr(row.availability || absent("no_profile_metadata")),
+        tr(row.mcp_configuration || "Not checked"),row.version || absent("no_install_metadata"),
         tr(row.memory || absent("no_profile_metadata")),last(records),last(projectRoots,"last_arexon_use"),sessionsCount(projectRoots,covered(key)),activity(projectRoots,!report.coverage || covered(key)),
         show(inventory.get(key)?.matched),show(inventory.get(key)?.reported)];
     }));
@@ -410,8 +511,9 @@ function update() {
   const compatible = release.installed_version_checked === framework.version;
   const update = compatible && typeof release.newer_published === "boolean" ?
     tr(release.newer_published ? "Newer public version in cached listing" : "No newer public version in cached listing") : absent("no_release_listing");
-  table("framework",["Installed version","Library resources","Source revision","Update availability","Latest public tag","Update last checked","Local registry"],[
-    [framework.version || absent("no_install_metadata"),framework.resources ?? absent("no_install_metadata"),framework.revision || absent("no_install_metadata"),
+  table("framework",["Installed version","Monitor version","Library resources","Source revision","Update availability","Latest public tag","Update last checked","Local registry"],[
+    [framework.version || [...new Set((report.project_profiles || []).map(p => p.version).filter(Boolean))].join(", ") || absent("no_install_metadata"),
+     report.monitor_version || absent("no_install_metadata"),framework.resources ?? absent("no_install_metadata"),framework.revision || absent("no_install_metadata"),
      update,release.latest_public_tag || absent("no_release_listing"),release.observed_utc || absent("no_release_listing"),framework.registry || absent("no_profile_metadata")]
   ]);
   const capRows=rows=>(rows || []).map(row=>[row.capability_id,row.name,tr(row.status),
@@ -433,10 +535,11 @@ function display() {
   }
   for(const panel of document.querySelectorAll("[data-panel]")) panel.hidden=panel.dataset.panel!==section;
   if (report.capture?.generated_utc)
-    node("capture").textContent = " · " + tr("Updated") + " " + report.capture.generated_utc.slice(0,16).replace("T"," ") + " UTC";
+    node("capture").textContent = " · " + tr("Updated") + " " + report.capture.generated_utc.slice(0,19).replace("T"," ") + " UTC";
   node("method").textContent=methodology[lang];
-  node("failures").hidden=!report.failures.length;
-  if(report.failures.length) table("failure-rows",["Session","Status"],report.failures.map(f=>[f.session,f.status]));
+  const failures = report.failures.filter(row => row.status !== "RECENT_SESSIONS_LIMIT");
+  node("failures").hidden=!failures.length;
+  if(failures.length) table("failure-rows",["Session","Status","Reason"],failures.map(f=>[f.session,tr(f.status),tr(f.reason || "Missing source data")]));
   update();
 }
 for (const [id,label] of Object.entries(sections)) {

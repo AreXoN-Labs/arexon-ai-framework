@@ -170,15 +170,12 @@ The project must allow that route. Tool visibility is also subject to native
 trust, tool discovery and permissions. This preserves voluntary use at the
 task boundary and avoids injecting a guidance packet at startup.
 
-A bounded macOS arm64 rollout review found 211 event records across three
-admitted registered rollouts, including 13 task starts, 13 task completions,
-21 cumulative token records and eight recorded tool requests. It found no
-recognized AreXoN request, start or completion. Three other candidate files
-were excluded by read bounds. The denominator is all event records. Historical
-visibility at inference and the reasons for any individual tool choice were
-unobserved. The sample neither measures model-wide or installation-wide
-adoption nor supports classifying a request as lost or rejected. A later
-snapshot should report its own bounds and configuration context.
+A bounded rollout review can distinguish an observed tool request, start,
+completion and result. The inventory includes all kinds of native events.
+The absence of requests in a sampled window supplies neither model-wide
+adoption evidence nor an explanation of individual tool choices. Files that
+exceed a read bound stay outside the capture, and historical tool visibility
+at inference requires separate native evidence.
 
 Historical [interactive support and cited-memory checks](../reports/lite-three-arm-pilot.md)
 demonstrate model delivery or use only for their pinned candidate and
@@ -186,3 +183,40 @@ workload. An ordinary trace with no recorded call cannot establish server
 metadata retention or a resource-selection effect. Consult the
 [minimal comparison screen](../planning/lite-pre-release-benchmark.md#minimal-screen-for-the-installed-pi01pi05-line)
 for the proposed quality-reviewed and matched measurement across all three arms.
+
+## Dashboard totals and refresh
+
+The Dashboard shows available measurements for the chosen project and dates.
+A value marked **≥** is an observed minimum for an incomplete selection. Its
+coverage is the number of captured sessions with that measurement divided by
+the number of captured sessions in that selection. File and byte limits may
+leave further sessions outside the denominator. The displayed cache share is
+calculated from sessions with both cached and uncached input counts. The
+percentage describes that observed sample. A genuine zero remains visible.
+An unavailable measurement has an explicit reason.
+
+Token trends and main-session totals use the native main-session counter once.
+Each plotted stack shows the sum of uncached input, cached input and output for
+sessions with all three components. Auto-reviews, subagents and unknown roles
+remain separate. Their counts and per-session measurements are visible. The
+report does not calculate an auxiliary token sum without evidence that separate
+native counters are disjoint.
+
+Capture limits, incomplete sessions and validation errors have separate
+indicators. Fixed diagnostics describe the validation category without exposing
+exception or log text. The dashboard distinguishes project registration and
+owned MCP configuration from observed tool requests, starts and completions.
+A success records a client-side result. It cannot certify which resources the
+model consumed. Where the source supplies resource IDs, mode, handler time or
+memory operation, the call details display them. Unknown outcomes are
+counted independently from confirmed failures.
+
+Use the installed management entry to refresh the single report. A
+MacBook deployment can expose the same operation as a Finder launcher which
+resolves the selected release, refreshes the last seven UTC dates and opens
+the existing report. Filters work inside the captured interval. The projection
+cache is reused by refreshes and invalidated by source identity, registry
+scope or schema changes. An initial capture or schema upgrade may be cold.
+Unchanged canonical headers and complete session projections can be reused.
+Monitor CPU, RSS and collection time describe the local monitor process.
+They do not measure model inference.

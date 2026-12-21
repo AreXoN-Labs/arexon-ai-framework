@@ -141,7 +141,8 @@ class RegisteredMonitorTests(unittest.TestCase):
         row, = report['sessions']
         self.assertEqual(row['status'], 'PARTIAL')
         self.assertEqual(row['arexon_use'], 'SUCCESS_OBSERVED')
-        self.assertIsNone(row['arexon_mcp_calls'])
+        self.assertEqual(row['arexon_mcp_calls'], 1)
+        self.assertEqual(report['projects'][0]['metrics']['arexon_mcp_calls']['status'], 'PARTIAL')
         self.assertIsNone(row['total_tokens'])
 
     def test_invalid_native_usage_notification_is_scoped_to_its_log(self):
@@ -152,8 +153,78 @@ class RegisteredMonitorTests(unittest.TestCase):
             stream.write(b'{"method":"thread/tokenUsage/updated","params":null}\n')
         report = self.inspect()
         self.assertEqual([row['session'] for row in report['sessions']], [healthy])
-        self.assertEqual(report['failures'], [dict(session=damaged, status='ValueError')])
+        self.assertEqual(report['failures'], [dict(session=damaged, status='ValueError', reason='Invalid or inconsistent native token counters')])
         self.assertEqual(report['coverage']['status'], 'PARTIAL')
+
+    def test_partial_coverage_preserves_measured_roots_and_zero(self):
+        from unittest.mock import patch
+
+        self.write(1, self.other)
+        self.write(2, self.other)
+        self.write(3, self.other, thread_source='guardian_review')
+        with patch.object(monitor, '_MAX_LOGS', 1):
+            report = self.inspect()
+        self.assertEqual(report['failures'], [])
+        self.assertEqual(report['scan_limits']['session_count_limit'], 2)
+        root = report['projects'][0]['metrics']
+        self.assertEqual(root['total_tokens'], dict(value=12, status='PARTIAL', observed=1, sessions=1))
+        self.assertEqual(root['cached_input_tokens']['value'], 0)
+        self.assertIn('≥ 12', monitor.render(report))
+        self.assertIn('PARTIAL', monitor.render(report))
+
+    def test_byte_budget_is_a_reading_limit(self):
+        from unittest.mock import patch
+
+        self.write(1, self.other)
+        with patch.object(monitor, '_MAX_BYTES', 8):
+            report = self.inspect()
+        self.assertEqual(report['sessions'], [])
+        self.assertEqual(report['failures'], [])
+        self.assertEqual(report['scan_limits']['batch_byte_limit'], 1)
+
+    def test_owned_version_one_projection_rebuilds(self):
+        cache_path = self.logs / 'projection.json'
+        cache_path.write_text(json.dumps(dict(version=1, entries={})))
+        cache_path.chmod(0o600)
+        projection = monitor.ProjectionCache(cache_path)
+        self.assertEqual(projection.status, 'schema_refresh')
+        self.write(1, self.other)
+        self.inspect(cache=projection.entries)
+        projection.save()
+        self.assertEqual(monitor.ProjectionCache(cache_path).status,'loaded')
+
+    def test_distinct_mcp_stages_and_outcomes(self):
+        attributes = dict(server='arexon_lite', tool='arexon_support')
+        events = [('response_item',dict(type='function_call',name='mcp__arexon_lite__arexon_support',call_id='req')),
+                  ('response_item',dict(type='function_call',name='mcp__arexon_lite__arexon_support',call_id='req')),
+                  ('event_msg',dict(type='item_started',item=dict(type='McpToolCall',id='native',**attributes)))]
+        completions = [dict(type='McpToolCall',id='native',status='completed',result=dict(content=[]),**attributes),
+                       dict(type='McpToolCall',id='failed',status='failed',result=dict(isError=True),**attributes)]
+        self.write(1,self.other,completed_items=completions,additional_events=events)
+        row, = self.inspect()['sessions']
+        self.assertEqual([row[key] for key in ('arexon_mcp_requests','arexon_mcp_started','arexon_mcp_calls',
+                                              'arexon_mcp_succeeded','arexon_mcp_failed')], [1,1,2,1,1])
+
+    def test_unclassified_native_completion_does_not_certify_zero(self):
+        item = dict(type='McpToolCall', id='native', server='arexon_lite', tool='arexon_support', status='unknown')
+        self.write(1,self.other,completed_items=[item])
+        row, = self.inspect()['sessions']
+        self.assertEqual(row['arexon_mcp_calls'],1)
+        self.assertEqual(row['arexon_mcp_unresolved'],1)
+        self.assertIsNone(row['arexon_mcp_succeeded'])
+        self.assertIsNone(row['arexon_mcp_failed'])
+
+    def test_partial_session_requests_are_lower_bounds(self):
+        request = ('response_item',dict(type='function_call',name='mcp__arexon_lite__arexon_support',call_id='req'))
+        thread = self.write(1,self.other,additional_events=[request])
+        path, = self.logs.glob(f'*/*/*/*{thread}.jsonl')
+        with path.open('ab') as stream:
+            stream.write(b'{"type":')
+        report = self.inspect()
+        row, = report['sessions']
+        self.assertEqual(row['status'],'PARTIAL')
+        metric = report['projects'][0]['metrics']['arexon_mcp_requests']
+        self.assertEqual(metric,dict(value=1,status='PARTIAL',observed=1,sessions=1))
 
     def test_fractional_timestamp_does_not_overflow_into_next_year(self):
         extreme = self.write(1, self.other)
@@ -182,8 +253,8 @@ class RegisteredMonitorTests(unittest.TestCase):
         with patch.object(monitor, '_MAX_LOGS', 1):
             report = self.inspect()
         self.assertEqual(len(report['sessions']), 1)
-        self.assertEqual({row['status'] for row in report['failures']},
-                         {'DUPLICATE_SESSION_ID', 'RECENT_SESSIONS_LIMIT'})
+        self.assertEqual({row['status'] for row in report['failures']}, {'DUPLICATE_SESSION_ID'})
+        self.assertEqual(report['scan_limits']['session_count_limit'], 1)
         self.assertNotIn(original, [row['session'] for row in report['sessions']])
         self.assertEqual(sum(p['matched'] for p in report['coverage']['projects'].values()), 3)
         self.assertEqual(report['coverage']['status'], 'PARTIAL')
@@ -238,7 +309,8 @@ class RegisteredMonitorTests(unittest.TestCase):
         self.assertEqual(report['coverage']['status'], 'PARTIAL')
         self.assertEqual(report['coverage']['unknown_roles'], 1)
         self.assertNotIn(str(self.parent), report['scanned_projects'])
-        self.assertIsNone(report['projects'][0]['metrics']['total_tokens']['value'])
+        metric = report['projects'][0]['metrics']['total_tokens']
+        self.assertEqual(metric, dict(value=12, status='PARTIAL', observed=1, sessions=1))
 
     def test_scope_is_revalidated_before_reading_session_body(self):
         from unittest.mock import patch
@@ -258,7 +330,7 @@ class RegisteredMonitorTests(unittest.TestCase):
         with patch.object(observer, '_open_beneath', side_effect=replace_before_open):
             report = self.inspect()
         self.assertEqual(report['sessions'], [])
-        self.assertEqual(report['failures'], [dict(session=thread, status='ValueError')])
+        self.assertEqual(report['failures'], [dict(session=thread, status='ValueError', reason='Session changed during capture')])
         self.assertEqual(report['coverage']['status'], 'PARTIAL')
 
     def test_pi_projections_preserve_native_scope_and_exclude_message_text(self):
