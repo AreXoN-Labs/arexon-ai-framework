@@ -222,3 +222,63 @@ child overlap and all-in cost unknown. Unit tests exercise collection with
 inert logs, denial of a mismatched prompt, quality facts and slot counts.
 The pilot report records the executed sessions and the deterministic fixture checks.
 The planned full model run and broader comparative qualification remain open.
+
+## Minimal screen for the installed PI01–PI05 line
+
+This screen is **NOT_RUN**. Run it only after the owner separately approves
+the work, observation limits and budget. Use nine primary sessions. The
+first fixture is a new bounded defect with a reproducible edge case, normal
+case regression tests and a constrained public interface. The second fixture
+uses a single small project for both sessions in each arm. The first session
+implements part of a cross-module feature and records a decision. A scripted
+fixture change then supersedes that decision in the authoritative source.
+The second session starts a new native conversation and completes the feature
+according to the current source, cites it and flags the superseded decision.
+Keep the same discoverable files and handoff convention available to every arm.
+Each arm may voluntarily use the persistence features it would use in practice.
+
+Freeze the fixture, prompt and quality oracle checksums, starting repository
+trees, native client, model, observed reasoning effort, trust, sandbox and
+approval settings, and the exact pristine native, ECC and AreXoN configurations
+before starting. Verify that only the treatment differs. Pin the ECC revision and
+configuration and the AreXoN wheel and adapter manifest by digest. Rotate the
+serial order by fixture, keep both continuity sessions of an arm together and
+capture actual provider cache counters. Use real consent prompts and record
+calls refused or cancelled. No instruction in the timed prompt should require an
+AreXoN call. Before the run, use zero-model checks for each fixture's failing
+and passing states, native configuration, tool listing and counter extraction.
+
+Score every run with the pinned oracle and a reviewer who receives randomized
+arm labels. Report required checks passed, correctness, unintended edits,
+errors, corrections and per-source repeated content reads. Count the same
+source identity across in-session tool reads and the continuity pair, excluding
+metadata-only lookups and known fixture preparation. Use an explicit unknown
+where the available trace cannot establish a count. Record correct citations,
+freshness, stale decisions used or surfaced, and actual persistence operations.
+Disclose if any arm solved the task from ordinary files. A case without a
+recorded call does not establish an effect from that tool or memory store.
+
+Meter setup, execution and validation, with independent review recorded
+separately. Report native approval wait alongside gross elapsed time and a
+wait-adjusted figure only when both prompt and approval timestamps exist.
+Keep direct framework measurements such as MCP execution, context preparation,
+packet bytes and persistence operations separate from end-to-end arm
+differences. Some intervals are nested. Team or review time may overlap.
+Use each completed session's last eligible cumulative root counter. Report
+total, cached input, uncached input and output, and separate child totals only
+when their accounting is known. Report all attempts within the agreed budget,
+including quality failures. Any required settings mismatch makes that pairing
+unqualified. Do not retry at the expense of dropping the original outcome.
+
+For planning only, the [earlier nine-session screen](../reports/lite-three-arm-pilot.md#natural-use-in-the-scoped-candidate-screen)
+observed about 1.97 million root tokens and nine minutes of task wall time. It
+used an older Lite candidate with no observed AreXoN calls. The interactive
+MCP and controlled cited-memory proofs are separate historical strata. These
+are cost references with distinct treatments and versions. Neither supplies a
+PI01–PI05 baseline or a guarantee about setup, cache, model behavior or native
+approval time. Proposed pilot stops are nine sessions, 3 million **observed**
+root tokens or 20 minutes elapsed, whichever occurs first. Check each segment
+before starting the next. In-flight model work and delayed counters can cross
+an observation boundary. Neither the ceiling nor root counters bound
+unobserved charges. Report this as a screen for a prospective decision. A
+general efficiency claim needs independently repeated matched tasks.

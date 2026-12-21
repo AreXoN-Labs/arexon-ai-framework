@@ -151,3 +151,38 @@ Retained native rollout coverage still cannot assign token counts to tasks
 without a reliable source of task identity and complete accounting. Native
 MCP retention must be assessed from an observed ordinary session, separately
 from tool listing or isolated transport metadata.
+
+## Reading MCP adoption evidence
+
+Native project trust and the effective Codex configuration govern eligibility.
+A read-only startup check can establish that Codex accepted the exact scoped
+configuration and that the endpoint listed `arexon_support`. This is a startup
+sample. A deferred namespace may show only a preview before discovery. The
+startup check does not establish what a particular model inference received,
+whether it requested a tool, or whether the result changed its solution.
+
+`arexon_support` describes scoped help for project-specific or specialist work
+and asks for the task and relevant source paths. Support selection runs inside
+that request. The server advises native execution for routine work, and can
+direct callers to obtain project guidance when configured. An enabled memory
+route advertises cited decisions and handoff facts before the routine guidance.
+The project must allow that route. Tool visibility is also subject to native
+trust, tool discovery and permissions. This preserves voluntary use at the
+task boundary and avoids injecting a guidance packet at startup.
+
+A bounded macOS arm64 rollout review found 211 event records across three
+admitted registered rollouts, including 13 task starts, 13 task completions,
+21 cumulative token records and eight recorded tool requests. It found no
+recognized AreXoN request, start or completion. Three other candidate files
+were excluded by read bounds. The denominator is all event records. Historical
+visibility at inference and the reasons for any individual tool choice were
+unobserved. The sample neither measures model-wide or installation-wide
+adoption nor supports classifying a request as lost or rejected. A later
+snapshot should report its own bounds and configuration context.
+
+Historical [interactive support and cited-memory checks](../reports/lite-three-arm-pilot.md)
+demonstrate model delivery or use only for their pinned candidate and
+workload. An ordinary trace with no recorded call cannot establish server
+metadata retention or a resource-selection effect. Consult the
+[minimal comparison screen](../planning/lite-pre-release-benchmark.md#minimal-screen-for-the-installed-pi01pi05-line)
+for the proposed quality-reviewed and matched measurement across all three arms.

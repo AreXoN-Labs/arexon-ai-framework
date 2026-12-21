@@ -8,8 +8,8 @@
 | Public baseline for this audit | [`bcb362f`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/bcb362febeeb7ce22f70d8ca3a9fda78ba63292c) | BP01–BP03 merged. Subsequent verified changes are tracked on [`main`](https://github.com/AreXoN-Labs/arexon-ai-framework/commits/main/). A merge does not publish an archive. |
 | Lite development evidence | [PR #19](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/19), [`2e8c49b`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/2e8c49b8d1fa874731062eb92165c8d2046a335a) | The reviewed evidence for the 840-resource Lite build, including the latest retained local checks. |
 | Lite source integration candidate | [PR #21](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/21) | Retained local and scoped hosted product evidence are described below. The live PR records the final checked revision. |
-| Controlled local macOS arm64 installation | `0.1.0a10.dev0+gf72094e5b0b5`, [rollout evidence](#controlled-a10-follow-up) | Unpublished Lite development wheel. The earlier a10 installation is the immediate rollback target. The a9 installation is also retained. |
-| Local macOS arm64 project integration | `0.1.0a10.dev0+g68e9ce3009fc`, [PI rollout evidence](#performance-intelligence-local-rollout) | Unpublished, verified project integration with the prior version retained for rollback. |
+| Historical controlled local macOS arm64 installation | `0.1.0a10.dev0+gf72094e5b0b5`, [rollout evidence](#controlled-a10-follow-up) | Unpublished Lite development wheel. Its rollback target was the earlier a10 installation. The a9 installation was also retained during that rollout. |
+| Local macOS arm64 project integration | `0.1.0a10.dev0+g62efc2ab4ec2`, [PI01–PI05 rollout evidence](#performance-intelligence-pi01pi05-local-update) | Unpublished development installation with the PI01–PI04 version retained for rollback. |
 | Prior accepted local macOS arm64 installation | `0.1.0a9`, [installation qualification](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm01-local-qualification.md) | The accepted a9 installation and a later isolated test build share a version label and have different wheel digests. |
 
 ## Controlled local a10 rollout
@@ -63,6 +63,40 @@ Dashboard refresh also ran. No model turn, public release archive or separate
 platform qualification was created by this rollout. See
 [Performance Intelligence](../development/performance-intelligence.md) for
 source coverage and the subsequent PI05 development work.
+
+## Performance Intelligence PI01–PI05 local update
+
+The retained macOS arm64 runtime admitted the unpublished wheel
+`0.1.0a10.dev0+g62efc2ab4ec2` from
+[`62efc2a`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/62efc2ab4ec29eb81c48509d6129dbe2004d4bb8).
+The checked source tree matches the public merge in
+[PR #65](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/65). Wheel
+SHA-256: `ef64ca3e81f29b413c11df50a8aca69015260f00365f3d73b63c3ed9259b3116`.
+
+The exact incumbent-to-candidate lifecycle suite passed 22 checks, including
+an isolated update, rollback to the exact previous configuration and rejection
+of a missing adapter. The local deployment retained the PI01–PI04 application
+and verified the production rollback plan without applying it. Post-update
+verification admitted the application and its 840 resources.
+Three repeated startup checks of the same existing registered project confirmed
+native configuration and the scoped MCP tool list. The native CLI version
+command also passed. The Project Manager listed 32 profiles after reconciliation.
+The private Dashboard refreshed with partial rollout coverage. These checks
+establish startup and reporting behavior in the sampled environment.
+
+The direct operator invocation created two control files with modes wider
+than the private reader accepts. They remained inside the private application
+directory. After confirming their exact receipt hashes, the operator reduced
+their modes to 0600. The selector and control bytes were preserved across the
+correction. The corrected application and previous rollback application both
+passed admission. The reviewed public delivery command already applies a
+private umask. This local correction adds no public platform qualification.
+
+[Reading MCP adoption evidence](../development/performance-intelligence.md#reading-mcp-adoption-evidence)
+documents the bounded observation and its limits. The
+[nine-session comparison](../planning/lite-pre-release-benchmark.md#minimal-screen-for-the-installed-pi01pi05-line)
+awaits separate authorization. No new model turns were started for the local
+update or diagnostics.
 
 ## Guided macOS arm64 delivery
 
