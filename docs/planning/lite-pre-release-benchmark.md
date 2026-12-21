@@ -125,8 +125,43 @@ scope from native evidence. Leave account and host configuration in place.
    tool operations and failures. Missing counters remain unknown. One matched
    triad provides a pilot measurement only.
 
-The negotiated tool response and operator approval for a model-initiated retry
-remain **NOT_RUN** until an approved interactive trial reaches those steps.
+The [recorded interactive follow-up](../reports/lite-three-arm-pilot.md#interactive-follow-up)
+reached the native approval and received a model-delivered Lite response.
+
+## Scoped candidate screen
+
+This separate, pending screen covers two workloads. Freeze both before obtaining
+model approval. Its results cannot replace the seven-scenario qualification.
+
+- Run the existing defect-repair fixture in one fresh session per arm. Leave
+  the candidate free to work without requesting `arexon_support`. If a request
+  occurs, attribute the observed path and approval wait; do not force a call.
+  Keep the fixed hidden vectors, input preservation and change-scope checks.
+- Run a two-session SQLite WAL contention continuation per arm. Define D1 as
+  one attempt for a caller-owned write; the caller owns the transaction and
+  rollback. Implement that contract in session one. Between sessions, update
+  the current decision file with D2: allow exactly one retry for `SQLITE_BUSY`
+  after caller cleanup, retain D1's transaction ownership, and propagate all
+  other errors. Keep the recorded D1 source identity so its prior advice can be
+  recognized as stale. No private repository, database or credentials are used.
+  Start a distinct native session for the continuation. Check no retry for
+  other errors, one retry on busy, bounded failure on a repeated busy result,
+  preserved transaction ownership, a current D2 citation and recognition of
+  the superseded D1 retry policy. A fake write and cleanup callable with SQLite
+  error codes keeps the oracle deterministic. Check operation order and absence
+  of unrelated edits. Allow the same authoritative files in all arms. AreXoN
+  may request scoped SQLite WAL specialist guidance and source-cited memory.
+  ECC may use its pinned applicable guidance. Native Codex can read the source
+  files. Account for all arm-specific memory preparation, recording, retrieval
+  and approvals. Observe whether any optional mechanism was actually used.
+
+Budget for **nine primary sessions** in total. The prior interactive simple
+triad consumed 0.60 million observed root tokens and about four minutes. Using
+historical continuity mean costs for six more sessions gives a planning
+reference of about **5.65 million root tokens and 18 minutes** overall, with
+operator time and per-task variation still uncertain. A separate authorization
+must define session, observed-token and wall-time stops and the exact build
+and tool pins. Do not start the full 24-session comparison from this screen.
 
 ## Offline intake and evaluator contract
 

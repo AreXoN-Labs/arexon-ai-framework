@@ -11,10 +11,31 @@ _DEEP = re.compile(
     r'|audyt bezpieczeństwa|migracj\w* produkcyjn\w*|incydent produkcyjny)\b'
 )
 _IMPLEMENTATION = re.compile(r'\b(?:implement|rewrite|refactor|migrate|deploy|diagnose|corruption|zaimplement\w*)\b')
-_LIGHT = re.compile(
+_TEXT_ONLY = re.compile(
     r'\b(?:documentation[- ]only|read-only|without changing (?:its |the )?behavio[u]?r'
     r'|typo|spelling|only (?:update|edit) (?:the )?readme|literówk\w*|bez zmian zachowania)\b'
 )
+_LOCAL_REPAIR = re.compile(r"\b(?:fix|correct|adjust|repair|napraw\w*|popraw\w*)\b")
+_LOCAL_OUTCOME = re.compile(
+    r"\b(?:return\w*|reject\w*|retain\w*|preserv\w*|empty|missing|duplicate|off-by-one"
+    r"|zwr\w*|odrzuc\w*|zachow\w*|pust\w*|duplikat\w*)\b"
+)
+_SPECIALIZED = re.compile(
+    r"\b(?:audit|auth\w*|authorization|concurren\w*|credential\w*|crypto\w*|data loss|database\w*"
+    r"|deployment|infrastructure|network\w*|payment\w*|permission\w*|performance|production"
+    r"|project memory|race condition|regression suite|schema\w*|security|sqlite|postgres\w*"
+    r"|sql|transaction\w*|wal|workflow\w*|across|multiple|integration|pipeline|release"
+    r"|migracj\w*|uprawnie\w*|bezpieczeństw\w*|współbież\w*|transakcj\w*)\b"
+)
+_RULE_FRONTMATTER = re.compile(
+    r'\A---\nname: (?P<name>rule-[a-z0-9-]+)\ndescription: "(?P<description>[^\n]*)"\nlicense: MIT\n---\n\n'
+)
+_RULE_SCOPE = ('Project, user and platform instructions retain priority. '
+               'This guidance adds no global gate, hook or execution permission.')
+_RULE_EFFECTIVENESS = ('Content status: CONTENT_CANDIDATE. Application and practical effectiveness '
+                       'require separate task evidence.')
+_RULE_PROVENANCE = ('\n\n## Provenance\n\nOriginal MIT guidance, copyright AreXoN Labs. '
+                    'No upstream or private instructions copied. ' + _RULE_EFFECTIVENESS)
 _GENERIC = frozenset(
     'add API check code documentation existing file fix function implement input note output'
     ' project script software standard test tests update use validate validation write'.lower().split()
@@ -24,13 +45,16 @@ _GENERIC = frozenset(
 def route(task, paths, *, minimum=None):
     """Classify optional support. Explicit modes can only raise support."""
     normalized = task.casefold()
+    automatic = 'SMART'
     if _DEEP.search(normalized) or (len(set(paths)) >= 5 and _IMPLEMENTATION.search(normalized)):
         automatic = 'DEEP'
-    elif (len(paths) <= 1 and len(task) <= 1200 and _LIGHT.search(normalized)
-          and not _IMPLEMENTATION.search(normalized)):
-        automatic = 'LIGHT'
-    else:
-        automatic = 'SMART'
+    elif not _IMPLEMENTATION.search(normalized):
+        text_edit = len(paths) <= 1 and len(task) <= 1200 and _TEXT_ONLY.search(normalized)
+        repair = (len(paths) == 1 and len(task) <= 360 and _LOCAL_REPAIR.search(normalized)
+                  and _LOCAL_OUTCOME.search(normalized) and not _SPECIALIZED.search(normalized)
+                  and not _SPECIALIZED.search(re.sub(r'[_/\\.-]', ' ', str(paths[0]).casefold())))
+        if text_edit or repair:
+            automatic = 'LIGHT'
     return max(automatic, minimum or automatic, key=_LEVELS.index)
 
 
@@ -76,10 +100,25 @@ def render(context):
         'Apply the applicable guidance below under the current host and project instructions. '
         'It grants no permissions. ' + context['native_workflow']
     )
-    return '\n\n'.join([
-        header, *(frame['body'] for frame in context['instructions']),
-        'End of AreXoN guidance.',
-    ])
+    bodies = []
+    compacted = False
+    compact_ids = context.get('compact_rule_ids', ())
+    for frame in context['instructions']:
+        body = frame['body']
+        if frame['id'] in compact_ids:
+            metadata = _RULE_FRONTMATTER.match(body)
+            if (metadata and metadata['name'] == frame['id'] and body.count(_RULE_SCOPE) == 1
+                    and body.rstrip('\n').endswith(_RULE_PROVENANCE)):
+                # Preserve the title, activation, procedure and acceptance verbatim.
+                content = body[metadata.end():].rstrip('\n').removesuffix(_RULE_PROVENANCE)
+                title, _, _ = content.partition('\n')
+                if title == '# ' + metadata['description'] and ' ' + _RULE_SCOPE + '\n\n## Procedure\n' in content:
+                    body = '[' + frame['id'] + ']\n' + content.replace(' ' + _RULE_SCOPE, '', 1)
+                    compacted = True
+        bodies.append(body)
+    if compacted:
+        header += ' ' + _RULE_SCOPE + ' ' + _RULE_EFFECTIVENESS
+    return '\n\n'.join([header, *bodies, 'End of AreXoN guidance.'])
 
 
 def delivery_receipt(context):
@@ -119,7 +158,7 @@ def verify_received_packet(context, received):
 
 def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
             load_library, select_rules, without_optional=False, text_transport=False, expanded=False, with_receipt=False,
-            claude_pilot=False):
+            claude_pilot=False, compact_rules=False):
     from arexon.contracts.validation import canonical
     from arexon.extensions.catalog import task_digest
 
@@ -128,7 +167,11 @@ def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
     library = load_library(app)
     if not hasattr(library, 'domains'):
         raise ValueError('Task support requires a packed library')
-    skills = [] if without_optional else shortlist(library, task, mode, expanded=expanded)
+    # A newly bounded code repair still gets SMART if the existing selector has a specific match.
+    inspect_mode = 'SMART' if mode == 'LIGHT' and not _TEXT_ONLY.search(task.casefold()) else mode
+    skills = [] if without_optional else shortlist(library, task, inspect_mode, expanded=expanded)
+    if skills and mode == 'LIGHT':
+        mode = 'SMART'
     workflow = (
         'Work in Codex and verify with focused local checks. Use native skills when relevant. '
         'Follow required review rules. Delegate only for distinct work with a concrete need.'
@@ -150,6 +193,11 @@ def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
         )
         context = dict(mode=mode, task_digest=task_pin, native_workflow=workflow,
                        optional_skill_roots=roots, instructions=result['instruction_frames'])
+        if compact_rules and text_transport and not with_receipt:
+            # Imported and owner-authored frames and exact delivery receipts retain full bodies.
+            context['compact_rule_ids'] = frozenset(
+                key for key in result['native_ids'] if library._table[key]['kind'] == 'RULE'
+            )
         if with_receipt:
             context['receipt_binding'] = dict(policy_digest=result['policy_digest'],entries=result['entries'],
                  mandatory_aliases={key:result['aliases'][key] for key in result['mandatory_ids']})

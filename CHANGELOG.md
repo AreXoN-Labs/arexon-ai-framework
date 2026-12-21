@@ -6,6 +6,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Keep routine Codex work native, route bounded local repairs to LIGHT when no
+  specialist is needed, and compact verified bundled rule text in Codex MCP
+  replies. Explicit guidance, required rule content and receipt bodies remain
+  available.
+
 - Document the confirmed Codex exec MCP cancellation and the native, manually
   approved interactive benchmark retry procedure.
 
