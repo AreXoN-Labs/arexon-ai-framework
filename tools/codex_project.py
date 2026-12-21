@@ -132,6 +132,47 @@ def owned_server_block(root):
     return _BLOCK.search(raw).group(3)
 
 
+def prior_disabled_blocks(root):
+    """Inspect retained exact backups in the owned per-project configuration journal."""
+    from arexon.workflows.operations import OwnedChanges, _read as owned_read
+
+    controls = root / '.codex'
+    if not os.path.lexists(controls / '.arexon-operations'):
+        return ()
+    result = []
+    with OwnedChanges(str(controls), 'arexon-codex-project', max_files=1, max_bytes=4*LIMIT) as owner:
+        state = owner._observe('config.toml')
+        if _plan(state,'status',None)[0] != 'DISABLED':
+            return ()
+        fd = os.open('.arexon-operations', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=owner._fd)
+        try:
+            with os.scandir(fd) as entries:
+                names = []
+                for i, entry in enumerate(entries):
+                    if i >= 34:
+                        raise ValueError('Owned registration history exceeds its configured limit')
+                    if entry.is_dir(follow_symlinks=False):
+                        names.append(entry.name)
+        finally:
+            os.close(fd)
+        for name in sorted(names):
+            evidence = owner.evidence(name, allowed_paths={'config.toml'})
+            if (evidence['recorded_status'] != 'APPLIED' or evidence['pending_journal_write'] or evidence['error'] is not None
+                    or evidence.get('journal_status') or len(evidence['files']) != 1
+                    or evidence['files'][0]['state'] != 'APPLIED'):
+                continue
+            with owner._journal_named(name, read_only=True) as journal:
+                raw = owned_read(journal, 'owned-before-0', LIMIT)
+            if raw is None or 'sha256:'+hashlib.sha256(raw).hexdigest() != evidence['files'][0]['before']:
+                continue
+            status, disabled = _plan(raw,'disable',None)
+            disabled_digest = None if disabled is None else 'sha256:'+hashlib.sha256(disabled).hexdigest()
+            block = _BLOCK.search(raw)
+            if disabled_digest == evidence['files'][0]['after'] and status == 'DISABLED' and block is not None:
+                result.append(block.group(3))
+    return result
+
+
 def inspect_registration(root, *, expected=None):
     """Inspect the owned settings without requiring any installed wheel."""
     raw = _registration_bytes(root)

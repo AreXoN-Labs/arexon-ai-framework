@@ -106,6 +106,23 @@ class NativeProjectScopeTests(unittest.TestCase):
             self.assertTrue(allowed())
             check.assert_called_once()
 
+    def test_disabled_native_block_recovery_preserves_unrelated_changes(self):
+        bridge = load('codex_project')
+        app = self.base / 'app'
+        adapter = self.base / 'daily.py'
+        original = (5, 6, 7), self.base / 'earlier', self.base / 'registry.json', 'test'
+        expected = bridge._server_block(self.root, app, adapter, True, binding=original)
+        controls = self.root / '.codex'
+        controls.mkdir()
+        config = controls / 'config.toml'
+        config.write_bytes(b'# unrelated original settings\n')
+        bridge.configure('enable', self.root, app=app, launcher=adapter, memory=True, binding=original)
+        bridge.configure('disable', self.root, expected=expected, memory=True)
+        changed = b'# unrelated settings edited after disable\n'
+        config.write_bytes(changed)
+        self.assertEqual(bridge.prior_disabled_blocks(self.root), [expected])
+        self.assertEqual(config.read_bytes(), changed)
+
     def test_closed_scope_cannot_reuse_a_descriptor(self):
         other = ProjectScope(self.root)
         other.close()

@@ -514,6 +514,15 @@ class WorkspaceMemory:
         finally:
             os.close(base)
 
+    def verify_storage_binding(self):
+        """Validate retained generations before enabling access; return no facts or grants."""
+        current, previous = self._state_bytes()
+        require(current is not None or previous is None,
+                'INCOMPLETE previous memory generation requires explicit restore')
+        for raw in (current, previous):
+            if raw is not None:
+                self._decode(raw, require_ceiling=False)
+
     def checkpoints(self):
         """Read exact snapshot identities without consuming their facts or altering state."""
         current, previous = self._state_bytes()

@@ -405,6 +405,36 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                     memory = '--memory' in args
                     before = bridge._server_block(old, app, launcher, memory,
                                 binding=(observed_identity, origin, registry.path, key))
+                state = root / '.arexon-session/memory'
+                retained_memory = memory and any(os.path.lexists(state / name)
+                                                  for name in ('memory.json', 'memory.json.previous'))
+                if destination is None and not row['activated'] and retained_memory:
+                    # Preserve a renamed project's existing memory identity
+                    # after disable without storing a second binding registry.
+                    origins = set()
+                    scoped_history = False
+                    for body in bridge.prior_disabled_blocks(root):
+                        settings = tomllib.loads(body.decode())['mcp_servers'][bridge.NAME]
+                        args = settings.get('args', [])
+                        if '--scope-origin' not in args or '--memory' not in args:
+                            continue
+                        scoped_history = True
+                        earlier = Path(args[args.index('--scope-origin') + 1])
+                        if not earlier.is_absolute() or '..' in earlier.parts:
+                            continue
+                        exact = bridge._server_block(root, app, launcher, '--memory' in args,
+                                    binding=(observed_identity, earlier, registry.path, key))
+                        if body == exact:
+                            origins.add(earlier)
+                    if len(origins) > 1:
+                        raise ValueError('Several memory origins match the current registration history')
+                    if origins:
+                        origin, = origins
+                    elif scoped_history:
+                        raise ValueError('Previous memory binding cannot be verified; leave existing memory intact')
+                if retained_memory:
+                    scope.origin = origin
+                    _verify_retained_memory(adapter, root, state)
                 require_space(root,4*1024*1024)
                 pin = (observed_identity, origin, registry.path, key)
                 desired = bridge._server_block(root, app, launcher, memory, binding=pin)
@@ -432,6 +462,19 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                 return dict(integration='ENABLED', memory=memory, project=str(root))
         finally:
             scope.close()
+
+
+def _verify_retained_memory(adapter, root, state):
+    from arexon.cli.local import ACTOR, CONFIG, POLICY
+    from arexon.context.workspace_memory import WorkspaceMemory
+    from arexon.contracts.validation import identity
+
+    project = adapter._catalog_project(root)
+    permission_scope = identity(dict(project=project['project_id'], purpose='explicit-workspace-facts-v1',
+                                     policy=POLICY, owner=ACTOR))
+    store = WorkspaceMemory(project, root, state, owner=ACTOR, permission_scope=permission_scope,
+                            source_paths=(), actor=ACTOR, policy_digest=POLICY, config_digest=CONFIG)
+    store.verify_storage_binding()
 
 
 def _matches_native(actual, settings):

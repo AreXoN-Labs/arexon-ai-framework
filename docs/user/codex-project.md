@@ -215,8 +215,10 @@ move, the registry keeps the old binding and the destination has no scope
 authorization; verify trust and retry the same explicit operation.
 
 Use the existing `projects ... disable sample --confirm` command to
-remove the owned native server block. The independent startup notice can
-also be disabled in `/hooks`. Use native `codex resume` to choose an existing
+remove the owned native server block. Re-enabling memory after a move can
+recover the previous identity from a verified disabled-registration receipt in
+the existing ownership journal. Retain that journal if you want to restore the
+same memory binding. The independent startup notice can also be disabled in `/hooks`. Use native `codex resume` to choose an existing
 Codex conversation. Project memory remains available on request if it was
 enabled. Native discovery is a development preview. Its persistent physical
 identity verification requires the host to expose directory birth time.
