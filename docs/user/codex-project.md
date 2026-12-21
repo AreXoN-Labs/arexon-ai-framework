@@ -196,6 +196,23 @@ launcher observes native trust and successfully registers the scoped MCP
 server. The 840 resources remain available for on-demand selection. New
 automatic profiles leave project memory off.
 
+Fresh POSIX installer setups show a prelaunch status in the terminal.
+`ACTIVE` means the native configuration admitted the exact owned project
+endpoint and that endpoint returned `arexon_support`. This check sends no
+model request. The status describes a fresh local prelaunch check. A running
+shared-server session can retain its own configuration. Managed requirements,
+unsupported transport settings, and tool filters that hide support fail the
+check conservatively. An untrusted folder shows `INACTIVE` and explains the ordinary
+reopen after a native trust decision. Codex 0.179.0 can open a completely
+empty, unmarked folder without a trust prompt. Begin the project normally
+for Codex to recognize its project marker. AreXoN leaves the empty folder
+and its trust unchanged. If confirmation fails, native Codex still starts.
+
+The status belongs to the opt-in Bash or zsh launcher. It is unavailable
+when the user bypasses that launcher or removes the shell opt-in. The existing
+launcher from earlier installs retains its earlier status behavior. Windows
+automatic launch status remains unqualified.
+
 Custom configuration overrides, remote sessions and explicitly selected
 conversation IDs pass directly through to native Codex for enrollment
 purposes. A supported project can still use an existing admitted project

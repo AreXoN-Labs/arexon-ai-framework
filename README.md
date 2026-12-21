@@ -15,6 +15,9 @@ only the measurements it can observe.
 
 The [Codex project guide](docs/user/codex-project.md#installer-opt-in-development-candidate)
 describes the installer-wide automatic integration candidate and its native trust requirements.
+Fresh POSIX installer setups can show the checked integration status before
+a model turn. The qualification record separates interactive Mac evidence,
+Windows lifecycle tests and the remaining Windows automatic startup gate.
 
 ## Why Lite
 

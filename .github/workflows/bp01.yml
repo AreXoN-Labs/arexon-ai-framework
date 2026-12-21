@@ -73,6 +73,8 @@ jobs:
           $python = $env:BP04_PYTHON
           & $python -I -S -B tests/test_windows_candidate.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $python -I -S -B -m unittest discover -s tests -p test_native_config_pipe.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $out = Join-Path $env:RUNNER_TEMP 'arexon-windows-installer'
           $space = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($out)).AvailableFreeSpace
           if ($space -lt (30GB + 128MB)) {
@@ -88,6 +90,8 @@ jobs:
           & $python -I -S -B tools/build_macos_delivery.py --artifact "$out/build.json" --platform windows --architecture amd64 --output $zip
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           & tools/build_windows_setup.ps1 -Archive $zip -Output $exe
+          & $python -I -S -B tools/check_delivery_privacy.py --artifact $zip --artifact $exe --windows-zip $zip
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Get-FileHash -Algorithm SHA256 $zip,$exe | ForEach-Object {
             '{0}  {1}' -f $_.Hash.ToLowerInvariant(), (Split-Path -Leaf $_.Path)
           } | Set-Content -Encoding Ascii "$out/SHA256SUMS"
@@ -123,6 +127,7 @@ jobs:
           export HOME="$out/home" AREXON_PYTHON="$BP04_PYTHON"
           "$BP04_PYTHON" -I -S -B tools/build.py --backend-wheel "$BP04_BUILD_BACKEND" --work-dir "$out/build" --payload-profile daily-local > "$out/build.json"
           "$BP04_PYTHON" -I -S -B tools/build_macos_delivery.py --artifact "$out/build.json" --platform linux --architecture x86_64 --output "$out/setup.zip"
+          "$BP04_PYTHON" -I -S -B tools/check_delivery_privacy.py --artifact "$out/setup.zip"
           "$BP04_PYTHON" -I -S -B -m zipfile -e "$out/setup.zip" "$out/intake"
           setup="$out/intake/AreXoN Lite Linux x86_64/setup.sh"
           sh "$setup" install
@@ -208,12 +213,14 @@ jobs:
           mkdir "$out" "$out/home" "$out/native"
           export HOME="$out/home" AREXON_PYTHON="$BP04_PYTHON" SHELL=/bin/bash
           export CODEX_HOME="$HOME/.codex" PATH="$out/native:$PATH"
+          PYTHONPATH="$PWD/src" "$BP04_PYTHON" -B -m unittest discover -s tests -p test_automatic_codex.py
           printf '%s\n' '#!/bin/sh' 'printf "%s\n" "fixture Codex"' > "$out/native/codex"
           chmod 700 "$out/native/codex"
           printf '%s\n' '# original synthetic shell configuration' > "$HOME/.bash_profile"
           cp "$HOME/.bash_profile" "$out/profile-before"
           "$BP04_PYTHON" -I -S -B tools/build.py --backend-wheel "$BP04_BUILD_BACKEND" --work-dir "$out/build" --payload-profile daily-local > "$out/build.json"
           "$BP04_PYTHON" -I -S -B tools/build_macos_delivery.py --artifact "$out/build.json" --platform "$PLATFORM" --architecture "$ARCHITECTURE" --output "$out/setup.zip"
+          "$BP04_PYTHON" -I -S -B tools/check_delivery_privacy.py --artifact "$out/setup.zip"
           "$BP04_PYTHON" -I -S -B -m zipfile -e "$out/setup.zip" "$out/intake"
           case "$PLATFORM" in
             macos)

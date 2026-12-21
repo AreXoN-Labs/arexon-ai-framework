@@ -231,3 +231,32 @@ Use `--rehearsal` for install and a synthetic project only. This exercises the
 shared lifecycle without installing Python into the system or copying active
 profiles, MCP, launchers, or credentials into the test. The lab test on an
 existing OS and the clean-system end-to-end gate remain distinct.
+
+
+## Publication metadata check
+
+For a PKG from the current builder, the check inspects the bounded gzip/odc component payload
+without extracting it and flags AppleDouble metadata entries. These entries
+can hold opaque build-host identifiers even when the expected product files
+match a verified ZIP. Do not copy their values to reports. Build a distribution
+candidate in a clean environment and check it again. Keep Gatekeeper and the
+target's security metadata policy active.
+
+Before pushing a candidate, run
+`python3 tools/check_delivery_privacy.py --commits "$BASE_COMMIT" "$HEAD_COMMIT"`
+with the exact outgoing commit range. Use a public GitHub noreply identity
+for both author and committer. The PR security job applies the same check.
+A locally approved public address can be inspected with `--allow-email`;
+the hosted check uses the repository defaults.
+
+Run the same tool with `--artifact PATH` for each public ZIP, wheel, PKG
+and Windows EXE. Add `--windows-zip PATH` with the EXE's exact embedded
+ZIP. Hosted Windows installer candidates must pass the check before CI uploads
+them. The hosted Linux and macOS Intel ZIP rehearsals also check their archives.
+The check inspects Git identities and recognized commit trailers, ZIP names/comments/extra fields,
+selected structured package metadata, Apple Installer metadata, and the
+native Windows executable outside its verified embedded ZIP. A finding
+identifies the commit role or artifact position without showing matched
+data. This check supplements full content, binary payload and history
+review. It does not attest package authenticity or scan every possible
+encoding or metadata format.

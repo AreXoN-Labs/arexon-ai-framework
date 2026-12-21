@@ -61,6 +61,47 @@ Clean OS setup, Finder setup with automatic opt-in, real TUI conversation
 resume through a shared daemon, and complete removal of automatic project
 bindings remain release-gate checks. See the [user guide](../user/codex-project.md#installer-opt-in-development-candidate).
 
+### Native startup and shared server follow-up
+
+An operator opened an empty standalone directory on macOS arm64 with ordinary
+`codex` (CLI 0.179.0). Codex started without a trust prompt. The project was not
+registered and `/mcp` did not show AreXoN. A fresh native stdio connection
+and a read-only request to the active shared server both showed no exact
+project trust, no AreXoN MCP server and no effective legacy `approval`
+key for the directory. A read-only native App Server connection received a
+retained startup warning about the removed setting. The project, trust
+settings and daemon were left intact.
+
+A separate macOS arm64 ZIP rehearsal at `899cc46` showed INACTIVE in an
+empty unmarked directory and in a new Git checkout. Only the checkout
+offered native trust. The operator accepted it in Codex and reopened the
+same folder. The first terminal output showed ACTIVE and the registry
+contained one enabled native profile with memory off. No AreXoN enrollment
+command or model message was needed. This verifies the isolated startup
+journey; full clean-system acceptance still requires its own test.
+
+A synthetic native Unix App Server session explicitly resumed a known
+thread and returned `arexon_support` in the native MCP inventory.
+Rehydration of earlier messages was not visible, so conversation-content
+restoration remains **NOT_RUN**. No model turn ran.
+
+The clean-system sequence now requires both empty unmarked folder startup and a
+separate native trust-and-reopen trial. Record the startup notice before any
+model turn. Check exact native configuration admission and the owned MCP
+handshake before accepting an ACTIVE status. Keep this trial separate from
+an installer fixture that seeds trust in advance.
+
+### PKG metadata privacy
+
+The two macOS PKGs at `367efc78` matched the logical files in their verified
+ZIPs. Each component payload also carried AppleDouble entries containing
+`com.apple.provenance`. Each observed value occupied 11 bytes, and the same
+opaque value appeared in both packages. The inspection found no path or
+cleartext identity in those values. That observation does not authorize
+redistribution of a build-host correlation identifier. The publication
+checker flags these entries without logging the values. Recheck a clean
+distribution build before offering native PKGs.
+
 ## Observed performance
 
 On the retained CPython 3.14.11 MacBook, the same two-day scope admitted 326
