@@ -96,3 +96,9 @@ owned application and the current runtime pass C09 admission. The maintenance
 entry is retained outside the downloaded package. Hosted syntax, EXE
 self-check and private NTFS state tests do not establish an interactive desktop
 or clean installation qualification.
+
+
+Hosted ZIP rehearsals on macOS Intel and Linux arm64 exercise installation,
+one-time shell opt-in, forwarding to a test executable and standard removal.
+They record NOT_RUN if the standard runner cannot retain the storage reserve.
+A fixture command does not qualify native Codex trust or desktop first use.
