@@ -311,6 +311,45 @@ def launch_directory(arguments, current_directory):
     return (current_directory/Path(path or '.').expanduser()).resolve(strict=True)
 
 
+@contextmanager
+def _native_reply_reader(stream):
+    fd = stream.fileno()
+    if os.name == 'nt':
+        # Windows selectors cannot watch a standard anonymous subprocess pipe.
+        import msvcrt
+        from ctypes import wintypes
+
+        pipe = wintypes.HANDLE(msvcrt.get_osfhandle(fd))
+        peek = ctypes.WinDLL('kernel32', use_last_error=True).PeekNamedPipe
+        count = wintypes.DWORD()
+        peek.argtypes = (wintypes.HANDLE, wintypes.LPVOID, wintypes.DWORD,
+                         ctypes.POINTER(wintypes.DWORD), ctypes.POINTER(wintypes.DWORD),
+                         ctypes.POINTER(wintypes.DWORD))
+        peek.restype = wintypes.BOOL
+
+        def read(deadline):
+            while (remaining := deadline-time.monotonic()) > 0:
+                if not peek(pipe,None,0,None,ctypes.byref(count),None):
+                    raise ctypes.WinError(ctypes.get_last_error())
+                if count.value:
+                    return os.read(fd,min(count.value,65536))
+                time.sleep(min(remaining,0.01))
+            raise TimeoutError('Codex configuration read timed out')
+
+        yield read
+        return
+
+    with selectors.DefaultSelector() as selector:
+        selector.register(stream,selectors.EVENT_READ)
+
+        def read(deadline):
+            if not selector.select(max(0,deadline-time.monotonic())):
+                raise TimeoutError('Codex configuration read timed out')
+            return os.read(fd,65536)
+
+        yield read
+
+
 def read_native_config(executable, cwd, control):
     """Query the local native App Server without starting a thread or model."""
     environment = dict(os.environ,CODEX_HOME=str(control))
@@ -318,23 +357,23 @@ def read_native_config(executable, cwd, control):
     with subprocess.Popen([executable,'app-server','--listen','stdio://'],cwd=cwd,env=environment,
                           stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL) as child:
         try:
-            with selectors.DefaultSelector() as selector:
-                selector.register(child.stdout, selectors.EVENT_READ)
+            with _native_reply_reader(child.stdout) as read:
                 pending = bytearray()
 
                 def request(method, arguments, identifier=None):
                     payload = dict(method=method,params=arguments)
                     if identifier is not None:
                         payload['id'] = identifier
-                    child.stdin.write((json.dumps(payload)+'\n').encode())
+                    encoded = (json.dumps(payload)+'\n').encode()
+                    if os.name == 'nt' and len(encoded)>1024:
+                        raise ValueError('Windows Codex probe path is too long')
+                    child.stdin.write(encoded)
                     child.stdin.flush()
                     if identifier is None:
                         return
                     while time.monotonic() < deadline:
                         while b'\n' not in pending:
-                            if not selector.select(max(0,deadline-time.monotonic())):
-                                raise TimeoutError('Codex configuration read timed out')
-                            data = os.read(child.stdout.fileno(),65536)
+                            data = read(deadline)
                             if not data or len(pending)+len(data) > 4*LIMIT:
                                 raise ValueError('Invalid native Codex response')
                             pending.extend(data)
@@ -349,12 +388,14 @@ def read_native_config(executable, cwd, control):
                 request('initialized',{})
                 return request('config/read',{'cwd':str(cwd),'includeLayers':True},2)
         finally:
-            child.stdin.close()
             try:
-                child.wait(timeout=0.25)
-            except subprocess.TimeoutExpired:
-                child.kill()
-                child.wait(timeout=1)
+                child.stdin.close()
+            finally:
+                try:
+                    child.wait(timeout=0.25)
+                except subprocess.TimeoutExpired:
+                    child.kill()
+                    child.wait(timeout=1)
 
 
 def exact_trust(result, root):
@@ -448,7 +489,7 @@ def enroll_for_launch(home, app, adapter, delivery, arguments):
             binding = scope.durable_identity()
             for location in dict.fromkeys((directory,root)):
                 if not exact_trust(read_native_config(value['codex'],location,value['codex_home']),root):
-                    return
+                    raise PermissionError("Codex has not approved the exact project root")
             scope.check()
             if settings(home) != value:
                 return

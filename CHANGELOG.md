@@ -6,6 +6,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Check outgoing commit identities and installer metadata for private identifiers.
+- Report deferred automatic enrollment when native Codex has not approved the exact project.
+- Add a bounded native Codex configuration probe for Windows subprocess pipes.
+  Windows automatic enrollment still requires its launcher and project configuration adapter.
+
 - Add installer opt-in to scoped automatic Codex enrollment on supported POSIX
   hosts, with effective folder trust checks, a stable MCP endpoint and retained
   project data when automatic integration is disabled or removed.

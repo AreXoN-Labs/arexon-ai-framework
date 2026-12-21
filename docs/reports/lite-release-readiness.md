@@ -61,6 +61,25 @@ Clean OS setup, Finder setup with automatic opt-in, real TUI conversation
 resume through a shared daemon, and complete removal of automatic project
 bindings remain release-gate checks. See the [user guide](../user/codex-project.md#installer-opt-in-development-candidate).
 
+### Native startup and shared server follow-up
+
+An operator opened an empty standalone directory on macOS arm64 with ordinary
+`codex` (CLI 0.179.0). Codex started without a trust prompt. The project was not
+registered and `/mcp` did not show AreXoN. A fresh native stdio connection
+and a read-only request to the active shared server both showed no exact
+project trust, no AreXoN MCP server and no effective legacy `approval`
+key for the directory. These configuration reads
+do not explain the earlier warning displayed by that terminal. The empty-folder flow
+remains **PARTIAL**. The project, trust settings and daemon were left intact.
+
+A separate synthetic macOS arm64 user environment exercised
+`codex resume --last` through an isolated native Unix App Server.
+The terminal loaded the AreXoN entry and `arexon_support` via
+`/mcp verbose`. Actual rehydration of the earlier message history was
+not visible in that trial. This confirms shared-server MCP visibility
+and keeps representative conversation restoration **NOT_RUN**. No model
+turn ran.
+
 ## Observed performance
 
 On the retained CPython 3.14.11 MacBook, the same two-day scope admitted 326

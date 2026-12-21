@@ -73,6 +73,11 @@ show session and MCP activity without sending requests to an AI model.
 - Missing MCP entry after enrollment? Verify the exact folder's native trust
   and reopen or refresh the client as described in the
   [discovery guide](../user/codex-project.md#native-project-discovery-preview).
+  An empty directory without a project marker may open without a trust prompt.
+  Codex can work there while automatic AreXoN enrollment remains deferred.
+  When the directory becomes a project, approve its exact scope in Codex and
+  open it again with ordinary `codex`. Do not trust a parent folder just to
+  enroll an unrelated project.
 - Tool state unclear? Check `/mcp verbose`, including the registered tool list
   and runtime connection status.
 - Need a native session? Use the

@@ -187,16 +187,17 @@ class AutomaticCodexTests(unittest.TestCase):
         mock_delivery.start()
         self.addCleanup(mock_delivery.stop)
         def attempt(*args):
-            self.integration.enroll_for_launch(self.home,self.root/'app',ROOT,self.delivery,list(args))
+            return self.integration.enroll_for_launch(self.home,self.root/'app',ROOT,self.delivery,list(args))
         directory = Path.cwd()
         self.addCleanup(os.chdir,directory)
         os.chdir(self.project)
         with patch.object(self.integration,'read_native_config',return_value={'config':{},'layers':[]}) as probe:
-            attempt()
+            with self.assertRaisesRegex(PermissionError,'exact project root'):
+                attempt()
             probe.assert_called_once()
         with patch.object(self.integration,'read_native_config',side_effect=AssertionError('unexpected probe')):
-            attempt('-c','projects.test.trust_level="untrusted"')
+            self.assertIsNone(attempt('-c','projects.test.trust_level="untrusted"'))
             with patch.dict(os.environ, {'AREXON_NATIVE_ONLY':'1'}):
-                attempt()
+                self.assertIsNone(attempt())
         self.assertFalse((self.project/'.codex').exists())
         self.assertFalse((self.home/'projects.json').exists())

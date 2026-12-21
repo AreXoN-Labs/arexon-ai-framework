@@ -145,7 +145,10 @@ advertised platform. Ordinary Codex remains the primary entry point.
 
 The POSIX installer adapter adds an opt-in shell entry for ordinary local
 launches. Native SessionStart discovery remains advisory. An identity-bound
-Windows enrollment adapter and clean installer journeys remain release gates.
+Windows enrollment and clean installer journeys remain release gates.
+Installer artifact metadata and outgoing Git identities are checked before
+candidate publication. The readiness record tracks the native empty-folder
+and shared App Server evidence separately from clean-system acceptance.
 
 Native project discovery preview uses the existing registry and optional
 project memory. Qualify per-operation scope, move/rebind and rollback against
