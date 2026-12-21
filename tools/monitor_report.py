@@ -363,7 +363,7 @@ def _session_paths(root, since, until):
     # Archived rollouts use a flat directory. Scope is confirmed by their header.
     yield from root.glob('rollout-*.jsonl*')
     if since is None or until is None or (until - since).days > 31:
-        yield from root.glob('[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]/rollout-*.jsonl')
+        yield from root.glob('[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]/rollout-*.jsonl*')
         return
     # Folder dates are in local time. Preserve the adjacent UTC-boundary days
     # while avoiding directory scans outside a bounded report window.

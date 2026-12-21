@@ -379,6 +379,10 @@ class RegisteredMonitorTests(unittest.TestCase):
             self.assertEqual(report['coverage']['status'],'PARTIAL')
             self.assertEqual(report['coverage']['compressed_native_archives'],2)
             self.assertFalse(report['scanned_projects'])
+        for bounds in ({},dict(since=date(2026,1,1),until=date(2026,12,30))):
+            broad=monitor.inspect_registered_logs(self.projects,log_root=self.logs,observer=observer,**bounds)
+            self.assertEqual(broad['coverage']['compressed_native_archives'],2)
+            self.assertEqual(broad['coverage']['status'],'PARTIAL')
 
     def test_flat_archives_have_header_scope_and_do_not_mix_duplicates(self):
         thread=self.write(1,self.parent)
