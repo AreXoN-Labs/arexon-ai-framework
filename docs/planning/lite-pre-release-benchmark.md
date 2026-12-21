@@ -183,7 +183,9 @@ current fact, its exact citation and the obsolete fact's `STALE` status.
 The obsolete text must be absent from the returned packet and final answer.
 An answer obtained solely from file reads does not establish MCP use. This
 single-thread proof requires separate owner authorization and cannot establish
-spontaneous adoption, comparative savings or the full benchmark result.
+spontaneous adoption, comparative savings or the full benchmark result. The
+[controlled proof](../reports/lite-three-arm-pilot.md#controlled-cited-memory-proof)
+passed in one approved thread.
 
 ## Offline intake and evaluator contract
 

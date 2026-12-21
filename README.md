@@ -22,10 +22,13 @@ small difference in the behavioral quality checks. Lite keeps task execution in 
 a source of focused help.
 
 A trusted project can request a bounded packet of required guidance and
-relevant optional material from the 840-resource library. Source-cited memory,
-specialists and reviews are available when the task calls for them. The
-monitor reads native session evidence without requesting model turns. A user
-can continue directly in Codex when optional support is unavailable.
+relevant optional material from the 840-resource library. The local selector
+routes requests through LIGHT, SMART or DEEP. The optional memory returns
+source-checked facts and suppresses stale content. A controlled Codex trial
+confirmed delivery and use of a current citation. The monitor reads native
+session evidence without requesting model turns. Codex remains available
+when optional support is unavailable.
+[Controlled memory and context evidence](docs/reports/lite-three-arm-pilot.md#controlled-cited-memory-proof)
 
 Lite reduces execution overhead rather than available capabilities. This
 describes the design of the reviewed Lite build. Configuration and platform
@@ -35,7 +38,7 @@ limits still apply, and the published BP03 package predates Lite. See the
 | In an existing Codex project | Native Codex | Codex with ECC | Codex with AreXoN Lite |
 | --- | --- | --- | --- |
 | Execution and guidance | Codex owns execution, approvals and native project guidance. | ECC adds configurable guidance and integrations on the chosen client. | Codex keeps execution and approvals. AreXoN adds bounded local selection, optional cited memory and passive telemetry. |
-| Evidence baseline | Codex CLI 0.179.0 for the retained macOS observations. | ECC 2.2.3, configured per fixture. | Local macOS 0.1.0a9 and separate reviewed development source. |
+| Evidence baseline | Codex CLI 0.179.0 for the retained macOS observations. | ECC 2.2.3, configured per fixture. | Local macOS a10 development candidate, with scope pinned to each reported trial. |
 
 [Architecture and measured results](docs/architecture/arexon-lite.md) · [Detailed technical comparison and evidence](docs/architecture/codex-ecc-lite-comparison.md) · [Multi-client readiness assessment](docs/architecture/multi-client-readiness.md) · [Isolated MCP pilot](docs/user/claude-mcp-pilot.md)
 
@@ -45,7 +48,7 @@ limits still apply, and the published BP03 package predates Lite. See the
 | --- | --- |
 | Published pre-release | [`v0.1.0-alpha.3`](https://github.com/AreXoN-Labs/arexon-ai-framework/releases/tag/v0.1.0-alpha.3), Python package `0.1.0a3`. Installable BP01–BP03 build with runtime inspection and supplied skill and agent metadata. |
 | Development | `0.1.0a10.dev0` is the development base. The local builder adds a source label and records the exact wheel and source digests. The [Lite review stack](docs/reports/public-status.md#version-channels) includes project-local Codex support, the 840-entry catalog, optional cited memory and passive telemetry. |
-| Verified local installation | A controlled macOS arm64 installation of Lite `0.1.0a10.dev0+g8eda4013d72c`. The accepted `0.1.0a9` installation remains the pinned rollback target. [Local rollout evidence](docs/reports/public-status.md#controlled-local-a10-rollout) |
+| Verified local installation | A controlled macOS arm64 installation of Lite `0.1.0a10.dev0+gf72094e5b0b5`. The earlier a10 build `0.1.0a10.dev0+g8eda4013d72c` is the immediate rollback target. The a9 installation is also retained. [Local rollout evidence](docs/reports/public-status.md#controlled-local-a10-rollout) |
 
 GitHub Releases is the source for published archives. There is no stable
 release, and the published BP03 package predates Lite. For available behavior
@@ -84,7 +87,7 @@ macOS Intel, Windows x64, and Linux x64 and arm64 development packages. See the
 [qualification record](docs/reports/lite-release-readiness.md) for what was
 verified on hosted runners, what was checked on macOS, and the remaining
 public release gates. The [pilot evidence](docs/reports/lite-three-arm-pilot.md)
-records one three-arm task and the limits of its treatment evidence.
+records the three-arm runs, the controlled memory proof and the limits of those observations.
 
 The [macOS arm64 guide](docs/user-guide/macos-lite-delivery.md) describes the
 guided ZIP and authenticated one-command Terminal intake. Both use the same

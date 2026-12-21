@@ -162,8 +162,8 @@ model execution. The [completed pilot](docs/reports/lite-three-arm-pilot.md)
 records the three outcomes, including the later interactive run with successful
 Lite MCP delivery. The [scoped candidate screen](docs/planning/lite-pre-release-benchmark.md#scoped-candidate-screen)
 covered nine sessions. The three Lite sessions used native work without MCP.
-A follow-up separates natural use from a controlled proof of cited memory,
-which awaits separate authorization.
+One separately approved [controlled proof of cited memory](docs/reports/lite-three-arm-pilot.md#controlled-cited-memory-proof)
+passed. Natural adoption and comparative efficiency remain open.
 Publisher authentication and clean-system
 qualification remain release gates. [Architecture and evidence](docs/reports/public-status.md#lite-execution)
 The [SM-01 report](docs/reports/sm01-local-qualification.md) tracks the remaining

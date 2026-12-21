@@ -1,23 +1,28 @@
 # Lite release-readiness evidence
 
-The scope is the first public Lite release built on the existing local a10
-architecture. The installer evidence uses the development artifacts from
-[PR #41](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/41). Their Git
-revisions and checksums identify the test artifacts. They are unsigned
-qualification candidates and are not an official release.
+The current unsigned qualification set contains five ZIPs, two PKGs and one
+Windows EXE. The macOS and Linux packages use
+[`f72094e`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/f72094e5b0b5b0e106f87a9a7a801e4fb0b53db9)
+as their build revision. The Windows ZIP and EXE use
+[`381a75d`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/381a75d21a5eb8f0d506e56bdcd7d22c3cfa1a71)
+from the hosted pull request job. Both commits have Git tree
+`e9de2ecaa7df9b8f4fe2ff33217512962ec961d4`. Package manifests retain the
+actual build identities. Each wheel retains the same 840 distinct catalog
+IDs, and the Windows package payload matches after accounting for the
+source-derived version string and wheel metadata.
 
 | Area | Status | Evidence and remaining scope |
 | --- | --- | --- |
-| Installer artifacts | PARTIAL | The five ZIPs, two PKGs and one Windows EXE were verified against their recorded checksums. Every wheel has the same 840 distinct catalog IDs. Each expanded PKG wheel matches its ZIP wheel, and the Windows EXE contains the exact verified ZIP. |
-| macOS arm64 | PARTIAL | The existing ZIP passed startup, local MCP negotiation and support, standard removal with data preserved, reinstall, rejection of a stale removal confirmation, and removal limited to owned artifacts in an isolated user directory. The test reused the retained CPython. Clean-system graphical install and uninstall remain NOT_RUN. |
-| macOS Intel | NOT_RUN | PKG and ZIP inventories verified. Native runtime, client and full graphical lifecycle need an Intel environment. |
-| Windows x64 | PARTIAL | [Hosted NTFS lifecycle](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/50688824686/job/156411055799) passed install, guarded update, rollback and standard removal with user data preserved. Interactive Windows Settings and complete data-removal qualification remain NOT_RUN. The installer reports missing or unsuitable Python/SQLite. Automatic provisioning is not implemented for this candidate. |
-| Linux x64 | PARTIAL | [Hosted ZIP intake](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/50689423321/job/156412981334) passed install and retained standard uninstaller with data preserved. Native client, update/rollback and complete removal were not independently exercised in that run. |
-| Linux arm64 | NOT_RUN | ZIP integrity and architecture identifier verified. Native lifecycle needs an arm64 environment. |
-| Project support | PARTIAL | Existing local pilot status and passive native usage were inspected without activating other profiles. Support remains optional. Explicit memory and project-scoped approval are described in the [user guides](../user-guide/usage.md), with no new activation required for the release checks. |
-| Dashboard | PASS for local generation | The retained a10 launcher produced private HTML from bounded real native logs into a separate destination. Coverage stayed PARTIAL. Cached input remains a subset of input, auxiliary sessions are separate, and unknown values retain their own representation. |
-| Benchmark preparation | PASS for offline intake | The [protocol](../planning/lite-pre-release-benchmark.md) defines seven cases, 21 treatment slots and 24 primary sessions. Native log collection and automated checks over independently supplied facts passed inert tests. The [three-arm pilot](lite-three-arm-pilot.md) ran and remains PARTIAL after a cancelled Lite MCP request. The full model comparison is NOT_RUN. |
-| Public release | BLOCKED | The public publisher identity, detached artifact authentication and clean-system workflow are separate gates. The release channel requires owner approval. |
+| Package integrity | PASS | Eight packages verified against their recorded checksums. The 26 distribution files in each expanded PKG match its ZIP, including all setup and uninstall entry points. The Windows EXE contains the exact verified ZIP. |
+| macOS arm64 | PARTIAL | The actual candidate ZIP passed installation, a missing-adapter denial before activation, update, rollback, standard removal with data preserved, reinstall with cited memory retained, stale confirmation rejection, and complete removal scoped to owned files. This used an isolated user directory and a retained CPython on an existing Mac. Clean-system and production graphical lifecycle remain NOT_RUN. |
+| macOS Intel | NOT_RUN for native lifecycle | PKG and ZIP inventories verified. Native runtime, client and a full graphical lifecycle need an Intel environment. |
+| Windows x64 | PARTIAL | [Hosted NTFS lifecycle and EXE self-check](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/50771898388/job/156676398351) passed installation, guarded update, rollback and standard removal with data preserved. Interactive Windows Settings and complete data removal remain NOT_RUN. The installer reports missing or unsuitable Python/SQLite. Automatic provisioning is outside this candidate's scope. |
+| Linux x64 | PARTIAL | The [hosted ZIP lifecycle](https://github.com/AreXoN-Labs/arexon-ai-framework/actions/runs/50771898388/job/156676398987) used the equivalent source tree and passed installation and retained standard uninstaller with data preserved. Native client, update/rollback and complete removal were not independently exercised in that run. |
+| Linux arm64 | NOT_RUN for native lifecycle | ZIP integrity and the architecture identifier were verified. Native lifecycle needs an arm64 environment. |
+| Project support | PASS for the checked local scope | Three existing profiles were verified after the controlled macOS arm64 update without new model turns. [Result and remaining qualification](public-status.md#controlled-a10-follow-up) |
+| Dashboard | PASS for local generation | The retained launcher generated a private HTML report against the new selected version. Telemetry coverage stayed PARTIAL. Cached input remains a subset of input and unknown values retain their own representation. |
+| Benchmark preparation | PASS for offline intake | The [protocol](../planning/lite-pre-release-benchmark.md) defines the acceptance checks. One [controlled memory proof](lite-three-arm-pilot.md#controlled-cited-memory-proof) confirmed delivery and use. Comparative memory and the full model comparison remain open. |
+| Public release | BLOCKED | Publisher identity, detached artifact authentication and clean-system workflow checks remain separate gates. The release channel requires owner approval. |
 
 ## Observed performance
 
