@@ -85,7 +85,11 @@ if ($Delivery -and $proof.installedSelectorPresent) {
     } else { $proof.liveConfiguration = 'UNAVAILABLE' }
 }
 # CreateNew prevents overwriting an observation. Never serialize the raw native reply.
-$stream = [IO.File]::Open($Output,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+$provider = $null
+$driveInfo = $null
+$resolvedOutput = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output,[ref]$provider,[ref]$driveInfo)
+if ($provider.Name -ne 'FileSystem') { throw 'Choose a local filesystem evidence file.' }
+$stream = [IO.File]::Open($resolvedOutput,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
 try {
     $bytes = [Text.UTF8Encoding]::new($false).GetBytes(($proof | ConvertTo-Json -Depth 5) + [Environment]::NewLine)
     $stream.Write($bytes,0,$bytes.Length)
