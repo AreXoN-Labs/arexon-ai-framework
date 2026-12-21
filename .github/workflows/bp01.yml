@@ -154,3 +154,91 @@ jobs:
           path: .local/bp01-ci/artifacts/
           if-no-files-found: error
           retention-days: 30
+
+  portable-installer:
+    name: portable installer / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15-intel, target: macos, architecture: x86_64}
+          - {os: ubuntu-24.04-arm, target: linux, architecture: aarch64}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14.11'
+          check-latest: false
+      - name: Admit available space and verify native architecture
+        id: host
+        shell: bash
+        env:
+          ARCHITECTURE: ${{ matrix.architecture }}
+        run: |
+          set -eu
+          test "$(uname -m)" = "$ARCHITECTURE"
+          python -I -S -B - "$RUNNER_TEMP" "$GITHUB_OUTPUT" <<'PYCODE'
+          import shutil,sys
+          from pathlib import Path
+          enough = shutil.disk_usage(sys.argv[1]).free >= 30*1024**3 + 1024**3
+          with Path(sys.argv[2]).open('a') as output:
+              output.write(f"ready={'true' if enough else 'false'}\n")
+          if not enough:
+              print('NOT_RUN: isolated installer and its build would breach the native storage floor.')
+          PYCODE
+      - name: Prepare temporary native CPython and SQLite
+        if: steps.host.outputs.ready == 'true'
+        shell: bash
+        run: python -I -S -B tools/hosted_sqlite_runtime.py --work-dir "$RUNNER_TEMP/arexon-portable-runtime" --github-env "$GITHUB_ENV"
+      - name: Rehearse ZIP installation, opt-in and clean native fallback
+        if: steps.host.outputs.ready == 'true'
+        shell: bash
+        env:
+          PLATFORM: ${{ matrix.target }}
+          ARCHITECTURE: ${{ matrix.architecture }}
+        run: |
+          set -eu
+          unset LD_LIBRARY_PATH
+          umask 077
+          out="$RUNNER_TEMP/arexon-portable-installer"
+          mkdir "$out" "$out/home" "$out/native"
+          export HOME="$out/home" AREXON_PYTHON="$BP04_PYTHON" SHELL=/bin/bash
+          export CODEX_HOME="$HOME/.codex" PATH="$out/native:$PATH"
+          printf '%s\n' '#!/bin/sh' 'printf "%s\n" "fixture Codex"' > "$out/native/codex"
+          chmod 700 "$out/native/codex"
+          printf '%s\n' '# original synthetic shell configuration' > "$HOME/.bash_profile"
+          cp "$HOME/.bash_profile" "$out/profile-before"
+          "$BP04_PYTHON" -I -S -B tools/build.py --backend-wheel "$BP04_BUILD_BACKEND" --work-dir "$out/build" --payload-profile daily-local > "$out/build.json"
+          "$BP04_PYTHON" -I -S -B tools/build_macos_delivery.py --artifact "$out/build.json" --platform "$PLATFORM" --architecture "$ARCHITECTURE" --output "$out/setup.zip"
+          "$BP04_PYTHON" -I -S -B -m zipfile -e "$out/setup.zip" "$out/intake"
+          case "$PLATFORM" in
+            macos)
+              kit="$out/intake/AreXoN Lite macOS $ARCHITECTURE"
+              state="$HOME/arexon-rehearsal"
+              driver="$kit/adapter/tools/macos_delivery.py"
+              "$BP04_PYTHON" -I -S -B "$driver" --state-dir "$state" --rehearsal install --automatic-codex
+              ;;
+            linux)
+              kit="$out/intake/AreXoN Lite Linux $ARCHITECTURE"
+              state="$HOME/.local/share/arexon-lite"
+              driver="$kit/adapter/tools/macos_delivery.py"
+              sh "$kit/setup.sh" install --automatic-codex
+              ;;
+            *) exit 2 ;;
+          esac
+          printf '%s\n' 'preserve the user state' > "$state/user-canary.txt"
+          selected=$(bash --noprofile --norc -c '. "$HOME/.bash_profile"; command -v codex; codex --version')
+          test "$selected" = "$(printf '%s\n%s' "$state/codex-bin/codex" 'fixture Codex')"
+          test "$( "$BP04_PYTHON" -I -S -B "$driver" --state-dir "$state" automatic-codex status )" = Enabled
+          "$BP04_PYTHON" -I -S -B "$driver" --state-dir "$state" uninstall --confirm
+          test ! -e "$state/active.json"
+          test "$(cat "$state/user-canary.txt")" = 'preserve the user state'
+          test "$( "$state/codex-bin/codex" --version )" = 'fixture Codex'
+          cmp "$out/profile-before" "$HOME/.bash_profile"
+          test "$(bash --noprofile --norc -c '. "$HOME/.bash_profile"; command -v codex')" = "$out/native/codex"
+          echo 'PASS: native architecture ZIP, opt-in, fixture forwarding, and standard removal with user data preserved.'
+          echo 'NOT_RUN: actual native Codex trust dialogs, clean desktop and release signing.'
