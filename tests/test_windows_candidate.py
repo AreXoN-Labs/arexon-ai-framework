@@ -33,7 +33,9 @@ class NativePublicationTests(unittest.TestCase):
         self.addCleanup(sys.path.pop,0)
         from arexon.state import _windows_backend
 
-        scratch = tempfile.TemporaryDirectory()
+        # Match the hosted installer and SQLite harness volume. The Windows
+        # default user TEMP can be on a different drive with a smaller reserve.
+        scratch = tempfile.TemporaryDirectory(dir=os.environ.get('RUNNER_TEMP'))
         self.addCleanup(scratch.cleanup)
         backend = _windows_backend()
         parent = backend.directory(Path(scratch.name).resolve(), False)
@@ -80,6 +82,35 @@ class NativePublicationTests(unittest.TestCase):
             host.replace(b'{"app":"candidate"}', b'{"previous":"first"}', on_event=reject)
         self.assertEqual(self.control.read_bytes(), before)
         self.assertFalse(any(self.control.parent.glob('candidate-stage-*')))
+
+
+    def test_project_registry_is_atomic_and_independent_from_c09(self):
+        registry_source = SOURCE.with_name('project_registry.py')
+        registry_spec = importlib.util.spec_from_file_location('native_project_registry',registry_source)
+        registry_module = importlib.util.module_from_spec(registry_spec)
+        registry_spec.loader.exec_module(registry_module)
+        registry = registry_module.Registry(self.control.parent/'projects.json')
+        self.assertEqual(registry.read(),[])
+        with self.session() as selector:
+            added = registry.add('sample','Sample project',self.control.parent)
+            self.assertEqual(registry.read(),[added])
+            self.assertEqual(selector.observed(),(b'{"app":"previous"}',None))
+        with registry.edit():
+            with self.assertRaises(OSError):
+                registry.add('blocked','Conflicting writer',self.control.parent)
+        # Compare a project spelling which differs only in the directory case.
+        alternate = {**added,'id':'duplicate','project':added['project'].upper()}
+        with self.assertRaises(ValueError):
+            registry.validate([added,alternate])
+        with self.assertRaises(RuntimeError):
+            with registry.edit() as entries:
+                entries.clear()
+                raise RuntimeError('do not publish')
+        self.assertEqual(registry.read(),[added])
+        replacement_root = self.control.parent/'next-project'
+        replacement_root.mkdir()
+        second = registry.add('second','Second project',replacement_root)
+        self.assertEqual(registry.read(),[added,second])
 
 
 if __name__ == '__main__':

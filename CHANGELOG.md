@@ -6,6 +6,7 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Route the private Windows project registry through the shared guarded NTFS file publisher without changing C09 selector and rollback data.
 - Build native macOS setup payloads without copying host filesystem metadata.
 - Audit author and committer fields in the incoming PR and actual protected main publication ranges.
 

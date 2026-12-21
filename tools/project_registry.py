@@ -2,7 +2,6 @@
 
 import argparse
 from contextlib import ExitStack, contextmanager
-import fcntl
 import hashlib
 import json
 import os
@@ -17,13 +16,23 @@ import tempfile
 import tomllib
 from uuid import uuid4
 
+if os.name == 'nt':
+    from importlib.util import module_from_spec, spec_from_file_location
+
+    _spec = spec_from_file_location('registry_ntfs',Path(__file__).with_name('windows_candidate.py'))
+    _ntfs = module_from_spec(_spec)
+    _spec.loader.exec_module(_ntfs)
+    ProjectRegistryFile = _ntfs.ProjectRegistryFile
+else:
+    import fcntl
+
+
 LIMIT = 256 * 1024
 MODES = ('session', 'native', 'delegated', 'deferred')
 
 
 def require_space(directory, peak):
-    disk = os.statvfs(directory)
-    if disk.f_bavail*disk.f_frsize - (13*peak+9)//10 < 30*2**30:
+    if shutil.disk_usage(directory).free - (13*peak+9)//10 < 30*2**30:
         raise ValueError('The destination would fall below 30 GiB free')
 
 
@@ -45,6 +54,8 @@ class Registry:
             raise ValueError('Registry requires a private owner directory')
 
     def read(self):
+        if os.name == 'nt':
+            return self._decode(ProjectRegistryFile.read(self.path))
         self._parent()
         try:
             fd = os.open(self.path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
@@ -55,6 +66,11 @@ class Registry:
             if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_uid != os.getuid() or info.st_mode & 0o077:
                 raise ValueError('Registry requires a private owner file')
             raw = f.read(LIMIT+1)
+        return self._decode(raw)
+
+    def _decode(self, raw):
+        if raw is None:
+            return []
         if len(raw) > LIMIT:
             raise ValueError('Registry size limit')
         document = json.loads(raw)
@@ -80,13 +96,32 @@ class Registry:
                 or mode not in MODES or type(enabled) is not bool or enabled and mode != 'session'
                 or (enabled and (not isinstance(pin,str) or not re.fullmatch(r'[a-f0-9]{64}',pin)))
                 or (not enabled and pin is not None) or type(activated) is not bool or enabled and not activated
-                or key in identities or project in paths):
+                or key in identities or os.path.normcase(project) in paths):
                 raise ValueError('Invalid or duplicate project identity')
             identities.add(key)
-            paths.add(project)
+            paths.add(os.path.normcase(project))
+
+    def _encode(self, rows):
+        self.validate(rows)
+        raw = (json.dumps({'format':1,'projects':rows},ensure_ascii=False,indent=2)+'\n').encode()
+        if len(raw)>LIMIT:
+            raise ValueError('Registry size limit')
+        require_space(self.path.parent,len(raw)+4096)
+        return raw
 
     @contextmanager
     def edit(self, *, write=True):
+        if os.name == 'nt':
+            file = ProjectRegistryFile(self.path,initial=True)
+            try:
+                rows = self._decode(file.frame)
+                original = json.dumps(rows)
+                yield rows
+                if write and original != json.dumps(rows):
+                    file.publish(self._encode(rows))
+            finally:
+                file.close()
+            return
         self._parent()
         lock = self.path.with_name(self.path.name+'.lock')
         fd = os.open(lock, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
@@ -100,11 +135,7 @@ class Registry:
             yield rows
             if not write or original == json.dumps(rows):
                 return
-            self.validate(rows)
-            raw = (json.dumps({'format':1,'projects':rows},ensure_ascii=False,indent=2)+'\n').encode()
-            if len(raw)>LIMIT:
-                raise ValueError('Registry size limit')
-            require_space(self.path.parent,len(raw)+4096)
+            raw = self._encode(rows)
             staged = None
             try:
                 with tempfile.NamedTemporaryFile(dir=self.path.parent,prefix='.projects-',delete=False) as out:
