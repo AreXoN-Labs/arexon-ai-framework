@@ -6,6 +6,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Add installer opt-in to scoped automatic Codex enrollment on supported POSIX
+  hosts, with effective folder trust checks, a stable MCP endpoint and retained
+  project data when automatic integration is disabled or removed.
+
 - Record the first-release onboarding contract, including installer opt-in,
   ordinary Codex startup, native trust, project continuity and complete
   clean-system qualification for each advertised platform.

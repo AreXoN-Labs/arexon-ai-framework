@@ -327,7 +327,7 @@ def enroll_session(registry, key, name, path, *, bridge, adapter, app, executabl
     return entry
 
 
-def change_integration(registry, key, enable, *, bridge, adapter, app, executable, confirmed):
+def change_integration(registry, key, enable, *, bridge, adapter, app, executable, confirmed, transport=None):
     if not confirmed:
         raise ValueError('Explicit owner confirmation is required')
     with registry.edit() as rows:
@@ -346,21 +346,25 @@ def change_integration(registry, key, enable, *, bridge, adapter, app, executabl
             entry.update(activated=True, enabled=True, pin=pin)
             return 'ENABLED'
         current = bridge.inspect_registration(root)['registration']
+        if not enable and current == 'DISABLED' and not entry['activated']:
+            return 'DISABLED'
         if not enable and current == 'ENABLED':
             current_body = bridge.owned_server_block(root)
             values = tomllib.loads(current_body.decode())['mcp_servers'][bridge.NAME]
             args = values.get('args', [])
             if '--scope-origin' in args:
                 adapter.admit(app)
-                from arexon.policies import ProjectScope, durable_identity
+                from arexon.policies import ProjectScope
 
                 scope = ProjectScope(root)
                 try:
                     with scope.activate():
                         origin = Path(args[args.index('--scope-origin') + 1])
-                        pin = (durable_identity(os.fstat(scope.fd)), origin, registry.path, key)
+                        pin = (scope.durable_identity(), origin, registry.path, key)
                         desired = bridge._server_block(root,app,Path(adapter.__file__).absolute(),
                                                        '--memory' in args,binding=pin)
+                        if current_body != desired and transport is not None:
+                            desired = bridge._server_block(root,*transport,'--memory' in args,binding=pin)
                         require_space(root,4*1024*1024)
                         result = bridge.configure('disable',root,expected=desired,memory='--memory' in args)
                         if result['registration'] != 'DISABLED' or native_presence(executable,root,None) is not None:
@@ -428,17 +432,17 @@ def native_authorizer(path, key, bridge, scope, expected):
 
 
 def configure_native(registry, key, *, bridge, adapter, app, executable, confirmed, memory=False,
-                     destination=None, enrollment=None):
+                     destination=None, enrollment=None, transport=None):
     """Enable or rebind one explicitly selected native profile, retaining the existing registry schema."""
     if not confirmed:
         raise ValueError('Explicit owner confirmation is required')
     adapter.admit(app)
     try:
-        from arexon.policies import ProjectScope, durable_identity
+        from arexon.policies import ProjectScope
     except ImportError:
         raise ValueError('This admitted runtime does not support native project binding') from None
 
-    launcher = Path(adapter.__file__).absolute()
+    transport_app, launcher = transport or (app, Path(adapter.__file__).absolute())
     with ExitStack() as cleanup, registry.edit() as rows:
         if enrollment is None:
             row = Registry.get(rows, key)
@@ -458,7 +462,7 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
         scope = ProjectScope(root)
         try:
             with scope.activate():
-                observed_identity = durable_identity(os.fstat(scope.fd))
+                observed_identity = scope.durable_identity()
                 if enrollment is not None and observed_identity != expected_identity:
                     raise ValueError('Project identity changed since discovery')
                 origin = old
@@ -474,7 +478,7 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                     if not origin.is_absolute() or '..' in origin.parts:
                         raise ValueError('Invalid previous project origin')
                     memory = '--memory' in args
-                    before = bridge._server_block(old, app, launcher, memory,
+                    before = bridge._server_block(old, transport_app, launcher, memory,
                                 binding=(observed_identity, origin, registry.path, key))
                 state = root / '.arexon-session/memory'
                 retained_memory = memory and any(os.path.lexists(state / name)
@@ -493,7 +497,7 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                         earlier = Path(args[args.index('--scope-origin') + 1])
                         if not earlier.is_absolute() or '..' in earlier.parts:
                             continue
-                        exact = bridge._server_block(root, app, launcher, '--memory' in args,
+                        exact = bridge._server_block(root, transport_app, launcher, '--memory' in args,
                                     binding=(observed_identity, earlier, registry.path, key))
                         if body == exact:
                             origins.add(earlier)
@@ -508,7 +512,7 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                     _verify_retained_memory(adapter, root, state)
                 require_space(root,4*1024*1024)
                 pin = (observed_identity, origin, registry.path, key)
-                desired = bridge._server_block(root, app, launcher, memory, binding=pin)
+                desired = bridge._server_block(root, transport_app, launcher, memory, binding=pin)
                 expected = tomllib.loads(desired.decode())['mcp_servers'][bridge.NAME]
                 if row['activated'] and destination is None:
                     # An activated legacy row may predate scoped admission. Do
@@ -544,7 +548,7 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                             recovery = ProjectScope(root)
                             try:
                                 with recovery.activate():
-                                    if durable_identity(os.fstat(recovery.fd)) != observed_identity:
+                                    if recovery.durable_identity() != observed_identity:
                                         raise ValueError('Project moved again. Inspect its owned registration.')
                                     bridge.rollback_registration(root, operation, original_config, before, desired)
                             finally:
@@ -577,7 +581,7 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                             recovery = ProjectScope(root)
                             try:
                                 with recovery.activate():
-                                    if durable_identity(os.fstat(recovery.fd)) != expected_identity:
+                                    if recovery.durable_identity() != expected_identity:
                                         raise ValueError('Project moved; inspect the owned MCP registration')
                                     outcome = bridge.configure('disable', root, expected=desired, memory=memory)
                                     if outcome['registration'] != 'DISABLED':
@@ -587,7 +591,7 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
 
                     cleanup.push(recover)
                 status = (dict(registration='ENABLED') if recovering else
-                          bridge.configure('enable', root, app=app, launcher=launcher, memory=memory,
+                          bridge.configure('enable', root, app=transport_app, launcher=launcher, memory=memory,
                                            binding=pin, replace=before, operation_id=operation))
                 if status['registration'] != 'ENABLED':
                     raise ValueError('Could not complete the owned MCP registration. Check project operation evidence.')
@@ -626,7 +630,7 @@ def _matches_native(actual, settings):
             and transport.get('cwd') == settings.get('cwd'))
 
 
-def inline_enroll(registry, path, identity, *, bridge, adapter, app, executable, confirmed):
+def inline_enroll(registry, path, identity, *, bridge, adapter, app, executable, confirmed, transport=None):
     if not confirmed:
         raise ValueError('Explicit owner confirmation is required')
     root = canonical(path)
@@ -637,7 +641,8 @@ def inline_enroll(registry, path, identity, *, bridge, adapter, app, executable,
     entry = dict(id=key, name=root.name[:120], project=str(root), mode='native',
                  enabled=False, pin=None, activated=False)
     return configure_native(registry, key, bridge=bridge, adapter=adapter, app=app,
-                            executable=executable, confirmed=confirmed, enrollment=(entry, tuple(identity)))
+                            executable=executable, confirmed=confirmed, enrollment=(entry, tuple(identity)),
+                            transport=transport)
 
 
 def notice_identity(info):
@@ -741,20 +746,15 @@ def launch_command(executable, entry, bridge, app, daily, *, plain=False,
     if resume is not None:
         if resume!='--last' and not re.fullmatch(r'[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}',resume):
             raise ValueError('Specify an exact native conversation ID or --last')
-        if not plain:
+        if not plain and entry['mode']!='native':
             raise ValueError('Resume an existing conversation with --plain to retain native project scope')
         command += ['resume',resume]
     command += ['--cd',str(root)]
+    if plain:
+        command += ['-c',f'mcp_servers.{bridge.NAME}={{enabled=false,command="/usr/bin/false"}}']
+        return command
     try:
-        if plain:
-            existing = native_presence(executable,root,None)
-            if existing is not None and existing['enabled']:
-                override = f'mcp_servers.{bridge.NAME}.enabled=false'
-                observed = native_presence(executable,root,override)
-                if observed is not None and observed['enabled']:
-                    raise ValueError('The effective AreXoN server is still enabled')
-                command += ['-c',override]
-        elif entry['mode'] == 'session' and entry['enabled']:
+        if entry['mode'] == 'session' and entry['enabled']:
             if app is None or entry['pin'] != consent_pin(bridge,root,app,daily):
                 raise ValueError('The installed profile changed; confirm activation again')
             if native_presence(executable,root,None) is not None:
@@ -763,8 +763,6 @@ def launch_command(executable, entry, bridge, app, daily, *, plain=False,
                 raise ValueError('The session profile requires its registry binding')
             command += ['-c',server_override(bridge,root,app,daily,(registry.path,entry['id']))]
     except (OSError,ValueError,TypeError,KeyError,ImportError,subprocess.SubprocessError):
-        if plain:
-            raise ValueError('Could not verify a clean AreXoN override. Inspect native MCP settings before resuming.') from None
         print('AreXoN: optional profile unavailable. Starting Codex with its native configuration.',
               file=sys.stderr)
     return command
@@ -774,6 +772,7 @@ def main(argv, adapter):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--registry',type=Path,required=True)
     parser.add_argument('--app',type=Path)
+    parser.add_argument('--delivery-root',type=Path,help=argparse.SUPPRESS)
     sub = parser.add_subparsers(dest='operation',required=True)
     sub.add_parser('list')
     sub.add_parser('status')
@@ -869,13 +868,19 @@ def main(argv, adapter):
                 entry = registry.get(registry.read(),args.id)
                 command = launch_command(executable,entry,bridge,app,adapter.__file__,plain=args.plain,
                                          resume='--last' if args.resume_last else args.resume,registry=registry)
+                if args.plain:
+                    return subprocess.call(command,cwd=entry['project'],env=dict(os.environ,AREXON_NATIVE_ONLY='1'))
                 return subprocess.call(command,cwd=entry['project'])
             if app is None and (args.operation!='disable' or registry.get(registry.read(),args.id)['mode']!='session'):
                 raise ValueError('Supply --app for the admitted installation')
+            transport = None
+            if args.delivery_root is not None and args.operation in ('enable','disable','native-enable','native-rebind'):
+                integration = adapter.load('registry_installed_transport',adapter.REPO/'tools/automatic_codex.py')
+                transport = integration.bound_transport(args.delivery_root,app,adapter.REPO,registry.path)
             if args.operation in ('native-enable','native-rebind'):
                 print(json.dumps(configure_native(registry, args.id, bridge=bridge, adapter=adapter,
                       app=app, executable=executable, confirmed=args.confirm, memory=getattr(args,'memory',False),
-                      destination=getattr(args,'destination',None)), ensure_ascii=False))
+                      destination=getattr(args,'destination',None),transport=transport), ensure_ascii=False))
                 return 0
             if args.operation == 'inline-enroll':
                 value = inline_enroll(registry, args.root, args.identity, bridge=bridge, adapter=adapter,
@@ -888,8 +893,14 @@ def main(argv, adapter):
                                        app=app, executable=executable, confirmed=args.confirm, create=args.create)
                 print(json.dumps(dict(id=entry['id'], project=entry['project'], integration='ENABLED'), ensure_ascii=False))
                 return 0
-            value = dict(integration=change_integration(registry,args.id,args.operation=='enable',bridge=bridge,
-                         adapter=adapter,app=app,executable=executable,confirmed=args.confirm))
+            entry = registry.get(registry.read(),args.id)
+            if transport is not None and args.operation=='enable' and entry['mode']=='native' and not entry['activated']:
+                value = configure_native(registry,args.id,bridge=bridge,adapter=adapter,app=app,
+                                         executable=executable,confirmed=args.confirm,transport=transport)
+            else:
+                value = dict(integration=change_integration(registry,args.id,args.operation=='enable',bridge=bridge,
+                                                           adapter=adapter,app=app,executable=executable,
+                                                           confirmed=args.confirm,transport=transport))
         print(json.dumps(value,ensure_ascii=False))
         return 0
     except KeyboardInterrupt:

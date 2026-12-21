@@ -56,6 +56,11 @@ jobs:
         if: matrix.python == '3.14.11'
         shell: bash
         run: python -I -S -B tests/test_native_project_scope.py
+      - name: Verify the POSIX Codex opt-in and trust denial offline
+        if: runner.os != 'Windows' && matrix.python == '3.14.11'
+        shell: bash
+        run: |
+          python -I -S -B -c 'import sys,unittest; sys.path.insert(0,"src"); result=unittest.TextTestRunner().run(unittest.defaultTestLoader.discover("tests","test_automatic_codex.py")); sys.exit(not result.wasSuccessful())'
       - name: Prepare the isolated interpreter with digest-verified upstream SQLite
         shell: bash
         run: python -I -S -B tools/hosted_sqlite_runtime.py --work-dir "$RUNNER_TEMP/arexon-bp04-runtime" --github-env "$GITHUB_ENV"

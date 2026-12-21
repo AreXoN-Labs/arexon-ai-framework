@@ -27,6 +27,7 @@ STARTUP = ('-I', '-S', '-B')
 EXTRA_COMPONENTS = (
     'tools/macos_release.py', 'tools/macos_delivery.py', 'tools/monitor_report.py',
     'tools/monitor_dashboard.html', 'tools/session_monitor.py', 'tools/macos_codex.py',
+    'tools/automatic_codex.py', 'tools/codex_integration_entry.py',
 )
 LAUNCHER = b'''#!/bin/sh
 set -eu
@@ -77,8 +78,8 @@ def digest(raw):
     return 'sha256:' + hashlib.sha256(raw).hexdigest()
 
 
-def read(path, limit, *, private=False):
-    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0))
+def read(path, limit, *, private=False, dir_fd=None):
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0), dir_fd=dir_fd)
     with os.fdopen(fd, 'rb') as stream:
         info = os.fstat(stream.fileno())
         if (not stat.S_ISREG(info.st_mode) or info.st_size > limit
@@ -94,6 +95,20 @@ def read(path, limit, *, private=False):
 
 def document(path, *, private=False):
     return json.loads(read(path, 131072, private=private))
+
+
+def automatic_receipt(home):
+    fd = os.open(home/'codex-control',os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        info = os.fstat(fd)
+        if info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise ValueError('Unsafe automatic Codex settings directory')
+        result = json.loads(read(Path('codex-integration.json'),131072,private=True,dir_fd=fd))
+        if not isinstance(result,dict):
+            raise ValueError('Invalid automatic Codex receipt')
+        return result
+    finally:
+        os.close(fd)
 
 
 def write_new(path, body, mode=0o600):
@@ -654,6 +669,11 @@ def uninstall(home, *, expected=None, data=None, expected_staging=None):
         if data is not None and owned_data(home) != data:
             raise ValueError('Data changed after preview. Run the uninstaller again.')
         selected, releases = plan
+        if os.path.lexists(home/'codex-control/codex-integration.json'):
+            enrollment = automatic_receipt(home)
+            if enrollment.get('enabled') is not False or enrollment.get('shell_cleaned') is not True:
+                automatic = automatic_adapter(home, releases)
+                automatic[0].configure(home,sys.modules[__name__],None,enabled=False)
         control = home/'active.json'
         receipt = home/'candidate-update.json'
         if os.path.lexists(receipt):
@@ -728,16 +748,24 @@ def run_adapter(adapter, args):
 def projects(home, args):
     if not args:
         args = ['list']
-    if args[0] not in ('list','detect','add','enable','disable','launch'):
+    if args[0] not in ('list','status','detect','add','enable','disable','launch'):
         raise ValueError('Choose a project manager command')
     if args[0]=='add' and any(a=='--mode' or a.startswith('--mode=') for a in args[1:]):
         raise ValueError('This installer uses process-scoped project configuration')
     if args[0] == 'launch' and '--plain' in args[1:]:
         app, adapter, _ = active(home)
-        return run_adapter(adapter,['projects','--registry',str(home/'projects.json'),'--app',str(app),*args])
+        return subprocess.call([sys.executable,*STARTUP,str(adapter/'tools/daily.py'),
+                               'projects','--registry',str(home/'projects.json'),'--app',str(app),*args],
+                               env=dict(os.environ,AREXON_NATIVE_ONLY='1'))
     with lifecycle_lock(home, usage=True, shared=True):
-        app, adapter, _ = active(home)
-        return run_adapter(adapter,['projects','--registry',str(home/'projects.json'),'--app',str(app),*args])
+        app, adapter, manifest = active(home)
+        installed = []
+        if (args[0] in ('enable','disable') and 'tools/automatic_codex.py' in manifest['adapter']
+                and (home/'codex-integration.py').is_file()):
+            helper = module(adapter/'tools/automatic_codex.py')
+            if args[0]=='disable' or helper.integration_enabled(home):
+                installed = ['--delivery-root',str(home)]
+        return run_adapter(adapter,['projects','--registry',str(home/'projects.json'),'--app',str(app),*installed,*args])
 
 
 def memory(home, args):
@@ -764,17 +792,35 @@ def memory(home, args):
 
 
 def dashboard(home, args):
-    if any(a.split('=',1)[0] in ('--project-roots','--session-log','--html','--refresh') for a in args):
+    if any(a.split('=',1)[0] in ('--project-roots','--project-profiles','--session-log','--html','--refresh') for a in args):
         raise ValueError('Dashboard input projects and output path are scoped to this installation')
-    _, adapter, _ = active(home)
-    registry = module(adapter/'tools/project_registry.py').Registry(home/'projects.json')
-    roots = {row['id']:row['project'] for row in registry.read()}
+    _, adapter, manifest = active(home)
+    registry_tool = module(adapter/'tools/project_registry.py')
+    registry = registry_tool.Registry(home/'projects.json')
+    rows = registry.read()
+    roots = {row['id']:row['project'] for row in rows}
+    profiles = []
+    for row in rows:
+        directory = registry_tool.directory_status(row)
+        if directory != 'AVAILABLE':
+            status = 'Unavailable' if directory == 'UNAVAILABLE' else 'UNKNOWN'
+        elif row['mode'] in ('deferred','delegated'):
+            status = 'Deferred'
+        elif row['activated'] and (row['mode'] == 'native' or row['enabled']):
+            status = 'Registered'
+        else:
+            status = 'Disabled'
+        profiles.append(dict(name=row['name'],project=row['project'],availability=status,
+                             version=manifest['version']))
     storage(home)
     with tempfile.TemporaryDirectory(prefix='.dashboard-',dir=home) as scratch:
         roots_file=Path(scratch)/'roots.json'
+        profiles_file=Path(scratch)/'profiles.json'
         write_new(roots_file,encoded(roots))
+        write_new(profiles_file,encoded(profiles))
         report=home/'Performance Dashboard.html'
-        code=run_adapter(adapter,['monitor','--project-roots',str(roots_file),'--html',str(report),
+        code=run_adapter(adapter,['monitor','--project-roots',str(roots_file),'--project-profiles',str(profiles_file),
+                                  '--html',str(report),
                                   *(['--refresh'] if report.exists() else []),*args])
     if report.is_file():
         print(report)
@@ -782,9 +828,18 @@ def dashboard(home, args):
 
 
 def native_codex(home, adapter=None):
-    executable = shutil.which('codex')
-    if executable is not None:
+    shim = home/'codex-bin/codex'
+    search = os.pathsep.join(part for part in os.get_exec_path()
+                             if Path(part).absolute() != shim.parent)
+    executable = shutil.which('codex',path=search)
+    if executable is not None and Path(executable).resolve() != shim:
         return executable
+    try:
+        native = Path(automatic_receipt(home)['codex'])
+        if native.is_absolute() and native.resolve() != shim and os.access(native,os.X_OK):
+            return str(native)
+    except (OSError,ValueError,TypeError,KeyError):
+        pass
     if sys.platform != 'darwin' or platform.machine() != 'arm64':
         return None
     if adapter is None:
@@ -797,7 +852,44 @@ def open_native_codex(home):
     executable = native_codex(home)
     if executable is None:
         raise ValueError('Codex CLI was not found. Use the verified setup to obtain it first.')
-    return subprocess.call([executable])
+    override = 'mcp_servers.arexon_lite={enabled=false,command="/usr/bin/false"}'
+    return subprocess.call([executable,'-c',override],env=dict(os.environ,AREXON_NATIVE_ONLY='1'))
+
+
+def automatic_adapter(home, releases=()):
+    for application in (None,*(row[0] for row in releases)):
+        try:
+            if application is None:
+                app, adapter, manifest = active(home)
+            else:
+                app, adapter, manifest = app_release(home,application)
+                check_adapter(adapter,manifest['adapter'])
+            if 'tools/automatic_codex.py' not in manifest['adapter']:
+                continue
+            module(adapter/'tools/daily.py').admit(app)
+            return module(adapter/'tools/automatic_codex.py'),adapter
+        except (OSError,ValueError):
+            continue
+    raise ValueError('No verified automatic integration adapter is available')
+
+
+def configure_automatic(home, *, enabled):
+    with lifecycle_lock(home):
+        helper, adapter = automatic_adapter(home,() if enabled else removal_plan(home)[1])
+        if enabled:
+            storage(home,1024*1024)
+            source = read(adapter/'tools/codex_integration_entry.py',1024*1024)
+            target = home/helper.ENTRY
+            if not os.path.lexists(target):
+                write_new(target,source)
+            if read(target,1024*1024,private=True) != source:
+                raise ValueError('The installed Codex entry differs from its verified copy')
+        helper.configure(home,sys.modules[__name__],native_codex(home,adapter) if enabled else None,
+                         enabled=enabled)
+    if enabled:
+        print('Automatic AreXoN enrollment is enabled. Open a new terminal to use it. Keep native Codex trust decisions.')
+    else:
+        print('Automatic AreXoN enrollment is disabled. Project profiles and data were kept.')
 
 
 def project_setup(home, root, *, confirmed=False):
@@ -825,7 +917,8 @@ def project_setup(home, root, *, confirmed=False):
 def menu(home):
     print('AreXoN Lite\n1. Enable a Codex project\n2. Open Codex for a registered project\n'
           '3. Create or refresh Performance Dashboard\n4. Open native Codex\n'
-          '5. List projects\n6. Roll back\n7. Uninstall owned applications')
+          '5. List projects\n6. Roll back\n7. Uninstall owned applications\n'
+          '8. Enable automatic Codex integration\n9. Disable automatic Codex integration')
     choice=input('Select an action, or press Return to exit: ').strip()
     if choice=='1':
         project_setup(home,Path(input('Project directory: ').strip()).expanduser())
@@ -843,6 +936,11 @@ def menu(home):
         return open_native_codex(home)
     elif choice=='5':
         return projects(home,['list'])
+    elif choice=='8':
+        if input('Enable automatic AreXoN enrollment in Codex-trusted projects? [y/N] ').strip().lower()=='y':
+            configure_automatic(home,enabled=True)
+    elif choice=='9':
+        configure_automatic(home,enabled=False)
     elif choice=='6' and input('Restore the prior version? [y/N] ').strip().lower()=='y':
         rollback(home)
     elif choice=='7':
@@ -859,6 +957,8 @@ def main():
     for operation in ('install','update'):
         command=sub.add_parser(operation)
         command.add_argument('--project',type=Path,help='Explicitly enable optional Codex setup for this folder')
+        command.add_argument('--automatic-codex',action='store_true',
+                             help='Opt in to automatic enrollment in Codex-trusted projects')
         command.add_argument('--with-codex',action='store_true',
                              help='Consent to downloading the official terminal components if Codex is missing')
     sub.add_parser('rollback').add_argument('--confirm',action='store_true',required=True)
@@ -872,6 +972,7 @@ def main():
     uninstall_command.add_argument('--data-plan-sha256')
     for operation in ('project','memory','dashboard'):
         sub.add_parser(operation).add_argument('arguments',nargs=argparse.REMAINDER)
+    sub.add_parser('automatic-codex').add_argument('state',choices=('enable','disable','status'))
     sub.add_parser('plain')
     args=parser.parse_args()
     home=args.state_dir.expanduser().absolute()
@@ -900,11 +1001,22 @@ def main():
                     print('Codex terminal components are ready. Sign in through Codex before the first task.')
             if args.project is not None:
                 project_setup(home,args.project,confirmed=True)
+            if args.automatic_codex:
+                configure_automatic(home,enabled=True)
             print('AreXoN Lite setup finished.')
         else:
             private_directory(home)
             if args.operation is None:
                 return menu(home)
+            if args.operation=='automatic-codex':
+                if args.state=='status':
+                    enabled = False
+                    if (home/'codex-control/codex-integration.json').exists():
+                        enabled = automatic_receipt(home).get('enabled') is True
+                    print('Enabled' if enabled else 'Disabled')
+                else:
+                    configure_automatic(home,enabled=args.state=='enable')
+                return 0
             if args.operation in ('project','memory','dashboard'):
                 forward = args.arguments[1:] if args.arguments[:1] == ['--'] else args.arguments
                 if args.operation == 'project':

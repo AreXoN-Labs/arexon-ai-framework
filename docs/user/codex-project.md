@@ -147,7 +147,7 @@ installation and launcher. Renew it only when these identities change. A session
 profile stops authorizing new support calls immediately when disabled. Its
 registry operation leaves the project and Codex session files alone. If Codex
 requires a restart, `--plain --resume "$THREAD"` reopens the existing thread
-without submitting another task. Registry resume always uses `--plain`. If
+without submitting another task. Session-scoped profiles resume with `--plain`. If
 Codex cannot confirm its effective MCP registration, inspect it in Codex
 before making a clean-resume claim. A full volume can prevent persisting
 registry changes. In that case the existing profile has not been revoked and
@@ -175,6 +175,42 @@ native MCP event in a main session. Unobserved timestamps stay UNKNOWN.
 This opt-in preview uses a per-project enrollment command. Installer-wide
 automatic enrollment is a [first-release requirement](../planning/lite-public-delivery.md#first-release-onboarding-contract).
 It is a separate qualification scope from the verified preview below.
+
+### Installer opt-in development candidate
+
+On macOS, select **automatic Codex integration** in the guided installer.
+The Linux ZIP exposes the same choice at setup. An existing installation can
+change the choice through its manager or the installed `automatic-codex`
+command. The option installs an AreXoN-owned shell launcher for the ordinary
+`codex` command and a marked block in the selected zsh or Bash login startup
+file. A changed startup file leaves its previous inode in a private
+`.arexon-shell-*` recovery directory alongside it. Open a new terminal after enabling it. The launcher forwards the
+original arguments to the installed native Codex executable.
+
+In a local folder, use ordinary `codex` or `codex resume --last`. If Codex
+asks whether the folder is trusted, decide in Codex. After granting trust in a
+running client, open a fresh ordinary session in that folder. Existing
+registered profiles, including disabled ones, retain their settings. An
+eligible unregistered folder appears in the manager and Dashboard after the
+launcher observes native trust and successfully registers the scoped MCP
+server. The 840 resources remain available for on-demand selection. New
+automatic profiles leave project memory off.
+
+Custom configuration overrides, remote sessions and explicitly selected
+conversation IDs pass directly through to native Codex for enrollment
+purposes. A supported project can still use an existing admitted project
+configuration in those sessions. A Git checkout with conflicting or indexed
+configuration is left alone. Its shared ignore file is never edited. The
+optional discovery hook in the next section remains a read-only preview.
+
+Use the manager's clean Codex entry to launch without AreXoN. Disable
+automatic integration to remove the managed shell block and stop its stable
+MCP endpoints. Standard removal retains profiles and memory. A retained,
+inactive scoped MCP entry can be disconnected with the manual procedure
+above. Windows automatic enrollment and clean installer journeys remain
+unqualified. See the [readiness evidence](../reports/lite-release-readiness.md).
+
+### Explicit enrollment and discovery
 
 The existing Project Launcher remains available. In a development checkout
 with an admitted matching daily-local build, a native project profile can

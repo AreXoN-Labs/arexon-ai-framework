@@ -82,7 +82,9 @@ interactive=yes
 if [ "$#" -gt 0 ] || [ "${AREXON_SETUP_MODE:-}" = cli ]; then interactive=no; fi
 if [ "$interactive" = yes ]; then
     confirm "Continue with the AreXoN Lite $action for this user?" || exit 0
-    if project=$(choose_project); then
+    if [ "$action" = install ] && confirm 'Enable automatic AreXoN integration for projects you trust in Codex?'; then
+        set -- "$@" --automatic-codex
+    elif project=$(choose_project); then
         case "$project" in /*) set -- --project "$project" ;; *) exit 2 ;; esac
     fi
     if [ "$target" = arm64 ] && ! command -v codex >/dev/null 2>&1; then

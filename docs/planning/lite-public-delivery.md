@@ -125,14 +125,16 @@ or change the sandbox to enroll a project. Where the supported client has
 no suitable native trust control for a directory, keep that directory
 unenrolled and record the coverage gap in release qualification.
 
-The candidate design uses a reviewed startup hook to check the installer
-opt-in, project identity and effective folder trust. For an eligible,
-unregistered project it can call the existing project-local enrollment path
-with memory off. Keep the owned-file and Git exclusion checks, preserve
-existing settings, and allow ordinary Codex to continue on a skipped or
-failed attempt. Use the same identity and registry when starting an already
-enrolled root or resuming it. Any activation path that would overwrite a
-conflicting configuration must stop without changing it.
+The POSIX installer candidate adds a local shell entry after opt-in. It
+recognizes ordinary argv before passing it on intact to native Codex. The
+discovery hook remains advisory because its event does not attest the
+effective trust or launch overrides of the current native session.
+For an eligible, unregistered root the shell entry uses the existing
+project-local enrollment path with memory off, after a native trust read
+for the start directory and root. Keep the owned-file and Git exclusion
+checks. An activation path that would overwrite a conflicting configuration
+must stop without changing it. Complex or remote argv keeps native startup
+and stays outside automatic enrollment.
 
 A user-level MCP declaration has broader scope than a trusted project layer.
 A globally configured server alone therefore cannot establish project trust

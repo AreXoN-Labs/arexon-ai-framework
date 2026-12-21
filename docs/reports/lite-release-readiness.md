@@ -30,6 +30,37 @@ settings. The local Codex 0.179.0 strict parser accepted the approved config
 after removal of the ignored `[approval]` table. This is a configuration
 compatibility observation and does not change the platform lifecycle statuses.
 
+## Automatic Codex integration candidate
+
+Status: **PARTIAL**. The first-release onboarding contract in [PR #54](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/54)
+requires the entire user journey on each advertised target. The shell adapter
+keeps the existing native approval and project trust requirements. It checks
+trust before starting the unchanged native executable. When trust is granted
+inside that first native session, enrollment can be picked up on its next
+ordinary launch.
+
+| Target | Scoped evidence |
+| --- | --- |
+| macOS arm64 | **PASS** for the isolated ZIP rehearsal on an existing Mac. Existing checkout and empty directory registered after explicit native trust was present. A launch from a checkout subdirectory and the `resume --last` preparation route were exercised. An untrusted directory and an override-bearing launch produced no local registration. Native Codex 0.179.0 reported the scoped MCP server. The server negotiated and listed `arexon_support`. The two profiles appeared in the manager and Dashboard. |
+| macOS Intel | **NOT_RUN** for the automatic journey. |
+| Linux x64 | POSIX adapter present. Full native Codex and installer journey **NOT_RUN**. |
+| Linux arm64 | POSIX adapter present. Full native Codex and installer journey **NOT_RUN**. |
+| Windows x64 | **BLOCKED** for automatic enrollment. The Windows installer lifecycle has separate historical evidence. The automatic path needs an identity-bound project filesystem and a qualified native launcher. |
+
+The macOS behavioral rehearsal used the unsigned ZIP from `62c7876`,
+SHA-256 `e4211abd90c2749c81cee749a4312594b4e1f67133c8710e394e7703cb9ce97a`,
+containing the 840-entry catalog and eight 105-entry shards. It ran with
+retained CPython 3.14.11 and a synthetic user directory. The base-to-candidate
+update and rollback preserved the registry, a memory data canary and user
+Codex configuration. Two standard removals preserved the registered profiles
+and left native Codex available. Preparation of the two first eligible
+launches took 1.916 s and 1.763 s in that rehearsal. Those durations describe
+local enrollment and native probes. No model was invoked.
+
+Clean OS setup, Finder setup with automatic opt-in, real TUI conversation
+resume through a shared daemon, and complete removal of automatic project
+bindings remain release-gate checks. See the [user guide](../user/codex-project.md#installer-opt-in-development-candidate).
+
 ## Observed performance
 
 On the retained CPython 3.14.11 MacBook, the same two-day scope admitted 326

@@ -143,6 +143,10 @@ automatic integration and a clean-system acceptance run for every
 advertised platform. Ordinary Codex remains the primary entry point.
 [Onboarding and platform gates](docs/planning/lite-public-delivery.md#first-release-onboarding-contract)
 
+The POSIX installer adapter adds an opt-in shell entry for ordinary local
+launches. Native SessionStart discovery remains advisory. An identity-bound
+Windows enrollment adapter and clean installer journeys remain release gates.
+
 Native project discovery preview uses the existing registry and optional
 project memory. Qualify per-operation scope, move/rebind and rollback against
 the interactive client before migrating existing profiles. Track host runtime

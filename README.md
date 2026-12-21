@@ -13,6 +13,9 @@ memory and verifiable results. In the Lite architecture, Codex continues to
 execute the task natively. AreXoN supplies local support when useful and records
 only the measurements it can observe.
 
+The [Codex project guide](docs/user/codex-project.md#installer-opt-in-development-candidate)
+describes the installer-wide automatic integration candidate and its native trust requirements.
+
 ## Why Lite
 
 In the earlier benchmark configuration, the model browsed the catalog and
