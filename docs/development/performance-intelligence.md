@@ -37,9 +37,12 @@ separate checks.
   native header or a separately verified project mapping. A current profile is
   insufficient to reconstruct past launch state.
 - A session with no matched header may have work outside the captured dates, in
-  a different Codex home, or in archived history. Point the log-root option at a
-  separate archive directory for a separate report. Duplicate session IDs
-  within a capture are excluded. Export totals from different captures stay separate.
+  a different Codex home, or in archived history. The log-root option accepts a
+  separate directory of uncompressed native rollouts. Compressed native archives
+  are reported outside the capture. They require a separate bounded,
+  owner-controlled read before their contents can count toward coverage.
+  Duplicate session IDs within a capture are excluded. Export totals from
+  different captures stay separate.
 - A recent-session, file-size, byte or event limit leaves incomplete coverage.
   Narrow the date range or select one project and rerun. Broken JSON, a counter
   reset or a conflicting observation is isolated to the affected evidence.

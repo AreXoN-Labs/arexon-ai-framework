@@ -361,7 +361,7 @@ def _project_header(row, expected_thread):
 
 def _session_paths(root, since, until):
     # Archived rollouts use a flat directory. Scope is confirmed by their header.
-    yield from root.glob('rollout-*.jsonl')
+    yield from root.glob('rollout-*.jsonl*')
     if since is None or until is None or (until - since).days > 31:
         yield from root.glob('[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]/rollout-*.jsonl')
         return
@@ -372,7 +372,7 @@ def _session_paths(root, since, until):
     for ordinal in range(start, stop + 1):
         day = date.fromordinal(ordinal)
         folder = root / f'{day.year:04d}' / f'{day.month:02d}' / f'{day.day:02d}'
-        yield from folder.glob('rollout-*.jsonl')
+        yield from folder.glob('rollout-*.jsonl*')
 
 
 def inspect_registered_logs(project_roots, *, log_root, observer, since=None, until=None, project_id=None, headers_only=False, cache=None):
@@ -396,6 +396,8 @@ def inspect_registered_logs(project_roots, *, log_root, observer, since=None, un
     root = Path(log_root).absolute()
     if not root.is_dir():
         raise ValueError('Native log directory is unavailable')
+    compressed=compressed_examined=0
+    compressed_limit=False
     candidates, seen_ids, duplicate_ids = {}, set(), set()
     projection={}
     collection=dict(header_hits=0,session_hits=0,body_snapshots=0)
@@ -411,6 +413,16 @@ def inspect_registered_logs(project_roots, *, log_root, observer, since=None, un
             # The filename directories use local dates; the report uses UTC.
             if (since and (since-folder_day).days>1) or (until and (folder_day-until).days>1):
                 continue
+        # Compressed rollouts only contribute source coverage evidence. Inspect
+        # their names in the same directory pass without opening any body.
+        if path.name.endswith('.jsonl.zst'):
+            if compressed_examined>=_MAX_HEADERS:
+                compressed_limit=True
+                break
+            compressed_examined+=1
+            if _ROLLOUT.fullmatch(path.name.removesuffix('.zst')):
+                compressed+=1
+            continue
         parsed = _ROLLOUT.fullmatch(path.name)
         if parsed is None:
             continue
@@ -492,15 +504,16 @@ def inspect_registered_logs(project_roots, *, log_root, observer, since=None, un
             uncertain_roles.add(key)
     counts={key:dict(matched=len(ids),reported=reported[key]) for key,ids in matched.items()}
     partial_rows=sum(row['status']=='PARTIAL' for row in report['sessions'])
-    inventory_complete=not (headers_only or truncated or unknown_headers)
+    inventory_complete=not (headers_only or truncated or unknown_headers or compressed or compressed_limit)
     covered={str(root) for root,key in roots.items() if inventory_complete and key in counts
              and counts[key]['matched']==counts[key]['reported'] and key not in uncertain_roles}
     report['scanned_projects']=sorted(covered)
     report['scope_projects']=[dict(id=key,project=str(root)) for root,key in roots.items() if key in matched]
     report['project_profiles']=report['scope_projects']
     metrics_incomplete=not headers_only and (len(covered)!=len(matched) or partial_rows)
-    report['coverage']=dict(status='PARTIAL' if truncated or unknown_headers or failures or metrics_incomplete else 'OBSERVED',
+    report['coverage']=dict(status='PARTIAL' if truncated or unknown_headers or failures or metrics_incomplete or compressed or compressed_limit else 'OBSERVED',
                             headers_only=headers_only,headers=headers,header_bytes=header_bytes,
+                            compressed_native_archives=compressed,compressed_inventory_truncated=compressed_limit,
                             unknown_headers=unknown_headers,discovery_limit_reached=truncated,
                             partial_rows=partial_rows,unknown_roles=report['unknown_roles'],projects=counts)
     for group in report['projects']:

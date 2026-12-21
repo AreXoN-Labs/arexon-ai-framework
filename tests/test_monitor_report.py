@@ -367,6 +367,19 @@ class RegisteredMonitorTests(unittest.TestCase):
         empty.save()
         self.assertEqual(competing.read_text(),'written concurrently')
 
+    def test_compressed_native_archives_make_coverage_partial(self):
+        thread=self.write(1,self.parent)
+        dated,=self.logs.glob(f'*/*/*/*{thread}.jsonl')
+        compressed=self.logs/(dated.name+'.zst')
+        compressed.write_bytes(b'body intentionally outside parser scope')
+        dated.with_suffix('.jsonl.zst').write_bytes(b'dated compressed native record')
+        dated.unlink()
+        for headers_only in (True,False):
+            report=self.inspect(headers_only=headers_only)
+            self.assertEqual(report['coverage']['status'],'PARTIAL')
+            self.assertEqual(report['coverage']['compressed_native_archives'],2)
+            self.assertFalse(report['scanned_projects'])
+
     def test_flat_archives_have_header_scope_and_do_not_mix_duplicates(self):
         thread=self.write(1,self.parent)
         dated,=self.logs.glob(f'*/*/*/*{thread}.jsonl')

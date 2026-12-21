@@ -144,6 +144,7 @@ const PL = {
   "Matched native headers":"Zgodne nagłówki sesji","Reported sessions":"Sesje w raporcie",
   "Previous":"Wstecz","Next":"Dalej","Rows":"Wiersze","Selected count":"Liczba wybranych zasobów",
   "Sources and calculations":"Źródła i obliczenia","Metric":"Pomiar","Evidence":"Rodzaj dowodu",
+  "Compressed archives outside this capture":"Skompresowane archiwa poza zakresem odczytu",
   "Missing source data":"Brak informacji w źródle","Outside complete capture scope":"Poza zakresem kompletnej obserwacji",
   "No qualifying records":"Brak kwalifikujących się zapisów","No input tokens for cache share":"Brak tokenów wejściowych do obliczenia udziału cache",
   "Selected AreXoN skills":"Skille wybrane przez AreXoN","Recorded":"Zapisane","Derived":"Wyliczone","Unavailable":"Niedostępne",
@@ -319,6 +320,10 @@ function update() {
     (report.coverage?.discovery_limit_reached ? 1 : 0);
   node("scope").textContent = invalid ? tr("From must be on or before Through.") :
     `${tr("Main sessions")}: ${sessionsCount(roots,allCovered)} · ${tr("Auxiliary or unknown")}: ${sessionsCount(accepted.filter(s=>s.role!=="root"),allCovered)} · ${tr("Log issues")}: ${countIssues}`;
+  if (report.coverage?.compressed_native_archives) {
+    node("scope").textContent += " · " + tr("Compressed archives outside this capture") +
+      ": " + (report.coverage.compressed_inventory_truncated ? "≥" : "") + fmt.format(report.coverage.compressed_native_archives);
+  }
   const cards = [["Observed sessions",sessionsCount(roots,allCovered)], ...[0,1,2,3,4,6,7].map(i => {
     const [key,title] = metrics[i]; return [title,cellMetric(roots,key,metricsCovered)];
   })];
