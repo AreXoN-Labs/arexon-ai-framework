@@ -52,6 +52,10 @@ jobs:
         run: |
           python -I -S -B tests/test_monitor_report.py
           python -I -S -B tests/test_lite_benchmark_intake.py
+      - name: Verify native project scope without starting Codex
+        if: matrix.python == '3.14.11'
+        shell: bash
+        run: python -I -S -B tests/test_native_project_scope.py
       - name: Prepare the isolated interpreter with digest-verified upstream SQLite
         shell: bash
         run: python -I -S -B tools/hosted_sqlite_runtime.py --work-dir "$RUNNER_TEMP/arexon-bp04-runtime" --github-env "$GITHUB_ENV"

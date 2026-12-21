@@ -159,13 +159,18 @@ class OwnedChanges:
             raise OperationError('DENIED_ROOT') from None
         _need(type(root) is str and len(root) <= 4096 and os.path.isabs(root) and
               all(part not in ('.', '..', '') for part in root.split('/')[1:]), 'DENIED_ROOT')
-        fd = os.open('/', os.O_RDONLY | os.O_DIRECTORY)
+        from arexon.policies import scoped_directory
+        fd = scoped_directory(root, exact=_exact)
+        anchored = fd is not None
+        if not anchored:
+            fd = os.open('/', os.O_RDONLY | os.O_DIRECTORY)
         try:
-            for part in root.split('/')[1:]:
-                _exact(fd, part)
-                child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
-                os.close(fd)
-                fd = child
+            if not anchored:
+                for part in root.split('/')[1:]:
+                    _exact(fd, part)
+                    child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
+                    os.close(fd)
+                    fd = child
         except BaseException as error:
             os.close(fd)
             if isinstance(error, OSError):

@@ -40,11 +40,20 @@ def project_root(path, *, explicit=False):
     raise ValueError('Supply --project-root for a standalone folder')
 
 
-def _server_block(root, app, launcher, memory):
+def _server_block(root, app, launcher, memory, *, binding=None):
     args = ['-I', '-S', '-B', str(launcher), '--app', str(app), '--project-root', str(root), 'mcp-lite']
     if memory:
         args.append('--memory')
-    settings = {'command': str(Path(sys.executable).absolute()), 'args': args, 'cwd': str(root)}
+    settings = {'command': str(Path(sys.executable).absolute()), 'args': args}
+    if binding is None:
+        settings['cwd'] = str(root)
+    else:
+        identity, origin, *profile = binding
+        args.extend(('--scope-origin', str(origin), '--scope-id', *map(str, identity)))
+        if profile:
+            registry, key = profile
+            args.extend(('--registry-control', str(registry), '--registry-id', key))
+        settings.update(required=False, startup_timeout_sec=10)
     # ASCII-safe TOML basic strings encode the same escapes as JSON when non-ASCII is literal.
     return (f'[mcp_servers.{NAME}]\n' + ''.join(
         f'{key} = {json.dumps(value, ensure_ascii=False)}\n' for key, value in settings.items()
@@ -87,14 +96,17 @@ def _plan(raw, action, desired):
     return 'ENABLED', raw
 
 
-def inspect_registration(root, *, expected=None):
-    """Inspect the owned settings without requiring any installed wheel."""
+def _registration_bytes(root):
+    """Read only the exact owned-config candidate."""
     controls = root / '.codex'
     flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    scoped = getattr(sys.modules.get('arexon.policies'), 'scoped_directory', None)
     try:
-        directory = os.open(controls, flags)
+        directory = None if scoped is None else scoped(controls)
+        if directory is None:
+            directory = os.open(controls, flags)
     except FileNotFoundError:
-        return dict(project=str(root), registration='DISABLED', client_observation='UNKNOWN')
+        return None
     try:
         try:
             fd = os.open('config.toml',os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,dir_fd=directory)
@@ -110,6 +122,19 @@ def inspect_registration(root, *, expected=None):
                     raise ValueError('Project configuration exceeds the supported size')
     finally:
         os.close(directory)
+    return raw
+
+
+def owned_server_block(root):
+    raw = _registration_bytes(root)
+    if _plan(raw,'status',None)[0] != 'ENABLED':
+        raise ValueError('The original owned registration is required')
+    return _BLOCK.search(raw).group(3)
+
+
+def inspect_registration(root, *, expected=None):
+    """Inspect the owned settings without requiring any installed wheel."""
+    raw = _registration_bytes(root)
     status, _ = _plan(raw,'status',None)
     if status == 'ENABLED' and expected is not None:
         _plan(raw,'enable',expected)
@@ -139,24 +164,42 @@ def require_local_exclusions(root, *, memory=False):
         raise ValueError('Keep project config, journals and enabled memory local and ignored by Git')
 
 
-def configure(action, root, *, app=None, launcher=None, memory=False, expected=None, operation_id=None):
+def configure(action, root, *, app=None, launcher=None, memory=False, expected=None, operation_id=None, binding=None, replace=None):
     from arexon.workflows.operations import Change, OwnedChanges
 
     controls = root / '.codex'
     if action=='enable' or action=='disable' and os.path.lexists(controls/'config.toml'):
         require_local_exclusions(root,memory=memory)
-    desired = _server_block(root, app, launcher, memory) if action == 'enable' else None
+    desired = _server_block(root, app, launcher, memory, binding=binding) if action == 'enable' else None
     if not os.path.lexists(controls):
         if action != 'enable':
             return dict(project=str(root), registration='DISABLED', client_observation='UNKNOWN')
-        controls.mkdir(mode=0o700)
+        scoped = getattr(sys.modules.get('arexon.policies'), 'scoped_directory', None)
+        project_fd = None if scoped is None else scoped(root)
+        if project_fd is None:
+            controls.mkdir(mode=0o700)
+        else:
+            try:
+                os.mkdir('.codex', 0o700, dir_fd=project_fd)
+            finally:
+                os.close(project_fd)
     with OwnedChanges(str(controls), 'arexon-codex-project', max_files=1, max_bytes=4*LIMIT) as owner:
         current = owner._observe('config.toml')
         if current is not None and len(current) > LIMIT:
             raise ValueError('Project configuration exceeds the supported size')
         if expected is not None and _plan(current,'status',None)[0] == 'ENABLED':
             _plan(current,'enable',expected)
-        status, after = _plan(current, action, desired)
+        if replace is not None:
+            if _plan(current,'status',None)[0] != 'ENABLED':
+                raise ValueError('The original owned registration is required for rebind')
+            body = _BLOCK.search(current).group(3)
+            if body == replace:
+                _, remaining = _plan(current,'disable',None)
+                status, after = _plan(remaining,action,desired)
+            else:
+                status, after = _plan(current,action,desired)
+        else:
+            status, after = _plan(current, action, desired)
         result = dict(project=str(root), registration=status, client_observation='UNKNOWN')
         if after != current:
             change = Change('config.toml', current, after)
@@ -201,10 +244,10 @@ def support_paths(root, sources):
     return paths
 
 
-def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilot=False):
+def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilot=False, scope=None):
     from arexon.cli.mcp import MCPServer, RegisteredTool
     from arexon.cli.services import ProjectServices
-    if claude_pilot and (memory or authorize is not None):
+    if claude_pilot and (memory or authorize is not None or scope is not None):
         raise ValueError('The Claude pilot can expose only scoped guidance')
     support = adapter.load('codex_project_support', adapter.REPO/'tools/task_support.py')
 
@@ -262,6 +305,38 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilo
         instructions = ('Follow native project instructions. Request one arexon_support packet for the known task and '
                         'paths when it helps. Claude Code runs tasks under its own permissions. Continue natively if '
                         'the optional support is unavailable.')
+    if scope is not None:
+        previous_authorize = authorize
+
+        def authorize(method, name, client):
+            scope.check()
+            return previous_authorize is None or previous_authorize(method, name, client)
+
+        def scoped(callback):
+            def run(args, ctx):
+                with scope.activate():
+                    return callback(args, ctx)
+            return run
+
+        tools = [RegisteredTool(tool.name, tool.description, tool.input_schema,
+                                scoped(tool.callback), tool.text_output) for tool in tools]
     client_id = 'claude-lite-pilot' if claude_pilot else 'codex-lite-project'
     return MCPServer(tools, [], client_id=client_id, allowed_tools=[tool.name for tool in tools],
                      authorize=authorize,instructions=instructions)
+
+
+def native_scope(root, expected, origin):
+    from arexon.policies import ProjectScope
+
+    caller = Path.cwd()
+    if not caller.is_relative_to(root):
+        raise ValueError('AreXoN project differs from the native working directory')
+    try:
+        git = project_root(caller)
+    except ValueError as error:
+        if str(error) != 'Supply --project-root for a standalone folder':
+            raise
+    else:
+        if git != root and git.is_relative_to(root):
+            raise ValueError('AreXoN parent binding does not cover a nested repository')
+    return ProjectScope(root, expected=expected, origin=origin)

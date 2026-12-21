@@ -155,10 +155,12 @@ def prepare(app,root,task,paths,output,*,state_parent=None,license_expression='M
  return manifest
 
 def _catalog_project(root):
- key=hashlib.sha256(str(root).encode()).hexdigest();project_id='prj-'+key[:32]
+ from arexon import policies
+ origin=policies.catalog_origin(root) if hasattr(policies,'catalog_origin') else Path(root)
+ key=hashlib.sha256(str(origin).encode()).hexdigest();project_id='prj-'+key[:32]
  born=getattr(root.stat(),'st_birthtime',0)
  created=datetime.datetime.fromtimestamp(born,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%fZ')
- return dict(record_type='Project',schema_version='1.0',record_id=project_id,project_id=project_id,revision=1,created_at=created,name=root.name,root_id='root-'+key[:32],origin_instance_id='instance-'+key[:32],state_schema=1,default_profile='BALANCED')
+ return dict(record_type='Project',schema_version='1.0',record_id=project_id,project_id=project_id,revision=1,created_at=created,name=origin.name,root_id='root-'+key[:32],origin_instance_id='instance-'+key[:32],state_schema=1,default_profile='BALANCED')
 
 def read_project_bytes(root,path,limit=262144):
  """Explicit project-relative input, existing C02 same-handle ceiling."""
@@ -545,6 +547,7 @@ def main():
  q=sub.add_parser('mcp-lite');q.add_argument('--memory',action='store_true')
  q.add_argument('--claude-pilot',action='store_true',help='Start only scoped guidance for an isolated Claude Code pilot')
  q.add_argument('--registry-control',type=Path);q.add_argument('--registry-id')
+ q.add_argument('--scope-origin',type=Path);q.add_argument('--scope-id',type=int,nargs=3)
  q=sub.add_parser('project');q.add_argument('action',choices=('enable','disable','status','evidence'));q.add_argument('--memory',action='store_true');q.add_argument('--operation-id')
  preview=sub.add_parser('publication-preview');preview.add_argument('--base',required=True)
  preview.add_argument('--head',required=True);preview.add_argument('--destination',required=True)
@@ -654,16 +657,33 @@ def main():
    if not bridge.supports_lite(app):raise ValueError('Desktop integration requires the daily-local profile')
    if args.claude_pilot and (not explicit_root or args.memory or args.registry_control is not None or args.registry_id is not None):
     raise ValueError('The Claude pilot needs an explicit project root and guidance-only support')
-   if bool(args.registry_control)!=bool(args.registry_id) or args.registry_control is not None and args.memory:
+   if bool(args.registry_control)!=bool(args.registry_id) or args.registry_control is not None and args.memory and args.scope_id is None:
     raise ValueError('Supply a paired registry binding for session support only')
    authorize=None
-   if args.registry_control is not None:
+   if args.registry_control is not None and args.scope_id is None:
     registry=load('daily_mcp_registry',REPO/'tools/project_registry.py')
     authorize=registry.session_authorizer(args.registry_control,args.registry_id,bridge,root,app,Path(__file__).absolute())
-   from arexon.cli.mcp import serve_stdio
-   server=bridge.lite_server(sys.modules[__name__],app,root,memory=args.memory,authorize=authorize,claude_pilot=args.claude_pilot)
-   result=serve_stdio(server,sys.stdin.buffer,sys.stdout.buffer)
-   return 0 if result['status']=='CLOSED' else 1
+   if (args.scope_id is None) != (args.scope_origin is None):
+    raise ValueError('A complete native project binding is required')
+   scope=None
+   if args.scope_id is not None:
+    if (args.claude_pilot or args.registry_control is None or not explicit_root or args.project_root != root
+        or not args.scope_origin.is_absolute() or '..' in args.scope_origin.parts):
+     raise ValueError('Invalid native project binding')
+    scope=bridge.native_scope(root,args.scope_id,args.scope_origin)
+   try:
+    if scope is not None:
+     registry=load('daily_mcp_registry',REPO/'tools/project_registry.py')
+     pin=bridge._server_block(root,app,Path(__file__).absolute(),args.memory,
+                             binding=(args.scope_id,args.scope_origin,args.registry_control,args.registry_id))
+     authorize=registry.native_authorizer(args.registry_control,args.registry_id,bridge,scope,pin)
+     if not authorize():raise ValueError('AreXoN native project enrollment is unavailable')
+    from arexon.cli.mcp import serve_stdio
+    server=bridge.lite_server(sys.modules[__name__],app,root,memory=args.memory,authorize=authorize,claude_pilot=args.claude_pilot,scope=scope)
+    result=serve_stdio(server,sys.stdin.buffer,sys.stdout.buffer)
+    return 0 if result['status']=='CLOSED' else 1
+   finally:
+    if scope is not None:scope.close()
   if args.command=='mcp':
    if not (app/'arexon/cli/services.py').is_file():raise ValueError('Project MCP services not shipped in this admitted profile')
    from arexon.cli.services import ProjectServices

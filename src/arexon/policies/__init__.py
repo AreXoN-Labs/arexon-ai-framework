@@ -3,9 +3,13 @@
 This separates authorization from OS isolation and authentication: an external
 operator must admit the actual actor, roots and current ceiling. JSON never does so.
 """
+from contextlib import contextmanager
+from contextvars import ContextVar
 import os
+from pathlib import Path
 import re
 import stat
+from threading import Lock
 import time
 from arexon.contracts.validation import ContractError, canonical, identity, validate_record
 
@@ -94,12 +98,16 @@ class TrustedOperation:
         self._windows_actions = frozenset()
         self._root_identity = None
         if os.name == 'posix' and os.open in os.supports_dir_fd and hasattr(os,'O_NOFOLLOW'):
-            fd=os.open('/',os.O_RDONLY|os.O_DIRECTORY)
+            fd = scoped_directory(self._root)
+            anchored = fd is not None
+            if not anchored:
+                fd=os.open('/',os.O_RDONLY|os.O_DIRECTORY)
             try:
-                for part in self._root.split('/')[1:]:
-                    if part in ('','.','..'):denied()
-                    child=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)
-                    os.close(fd);fd=child
+                if not anchored:
+                    for part in self._root.split('/')[1:]:
+                        if part in ('','.','..'):denied()
+                        child=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)
+                        os.close(fd);fd=child
                 self._root_fd=fd
                 info=os.fstat(fd);self._root_identity=(info.st_dev,info.st_ino)
             except BaseException:
@@ -186,3 +194,107 @@ class TrustedOperation:
     def resolve(self, cap):
         self.require(cap,'project.resolve',self.project['root_id'],identity(self.project))
         return self.project.copy()
+
+
+_SCOPE = ContextVar('arexon_project_scope', default=None)
+_FLAGS = os.O_RDONLY | getattr(os, 'O_DIRECTORY', 0) | getattr(os, 'O_NOFOLLOW', 0)
+
+
+def _identity(fd):
+    info = os.fstat(fd)
+    return (info.st_dev, info.st_ino)
+
+
+def _walk(fd, parts, *, exact=None):
+    try:
+        for part in parts:
+            if part in ('', '.', '..'):
+                raise ContractError('DENIED')
+            if exact is not None:
+                exact(fd, part)
+            child = os.open(part, _FLAGS, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        return fd
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+def _open(path):
+    if (os.name != 'posix' or not hasattr(os, 'O_NOFOLLOW') or
+            os.open not in os.supports_dir_fd or path.anchor != '/'):
+        raise ContractError('UNAVAILABLE')
+    return _walk(os.open('/', _FLAGS), path.parts[1:])
+
+
+def durable_identity(info):
+    birth = getattr(info, 'st_birthtime_ns', None)
+    if birth is None and hasattr(info, 'st_birthtime'):
+        birth = int(info.st_birthtime * 1_000_000_000)
+    if birth is None or info.st_ino <= 0:
+        raise ContractError('UNAVAILABLE')
+    return (info.st_dev, info.st_ino, birth)
+
+
+class ProjectScope:
+    """Hold the original directory. Fresh pathname lookup can only deny access."""
+
+    def __init__(self, path, *, expected=None, origin=None):
+        self.path = Path(path)
+        self.origin = self.path if origin is None else Path(origin)
+        self._lock = Lock()
+        self.fd = _open(self.path)
+        try:
+            self.identity = _identity(self.fd)
+            if expected is not None and durable_identity(os.fstat(self.fd)) != tuple(expected):
+                raise ContractError('DENIED')
+        except BaseException:
+            os.close(self.fd)
+            raise
+
+    def close(self):
+        with self._lock:
+            if self.fd is not None:
+                os.close(self.fd)
+                self.fd = None
+
+    def duplicate(self):
+        with self._lock:
+            if self.fd is None:
+                raise ContractError('DENIED')
+            return os.dup(self.fd)
+
+    def check(self):
+        fresh = _open(self.path)
+        try:
+            if _identity(fresh) != self.identity:
+                raise ContractError('DENIED')
+        finally:
+            os.close(fresh)
+
+    @contextmanager
+    def activate(self):
+        self.check()
+        token = _SCOPE.set(self)
+        try:
+            yield
+            self.check()
+        finally:
+            _SCOPE.reset(token)
+
+
+def scoped_directory(path, *, exact=None):
+    """Return a project-relative descriptor, or None for non-project IO."""
+    scope = _SCOPE.get()
+    path = Path(path)
+    if scope is None or not path.is_relative_to(scope.path):
+        return None
+    scope.check()
+    return _walk(scope.duplicate(), path.relative_to(scope.path).parts, exact=exact)
+
+def catalog_origin(path):
+    """Only the admitted owner operation may preserve a legacy memory namespace."""
+    scope = _SCOPE.get()
+    path = Path(path)
+    return scope.origin if scope is not None and scope.path == path else path

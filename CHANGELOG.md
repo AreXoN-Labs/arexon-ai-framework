@@ -6,6 +6,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Added an opt-in native project discovery preview with a bounded SessionStart
+  notice, retained project directory identity for scoped MCP operations, and
+  explicit rebind for the same project moved within a filesystem. Existing
+  launcher and daily-local wheel inventory are retained.
+
 - Add owner-approved session enrollment for new and existing directories and
   read-only discovery for an explicitly selected location. Show the latest
   confirmed main-session MCP use in the project Dashboard.

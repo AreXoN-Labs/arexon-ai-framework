@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import stat
 import subprocess
@@ -281,9 +282,32 @@ def change_integration(registry, key, enable, *, bridge, adapter, app, executabl
             pin = session_pin(registry, entry, bridge, app, adapter.__file__, executable)
             entry.update(activated=True, enabled=True, pin=pin)
             return 'ENABLED'
+        current = bridge.inspect_registration(root)['registration']
+        if not enable and current == 'ENABLED':
+            current_body = bridge.owned_server_block(root)
+            values = tomllib.loads(current_body.decode())['mcp_servers'][bridge.NAME]
+            args = values.get('args', [])
+            if '--scope-origin' in args:
+                adapter.admit(app)
+                from arexon.policies import ProjectScope, durable_identity
+
+                scope = ProjectScope(root)
+                try:
+                    with scope.activate():
+                        origin = Path(args[args.index('--scope-origin') + 1])
+                        pin = (durable_identity(os.fstat(scope.fd)), origin, registry.path, key)
+                        desired = bridge._server_block(root,app,Path(adapter.__file__).absolute(),
+                                                       '--memory' in args,binding=pin)
+                        require_space(root,4*1024*1024)
+                        result = bridge.configure('disable',root,expected=desired,memory='--memory' in args)
+                        if result['registration'] != 'DISABLED' or native_presence(executable,root,None) is not None:
+                            raise ValueError('An upstream server still appears after removing the managed configuration')
+                        entry['activated'] = False
+                        return 'DISABLED'
+                finally:
+                    scope.close()
         if bridge.project_root(root) != root:
             raise ValueError('Native registration needs the canonical Git root')
-        current = bridge.inspect_registration(root)['registration']
         desired = bridge._server_block(root,app,Path(adapter.__file__).absolute(),False)
         if current == 'ENABLED':
             if bridge.inspect_registration(root, expected=desired)['registration'] != 'ENABLED':
@@ -306,8 +330,10 @@ def change_integration(registry, key, enable, *, bridge, adapter, app, executabl
                 if rollback['registration'] != 'DISABLED':
                     raise ValueError('Native exposure was not verified and rollback requires inspection')
             raise
-        if not enable and observed is not None:
-            raise ValueError('An upstream server still appears after removing the managed configuration')
+        if not enable:
+            if observed is not None:
+                raise ValueError('An upstream server still appears after removing the managed configuration')
+            entry['activated'] = False
         return result['registration']
 
 
@@ -322,6 +348,138 @@ def session_authorizer(path, key, bridge, root, app, daily):
         except (OSError,ValueError,TypeError):
             return False
     return allowed
+
+
+
+def native_authorizer(path, key, bridge, scope, expected):
+    def allowed(*unused):
+        try:
+            row = Registry.get(Registry(path).read(), key)
+            if row['mode'] != 'native' or not row['activated'] or row['project'] != str(scope.path):
+                return False
+            with scope.activate():
+                return bridge.inspect_registration(scope.path, expected=expected)['registration'] == 'ENABLED'
+        except (OSError, ValueError):
+            return False
+    return allowed
+
+
+def configure_native(registry, key, *, bridge, adapter, app, executable, confirmed, memory=False, destination=None):
+    """Enable or rebind one explicitly selected native profile, retaining the existing registry schema."""
+    if not confirmed:
+        raise ValueError('Explicit owner confirmation is required')
+    adapter.admit(app)
+    try:
+        from arexon.policies import ProjectScope, durable_identity
+    except ImportError:
+        raise ValueError('This admitted runtime does not support native project binding') from None
+
+    launcher = Path(adapter.__file__).absolute()
+    with registry.edit() as rows:
+        row = Registry.get(rows, key)
+        if row['mode'] != 'native':
+            raise ValueError('Only a native profile can be bound here')
+        old = Path(row['project'])
+        root = assert_root(row) if destination is None else canonical(destination)
+        if destination is not None:
+            if not row['activated'] or root == old:
+                raise ValueError('An activated native profile at a previous location is required')
+            if os.path.lexists(old) or any(r['project'] == str(root) for r in rows):
+                raise ValueError('Old folder still exists or destination belongs to another profile')
+        scope = ProjectScope(root)
+        try:
+            with scope.activate():
+                observed_identity = durable_identity(os.fstat(scope.fd))
+                origin = old
+                before = None
+                if destination is not None:
+                    body = bridge.owned_server_block(root)
+                    settings = tomllib.loads(body.decode())['mcp_servers'][bridge.NAME]
+                    args = settings.get('args', [])
+                    try:
+                        origin = Path(args[args.index('--scope-origin') + 1])
+                    except (ValueError, IndexError, TypeError):
+                        raise ValueError('A previously qualified project binding is required') from None
+                    if not origin.is_absolute() or '..' in origin.parts:
+                        raise ValueError('Invalid previous project origin')
+                    memory = '--memory' in args
+                    before = bridge._server_block(old, app, launcher, memory,
+                                binding=(observed_identity, origin, registry.path, key))
+                require_space(root,4*1024*1024)
+                pin = (observed_identity, origin, registry.path, key)
+                desired = bridge._server_block(root, app, launcher, memory, binding=pin)
+                expected = tomllib.loads(desired.decode())['mcp_servers'][bridge.NAME]
+                if row['activated'] and destination is None:
+                    # An activated legacy row may predate scoped admission. Do
+                    # not use it to authorize a new registration before commit.
+                    if bridge.owned_server_block(root) != desired:
+                        raise ValueError('Disable the earlier registration before native enrollment')
+                # Consume the current effective native client configuration before
+                # writing. Do not mask an unrelated configuration of this name.
+                existing = native_presence(executable, root, None)
+                if existing is not None:
+                    body = bridge.owned_server_block(root)
+                    previous_settings = tomllib.loads(body.decode())['mcp_servers'][bridge.NAME]
+                    if not _matches_native(existing, previous_settings):
+                        raise ValueError('Different effective Codex configuration is present')
+                status = bridge.configure('enable', root, app=app, launcher=launcher, memory=memory,
+                                          binding=pin, replace=before)
+                native = native_presence(executable, root, None)
+                if status['registration'] != 'ENABLED' or not _matches_native(native, expected):
+                    raise ValueError('Native Codex did not admit scoped configuration. Check project trust.')
+                row['project'] = str(root)
+                row['activated'] = True
+                return dict(integration='ENABLED', memory=memory, project=str(root))
+        finally:
+            scope.close()
+
+
+def _matches_native(actual, settings):
+    transport = actual.get('transport') if isinstance(actual, dict) else None
+    return (isinstance(transport, dict) and actual.get('enabled') is True and transport.get('type') == 'stdio'
+            and transport.get('command') == settings['command'] and transport.get('args') == settings['args']
+            and transport.get('cwd') == settings.get('cwd'))
+
+
+def startup_notice(registry, bridge, stream, cache):
+    """A one-time, user-facing suggestion. Never enroll or visit other project trees."""
+    raw = stream.read(8193)
+    if len(raw) > 8192:
+        return {}
+    event = json.loads(raw)
+    if (not isinstance(event,dict) or event.get('hook_event_name') != 'SessionStart'
+            or event.get('source') != 'startup' or not isinstance(event.get('cwd'),str)
+            or not Path(event['cwd']).is_absolute()):
+        return {}
+    result = discover_project(registry, bridge, event['cwd'])
+    if result['status'] != 'UNREGISTERED':
+        return {}
+    root = Path(result['root'])
+    if root in (Path.home().resolve(), Path(root.anchor)) or not take_notice(registry, cache, root):
+        return {}
+    name = ''.join(ch if ch.isprintable() else ' ' for ch in root.name)[:80]
+    return {'systemMessage': f'Suggested AreXoN profile: {name}. Open AreXoN Project Manager to confirm integration.'}
+
+
+def take_notice(registry, cache, root):
+    if cache.name != 'native-discovery-notices' or cache.parent != registry.path.parent:
+        return False
+    registry._parent()
+    require_space(cache.parent, 4096)
+    fd = os.open(cache, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077 or info.st_nlink != 1:
+            return False
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        limit = 256 * 65
+        current = os.read(fd, limit + 1)
+        if len(current) >= limit or not re.fullmatch(rb'(?:[a-f0-9]{64}\n)*', current):
+            return False
+        record = hashlib.sha256(os.fsencode(root)).hexdigest().encode() + b'\n'
+        return record not in current.splitlines(keepends=True) and os.write(fd, record) == len(record)
+    finally:
+        os.close(fd)
 
 
 def launch_command(executable, entry, bridge, app, daily, *, plain=False,
@@ -370,6 +528,16 @@ def main(argv, adapter):
     detect.add_argument('path',nargs='?',default='.')
     discover = sub.add_parser('discover', allow_abbrev=False)
     discover.add_argument('path', nargs='?', default='.')
+    sub.add_parser('session-start', allow_abbrev=False)
+    sub.add_parser('session-start-config', allow_abbrev=False)
+    for operation in ('native-enable','native-rebind'):
+        native = sub.add_parser(operation, allow_abbrev=False)
+        native.add_argument('id')
+        native.add_argument('--confirm', action='store_true')
+        if operation == 'native-enable':
+            native.add_argument('--memory', action='store_true')
+        else:
+            native.add_argument('destination', type=Path)
     enroll = sub.add_parser('enroll', allow_abbrev=False)
     for name in ('id', 'name', 'root'):
         enroll.add_argument(name)
@@ -391,6 +559,24 @@ def main(argv, adapter):
     args = parser.parse_args(argv)
     registry = Registry(args.registry)
     try:
+        if args.operation == 'session-start-config':
+            registry._parent()
+            command = [str(Path(sys.executable).absolute()), '-I', '-S', '-B', str(Path(adapter.__file__).absolute()),
+                       'projects', '--registry', str(registry.path), 'session-start']
+            value = {'hooks': {'SessionStart': [
+                {'matcher': 'startup', 'hooks': [{'type': 'command', 'command': shlex.join(command), 'timeout': 1}]}
+            ]}}
+            print(json.dumps(value, ensure_ascii=False))
+            return 0
+        if args.operation == 'session-start':
+            try:
+                bridge = adapter.load('registry_codex_project',adapter.REPO/'tools/codex_project.py')
+                result = startup_notice(registry, bridge, sys.stdin.buffer,
+                                        registry.path.with_name('native-discovery-notices'))
+            except Exception:
+                result = {}
+            print(json.dumps(result, ensure_ascii=True))
+            return 0
         if args.operation == 'list':
             value = registry.read()
         elif args.operation == 'detect':
@@ -417,6 +603,11 @@ def main(argv, adapter):
                 return subprocess.call(command,cwd=entry['project'])
             if app is None and (args.operation!='disable' or registry.get(registry.read(),args.id)['mode']!='session'):
                 raise ValueError('Supply --app for the admitted installation')
+            if args.operation in ('native-enable','native-rebind'):
+                print(json.dumps(configure_native(registry, args.id, bridge=bridge, adapter=adapter,
+                      app=app, executable=executable, confirmed=args.confirm, memory=getattr(args,'memory',False),
+                      destination=getattr(args,'destination',None)), ensure_ascii=False))
+                return 0
             if args.operation == 'enroll':
                 entry = enroll_session(registry, args.id, args.name, args.root, bridge=bridge, adapter=adapter,
                                        app=app, executable=executable, confirmed=args.confirm, create=args.create)

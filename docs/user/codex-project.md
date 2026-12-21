@@ -170,6 +170,58 @@ registry status is separate from natively observed MCP use. The latest confirmed
 use shown within the selected Dashboard date range comes from a successful
 native MCP event in a main session. Unobserved timestamps stay UNKNOWN.
 
+## Native project discovery preview
+
+The existing Project Launcher remains available. In a development checkout
+with an admitted matching daily-local build, a native project profile can
+also expose optional support when Codex starts in that trusted project.
+The profile uses the same registry, resource catalog and optional project memory.
+
+For a new native profile, use the existing registry and opt in explicitly.
+Substitute the retained interpreter, adapter path, local registry, admitted
+app and the chosen project directory:
+
+```sh
+python -I -S -B tools/daily.py projects --registry "$REGISTRY" add sample "Sample" "$PROJECT" --mode native
+python -I -S -B tools/daily.py projects --registry "$REGISTRY" --app "$APP" native-enable sample --confirm
+```
+
+Use exactly the existing Codex project trust UI for the directory. Include
+`--memory` in the enrollment command only for a project that should expose
+explicit cited memory. Codex retains its native approval rules. When optional
+support is unavailable, the client can continue natively.
+
+Running `projects --registry "$REGISTRY" session-start-config` with the
+same adapter outputs one optional Codex hook definition. Review the
+definition and add the single handler to the user hook configuration without
+discarding any existing handlers. Review and approve it through Codex
+`/hooks`. The startup handler emits a one-time notice for an unknown directory
+and leaves the project and registry untouched. The notice opens no project
+and consumes no model context. It can be disabled from the native hook menu.
+
+For a same-filesystem move of an enrolled project, close the affected
+sessions, ensure the old path is absent, then explicitly confirm:
+
+```sh
+python -I -S -B tools/daily.py projects --registry "$REGISTRY" --app "$APP" native-rebind sample "$MOVED_PROJECT" --confirm
+```
+
+The rebinding operation requires the original owned registration and the
+same verified directory identity. It reuses the previously enrolled memory
+namespace and refreshes source citations when recalled. A different project
+or a copy on another volume needs a new profile. No archive or copied
+memory is imported by this operation. If native trust is missing after a
+move, the registry keeps the old binding and the destination has no scope
+authorization; verify trust and retry the same explicit operation.
+
+Use the existing `projects ... disable sample --confirm` command to
+remove the owned native server block. The independent startup notice can
+also be disabled in `/hooks`. Use native `codex resume` to choose an existing
+Codex conversation. Project memory remains available on request if it was
+enabled. Native discovery is a development preview. Its persistent physical
+identity verification requires the host to expose directory birth time.
+No public installer or all-platform qualification is implied.
+
 ## Maintain a short, source-cited local memory
 
 The explicit memory command operates outside the project tree and requires
