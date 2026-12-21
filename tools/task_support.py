@@ -10,6 +10,10 @@ _DEEP = re.compile(
     r'|schema migration|breaking (?:api|change)|cross-service|architecture (?:review|redesign)'
     r'|audyt bezpieczeństwa|migracj\w* produkcyjn\w*|incydent produkcyjny)\b'
 )
+_EXCLUDED_ACTION = re.compile(
+    r"(?:^|(?<=[.!?;\n]))[ \t]*(?:do not|don't) (?:run|perform|conduct) "
+    r"(?:an? |the )?(?:security audit|threat model)(?=[ \t]*(?:[.!?;\n]|$))"
+)
 _IMPLEMENTATION = re.compile(r'\b(?:implement|rewrite|refactor|migrate|deploy|diagnose|corruption|zaimplement\w*)\b')
 _TEXT_ONLY = re.compile(
     r'\b(?:documentation[- ]only|read-only|without changing (?:its |the )?behavio[u]?r'
@@ -44,12 +48,15 @@ _GENERIC = frozenset(
 
 def route(task, paths, *, minimum=None):
     """Classify optional support. Explicit modes can only raise support."""
-    normalized = task.casefold()
+    original = task.casefold()
+    # Ignore only an explicitly excluded standalone advisory action. Negated
+    # constraints can describe the very technology or safety property at risk.
+    normalized = _EXCLUDED_ACTION.sub(' ', original)
     automatic = 'SMART'
     if _DEEP.search(normalized) or (len(set(paths)) >= 5 and _IMPLEMENTATION.search(normalized)):
         automatic = 'DEEP'
     elif not _IMPLEMENTATION.search(normalized):
-        text_edit = len(paths) <= 1 and len(task) <= 1200 and _TEXT_ONLY.search(normalized)
+        text_edit = len(paths) <= 1 and len(task) <= 1200 and _TEXT_ONLY.search(original)
         repair = (len(paths) == 1 and len(task) <= 360 and _LOCAL_REPAIR.search(normalized)
                   and _LOCAL_OUTCOME.search(normalized) and not _SPECIALIZED.search(normalized)
                   and not _SPECIALIZED.search(re.sub(r'[_/\\.-]', ' ', str(paths[0]).casefold())))
@@ -96,10 +103,6 @@ class CompactDeliveryError(ValueError):
 
 def render(context):
     """Render one human-readable block for the native prompt or an owned task file."""
-    header = (
-        'Apply the applicable guidance below under the current host and project instructions. '
-        'It grants no permissions. ' + context['native_workflow']
-    )
     bodies = []
     compacted = False
     compact_ids = context.get('compact_rule_ids', ())
@@ -117,7 +120,11 @@ def render(context):
                     compacted = True
         bodies.append(body)
     if compacted:
-        header += ' ' + _RULE_SCOPE + ' ' + _RULE_EFFECTIVENESS
+        header = ('Apply this guidance. It grants no permissions. ' + context['native_workflow'] +
+                  ' ' + _RULE_SCOPE + ' ' + _RULE_EFFECTIVENESS)
+    else:
+        header = ('Apply the applicable guidance below under the current host and project instructions. '
+                  'It grants no permissions. ' + context['native_workflow'])
     return '\n\n'.join([header, *bodies, 'End of AreXoN guidance.'])
 
 
@@ -158,7 +165,7 @@ def verify_received_packet(context, received):
 
 def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
             load_library, select_rules, without_optional=False, text_transport=False, expanded=False, with_receipt=False,
-            claude_pilot=False, compact_rules=False, observe_resources=None):
+            claude_pilot=False, compact_rules=False, observe_resources=None, with_rendered=False):
     from arexon.contracts.validation import canonical
     from arexon.extensions.catalog import task_digest
 
@@ -205,18 +212,21 @@ def prepare(app, root, task, paths, technologies, custom_rules, minimum, *,
                  mandatory_aliases={key:result['aliases'][key] for key in result['mandatory_ids']})
         return context
 
-    def fits(context):
-        if text_transport:
-            return len(render(context).encode('utf-8')) <= 32000
-        return len(canonical(context)) <= 14000
+    def admitted(context):
+        if text_transport or with_rendered:
+            body = render(context)
+        size_ok = (len(body.encode('utf-8')) <= 32000 if text_transport
+                   else len(canonical(context)) <= 14000)
+        if size_ok:
+            return (context, body) if with_rendered else context
+        return None
 
     recommendations = 2 if expanded and mode == 'DEEP' and not without_optional else 0
-    advisory = bool(skills or recommendations)
-    context = packet(skills, recommendations)
-    if fits(context):
-        return context
-    if advisory:
-        context = packet([], 0)
-        if fits(context):
-            return context
+    selected = admitted(packet(skills, recommendations))
+    if selected is not None:
+        return selected
+    if skills or recommendations:
+        selected = admitted(packet([], 0))
+        if selected is not None:
+            return selected
     raise CompactDeliveryError('Required guidance exceeds compact delivery limit. Use explicit preparation.')

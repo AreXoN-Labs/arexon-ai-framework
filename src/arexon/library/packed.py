@@ -169,7 +169,25 @@ class PackedLibrary(SkillLibrary):
         self._cache_misses += 1
         return table
 
+    def selected_body_reader(self):
+        """Share exact asset checks for one rule selection and its dependencies."""
+        verified = {}
+
+        def acquire(asset):
+            if asset not in verified:
+                verified[asset] = self._acquire(asset)
+            return verified[asset]
+
+        def read(key):
+            row = self._catalog._table[key]
+            return self._materialize([key], acquire)['bodies'][row['path']]
+
+        return read
+
     def materialize(self, selected):
+        return self._materialize(selected, self._acquire)
+
+    def _materialize(self, selected, acquire):
         _need(type(selected) is list and 1 <= len(selected) <= 128 and all(type(key) is str for key in selected) and len(set(selected)) == len(selected))
         _need(all(key in self._table for key in selected))
         closure = set(selected)
@@ -180,7 +198,7 @@ class PackedLibrary(SkillLibrary):
                     closure.add(key)
                     pending.append(key)
         _need(len(closure) <= 128 and sum(self._table[key]['byte_length'] for key in closure) <= 262144)
-        assets = {asset:self._acquire(asset) for asset in sorted({self._table[key]['asset'] for key in closure})}
+        assets = {asset:acquire(asset) for asset in sorted({self._table[key]['asset'] for key in closure})}
         rows = self._catalog.rows(ids=sorted(closure))
         bodies = {row['path']:assets[self._table[row['id']]['asset']][row['id']] for row in rows}
         return dict(library_digest=self.digest,entries=rows,bodies=bodies,
