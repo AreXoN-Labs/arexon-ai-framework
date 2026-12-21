@@ -46,6 +46,9 @@ jobs:
         run: |
           python -I -S -B tests/test_qualification_gate.py
           python -I -S -B -O tests/test_qualification_gate.py
+      - name: Check that native PKG payloads omit staging metadata
+        if: runner.os == 'macOS'
+        run: python -B -m unittest discover -s tests -p test_macos_pkg_payload.py
       - name: Exercise passive reports and benchmark intake without a model
         if: runner.os != 'Windows' && matrix.python == '3.14.11'
         shell: bash

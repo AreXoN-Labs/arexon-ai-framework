@@ -46,6 +46,17 @@ class PublicationPrivacyTests(unittest.TestCase):
                 [f'{author[:12]}:author', f'{committer[:12]}:committer', f'{head[:12]}:trailers'],
             )
 
+            git('checkout','-b','example-branch',clean)
+            topic = commit(public, public)
+            git('checkout','--detach',head)
+            git('-c','user.name=Example','-c',f'user.email={public}',
+                '-c','commit.gpgsign=false','merge','--no-ff','-m','synthetic merge',topic)
+            merge = git('rev-parse','HEAD')
+            self.assertTrue(privacy.exact_merge_author(Path(name),merge,public.encode()))
+            self.assertFalse(privacy.exact_merge_author(
+                Path(name),merge,b'101+other@users.noreply.github.com'))
+            self.assertFalse(privacy.exact_merge_author(Path(name),clean,public.encode()))
+
     def test_reads_archive_comments_and_nested_wheel_metadata(self):
         wheel = zipped('example.dist-info/METADATA', b'Author-email: person@example.test')
         raw = zipped('example.whl', wheel, comment=b'/Users/sample/private')

@@ -75,6 +75,16 @@ def commit_issues(repo, left, right, explicit):
             yield f'{oid.decode()[:12]}:trailers'
 
 
+
+def exact_merge_author(repo, oid, expected):
+    if not OID.fullmatch(oid) or NOREPLY.fullmatch(expected) is None:
+        raise ValueError('Provide an exact merge SHA and GitHub noreply address')
+    header = git(repo, 'cat-file', 'commit', oid).partition(b'\n\n')[0].splitlines()
+    authors = [IDENTITY.fullmatch(line[7:]) for line in header if line.startswith(b'author ')]
+    return (sum(line.startswith(b'parent ') for line in header) == 2
+            and len(authors) == 1 and authors[0] is not None
+            and authors[0][2].lower() == expected.lower())
+
 def bounded(path, limit):
     if not path.is_file() or path.is_symlink() or path.stat().st_size>limit:
         raise ValueError('Missing, redirected or oversized metadata input')
@@ -200,18 +210,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=Path.cwd())
     parser.add_argument('--commits', nargs=2, metavar=('BASE','HEAD'))
+    parser.add_argument('--merge-author', nargs=2, metavar=('MERGE','EXPECTED_NOREPLY'))
     parser.add_argument('--artifact', type=Path, action='append', default=[])
     parser.add_argument('--windows-zip', type=Path)
     parser.add_argument('--allow-email', action='append', default=[],
                         help='One explicitly approved public address, matched exactly')
     args=parser.parse_args()
-    if not (args.commits or args.artifact):
+    if not (args.commits or args.artifact or args.merge_author):
         parser.error('Select a Git range, a delivery artifact, or both')
     explicit={address.lower().encode() for address in args.allow_email}
     findings=[]
     try:
         if args.commits:
             findings.extend(commit_issues(args.repo,*args.commits,explicit))
+        if args.merge_author and not exact_merge_author(args.repo,args.merge_author[0],args.merge_author[1].encode()):
+            findings.append('merge:author-mismatch')
         for index,path in enumerate(args.artifact,1):
             flags=artifact_issues(path,explicit,args.windows_zip)
             findings.extend(f'artifact#{index}:{flag}' for flag in sorted(flags))

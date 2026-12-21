@@ -233,6 +233,17 @@ profiles, MCP, launchers, or credentials into the test. The lab test on an
 existing OS and the clean-system end-to-end gate remain distinct.
 
 
+## macOS payload metadata
+
+The unsigned native builder uses the reviewed setup tree to generate a
+data-only payload and a matching bill of materials with normalized installer
+ownership. The input files and macOS settings are left intact. The candidate
+must have no extra AppleDouble entries and pass the publication metadata
+check after the final product wrapper is assembled. File bytes, executable
+modes, component receipt, current-user domain and the intended architecture
+remain part of installer acceptance. This check is independent of signing
+and clean-system qualification.
+
 ## Publication metadata check
 
 For a PKG from the current builder, the check inspects the bounded gzip/odc component payload
@@ -246,6 +257,7 @@ Before pushing a candidate, run
 `python3 tools/check_delivery_privacy.py --commits "$BASE_COMMIT" "$HEAD_COMMIT"`
 with the exact outgoing commit range. Use a public GitHub noreply identity
 for both author and committer. The PR security job applies the same check.
+For GitHub-created merge commits follow the [pre- and post-merge checks](workflow.md#verify-commit-identities-at-each-protected-merge).
 A locally approved public address can be inspected with `--allow-email`;
 the hosted check uses the repository defaults.
 
