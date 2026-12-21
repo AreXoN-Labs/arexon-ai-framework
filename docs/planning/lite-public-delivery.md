@@ -110,6 +110,11 @@ have independent verification requirements.
 
 [Published-package lifecycle](../user-guide/installation.md) · [Local Lite guide](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/user/quickstart.md) · [Development and release workflow](../development/workflow.md)
 
+The [readiness evidence](../reports/lite-release-readiness.md) records the current
+unsigned development candidates and the exact boundary of their trials. Hosted
+Windows and Linux results support the stated lifecycle checks only. The first
+release scope must follow the actual clean-system and runtime evidence.
+
 ## Clean installation rehearsal and publisher choice
 
 Use a fresh macOS arm64 guest on Apple silicon and create a clean snapshot

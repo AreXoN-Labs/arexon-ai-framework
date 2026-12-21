@@ -6,6 +6,12 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Limit short Performance Dashboard date windows to the relevant native log
+  directories and their adjacent UTC-boundary days.
+- Prepare seven public comparison scenarios and a passive benchmark intake for
+  bound native logs and independently supplied quality checks. Model trials
+  remain subject to separate approval.
+
 - Build a Windows graphical EXE candidate with a retained per-user Windows Apps
   uninstall entry. Reuse shared C09 admission and planning with an atomic NTFS
   selector for update and rollback.

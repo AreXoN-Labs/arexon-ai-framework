@@ -154,6 +154,11 @@ NTFS selector for lifecycle transitions. Interactive Windows Settings and
 clean-system qualification remain open. Linux DEB and RPM are evaluated in the
 [portable installer guide](docs/user-guide/portable-lite-delivery.md). Clean macOS arm64
 qualification is NOT_RUN and does not gate cross-assembly of those candidates.
+The [release-readiness record](docs/reports/lite-release-readiness.md) tracks
+current installer evidence, dashboard behavior and remaining promotion gates.
+The [benchmark protocol](docs/planning/lite-pre-release-benchmark.md) freezes
+seven scenarios for offline preparation and requires separate approval before
+model execution.
 Publisher authentication and clean-system
 qualification remain release gates. [Architecture and evidence](docs/reports/public-status.md#lite-execution)
 The [SM-01 report](docs/reports/sm01-local-qualification.md) tracks the remaining

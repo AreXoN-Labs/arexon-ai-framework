@@ -136,6 +136,20 @@ def _project_header(row, expected_thread):
     return started, cwd, started.astimezone(timezone.utc).date(), auxiliary
 
 
+def _session_paths(root, since, until):
+    if since is None or until is None or (until - since).days > 31:
+        yield from root.glob('[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]/rollout-*.jsonl')
+        return
+    # Folder dates are in local time. Preserve the adjacent UTC-boundary days
+    # while avoiding directory scans outside a bounded report window.
+    start = max(date.min.toordinal(), since.toordinal() - 1)
+    stop = min(date.max.toordinal(), until.toordinal() + 1)
+    for ordinal in range(start, stop + 1):
+        day = date.fromordinal(ordinal)
+        folder = root / f'{day.year:04d}' / f'{day.month:02d}' / f'{day.day:02d}'
+        yield from folder.glob('rollout-*.jsonl')
+
+
 def inspect_registered_logs(project_roots, *, log_root, observer, since=None, until=None, project_id=None, headers_only=False):
     """Discover canonical native headers for all registered roots independently of activation."""
     if type(project_roots) is not dict or not 1 <= len(project_roots) <= 256:
@@ -160,7 +174,7 @@ def inspect_registered_logs(project_roots, *, log_root, observer, since=None, un
     candidates, seen_ids, duplicate_ids = {}, set(), set()
     headers = header_bytes = unknown_headers = 0
     truncated = False
-    for path in root.glob('[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]/rollout-*.jsonl'):
+    for path in _session_paths(root, since, until):
         relative = path.relative_to(root)
         try:
             folder_day = date(*map(int, relative.parts[:3]))
