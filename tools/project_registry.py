@@ -145,6 +145,68 @@ def assert_root(entry):
     return root
 
 
+def directory_status(entry):
+    """Observe the registered path without modifying the profile or its data."""
+    root = Path(entry['project'])
+    try:
+        root.lstat()
+    except FileNotFoundError:
+        # A dangling symlink or escaped parent is an identity error.
+        try:
+            return 'UNAVAILABLE' if root.resolve() == root else 'IDENTITY_ERROR'
+        except (OSError, RuntimeError):
+            return 'IDENTITY_ERROR'
+    except OSError:
+        return 'UNKNOWN'
+    try:
+        assert_root(entry)
+    except (OSError, ValueError, RuntimeError):
+        return 'IDENTITY_ERROR'
+    return 'AVAILABLE'
+
+
+def forget_unavailable(registry, key, *, expected_path, confirmed):
+    """Forget one unavailable profile and leave every project file untouched."""
+    if not confirmed:
+        raise ValueError('Explicit confirmation of the selected profile is required')
+    with registry.edit() as rows:
+        row = Registry.get(rows, key)
+        if row['project'] != str(expected_path) or directory_status(row) != 'UNAVAILABLE':
+            raise ValueError('The selected profile is no longer unavailable at the expected location')
+        rows.remove(row)
+    return dict(status='FORGOTTEN', profile_id=key, project_data='PRESERVED')
+
+
+def rebind_candidate(registry, bridge, root, app, launcher):
+    """Recognize the same directory at a new path using its owned native MCP binding."""
+    if app is None or launcher is None or not app.is_dir():
+        return None
+    try:
+        identity = notice_identity(root.stat(follow_symlinks=False))
+        if identity is None or canonical(root) != root:
+            return None
+        body = bridge.owned_server_block(root)
+        settings = tomllib.loads(body.decode())['mcp_servers'][bridge.NAME]
+        arguments = settings['args']
+        origin = Path(arguments[arguments.index('--scope-origin') + 1])
+        if not origin.is_absolute() or '..' in origin.parts:
+            return None
+        memory = '--memory' in arguments
+        key = arguments[arguments.index('--registry-id') + 1]
+        row = registry.get(registry.read(), key)
+        if row['mode'] != 'native' or not row['activated']:
+            return None
+        if directory_status(row) == 'UNAVAILABLE':
+            expected = bridge._server_block(Path(row['project']), app, launcher, memory,
+                                            binding=(identity, origin, registry.path, key))
+            if body != expected:
+                return None
+            return row
+    except (OSError, ValueError, RuntimeError, TypeError, KeyError, IndexError):
+        return None
+    return None
+
+
 def discover_project(registry, bridge, path):
     """Describe only the supplied location or its nearest Git root."""
     here = canonical(path)
@@ -456,6 +518,8 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                 # Consume the current effective native client configuration before
                 # writing. Do not mask an unrelated configuration of this name.
                 existing = native_presence(executable, root, None)
+                if destination is not None and existing is None:
+                    raise ValueError('Native Codex did not admit the previous scoped registration. Confirm trust for the destination.')
                 if existing is not None:
                     body = bridge.owned_server_block(root)
                     previous_settings = tomllib.loads(body.decode())['mcp_servers'][bridge.NAME]
@@ -463,6 +527,30 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                         raise ValueError('Different effective Codex configuration is present')
                 recovering = False
                 operation = None
+                if destination is not None:
+                    original = dict(row)
+                    original_config = bridge._registration_bytes(root)
+                    operation = 'rebind-' + uuid4().hex
+
+                    def recover_rebind(exc_type, *_):
+                        if exc_type is None:
+                            return
+                        with registry.edit(write=False) as latest:
+                            current = Registry.get(latest, key)
+                            if current == dict(original, project=str(root)):
+                                return
+                            if current != original:
+                                raise ValueError('Profile changed during rebind. Inspect its owned registration.')
+                            recovery = ProjectScope(root)
+                            try:
+                                with recovery.activate():
+                                    if durable_identity(os.fstat(recovery.fd)) != observed_identity:
+                                        raise ValueError('Project moved again. Inspect its owned registration.')
+                                    bridge.rollback_registration(root, operation, original_config, before, desired)
+                            finally:
+                                recovery.close()
+
+                    cleanup.push(recover_rebind)
                 if enrollment is not None:
                     prefix = 'inline-' + hashlib.sha256(desired).hexdigest()[:20] + '-'
                     operation = prefix + uuid4().hex[:16]
@@ -593,6 +681,15 @@ def startup_notice(registry, bridge, stream, cache, *, launcher=None, app=None):
         name = registry.get(registry.read(), result['profile_id'])['name']
         return {'systemMessage': f'AreXoN project: {name}\nStatus: Existing profile. Its integration settings apply.'}
 
+    moved = rebind_candidate(registry, bridge, root, app, launcher)
+    if moved is not None:
+        if not take_notice(registry, cache, root, 'rebind'):
+            return {}
+        return {'systemMessage': f"AreXoN project: {moved['name']}\n"
+                "Status: Previous profile found for this directory.\n"
+                "Confirm the current folder's native Codex trust, then review and confirm "
+                "the existing profile's native rebind. Its memory and project files stay in place."}
+
     with os.scandir(root) as entries:
         status = 'New project' if next(entries, None) is None else 'Existing project (unregistered)'
     name = ''.join(ch if ch.isprintable() else ' ' for ch in root.name)[:80]
@@ -679,6 +776,11 @@ def main(argv, adapter):
     parser.add_argument('--app',type=Path)
     sub = parser.add_subparsers(dest='operation',required=True)
     sub.add_parser('list')
+    sub.add_parser('status')
+    forget = sub.add_parser('forget', allow_abbrev=False)
+    forget.add_argument('id')
+    forget.add_argument('--expected-path', type=Path, required=True)
+    forget.add_argument('--confirm', action='store_true')
     detect = sub.add_parser('detect')
     detect.add_argument('path',nargs='?',default='.')
     discover = sub.add_parser('discover', allow_abbrev=False)
@@ -742,6 +844,10 @@ def main(argv, adapter):
             return 0
         if args.operation == 'list':
             value = registry.read()
+        elif args.operation == 'status':
+            value = [dict(row, directory_status=directory_status(row)) for row in registry.read()]
+        elif args.operation == 'forget':
+            value = forget_unavailable(registry, args.id, expected_path=args.expected_path, confirmed=args.confirm)
         elif args.operation == 'detect':
             value = registry.detect(args.path)
         elif args.operation == 'add':

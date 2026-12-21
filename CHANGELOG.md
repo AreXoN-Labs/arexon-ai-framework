@@ -6,6 +6,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Add a Lite entry guide and document version-specific setup, project recovery,
+  optional support and native Codex fallback. Expose read-only directory status
+  and explicit removal of an unavailable profile. The native discovery preview
+  can suggest a rebind when the original directory identity still matches.
+
 - Guide users through exact-folder Codex trust, explicit AreXoN enrollment,
   and MCP verification. Explain why a trusted parent can be insufficient
   for standalone folders and how to retry a rejected enrollment.

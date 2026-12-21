@@ -1,0 +1,79 @@
+# Start using AreXoN Lite
+
+AreXoN Lite supplies local, optional support to Codex. Codex owns task
+execution, conversation history, approvals and sandbox policy. Lite selects
+from one shared library of 840 resources and delivers a bounded text packet
+for the current task. See the [architecture and evidence](../architecture/arexon-lite.md).
+
+## Choose the installation for your system
+
+| What you have | Start here |
+| --- | --- |
+| A published GitHub archive | [Verify and install the published Alpha](installation.md). The published BP03 package precedes Lite. |
+| A reviewed Lite candidate for macOS arm64 | [Guided ZIP, Terminal, updates and removal](macos-lite-delivery.md). This guide also explains the graphical PKG trial and its qualification limits. |
+| A reviewed Lite candidate for macOS Intel, Windows x64, Linux x64 or Linux arm64 | [Platform-specific installation and removal](portable-lite-delivery.md). The archive, prerequisites and verification scope differ by platform. |
+| A reviewed source checkout and exact local wheel for macOS arm64 | [Local install, quick start and rollback](../user/quickstart.md). |
+
+Use the instructions and verification material for the exact artifact. Keep
+the previous installation until the new one passes its checks. Standard Lite
+uninstall preserves user data where documented. Review the removal preview
+before choosing any complete-removal option. Check the [qualification record](../reports/lite-release-readiness.md)
+before relying on installer features in a production environment.
+
+## Open your first project
+
+1. Open a terminal in a project you recognize, for example
+   `~/work/sample-notes`, and start Codex. If Codex asks whether to trust
+   it, review the project and decide in the native client.
+2. Follow [project-local setup](../user/codex-project.md#connect-one-project)
+   or the opt-in [startup discovery preview](../user/codex-project.md#native-project-discovery-preview).
+   Review the discovery hook in `/hooks` before using it. In CLI 0.179.0 a
+   standalone directory may need its own trust decision. To skip integration,
+   ignore the discovery suggestion and keep using Codex.
+3. Use `/mcp verbose` to check availability. A listed tool can be available
+   without having been used. Native Codex can complete straightforward tasks
+   independently and keeps the normal approval process for tool calls.
+
+## Manage project profiles
+
+Use [the central project registry](../user/codex-project.md#one-local-registry-for-several-projects)
+to enroll a directory, launch Codex, review the active profile, or disconnect.
+An individual terminal shortcut should call the same registry launch command
+with a stable profile ID. Use a project-local MCP entry for ordinary native
+launch and resume. Stay within the project ownership checks when editing
+integration settings.
+
+Use [project directory recovery](../user/codex-project.md#missing-moved-and-restored-directories)
+for an unavailable path, a same-directory move, or safe removal of a registry
+entry. A copy with the same name is a separate project.
+
+## Use support when it helps
+
+- **LIGHT** supplies compact guidance when a focused task needs help.
+- **SMART** selects optional material for a standard task with relevant context.
+- **DEEP** makes wider specialist guidance available for a more involved task.
+
+The [local quick start](../user/quickstart.md#use-it-with-the-current-codex-task)
+explains automatic selection and explicit expanded support. The
+[memory guide](../user/codex-project.md#maintain-a-short-source-cited-local-memory)
+shows how to save and recall facts with sources. Memory is optional. A changed
+or unavailable source prevents its stale content from being offered as current.
+
+Open the [Performance Dashboard](../user/codex-project.md#one-local-registry-for-several-projects)
+to review observed usage. Refresh the report to reload local project profiles
+and available telemetry. Missing metrics remain UNKNOWN. The dashboard can
+show session and MCP activity without sending requests to an AI model.
+
+## Troubleshoot and return to Codex
+
+- Missing MCP entry after enrollment? Verify the exact folder's native trust
+  and reopen or refresh the client as described in the
+  [discovery guide](../user/codex-project.md#native-project-discovery-preview).
+- Tool state unclear? Check `/mcp verbose`, including the registered tool list
+  and runtime connection status.
+- Need a native session? Use the
+  [disconnect and recovery procedure](../user/codex-project.md#disconnect-and-recover).
+  An existing Codex conversation remains available through Codex resume.
+- Need to report an issue? Include the public build identifier, platform and
+  minimal synthetic reproduction. Keep real session logs, registry data and
+  local configurations private. [Security reporting](../../SECURITY.md)
