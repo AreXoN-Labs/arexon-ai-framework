@@ -240,10 +240,11 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilo
                 normalized['fact_sources']=support_paths(root,args['fact_sources'])
             return service.callback(normalized,ctx)
 
-        tools.append(RegisteredTool(service.name,
-                    'Recall or search cited project decisions and handoff facts; check source freshness. '
-                    'Save explicit facts: sources is the complete allowed file scope; fact_sources can narrow citations for one fact.',
-                    service.input_schema,cited_memory))
+        description = ('Recall or search cited project decisions and handoff facts and check source freshness. '
+                       'Save explicit facts within the allowed project file scope.')
+        if 'fact_sources' in service.input_schema['properties']:
+            description += ' Use sources for the full file scope and fact_sources for the citations of one fact.'
+        tools.append(RegisteredTool(service.name,description,service.input_schema,cited_memory))
     instructions = 'Follow native project instructions. '
     # Codex can show only a short first-line summary before the tools are discovered.
     if memory:

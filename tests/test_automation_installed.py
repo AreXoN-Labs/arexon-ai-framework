@@ -111,9 +111,11 @@ class AutomationInstalledTests(unittest.TestCase):
         self.assertIn('arexon_memory can recall source-checked decisions and handoff facts.', preview)
         self.assertIn('Obtain registered guidance with arexon_support for implementation or review with known paths.', preview)
         self.assertIn('Handle routine work natively', preview)
-        tools = {row['name']:row['description'] for row in client.list_tools()['tools']}
+        tools = {row['name']:row for row in client.list_tools()['tools']}
         self.assertEqual(set(tools), {'arexon_support','arexon_memory'})
-        self.assertIn('source freshness', tools['arexon_memory'])
+        self.assertIn('source freshness', tools['arexon_memory']['description'])
+        self.assertIn('fact_sources', tools['arexon_memory']['description'])
+        self.assertIn('fact_sources', tools['arexon_memory']['inputSchema']['properties'])
 
     def test_codex_lite_memory_can_save_independent_citations_within_one_scope(self):
         peer = self.root/'peer.md'

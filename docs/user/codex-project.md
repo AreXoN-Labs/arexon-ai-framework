@@ -171,8 +171,8 @@ description until the tools are discovered. An advertised tool does not
 indicate that it has been called or that Codex used its result.
 
 For an MCP `remember` request, keep `sources` as the complete current allowed
-file scope for the store and use the optional `fact_sources` array for the
-files supporting that one fact. Each fact citation must be in `sources`.
+file scope for the store. If the installed tool's input schema lists
+`fact_sources`, use it for the files supporting that one fact. Each fact citation must be in `sources`.
 For example, if the existing store uses `design.md` and `operations.md`,
 a new fact supported only by `operations.md` can set
 `sources: ["design.md", "operations.md"]` and

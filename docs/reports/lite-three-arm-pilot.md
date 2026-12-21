@@ -153,8 +153,8 @@ source files for the continuation and passed 12/12 checks.
 The continuation metrics sum the pair of sessions in each arm. The Lite
 simple session explicitly found the namespace listing and continued natively.
 The Lite continuation read ordinary handoff notes plus both authoritative
-decision files. The deferred namespace preview showed the first 250 characters
-of the older server description. It mentioned guidance and cut off the memory
+decision files. The deferred namespace preview capped the older server description at
+250 characters including the truncation suffix. It mentioned guidance and cut off the memory
 cue even in the two memory-enabled sessions. This identifies a visibility
 defect. The traces do not identify why the model declined to call a tool or
 what it would do with a different preview. Compare the pinned client
