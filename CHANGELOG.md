@@ -6,6 +6,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Record the first-release onboarding contract, including installer opt-in,
+  ordinary Codex startup, native trust, project continuity and complete
+  clean-system qualification for each advertised platform.
+
 - Add a Lite entry guide and document version-specific setup, project recovery,
   optional support and native Codex fallback. Expose read-only directory status
   and explicit removal of an unavailable profile. The native discovery preview

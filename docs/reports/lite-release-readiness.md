@@ -54,6 +54,26 @@ SQLite performance across projects.
 
 ## Remaining release gates
 
+The [first-release onboarding contract](../planning/lite-public-delivery.md#first-release-onboarding-contract)
+requires one installer opt-in plus Codex's native trust and approval decisions.
+The [complete clean-system path](../planning/lite-public-delivery.md#clean-system-acceptance-sequence)
+is NOT_RUN against that contract on macOS arm64, macOS Intel, Windows x64,
+Linux x64 and Linux arm64. Existing packaging and lifecycle evidence keeps
+its original scope.
+
+In an isolated macOS arm64 fixture, Codex CLI 0.179.0 exposed exact-folder
+trust through native `config/read`. An untrusted or unspecified folder did
+not load the project configuration. A separate local enrollment after
+the exact-trust check registered `arexon_support` with memory off. Native
+MCP status listed it in the already-open thread, a new thread and the same
+synthetic thread resumed through a fresh App Server connection. A test
+history item remained in the rollout, although the thread-read view did
+not return that item. Native startup also succeeded when a separate
+optional server could not start. No model turn was used. This evidence
+covers MCP listing and native startup in that fixture. Installer
+automation, native hook execution, model invocation and preservation of
+representative user histories remain separate acceptance tests.
+
 See the [distribution checklist](../planning/lite-public-delivery.md) and the
 [platform installation guide](../user-guide/portable-lite-delivery.md). Select
 which platforms to offer according to their exact evidence. Before publication,

@@ -138,6 +138,11 @@ source backend and inherited BP01 limits prevent overall PASS. The recorded resu
 
 ## Lite and local qualification
 
+The first Lite release requires one installer or settings opt-in for
+automatic integration and a clean-system acceptance run for every
+advertised platform. Ordinary Codex remains the primary entry point.
+[Onboarding and platform gates](docs/planning/lite-public-delivery.md#first-release-onboarding-contract)
+
 Native project discovery preview uses the existing registry and optional
 project memory. Qualify per-operation scope, move/rebind and rollback against
 the interactive client before migrating existing profiles. Track host runtime

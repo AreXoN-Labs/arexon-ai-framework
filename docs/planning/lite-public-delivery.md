@@ -91,6 +91,84 @@ active use, unrelated files, managed MCP settings, receipts and reinstall with
 retained memory. The macOS arm64 guided path and native PKG staging receipts
 have independent verification requirements.
 
+## First-release onboarding contract
+
+The public installer for each advertised OS and architecture must detect the
+local Codex environment, offer to install missing required components, set up
+optional AreXoN integration, and verify it against the native client. The
+installer or Framework settings must offer one opt-in to automatic enrollment.
+Installer-owned updates must preserve unrelated client settings. The normal
+path requires zero TOML edits, MCP commands, individual skill installs, or
+per-project AreXoN approval or activation commands.
+
+After opting in, ordinary `codex` must resolve both new and existing projects.
+An individual launcher, the Project Manager and native resume must resolve the
+same project identity and settings. The manager and launchers are conveniences.
+A new eligible project appears in the shared registry and in the Dashboard
+after its normal refresh. Existing profiles, user settings, conversations and
+memory must survive. Existing per-project opt-outs must remain effective.
+
+The same 840-resource catalog must make skills, agents, rules, procedures and
+templates available on demand. The task selector chooses LIGHT, SMART or DEEP
+and assembles a bounded context. Memory defaults to off for a new profile and
+follows the stored preference for existing profiles. Registry changes and
+available telemetry feed the passive Dashboard. Integration disable and full
+uninstall must leave ordinary Codex usable.
+
+### Native trust and the proposed enrollment path
+
+An installer-wide AreXoN opt-in is separate from Codex approval of a hook
+definition, project-folder trust, and normal native MCP tool approvals.
+When Codex requires a decision, the user makes it in Codex. A folder excluded
+by native policy stays outside automatic enrollment. Never write Codex trust
+or change the sandbox to enroll a project. Where the supported client has
+no suitable native trust control for a directory, keep that directory
+unenrolled and record the coverage gap in release qualification.
+
+The candidate design uses a reviewed startup hook to check the installer
+opt-in, project identity and effective folder trust. For an eligible,
+unregistered project it can call the existing project-local enrollment path
+with memory off. Keep the owned-file and Git exclusion checks, preserve
+existing settings, and allow ordinary Codex to continue on a skipped or
+failed attempt. Use the same identity and registry when starting an already
+enrolled root or resuming it. Any activation path that would overwrite a
+conflicting configuration must stop without changing it.
+
+A user-level MCP declaration has broader scope than a trusted project layer.
+A globally configured server alone therefore cannot establish project trust
+or isolation. The supported Codex hook output does not declare or reload an
+MCP server. Validate first-session visibility on each client independently.
+Allow an ordinary reopen or resume as an interim preview fallback if a
+client keeps its startup configuration. A candidate that needs this extra
+step for routine first use has not met the first-release contract.
+[Codex configuration precedence](https://learn.chatgpt.com/docs/config-file/config-basic) ·
+[Native hook review](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks) ·
+[Codex App Server MCP operations](https://learn.chatgpt.com/docs/app-server)
+
+### Clean-system acceptance sequence
+
+Run the sequence on a clean eligible system for each shipped installer and
+architecture. Record the installer and source digests, Codex version and
+effective policy, exact input route, observed user gestures, and outcome at
+each step. An isolated user home, a hosted packaging job and a source-level
+fixture are different scopes from a complete clean-system test.
+
+| Step | Evidence required |
+| --- | --- |
+| Download | Fetch the actual user-facing artifact and verify its publisher, integrity and advertised platform. |
+| Install | On a machine without AreXoN, detect Codex or offer to install it, set up integration through the installer, and verify native hooks and MCP. Preserve pre-existing client configuration. |
+| First ordinary start | Start plain `codex`, complete only required native decisions, and confirm AreXoN support is available without an AreXoN command. |
+| New project | Observe registration, memory off, one bounded resource selection, usable MCP, and the same project in the registry and refreshed Dashboard. A declined or unavailable native trust decision leaves the project unenrolled. |
+| Existing project | Use ordinary Codex, an individual launcher, the Project Manager and native resume. Exercise LIGHT, SMART and DEEP. Confirm one project identity, unchanged per-project settings, retained history, memory access only when enabled, and no duplicate MCP server. |
+| Disable and failure | Disable the integration, then make optional AreXoN support unavailable in an isolated case. Confirm normal Codex startup and resume in both cases. |
+| Update | Update through the same product route and recheck ordinary launch, existing profiles, client configuration and retained memory. Exercise rollback at the supported boundary. |
+| Uninstall | Run the installed uninstaller, confirm removal of owned integration, and demonstrate that ordinary Codex and retained user data remain usable. |
+
+Track macOS arm64, macOS Intel, Windows x64, Linux x64 and Linux arm64 separately
+where an installer is offered. A result from one combination does not qualify
+another. Keep steps that have not been executed marked NOT_RUN. Do not claim
+support for a platform whose full advertised path has not passed.
+
 ## Release gate
 
 - [ ] Select the exact Alpha source revision and checked artifact. Confirm the
@@ -99,10 +177,10 @@ have independent verification requirements.
       Retain runtime and dependency notices and any redistribution conditions.
 - [ ] Validate Python, SQLite and native loader identity with the offered setup.
       Complete the relevant product, security and integration checks.
-- [ ] Exercise fresh install, existing-project enablement and clean native
-      startup with unavailable optional support.
-- [ ] Exercise update, interrupted switch, rollback and uninstall. Verify
-      retained user configuration, project data and separate memory.
+- [ ] Pass the [clean-system acceptance sequence](#clean-system-acceptance-sequence)
+      for each installer and architecture being advertised. Include an
+      interrupted update switch and rollback with retained configuration and
+      separate memory.
 - [ ] Reconcile the public README, changelog, capability evidence, installation
       guide and platform limitations against the exact artifact.
 - [ ] Obtain independent review and separate owner approval for the official

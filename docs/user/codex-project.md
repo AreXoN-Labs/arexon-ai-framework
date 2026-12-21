@@ -172,6 +172,10 @@ native MCP event in a main session. Unobserved timestamps stay UNKNOWN.
 
 ## Native project discovery preview
 
+This opt-in preview uses a per-project enrollment command. Installer-wide
+automatic enrollment is a [first-release requirement](../planning/lite-public-delivery.md#first-release-onboarding-contract).
+It is a separate qualification scope from the verified preview below.
+
 The existing Project Launcher remains available. In a development checkout
 with an admitted matching daily-local build, a native project profile can
 also expose optional support when Codex starts in that trusted project.
