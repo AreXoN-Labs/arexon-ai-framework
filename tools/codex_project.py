@@ -99,6 +99,9 @@ def _plan(raw, action, desired):
 def _registration_bytes(root):
     """Read only the exact owned-config candidate."""
     controls = root / '.codex'
+    if os.name == 'nt':
+        from windows_candidate import ProjectConfigFile
+        return ProjectConfigFile.read(controls/'config.toml') if os.path.lexists(controls) else None
     flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
     scoped = getattr(sys.modules.get('arexon.policies'), 'scoped_directory', None)
     try:

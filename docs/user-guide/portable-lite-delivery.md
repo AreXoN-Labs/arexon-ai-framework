@@ -102,3 +102,12 @@ Hosted ZIP rehearsals on macOS Intel and Linux arm64 exercise installation,
 one-time shell opt-in, forwarding to a test executable and standard removal.
 They record NOT_RUN if the standard runner cannot retain the storage reserve.
 A fixture command does not qualify native Codex trust or desktop first use.
+
+
+## Physical qualification
+
+Use the [Windows x64 procedure](physical-windows-qualification.md) for the EXE
+and ZIP, the explicit PowerShell session opt-in, native project trust and the
+included local-only diagnostic. Use the [clean macOS procedure](physical-macos-qualification.md)
+for Finder and native Installer. Hosted lifecycle qualification does not
+replace those operator journeys.

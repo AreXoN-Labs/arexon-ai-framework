@@ -50,7 +50,7 @@ def build_request(root,task,paths,*,license_expression,entries=None):
  source_records=[];total_bytes=0
  for path in paths:
   parts=portable_path(path);scope=identity({'purpose':'initial explicit FILE identity','path':path});grant=('source.read',path,scope)
-  with TrustedOperation(project=project,root=root,actor=ACTOR,grants=[grant],host_ceiling=[grant],policy_digest=POLICY,config_digest=CONFIG,deadline_ms=30000) as op:
+  with TrustedOperation(project=project,root=root,actor=ACTOR,grants=[grant],host_ceiling=[grant],policy_digest=POLICY,config_digest=CONFIG,deadline_ms=30000,windows_sources=os.name=='nt') as op:
    cap=op.authorize(*grant);op.require(cap,*grant);raw=_read(op,parts,1024*1024);op.require(cap,*grant)
   total_bytes+=len(raw)
   if total_bytes>4*1024*1024:raise ValueError('Daily context content limit')
@@ -169,7 +169,7 @@ def read_project_bytes(root,path,limit=262144):
  from arexon.contracts.validation import identity
  from arexon.cli.local import POLICY,CONFIG,ACTOR
  root=Path(root).absolute();parts=portable_path(path);key=('source.read',path,identity({'input':'explicit-project-v1','path':path}))
- with TrustedOperation(project=_catalog_project(root),root=root,actor=ACTOR,grants=[key],host_ceiling=[key],policy_digest=POLICY,config_digest=CONFIG,deadline_ms=30000) as op:
+ with TrustedOperation(project=_catalog_project(root),root=root,actor=ACTOR,grants=[key],host_ceiling=[key],policy_digest=POLICY,config_digest=CONFIG,deadline_ms=30000,windows_sources=os.name=='nt') as op:
   return _read(op,parts,limit)
 
 def knowledge(root,query,*,recipient=None,max_bytes=65536):
@@ -202,7 +202,7 @@ def project_catalog(root, *, include_sources=False):
   parts=portable_path(path)
   if parts[0]!='guidance':raise ValueError('Outside approved project guidance root')
   key=('source.read',path,identity({'catalog':'v1','path':path}))
-  with TrustedOperation(project=project,root=root,actor=ACTOR,grants=[key],host_ceiling=[key],policy_digest=POLICY,config_digest=CONFIG,deadline_ms=30000) as op:
+  with TrustedOperation(project=project,root=root,actor=ACTOR,grants=[key],host_ceiling=[key],policy_digest=POLICY,config_digest=CONFIG,deadline_ms=30000,windows_sources=os.name=='nt') as op:
    return _read(op,parts,1024*1024)
  raw_manifest=read(manifest)
  data=strict_json(raw_manifest)

@@ -23,6 +23,7 @@ def load_tool(name):
 lifecycle = load_tool('lifecycle')
 update_candidate = load_tool('update_candidate')
 windows_candidate = load_tool('windows_candidate')
+sys.modules['windows_candidate'] = windows_candidate
 
 
 def parse_control(config, root):
@@ -63,6 +64,8 @@ def operate(args):
     root = windows_candidate.path(args.state_dir)
     windows_candidate.directory_identity(root)
     control = root/'active.json'
+    if args.operation in ('prepare','disable-project','diagnose','mcp'):
+        return integration(args,root,control)
     if args.operation == 'inspect':
         return update_candidate.inspect(control)
     if os.path.lexists(root/'inactive.json'):
@@ -151,11 +154,49 @@ def operate(args):
     return host.apply(plan, host.authorize(plan))
 
 
+
+def integration(args, root, control):
+    if os.path.lexists(root/'inactive.json'):
+        raise ValueError('The selected application is unavailable')
+    configured, _ = windows_candidate.control(control)
+    app = parse_control(configured,root)
+    _, bootstrap = update_candidate._helpers()
+    update_candidate._admit(app,lifecycle,bootstrap,profile=PROFILE)
+    automatic = load_tool('automatic_codex')
+    bridge = load_tool('codex_project')
+    registry = load_tool('project_registry')
+    daily = load_tool('daily')
+    onboarding = load_tool('windows_onboarding')
+    modules = automatic, bridge, registry, daily
+    if args.operation=='mcp':
+        return onboarding.serve(root,Path(__file__).absolute(),modules,app,
+                                Path(args.project),args.key,args.identity)
+    launch = args.launch[1:] if args.launch[:1]==['--'] else args.launch
+    cwd = automatic.launch_directory(launch,Path.cwd())
+    if cwd is None:
+        return {'status':'skipped'}
+    if args.operation=='diagnose':
+        proof = onboarding.diagnose(root,Path(__file__).absolute(),modules,args.native,cwd)
+        receipt = bootstrap.strict_json((app/'.arexon-receipt.json').read_bytes())
+        return {'status':'observed','version':receipt['application_version'],**proof}
+    return {'status':onboarding.prepare(root,Path(__file__).absolute(),modules,
+                                        args.native,cwd,disable=args.operation=='disable-project')}
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--state-dir', type=Path, required=True)
     parser.add_argument('--bundle', type=Path)
-    parser.add_argument('operation', choices=('inspect','install','update','rollback','uninstall'))
+    actions = parser.add_subparsers(dest='operation',required=True)
+    for action in ('inspect','install','update','rollback','uninstall'):
+        actions.add_parser(action,allow_abbrev=False)
+    for action in ('prepare','disable-project','diagnose'):
+        sub = actions.add_parser(action,allow_abbrev=False)
+        sub.add_argument('--native',type=Path,required=True)
+        sub.add_argument('launch',nargs=argparse.REMAINDER)
+    mcp = actions.add_parser('mcp',allow_abbrev=False)
+    mcp.add_argument('--project',required=True)
+    mcp.add_argument('--profile',dest='key',required=True)
+    mcp.add_argument('--identity',type=int,nargs=3,required=True)
     args = parser.parse_args()
     if not (os.name == 'nt' and sys.flags.isolated and sys.flags.no_site):
         parser.exit(2, 'Use the trusted native Windows interpreter with -I -S.\n')
@@ -165,6 +206,8 @@ def main():
         parser.error('the verified bundle is required')
     try:
         result = operate(args)
+        if args.operation=='mcp':
+            return result
         print(json.dumps(result, sort_keys=True))
         return 2 if result['status'] == 'PARTIAL' else 0
     except (OSError, ValueError, TypeError, KeyError) as error:

@@ -46,6 +46,8 @@ def build(artifact, python_package, destination, architecture="arm64", platform_
     extras = (intake, 'docs/user-guide/macos-lite-delivery.md', 'docs/legal/macos-lite-delivery-notices.md')
     if platform_name != 'macos':
         extras += ('docs/user-guide/portable-lite-delivery.md',)
+    if platform_name == 'windows':
+        extras += ('tools/windows_qualification.ps1','docs/user-guide/physical-windows-qualification.md')
     for path in (*adapters, *extras):
         raw = delivery.read(ROOT/path, 1024*1024)
         committed = subprocess.check_output(['git','-C',str(ROOT),'show',f'{head}:{path}'])
@@ -73,6 +75,8 @@ def build(artifact, python_package, destination, architecture="arm64", platform_
         content['setup.sh'] = sources[intake].replace(b'@TARGET_ARCH@', architecture.encode())
     else:
         content['Setup.ps1'] = sources[intake]
+        content['Collect-Qualification.ps1'] = sources['tools/windows_qualification.ps1']
+        content['PHYSICAL-TEST.md'] = sources['docs/user-guide/physical-windows-qualification.md']
     if platform_name != 'macos':
         content['INSTALL.md'] = sources['docs/user-guide/portable-lite-delivery.md']
     if python_package is not None:

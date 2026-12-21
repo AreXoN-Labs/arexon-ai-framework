@@ -24,6 +24,9 @@ docs/legal/fs-p02-license-texts.txt -whitespace
 
 # Installer ZIP assembly binds the bytes of these inputs to Git on every host.
 /tools/windows_install.ps1 text eol=lf
+/tools/windows_enable_codex.ps1 text eol=lf
+/tools/windows_qualification.ps1 text eol=lf
+/docs/user-guide/physical-windows-qualification.md text eol=lf
 /tools/linux_install.sh text eol=lf
 /tools/macos_install.command text eol=lf
 /tools/monitor_dashboard.html text eol=lf

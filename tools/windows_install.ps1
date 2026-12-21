@@ -107,7 +107,8 @@ Assert-PlainPath $PSScriptRoot
 $required = @('LICENSE','src/arexon_bootstrap.py','src/arexon/contracts/__init__.py',
               'tools/lifecycle.py','tools/update_candidate.py','tools/daily.py','tools/codex_project.py',
               'tools/task_support.py','tools/project_registry.py','tools/project_memory.py',
-              'tools/windows_candidate.py','tools/windows_delivery.py','src/arexon/__init__.py',
+              'tools/windows_candidate.py','tools/windows_delivery.py','tools/windows_onboarding.py',
+              'tools/windows_enable_codex.ps1','tools/automatic_codex.py','src/arexon/__init__.py',
               'src/arexon/state/__init__.py','src/arexon/contracts/validation.py')
 $registryPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\AreXoN.Lite'
 $systemPowerShell = Join-Path ([Environment]::SystemDirectory) 'WindowsPowerShell\v1.0\powershell.exe'
@@ -176,7 +177,7 @@ function Run-Delivery([string] $Root, [string[]] $Arguments) {
     & $Python -I -S -B (Join-Path $Root 'adapter/tools/windows_delivery.py') --state-dir $state @Arguments
     if ($LASTEXITCODE -ne 0) { throw 'The shared candidate lifecycle stopped. Review the reported state before retrying.' }
 }
-function Verified-Manifest([string] $Root) {
+function Verified-Manifest([string] $Root, [switch] $LegacyMaintenance) {
     $manifestPath = Join-Path $Root 'bundle.json'
     Assert-PlainPath $manifestPath
     if ((Get-Item -LiteralPath $manifestPath).Length -gt 131072) { throw 'Oversized bundle manifest.' }
@@ -187,7 +188,10 @@ function Verified-Manifest([string] $Root) {
         throw 'Unexpected Windows bundle identity.'
     }
     foreach ($rel in $required) {
-        Verified-File (Join-Path $Root "adapter/$rel") $manifest.adapter.PSObject.Properties[$rel].Value
+        $pin = $manifest.adapter.PSObject.Properties[$rel]
+        if ($LegacyMaintenance -and !$pin -and $rel -in @('tools/windows_onboarding.py','tools/windows_enable_codex.ps1','tools/automatic_codex.py')) { continue }
+        if (!$pin) { throw 'Required adapter component is absent from the manifest.' }
+        Verified-File (Join-Path $Root "adapter/$rel") $pin.Value
     }
     return $manifest
 }
@@ -248,9 +252,11 @@ try {
         if (@(Get-CimInstance Win32_Process | Where-Object {
             $_.ProcessId -ne $PID -and $_.CommandLine -and (
                 $_.CommandLine.IndexOf("$state\app\", [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
-                $_.CommandLine.IndexOf("$state\versions\", [StringComparison]::OrdinalIgnoreCase) -ge 0)
+                $_.CommandLine.IndexOf("$state\versions\", [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
+                ($_.CommandLine.IndexOf("$state\launchers\", [StringComparison]::OrdinalIgnoreCase) -ge 0 -and
+                 $_.CommandLine -match '\s+mcp\s+--project\s'))
         }).Count) { throw 'Close sessions using this installation before removing it.' }
-        $retained = Verified-Manifest $PSScriptRoot
+        $retained = Verified-Manifest $PSScriptRoot -LegacyMaintenance
         Run-Delivery $PSScriptRoot @('uninstall')
         $finished = 'AreXoN Lite was removed. Project data and configuration were kept.'
         if ($PayloadOnly) {
@@ -263,7 +269,7 @@ try {
         }
         if ($Gui) { [void][Windows.Forms.MessageBox]::Show($finished, 'AreXoN Lite setup') }
     } elseif ($Action -eq 'Rollback') {
-        $retained = Verified-Manifest $PSScriptRoot
+        $retained = Verified-Manifest $PSScriptRoot -LegacyMaintenance
         Run-Delivery $PSScriptRoot @('rollback')
     } else {
         $launchers = Join-Path $state 'launchers'
@@ -299,6 +305,7 @@ try {
             throw "PARTIAL: the application was selected but its Windows Apps entry could not be published. The retained entry is at $retainedEntry."
         }
         Write-Output "Retained maintenance entry: $retainedEntry"
+        Write-Output "Optional Windows PowerShell integration: $(Join-Path $backup 'adapter/tools/windows_enable_codex.ps1')"
     }
 } finally {
     $lock.Dispose()
