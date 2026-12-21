@@ -143,6 +143,22 @@ def assert_root(entry):
     return root
 
 
+def discover_project(registry, bridge, path):
+    """Describe only the supplied location or its nearest Git root."""
+    here = canonical(path)
+    known = registry.detect(here)
+    known_root = None if known is None else Path(known['project'])
+    try:
+        root = canonical(bridge.project_root(here))
+    except ValueError as error:
+        if str(error) != 'Supply --project-root for a standalone folder':
+            raise
+        root = known_root or here
+    if known is not None and known_root.is_relative_to(root):
+        return dict(status='REGISTERED', root=str(known_root), profile_id=known['id'])
+    return dict(status='UNREGISTERED', root=str(root), profile_id=None)
+
+
 def _session_settings(bridge, root, app, daily, binding=None):
     raw = bridge._server_block(root, app, daily, False)
     settings = tomllib.loads(raw.decode())['mcp_servers'][bridge.NAME]
@@ -195,6 +211,58 @@ def consent_pin(bridge, root, app, daily):
     return digest.hexdigest()
 
 
+def session_pin(registry, entry, bridge, app, daily, executable):
+    root = assert_root(entry)
+    binding = (registry.path, entry['id'])
+    override = server_override(bridge, root, app, daily, binding)
+    if native_presence(executable, root, None) is not None or not expected_present(
+            native_presence(executable, root, override), bridge, root, app, daily, binding=binding):
+        raise ValueError('Native server conflict or unconfirmed session configuration')
+    return consent_pin(bridge, root, app, daily)
+
+
+def enroll_session(registry, key, name, path, *, bridge, adapter, app, executable, confirmed, create=False):
+    """Enroll one named root with one explicit approval and no project MCP writes."""
+    if not confirmed:
+        raise ValueError('Explicit owner confirmation is required')
+    candidate = Path(path).expanduser().absolute()
+    if create:
+        if '..' in candidate.parts or not candidate.name:
+            raise ValueError('Choose an unused direct child of an existing parent')
+        parent = candidate.parent.resolve(strict=True)
+        if parent != candidate.parent or parent == Path(parent.anchor):
+            raise ValueError('Choose an ordinary existing project parent')
+        parent_stat = parent.stat(follow_symlinks=False)
+        if not stat.S_ISDIR(parent_stat.st_mode):
+            raise ValueError('Choose an ordinary existing project parent')
+        root = parent / candidate.name
+    else:
+        root = canonical(candidate)
+    entry = dict(id=key, name=name, project=str(root), mode='session', enabled=False, pin=None, activated=False)
+    adapter.admit(app)
+    with registry.edit() as rows:
+        registry.validate([*rows, entry])
+        if create:
+            require_space(parent, 2 * LIMIT)
+            fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            try:
+                opened = os.fstat(fd)
+                if parent.resolve(strict=True) != parent or not os.path.samestat(opened, parent_stat):
+                    raise ValueError('Project parent moved before creation')
+                os.mkdir(root.name, mode=0o700, dir_fd=fd)
+            finally:
+                os.close(fd)
+        try:
+            pin = session_pin(registry, entry, bridge, app, adapter.__file__, executable)
+        except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
+            if create:
+                raise ValueError('Directory created. Project enrollment is incomplete; the directory can be used natively.') from error
+            raise
+        entry.update(enabled=True, pin=pin, activated=True)
+        rows.append(entry)
+    return entry
+
+
 def change_integration(registry, key, enable, *, bridge, adapter, app, executable, confirmed):
     if not confirmed:
         raise ValueError('Explicit owner confirmation is required')
@@ -210,13 +278,8 @@ def change_integration(registry, key, enable, *, bridge, adapter, app, executabl
         if enable:
             adapter.admit(app)
         if mode == 'session':
-            binding = (registry.path,key)
-            override = server_override(bridge,root,app,Path(adapter.__file__).absolute(),binding)
-            existing = native_presence(executable,root,None)
-            if existing is not None or not expected_present(native_presence(executable,root,override),
-                bridge,root,app,adapter.__file__,binding=binding):
-                raise ValueError('Native server conflict or unconfirmed session configuration')
-            entry.update(activated=True,enabled=True,pin=consent_pin(bridge,root,app,adapter.__file__))
+            pin = session_pin(registry, entry, bridge, app, adapter.__file__, executable)
+            entry.update(activated=True, enabled=True, pin=pin)
             return 'ENABLED'
         if bridge.project_root(root) != root:
             raise ValueError('Native registration needs the canonical Git root')
@@ -305,6 +368,13 @@ def main(argv, adapter):
     sub.add_parser('list')
     detect = sub.add_parser('detect')
     detect.add_argument('path',nargs='?',default='.')
+    discover = sub.add_parser('discover', allow_abbrev=False)
+    discover.add_argument('path', nargs='?', default='.')
+    enroll = sub.add_parser('enroll', allow_abbrev=False)
+    for name in ('id', 'name', 'root'):
+        enroll.add_argument(name)
+    enroll.add_argument('--create', action='store_true')
+    enroll.add_argument('--confirm', action='store_true')
     add = sub.add_parser('add', allow_abbrev=False)
     add.add_argument('id')
     add.add_argument('name')
@@ -330,6 +400,9 @@ def main(argv, adapter):
         else:
             app = Path(args.app).resolve() if args.app is not None else None
             bridge = adapter.load('registry_codex_project',adapter.REPO/'tools/codex_project.py')
+            if args.operation == 'discover':
+                print(json.dumps(discover_project(registry, bridge, args.path), ensure_ascii=False))
+                return 0
             executable = 'codex'
             if (args.operation != 'disable' and shutil.which(executable) is None
                     and sys.platform == 'darwin' and app is not None
@@ -344,6 +417,11 @@ def main(argv, adapter):
                 return subprocess.call(command,cwd=entry['project'])
             if app is None and (args.operation!='disable' or registry.get(registry.read(),args.id)['mode']!='session'):
                 raise ValueError('Supply --app for the admitted installation')
+            if args.operation == 'enroll':
+                entry = enroll_session(registry, args.id, args.name, args.root, bridge=bridge, adapter=adapter,
+                                       app=app, executable=executable, confirmed=args.confirm, create=args.create)
+                print(json.dumps(dict(id=entry['id'], project=entry['project'], integration='ENABLED'), ensure_ascii=False))
+                return 0
             value = dict(integration=change_integration(registry,args.id,args.operation=='enable',bridge=bridge,
                          adapter=adapter,app=app,executable=executable,confirmed=args.confirm))
         print(json.dumps(value,ensure_ascii=False))

@@ -6,6 +6,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Add owner-approved session enrollment for new and existing directories and
+  read-only discovery for an explicitly selected location. Show the latest
+  confirmed main-session MCP use in the project Dashboard.
+
 - Record the controlled Codex cited-memory proof, including source freshness,
   actual model delivery, and the five completed BP04 hosted jobs.
 

@@ -164,6 +164,10 @@ Lite MCP delivery. The [scoped candidate screen](docs/planning/lite-pre-release-
 covered nine sessions. The three Lite sessions used native work without MCP.
 One separately approved [controlled proof of cited memory](docs/reports/lite-three-arm-pilot.md#controlled-cited-memory-proof)
 passed. Natural adoption and comparative efficiency remain open.
+[Project enrollment and discovery](docs/user/codex-project.md#enroll-a-new-or-imported-project)
+add optional session support around one admitted installation. The passive
+Dashboard distinguishes last confirmed MCP use from integration availability.
+
 Publisher authentication and clean-system
 qualification remain release gates. [Architecture and evidence](docs/reports/public-status.md#lite-execution)
 The [SM-01 report](docs/reports/sm01-local-qualification.md) tracks the remaining

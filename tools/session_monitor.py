@@ -135,7 +135,7 @@ class SessionMonitor:
   self.session_role=None;self.session_kind=None
   self.tool_calls=set();self.observed_memory_calls=set();self.review_requests=set()
   self.support_skills={};self.mcp_calls=set();self.native_memory_calls=set()
-  self.completed_items_observed=False;self.mcp_success_ids=set();self.mcp_failure_ids=set()
+  self.completed_items_observed=False;self.mcp_success_ids=set();self.mcp_success_times={};self.mcp_failure_ids=set()
   self.mcp_started_ids=set();self.mcp_request_observed=False
   self.completed_turns=set();self.completed_turn_ms={};self.anonymous_completion=False;self.conflicting_duration=False
   self.first_pin=None;self.last_pin=None;self.models=set();self.turns=set();self.first_time=None;self.last_time=None;self.prompt_pins=set();self.instruction_pins=set();self.setting_pins=[];self.efforts=set();self.session_identity=None;self.children=set();self.own_start=None;self.own_started=False;self.last_ordinal=None
@@ -154,7 +154,7 @@ class SessionMonitor:
     if ordinal<self.own_start:return
     if ordinal==self.own_start:self.own_started=True
     if not self.own_started:raise ValueError('Missing own-history boundary')
-   stamp=v.get('timestamp')
+   stamp=v.get('timestamp');ns=None
    if type(stamp) is str:
     from datetime import datetime,timezone
     parsed=datetime.fromisoformat(stamp.replace('Z','+00:00'))
@@ -219,7 +219,10 @@ class SessionMonitor:
       if status=='failed' or error is True:
        self.mcp_failure_ids.add(item_id)
       success=status=='completed' and error is False and type(result.get('content')) is list
-      if success:self.mcp_success_ids.add(item_id)
+      if success:
+       self.mcp_success_ids.add(item_id)
+       if ns is not None and tool in ('arexon_support','arexon_memory'):
+        self.mcp_success_times[item_id]=max(ns,self.mcp_success_times.get(item_id,ns))
       if tool=='arexon_support' and success:
        content=result.get('content')
        if type(content) is list and len(content)==1 and type(content[0]) is dict:
@@ -321,6 +324,8 @@ class SessionMonitor:
    arexon_use='OUTCOME_UNKNOWN'
   else:
    arexon_use='NO_CALL_OBSERVED' if self.completed_items_observed else 'UNKNOWN'
+  last_success=max((stamp for item_id,stamp in self.mcp_success_times.items()
+                    if item_id not in self.mcp_failure_ids),default=None)
   selected_skills=[skills for item_id,skills in self.support_skills.items()
                    if skills is not None and item_id not in self.mcp_failure_ids]
   return dict(thread_id=self.thread,status='INVALIDATED' if self.invalid else 'INCOMPLETE_OWN_HISTORY' if self.own_start is not None and not self.own_started else 'OBSERVED' if self.meta else 'UNCONFIRMED_SESSION',usage=None if self.invalid else self.usage,
@@ -329,6 +334,7 @@ class SessionMonitor:
    observed_operations=dict(tool_calls=len(self.tool_calls) or None,
                             memory_calls=len(self.native_memory_calls or self.observed_memory_calls) or None,
                             arexon_mcp_calls=len(self.mcp_calls) or None,arexon_use=arexon_use,
+                            last_arexon_success_epoch_us=None if last_success is None else last_success//1000,
                             arexon_selected_skills=sorted(set().union(*selected_skills)) if selected_skills else None,
                             review_requests=len(self.review_requests) or None),
    cache_accounting='cached_input subset of input; reasoning subset of output; neither added to totals',child_usage='UNKNOWN',model_history=sorted(self.models),
