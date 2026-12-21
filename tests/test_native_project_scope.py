@@ -177,6 +177,11 @@ class NativeProjectScopeTests(unittest.TestCase):
                                                     launcher=launcher, app=app), {})
         self.assertIn('Existing project (unregistered)', message)
         command, = (line[1:] for line in message.splitlines() if line.startswith('!'))
+        header, policy = (line for line in message.splitlines() if line.startswith(('[projects.', 'trust_level')))
+        self.assertEqual(tomllib.loads(header + '\n' + policy),
+                         {'projects': {str(root): {'trust_level': 'trusted'}}})
+        self.assertLess(message.index(header), message.index('!'+command))
+        self.assertIn('/mcp verbose', message)
         args = shlex.split(command)
         self.assertEqual(args[-7:], ['inline-enroll', str(root), '--identity', '1', '2', '3', '--confirm'])
         self.assertEqual(args[args.index('--app') + 1], str(app))
@@ -204,8 +209,10 @@ class NativeProjectScopeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'identity changed'):
                 registry.inline_enroll(owner, self.root, (0, 0, 0), confirmed=True, **options)
             with patch.object(registry, 'native_presence', return_value=None):
-                with self.assertRaisesRegex(ValueError, 'Codex did not admit'):
+                with self.assertRaisesRegex(ValueError, 'Codex did not admit') as failed:
                     registry.inline_enroll(owner, self.root, identity, confirmed=True, **options)
+                self.assertIn('[projects.' + json.dumps(str(self.root)) + ']', str(failed.exception))
+                self.assertIn('Rerun the same enrollment command', str(failed.exception))
             self.assertEqual(owner.read(), [])
             self.assertEqual(config.read_bytes(), original)
 
