@@ -67,6 +67,9 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
             result = observer._observe_descriptor(descriptor, thread, reserve=reserve, metrics_only=True,
                                                   admit_header=admit_header)
             last_us = result.get('last_record_epoch_us')
+            success_us = result['observed_operations'].get('last_arexon_success_epoch_us')
+            last_arexon_use = None if success_us is None else (
+                _EPOCH + timedelta(microseconds=success_us)).isoformat(timespec='microseconds')
             last_activity = None if last_us is None else (
                 _EPOCH + timedelta(microseconds=last_us)).isoformat(timespec='seconds')
         except (OSError, ValueError, KeyError, OverflowError) as error:
@@ -94,7 +97,7 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
                                 role=result['session_role'] or 'UNKNOWN',
                                 status='OBSERVED' if current else 'PARTIAL',
                                 kind=result.get('session_kind'),
-                                last_activity=last_activity,
+                                last_activity=last_activity,last_arexon_use=last_arexon_use,
                                 models=result['model_history'] or None,
                                 reasoning=result['effort_history'] or None,
                                 skills=operations.get('arexon_selected_skills',context.get('skills')), total_tokens=tokens.get('total_tokens'),

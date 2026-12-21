@@ -108,7 +108,7 @@ const PL = {
   "Auxiliary or unknown":"Pomocnicze lub o nieznanej roli","Log issues":"Problemy z zapisami",
   "Observed sessions":"Zaobserwowane sesje","No records in the snapshot":"Brak zapisów w migawce",
   "Partial counters":"Niepełne liczniki","Installed version":"Wersja zainstalowana","Source revision":"Rewizja źródłowa",
-  "Update availability":"Dostępna aktualizacja","SM01 core":"Podstawa SM-01","Optional local capabilities":"Funkcje opcjonalne",
+  "Last confirmed AreXoN use":"Ostatnie potwierdzone użycie AreXoN","Update availability":"Dostępna aktualizacja","SM01 core":"Podstawa SM-01","Optional local capabilities":"Funkcje opcjonalne",
   "Latest public tag":"Najnowszy publiczny tag","Update last checked":"Ostatnie sprawdzenie",
   "Newer public version in cached listing":"Nowsza wersja według zapisu","No newer public version in cached listing":"Brak nowszej wersji w zapisanej obserwacji",
   "Capability":"Funkcjonalność","Name":"Nazwa","Implementation":"Implementacja","Qualification":"Kwalifikacja","macOS qualification":"Kwalifikacja macOS",
@@ -285,15 +285,15 @@ function update() {
   const priority=key=>priorities.indexOf(roster.get(key)?.availability);
   const managed = projects.filter(key => !selected || selected === key)
     .sort((a,b)=>priority(a)-priority(b) || name(a).localeCompare(name(b),lang));
-  function last(rows) {
-    return rows.map(row => row.last_activity).filter(Boolean).sort().at(-1)?.replace("T"," ").replace("+00:00"," UTC") || "UNKNOWN";
+  function last(rows, field = "last_activity") {
+    return rows.map(row => row[field]).filter(Boolean).sort().at(-1)?.replace("T"," ").replace("+00:00"," UTC") || "UNKNOWN";
   }
-  table("management",["Project","Working directory","Integration","Version","Project memory","Last activity","Sessions","MCP activity"],
+  table("management",["Project","Working directory","Integration","Version","Project memory","Last activity","Last confirmed AreXoN use","Sessions","MCP activity"],
     managed.map(key => {
       const row=roster.get(key) || {}, records=accepted.filter(s => s.project===key);
       const projectRoots=records.filter(s => s.role==="root");
       return [name(key),key,tr(row.availability || "UNKNOWN"),row.version || "UNKNOWN",
-        tr(row.memory || "UNKNOWN"),last(records),sessionsCount(projectRoots,covered(key)),activity(projectRoots,!report.coverage || covered(key))];
+        tr(row.memory || "UNKNOWN"),last(records),last(projectRoots,"last_arexon_use"),sessionsCount(projectRoots,covered(key)),activity(projectRoots,!report.coverage || covered(key))];
     }));
   table("skills",["Project","Session","AreXoN skills"],accepted.map(s=>[name(s.project),s.session,show(s.skills)]));
   table("memory",["Project","Project memory","Memory"],managed.map(key=>[name(key),

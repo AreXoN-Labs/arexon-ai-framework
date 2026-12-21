@@ -110,6 +110,10 @@ class RegisteredMonitorTests(unittest.TestCase):
         rows = {row['session']: row for row in report['sessions']}
         self.assertEqual(rows[passed]['arexon_mcp_calls'], 1)
         self.assertEqual(rows[passed]['arexon_use'], 'SUCCESS_OBSERVED')
+        self.assertEqual(rows[passed]['last_arexon_use'], '2026-12-20T01:00:00.000000+00:00')
+        self.assertIsNone(rows[failed]['last_arexon_use'])
+        self.assertIsNone(rows[conflict]['last_arexon_use'])
+        self.assertIsNone(rows[unknown]['last_arexon_use'])
         self.assertEqual(rows[passed]['skills'], ['python'])
         self.assertEqual(rows[failed]['arexon_use'], 'FAILURE_OBSERVED')
         self.assertIsNone(rows[unknown]['arexon_mcp_calls'])

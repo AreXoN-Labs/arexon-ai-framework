@@ -117,7 +117,31 @@ from its existing directory, then explicitly enable it.
 ./arexon projects --registry "$REGISTRY" launch sample --plain --resume "$THREAD"
 ```
 
-Registration itself leaves the project inactive. The default `session` mode
+### Enroll a new or imported project
+
+The source manager can create an empty directory and enable session-scoped
+support with one explicit confirmation. Use `discover` on a directory created
+outside the manager. It suggests the nearest Git root or identifies an already
+registered, more specific project. A supplied standalone directory is also
+valid. Discovery is read-only and does not search the home directory or enroll
+unrelated projects.
+
+```sh
+./arexon projects --registry "$REGISTRY" discover "$EXISTING_DIRECTORY"
+./arexon projects --registry "$REGISTRY" --app "$APP" enroll existing "Imported project" "$DISCOVERED_ROOT" --confirm
+./arexon projects --registry "$REGISTRY" --app "$APP" enroll new "New project" "$NEW_DIRECTORY" --create --confirm
+./arexon projects --registry "$REGISTRY" --app "$APP" launch new
+```
+
+Set `DISCOVERED_ROOT` to the root reported by `discover`. With `--create`, choose an unused directory under an existing ordinary parent.
+A failed enrollment may leave that empty directory available for native work.
+The registry rejects attempts to change an existing profile through enrollment.
+Session enrollment verifies native MCP settings and uses the same admitted
+application and 840-resource library across projects. It leaves project
+instructions and MCP files alone. Memory stays opt-in. Registered roots are
+eligible for passive Dashboard discovery.
+
+The lower-level `add` command still creates an inactive entry. The default `session` mode
 adds a native CLI override for the selected process. Consent binds that exact
 installation and launcher. Renew it only when these identities change. A session
 profile stops authorizing new support calls immediately when disabled. Its
@@ -142,7 +166,9 @@ The dashboard is a passive snapshot. The project-management tab can show a
 configured operator entry point, where a local host supplies one. Integration
 changes go through the terminal manager and explicit confirmation. Project
 memory and project telemetry retain separate scopes. A configuration or
-registry status is separate from natively observed MCP use.
+registry status is separate from natively observed MCP use. The latest confirmed
+use shown within the selected Dashboard date range comes from a successful
+native MCP event in a main session. Unobserved timestamps stay UNKNOWN.
 
 ## Maintain a short, source-cited local memory
 

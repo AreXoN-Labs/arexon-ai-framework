@@ -4,6 +4,7 @@ from contextlib import redirect_stderr
 import importlib.util
 from io import StringIO
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -84,6 +85,76 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(change(True,False),'DISABLED')
         self.assertIsNone(self.store.get(self.store.read(),'p')['pin'])
         self.assertFalse(live('tools/call','arexon_support','client'))
+
+    def test_confirmed_enrollment_creates_scoped_profile_without_project_configuration(self):
+        target = self.root / 'new'
+        def enroll(confirmed=True):
+            return self.registry.enroll_session(self.store,'new','New project',target,
+                bridge=self.bridge,adapter=self.adapter,app=self.app,executable='codex',confirmed=confirmed,create=True)
+        with self.assertRaisesRegex(ValueError, 'confirmation'):
+            enroll(False)
+        self.assertFalse(target.exists())
+
+        def presence(executable, root, override):
+            if override is None:
+                return None
+            expected = self.registry._session_settings(self.bridge, root, self.app, self.daily, (self.store.path, 'new'))
+            return dict(enabled=True,transport=dict(type='stdio', **expected))
+
+        with patch.object(self.registry,'native_presence',side_effect=presence):
+            entry = enroll()
+        self.assertEqual(self.store.read(),[entry])
+        self.assertTrue(entry['enabled'])
+        self.assertEqual(list(target.iterdir()),[])
+        self.assertTrue(self.registry.session_authorizer(self.store.path,'new',self.bridge,target,self.app,self.daily)())
+        with self.assertRaises(ValueError):
+            enroll()
+        self.assertEqual(self.store.read(),[entry])
+
+    def test_discovery_only_suggests_nearest_external_git_root(self):
+        self.store.add('main','Existing project',self.root)
+        nested = self.root/'clone'
+        (nested/'.git').mkdir(parents=True)
+        task = nested/'subdir'
+        task.mkdir()
+        original = self.store.path.read_bytes()
+        self.assertEqual(self.registry.discover_project(self.store,self.bridge,task),
+                         dict(status='UNREGISTERED',root=str(nested),profile_id=None))
+        self.assertEqual(self.registry.discover_project(self.store,self.bridge,self.root)['status'],'REGISTERED')
+        self.assertEqual(self.store.path.read_bytes(),original)
+
+    def test_failed_enrollment_leaves_no_profile_or_mcp_changes(self):
+        native = self.root/'.codex'
+        native.mkdir()
+        config = native/'config.toml'
+        config.write_bytes(b'# existing\n')
+        self.store.add('other','Other',native)
+        original = self.store.path.read_bytes()
+        with patch.object(self.registry,'native_presence',return_value={'enabled':True}):
+            with self.assertRaisesRegex(ValueError, 'conflict'):
+                self.registry.enroll_session(self.store,'project','External',self.root,
+                    bridge=self.bridge,adapter=self.adapter,app=self.app,executable='codex',confirmed=True)
+        self.assertEqual(self.store.path.read_bytes(),original)
+        self.assertEqual(config.read_bytes(),b'# existing\n')
+
+    def test_create_does_not_follow_a_replaced_parent(self):
+        target = self.root/'new'
+        other = self.root.with_name('other')
+        other.mkdir()
+        original_open = os.open
+
+        def replace_before_open(path,*args,**kwargs):
+            if path == self.root:
+                self.root.rename(self.root.with_name('retained'))
+                self.root.symlink_to(other,target_is_directory=True)
+            return original_open(path,*args,**kwargs)
+
+        with patch.object(self.registry.os,'open',side_effect=replace_before_open):
+            with self.assertRaises((OSError,ValueError)):
+                self.registry.enroll_session(self.store,'new','New',target,bridge=self.bridge,
+                    adapter=self.adapter,app=self.app,executable='codex',confirmed=True,create=True)
+        self.assertFalse((other/'new').exists())
+        self.assertEqual(self.store.read(),[])
 
     def test_scoped_registry_launch_uses_a_verified_managed_client_when_path_is_empty(self):
         self.store.add('p','Project',self.root)
