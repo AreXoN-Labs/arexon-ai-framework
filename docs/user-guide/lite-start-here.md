@@ -63,10 +63,16 @@ explains automatic selection and explicit expanded support. The
 shows how to save and recall facts with sources. Memory is optional. A changed
 or unavailable source prevents its stale content from being offered as current.
 
+## Review the Performance Dashboard
+
 Open the [Performance Dashboard](../user/codex-project.md#one-local-registry-for-several-projects)
-to review observed usage. Refresh the report to reload local project profiles
-and available telemetry. Missing metrics remain UNKNOWN. The dashboard can
-show session and MCP activity without sending requests to an AI model.
+and refresh to load the selected UTC capture and current projects. Look under
+**Sessions** for task and MCP observations. **Performance** shows the recorded
+token breakdown and the cost of the local report refresh. Current integration
+availability and observed tool calls appear separately. A gap explains which
+source evidence is missing. The [measurement reference](../development/performance-intelligence.md)
+describes the scope of each metric and the local cache. Keep local exports
+private. The monitor uses no model requests.
 
 ## Troubleshoot and return to Codex
 

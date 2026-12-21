@@ -56,6 +56,7 @@ class AutomationInstalledTests(unittest.TestCase):
         client.initialize()
         self.assertEqual([row['name'] for row in client.list_tools()['tools']],['arexon_support'])
         response=client.call_tool('arexon_support',{'task':'Correct a typo in the API reference.','sources':['note.md']})
+        self.assertNotIn('io.github.arexon-labs/performance-v1',response['_meta'])
         self.assertFalse(response['isError'])
         self.assertIn('Work in Claude Code',response['content'][0]['text'])
         denied=client.call_tool('arexon_support',{'task':'Correct a typo.','sources':['../outside.md']})
@@ -80,6 +81,13 @@ class AutomationInstalledTests(unittest.TestCase):
         self.assertFalse(result['isError'])
         body=result['content'][0]['text']
         self.assertTrue(body.startswith('AreXoN Lite LIGHT'))
+        metrics=result['_meta']['io.github.arexon-labs/performance-v1']
+        self.assertIn(metrics['mode'],{'LIGHT','SMART','DEEP'})
+        self.assertEqual(set(metrics['handler']),{'secs','nanos'})
+        self.assertEqual(set(metrics['context_preparation']),{'secs','nanos'})
+        self.assertTrue(all(isinstance(key,str) for key in metrics['selected_resources']))
+        self.assertNotIn('note.md',str(metrics))
+        self.assertGreater(metrics['selected_resource_count'],0)
         self.assertIn('[rule-permission-not-inferred]',body)
         self.assertIn('## Acceptance',body)
         self.assertNotIn('## Provenance',body)

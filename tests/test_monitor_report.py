@@ -261,6 +261,140 @@ class RegisteredMonitorTests(unittest.TestCase):
         self.assertEqual(report['failures'], [dict(session=thread, status='ValueError')])
         self.assertEqual(report['coverage']['status'], 'PARTIAL')
 
+    def test_pi_projections_preserve_native_scope_and_exclude_message_text(self):
+        support = 'AreXoN Lite LIGHT · optional skills: none\nPRIVATE_PACKET_ść'
+        private = 'PRIVATE_SOURCE_SENTINEL'
+        duration = dict(secs=0,nanos=78000000)
+        meta = {'io.github.arexon-labs/performance-v1':dict(mode='LIGHT',
+                handler=dict(secs=0,nanos=31000000), context_preparation=dict(secs=0,nanos=24000000),
+                selected_resources=['rule-synthetic'])}
+        item = dict(type='McpToolCall',server='arexon_lite',tool='arexon_support',id='support',
+                    status='completed',duration=duration,arguments=dict(task=private,sources=['fixture.md']),
+                    result=dict(content=[dict(type='text',text=support)],_meta=meta))
+        memory = dict(type='McpToolCall',server='arexon_lite',tool='arexon_memory',id='memory',
+                      status='completed',duration=dict(secs=0,nanos=17000000),
+                      arguments=dict(operation='recall_many',entry_ids=[private]),
+                      result=dict(content=[dict(type='text',text=private)]))
+        other = dict(item,server='other-private-server',id='other')
+        self.write(1,self.parent,additional_events=[
+            ('event_msg',dict(type='item_completed',turn_id='turn',item=call))
+            for call in (item,item,memory,other)
+        ] + [('event_msg',dict(type='task_complete',turn_id='turn',duration_ms=0,time_to_first_token_ms=0))])
+        cache={}
+        report=self.inspect(cache=cache)
+        row,=report['sessions']
+        self.assertEqual((row['mcp_wall_ms'],row['native_mcp_completions'],row['native_mcp_wall_ms']),(95,3,173))
+        self.assertEqual(row['context_preparation_ms'],24)
+        self.assertEqual(row['support_text_bytes'],len(support.encode()))
+        self.assertEqual(row['missing']['framework_handler_ms'],'no_handler_time')
+        self.assertEqual((row['input_tokens'],row['reasoning_output_tokens']),(8,0))
+        self.assertEqual(row['missing']['model_wall_ms'],'no_model_time')
+        self.assertEqual(row['task_observations'],[dict(turn='turn',outcome='completed',task_wall_ms=0,first_token_ms=0)])
+        self.assertEqual(row['mcp_observations'][0]['selected_resources'],['rule-synthetic'])
+        self.assertEqual(row['mcp_observations'][1]['memory_operation'],'recall_many')
+        for data in (json.dumps(report),json.dumps(cache),monitor.render(report)):
+            for marker in ('PRIVATE_PACKET','PRIVATE_SOURCE_SENTINEL','other-private-server'):
+                self.assertNotIn(marker,data)
+
+    def test_incremental_refresh_reuses_only_unchanged_files(self):
+        first=self.write(1,self.parent)
+        self.write(2,self.child)
+        path,=self.logs.glob(f'*/*/*/*{first}.jsonl')
+        from unittest.mock import patch
+        cache={}
+        cold=self.inspect(cache=cache)
+        with patch.object(observer,'read_native_header',side_effect=AssertionError('unexpected read')):
+            warm=self.inspect(cache=cache)
+        self.assertEqual(cold['sessions'],warm['sessions'])
+        self.assertEqual(warm['collection'],dict(header_hits=2,session_hits=2,body_snapshots=0))
+        with path.open('ab') as out:
+            out.write(b'{"type":')
+        changed=self.inspect(cache=cache)
+        self.assertEqual(changed['collection'],dict(header_hits=1,session_hits=1,body_snapshots=1))
+        row=next(row for row in changed['sessions'] if row['session']==first)
+        self.assertIsNone(row['total_tokens'])
+        self.assertEqual(row['recorded_partial_usage']['total_tokens'],12)
+        self.assertEqual(row['missing']['total_tokens'],'incomplete_snapshot')
+        fresh=self.inspect()
+        self.assertEqual(changed['sessions'],fresh['sessions'])
+        path.unlink()
+        self.write(1,self.other)
+        rotated=self.inspect(cache=cache)
+        self.assertEqual(rotated['sessions'],self.inspect()['sessions'])
+        self.assertEqual(next(row['project'] for row in rotated['sessions'] if row['session']==first),str(self.other))
+
+    def test_corrupt_projection_falls_back_to_native_records(self):
+        self.write(1,self.parent)
+        cache={}
+        cold=self.inspect(cache=cache)
+        for key,value in list(cache.items()):
+            if isinstance(value,list):
+                cache[key]=['not an ISO time',value[1],value[2]]
+            else:
+                value=dict(value,total_tokens='untrusted',extra='private-cache-payload')
+                cache[key]=value
+        rebuilt=self.inspect(cache=cache)
+        self.assertEqual(rebuilt['sessions'],cold['sessions'])
+        self.assertEqual(rebuilt['collection']['session_hits'],0)
+        self.assertNotIn('private-cache-payload',monitor.render(rebuilt))
+
+    def test_native_mcp_zero_requires_a_supported_stream(self):
+        thread=self.write(1,self.parent,completed_items=[
+            dict(type='McpToolCall',server='example',duration=dict(secs=1,nanos=5))])
+        path,=self.logs.glob(f'*/*/*/*{thread}.jsonl')
+        self.assertIsNone(self.inspect()['sessions'][0]['native_mcp_completions'])
+        self.assertIsNone(observer.observe_file(path,thread)['native_mcp_completions'])
+
+    def test_cache_is_private_and_never_replaces_unrelated_file(self):
+        cache_path=self.logs/'projection.json'
+        projection=monitor.ProjectionCache(cache_path)
+        self.write(1,self.parent)
+        self.inspect(cache=projection.entries)
+        projection.save()
+        self.assertEqual(cache_path.stat().st_mode & 0o777,0o600)
+        loaded=monitor.ProjectionCache(cache_path)
+        self.assertEqual(self.inspect(cache=loaded.entries)['collection']['session_hits'],1)
+        unrelated=self.logs/'unrelated'
+        unrelated.write_text('leave intact')
+        link=self.logs/'unsafe'
+        link.symlink_to(unrelated)
+        monitor.ProjectionCache(link).save()
+        self.assertEqual(unrelated.read_text(),'leave intact')
+        self.assertTrue(link.is_symlink())
+        competing=self.logs/'new-cache'
+        empty=monitor.ProjectionCache(competing)
+        competing.write_text('written concurrently')
+        empty.save()
+        self.assertEqual(competing.read_text(),'written concurrently')
+
+    def test_compressed_native_archives_make_coverage_partial(self):
+        thread=self.write(1,self.parent)
+        dated,=self.logs.glob(f'*/*/*/*{thread}.jsonl')
+        compressed=self.logs/(dated.name+'.zst')
+        compressed.write_bytes(b'body intentionally outside parser scope')
+        dated.with_suffix('.jsonl.zst').write_bytes(b'dated compressed native record')
+        dated.unlink()
+        for headers_only in (True,False):
+            report=self.inspect(headers_only=headers_only)
+            self.assertEqual(report['coverage']['status'],'PARTIAL')
+            self.assertEqual(report['coverage']['compressed_native_archives'],2)
+            self.assertFalse(report['scanned_projects'])
+        for bounds in ({},dict(since=date(2026,1,1),until=date(2026,12,30))):
+            broad=monitor.inspect_registered_logs(self.projects,log_root=self.logs,observer=observer,**bounds)
+            self.assertEqual(broad['coverage']['compressed_native_archives'],2)
+            self.assertEqual(broad['coverage']['status'],'PARTIAL')
+
+    def test_flat_archives_have_header_scope_and_do_not_mix_duplicates(self):
+        thread=self.write(1,self.parent)
+        dated,=self.logs.glob(f'*/*/*/*{thread}.jsonl')
+        archived=self.logs/dated.name
+        archived.write_bytes(dated.read_bytes())
+        report=self.inspect()
+        self.assertFalse(report['sessions'])
+        self.assertEqual(report['failures'],[dict(session=thread,status='DUPLICATE_SESSION_ID')])
+        dated.unlink()
+        self.assertEqual(self.inspect()['sessions'][0]['session'],thread)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -125,6 +125,55 @@ class JobTurn:
               native_instruction_observation=dict(frames=instructions or None,effective_source_coverage='UNKNOWN'),
               scope='Native turn lifecycle only; process exit and task correctness are unverified')
 
+_MEMORY_OPERATIONS = frozenset(('search','search_relevant','recall','recall_many','remember','forget'))
+_PERFORMANCE_META = 'io.github.arexon-labs/performance-v1'
+
+
+def _metric(value):
+ return value if type(value) is int and 0<=value<=MAX else None
+
+
+def _duration_ms(value):
+ if type(value) is not dict:
+  return None
+ secs,nanos=_metric(value.get('secs')),_metric(value.get('nanos'))
+ return _metric(secs*1000+nanos//1000000) if secs is not None and nanos is not None and nanos<1000000000 else None
+
+
+def _mcp_measurement(item, turn, success):
+ result=item.get('result')
+ content=result.get('content') if type(result) is dict else None
+ text_bytes=None
+ if success and all(type(part) is dict and part.get('type')=='text'
+                    and type(part.get('text')) is str for part in content):
+  try:text_bytes=sum(len(part['text'].encode('utf-8')) for part in content)
+  except UnicodeEncodeError:pass
+ metadata=result.get('_meta') if type(result) is dict else None
+ metadata=metadata.get(_PERFORMANCE_META) if success and type(metadata) is dict else None
+ metadata=metadata if type(metadata) is dict else {}
+ mode=metadata.get('mode')
+ if mode not in ('LIGHT','SMART','DEEP'):
+  mode=None
+  if item.get('tool')=='arexon_support' and text_bytes and len(content)==1:
+   match=re.match(r'AreXoN Lite (LIGHT|SMART|DEEP) · optional skills:',content[0]['text'])
+   if match:
+    mode=match[1]
+ arguments=item.get('arguments')
+ operation=arguments.get('operation') if type(arguments) is dict and item.get('tool')=='arexon_memory' else None
+ operation=operation if type(operation) is str and operation in _MEMORY_OPERATIONS else None
+ resources=metadata.get('selected_resources')
+ if not (type(resources) is list and len(resources)<=128 and all(
+         type(key) is str and re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',key) for key in resources)):
+  resources=None
+ return dict(turn=turn, tool=item['tool'], outcome='success' if success else
+             'failed' if item.get('status')=='failed' or type(result) is dict and result.get('isError') is True else 'unknown',
+             mcp_wall_ms=_duration_ms(item.get('duration')), text_bytes=text_bytes,
+             framework_handler_ms=_duration_ms(metadata.get('handler')),
+             context_preparation_ms=_duration_ms(metadata.get('context_preparation')),
+             mode=mode, selected_resources=resources,
+             selected_resource_count=_metric(metadata.get('selected_resource_count')), memory_operation=operation)
+
+
 class SessionMonitor:
  def __init__(self,thread_id,*,metrics_only=False,job_turn=None):
   if type(thread_id) is not str or re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',thread_id) is None:raise ValueError('Invalid thread identity')
@@ -132,7 +181,9 @@ class SessionMonitor:
   self.job_header=False
   self.thread=thread_id;self.metrics_only=metrics_only;self.start=time.monotonic_ns();self.usage=None;self.settings={};self.context_info=None
   self.samples=0;self.events=0;self.tests=[];self.errors=[];self.corrections=[];self.invalid=False;self.meta=False;self.completed=False
-  self.session_role=None;self.session_kind=None
+  self.session_role=None;self.session_kind=None;self.origin=None
+  self.task_metrics={};self.task_conflicts=set();self.native_mcp_metrics={};self.conflicting_mcp=set()
+  self.all_mcp_durations={};self.all_mcp_conflicts=set();self.mcp_bound_exceeded=False
   self.tool_calls=set();self.observed_memory_calls=set();self.review_requests=set()
   self.support_skills={};self.mcp_calls=set();self.native_memory_calls=set()
   self.completed_items_observed=False;self.mcp_success_ids=set();self.mcp_success_times={};self.mcp_failure_ids=set()
@@ -208,6 +259,21 @@ class SessionMonitor:
     item=p.get('item',{})
     if type(item) is dict and type(item.get('type')) is str:
      self.completed_items_observed=True
+    if self.metrics_only and type(item) is dict and item.get('type')=='McpToolCall':
+     server,item_id=item.get('server'),item.get('id')
+     if type(server) is str and 0<len(server)<=256 and type(item_id) is str and 0<len(item_id)<=256:
+      key=(server,item_id)
+      if len(self.all_mcp_durations)<1024 or key in self.all_mcp_durations:
+       elapsed=_duration_ms(item.get('duration'))
+       previous=self.all_mcp_durations.get(key)
+       if previous is None or elapsed is not None:
+        self.all_mcp_durations[key]=elapsed
+       if previous is not None and elapsed is not None and previous!=elapsed:
+        self.all_mcp_conflicts.add(key)
+      else:
+       self.mcp_bound_exceeded=True
+     else:
+      self.mcp_bound_exceeded=True
     if type(item) is dict and item.get('type')=='McpToolCall' and item.get('server')=='arexon_lite':
      item_id=item.get('id'); tool=item.get('tool')
      if type(item_id) is str and 0<len(item_id)<=256:
@@ -223,6 +289,15 @@ class SessionMonitor:
        self.mcp_success_ids.add(item_id)
        if ns is not None and tool in ('arexon_support','arexon_memory'):
         self.mcp_success_times[item_id]=max(ns,self.mcp_success_times.get(item_id,ns))
+      if self.metrics_only and tool in ('arexon_support','arexon_memory') and (len(self.native_mcp_metrics)<128 or item_id in self.native_mcp_metrics):
+       turn=p.get('turn_id')
+       turn=turn if type(turn) is str and 0<len(turn)<=256 else None
+       measurement=_mcp_measurement(item,turn,success)
+       previous=self.native_mcp_metrics.get(item_id)
+       if previous is None or previous['outcome']=='unknown' and measurement['outcome']!='unknown':
+        self.native_mcp_metrics[item_id]=measurement
+       elif measurement['outcome']!='unknown' and previous!=measurement:
+        self.conflicting_mcp.add(item_id)
       if tool=='arexon_support' and success:
        content=result.get('content')
        if type(content) is list and len(content)==1 and type(content[0]) is dict:
@@ -247,6 +322,9 @@ class SessionMonitor:
             else None)
     if self.meta and self.session_role != role:raise ValueError('Session role changed')
     self.session_role=role
+    origin=source if type(source) is str and source in ('exec','cli','vscode','appServer') else None
+    if not self.meta:self.origin=origin
+    elif self.origin!=origin:self.origin=None
     identity={k:p.get(k) for k in ('id','cwd','parent_thread_id')}
     if any(v is not None and type(v) is not str for v in identity.values()):raise ValueError('Invalid session identity')
     if self.session_identity is not None and self.session_identity!=identity:raise ValueError('Session identity changed')
@@ -294,6 +372,28 @@ class SessionMonitor:
       previous=self.completed_turn_ms.setdefault(turn,duration)
       if previous!=duration:self.conflicting_duration=True
     else:self.anonymous_completion=True
+   if self.metrics_only and kind=='event_msg' and p.get('type') in (
+       'task_complete','task_completed','turn_complete','turn_completed','turn_aborted'):
+    turn=p.get('turn_id')
+    if type(turn) is str and 0<len(turn)<=256:
+     outcome='aborted' if p['type']=='turn_aborted' else 'error' if p.get('error') is not None else 'completed'
+     metric=dict(turn=turn,outcome=outcome,task_wall_ms=_metric(p.get('duration_ms')),
+                 first_token_ms=_metric(p.get('time_to_first_token_ms')))
+     previous=self.task_metrics.pop(turn,None)
+     if previous:
+      if previous['outcome']!=outcome:metric['outcome']='unknown'
+      for field in ('task_wall_ms','first_token_ms'):
+       marker=(turn,field)
+       if previous[field] is not None and metric[field] is not None and previous[field]!=metric[field]:
+        self.task_conflicts.add(marker)
+       if marker in self.task_conflicts:metric[field]=None
+       elif metric[field] is None:metric[field]=previous[field]
+     self.task_metrics[turn]=metric
+     if len(self.task_metrics)>128:
+      retired=next(iter(self.task_metrics))
+      del self.task_metrics[retired]
+      self.task_conflicts.discard((retired,'task_wall_ms'))
+      self.task_conflicts.discard((retired,'first_token_ms'))
   except BaseException:
    self.invalid=True;raise
  def _prompt(self,text):
@@ -337,6 +437,13 @@ class SessionMonitor:
                             last_arexon_success_epoch_us=None if last_success is None else last_success//1000,
                             arexon_selected_skills=sorted(set().union(*selected_skills)) if selected_skills else None,
                             review_requests=len(self.review_requests) or None),
+   native_origin=self.origin, task_observations=list(self.task_metrics.values()),
+   native_mcp_completions=None if not self.metrics_only or self.mcp_bound_exceeded or not self.completed_items_observed else len(self.all_mcp_durations),
+   native_mcp_wall_ms=None if (self.mcp_bound_exceeded or self.all_mcp_conflicts or not self.all_mcp_durations
+                              or None in self.all_mcp_durations.values()) else sum(self.all_mcp_durations.values()),
+   mcp_observations=[row for key,row in self.native_mcp_metrics.items() if key not in self.conflicting_mcp],
+   mcp_observation_complete=self.metrics_only and self.mcp_calls==self.native_mcp_metrics.keys() and not self.conflicting_mcp
+                            and not (self.mcp_started_ids-self.mcp_calls),
    cache_accounting='cached_input subset of input; reasoning subset of output; neither added to totals',child_usage='UNKNOWN',model_history=sorted(self.models),
    settings=self.settings,setting_history_sha256=list(self.setting_pins),effort_history=sorted(self.efforts),settings_scope='Observed session_meta/turn_context records; no guarantee of provider-side reroute reporting',user_prompt_sha256=sorted(self.prompt_pins),instruction_message_sha256=sorted(self.instruction_pins),completed_event_observed=self.completed,context=self.context_info,monitor_wall_ns=time.monotonic_ns()-self.start,
    session_record_wall_ns=None if self.first_time is None else self.last_time-self.first_time,first_record_epoch_us=None if self.first_time is None else self.first_time//1000,last_record_epoch_us=None if self.last_time is None else self.last_time//1000,

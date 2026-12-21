@@ -6,6 +6,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Add bounded incremental Dashboard refresh, native input and reasoning counters,
+  recorded task and MCP timing, and explicit explanations for missing measurements.
+  Keep auxiliary sessions and optional support delivery evidence separate.
+
 - Add owner-opted-in Windows PowerShell project preparation with native trust,
   private NTFS MCP publication, preserved native startup, and local evidence
   collection. A physical interactive qualification remains outstanding.

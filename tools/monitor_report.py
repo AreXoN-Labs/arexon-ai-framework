@@ -5,6 +5,9 @@ import csv
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from html import escape
+import hashlib
+import shutil
+import time
 import tempfile
 import json
 import os
@@ -15,9 +18,13 @@ import sys
 
 
 _FIELDS = ('total_tokens', 'uncached_input_tokens', 'cached_input_tokens', 'output_tokens',
-           'wall_ms', 'task_wall_ms', 'tasks', 'tool_calls', 'arexon_mcp_calls', 'agents', 'review_requests', 'memory_calls')
+           'wall_ms', 'task_wall_ms', 'tasks', 'tool_calls', 'arexon_mcp_calls', 'agents', 'review_requests', 'memory_calls',
+           'input_tokens', 'reasoning_output_tokens', 'mcp_wall_ms', 'framework_handler_ms',
+           'context_preparation_ms', 'support_text_bytes', 'model_wall_ms','native_mcp_completions','native_mcp_wall_ms')
 _LABELS = ('Total tokens', 'Uncached input', 'Cached input', 'Output tokens', 'Recorded span (ms)', 'Completed-task time (ms)', 'Completed tasks',
-           'Model tool calls', 'Observed AreXoN MCP calls', 'Observed agents', 'Review requests', 'Memory calls')
+           'Model tool calls', 'Observed AreXoN MCP calls', 'Observed agents', 'Review requests', 'Memory calls',
+           'Input tokens', 'Reasoning output tokens', 'AreXoN MCP wall time', 'Framework handler time',
+           'Context preparation time', 'Support response text bytes', 'Model-only time','Native MCP completions','Native MCP wall time')
 _ROLLOUT = re.compile(r'rollout-.*-([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})\.jsonl')
 _MAX_LOGS = 100
 _MAX_BYTES = 64 * 1024 * 1024
@@ -27,7 +34,185 @@ _MAX_DISCOVERY_BYTES = 16 * 1024 * 1024
 _EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 
 
-def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_bindings=None):
+_CACHE_VERSION = 1
+_CACHE_LIMIT = 8 * 1024 * 1024
+_CACHE_ENTRIES = _MAX_HEADERS + _MAX_LOGS
+_STORAGE_RESERVE = 30 * 1024**3
+
+_METRIC_SOURCE = dict.fromkeys(_FIELDS, 'observed') | dict.fromkeys(
+    ('uncached_input_tokens','wall_ms','task_wall_ms','tasks','tool_calls','arexon_mcp_calls','agents',
+     'review_requests','memory_calls','mcp_wall_ms','framework_handler_ms','context_preparation_ms',
+     'support_text_bytes','native_mcp_completions','native_mcp_wall_ms'), 'derived') | {'model_wall_ms':'unavailable'}
+
+_MISSING = {
+    'incomplete_snapshot':'The captured session has no verified terminal boundary or a complete record.',
+    'no_usage':'No native token counter was recorded.',
+    'no_model':'No model identifier was recorded in turn settings.',
+    'no_reasoning':'No reasoning effort was recorded in turn settings.',
+    'no_timestamp':'No usable native timestamp was recorded.',
+    'no_tasks':'No complete, uniquely identified task record was captured.',
+    'no_task_time':'At least one task has missing or conflicting duration evidence.',
+    'no_operation':'No matching operation was recorded; this event stream cannot certify zero.',
+    'no_mcp':'No qualifying AreXoN MCP completion was captured.',
+    'no_support':'No qualifying AreXoN support response was captured.',
+    'no_mcp_time':'A native MCP completion is missing a duration or has conflicting evidence.',
+    'no_handler_time':'The tool result did not retain the AreXoN handler measurement.',
+    'no_preparation_time':'The support result did not retain a context preparation measurement.',
+    'no_text_size':'Support response text was absent, conflicting or was not entirely text.',
+    'no_packet_metadata':'The recorded response did not identify selected skills or resources.',
+    'no_model_time':'The local stream has no model-only timing. Task time and first-token latency include other work.',
+    'no_first_token':'The native task record has no first-token latency.',
+    'no_profile_metadata':'Current profile metadata was not supplied to this report.',
+    'no_install_metadata':'Installed runtime metadata was not supplied to this report.',
+    'no_release_listing':'No cached public listing matches the installed build.',
+    'no_role':'The native header did not identify a main or auxiliary session.',
+    'no_origin':'The native header did not identify the client. It cannot certify the launcher or resume entry point.',
+}
+
+_TOKEN_FIELDS = ('total_tokens','input_tokens','uncached_input_tokens','cached_input_tokens','output_tokens',
+                 'reasoning_output_tokens')
+
+
+def _metric_gaps(row, current):
+    reasons = dict.fromkeys(_TOKEN_FIELDS, 'no_usage')
+    reasons.update(wall_ms='no_timestamp', task_wall_ms='no_task_time', tasks='no_tasks',
+                   models='no_model', reasoning='no_reasoning', skills='no_packet_metadata',
+                   mcp_wall_ms='no_mcp_time', framework_handler_ms='no_handler_time',
+                   context_preparation_ms='no_preparation_time', support_text_bytes='no_text_size',
+                   model_wall_ms='no_model_time', origin='no_origin', native_mcp_completions='no_operation',
+                   native_mcp_wall_ms='no_mcp_time')
+    reasons.update(dict.fromkeys(('tool_calls','arexon_mcp_calls','agents','review_requests','memory_calls'),
+                                'no_operation'))
+    if row['arexon_use'] in ('UNKNOWN','NO_CALL_OBSERVED'):
+        reasons.update(dict.fromkeys(('mcp_wall_ms','framework_handler_ms'), 'no_mcp'))
+        reasons.update(dict.fromkeys(('context_preparation_ms','support_text_bytes'), 'no_support'))
+    if not current:
+        reasons.update(dict.fromkeys((*_TOKEN_FIELDS,'wall_ms','task_wall_ms','tasks','tool_calls',
+                                     'arexon_mcp_calls','agents','review_requests','memory_calls',
+                                     'mcp_wall_ms','framework_handler_ms','context_preparation_ms',
+                                     'support_text_bytes','native_mcp_completions','native_mcp_wall_ms'), 'incomplete_snapshot'))
+    if row['role']=='UNKNOWN':
+        reasons['role']='no_role'
+    return {key:reason for key,reason in reasons.items() if row[key] is None or key=='role'}
+
+
+def _metric_sum(rows, field):
+    values=[row[field] for row in rows if row[field] is not None]
+    return sum(values) if values and len(values)==len(rows) else None
+
+
+def _descriptor_key(fd, root, relative, label):
+    info=os.fstat(fd)
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1:
+        raise ValueError('Untrusted session file')
+    identity=(str(root),str(relative),label,info.st_dev,info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns)
+    return hashlib.sha256(repr(identity).encode()).hexdigest()
+
+
+_ROW_STRINGS = frozenset(('session','project','day','role','status','kind','last_activity','last_arexon_use','origin','arexon_use'))
+_ROW_LISTS = frozenset(('models','reasoning','skills'))
+_TASK_NUMBERS = frozenset(('task_wall_ms','first_token_ms'))
+_MCP_NUMBERS = frozenset(('mcp_wall_ms','text_bytes','framework_handler_ms','context_preparation_ms','selected_resource_count'))
+_MCP_STRINGS = frozenset(('turn','tool','outcome','mode','memory_operation'))
+
+
+def _small_text(value, limit=256):
+    return value is None or type(value) is str and len(value)<=limit and value.isprintable()
+
+
+def _number(value):
+    return value is None or type(value) is int and 0<=value<2**53
+
+
+def _list_of_text(data, limit=128):
+    return data is None or type(data) is list and len(data)<=limit and all(type(v) is str and _small_text(v) for v in data)
+
+
+def _cached_row(row, thread, binding):
+    if (type(row) is not dict or set(row)!=_ROW_STRINGS|_ROW_LISTS|set(_FIELDS)|
+            {'task_observations','mcp_observations','recorded_partial_usage','missing'} or
+            row['session']!=thread or row['status']!='OBSERVED' or row['recorded_partial_usage'] is not None or
+            row['role'] not in ('root','child','UNKNOWN') or
+            binding is None or (row['project'],row['day'])!=(binding[0],binding[2].isoformat()) or
+            not all(_small_text(row[key],4096 if key=='project' else 256) for key in _ROW_STRINGS) or
+            not all(_number(row[key]) for key in _FIELDS) or
+            not all(_list_of_text(row[key]) for key in _ROW_LISTS)):
+        return False
+    tasks,mcp=row['task_observations'],row['mcp_observations']
+    if not (type(tasks) is list and len(tasks)<=128 and type(mcp) is list and len(mcp)<=128):
+        return False
+    if not all(type(v) is dict and set(v)==_TASK_NUMBERS|{'turn','outcome'} and
+               all(_number(v[key]) for key in _TASK_NUMBERS) and _small_text(v['turn']) and
+               v['outcome'] in ('completed','error','unknown','aborted') for v in tasks):
+        return False
+    if not all(type(v) is dict and set(v)==_MCP_NUMBERS|_MCP_STRINGS|{'selected_resources'} and
+               all(_number(v[key]) for key in _MCP_NUMBERS) and all(_small_text(v[key]) for key in _MCP_STRINGS) and
+               _list_of_text(v['selected_resources']) for v in mcp):
+        return False
+    return row['missing']==_metric_gaps(row,True)
+
+
+class ProjectionCache:
+    """Replaceable, local projection. Never contains native event or text payloads."""
+    def __init__(self, path):
+        self.path=path
+        self.entries={}
+        self.status='empty'
+        self.identity=None
+        self.digest=None
+        try:
+            fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+            with os.fdopen(fd,'rb') as stream:
+                info=os.fstat(stream.fileno())
+                if (not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_uid!=os.getuid()
+                        or info.st_mode&0o077 or info.st_size>_CACHE_LIMIT):
+                    raise ValueError('Private cache required')
+                raw=stream.read(_CACHE_LIMIT+1)
+                data=json.loads(raw)
+                if (type(data) is not dict or data.get('version')!=_CACHE_VERSION
+                        or type(data.get('entries')) is not dict or len(data['entries'])>_CACHE_ENTRIES):
+                    raise ValueError('Invalid projection version or size')
+                self.entries=data['entries']
+                self.identity=info
+                self.digest=hashlib.sha256(raw).digest()
+                self.status='loaded'
+        except FileNotFoundError:
+            pass
+        except (OSError,ValueError,RecursionError):
+            self.status='unavailable'
+
+    def save(self):
+        if self.status=='unavailable':
+            return
+        try:
+            data=json.dumps(dict(version=_CACHE_VERSION,entries=self.entries),ensure_ascii=True).encode()
+            if hashlib.sha256(data).digest()==self.digest:
+                return
+            if len(data)>_CACHE_LIMIT or shutil.disk_usage(self.path.parent).free<_STORAGE_RESERVE+2*len(data):
+                self.status='storage_limit'
+                return
+            with tempfile.NamedTemporaryFile(dir=self.path.parent,prefix='.arexon-projection-',delete=False) as stream:
+                staged=Path(stream.name)
+                try:
+                    stream.write(data)
+                    stream.close()
+                    if self.identity is None:
+                        os.link(staged,self.path,follow_symlinks=False)
+                    else:
+                        fresh=self.path.lstat()
+                        if (not os.path.samestat(self.identity,fresh) or
+                                (self.identity.st_mtime_ns,self.identity.st_ctime_ns) !=
+                                (fresh.st_mtime_ns,fresh.st_ctime_ns)):
+                            raise ValueError('The projection cache changed during refresh')
+                        os.replace(staged,self.path)
+                finally:
+                    staged.unlink(missing_ok=True)
+        except (OSError,ValueError):
+            self.status='unavailable'
+
+
+def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_bindings=None, cache=None,
+                 projection=None, collection=None):
     if len(paths) > _MAX_LOGS or not paths and project_bindings is None:
         raise ValueError(f'Select 1–{_MAX_LOGS} session logs')
     if since and until and since > until:
@@ -37,6 +222,8 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
     sessions = {}
     seen = set()
     failures = []
+    collection = collection if collection is not None else dict(header_hits=0,session_hits=0,body_snapshots=0)
+    projection = projection if projection is not None else {}
 
     def reserve(size):
         nonlocal budget
@@ -64,6 +251,21 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
         start_day = None
         try:
             descriptor = observer._open_beneath(root, relative)
+            cache_key = None
+            if cache is not None:
+                try:
+                    cache_key=_descriptor_key(descriptor,root,relative,('session',binding))
+                    known=cache.get(cache_key)
+                    if _cached_row(known,thread,binding):
+                        projection[cache_key]=known
+                        collection['session_hits']+=1
+                        sessions[thread]=known
+                        os.close(descriptor)
+                        continue
+                except BaseException:
+                    os.close(descriptor)
+                    raise
+            collection['body_snapshots']+=1
             result = observer._observe_descriptor(descriptor, thread, reserve=reserve, metrics_only=True,
                                                   admit_header=admit_header)
             last_us = result.get('last_record_epoch_us')
@@ -93,7 +295,11 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
             use = 'UNKNOWN' if use in ('NO_CALL_OBSERVED', 'UNKNOWN') else 'OUTCOME_UNKNOWN'
         context = result.get('context') or {}
         span = result.get('session_record_wall_ns') if current else None
-        sessions[thread] = dict(session=thread, project=identity if binding is None else binding[0], day=day.isoformat(),
+        mcp=result['mcp_observations']
+        complete_mcp=current and result['mcp_observation_complete'] and use!='OUTCOME_UNKNOWN'
+        support=[row for row in mcp if row['tool']=='arexon_support' and row['outcome']=='success']
+        live_usage=result.get('usage') if not current else None
+        row = dict(session=thread, project=identity if binding is None else binding[0], day=day.isoformat(),
                                 role=result['session_role'] or 'UNKNOWN',
                                 status='OBSERVED' if current else 'PARTIAL',
                                 kind=result.get('session_kind'),
@@ -103,6 +309,15 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
                                 skills=operations.get('arexon_selected_skills',context.get('skills')), total_tokens=tokens.get('total_tokens'),
                                 uncached_input_tokens=(tokens['input_tokens']-tokens['cached_input_tokens']) if tokens else None,
                                 cached_input_tokens=tokens.get('cached_input_tokens'), output_tokens=tokens.get('output_tokens'),
+                                input_tokens=tokens.get('input_tokens'),reasoning_output_tokens=tokens.get('reasoning_output_tokens'),
+                                recorded_partial_usage=live_usage,origin=result['native_origin'],model_wall_ms=None,
+                                native_mcp_completions=result['native_mcp_completions'] if current else None,
+                                native_mcp_wall_ms=result['native_mcp_wall_ms'] if current else None,
+                                task_observations=result['task_observations'],mcp_observations=mcp,
+                                mcp_wall_ms=_metric_sum(mcp,'mcp_wall_ms') if complete_mcp else None,
+                                framework_handler_ms=_metric_sum(mcp,'framework_handler_ms') if complete_mcp else None,
+                                context_preparation_ms=_metric_sum(support,'context_preparation_ms') if complete_mcp else None,
+                                support_text_bytes=_metric_sum(support,'text_bytes') if complete_mcp else None,
                                 wall_ms=None if span is None else span//1_000_000,
                                 tasks=result.get('completed_tasks') if current else None,
                                 task_wall_ms=result.get('completed_task_wall_ms') if current else None,
@@ -110,12 +325,17 @@ def inspect_logs(paths, *, log_root, observer, since=None, until=None, project_b
                                 arexon_use=use,
                                 agents=(len(result['observed_child_ids']) or None) if current else None,
                                 review_requests=operations.get('review_requests'), memory_calls=operations.get('memory_calls'))
+        row['missing'] = _metric_gaps(row,current)
+        sessions[thread]=row
+        if cache_key is not None and current:
+            projection[cache_key]=row
     rows = sorted(sessions.values(), key=lambda row: (row['day'],row['project'],row['session']))
     return dict(sessions=rows, failures=failures, unknown_roles=sum(row['role']=='UNKNOWN' for row in rows), projects=rollup(rows, 'project'), periods=rollup(rows, 'day'),
                 arexon_usage=rollup(rows, 'arexon_use'),
                 arexon_usage_scope=('Descriptive grouping by observed arexon_lite MCP evidence in root-session logs. '
                                     'No observed call leaves historical availability unknown. Session totals include all work.'),
-                bytes_read_budget_used=_MAX_BYTES-budget,
+                bytes_read_budget_used=_MAX_BYTES-budget, collection=collection, missing_reasons=_MISSING,
+                metric_sources=_METRIC_SOURCE,
                 capture=dict(since=since.isoformat() if since else None, until=until.isoformat() if until else None,
                              generated_utc=datetime.now(timezone.utc).isoformat(timespec='seconds')),
                 scope='Native local logs, totals by UTC session start, root sessions only in rollups')
@@ -140,8 +360,10 @@ def _project_header(row, expected_thread):
 
 
 def _session_paths(root, since, until):
+    # Archived rollouts use a flat directory. Scope is confirmed by their header.
+    yield from root.glob('rollout-*.jsonl*')
     if since is None or until is None or (until - since).days > 31:
-        yield from root.glob('[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]/rollout-*.jsonl')
+        yield from root.glob('[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]/rollout-*.jsonl*')
         return
     # Folder dates are in local time. Preserve the adjacent UTC-boundary days
     # while avoiding directory scans outside a bounded report window.
@@ -150,10 +372,10 @@ def _session_paths(root, since, until):
     for ordinal in range(start, stop + 1):
         day = date.fromordinal(ordinal)
         folder = root / f'{day.year:04d}' / f'{day.month:02d}' / f'{day.day:02d}'
-        yield from folder.glob('rollout-*.jsonl')
+        yield from folder.glob('rollout-*.jsonl*')
 
 
-def inspect_registered_logs(project_roots, *, log_root, observer, since=None, until=None, project_id=None, headers_only=False):
+def inspect_registered_logs(project_roots, *, log_root, observer, since=None, until=None, project_id=None, headers_only=False, cache=None):
     """Discover canonical native headers for all registered roots independently of activation."""
     if type(project_roots) is not dict or not 1 <= len(project_roots) <= 256:
         raise ValueError('Supply 1–256 registered project roots')
@@ -174,17 +396,32 @@ def inspect_registered_logs(project_roots, *, log_root, observer, since=None, un
     root = Path(log_root).absolute()
     if not root.is_dir():
         raise ValueError('Native log directory is unavailable')
+    compressed=compressed_examined=0
+    compressed_limit=False
     candidates, seen_ids, duplicate_ids = {}, set(), set()
+    projection={}
+    collection=dict(header_hits=0,session_hits=0,body_snapshots=0)
     headers = header_bytes = unknown_headers = 0
     truncated = False
     for path in _session_paths(root, since, until):
         relative = path.relative_to(root)
-        try:
-            folder_day = date(*map(int, relative.parts[:3]))
-        except ValueError:
-            continue
-        # The filename directories use local dates; the report uses UTC.
-        if (since and (since-folder_day).days>1) or (until and (folder_day-until).days>1):
+        if len(relative.parts)>1:
+            try:
+                folder_day = date(*map(int, relative.parts[:3]))
+            except ValueError:
+                continue
+            # The filename directories use local dates; the report uses UTC.
+            if (since and (since-folder_day).days>1) or (until and (folder_day-until).days>1):
+                continue
+        # Compressed rollouts only contribute source coverage evidence. Inspect
+        # their names in the same directory pass without opening any body.
+        if path.name.endswith('.jsonl.zst'):
+            if compressed_examined>=_MAX_HEADERS:
+                compressed_limit=True
+                break
+            compressed_examined+=1
+            if _ROLLOUT.fullmatch(path.name.removesuffix('.zst')):
+                compressed+=1
             continue
         parsed = _ROLLOUT.fullmatch(path.name)
         if parsed is None:
@@ -201,15 +438,32 @@ def inspect_registered_logs(project_roots, *, log_root, observer, since=None, un
                 info=os.fstat(fd)
                 if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
                     raise ValueError('Untrusted session file')
-                available=min(info.st_size,_MAX_HEADER_BYTES,_MAX_DISCOVERY_BYTES-header_bytes)
-                raw=observer.read_native_header(fd,available)
+                cache_key=_descriptor_key(fd,root,relative,'header') if cache is not None else None
+                known=cache.get(cache_key) if cache_key is not None else None
+                cached=None
+                if type(known) is list and len(known)==3 and type(known[2]) is bool:
+                    try:
+                        cached=_project_header(dict(type='session_meta',timestamp=known[0],
+                            payload=dict(id=thread,cwd=known[1],thread_source='subagent' if known[2] else None)),thread)
+                    except (ValueError, TypeError, OverflowError):
+                        pass
+                if cached is not None:
+                    started,cwd,day,auxiliary=cached
+                    collection['header_hits']+=1
+                else:
+                    available=min(info.st_size,_MAX_HEADER_BYTES,_MAX_DISCOVERY_BYTES-header_bytes)
+                    raw=observer.read_native_header(fd,available)
+                    started,cwd,day,auxiliary=_project_header(observer.strict(raw),thread)
+                if cache_key is not None:
+                    location=Path(cwd)
+                    if any(parent in roots for parent in (location,*location.parents)):
+                        projection[cache_key]=[started.isoformat(),cwd,auxiliary]
             finally:
                 try:
                     if info is not None and stat.S_ISREG(info.st_mode):
                         header_bytes+=os.lseek(fd,0,os.SEEK_CUR)
                 finally:
                     os.close(fd)
-            started, cwd, day, auxiliary = _project_header(observer.strict(raw), thread)
         except (OSError, ValueError, KeyError, OverflowError):
             unknown_headers += 1
             continue
@@ -231,7 +485,11 @@ def inspect_registered_logs(project_roots, *, log_root, observer, since=None, un
     selected.sort(key=lambda pair: (not pair[1][4], pair[1][3], pair[0]), reverse=True)
     chosen = [] if headers_only else selected[:_MAX_LOGS]
     report = inspect_logs([item[1] for _,item in chosen], log_root=root, observer=observer,
-                          since=since, until=until, project_bindings={thread:item[2] for thread,item in chosen})
+                          since=since, until=until, project_bindings={thread:item[2] for thread,item in chosen},
+                          cache=cache, projection=projection, collection=collection)
+    if cache is not None:
+        cache.clear()
+        cache.update(projection)
     failures = report['failures']
     failures.extend(dict(session=thread, status='DUPLICATE_SESSION_ID') for thread in sorted(duplicate_ids)
                     if any(thread in threads for threads in matched.values()))
@@ -246,14 +504,16 @@ def inspect_registered_logs(project_roots, *, log_root, observer, since=None, un
             uncertain_roles.add(key)
     counts={key:dict(matched=len(ids),reported=reported[key]) for key,ids in matched.items()}
     partial_rows=sum(row['status']=='PARTIAL' for row in report['sessions'])
-    inventory_complete=not (headers_only or truncated or unknown_headers)
+    inventory_complete=not (headers_only or truncated or unknown_headers or compressed or compressed_limit)
     covered={str(root) for root,key in roots.items() if inventory_complete and key in counts
              and counts[key]['matched']==counts[key]['reported'] and key not in uncertain_roles}
     report['scanned_projects']=sorted(covered)
-    report['project_profiles']=[dict(id=key,project=str(root)) for root,key in roots.items() if key in matched]
+    report['scope_projects']=[dict(id=key,project=str(root)) for root,key in roots.items() if key in matched]
+    report['project_profiles']=report['scope_projects']
     metrics_incomplete=not headers_only and (len(covered)!=len(matched) or partial_rows)
-    report['coverage']=dict(status='PARTIAL' if truncated or unknown_headers or failures or metrics_incomplete else 'OBSERVED',
+    report['coverage']=dict(status='PARTIAL' if truncated or unknown_headers or failures or metrics_incomplete or compressed or compressed_limit else 'OBSERVED',
                             headers_only=headers_only,headers=headers,header_bytes=header_bytes,
+                            compressed_native_archives=compressed,compressed_inventory_truncated=compressed_limit,
                             unknown_headers=unknown_headers,discovery_limit_reached=truncated,
                             partial_rows=partial_rows,unknown_roles=report['unknown_roles'],projects=counts)
     for group in report['projects']:
@@ -305,7 +565,7 @@ def rollup(sessions, by):
 def render(report):
     def cell(value):
         if value is None:
-            return 'UNKNOWN'
+            return 'UNKNOWN (missing source data)'
         if isinstance(value,list):
             return escape(', '.join(value))
         return escape(str(value))
@@ -322,9 +582,14 @@ def render(report):
 
     session_headers = ('Project','Session','UTC start','Role','Status','Models','Reasoning','Skills',*_LABELS)
     session_fields = ('project','session','day','role','status','models','reasoning','skills',*_FIELDS)
-    fallback = ('<p>Enable JavaScript for date filters and charts. The complete snapshot is below.</p>'
+    def fallback_value(row, field):
+        value=row[field]
+        reason=row.get('missing',{}).get(field)
+        return 'UNKNOWN · '+_MISSING[reason] if reason else value
+
+    fallback = ('<p>Enable JavaScript for date filters and detailed task and MCP views.</p>'
                 + '<h2>Projects</h2>'+summary('projects')+'<h2>Sessions</h2>'
-                + table(session_headers, ([row[field] for field in session_fields] for row in report['sessions'])))
+                + table(session_headers, ([fallback_value(row,field) for field in session_fields] for row in report['sessions'])))
     # JSON inside an HTML script element must not let log fields terminate the element.
     payload = json.dumps(report, ensure_ascii=True).replace('<', r'\u003c')
     template = Path(__file__).with_name('monitor_dashboard.html').read_text(encoding='utf-8')
@@ -333,6 +598,8 @@ def render(report):
 
 def write_html(path, report, *, refresh=False):
     data = render(report).encode()
+    if shutil.disk_usage(path.parent).free < _STORAGE_RESERVE + 2 * len(data):
+        raise ValueError('Insufficient free space to refresh the dashboard above the local storage reserve')
     if not refresh:
         descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(descriptor, 'wb') as output:
@@ -369,6 +636,24 @@ def write_html(path, report, *, refresh=False):
             staged.unlink(missing_ok=True)
 
 
+def observe_collection(report, volume, started, started_cpu):
+    """Report only the collection process and the native log volume."""
+    rss=free=None
+    try:
+        import resource
+        if sys.platform in ('darwin','linux'):
+            rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*(1 if sys.platform=='darwin' else 1024)
+    except (ImportError,OSError):
+        pass
+    try:
+        free=shutil.disk_usage(volume).free
+    except OSError:
+        pass
+    report['collection'].update(wall_ms=(time.perf_counter_ns()-started)//1000000,
+                                cpu_ms=(time.process_time_ns()-started_cpu)//1000000,
+                                process_peak_rss_bytes=rss, log_volume_free_bytes=free)
+
+
 def main(argv=None):
     # The launcher loads this sibling by exact path when running Python -I -S.
     import importlib.util
@@ -386,6 +671,7 @@ def main(argv=None):
     parser.add_argument('--until', type=date.fromisoformat)
     parser.add_argument('--html', type=Path)
     parser.add_argument('--refresh', action='store_true', help='Atomically refresh an existing private dashboard')
+    parser.add_argument('--cache', type=Path, help='Private bounded projection cache for registered logs')
     args = parser.parse_args(argv)
     if args.refresh and args.html is None:
         parser.error('--refresh requires --html')
@@ -393,7 +679,17 @@ def main(argv=None):
         parser.error('Project selectors and profiles require --project-roots')
     if args.headers_only and args.html:
         parser.error('--headers-only produces a JSON inventory')
+    if args.cache is not None and args.project_roots is None:
+        parser.error('--cache requires --project-roots')
+    if args.cache is not None and args.cache in (args.html,args.project_roots,args.project_profiles):
+        parser.error('Choose a dedicated cache path')
+    started=time.perf_counter_ns()
+    started_cpu=time.process_time_ns()
     try:
+        cache_path=args.cache
+        if cache_path is None and args.html is not None and args.project_roots is not None and args.refresh:
+            cache_path=args.html.with_name('.'+args.html.name+'.projection.json')
+        cache=ProjectionCache(cache_path) if cache_path is not None else None
         if args.project_roots is None:
             report=inspect_logs(args.session_log, log_root=args.log_root, observer=observer,
                                 since=args.since, until=args.until)
@@ -406,7 +702,7 @@ def main(argv=None):
                 roots=observer.strict(stream.read(1024*1024+1))
             report=inspect_registered_logs(roots, log_root=args.log_root, observer=observer,
                                            since=args.since, until=args.until, project_id=args.project,
-                                           headers_only=args.headers_only)
+                                           headers_only=args.headers_only,cache=None if cache is None else cache.entries)
             if args.project_profiles is not None:
                 descriptor=os.open(args.project_profiles,os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
                 with os.fdopen(descriptor,'rb') as stream:
@@ -416,11 +712,15 @@ def main(argv=None):
                     profiles=observer.strict(stream.read(1024*1024+1))
                 allowed=set(roots.values()) if args.project is None else {roots[args.project]}
                 if (type(profiles) is not list or any(type(row) is not dict
-                        or set(row) != {'project','name','availability','version'}
+                        or not {'project','name','availability','version'} <= set(row) <= {'project','name','availability','version','memory'}
                         or any(not isinstance(value,str) or not value.isprintable() for value in row.values())
                         or row['project'] not in roots.values() for row in profiles)):
                     raise ValueError('Project profiles must match the private registered roots')
                 report['project_profiles']=[row for row in profiles if row['project'] in allowed]
+        if cache is not None and (args.html is None or args.refresh):
+            cache.save()
+        report['collection']['cache_status']=None if cache is None else cache.status
+        observe_collection(report, args.log_root, started, started_cpu)
         if args.html:
             write_html(args.html, report, refresh=args.refresh)
         else:

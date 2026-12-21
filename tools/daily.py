@@ -251,13 +251,13 @@ def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),cu
  return dict(prompt=prompt,title='AreXoN '+task[:48],model='INHERIT_CURRENT',provider_api_calls=0,
              mode='ADAPTIVE_LOCAL_SUPPORT' if adaptive else 'HOST_MODEL_CATALOG_SELECTION')
 
-def startup_support(support,app,root,task,*,sources,technologies,custom_rules,minimum,without_optional,text_transport=True,expanded=False,with_receipt=False,explicit_paths=(),claude_pilot=False,compact_rules=False):
+def startup_support(support,app,root,task,*,sources,technologies,custom_rules,minimum,without_optional,text_transport=True,expanded=False,with_receipt=False,explicit_paths=(),claude_pilot=False,compact_rules=False,observe_resources=None):
  from functools import partial
  context=support.prepare(app,root,task,sources,technologies,custom_rules,minimum,
                          load_library=lambda app: specialist_library(app,snapshot=True),
                          select_rules=partial(rule_selection,explicit_paths=explicit_paths) if explicit_paths else rule_selection,
                          without_optional=without_optional,text_transport=text_transport,expanded=expanded,with_receipt=with_receipt,
-                         claude_pilot=claude_pilot,compact_rules=compact_rules)
+                         claude_pilot=claude_pilot,compact_rules=compact_rules,observe_resources=observe_resources)
  return context,support.render(context)
 
 

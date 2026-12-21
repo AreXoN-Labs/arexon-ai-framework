@@ -51,6 +51,8 @@ small{color:var(--muted)}[hidden]{display:none!important}
 <h2 id="tokens-heading" data-label="Token usage over time">Token usage over time</h2>
 <p class="legend"><span class="uncached_input_tokens" data-label="Uncached input">Uncached input</span><span class="cached_input_tokens" data-label="Cached input">Cached input</span><span class="output_tokens" data-label="Output">Output</span></p>
 <div id="trend" class="trend"></div><div id="periods"></div>
+<h3 data-label="Monitor refresh">Monitor refresh</h3><div id="collection"></div>
+<details><summary data-label="Sources and calculations">Sources and calculations</summary><div id="metric-sources"></div></details>
 </section>
 <section class="panel" data-panel="projects">
 <h2 data-label="Project management">Project management</h2>
@@ -61,6 +63,8 @@ small{color:var(--muted)}[hidden]{display:none!important}
 <section class="panel" data-panel="performance"><h2 data-label="Project comparison">Project comparison</h2><div id="projects"></div></section>
 <section class="panel" data-panel="sessions"><h2 data-label="Main sessions">Main sessions</h2><div id="sessions"></div></section>
 <section class="panel" data-panel="sessions"><h2 data-label="Auxiliary sessions">Auxiliary sessions</h2><div id="auxiliary"></div></section>
+<section class="panel" data-panel="sessions"><h2 data-label="Recorded tasks">Recorded tasks</h2><div id="task-observations"></div></section>
+<section class="panel" data-panel="sessions"><h2 data-label="Recorded AreXoN MCP results">Recorded AreXoN MCP results</h2><div id="mcp-observations"></div></section>
 <section class="panel" data-panel="agents"><h2 data-label="Agents and reviews">Agents and reviews</h2><p data-label="Auxiliary counters are shown per session. They are never added to main-session totals.">Auxiliary counters are shown per session. They are never added to main-session totals.</p><div id="aux-overview"></div><div id="agents"></div></section>
 <section class="panel" data-panel="skills"><h2 data-label="Observed AreXoN skills">Observed AreXoN skills</h2><div id="skills"></div></section>
 <section class="panel" data-panel="memory"><h2 data-label="Project memory">Project memory</h2><div id="memory"></div></section>
@@ -84,7 +88,12 @@ const metrics = [
   ["total_tokens","Total tokens"], ["uncached_input_tokens","Uncached input"], ["cached_input_tokens","Cached input"],
   ["output_tokens","Output"], ["cache","Cache share"], ["wall_ms","Session span"], ["task_wall_ms","Task time"],
   ["tasks","Completed tasks"], ["tool_calls","Model tools"], ["arexon_mcp_calls","AreXoN MCP"],
-  ["agents","Agents"], ["review_requests","Reviews"], ["memory_calls","Memory"]
+  ["agents","Agents"], ["review_requests","Reviews"], ["memory_calls","Memory"],
+  ["input_tokens","Input tokens"], ["reasoning_output_tokens","Reasoning output tokens"],
+  ["native_mcp_completions","Native MCP completions"], ["native_mcp_wall_ms","Native MCP wall time"],
+  ["mcp_wall_ms","AreXoN MCP wall time"], ["framework_handler_ms","Framework handler time"],
+  ["context_preparation_ms","Context preparation time"], ["support_text_bytes","Support response text bytes"],
+  ["model_wall_ms","Model-only time"]
 ];
 const sections = {overview:"Overview",projects:"Projects",performance:"Performance",sessions:"Sessions",
   agents:"Agents and reviews",skills:"Skills",memory:"Memory",framework:"Framework"};
@@ -122,16 +131,54 @@ const PL = {
   "Successful call observed":"Udane wywołanie potwierdzone",
   "Only failed calls observed":"Potwierdzono tylko nieudane wywołania",
   "Call outcome unknown":"Wynik wywołania nieznany",
+  "Recorded tasks":"Zarejestrowane zadania","Recorded AreXoN MCP results":"Zarejestrowane wyniki MCP AreXoN",
+  "Monitor refresh":"Odświeżenie monitora","Input tokens":"Tokeny wejściowe","Reasoning output tokens":"Tokeny rozumowania w wyjściu",
+  "Native MCP completions":"Zakończenia MCP w logu","Native MCP wall time":"Czas MCP w logu",
+  "AreXoN MCP wall time":"Czas MCP AreXoN","Framework handler time":"Czas obsługi Frameworka",
+  "Context preparation time":"Czas przygotowania kontekstu","Support response text bytes":"Bajty tekstu odpowiedzi wsparcia",
+  "Model-only time":"Czas samego modelu","Time to first token":"Czas do pierwszego tokenu","Outcome":"Wynik",
+  "Mode":"Tryb","Selected resources":"Wybrane zasoby","Native source":"Źródło natywne","Task":"Zadanie",
+  "Tool":"Narzędzie","Memory operation":"Operacja pamięci","Collection time":"Czas odczytu",
+  "Monitor CPU time":"Czas CPU monitora","Monitor peak RSS":"Szczytowy RSS monitora","Free log volume bytes":"Wolne bajty na woluminie logów",
+  "Header cache hits":"Trafienia cache nagłówków","Session cache hits":"Trafienia cache sesji","Body snapshots":"Odczytane migawki",
+  "Matched native headers":"Zgodne nagłówki sesji","Reported sessions":"Sesje w raporcie",
+  "Previous":"Wstecz","Next":"Dalej","Rows":"Wiersze","Selected count":"Liczba wybranych zasobów",
+  "Sources and calculations":"Źródła i obliczenia","Metric":"Pomiar","Evidence":"Rodzaj dowodu",
+  "Compressed archives outside this capture":"Skompresowane archiwa poza zakresem odczytu",
+  "Missing source data":"Brak informacji w źródle","Outside complete capture scope":"Poza zakresem kompletnej obserwacji",
+  "No qualifying records":"Brak kwalifikujących się zapisów","No input tokens for cache share":"Brak tokenów wejściowych do obliczenia udziału cache",
+  "Selected AreXoN skills":"Skille wybrane przez AreXoN","Recorded":"Zapisane","Derived":"Wyliczone","Unavailable":"Niedostępne",
   "No call observed":"Brak wywołania w logu",
   "Auxiliary counters are shown per session. They are never added to main-session totals.":"Liczniki pomocnicze są dostępne osobno dla każdej sesji. Sumy główne ich nie obejmują."
 };
+const missingPL = {
+  incomplete_snapshot:"Brak potwierdzonego końca sesji lub kompletnego zapisu.",
+  no_usage:"Brak natywnego licznika tokenów.",no_model:"Brak identyfikatora modelu w ustawieniach zadania.",
+  no_reasoning:"Brak poziomu reasoning w ustawieniach zadania.",no_timestamp:"Brak poprawnego czasu w logu.",
+  no_tasks:"Brak kompletnego, jednoznacznego zapisu zadania.",no_task_time:"Brak lub sprzeczność pomiaru czasu zadania.",
+  no_operation:"Brak takiej operacji w logu. Ten zapis nie potwierdza zera.",
+  no_mcp:"Brak potwierdzonego zakończenia wywołania AreXoN.",
+  no_support:"Brak kwalifikującej się odpowiedzi wsparcia.",no_mcp_time:"Brak lub sprzeczność czasu wywołania MCP.",
+  no_handler_time:"Brak pomiaru czasu obsługi Frameworka w zapisanej odpowiedzi.",
+  no_preparation_time:"Brak pomiaru przygotowania kontekstu w zapisanej odpowiedzi.",
+  no_text_size:"Brak odpowiedzi tekstowej lub jej niepełny zapis.",
+  no_packet_metadata:"Odpowiedź nie wskazuje wybranych zasobów.",
+  no_model_time:"Natywny log nie zawiera czasu samego modelu. Czas zadania i pierwszego tokenu obejmują również inne operacje.",
+  no_first_token:"Brak pomiaru czasu do pierwszego tokenu.",
+  no_profile_metadata:"Raport nie otrzymał aktualnych metadanych profilu.",
+  no_install_metadata:"Raport nie otrzymał metadanych zainstalowanego wydania.",
+  no_release_listing:"Brak zapisu publicznych wydań odpowiadającego zainstalowanej wersji.",
+  no_role:"Natywny nagłówek nie określa roli sesji.",
+  no_origin:"Natywny nagłówek nie określa klienta. Sposób startu lub wznowienia pozostaje nieznany."
+};
 const methodology = {
- en:"Periods use the session’s UTC start (weeks begin Monday). Session spans may include idle time. Completed-task time sums recorded durations. Auxiliary counters are not added to main counts, and each auto-review session keeps its own native scope. Cache share uses cached divided by all input tokens. UNKNOWN means incomplete evidence. Availability and observed usage are separate.",
- pl:"Okres wynika ze startu sesji w UTC, a tydzień zaczyna się w poniedziałek. Czas sesji może obejmować przerwy. Czas zadań sumuje zapisane czasy ukończeń. Liczniki pomocnicze mają osobny zakres i nie są dodawane do głównych. Udział cache liczymy względem wszystkich tokenów wejściowych. UNKNOWN oznacza brak pełnych danych. Dostępność i użycie AreXoN są pokazywane oddzielnie."
+ en:"Periods use the session’s UTC start (weeks begin Monday). Session spans may include idle time. Completed-task time sums recorded durations. Auxiliary counters are not added to main counts, and each auto-review session keeps its own native scope. Cache share uses cached divided by all input tokens. Selected resources and result bytes describe recorded delivery evidence. The log does not attest model consumption. Availability is current registry evidence. MCP totals sum calls and can overlap. Preparation is part of handler time, and handler time is part of the call. Per-task tokens and model-only time require additional data.",
+ pl:"Okres wynika ze startu sesji w UTC, a tydzień zaczyna się w poniedziałek. Czas sesji może obejmować przerwy. Czas zadań sumuje zapisane czasy ukończeń. Liczniki pomocnicze mają osobny zakres i nie są dodawane do głównych. Udział cache liczymy względem wszystkich tokenów wejściowych. Wybrane zasoby i bajty dotyczą zapisanej odpowiedzi. Log nie potwierdza wykorzystania jej przez model. Dostępność pochodzi z bieżącego rejestru. Suma czasów MCP może obejmować nakładające się wywołania. Przygotowanie jest częścią czasu obsługi, który zawiera się w czasie wywołania. Tokeny zadania i czas samego modelu wymagają dodatkowych danych."
 };
 let lang = String(report.language || "en") === "pl" ? "pl" : "en", section = "overview";
 const tr = value => lang === "pl" && typeof value === "string" ? Object.hasOwn(PL,value) ? PL[value] : value : value;
 const roster = new Map((report.project_profiles || []).map(p => [p.project,p]));
+const inventory = new Map((report.scope_projects || []).map(p => [p.project,report.coverage?.projects?.[p.id]]));
 const projects = [...new Set([...roster.keys(), ...report.sessions.map(s => s.project)])].sort();
 function el(tag, text) {
   const part = document.createElement(tag);
@@ -148,26 +195,35 @@ function total(rows, key) {
 function ratio(cached, uncached) {
   return cached == null || uncached == null || cached + uncached === 0 ? null : 100 * cached / (cached + uncached);
 }
-function show(value, key) {
-  if (value == null) return "UNKNOWN";
+function absent(reason) {
+  return "UNKNOWN · " + ((lang === "pl" ? missingPL[reason] : report.missing_reasons?.[reason]) || tr("Missing source data"));
+}
+function show(value, key = "", reason) {
+  if (value == null) return reason ? absent(reason) : "UNKNOWN · " + tr("Missing source data");
   if (Array.isArray(value)) return value.length ? value.join(", ") : tr("None observed");
   if (typeof value !== "number") return value;
   if (key === "cache") return fmt.format(value) + "%";
-  if (key.endsWith("_ms")) return fmt.format(value / 1000) + " s";
+  if (key.endsWith("_ms")) return value < 1000 ? fmt.format(value) + " ms" : fmt.format(value / 1000) + " s";
   return fmt.format(value);
 }
 function cellMetric(rows, key, scopeKnown = true) {
-  if (!scopeKnown) return "UNKNOWN";
-  if (key === "cache") return show(ratio(total(rows,"cached_input_tokens"), total(rows,"uncached_input_tokens")),key);
+  if (!scopeKnown) return "UNKNOWN · " + tr("Outside complete capture scope");
+  if (!rows.length) return "UNKNOWN · " + tr("No qualifying records");
+  if (key === "cache") {
+    const cached = total(rows,"cached_input_tokens"), uncached = total(rows,"uncached_input_tokens");
+    return cached === 0 && uncached === 0 ? "UNKNOWN · " + tr("No input tokens for cache share") :
+      show(ratio(cached,uncached),key,rows.find(r => r.missing?.cached_input_tokens)?.missing.cached_input_tokens);
+  }
   const known = rows.filter(row => row[key] != null).length;
-  return known < rows.length ? "UNKNOWN (" + known + "/" + rows.length + ")" : show(total(rows,key),key);
+  const gaps = [...new Set(rows.filter(r => r[key] == null).map(r => r.missing?.[key]))];
+  return known < rows.length ? gaps.map(absent).join(" / ") + " (" + known + "/" + rows.length + ")" : show(total(rows,key),key);
 }
 function activity(rows, scopeKnown = true) {
   const known = rows.filter(row => row.arexon_mcp_calls != null);
   const count = known.reduce((n,row) => n + row.arexon_mcp_calls,0);
-  if (!known.length) return "UNKNOWN";
+  if (!known.length) return absent("no_mcp");
   if (scopeKnown && known.length === rows.length) return count ? tr("Observed") + " · " + fmt.format(count) : "0";
-  return count ? "≥" + fmt.format(count) + " · " + tr("Partial counters") : "UNKNOWN";
+  return count ? "≥" + fmt.format(count) + " · " + tr("Partial counters") : absent("no_mcp");
 }
 function sessionActivity(row) {
   const labels = {
@@ -177,12 +233,12 @@ function sessionActivity(row) {
     NO_CALL_OBSERVED: "No call observed"
   };
   if (!row.arexon_use) return show(row.arexon_mcp_calls,"arexon_mcp_calls");
-  const label = tr(labels[row.arexon_use] || "UNKNOWN");
+  const label = labels[row.arexon_use] ? tr(labels[row.arexon_use]) : absent("no_mcp");
   return row.arexon_mcp_calls == null ? label : show(row.arexon_mcp_calls,"arexon_mcp_calls") + " · " + label;
 }
 function sessionsCount(rows, scopeKnown) {
-  if (report.coverage && !scopeKnown) return rows.length ? "≥" + fmt.format(rows.length) : "UNKNOWN";
-  return rows.length || scopeKnown ? fmt.format(rows.length) : "UNKNOWN";
+  if (report.coverage && !scopeKnown) return rows.length ? "≥" + fmt.format(rows.length) : "UNKNOWN · " + tr("Outside complete capture scope");
+  return rows.length || scopeKnown ? fmt.format(rows.length) : "UNKNOWN · " + tr("No qualifying records");
 }
 function table(container, headers, rows) {
   const wrapper = el("div"); wrapper.className = "scroll"; wrapper.tabIndex = 0;
@@ -199,6 +255,25 @@ function table(container, headers, rows) {
     cell.textContent = tr("No sessions in this selection.");
   }
   wrapper.append(table); node(container).replaceChildren(wrapper);
+}
+function pagedTable(container, headers, rows) {
+  const size=100;
+  const page=(start,focusDirection) => {
+    table(container,headers,rows.slice(start,start+size));
+    if (rows.length<=size) return;
+    const toolbar=el("div");
+    const previous=el("button",tr("Previous")), next=el("button",tr("Next"));
+    previous.type=next.type="button";
+    previous.disabled=start===0;
+    next.disabled=start+size>=rows.length;
+    previous.addEventListener("click",()=>page(start-size,"previous"));
+    next.addEventListener("click",()=>page(start+size,"next"));
+    toolbar.append(previous,el("span"," "+tr("Rows")+" "+(start+1)+"–"+Math.min(start+size,rows.length)+" / "+rows.length+" "),next);
+    node(container).prepend(toolbar);
+    if(focusDirection==="previous") (previous.disabled?next:previous).focus();
+    if(focusDirection==="next") (next.disabled?previous:next).focus();
+  };
+  page(0);
 }
 function bucket(day, scale) {
   if (scale === "month") return day.slice(0,7);
@@ -221,7 +296,7 @@ function chart(groups, scopeKnown) {
       const part = el("span"); part.className = "part " + tokenFields[i];
       part.style.width = (100 * value / max) + "%"; bar.append(part);
     });
-    line.append(el("span",label),bar,el("strong",complete ? fmt.format(values.reduce((a,b) => a+b,0)) : "UNKNOWN"));
+    line.append(el("span",label),bar,el("strong",complete ? fmt.format(values.reduce((a,b) => a+b,0)) : "UNKNOWN · " + tr("Missing source data")));
     fragment.append(line);
   }
   if (!known.length) fragment.append(el("p",tr("No sessions in this selection.")));
@@ -238,13 +313,17 @@ function update() {
   const inside = (!since || (firstDay && lastDay && since >= firstDay && since <= lastDay)) &&
                  (!until || (firstDay && lastDay && until >= firstDay && until <= lastDay));
   const unknownRole = key => accepted.some(row => row.role === "UNKNOWN" && (!key || row.project === key));
-  const covered = key => !invalid && inside && report.failures.length === 0 && scanned.has(key) && !unknownRole(key);
+  const covered = key => !invalid && inside && scanned.has(key) && !unknownRole(key);
   const allCovered = selected ? covered(selected) : projects.length > 0 && projects.every(covered);
   const metricsCovered = !report.coverage || allCovered;
   const countIssues = report.failures.length + (report.coverage?.unknown_headers || 0) +
     (report.coverage?.discovery_limit_reached ? 1 : 0);
   node("scope").textContent = invalid ? tr("From must be on or before Through.") :
     `${tr("Main sessions")}: ${sessionsCount(roots,allCovered)} · ${tr("Auxiliary or unknown")}: ${sessionsCount(accepted.filter(s=>s.role!=="root"),allCovered)} · ${tr("Log issues")}: ${countIssues}`;
+  if (report.coverage?.compressed_native_archives) {
+    node("scope").textContent += " · " + tr("Compressed archives outside this capture") +
+      ": " + (report.coverage.compressed_inventory_truncated ? "≥" : "") + fmt.format(report.coverage.compressed_native_archives);
+  }
   const cards = [["Observed sessions",sessionsCount(roots,allCovered)], ...[0,1,2,3,4,6,7].map(i => {
     const [key,title] = metrics[i]; return [title,cellMetric(roots,key,metricsCovered)];
   })];
@@ -266,15 +345,42 @@ function update() {
   table("projects",["Project","Availability","MCP activity","Sessions",...headings],
         projects.filter(key => !selected || selected === key).map(key => {
           const rows = roots.filter(row => row.project === key);
-          return [name(key),tr(roster.get(key)?.availability || "UNKNOWN"),activity(rows,!report.coverage || covered(key)),sessionsCount(rows,covered(key)),...values(rows,!report.coverage || covered(key))];
+          return [name(key),tr(roster.get(key)?.availability || absent("no_profile_metadata")),activity(rows,!report.coverage || covered(key)),sessionsCount(rows,covered(key)),...values(rows,!report.coverage || covered(key))];
         }));
   const auxiliary = accepted.filter(s => s.role !== "root");
-  const detailed = rows => rows.map(s => [name(s.project),s.session,s.day,tr(s.kind || s.role),tr(s.status),show(s.models),show(s.reasoning),show(s.skills),
+  const detailed = rows => rows.map(s => [name(s.project),s.session,s.day,s.missing?.role ? absent(s.missing.role) : tr(s.kind || s.role),
+    show(s.origin,"",s.missing?.origin),tr(s.status),show(s.models,"",s.missing?.models),
+    show(s.reasoning,"",s.missing?.reasoning),show(s.skills,"",s.missing?.skills),
     ...metrics.map(([key]) => key === "arexon_mcp_calls" ? sessionActivity(s) :
-      show(key === "cache" ? ratio(s.cached_input_tokens,s.uncached_input_tokens) : s[key],key))]);
-  const headers = ["Project","Session","UTC start","Role","Status","Model","Reasoning","AreXoN skills",...headings];
+      show(key === "cache" ? ratio(s.cached_input_tokens,s.uncached_input_tokens) : s[key],key,
+           key === "cache" ? s.missing?.cached_input_tokens : s.missing?.[key]))]);
+  const headers = ["Project","Session","UTC start","Role","Native source","Status","Model","Reasoning","Selected AreXoN skills",...headings];
   table("sessions",headers,detailed(roots));
   table("auxiliary",headers,detailed(auxiliary));
+  if (section==="sessions") {
+  pagedTable("task-observations",["Project","Session","Task","Outcome","Task time","Time to first token"],
+    accepted.flatMap(s=>(s.task_observations || []).map(row=>[
+      name(s.project),s.session,row.turn,tr(row.outcome),show(row.task_wall_ms,"task_wall_ms","no_task_time"),
+      show(row.first_token_ms,"first_token_ms","no_first_token")
+    ])));
+  pagedTable("mcp-observations",["Project","Session","Task","Tool","Outcome","Mode","AreXoN MCP wall time","Framework handler time",
+    "Context preparation time","Support response text bytes","Selected resources","Selected count","Memory operation"],
+    accepted.flatMap(s=>(s.mcp_observations || []).map(row=>[
+      name(s.project),s.session,show(row.turn),row.tool,tr(row.outcome),show(row.mode),
+      show(row.mcp_wall_ms,"mcp_wall_ms","no_mcp_time"),show(row.framework_handler_ms,"framework_handler_ms","no_handler_time"),
+      show(row.context_preparation_ms,"context_preparation_ms","no_preparation_time"),show(row.text_bytes,"","no_text_size"),
+      show(row.selected_resources,"","no_packet_metadata"),show(row.selected_resource_count),show(row.memory_operation)
+    ])));
+  }
+  const collection=report.collection || {};
+  const collectFields=[["wall_ms","Collection time"],["cpu_ms","Monitor CPU time"],["process_peak_rss_bytes","Monitor peak RSS"],
+    ["log_volume_free_bytes","Free log volume bytes"],["header_hits","Header cache hits"],["session_hits","Session cache hits"],
+    ["body_snapshots","Body snapshots"]];
+  table("collection",collectFields.map(([,label])=>label),[collectFields.map(([key])=>show(collection[key],key))]);
+  const sourceNames={observed:"Recorded",derived:"Derived",unavailable:"Unavailable"};
+  table("metric-sources",["Metric","Evidence"],metrics.map(([key,label])=>[
+    tr(label),tr(sourceNames[report.metric_sources?.[key]] || (key==="cache"?"Derived":"Missing source data"))
+  ]));
   const types = ["codex-auto-review","subagent","UNKNOWN"];
   table("aux-overview",["Role","Sessions","Recorded scope"],types.map(kind => {
      const group=auxiliary.filter(s => (s.kind || "UNKNOWN") === kind);
@@ -286,26 +392,27 @@ function update() {
   const managed = projects.filter(key => !selected || selected === key)
     .sort((a,b)=>priority(a)-priority(b) || name(a).localeCompare(name(b),lang));
   function last(rows, field = "last_activity") {
-    return rows.map(row => row[field]).filter(Boolean).sort().at(-1)?.replace("T"," ").replace("+00:00"," UTC") || "UNKNOWN";
+    return rows.map(row => row[field]).filter(Boolean).sort().at(-1)?.replace("T"," ").replace("+00:00"," UTC") || absent(field === "last_arexon_use" ? "no_mcp" : "no_timestamp");
   }
-  table("management",["Project","Working directory","Integration","Version","Project memory","Last activity","Last confirmed AreXoN use","Sessions","MCP activity"],
+  table("management",["Project","Working directory","Integration","Version","Project memory","Last activity","Last confirmed AreXoN use","Sessions","MCP activity","Matched native headers","Reported sessions"],
     managed.map(key => {
       const row=roster.get(key) || {}, records=accepted.filter(s => s.project===key);
       const projectRoots=records.filter(s => s.role==="root");
-      return [name(key),key,tr(row.availability || "UNKNOWN"),row.version || "UNKNOWN",
-        tr(row.memory || "UNKNOWN"),last(records),last(projectRoots,"last_arexon_use"),sessionsCount(projectRoots,covered(key)),activity(projectRoots,!report.coverage || covered(key))];
+      return [name(key),key,tr(row.availability || absent("no_profile_metadata")),row.version || absent("no_install_metadata"),
+        tr(row.memory || absent("no_profile_metadata")),last(records),last(projectRoots,"last_arexon_use"),sessionsCount(projectRoots,covered(key)),activity(projectRoots,!report.coverage || covered(key)),
+        show(inventory.get(key)?.matched),show(inventory.get(key)?.reported)];
     }));
-  table("skills",["Project","Session","AreXoN skills"],accepted.map(s=>[name(s.project),s.session,show(s.skills)]));
+  table("skills",["Project","Session","Selected AreXoN skills"],accepted.map(s=>[name(s.project),s.session,show(s.skills,"",s.missing?.skills)]));
   table("memory",["Project","Project memory","Memory"],managed.map(key=>[name(key),
-    tr(roster.get(key)?.memory || "UNKNOWN"),cellMetric(roots.filter(s=>s.project===key),"memory_calls",!report.coverage || covered(key))]));
+    tr(roster.get(key)?.memory || absent("no_profile_metadata")),cellMetric(roots.filter(s=>s.project===key),"memory_calls",!report.coverage || covered(key))]));
   const framework=report.framework || {};
   const release = framework.update || {};
   const compatible = release.installed_version_checked === framework.version;
   const update = compatible && typeof release.newer_published === "boolean" ?
-    tr(release.newer_published ? "Newer public version in cached listing" : "No newer public version in cached listing") : "UNKNOWN";
+    tr(release.newer_published ? "Newer public version in cached listing" : "No newer public version in cached listing") : absent("no_release_listing");
   table("framework",["Installed version","Library resources","Source revision","Update availability","Latest public tag","Update last checked","Local registry"],[
-    [framework.version || "UNKNOWN",framework.resources ?? "UNKNOWN",framework.revision || "UNKNOWN",
-     update,release.latest_public_tag || "UNKNOWN",release.observed_utc || "UNKNOWN",framework.registry || "UNKNOWN"]
+    [framework.version || absent("no_install_metadata"),framework.resources ?? absent("no_install_metadata"),framework.revision || absent("no_install_metadata"),
+     update,release.latest_public_tag || absent("no_release_listing"),release.observed_utc || absent("no_release_listing"),framework.registry || absent("no_profile_metadata")]
   ]);
   const capRows=rows=>(rows || []).map(row=>[row.capability_id,row.name,tr(row.status),
     tr(row.qualification_status),tr(row.platform_macos_status)]);
