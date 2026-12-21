@@ -9,6 +9,7 @@
 | Lite development evidence | [PR #19](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/19), [`2e8c49b`](https://github.com/AreXoN-Labs/arexon-ai-framework/commit/2e8c49b8d1fa874731062eb92165c8d2046a335a) | The reviewed evidence for the 840-resource Lite build, including the latest retained local checks. |
 | Lite source integration candidate | [PR #21](https://github.com/AreXoN-Labs/arexon-ai-framework/pull/21) | Retained local and scoped hosted product evidence are described below. The live PR records the final checked revision. |
 | Controlled local macOS arm64 installation | `0.1.0a10.dev0+gf72094e5b0b5`, [rollout evidence](#controlled-a10-follow-up) | Unpublished Lite development wheel. The earlier a10 installation is the immediate rollback target. The a9 installation is also retained. |
+| Local macOS arm64 project integration | `0.1.0a10.dev0+g68e9ce3009fc`, [PI rollout evidence](#performance-intelligence-local-rollout) | Unpublished, verified project integration with the prior version retained for rollback. |
 | Prior accepted local macOS arm64 installation | `0.1.0a9`, [installation qualification](https://github.com/AreXoN-Labs/arexon-ai-framework/blob/2e8c49b8d1fa874731062eb92165c8d2046a335a/docs/reports/sm01-local-qualification.md) | The accepted a9 installation and a later isolated test build share a version label and have different wheel digests. |
 
 ## Controlled local a10 rollout
@@ -49,6 +50,19 @@ A separate [controlled memory proof](lite-three-arm-pilot.md#controlled-cited-me
 establishes model use of current and stale memory status in the isolated
 candidate. The [installer readiness record](lite-release-readiness.md) keeps
 platform, clean-system and distribution evidence separate.
+
+## Performance Intelligence local rollout
+
+The retained macOS arm64 project installation selected
+`0.1.0a10.dev0+g68e9ce3009fc` from the exact PI01–PI04 candidate. The existing
+project registry, memory, settings and launchers were preserved. The prior
+application remains available to the existing rollback mechanism. Native
+configuration and the read-only MCP tool list were checked for an existing
+registered project. The Project Manager profile listing and private
+Dashboard refresh also ran. No model turn, public release archive or separate
+platform qualification was created by this rollout. See
+[Performance Intelligence](../development/performance-intelligence.md) for
+source coverage and the subsequent PI05 development work.
 
 ## Guided macOS arm64 delivery
 

@@ -401,7 +401,11 @@ def inspect_registered_logs(project_roots, *, log_root, observer, since=None, un
     candidates, seen_ids, duplicate_ids = {}, set(), set()
     projection={}
     collection=dict(header_hits=0,session_hits=0,body_snapshots=0)
-    headers = header_bytes = unknown_headers = 0
+    headers = header_bytes = unknown_headers = unmatched_hits = 0
+    # A cached negative result is valid only for this exact set of registered
+    # roots. It carries no path from the unregistered directory.
+    registry_scope = hashlib.sha256(json.dumps(sorted(map(str,roots)),ensure_ascii=True).encode()).hexdigest()
+    header_label = ('registered-header',registry_scope)
     truncated = False
     for path in _session_paths(root, since, until):
         relative = path.relative_to(root)
@@ -438,26 +442,40 @@ def inspect_registered_logs(project_roots, *, log_root, observer, since=None, un
                 info=os.fstat(fd)
                 if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
                     raise ValueError('Untrusted session file')
-                cache_key=_descriptor_key(fd,root,relative,'header') if cache is not None else None
+                cache_key=_descriptor_key(fd,root,relative,header_label) if cache is not None else None
                 known=cache.get(cache_key) if cache_key is not None else None
                 cached=None
-                if type(known) is list and len(known)==3 and type(known[2]) is bool:
+                no_match_day=None
+                if type(known) is dict and set(known)=={'unmatched_on'}:
+                    try:
+                        no_match_day=date.fromisoformat(known['unmatched_on'])
+                    except (ValueError,TypeError):
+                        pass
+                elif type(known) is list and len(known)==3 and type(known[2]) is bool:
                     try:
                         cached=_project_header(dict(type='session_meta',timestamp=known[0],
                             payload=dict(id=thread,cwd=known[1],thread_source='subagent' if known[2] else None)),thread)
-                    except (ValueError, TypeError, OverflowError):
+                    except (ValueError,TypeError,OverflowError):
                         pass
-                if cached is not None:
-                    started,cwd,day,auxiliary=cached
+                if no_match_day is not None:
+                    day=no_match_day
+                    project=None
                     collection['header_hits']+=1
+                    unmatched_hits+=1
+                    projection[cache_key]={'unmatched_on':day.isoformat()}
                 else:
-                    available=min(info.st_size,_MAX_HEADER_BYTES,_MAX_DISCOVERY_BYTES-header_bytes)
-                    raw=observer.read_native_header(fd,available)
-                    started,cwd,day,auxiliary=_project_header(observer.strict(raw),thread)
-                if cache_key is not None:
+                    if cached is not None:
+                        started,cwd,day,auxiliary=cached
+                        collection['header_hits']+=1
+                    else:
+                        available=min(info.st_size,_MAX_HEADER_BYTES,_MAX_DISCOVERY_BYTES-header_bytes)
+                        raw=observer.read_native_header(fd,available)
+                        started,cwd,day,auxiliary=_project_header(observer.strict(raw),thread)
                     location=Path(cwd)
-                    if any(parent in roots for parent in (location,*location.parents)):
-                        projection[cache_key]=[started.isoformat(),cwd,auxiliary]
+                    project=next((p for p in (location,*location.parents) if p in roots),None)
+                    if cache_key is not None:
+                        projection[cache_key]=({'unmatched_on':day.isoformat()} if project is None
+                                               else [started.isoformat(),cwd,auxiliary])
             finally:
                 try:
                     if info is not None and stat.S_ISREG(info.st_mode):
@@ -472,8 +490,6 @@ def inspect_registered_logs(project_roots, *, log_root, observer, since=None, un
         if thread in seen_ids:
             duplicate_ids.add(thread)
         seen_ids.add(thread)
-        location = Path(cwd)
-        project = next((p for p in (location, *location.parents) if p in roots), None)
         if project is None:
             continue
         key = roots[project]
@@ -514,7 +530,7 @@ def inspect_registered_logs(project_roots, *, log_root, observer, since=None, un
     report['coverage']=dict(status='PARTIAL' if truncated or unknown_headers or failures or metrics_incomplete or compressed or compressed_limit else 'OBSERVED',
                             headers_only=headers_only,headers=headers,header_bytes=header_bytes,
                             compressed_native_archives=compressed,compressed_inventory_truncated=compressed_limit,
-                            unknown_headers=unknown_headers,discovery_limit_reached=truncated,
+                            unknown_headers=unknown_headers,unmatched_header_cache_hits=unmatched_hits,discovery_limit_reached=truncated,
                             partial_rows=partial_rows,unknown_roles=report['unknown_roles'],projects=counts)
     for group in report['projects']:
         if group['group'] not in covered:

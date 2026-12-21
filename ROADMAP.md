@@ -18,6 +18,7 @@ catalog preparation. The [Performance Intelligence implementation](docs/developm
 projects available native task and tool timings. Model-only timing and validated
 per-task token attribution remain separate follow-up work.
 PI03 and PI04 add measured local selection reuse and scoped read improvements.
+PI05 adds faster catalog validation and scoped Dashboard header reuse.
 Native retention of the new MCP timings remains a separate qualification gate.
 The Codex-first work proceeds independently of the read-only
 [multi-client assessment](docs/architecture/multi-client-readiness.md).

@@ -119,7 +119,7 @@ packages the same setup files for graphical installation trials.
 ## Architecture and evidence
 
 - [Lite execution, catalog, memory and telemetry](docs/reports/public-status.md#lite-execution)
-- [Performance Dashboard, selection and native measurement limits](docs/development/performance-intelligence.md)
+- [Performance Dashboard, selection, and local startup measurements](docs/development/performance-intelligence.md)
 - [Capability register and local qualification](docs/reports/public-status.md#capability-register-and-qualification)
 - [Tests, historical benchmark results and measurement limits](docs/reports/public-status.md#tests-and-performance)
 - [Roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [technical design](docs/architecture/system-design/system-architecture.md)
