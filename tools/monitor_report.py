@@ -379,6 +379,7 @@ def main(argv=None):
     inputs=parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument('--session-log', type=Path, action='append')
     inputs.add_argument('--project-roots', type=Path, help='Private JSON object mapping project IDs to absolute roots')
+    parser.add_argument('--project-profiles', type=Path, help='Optional private registered-project labels and status')
     parser.add_argument('--project', help='Registered project ID to report')
     parser.add_argument('--headers-only', action='store_true', help='Inventory registered session headers without reading metrics')
     parser.add_argument('--since', type=date.fromisoformat)
@@ -388,8 +389,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.refresh and args.html is None:
         parser.error('--refresh requires --html')
-    if (args.project is not None or args.headers_only) and args.project_roots is None:
-        parser.error('--project and --headers-only require --project-roots')
+    if (args.project is not None or args.headers_only or args.project_profiles is not None) and args.project_roots is None:
+        parser.error('Project selectors and profiles require --project-roots')
     if args.headers_only and args.html:
         parser.error('--headers-only produces a JSON inventory')
     try:
@@ -406,6 +407,20 @@ def main(argv=None):
             report=inspect_registered_logs(roots, log_root=args.log_root, observer=observer,
                                            since=args.since, until=args.until, project_id=args.project,
                                            headers_only=args.headers_only)
+            if args.project_profiles is not None:
+                descriptor=os.open(args.project_profiles,os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                with os.fdopen(descriptor,'rb') as stream:
+                    info=os.fstat(stream.fileno())
+                    if not stat.S_ISREG(info.st_mode) or info.st_size>1024*1024:
+                        raise ValueError('Expected a bounded project profiles file')
+                    profiles=observer.strict(stream.read(1024*1024+1))
+                allowed=set(roots.values()) if args.project is None else {roots[args.project]}
+                if (type(profiles) is not list or any(type(row) is not dict
+                        or set(row) != {'project','name','availability','version'}
+                        or any(not isinstance(value,str) or not value.isprintable() for value in row.values())
+                        or row['project'] not in roots.values() for row in profiles)):
+                    raise ValueError('Project profiles must match the private registered roots')
+                report['project_profiles']=[row for row in profiles if row['project'] in allowed]
         if args.html:
             write_html(args.html, report, refresh=args.refresh)
         else:

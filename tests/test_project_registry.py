@@ -153,7 +153,7 @@ class RegistryTests(unittest.TestCase):
             command=self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,registry=self.store)
             self.assertIn('required=false',command[-1])
             self.assertIn('--registry-control',command[-1])
-            self.assertNotIn('-c',self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,plain=True))
+            self.assertIn('-c',self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,plain=True))
         warning=StringIO()
         with patch.object(self.registry,'native_presence',side_effect=[{'enabled':True},{'enabled':True},{'enabled':False}]), redirect_stderr(warning):
             self.assertEqual(['codex','--cd',str(self.root)],
@@ -161,7 +161,7 @@ class RegistryTests(unittest.TestCase):
             thread='00000000-0000-0000-0000-000000000001'
             plain=self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,plain=True,resume=thread)
             self.assertEqual(plain[:3],['codex','resume',thread])
-            self.assertIn('mcp_servers.arexon_lite.enabled=false',plain)
+            self.assertIn('mcp_servers.arexon_lite={enabled=false,command="/usr/bin/false"}',plain)
         self.assertIn('optional profile unavailable',warning.getvalue())
         live=self.registry.session_authorizer(self.store.path,'p',self.bridge,self.root,self.app,self.daily)
         self.assertTrue(live('tools/call','arexon_support','client'))
@@ -262,15 +262,15 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(compose.call_args.args[0],expected)
         execute.assert_called_once_with([expected],cwd=str(self.root))
 
-    def test_explicit_clean_request_does_not_launch_when_presence_is_unknown(self):
+    def test_explicit_clean_resume_uses_the_process_local_override_without_a_probe(self):
         entry=self.store.add('p','Project',self.root)
         thread='00000000-0000-0000-0000-000000000001'
-        with patch.object(self.registry,'native_presence',side_effect=ValueError('unknown')):
-            with self.assertRaisesRegex(ValueError,'verify a clean'):
-                self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,plain=True,resume=thread)
-        with patch.object(self.registry,'native_presence',return_value={'enabled':True}):
-            with self.assertRaisesRegex(ValueError,'verify a clean'):
-                self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,plain=True,resume=thread)
+        with patch.object(self.registry,'native_presence',side_effect=ValueError('unknown')) as probe:
+            args = self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,plain=True,resume=thread)
+            probe.assert_not_called()
+        self.assertEqual(args[:3],['codex','resume',thread])
+        self.assertEqual(tomllib.loads(args[-1])['mcp_servers']['arexon_lite'],
+                         {'enabled':False,'command':'/usr/bin/false'})
         with self.assertRaisesRegex(ValueError,'with --plain'):
             self.registry.launch_command('codex',entry,self.bridge,self.app,self.daily,resume=thread)
 

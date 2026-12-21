@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import stat
+import sys
 from threading import Lock
 import time
 from arexon.contracts.validation import ContractError, canonical, identity, validate_record
@@ -228,10 +229,28 @@ def _open(path):
     return _walk(os.open('/', _FLAGS), path.parts[1:])
 
 
-def durable_identity(info):
+def durable_identity(info, *, fd=None):
     birth = getattr(info, 'st_birthtime_ns', None)
     if birth is None and hasattr(info, 'st_birthtime'):
         birth = int(info.st_birthtime * 1_000_000_000)
+    if birth is None and sys.platform == 'linux' and fd is not None:
+        import ctypes
+        import struct
+
+        # Linux UAPI struct statx is 256 bytes. stx_mask and stx_btime are
+        # at offsets 0 and 80. AT_EMPTY_PATH binds the query to the held fd.
+        buffer = ctypes.create_string_buffer(256)
+        statx = getattr(ctypes.CDLL(None), 'statx', None)
+        statx_btime = 0x800
+        if statx is not None:
+            statx.argtypes = (ctypes.c_int, ctypes.c_char_p, ctypes.c_int,
+                              ctypes.c_uint, ctypes.c_void_p)
+            statx.restype = ctypes.c_int
+            if statx(fd, b'', 0x1000, statx_btime, buffer) == 0:
+                mask, = struct.unpack_from('=I', buffer)
+                seconds, nanos = struct.unpack_from('=qI', buffer, 80)
+                if mask & statx_btime and nanos < 1_000_000_000:
+                    birth = seconds * 1_000_000_000 + nanos
     if birth is None or info.st_ino <= 0:
         raise ContractError('UNAVAILABLE')
     return (info.st_dev, info.st_ino, birth)
@@ -247,11 +266,14 @@ class ProjectScope:
         self.fd = _open(self.path)
         try:
             self.identity = _identity(self.fd)
-            if expected is not None and durable_identity(os.fstat(self.fd)) != tuple(expected):
+            if expected is not None and self.durable_identity() != tuple(expected):
                 raise ContractError('DENIED')
         except BaseException:
             os.close(self.fd)
             raise
+
+    def durable_identity(self):
+        return durable_identity(os.fstat(self.fd), fd=self.fd)
 
     def close(self):
         with self._lock:

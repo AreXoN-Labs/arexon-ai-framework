@@ -548,6 +548,7 @@ def main():
  q.add_argument('--claude-pilot',action='store_true',help='Start only scoped guidance for an isolated Claude Code pilot')
  q.add_argument('--registry-control',type=Path);q.add_argument('--registry-id')
  q.add_argument('--scope-origin',type=Path);q.add_argument('--scope-id',type=int,nargs=3)
+ q.add_argument('--delivery-root',type=Path,help=argparse.SUPPRESS)
  q=sub.add_parser('project');q.add_argument('action',choices=('enable','disable','status','evidence'));q.add_argument('--memory',action='store_true');q.add_argument('--operation-id')
  preview=sub.add_parser('publication-preview');preview.add_argument('--base',required=True)
  preview.add_argument('--head',required=True);preview.add_argument('--destination',required=True)
@@ -638,6 +639,8 @@ def main():
   app=admit(app)
   if read_only_exec:return run_read_only_job(app,args)
   if args.command in ('project','mcp-lite'):
+   if args.command=='mcp-lite' and os.environ.get('AREXON_NATIVE_ONLY')=='1':
+    raise ValueError('AreXoN is disabled for this Codex process')
    bridge=load('daily_codex_project',REPO/'tools/codex_project.py')
    root=bridge.project_root(args.project_root,explicit=explicit_root)
    if args.command=='project':
@@ -663,7 +666,7 @@ def main():
    if args.registry_control is not None and args.scope_id is None:
     registry=load('daily_mcp_registry',REPO/'tools/project_registry.py')
     authorize=registry.session_authorizer(args.registry_control,args.registry_id,bridge,root,app,Path(__file__).absolute())
-   if (args.scope_id is None) != (args.scope_origin is None):
+   if (args.scope_id is None) != (args.scope_origin is None) or args.delivery_root is not None and args.scope_id is None:
     raise ValueError('A complete native project binding is required')
    scope=None
    if args.scope_id is not None:
@@ -674,9 +677,17 @@ def main():
    try:
     if scope is not None:
      registry=load('daily_mcp_registry',REPO/'tools/project_registry.py')
-     pin=bridge._server_block(root,app,Path(__file__).absolute(),args.memory,
+     transport_app,transport_entry=app,Path(__file__).absolute()
+     if args.delivery_root is not None:
+      delivery=load('daily_automatic_codex',REPO/'tools/automatic_codex.py')
+      transport_app,transport_entry=delivery.bound_transport(args.delivery_root,app,REPO,args.registry_control)
+     pin=bridge._server_block(root,transport_app,transport_entry,args.memory,
                              binding=(args.scope_id,args.scope_origin,args.registry_control,args.registry_id))
      authorize=registry.native_authorizer(args.registry_control,args.registry_id,bridge,scope,pin)
+     if args.delivery_root is not None:
+      bound_authorize=authorize
+      def authorize(*request):
+       return delivery.integration_enabled(args.delivery_root) and bound_authorize(*request)
      if not authorize():raise ValueError('AreXoN native project enrollment is unavailable')
     from arexon.cli.mcp import serve_stdio
     server=bridge.lite_server(sys.modules[__name__],app,root,memory=args.memory,authorize=authorize,claude_pilot=args.claude_pilot,scope=scope)

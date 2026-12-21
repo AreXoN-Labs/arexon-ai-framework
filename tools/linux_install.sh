@@ -19,7 +19,13 @@ case "$runtime" in
     *) printf '%s\n' 'Select an admitted absolute Python executable with AREXON_PYTHON.' >&2; exit 2 ;;
 esac
 case "${1:-}" in
-    install|update|rollback|uninstall|project|memory|dashboard|plain) ;;
+    install|update|rollback|uninstall|project|memory|dashboard|plain|automatic-codex) ;;
     *) printf '%s\n' 'Usage: ./setup.sh install|update|rollback|uninstall [options]' >&2; exit 2 ;;
 esac
+if [ "$#" -eq 1 ] && [ "$1" = install ] && [ -t 0 ]; then
+    printf '%s' 'Enable automatic AreXoN integration for projects you trust in Codex? [y/N] '
+    if read -r answer; then
+        case "$answer" in y|Y|yes|YES) set -- "$@" --automatic-codex ;; esac
+    fi
+fi
 exec "$runtime" -I -S -B "$root/adapter/tools/macos_delivery.py" "$@"
