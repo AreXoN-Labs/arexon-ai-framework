@@ -8,6 +8,7 @@ from pathlib import Path
 import plistlib
 import subprocess
 import tempfile
+import tomllib
 from types import SimpleNamespace
 import unittest
 import zipfile
@@ -29,6 +30,43 @@ class LocalDeliveryTests(unittest.TestCase):
         temporary=tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.directory=Path(temporary.name).resolve()
+
+    def test_codex_setup_only_adds_its_mcp_server(self):
+        bridge = tool('codex_project')
+        root = self.directory / 'project'
+        app = self.directory / 'version'
+        launcher = self.directory / 'daily.py'
+        original = (b'approval_policy = "on-request"\n'
+                    b'approvals_reviewer = "user"\n'
+                    b'sandbox_mode = "workspace-write"\n'
+                    b'[mcp_servers.other]\ncommand = "/fixture/other"\n')
+        binding = ((1, 2, 3), root, self.directory / 'projects.json', 'sample')
+        for binding_option in (None, binding):
+            with self.subTest(scoped=binding_option is not None):
+                block = bridge._server_block(root, app, launcher, False, binding=binding_option)
+                expected_keys = {'command', 'args', 'cwd'} if binding_option is None else {
+                    'command', 'args', 'required', 'startup_timeout_sec'}
+                generated = tomllib.loads(block.decode())
+                self.assertEqual(set(generated), {'mcp_servers'})
+                self.assertEqual(set(generated['mcp_servers']), {bridge.NAME})
+                self.assertEqual(set(generated['mcp_servers'][bridge.NAME]), expected_keys)
+                status, joined = bridge._plan(original, 'enable', block)
+                self.assertEqual(status, 'ENABLED')
+                self.assertTrue(joined.startswith(original))
+                expected = tomllib.loads(original.decode())
+                expected['mcp_servers'].update(generated['mcp_servers'])
+                self.assertEqual(tomllib.loads(joined.decode()), expected)
+                self.assertEqual(bridge._plan(joined, 'disable', None), ('DISABLED', original))
+
+    @unittest.skipIf(os.name == 'nt', 'POSIX process-scoped registry')
+    def test_codex_session_override_has_no_approval_or_sandbox_keys(self):
+        bridge = tool('codex_project')
+        registry = tool('project_registry')
+        override = registry.server_override(bridge, self.directory, self.directory / 'version',
+                                            self.directory / 'daily.py')
+        decoded = tomllib.loads(override)
+        self.assertEqual(set(decoded), {'mcp_servers'})
+        self.assertEqual(set(decoded['mcp_servers']), {bridge.NAME})
 
     def test_explicit_memory_rejects_another_git_workspace(self):
         memory=tool('project_memory')

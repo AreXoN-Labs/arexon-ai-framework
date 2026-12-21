@@ -81,7 +81,8 @@ covers the interactive Codex CLI, project-local MCP, disconnect and native
 resume. Public GitHub archives remain on Alpha 3.
 
 The [native project discovery preview](docs/user/codex-project.md#native-project-discovery-preview)
-documents opt-in recognition in native Codex and rebind after a verified local move.
+documents an operator-observed startup suggestion, a checked manual enrollment
+path inside Codex CLI 0.179.0, and rebind after a verified local move.
 
 ## macOS arm64 guided installer
 

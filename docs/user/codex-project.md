@@ -199,6 +199,20 @@ discarding any existing handlers. Review and approve it through Codex
 and leaves the project and registry untouched. The notice opens no project
 and consumes no model context. It can be disabled from the native hook menu.
 
+On macOS arm64, an operator confirmed that ordinary Codex CLI 0.179.0
+startup in a new directory displayed the suggested profile. The verified hook
+still points to Project Manager for confirmation.
+
+The same CLI also supports a manual, manager-free path. In an isolated
+project with existing native Codex trust, the test sent a `!` shell command
+through the current CLI's user input to run the two adapter commands above. Run them
+as one command joined with `&&` only after reviewing the directory, profile
+name and arguments. Omit `--memory` unless you want to enable it for that
+project. `/mcp verbose` in the same CLI listed `arexon_support` and no memory
+tool after registration. No model turn was sent. The installed startup notice
+has no built-in confirmation action. If the running client has not picked up
+the new server, resume the same conversation with native `codex resume`.
+
 For a same-filesystem move of an enrolled project, close the affected
 sessions, ensure the old path is absent, then explicitly confirm:
 
@@ -223,6 +237,18 @@ Codex conversation. Project memory remains available on request if it was
 enabled. Native discovery is a development preview. Its persistent physical
 identity verification requires the host to expose directory birth time.
 No public installer or all-platform qualification is implied.
+
+### Check an unrecognized Codex approval setting
+
+AreXoN setup emits its own MCP entry or a process-scoped override. It preserves
+the user's approval rules and project trust. Codex CLI 0.179.0 ignores a
+top-level `[approval]` table containing `level = 0`. The supported settings
+are `approval_policy` and `approvals_reviewer`. If Codex reports the ignored
+table, back up the user config first. The isolated check recorded the same
+policy and sandbox configuration values before and after the edit. Keep
+existing supported settings and revalidate the edited file with a fresh Codex
+process. A running daemon can retain a previous startup warning.
+[Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
 
 ## Maintain a short, source-cited local memory
 
