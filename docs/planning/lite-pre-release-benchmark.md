@@ -1,7 +1,7 @@
 # Pre-release Lite comparison protocol
 
-Status **NOT_RUN**. This plan requires separate approval before real model
-execution. It compares current qualified Codex support, not Claude Code.
+The [three-arm pilot](../reports/lite-three-arm-pilot.md) is **PARTIAL**.
+The full run is **NOT_RUN** and requires separate approval before execution. It compares current qualified Codex support, not Claude Code.
 Reuse the prior [comparison and continuity evidence](../architecture/codex-ecc-lite-comparison.md)
 and its trace reader. Freeze artifact and input manifests before scheduling.
 
@@ -91,8 +91,8 @@ more model time solely to fill a missing metric.
 Before either paid stage, use zero-model checks for fixture checksums, oracle
 behavior, process startup, telemetry parsing and permission/transport setup.
 Re-use those verified preparations across arms without changing the user
-context or silently waiving per-arm setup costs. Both model stages remain
-**NOT_RUN** and require separate authorization.
+context or silently waiving per-arm setup costs. The completed pilot has partial treatment evidence. Repeating it or starting
+the full run requires separate authorization.
 
 ## Offline intake and evaluator contract
 
@@ -127,4 +127,5 @@ freeze and verify the actual three environment artifacts, execute blinded
 checks, and attest the associated cost scope. Parent-only observations leave
 child overlap and all-in cost unknown. Unit tests exercise collection with
 inert logs, denial of a mismatched prompt, quality facts and slot counts.
-Neither model execution nor independent live grading has been performed.
+The pilot report records the executed sessions and the deterministic fixture checks.
+The planned full model run and broader comparative qualification remain open.

@@ -83,7 +83,8 @@ The [portable installer guide](docs/user-guide/portable-lite-delivery.md) covers
 macOS Intel, Windows x64, and Linux x64 and arm64 development packages. See the
 [qualification record](docs/reports/lite-release-readiness.md) for what was
 verified on hosted runners, what was checked on macOS, and the remaining
-public release gates.
+public release gates. The [pilot evidence](docs/reports/lite-three-arm-pilot.md)
+records one three-arm task and the limits of its treatment evidence.
 
 The [macOS arm64 guide](docs/user-guide/macos-lite-delivery.md) describes the
 guided ZIP and authenticated one-command Terminal intake. Both use the same

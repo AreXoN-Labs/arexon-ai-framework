@@ -16,7 +16,7 @@ qualification candidates and are not an official release.
 | Linux arm64 | NOT_RUN | ZIP integrity and architecture identifier verified. Native lifecycle needs an arm64 environment. |
 | Project support | PARTIAL | Existing local pilot status and passive native usage were inspected without activating other profiles. Support remains optional. Explicit memory and project-scoped approval are described in the [user guides](../user-guide/usage.md), with no new activation required for the release checks. |
 | Dashboard | PASS for local generation | The retained a10 launcher produced private HTML from bounded real native logs into a separate destination. Coverage stayed PARTIAL. Cached input remains a subset of input, auxiliary sessions are separate, and unknown values retain their own representation. |
-| Benchmark preparation | PASS for offline intake | The [protocol](../planning/lite-pre-release-benchmark.md) defines seven cases, 21 treatment slots and 24 primary sessions. Native log collection and automated checks over independently supplied facts passed inert tests. The model comparison is NOT_RUN. |
+| Benchmark preparation | PASS for offline intake | The [protocol](../planning/lite-pre-release-benchmark.md) defines seven cases, 21 treatment slots and 24 primary sessions. Native log collection and automated checks over independently supplied facts passed inert tests. The [three-arm pilot](lite-three-arm-pilot.md) ran and remains PARTIAL after a cancelled Lite MCP request. The full model comparison is NOT_RUN. |
 | Public release | BLOCKED | The public publisher identity, detached artifact authentication and clean-system workflow are separate gates. The release channel requires owner approval. |
 
 ## Observed performance

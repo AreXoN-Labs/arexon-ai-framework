@@ -11,6 +11,8 @@ The format follows the principles of Keep a Changelog. The project intends to us
 - Prepare seven public comparison scenarios and a passive benchmark intake for
   bound native logs and independently supplied quality checks. Model trials
   remain subject to separate approval.
+- Record the three-arm pilot and the Lite MCP approval limitation in
+  non-interactive Codex. This update covers the evidence and protocol.
 
 - Build a Windows graphical EXE candidate with a retained per-user Windows Apps
   uninstall entry. Reuse shared C09 admission and planning with an atomic NTFS
