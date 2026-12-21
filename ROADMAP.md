@@ -145,9 +145,11 @@ advertised platform. Ordinary Codex remains the primary entry point.
 
 The POSIX installer adapter adds an opt-in shell entry for ordinary local
 launches. Native SessionStart discovery remains advisory. An identity-bound
-Windows enrollment and clean installer journeys remain release gates. The clean
-journey includes unmarked empty-folder startup and native trust followed by
-automatic enrollment, with the terminal status checked before a model turn.
+Windows enrollment route and clean installer journeys remain release gates.
+The held NTFS project scope has dedicated native tests. Windows opt-in still
+requires a native launcher and safe registry and project configuration publication.
+The clean journey includes unmarked empty-folder startup and native trust followed
+by automatic enrollment. Check the terminal status before a model turn.
 Installer artifact metadata and outgoing Git identities are checked before
 candidate publication. The readiness record tracks the native empty-folder
 and shared App Server evidence separately from clean-system acceptance.

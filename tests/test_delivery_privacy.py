@@ -1,3 +1,4 @@
+import gzip
 from io import BytesIO
 from pathlib import Path
 import subprocess
@@ -65,3 +66,20 @@ class PublicationPrivacyTests(unittest.TestCase):
             exe.write_bytes(b'MZ' + public + public)
             with self.assertRaises(ValueError):
                 privacy.artifact_issues(exe, set(), archive)
+
+    def test_native_payload_rejects_appledouble_and_nonpadding_trailers(self):
+        def entry(name, data=b''):
+            name = name.encode() + b'\0'
+            header = b'070707' + b'0' * 53 + f'{len(name):06o}{len(data):011o}'.encode()
+            return header + name + data
+
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name) / 'Payload'
+            trailer = entry('TRAILER!!!')
+            path.write_bytes(gzip.compress(entry('./Example/install.command') + trailer))
+            self.assertEqual(privacy.pkg_payload_issues(path, set()), set())
+            path.write_bytes(gzip.compress(entry('./Example/._install.command') + trailer))
+            self.assertEqual(privacy.pkg_payload_issues(path, set()), {'pkg-appledouble-metadata'})
+            path.write_bytes(gzip.compress(trailer + entry('unexpected')))
+            with self.assertRaisesRegex(ValueError, 'trailer'):
+                privacy.pkg_payload_issues(path, set())

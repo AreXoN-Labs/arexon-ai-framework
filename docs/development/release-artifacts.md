@@ -235,6 +235,13 @@ existing OS and the clean-system end-to-end gate remain distinct.
 
 ## Publication metadata check
 
+For a PKG from the current builder, the check inspects the bounded gzip/odc component payload
+without extracting it and flags AppleDouble metadata entries. These entries
+can hold opaque build-host identifiers even when the expected product files
+match a verified ZIP. Do not copy their values to reports. Build a distribution
+candidate in a clean environment and check it again. Keep Gatekeeper and the
+target's security metadata policy active.
+
 Before pushing a candidate, run
 `python3 tools/check_delivery_privacy.py --commits "$BASE_COMMIT" "$HEAD_COMMIT"`
 with the exact outgoing commit range. Use a public GitHub noreply identity

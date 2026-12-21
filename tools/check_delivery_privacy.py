@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Check newly published Git identities and Lite installer metadata without logging values."""
 import argparse
+import gzip
 from io import BytesIO
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import tempfile
 import zipfile
+import zlib
 
 OID = re.compile(r'[0-9a-f]{40}')
 NOREPLY = re.compile(rb'(?:[0-9]+\+)?[a-z0-9-]+@users\.noreply\.github\.com', re.I)
@@ -109,6 +111,52 @@ def zip_issues(raw, explicit, *, nested=False):
     return findings
 
 
+def pkg_payload_issues(path, explicit):
+    """Check the gzip/odc payload emitted by the current macOS installer builder."""
+    findings = set()
+    remaining = ARTIFACT_LIMIT
+    with gzip.open(path, 'rb') as payload:
+        def read(size):
+            nonlocal remaining
+            if size > remaining:
+                raise ValueError('Expanded PKG payload exceeds its bound')
+            raw = payload.read(size)
+            if len(raw) != size:
+                raise ValueError('Truncated PKG payload')
+            remaining -= size
+            return raw
+
+        for _ in range(4096):
+            header = read(76)
+            if header[:6] != b'070707':
+                raise ValueError('Unsupported PKG payload format')
+            lengths = header[59:76]
+            if not re.fullmatch(rb'[0-7]{17}', lengths):
+                raise ValueError('Invalid PKG entry bounds')
+            name_size,file_size = int(lengths[:6],8),int(lengths[6:],8)
+            if not 1 < name_size <= 4096:
+                raise ValueError('Invalid PKG entry name length')
+            name = read(name_size)
+            if not name.endswith(b'\0') or b'\0' in name[:-1]:
+                raise ValueError('Invalid PKG entry name')
+            name = name[:-1]
+            if name == b'TRAILER!!!':
+                padding = payload.read(min(remaining+1,4097))
+                if file_size or len(padding)>min(remaining,4096) or any(padding) or payload.read(1):
+                    raise ValueError('Invalid PKG payload trailer')
+                return findings
+            findings.update(metadata_issues(name,explicit))
+            if name.startswith(b'/') or b'..' in name.split(b'/'):
+                findings.add('unsafe-member-path')
+            if name.rsplit(b'/',1)[-1].startswith(b'._'):
+                findings.add('pkg-appledouble-metadata')
+            while file_size:
+                block = min(file_size,65536)
+                read(block)
+                file_size -= block
+    raise ValueError('PKG member inventory exceeds its bound')
+
+
 def artifact_issues(path, explicit, windows_zip=None):
     raw = bounded(path,ARTIFACT_LIMIT)
     issues = metadata_issues(path.name.encode(),explicit)
@@ -132,11 +180,17 @@ def artifact_issues(path, explicit, windows_zip=None):
             components = list(root.rglob('*'))
             if not any(item.name=='Distribution' and item.is_file() for item in components):
                 raise ValueError('Native installer has no distribution metadata')
+            if not any(item.name=='Payload' and item.is_file() for item in components):
+                raise ValueError('Native installer has no component payload')
             for item in components:
                 if item.is_symlink():
                     raise ValueError('Native installer metadata contains a link')
                 issues.update(metadata_issues(item.relative_to(root).as_posix().encode(),explicit))
-                if item.is_file() and item.name.lower() in METADATA_FILES:
+                if item.is_file() and item.name=='Payload':
+                    if item.stat().st_size>ARTIFACT_LIMIT:
+                        raise ValueError('Compressed PKG payload exceeds its bound')
+                    issues.update(pkg_payload_issues(item,explicit))
+                elif item.is_file() and item.name.lower() in METADATA_FILES:
                     issues.update(metadata_issues(bounded(item,METADATA_LIMIT),explicit,binary=item.name=='Bom'))
         return issues
     raise ValueError('Unsupported delivery artifact')
@@ -161,7 +215,7 @@ def main():
         for index,path in enumerate(args.artifact,1):
             flags=artifact_issues(path,explicit,args.windows_zip)
             findings.extend(f'artifact#{index}:{flag}' for flag in sorted(flags))
-    except (OSError,ValueError,RuntimeError,zipfile.BadZipFile,subprocess.SubprocessError) as error:
+    except (OSError,ValueError,RuntimeError,EOFError,zipfile.BadZipFile,zlib.error,subprocess.SubprocessError) as error:
         # Exception messages from external input can contain sensitive bytes.
         print(f'BLOCKED: metadata intake could not be completed ({type(error).__name__})')
         return 2

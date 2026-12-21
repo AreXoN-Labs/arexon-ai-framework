@@ -123,8 +123,12 @@ class TrustedOperation:
                                               if action in available)
             if self._windows_actions:
                 from arexon.state import _windows_backend
-                root = _windows_backend().directory(self._root, False,
-                                                     source=bool(source_actions & self._windows_actions))
+                scope = _SCOPE.get()
+                source = bool(source_actions & self._windows_actions)
+                if scope is not None and Path(self._root).is_relative_to(scope.path):
+                    root = scope.windows_directory(self._root, source=source)
+                else:
+                    root = _windows_backend().directory(self._root, False, source=source)
                 try:
                     self._root_identity = root.identity()
                     self._windows_root = root
@@ -263,20 +267,34 @@ class ProjectScope:
         self.path = Path(path)
         self.origin = self.path if origin is None else Path(origin)
         self._lock = Lock()
-        self.fd = _open(self.path)
+        self.fd = None
+        self._windows = None
+        if os.name == 'nt':
+            from arexon.state import _windows_backend
+            self._windows = _windows_backend().directory(self.path, False)
+        else:
+            self.fd = _open(self.path)
         try:
-            self.identity = _identity(self.fd)
+            self.identity = self._windows.identity() if self._windows is not None else _identity(self.fd)
             if expected is not None and self.durable_identity() != tuple(expected):
                 raise ContractError('DENIED')
         except BaseException:
-            os.close(self.fd)
+            self.close()
             raise
 
     def durable_identity(self):
-        return durable_identity(os.fstat(self.fd), fd=self.fd)
+        with self._lock:
+            if self._windows is not None:
+                return self._windows.durable_identity()
+            if self.fd is None:
+                raise ContractError('DENIED')
+            return durable_identity(os.fstat(self.fd), fd=self.fd)
 
     def close(self):
         with self._lock:
+            if self._windows is not None:
+                self._windows.close()
+                self._windows = None
             if self.fd is not None:
                 os.close(self.fd)
                 self.fd = None
@@ -287,7 +305,27 @@ class ProjectScope:
                 raise ContractError('DENIED')
             return os.dup(self.fd)
 
+    def windows_directory(self, path, *, source):
+        path = Path(path)
+        # Keep the no-delete scope handles live until the operation owns its
+        # own full set. A concurrent close cannot interpose a replacement.
+        with self._lock:
+            if self._windows is None or not path.is_relative_to(self.path):
+                raise ContractError('DENIED')
+            return self._windows.backend.directory(path, False, source=source)
+
     def check(self):
+        if os.name == 'nt':
+            with self._lock:
+                if self._windows is None:
+                    raise ContractError('DENIED')
+                fresh = self._windows.backend.directory(self.path, False)
+                try:
+                    if fresh.identity() != self.identity:
+                        raise ContractError('DENIED')
+                finally:
+                    fresh.close()
+            return
         fresh = _open(self.path)
         try:
             if _identity(fresh) != self.identity:

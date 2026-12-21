@@ -45,7 +45,7 @@ ordinary launch.
 | macOS Intel | **NOT_RUN** for the automatic journey. |
 | Linux x64 | POSIX adapter present. Full native Codex and installer journey **NOT_RUN**. |
 | Linux arm64 | POSIX adapter present. Full native Codex and installer journey **NOT_RUN**. |
-| Windows x64 | **BLOCKED** for automatic enrollment. The Windows installer lifecycle has separate historical evidence. The automatic path needs an identity-bound project filesystem and a qualified native launcher. |
+| Windows x64 | **BLOCKED** for automatic enrollment. The Windows installer lifecycle has separate historical evidence. A held NTFS project scope and focused regressions are available. The project configuration and registry writer and the native launch opt-in remain outside the automatic path. |
 
 The macOS behavioral rehearsal used the unsigned ZIP from `62c7876`,
 SHA-256 `e4211abd90c2749c81cee749a4312594b4e1f67133c8710e394e7703cb9ce97a`,
@@ -68,23 +68,39 @@ An operator opened an empty standalone directory on macOS arm64 with ordinary
 registered and `/mcp` did not show AreXoN. A fresh native stdio connection
 and a read-only request to the active shared server both showed no exact
 project trust, no AreXoN MCP server and no effective legacy `approval`
-key for the directory. These configuration reads
-do not explain the earlier warning displayed by that terminal. The empty-folder flow
-remains **PARTIAL**. The project, trust settings and daemon were left intact.
+key for the directory. A read-only native App Server connection received a
+retained startup warning about the removed setting. The project, trust
+settings and daemon were left intact.
 
-A separate synthetic macOS arm64 user environment exercised
-`codex resume --last` through an isolated native Unix App Server.
-The terminal loaded the AreXoN entry and `arexon_support` via
-`/mcp verbose`. Actual rehydration of the earlier message history was
-not visible in that trial. This confirms shared-server MCP visibility
-and keeps representative conversation restoration **NOT_RUN**. No model
-turn ran.
+A separate macOS arm64 ZIP rehearsal at `899cc46` showed INACTIVE in an
+empty unmarked directory and in a new Git checkout. Only the checkout
+offered native trust. The operator accepted it in Codex and reopened the
+same folder. The first terminal output showed ACTIVE and the registry
+contained one enabled native profile with memory off. No AreXoN enrollment
+command or model message was needed. This verifies the isolated startup
+journey; full clean-system acceptance still requires its own test.
+
+A synthetic native Unix App Server session explicitly resumed a known
+thread and returned `arexon_support` in the native MCP inventory.
+Rehydration of earlier messages was not visible, so conversation-content
+restoration remains **NOT_RUN**. No model turn ran.
 
 The clean-system sequence now requires both empty unmarked folder startup and a
 separate native trust-and-reopen trial. Record the startup notice before any
 model turn. Check exact native configuration admission and the owned MCP
 handshake before accepting an ACTIVE status. Keep this trial separate from
 an installer fixture that seeds trust in advance.
+
+### PKG metadata privacy
+
+The two macOS PKGs at `367efc78` matched the logical files in their verified
+ZIPs. Each component payload also carried AppleDouble entries containing
+`com.apple.provenance`. Each observed value occupied 11 bytes, and the same
+opaque value appeared in both packages. The inspection found no path or
+cleartext identity in those values. That observation does not authorize
+redistribution of a build-host correlation identifier. The publication
+checker flags these entries without logging the values. Recheck a clean
+distribution build before offering native PKGs.
 
 ## Observed performance
 

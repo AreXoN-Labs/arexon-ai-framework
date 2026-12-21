@@ -10,11 +10,13 @@ The format follows the principles of Keep a Changelog. The project intends to us
   Require native trust, exact scoped MCP admission and the owned server's
   support-tool response before showing ACTIVE.
 
-
 - Check outgoing commit identities and installer metadata for private identifiers.
 - Report deferred automatic enrollment when native Codex has not approved the exact project.
 - Add a bounded native Codex configuration probe for Windows subprocess pipes.
   Windows automatic enrollment still requires its launcher and project configuration adapter.
+- Add held NTFS project scopes and Windows identity regressions as groundwork
+  for automatic enrollment. The Windows shell and enrollment routes stay unqualified.
+- Flag opaque AppleDouble metadata in native installer payloads during publication checks.
 
 - Add installer opt-in to scoped automatic Codex enrollment on supported POSIX
   hosts, with effective folder trust checks, a stable MCP endpoint and retained
