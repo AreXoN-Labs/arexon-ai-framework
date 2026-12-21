@@ -94,6 +94,40 @@ Re-use those verified preparations across arms without changing the user
 context or silently waiving per-arm setup costs. The completed pilot has partial treatment evidence. Repeating it or starting
 the full run requires separate authorization.
 
+## Interactive retry after exec cancellation
+
+Repeat only the three defect-repair arms after separate approval of the budget.
+Use fresh, identical starting code and task prompts, the same native Codex CLI
+version and interactive terminal in all arms, and the same permitted workspace
+and manual approval policies. Pin the model, reasoning level, native settings,
+fixture, ECC guidance and Lite build. Verify the effective settings and instruction
+scope from native evidence. Leave account and host configuration in place.
+
+1. Open a fresh interactive session without an initial prompt in each fixture.
+   Check `/mcp` for native discovery. Only the Lite arm should have the optional
+   `arexon_lite` server, scoped to that process. Check local transport separately
+   with a no-model protocol probe. Discovery and a direct stdio response establish
+   availability. They do not establish that a model received guidance through the
+   client's approval path. See the [native CLI commands](https://learn.chatgpt.com/docs/developer-commands?surface=cli#list-mcp-tools-with-mcp).
+2. After budget approval and setup verification, submit the same fixed task to
+   each arm sequentially. In the Lite arm, confirm the request identifies the
+   pinned server and read-only `arexon_support` call for the fixture. If Codex
+   asks for approval, an operator authorizes only that invocation in the native
+   prompt. Keep sandbox and approval settings intact. Do not select any persistent
+   approval. Record decision time separately while retaining it in total wall time.
+3. Check native evidence for a successful, nonempty support response for the
+   submitted task and the expected treatment in each arm. If the owner declines,
+   the prompt cannot be served or the response is absent, record the attempted arm
+   separately as an incomplete treatment. Do not silently substitute a direct
+   invocation, run a replacement or start the full benchmark.
+4. Apply the same independent fixture checks and the intake contract below. Record
+   preparation, client wall time, operator wait, grading, native token counters,
+   tool operations and failures. Missing counters remain unknown. One matched
+   triad provides a pilot measurement only.
+
+The negotiated tool response and operator approval for a model-initiated retry
+remain **NOT_RUN** until an approved interactive trial reaches those steps.
+
 ## Offline intake and evaluator contract
 
 Generate the rotated slots and the [frozen synthetic cases](lite-pre-release-cases.json)
