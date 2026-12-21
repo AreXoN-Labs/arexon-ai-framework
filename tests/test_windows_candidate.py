@@ -33,7 +33,9 @@ class NativePublicationTests(unittest.TestCase):
         self.addCleanup(sys.path.pop,0)
         from arexon.state import _windows_backend
 
-        scratch = tempfile.TemporaryDirectory()
+        # Match the hosted installer and SQLite harness volume. The Windows
+        # default user TEMP can be on a different drive with a smaller reserve.
+        scratch = tempfile.TemporaryDirectory(dir=os.environ.get('RUNNER_TEMP'))
         self.addCleanup(scratch.cleanup)
         backend = _windows_backend()
         parent = backend.directory(Path(scratch.name).resolve(), False)
