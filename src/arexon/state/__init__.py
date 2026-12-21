@@ -259,20 +259,34 @@ class _WindowsState:
             raise c.WinError(c.get_last_error())
         return (f'{value.volume_serial:016x}', bytes(value.identifier).hex())
 
-    def source_metadata(self, handle):
+    def _file_basic(self, handle):
         c, w = self.c, self.w
 
         class FileBasic(c.Structure):
             _fields_ = [('creation', c.c_int64), ('access', c.c_int64),
                         ('write', c.c_int64), ('change', c.c_int64), ('attributes', w.DWORD)]
 
+        basic = FileBasic()
+        if not self.get_attributes(handle, 0, c.byref(basic), c.sizeof(basic)):
+            raise c.WinError(c.get_last_error())
+        return basic
+
+    def durable_identity(self, handle):
+        creation = self._file_basic(handle).creation
+        volume, identifier = (int(value, 16) for value in self.identity(handle))
+        if identifier == 0 or creation <= 0:
+            _fail('UNAVAILABLE')
+        return volume, identifier, creation
+
+    def source_metadata(self, handle):
+        c, w = self.c, self.w
+
         class FileStandard(c.Structure):
             _fields_ = [('allocation', c.c_int64), ('size', c.c_int64), ('links', w.DWORD),
                         ('delete_pending', c.c_ubyte), ('directory', c.c_ubyte)]
 
-        basic, standard = FileBasic(), FileStandard()
-        if (not self.get_attributes(handle, 0, c.byref(basic), c.sizeof(basic))
-                or not self.get_attributes(handle, 1, c.byref(standard), c.sizeof(standard))):
+        basic, standard = self._file_basic(handle), FileStandard()
+        if not self.get_attributes(handle, 1, c.byref(standard), c.sizeof(standard)):
             raise c.WinError(c.get_last_error())
         if basic.attributes & 0x440 or standard.delete_pending:
             _fail()
@@ -316,6 +330,9 @@ class _WindowsDirectory:
 
     def identity(self):
         return self.backend.identity(self.handles[-1])
+
+    def durable_identity(self):
+        return self.backend.durable_identity(self.handles[-1])
 
     def file_info(self, name):
         path = self.path / _windows_component(name)

@@ -45,7 +45,7 @@ ordinary launch.
 | macOS Intel | **NOT_RUN** for the automatic journey. |
 | Linux x64 | POSIX adapter present. Full native Codex and installer journey **NOT_RUN**. |
 | Linux arm64 | POSIX adapter present. Full native Codex and installer journey **NOT_RUN**. |
-| Windows x64 | **BLOCKED** for automatic enrollment. The Windows installer lifecycle has separate historical evidence. The automatic path needs an identity-bound project filesystem and a qualified native launcher. |
+| Windows x64 | **BLOCKED** for automatic enrollment. The Windows installer lifecycle has separate historical evidence. A held NTFS project scope and focused regressions are available. The project configuration and registry writer and the native launch opt-in remain outside the automatic path. |
 
 The macOS behavioral rehearsal used the unsigned ZIP from `62c7876`,
 SHA-256 `e4211abd90c2749c81cee749a4312594b4e1f67133c8710e394e7703cb9ce97a`,
