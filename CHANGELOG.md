@@ -6,6 +6,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Record the operator-observed native discovery notice and an isolated
+  manager-free enrollment check on Codex CLI 0.179.0. Add a regression for
+  approval and sandbox fields remaining outside installer-generated MCP setup.
+
 - Added an opt-in native project discovery preview with a bounded SessionStart
   notice, retained project directory identity for scoped MCP operations, and
   explicit rebind for the same project moved within a filesystem. Existing

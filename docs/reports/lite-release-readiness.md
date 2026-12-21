@@ -24,6 +24,12 @@ source-derived version string and wheel metadata.
 | Benchmark preparation | PASS for offline intake | The [protocol](../planning/lite-pre-release-benchmark.md) defines the acceptance checks. One [controlled memory proof](lite-three-arm-pilot.md#controlled-cited-memory-proof) confirmed delivery and use. Comparative memory and the full model comparison remain open. |
 | Public release | BLOCKED | Publisher identity, detached artifact authentication and clean-system workflow checks remain separate gates. The release channel requires owner approval. |
 
+The shared Codex setup regression checks that generated TOML and the native
+session override contain only the AreXoN MCP server and preserve unrelated
+settings. The local Codex 0.179.0 strict parser accepted the approved config
+after removal of the ignored `[approval]` table. This is a configuration
+compatibility observation and does not change the platform lifecycle statuses.
+
 ## Observed performance
 
 On the retained CPython 3.14.11 MacBook, the same two-day scope admitted 326
