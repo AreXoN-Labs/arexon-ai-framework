@@ -6,6 +6,10 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Guide users through exact-folder Codex trust, explicit AreXoN enrollment,
+  and MCP verification. Explain why a trusted parent can be insufficient
+  for standalone folders and how to retry a rejected enrollment.
+
 - Offer a scoped same-session enrollment command from the opt-in discovery
   hook. Display the project name and application state, retain a skip path,
   and preserve memory and native Codex trust settings.

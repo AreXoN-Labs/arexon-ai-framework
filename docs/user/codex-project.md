@@ -199,12 +199,37 @@ discarding any existing handlers. Review and approve it through Codex
 
 The startup notice names the project and distinguishes a new directory, an
 existing unregistered directory and an existing profile. It leaves project
-files and the registry untouched. If an enrollment command is displayed,
-enter the whole `!` line as user input in the current Codex CLI. The command
-rechecks the directory identity, requires native Codex project trust and
-leaves memory off. If Git applies to the project, prepare the required local
-exclusions first. Ignore the notice to skip integration. The Project Launcher
-remains an alternative. Existing profiles keep their current settings.
+files and the registry untouched. Ignore the notice to skip integration.
+The Project Launcher remains an alternative. Existing profiles keep their
+current settings. Save the complete `!` line before you open a fresh CLI in
+the directory. Codex may only show the notice once.
+
+1. Review the directory before trusting it. In Codex CLI 0.179.0, choose
+   **Trust and continue** when Codex offers it for the intended folder.
+   A standalone folder without Git can lack a prompt. In the verified
+   standalone fixture, trusting the parent did not load the child's MCP entry.
+   If you choose to trust that folder, back up your user configuration and
+   set an entry for its exact absolute path in `~/.codex/config.toml` (or
+   `$CODEX_HOME/config.toml` when set). Preserve the rest of the file. If an
+   entry already exists, edit that table instead of adding a duplicate.
+
+   ```toml
+   [projects."/absolute/path/to/project"]
+   trust_level = "trusted"
+   ```
+
+   Open a fresh CLI in that directory with `codex --cd /absolute/path/to/project`.
+   `--no-daemon` can start this CLI independently of an existing daemon. This
+   is separate from `/hooks`, which reviews the hook definition itself.
+   [Supported trust setting](https://learn.chatgpt.com/docs/config-file/config-reference#projects-path-trust-level).
+2. In the trusted CLI, enter the whole `!` line from the notice. This is the
+   separate choice to enroll AreXoN. If Git applies to the project, prepare the
+   required local exclusions first. The command rechecks directory identity and
+   leaves memory off. If a previous attempt failed because the server was not
+   visible, rerun the same line after trusting the folder. The command checks
+   native MCP registration before recording enrollment.
+3. Run `/mcp verbose` and look for the `arexon_lite` server and the
+   `arexon_support` tool.
 
 On macOS arm64, an operator observed the preceding suggestion in ordinary
 Codex CLI 0.179.0. In a separate fixture with native Codex trust, the exact `!`

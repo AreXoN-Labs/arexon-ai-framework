@@ -501,9 +501,16 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                 status = (dict(registration='ENABLED') if recovering else
                           bridge.configure('enable', root, app=app, launcher=launcher, memory=memory,
                                            binding=pin, replace=before, operation_id=operation))
+                if status['registration'] != 'ENABLED':
+                    raise ValueError('Could not complete the owned MCP registration. Check project operation evidence.')
                 native = native_presence(executable, root, None)
-                if status['registration'] != 'ENABLED' or not _matches_native(native, expected):
-                    raise ValueError('Native Codex did not admit scoped configuration. Check project trust.')
+                if native is None and enrollment is not None:
+                    raise ValueError('Native Codex did not admit the project MCP configuration.\n'
+                                     + project_trust_help(root) + '\nRerun the same enrollment command after trusting it. '
+                                     'If it is already trusted, check the effective Codex configuration and policies.')
+                if not _matches_native(native, expected):
+                    raise ValueError('Native Codex did not admit the expected scoped MCP registration. '
+                                     'Check project trust and the effective MCP settings.')
                 row['project'] = str(root)
                 row['activated'] = True
                 return dict(integration='ENABLED', memory=memory, project=str(root))
@@ -556,6 +563,16 @@ def notice_identity(info):
     return (info.st_dev, info.st_ino, birth)
 
 
+def project_trust_help(root):
+    table = '[projects.' + json.dumps(str(root), ensure_ascii=False) + ']'
+    return ('Trust this exact folder in Codex if you recognize and trust its files. '
+            'Choose “Trust and continue” if offered.\n'
+            'If no prompt appears and you choose to trust it, edit the Codex user config '
+            '(~/.codex/config.toml, or $CODEX_HOME/config.toml when set) yourself. '
+            'Set this exact entry, keeping your other settings:\n'
+            + table + '\ntrust_level = "trusted"\nThen open a fresh Codex CLI in this folder.')
+
+
 def startup_notice(registry, bridge, stream, cache, *, launcher=None, app=None):
     """Offer a user command once per observed state without enrolling a project."""
     raw = stream.read(8193)
@@ -589,8 +606,10 @@ def startup_notice(registry, bridge, stream, cache, *, launcher=None, app=None):
                          '--identity', *map(str, binding), '--confirm']
             if all(value.isprintable() for value in arguments):
                 offered = True
-                message += '\nTo approve in this Codex, enter:\n!' + shlex.join(arguments)
-                message += '\nRequires native Codex project trust. Memory stays off.'
+                message += '\nSave the complete ! line below before opening a fresh CLI. '
+                message += 'This notice is shown once.\n1. ' + project_trust_help(root)
+                message += '\n2. In the trusted Codex session, enter this line to approve:\n!' + shlex.join(arguments)
+                message += '\n3. Run /mcp verbose and look for arexon_lite and arexon_support. Memory stays off.'
     message += '\nTo skip, ignore this notice. Project Launcher is also available.'
     if not take_notice(registry, cache, root, 'inline' if offered else 'advisory'):
         return {}
@@ -753,8 +772,10 @@ def main(argv, adapter):
                       destination=getattr(args,'destination',None)), ensure_ascii=False))
                 return 0
             if args.operation == 'inline-enroll':
-                print(json.dumps(inline_enroll(registry, args.root, args.identity, bridge=bridge, adapter=adapter,
-                                               app=app, executable=executable, confirmed=args.confirm)))
+                value = inline_enroll(registry, args.root, args.identity, bridge=bridge, adapter=adapter,
+                                      app=app, executable=executable, confirmed=args.confirm)
+                print(json.dumps(value))
+                print('Run /mcp verbose in Codex to verify arexon_lite and arexon_support.', file=sys.stderr)
                 return 0
             if args.operation == 'enroll':
                 entry = enroll_session(registry, args.id, args.name, args.root, bridge=bridge, adapter=adapter,
