@@ -6,6 +6,9 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Document what bounded native rollouts can establish about optional MCP
+  adoption and propose a matched nine-session comparison for PI01–PI05.
+
 - Reuse the UTC date of unchanged, unregistered rollouts in the private
   Dashboard cache without retaining their working directory.
 - Reduce packed-catalog validation overhead while preserving its exact C0

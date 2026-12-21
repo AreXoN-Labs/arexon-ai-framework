@@ -38,6 +38,12 @@ integration is tracked separately in the
    without having been used. Native Codex can complete straightforward tasks
    independently and keeps the normal approval process for tool calls.
 
+For routine work, use Codex as usual. For task-specific project guidance,
+`arexon_support` asks for the task and relevant project paths. If project
+memory is enabled, its separate tool can look up cited decisions and check
+whether their sources are still current. The [Dashboard measurement guide](../development/performance-intelligence.md#reading-mcp-adoption-evidence)
+explains how to interpret startup availability and recorded tool use.
+
 ## Manage project profiles
 
 Use [the central project registry](../user/codex-project.md#one-local-registry-for-several-projects)

@@ -20,6 +20,10 @@ per-task token attribution remain separate follow-up work.
 PI03 and PI04 add measured local selection reuse and scoped read improvements.
 PI05 adds faster catalog validation and scoped Dashboard header reuse.
 Native retention of the new MCP timings remains a separate qualification gate.
+The [nine-session screen](docs/planning/lite-pre-release-benchmark.md#minimal-screen-for-the-installed-pi01pi05-line)
+proposes a matched comparison for the PI01–PI05 line. Execution awaits separate
+owner approval. Optional tool visibility, completion and contribution are
+tracked as distinct observations.
 The Codex-first work proceeds independently of the read-only
 [multi-client assessment](docs/architecture/multi-client-readiness.md).
 The [pre-release benchmark protocol](docs/planning/lite-pre-release-benchmark.md)

@@ -122,5 +122,6 @@ packages the same setup files for graphical installation trials.
 - [Performance Dashboard, selection, and local startup measurements](docs/development/performance-intelligence.md)
 - [Capability register and local qualification](docs/reports/public-status.md#capability-register-and-qualification)
 - [Tests, historical benchmark results and measurement limits](docs/reports/public-status.md#tests-and-performance)
+- [Optional support evidence and a proposed nine-session comparison](docs/development/performance-intelligence.md#reading-mcp-adoption-evidence)
 - [Roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [technical design](docs/architecture/system-design/system-architecture.md)
 - [Contributing](CONTRIBUTING.md), [security reporting](SECURITY.md) and [MIT license](LICENSE)
