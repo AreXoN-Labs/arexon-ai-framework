@@ -6,6 +6,11 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Reuse the UTC date of unchanged, unregistered rollouts in the private
+  Dashboard cache without retaining their working directory.
+- Reduce packed-catalog validation overhead while preserving its exact C0
+  control-character policy.
+
 - Reuse the verified support catalog within each Codex MCP connection, and
   verify each selected pack once per rule selection. Preserve memory freshness
   while removing a redundant state-root check.

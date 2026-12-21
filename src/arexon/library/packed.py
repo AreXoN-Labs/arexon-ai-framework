@@ -24,12 +24,13 @@ _KINDS = {
     'WORKFLOW': ('workflow-', 'workflows', 'WORKFLOW.md', 'workflows'),
 }
 _ASSETS = frozenset('bundles/part-' + str(index).zfill(2) + '.json' for index in range(8))
+_CONTROL_CHARACTERS = re.compile(r'[\x00-\x1f]')
 _FIELDS = frozenset(('id','kind','domain','description','requires','activation','acceptance',
                     'license_expression','authors','origin','design_references','path','digest','asset','byte_length'))
 
 
 def _text(value, maximum):
-    return type(value) is str and 0 < len(value) <= maximum and not any(ord(ch) < 32 for ch in value)
+    return type(value) is str and 0 < len(value) <= maximum and _CONTROL_CHARACTERS.search(value) is None
 
 
 def _strings(value, maximum, width):

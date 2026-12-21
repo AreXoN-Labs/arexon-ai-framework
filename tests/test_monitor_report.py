@@ -345,6 +345,36 @@ class RegisteredMonitorTests(unittest.TestCase):
         self.assertIsNone(self.inspect()['sessions'][0]['native_mcp_completions'])
         self.assertIsNone(observer.observe_file(path,thread)['native_mcp_completions'])
 
+    def test_negative_header_cache_reuses_only_current_registry_and_discards_unrelated_path(self):
+        from unittest.mock import patch
+        outside=self.logs/'unregistered-private-project'
+        thread=self.write(1,outside)
+        cache={}
+        cold=self.inspect(cache=cache)
+        self.assertNotIn(str(outside),json.dumps(cache))
+        self.assertEqual(cold['coverage']['unmatched_header_cache_hits'],0)
+        with patch.object(observer,'read_native_header',side_effect=AssertionError('unexpected header reread')):
+            warm=self.inspect(cache=cache)
+        self.assertEqual(warm['coverage']['unmatched_header_cache_hits'],1)
+        self.assertEqual(cold['sessions'],warm['sessions'])
+        self.assertEqual(cold['coverage']['projects'],warm['coverage']['projects'])
+        self.projects['new']=outside
+        registered=self.inspect(cache=cache)
+        self.assertEqual(registered['coverage']['unmatched_header_cache_hits'],0)
+        self.assertEqual([row['session'] for row in registered['sessions']],[thread])
+        self.assertEqual(registered['coverage']['projects']['new'],dict(matched=1,reported=1))
+
+    def test_cached_unregistered_header_still_participates_in_duplicate_detection(self):
+        thread=self.write(1,self.parent)
+        self.write(1,self.logs/'unregistered',day='2026/12/21')
+        cache={}
+        cold=self.inspect(cache=cache)
+        warm=self.inspect(cache=cache)
+        self.assertEqual(cold['failures'],[dict(session=thread,status='DUPLICATE_SESSION_ID')])
+        self.assertEqual(warm['failures'],cold['failures'])
+        self.assertFalse(warm['sessions'])
+        self.assertEqual(warm['coverage']['unmatched_header_cache_hits'],1)
+
     def test_cache_is_private_and_never_replaces_unrelated_file(self):
         cache_path=self.logs/'projection.json'
         projection=monitor.ProjectionCache(cache_path)

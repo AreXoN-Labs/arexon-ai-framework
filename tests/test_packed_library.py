@@ -142,6 +142,15 @@ class PackedLibraryTests(unittest.TestCase):
                 self.assertEqual({entry['kind'] for entry in result['entries']},{'SKILL'})
                 self.assertEqual(result['observations']['agents_launched'],0)
 
+    def test_manifest_validation_rejects_c0_controls_and_keeps_unicode(self):
+        self.rows[0]['description']='Résumé — guidance'
+        self.library()
+        for control in ('\x00','\x1f','\n'):
+            with self.subTest(control=control):
+                self.rows[0]['description']='invalid'+control+'description'
+                with self.assertRaises(ValueError):
+                    self.library()
+
     def test_decoded_cache_rechecks_current_asset_bytes_before_hit(self):
         library = self.library()
         library.materialize(['specialist-python'])

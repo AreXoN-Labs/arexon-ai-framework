@@ -121,3 +121,33 @@ MCP timing metadata. Offline paired checks compare selection, instruction
 content and transport time. They provide no evidence of model effectiveness
 or token savings. A future tail reader would need replay equivalence and
 evidence that it detects earlier edits, replacement and truncation.
+
+## PI05 startup and refresh costs
+
+The local pre-launch check can verify effective configuration with the native
+App Server and confirm that the exact owned MCP endpoint publishes its
+support tool. The catalog depends on the admitted runtime. Runtime and
+payload verification, native trust and MCP transport checks remain in place.
+A version-only native process is a lower-cost command with a different scope.
+Neither path measures the model or the time to an interactive response.
+
+Packed-catalog validation uses one compiled predicate for the same C0
+characters, length limit and string type. Manifest, asset and instruction
+identity validation still applies. This changes neither the resulting
+guidance nor its token accounting. The lightweight availability check and
+support packet preparation do not open a project SQLite database. Other
+operations keep the existing connection and transaction guards.
+
+The private Dashboard projection also keeps the UTC date for a native header
+known to match none of the registered roots. Its key is bound to the exact
+descriptor identity and registered-root set. The unregistered directory name
+and its transcript stay out of the cache. Adding or removing a root causes
+fresh attribution. Unmatched headers still participate in duplicate-session
+detection. Storage remains subject to the existing 8 MiB projection limit and
+the free-space guard. Changed source files are revalidated before reporting.
+
+PI05 compares equivalent local refresh outputs and cold support responses.
+Retained native rollout coverage still cannot assign token counts to tasks
+without a reliable source of task identity and complete accounting. Native
+MCP retention must be assessed from an observed ordinary session, separately
+from tool listing or isolated transport metadata.

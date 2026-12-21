@@ -76,7 +76,9 @@ token breakdown and the cost of the local report refresh. Current integration
 availability and observed tool calls appear separately. A gap explains which
 source evidence is missing. The [measurement reference](../development/performance-intelligence.md)
 describes the scope of each metric and the local cache. Keep local exports
-private. The monitor uses no model requests.
+private. The monitor uses no model requests. Refresh reuses unchanged observations
+while the log and registered directories still match. A fresh registration
+causes the relevant history to be checked again.
 
 ## Troubleshoot and return to Codex
 
