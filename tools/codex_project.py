@@ -260,6 +260,22 @@ def registration_evidence(root, operation_id):
         return owner.evidence(operation_id,allowed_paths={'config.toml'})
 
 
+def rollback_registration(root, operation_id, before, previous, desired):
+    """Reopen the exact existing journal to compensate a rebind after failed admission."""
+    from arexon.workflows.operations import Change, OwnedChanges
+
+    if _plan(before, 'enable', previous) != ('ENABLED', before):
+        raise ValueError('Previous registration does not match the rollback scope')
+    _, remaining = _plan(before, 'disable', None)
+    _, after = _plan(remaining, 'enable', desired)
+    with OwnedChanges(str(root/'.codex'), 'arexon-codex-project', max_files=1, max_bytes=4*LIMIT) as owner:
+        if owner._observe('config.toml') == before:
+            return
+        plan = owner.plan(operation_id, [Change('config.toml', before, after)], recovery=True)
+        if owner.rollback(plan)['status'] != 'ROLLED_BACK':
+            raise ValueError('Rebind rollback requires inspecting the owned operation evidence')
+
+
 def interrupted_enrollment(root, prefix, expected):
     """Verify an exact owned registration left by a prior inline attempt."""
     from arexon.workflows.operations import OwnedChanges

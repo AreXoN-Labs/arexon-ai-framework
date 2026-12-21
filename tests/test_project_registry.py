@@ -6,8 +6,10 @@ from io import StringIO
 import json
 import os
 from pathlib import Path
+import shutil
 import sys
 import tempfile
+import tomllib
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -48,6 +50,92 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.store.add('different','Duplicate root',self.root)
         self.assertEqual(len(self.store.read()),2)
+
+    def test_unavailable_directory_can_be_restored_or_explicitly_forgotten(self):
+        memory = self.root / 'facts.txt'
+        memory.write_text('Source-cited information\n')
+        row = self.store.add('p', 'Example', self.root)
+        moved = self.root.with_name('shelved')
+        self.root.rename(moved)
+        self.assertEqual(self.registry.directory_status(row), 'UNAVAILABLE')
+        self.root.symlink_to(moved, target_is_directory=True)
+        self.assertEqual(self.registry.directory_status(row), 'IDENTITY_ERROR')
+        with self.assertRaises(ValueError):
+            self.registry.forget_unavailable(self.store, 'p', expected_path=self.root, confirmed=True)
+        self.root.unlink()
+        moved.rename(self.root)
+        self.assertEqual(self.registry.directory_status(row), 'AVAILABLE')
+        self.assertEqual(self.store.read(), [row])
+        self.root.rename(moved)
+        with self.assertRaisesRegex(ValueError, 'confirmation'):
+            self.registry.forget_unavailable(self.store, 'p', expected_path=self.root, confirmed=False)
+        with self.assertRaisesRegex(ValueError, 'expected'):
+            self.registry.forget_unavailable(self.store, 'p', expected_path=moved, confirmed=True)
+        result = self.registry.forget_unavailable(self.store, 'p', expected_path=self.root, confirmed=True)
+        self.assertEqual(result['project_data'], 'PRESERVED')
+        self.assertEqual(self.store.read(), [])
+        self.assertEqual((moved / memory.name).read_text(), 'Source-cited information\n')
+
+    def test_discovery_suggests_only_an_identity_bound_rename(self):
+        if self.registry.notice_identity(self.root.stat()) is None:
+            self.skipTest('Host does not expose a durable directory birth time')
+        self.store.add('p','Example',self.root,mode='native')
+        with self.store.edit() as entries:
+            entries[0]['activated'] = True
+        self.bridge.configure('enable', self.root, app=self.app, launcher=self.daily,
+                              binding=(self.registry.notice_identity(self.root.stat()), self.root,
+                                       self.store.path, 'p'))
+        state = self.store.path.read_bytes()
+        copied = self.root.with_name('copy')
+        shutil.copytree(self.root, copied)
+        self.assertIsNone(self.registry.rebind_candidate(self.store,self.bridge,copied,self.app,self.daily))
+        moved = self.root.with_name('moved')
+        self.root.rename(moved)
+        self.assertIsNone(self.registry.rebind_candidate(self.store,self.bridge,copied,self.app,self.daily))
+        self.assertEqual(self.registry.rebind_candidate(self.store,self.bridge,moved,self.app,self.daily)['id'], 'p')
+        event = dict(hook_event_name='SessionStart', source='startup', cwd=str(moved))
+        cache = self.store.path.with_name('native-discovery-notices')
+        notice = self.registry.startup_notice(self.store,self.bridge,StringIO(json.dumps(event)),cache,
+                                              launcher=self.daily,app=self.app)
+        self.assertIn('Previous profile found', notice['systemMessage'])
+        self.assertFalse(self.registry.startup_notice(self.store,self.bridge,StringIO(json.dumps(event)),cache,
+                                                    launcher=self.daily,app=self.app))
+        self.assertEqual(self.store.path.read_bytes(), state)
+
+    def test_native_rebind_preserves_previous_configuration_on_postflight_failure(self):
+        project_id = self.registry.notice_identity(self.root.stat())
+        if project_id is None:
+            self.skipTest('Host does not expose a durable directory birth time')
+        self.store.add('p', 'Example', self.root, mode='native')
+        with self.store.edit() as entries:
+            entries[0]['activated'] = True
+        before_registry = self.store.path.read_bytes()
+        controls = self.root / '.codex'
+        controls.mkdir()
+        (controls/'config.toml').write_text('# unrelated setting\nmodel = "sample"\n')
+        binding = (project_id, self.root, self.store.path, 'p')
+        self.bridge.configure('enable', self.root, app=self.app, launcher=self.daily, binding=binding)
+        settings = tomllib.loads(self.bridge.owned_server_block(self.root).decode())['mcp_servers'][self.bridge.NAME]
+        old_native = dict(enabled=True, transport=dict(type='stdio', **settings))
+        moved = self.root.with_name('moved')
+        self.root.rename(moved)
+        config = moved/'.codex/config.toml'
+        before_config = config.read_bytes()
+
+        def rebind():
+            return self.registry.configure_native(self.store,'p',bridge=self.bridge,adapter=self.adapter,
+                          app=self.app,executable='codex',confirmed=True,destination=moved)
+
+        with patch.object(self.registry,'native_presence',return_value=None):
+            with self.assertRaisesRegex(ValueError, 'Confirm trust'):
+                rebind()
+        self.assertEqual(config.read_bytes(), before_config)
+        with patch.object(self.registry,'native_presence',side_effect=[old_native,None]):
+            with self.assertRaisesRegex(ValueError, 'expected scoped'):
+                rebind()
+        self.assertEqual(config.read_bytes(), before_config)
+        self.assertEqual(self.store.path.read_bytes(), before_registry)
+        self.assertEqual(self.registry.rebind_candidate(self.store,self.bridge,moved,self.app,self.daily)['id'], 'p')
 
     def test_public_registry_requires_owner_consent_and_pins_launch(self):
         self.store.add('p','Project',self.root)

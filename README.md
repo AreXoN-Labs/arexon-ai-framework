@@ -75,6 +75,9 @@ inspects supplied metadata. [Usage and lifecycle limits](docs/user-guide/usage.m
 
 ## Use the local Lite development build
 
+Start with the [Lite user guide](docs/user-guide/lite-start-here.md) for platform
+choices, first launch, troubleshooting and project recovery.
+
 The [local macOS quick start](docs/user/quickstart.md) covers the exact build
 inputs, lifecycle and opt-in support. The [project integration guide](docs/user/codex-project.md)
 covers the interactive Codex CLI, project-local MCP, disconnect and native

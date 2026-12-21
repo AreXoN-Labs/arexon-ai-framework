@@ -23,6 +23,24 @@ enable auto-merge or test destructive actions on `main`. A ruleset can protect a
 branch even when the legacy branch-protection endpoint returns 404. Read the
 effective branch rules as well as repository rulesets.
 
+## Keep public documentation and evidence current
+
+Update the English user and technical documentation with behavior changes.
+Keep the [Lite entry guide](../user-guide/lite-start-here.md) useful for a new
+user. Check installation, update, rollback, removal, first launch, optional
+support, project recovery and current platform limits against the exact
+documented version. Distinguish source implementation, local or hosted
+verification and published artifacts.
+
+Before publication, inspect outgoing files, examples, tests, CI artifacts and
+the history the branch makes public. Use synthetic projects, neutral paths
+and references to sanitized evidence. Keep real project names, registries,
+profiles, memory, conversation history, session logs, private endpoints,
+credentials, machine-specific launchers, dashboard exports and screenshots
+out of public material. CI artifacts need the same check as committed files.
+If historical material contains sensitive information, follow the private
+reporting route and obtain authorization before rewriting history.
+
 ## Run foundation checks
 
 Use GitHub's PR checks for the authoritative three-job result. To run the existing

@@ -145,7 +145,10 @@ checks independently of installer and public distribution qualification.
 The [native CLI guide](docs/user/codex-project.md#native-project-discovery-preview)
 records the operator-observed suggestion, exact-folder trust for standalone
 projects, and the isolated check of the same-session command emitted by the
-hook. The preview uses explicit user input and native Codex review.
+hook. The preview uses explicit user input and native Codex review. Directory
+status and identity-bound move suggestions are separate from rebind
+authorization. The [Lite user guide](docs/user-guide/lite-start-here.md) links
+the current installer, recovery and qualification instructions.
 
 The accepted Lite direction keeps Codex native and makes context, memory, review,
 and telemetry support bounded or optional. Current priorities are the remaining

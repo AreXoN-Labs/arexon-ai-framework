@@ -264,6 +264,44 @@ enabled. Native discovery is a development preview. Its persistent physical
 identity verification requires the host to expose directory birth time.
 No public installer or all-platform qualification is implied.
 
+### Missing, moved and restored directories
+
+Use the existing project command with the same owner-local registry:
+
+```sh
+./arexon projects --registry "$AREXON_REGISTRY" status
+```
+
+The report distinguishes available paths, missing paths, identity errors
+and unavailable observations. An available path is still subject to the
+profile's integration and scoped MCP checks. Registry inspection preserves
+settings and memory. Refresh a local dashboard to read the current registry.
+
+When discovery recognizes a previously bound directory after a rename, it
+suggests rebind. Open the moved folder, verify its exact native trust and
+follow the [explicit rebind procedure](#native-project-discovery-preview).
+The directory instance and the former owned MCP block must still match.
+For a directory returned to its original path, the present directory and
+original scope must still agree. An unrelated replacement or copy must pass
+its own enrollment.
+
+When a project should no longer appear in the registry, check the selected
+ID and former path. Confirm removal only after checking that no session is
+using that profile. For an unavailable directory, the following removes the
+registry entry only:
+
+```sh
+./arexon projects --registry "$AREXON_REGISTRY" forget sample \
+  --expected-path "$AREXON_FORMER_PROJECT" --confirm
+```
+
+This leaves project files, MCP configuration, memory and Codex history on
+their original storage. If you later return to the project, resolve the
+prior owned MCP entry using the [disconnect and recovery procedure](#disconnect-and-recover)
+before trying a fresh enrollment. Ordinary enrollment refuses to overwrite a
+pre-existing managed entry. Keep the profile when you expect its storage to
+return. Deleting a retained memory store is a separate owner decision.
+
 ### Check an unrecognized Codex approval setting
 
 AreXoN setup emits its own MCP entry or a process-scoped override. It preserves
