@@ -158,7 +158,8 @@ The [release-readiness record](docs/reports/lite-release-readiness.md) tracks
 current installer evidence, dashboard behavior and remaining promotion gates.
 The [benchmark protocol](docs/planning/lite-pre-release-benchmark.md) freezes
 seven scenarios for offline preparation and requires separate approval before
-model execution.
+model execution. The [completed pilot](docs/reports/lite-three-arm-pilot.md)
+records the three outcomes and the pending qualification of the Lite MCP treatment.
 Publisher authentication and clean-system
 qualification remain release gates. [Architecture and evidence](docs/reports/public-status.md#lite-execution)
 The [SM-01 report](docs/reports/sm01-local-qualification.md) tracks the remaining
