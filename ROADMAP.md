@@ -159,9 +159,10 @@ current installer evidence, dashboard behavior and remaining promotion gates.
 The [benchmark protocol](docs/planning/lite-pre-release-benchmark.md) freezes
 seven scenarios for offline preparation and requires separate approval before
 model execution. The [completed pilot](docs/reports/lite-three-arm-pilot.md)
-records the three outcomes and the pending qualification of the Lite MCP treatment. The
-[interactive retry](docs/planning/lite-pre-release-benchmark.md#interactive-retry-after-exec-cancellation)
-retains native MCP approval and awaits separate authorization.
+records the three outcomes, including the later interactive run with successful
+Lite MCP delivery. The [scoped candidate screen](docs/planning/lite-pre-release-benchmark.md#scoped-candidate-screen)
+uses that evidence to guide local context reduction. Its model runs await
+separate authorization.
 Publisher authentication and clean-system
 qualification remain release gates. [Architecture and evidence](docs/reports/public-status.md#lite-execution)
 The [SM-01 report](docs/reports/sm01-local-qualification.md) tracks the remaining

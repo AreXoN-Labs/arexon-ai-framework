@@ -89,6 +89,52 @@ class NativeSourceHelpers(unittest.TestCase):
         self.assertIn('specialist-sqlite-wal-contention',
                       support.shortlist(library, 'Investigate SQLite WAL contention', 'SMART'))
 
+    def test_bounded_repair_preserves_specialist_support_and_scope_escalation(self):
+        support = daily.load('test_bounded_routing', ROOT/'tools/task_support.py')
+        task = 'Correct the function so it returns the first matching item for a duplicate key.'
+        self.assertEqual(support.route(task, ['lookup.py']), 'LIGHT')
+        self.assertEqual(support.route(task, ['lookup.py', 'interface.py']), 'SMART')
+        self.assertEqual(support.route(task, ['auth/session.py']), 'SMART')
+        self.assertEqual(support.route(task, ['lookup.py'], minimum='SMART'), 'SMART')
+        self.assertEqual(support.route('Review the production migration.', ['store.py']), 'DEEP')
+        # A specific existing specialist match survives the new LIGHT heuristic.
+        from unittest.mock import patch
+        with patch.object(support, 'shortlist', return_value=['specialist-python']) as shortlist:
+            context, _ = daily.startup_support(support, self.app, self.root, task, sources=['lookup.py'],
+                technologies=[], custom_rules=[], minimum=None, without_optional=False)
+        self.assertEqual(shortlist.call_args.args[2], 'SMART')
+        self.assertEqual(context['mode'], 'SMART')
+        self.assertEqual(context['optional_skill_roots'], ['specialist-python'])
+
+    def test_compact_mcp_rule_sections_preserve_operational_and_explicit_text(self):
+        support = daily.load('test_compact_rule_sections', ROOT/'tools/task_support.py')
+        task = 'Correct the function so it returns the first matching item for a duplicate key.'
+        owner = '# Owner-specific instructions\n\nKeep the existing tie-break order.\n'
+        (self.root/'owner.md').write_text(owner)
+        options = dict(sources=['lookup.py'], technologies=[], custom_rules=[], minimum=None,
+                       without_optional=False, explicit_paths=['owner.md'])
+        context, compact = daily.startup_support(support, self.app, self.root, task, **options, compact_rules=True)
+        exact, full = daily.startup_support(support, self.app, self.root, task, **options, with_receipt=True,
+                                           compact_rules=True)
+        self.assertEqual(context['instructions'], exact['instructions'])
+        self.assertEqual(support.verify_received_packet(exact, full)['status'], 'RECEIVED_VERIFIED')
+        self.assertIn(owner, compact)
+        self.assertLess(len(compact.encode()), len(full.encode()))
+        scope = 'Project, user and platform instructions retain priority. This guidance adds no global gate, hook or execution permission.'
+        self.assertEqual(compact.count(scope), 1)
+        self.assertEqual(compact.count('Application and practical effectiveness require separate task evidence.'), 1)
+        bundled = [frame for frame in context['instructions'] if frame['id'].startswith('rule-')]
+        self.assertTrue(bundled)
+        for frame in bundled:
+            original = frame['body'].split('\n---\n\n', 1)[1].split('\n\n## Provenance', 1)[0]
+            self.assertIn(original.replace(' '+scope, '', 1), compact)
+            self.assertIn('['+frame['id']+']', compact)
+        # An unknown document structure is delivered whole rather than guessed at.
+        altered = dict(context, instructions=[dict(bundled[0], body=bundled[0]['body']+'Unrecognized footer.\n')])
+        self.assertIn(altered['instructions'][0]['body'], support.render(altered))
+        altered['instructions'][0]['body'] = bundled[0]['body'].replace('description: "', 'description: "Additional scope. ', 1)
+        self.assertIn(altered['instructions'][0]['body'], support.render(altered))
+
     def test_ambiguous_skill_scores_abstain_without_losing_mandatory_rules(self):
         from types import SimpleNamespace
         from unittest.mock import patch

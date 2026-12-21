@@ -65,6 +65,40 @@ class AutomationInstalledTests(unittest.TestCase):
         self.assertEqual(refused.stdout,b'')
         self.assertEqual({p.name:p.read_bytes() for p in self.root.iterdir()},{'note.md':self.original})
 
+    def test_codex_lite_stdio_delivers_compact_light_and_keeps_scope(self):
+        argv=[sys.executable,'-I','-S','-B',str(ROOT/'tools/daily.py'),'--app',str(self.app),
+              '--project-root',str(self.root),'mcp-lite']
+        process=subprocess.Popen(argv,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        client=self.client_type(process.stdout,process.stdin,allowed_tools=['arexon_support'],timeout_seconds=30)
+        self.addCleanup(self.close,client,process)
+        instructions=client.initialize()['instructions']
+        self.assertIn('Handle routine, self-contained tasks natively',instructions)
+        self.assertIn('unless the project requires AreXoN guidance',instructions)
+        self.assertNotIn('obtain the registered project guidance',instructions)
+        task='Correct the function so it returns the first matching item for a duplicate key.'
+        result=client.call_tool('arexon_support',{'task':task,'sources':['lookup.py']})
+        self.assertFalse(result['isError'])
+        body=result['content'][0]['text']
+        self.assertTrue(body.startswith('AreXoN Lite LIGHT'))
+        self.assertIn('[rule-permission-not-inferred]',body)
+        self.assertIn('## Acceptance',body)
+        self.assertNotIn('## Provenance',body)
+        self.assertTrue(body.endswith('End of AreXoN guidance.'))
+        denied=client.call_tool('arexon_support',{'task':task,'sources':['../outside.py']})
+        self.assertTrue(denied['isError'])
+        self.assertEqual({p.name:p.read_bytes() for p in self.root.iterdir()},{'note.md':self.original})
+
+    def test_codex_lite_requests_registered_required_guidance_for_implementation(self):
+        self.daily.init_guidance(self.app,self.root)
+        argv=[sys.executable,'-I','-S','-B',str(ROOT/'tools/daily.py'),'--app',str(self.app),
+              '--project-root',str(self.root),'mcp-lite']
+        process=subprocess.Popen(argv,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        client=self.client_type(process.stdout,process.stdin,allowed_tools=['arexon_support'],timeout_seconds=30)
+        self.addCleanup(self.close,client,process)
+        instructions=client.initialize()['instructions']
+        self.assertIn('For implementation or review with known paths, obtain the registered project guidance.',instructions)
+        self.assertIn('Surface unavailable required guidance before affected work.',instructions)
+
     def test_exact_installed_modules_and_840_inert_resources(self):
         import importlib
         for name in ('arexon.cli.mcp','arexon.cli.services','arexon.context.workspace_memory','arexon.performance.experiment'):

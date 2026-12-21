@@ -215,6 +215,7 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilo
             support, app, root, args['task'], sources=paths, technologies=(), custom_rules=(),
             minimum=args.get('minimum'), without_optional=args.get('without_optional', False),
             claude_pilot=claude_pilot,
+            compact_rules=not claude_pilot,
         )
         ctx.check_cancelled()
         selected = ', '.join(result['optional_skill_roots']) or 'none'
@@ -227,7 +228,7 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilo
         'minimum': dict(type='string', enum=['LIGHT','SMART','DEEP']),
         'without_optional': dict(type='boolean'),
     })
-    tools = [RegisteredTool('arexon_support', 'Get one scoped text packet for the task and affected project paths.',
+    tools = [RegisteredTool('arexon_support', 'Get scoped guidance when the task needs project-specific or specialist support.',
                             schema, guide, text_output=True)]
     if memory:
         service = ProjectServices(app, root, adapter).memory_tool()
@@ -237,11 +238,14 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilo
             return service.callback(dict(args,sources=support_paths(root,args['sources'])),ctx)
 
         tools.append(RegisteredTool(service.name,service.description,service.input_schema,cited_memory))
-    instructions = ('Follow native project instructions. For an implementation or review task with known affected '
-                    'paths, request one arexon_support packet and apply its relevant guidance. Repeat only if the scope '
-                    'changes. Codex executes the task using its existing permissions. Use project memory only when '
-                    'explicitly needed and enabled; cite current project sources. If optional AreXoN support is '
-                    'unavailable, continue using native Codex and applicable mandatory project rules.')
+    instructions = ('Follow native project instructions. Handle routine, self-contained tasks natively '
+                    'unless the project requires AreXoN guidance. Request one arexon_support packet when '
+                    'guidance is required or project-specific or specialist context would help. Request it '
+                    'again only when scope changes. Use project memory only when needed and enabled, and cite '
+                    'current project sources. Continue natively under existing permissions when optional support '
+                    'is unavailable. Surface unavailable required guidance before affected work.')
+    if os.path.lexists(root/'guidance/catalog.json'):
+        instructions += ' For implementation or review with known paths, obtain the registered project guidance.'
     if claude_pilot:
         instructions = ('Follow native project instructions. Request one arexon_support packet for the known task and '
                         'paths when it helps. Claude Code runs tasks under its own permissions. Continue natively if '

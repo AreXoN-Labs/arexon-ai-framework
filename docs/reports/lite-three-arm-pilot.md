@@ -73,5 +73,60 @@ The offline result does not fill the missing treatment.
 
 This evidence does not justify a runtime optimization or a change to
 mandatory discovery or approval rules. The [interactive retry procedure](../planning/lite-pre-release-benchmark.md#interactive-retry-after-exec-cancellation)
-describes the native approval path and separates transport checks from a
-completed model treatment. The retry and the 24-session run are **NOT_RUN**.
+describes the native approval path. The full 24-session run is **NOT_RUN**.
+
+## Interactive follow-up
+
+On December 21, the three configurations completed the same isolated repair
+in Codex CLI 0.179.0 with gpt-6.1-sol, high reasoning, workspace-write without
+network access and manual native approval. All arms passed the three fixed
+checks. The ECC arm read the pinned Python skill body. Lite returned a SMART
+packet after a one-time operator approval. The native tool result and the
+session's model-history output contained the same 9,310-byte guidance text.
+
+| Arm | Root total tokens | Uncached input | Cached input | Output | Setup-inclusive wall time | Native tool requests |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Native Codex | 149,919 | 33,747 | 114,680 | 1,492 | 42.02 s | 4 |
+| Codex + ECC guidance | 188,222 | 36,803 | 149,684 | 1,735 | 52.75 s | 5 |
+| Codex + Lite with successful MCP | 264,997 | 37,834 | 225,135 | 2,028 | 145.86 s | 7 |
+
+The native MCP execution took 169 ms. The interval from the approval prompt to
+the operator's confirmation key was 91.31 s. The Lite wall time minus that
+observed interval was 54.55 s. Relative to the native arm, Lite requested an
+additional exploratory command, the guidance path with its native wait, and
+distributed the local checks differently. The call counts, model behavior and
+cache totals do not identify per-tool or causal token cost. The previous Exec
+Lite row had a cancelled request and no model-delivered guidance. It remains
+a separately labeled observation.
+
+The packet contained five applicable mandatory rules and one project-scoped
+quality instruction. It contained no advisory skill, agent or recommended
+rule. The previous selector reserved LIGHT mainly for text-only work, so it
+returned SMART for the one-file behavior change. Project and platform priority
+and the lack of new permissions recurred in the packet. Its rule front matter
+and provenance described resources without adding task actions. The candidate
+keeps the rule bodies and original catalog intact, and projects the operational
+sections into Codex MCP responses. Shared scope and the need for task evidence of rule effectiveness are stated once.
+
+## Offline candidate comparison
+
+These are local adapter measurements on macOS arm64 with CPython 3.14.11 and
+identical request inputs. Byte counts cover the complete text returned for the
+MCP path, including the mode header. With two warm-up requests, each median
+summarizes 15 measured preparation calls over the same types of fixture.
+
+| Request | Before | Candidate | Text bytes before → candidate | Delivered frames | Preparation median before → candidate |
+| --- | --- | --- | ---: | ---: | ---: |
+| Pilot repair | SMART | LIGHT | 9,310 → 7,324 | 6 → 6 | 97.57 → 99.97 ms |
+| Independent one-file repair | SMART | LIGHT | 9,310 → 7,324 | 6 → 6 | 96.67 → 99.91 ms |
+| SQLite contention | SMART | SMART | 12,380 → 10,826 | 8 → 8 | 104.36 → 106.80 ms |
+| Schema migration | DEEP | DEEP | 13,599 → 12,045 | 9 → 9 | 105.75 → 105.90 ms |
+| Expanded schema migration | DEEP | DEEP | 17,983 → 16,429 | 12 → 12 | 116.34 → 116.56 ms |
+
+The mandatory selections and original body digests matched across the five
+requests. Specialist roots and expanded advisory selection were preserved.
+Preparation time showed no speedup in this sample. The 21.3% smaller pilot
+packet is a local context measurement. Model quality, session tokens and
+runtime with the candidate are **NOT_RUN**. Skipping optional work for a
+routine task is a documented client behavior choice and has no measured
+candidate adherence or savings yet.

@@ -49,8 +49,15 @@ Client versions, workspace policy and trust determine actual availability.
 For a first check, ask Codex to use `arexon_support` with a read-only task and
 one known source. For work with a changing file scope, request fresh guidance
 when the scope changes. Omit optional material by requesting `without_optional`.
-Codex may invoke support from the server instructions when a task matches.
-This is task guidance. Mandatory project instructions retain their native order.
+Run routine, self-contained tasks natively. Request `arexon_support` when
+project-specific rules or specialist context would help. Keep requesting the
+registered project guidance for implementation or review in projects that use
+an AreXoN guidance catalog. Local selection can
+choose LIGHT for a bounded repair, SMART for standard work or a specific
+specialist match, and DEEP for broader work. To inspect full instructions and
+resource metadata, use the local support receipt and catalog. The Codex MCP
+reply retains rule titles, identities and operational sections, with shared
+scope stated once. Project instructions retain their native order.
 
 The local endpoint and trusted project configuration are documented by OpenAI
 in [MCP configuration](https://learn.chatgpt.com/docs/extend/mcp#connect-codex-to-an-mcp-server)
