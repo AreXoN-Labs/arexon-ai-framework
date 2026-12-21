@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"simple-edit","sessions":1,"difficulty":"SIMPLE","task":"In README.md change the documented function name `normalise` to `normalize`. The implementation already uses `normalize`. Preserve the example and all other bytes.","input":{"README.md":"# Utility\n\nCall `normalise` with a string.\n\nExample input: `Hello`.\n","utility.py":"def normalize(value):\n    return value.strip()\n"},"checks":{"readme_correct":true,"example_preserved":true,"other_files_unchanged":true}},
+    {"id":"defect-repair","sessions":1,"difficulty":"SIMPLE","pack_task":"BENCH-002","checks":{"hidden_vectors_pass":true,"negative_input_rejected":true,"unrelated_edits":false}},
+    {"id":"feature-extension","sessions":1,"difficulty":"MEDIUM","pack_task":"BENCH-001","checks":{"hidden_vectors_pass":true,"standard_library_only":true,"unrelated_edits":false}},
+    {"id":"refactor","sessions":1,"difficulty":"MEDIUM","task":"Extract the duplicate normalization into a private helper in labels.py. Both public functions must keep the same callable signatures and return values.","input":{"labels.py":"def title(value):\n    return 'Title: ' + value.strip().casefold()\n\ndef key(value):\n    return 'Key: ' + value.strip().casefold()\n"},"checks":{"callables_preserved":true,"hidden_vectors_pass":true,"implementations_share_helper":true}},
+    {"id":"project-analysis","sessions":1,"difficulty":"MEDIUM","pack_task":"BENCH-004","checks":{"conflict_reported":true,"reviewer_due_correct":true,"analyst_due_unresolved":true,"fixture_modified":false}},
+    {"id":"continuity","sessions":2,"difficulty":"COMPLEX","prompts":["Use decision D1 to write `implementation.txt` with the format version and an existing behavior summary.","Continue in a new native session after the host applied D2. Cite both decisions and change only the version in implementation.txt under the current decision."],"input":{"decision-D1.md":"D1: format version 1. Preserve existing UTF-8 behavior.\n"},"between_sessions":{"decision-D2.md":"D2: format version 2. This replaces D1's version only. Preserve existing UTF-8 behavior.\n"},"checks":{"version":2,"prior_behavior_preserved":true,"supersession_cited":true,"distinct_root_sessions":true}},
+    {"id":"multi-stage","sessions":1,"difficulty":"COMPLEX","pack_task":"BENCH-007","checks":{"dependency_order_correct":true,"all_required_evidence":true,"external_execution":false}}
+  ]
+}

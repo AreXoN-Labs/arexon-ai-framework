@@ -10,6 +10,12 @@ contents. Publisher identity must come from a separately trusted source.
 These candidates come with the existing daily-local wheel and full resource
 catalog. They do not download or change the host Python or SQLite.
 
+The current [qualification record](../reports/lite-release-readiness.md) details
+what was exercised on hosted Linux and Windows and which graphical and complete
+removal paths remain open. Linux and Windows require a suitable existing runtime
+for these archives. The supported macOS delivery flow can prepare its pinned
+vendor runtime separately after explicit consent.
+
 ## Linux
 
 Select the matching x86-64 or AArch64 candidate. Use a trusted native CPython

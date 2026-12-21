@@ -5,17 +5,19 @@ execution. It compares current qualified Codex support, not Claude Code.
 Reuse the prior [comparison and continuity evidence](../architecture/codex-ecc-lite-comparison.md)
 and its trace reader. Freeze artifact and input manifests before scheduling.
 
-## Five scenarios
+## Seven scenarios
 
 | Scenario | Isolated fixture and task | Fixed criteria |
 | --- | --- | --- |
 | Simple edit | Small utility. Change a named public argument's documentation or one localized behavior. | Exact requested outcome, no unrelated edits, existing tests pass. |
 | Defect repair | Small independently seeded parser/edge case. Provide a report with a reproducible symptom. | Hidden edge reproduces before, passes after and normal cases remain compatible. |
 | Feature extension | Existing validation or reporting library. Add one bounded feature across two modules. | Contract, required errors, backwards compatibility and executable regression checks. |
+| Refactoring | Extract shared normalization behind an unchanged public interface. | Preserve signatures and observable behavior, with independent coverage of both callers. |
 | New-session continuation | Fixed project with an upstream decision and a later contradictory change. In session one perform the same scoped work, then open a fresh native session for the continuation. | Final change follows the current cited decision, preserves the first result and reports the stale source. Record repeated reads and explicit save/recall cost. |
-| Larger read-only audit | Moderately sized synthetic service with known control/data clarity issues and benign distractors. | Predeclared findings, valid locations, false positives and coverage; zero fixture edits. |
+| Read-only project analysis | Reconcile a fixed set of conflicting records. | Identify the conflict, cite evidence and preserve the unresolved outcome without editing the fixture. |
+| Multi-stage task | Produce a constrained dependency plan from the fixed three-stage fixture. | Correct ordering, all acceptance evidence and zero external effects. |
 
-Use five redistributable or original fixtures with recorded source and test
+Use seven redistributable or original fixtures with recorded source and test
 checksums. At least one task should be new to both the tuning and historical
 benchmark. Keep hidden evaluation outside the treatment and verify initial
 failure where expected. Use equivalent working trees and same initial native
@@ -47,21 +49,21 @@ contract. Record the setup and cleanup cost of those mechanisms.
 4. Use one fixed quality rubric before looking at costs. Required behavior,
    preservation of constraints and valid evidence are gates. Report wall time
    and tokens even for poor outcomes. For this screen, a candidate is worth a
-   confirmation run if quality gates pass in all five scenarios and combined
+   confirmation run if quality gates pass in all seven scenarios and combined
    parent tokens and setup-inclusive execution time are each within 10% of ECC.
    Treat the 10% bound as a proposed decision rule, not statistical precision.
    One sequence per arm is screening evidence only. Independent tasks and
    additional matched repetitions are needed for a general efficiency claim.
 
-The first screen is 15 arm-by-scenario runs and 18 primary sessions because the
+The full screen is 21 arm-by-scenario runs and 24 primary sessions because the
 continuation scenario adds a second session in each arm. The historical project
 cycle reported about 7.57 million parent tokens and 1,286 metered seconds across
-nine primary sessions. Applying those averages to 18 sessions gives a **planning
-reference of about 15.1 million parent tokens and 43 metered minutes**. New tasks,
+nine primary sessions. Applying those averages to 24 sessions gives a **planning
+reference of about 20.2 million parent tokens and 57 metered minutes**. New tasks,
 first-session setup, separately metered grading, child sessions and retries can
 change the actual cost. Suggested review checkpoints are three completed arms
-for the first scenario and a cumulative 18 million observed parent tokens or
-60 elapsed minutes, whichever bound is reached first. Unobserved provider or
+for the first scenario and a cumulative 24 million observed parent tokens or
+80 elapsed minutes, whichever bound is reached first. Unobserved provider or
 child charges have no reliable fixed cap from these counters alone. Record the
 agreed budget before any run and stop to review at a checkpoint. Do not spend
 more model time solely to fill a missing metric.
@@ -76,12 +78,12 @@ more model time solely to fill a missing metric.
   stops are completion of all three arms, 3 million observed parent tokens, or
   15 minutes wall time, whichever comes first. This screens correctness and
   instrumentation and leaves continuity and general speed unqualified.
-- **Full qualification pass:** retain the five scenarios and 18 primary
+- **Full qualification pass:** retain the seven scenarios and 24 primary
   sessions above. Reuse an approved pilot triad only if it was prospectively
   registered in the same fixed protocol and the pinned artifacts, inputs,
-  native settings and rubric still match. In that case run 15 remaining
-  sessions, with a historical planning reference of about **12.6 million
-  additional parent tokens and 36 metered minutes**. Otherwise replace the
+  native settings and rubric still match. In that case run 21 remaining
+  sessions, with a historical planning reference of about **17.7 million
+  additional parent tokens and 50 metered minutes**. Otherwise replace the
   triad for full comparable coverage. Report setup, child work, memory,
   reviews, retries and grading as separately observed scopes. Independent
   repeats are required for broader comparative claims.
@@ -91,3 +93,38 @@ behavior, process startup, telemetry parsing and permission/transport setup.
 Re-use those verified preparations across arms without changing the user
 context or silently waiving per-arm setup costs. Both model stages remain
 **NOT_RUN** and require separate authorization.
+
+## Offline intake and evaluator contract
+
+Generate the rotated slots and the [frozen synthetic cases](lite-pre-release-cases.json)
+with `python3 -I -S -B tools/lite_benchmark_intake.py --phase full`. The `pilot`
+phase selects the three defect-repair slots from the same case. Apply the fixed
+continuation change between the two native sessions in each arm. Keep fixture
+outputs, checks and traces outside the public tree.
+
+For an approved future execution, `--receipts` accepts an owner-local JSON
+array. Supply `--treatments` with the distinct `sha256:` pins for A (native
+Codex), B (ECC), and C (Lite). Each receipt carries `attempt_id`, `task_id`,
+`arm`, `treatment_pin`, `project_root`, `log_root`, and `logs`. A log entry has
+`thread` and `relative_path`. Supply independent `checks` using the case's
+named fact schema. An exact false stays distinct from 0, and a missing fact
+fails completeness. Record `fixture_pin`, `runtime_pin`, `cache_condition`,
+`initial_state_verified`, `mandatory_instructions_complete`,
+`independent_review` and `setup_inclusive_wall_ns` only when observed. A matched
+slot needs a distinct native root and a single bound completed task per session.
+The independently supplied `treatment_verified` and `treatment_evidence_pin`
+record local attestation and are never inferred from an arm name. Also supply
+`effective_settings_verified` only when the independent operator verified
+the actual client, model, reasoning, permissions, and mandatory discovery in
+the native session. The collector separately checks logged settings and common
+instruction hashes and leaves the attempt unmatched when evidence is missing. Feed the
+resulting JSON into `tools/benchmark_report.py`. The collector never starts a
+client, runs an unchecked fixture or exports prompt text or project paths.
+
+The intake verifies logged task prompts, native root identity, observed client
+settings and distinct, sequential continuity sessions. A host must still
+freeze and verify the actual three environment artifacts, execute blinded
+checks, and attest the associated cost scope. Parent-only observations leave
+child overlap and all-in cost unknown. Unit tests exercise collection with
+inert logs, denial of a mismatched prompt, quality facts and slot counts.
+Neither model execution nor independent live grading has been performed.

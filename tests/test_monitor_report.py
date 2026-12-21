@@ -55,6 +55,15 @@ class RegisteredMonitorTests(unittest.TestCase):
         return monitor.inspect_registered_logs(self.projects, log_root=self.logs, observer=observer,
                                               since=date(2026, 12, 20), until=date(2026, 12, 20), **args)
 
+    def test_bounded_discovery_keeps_adjacent_local_dates(self):
+        early = self.write(1, self.other, day='2026/12/19')
+        late = self.write(2, self.other, day='2026/12/21')
+        self.write(3, self.other, day='2026/12/18')
+        self.write(4, self.other, day='2026/12/22')
+        report = self.inspect()
+        self.assertEqual({row['session'] for row in report['sessions']}, {early, late})
+        self.assertEqual(report['coverage']['headers'], 2)
+
     def test_inactive_project_nested_roots_and_native_origins_are_visible(self):
         code = self.write(1, self.other / 'subdir')
         root = self.write(2, self.parent, source='cli')
