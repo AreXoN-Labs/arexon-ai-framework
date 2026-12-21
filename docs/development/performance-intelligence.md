@@ -76,8 +76,48 @@ conflicting observations, exact project matching, disclosure boundaries, cache
 reuse, append and file replacement. Source and installed MCP tests use no model
 calls. [Open the user guide](../user-guide/lite-start-here.md#review-the-performance-dashboard).
 
-For a later **PI03**, consider explicit capture of task-linked native counters
-if a qualified client surface gives reliable correlation. Design comparisons
-with equivalent tasks and current client evidence. For **PI04**, consider
-privacy-safe cross-platform drift validation and append-only cursors if measured
-cost justifies their complexity. These follow-up stages are outside PI01 and PI02.
+Task-linked usage, native platform drift validation and append-only cursors
+still need separate evidence. Completed local improvements are below.
+
+## PI03 and PI04 selection and local performance
+
+The default Codex tool remains optional. LIGHT, SMART and DEEP keep their
+existing task scope and explicit minimum. The routing classifier discounts a
+standalone exclusion of a security audit or threat model. Risk terms in
+constraints remain evidence for optional support. Rule applicability operates
+on the complete original input. Mandatory rules, owner guidance, dependency
+checks, case of scope uncertainty and explicit agent selection retain their
+existing paths. The compact response shares its common precedence and
+permissions preface. Verbatim delivery receipts still use their full format.
+
+Each local Codex MCP connection reopens the bounded installed manifest for
+every support request. Exact current bytes may reuse the already verified
+catalog. A new selection independently acquires and verifies its selected
+packs. Repeated accesses to an asset within the same selection reuse that
+verified copy. Owner files and current rule policy remain separately acquired.
+The process keeps no reusable prepared answers and makes no additional MCP
+or model calls. Clients can request support again when the task scope changes.
+
+Read-only memory retains exact source and current and previous generation
+checks. Each of the two handles used to read the state must match the pinned
+storage root. This removes a redundant storage root acquisition. The project
+decision file backend and SQLite schema are unchanged. Existing ranking and
+provenance checks still determine which matching facts remain current.
+
+Native rollout token events and App Server notifications are distinct
+sources. The [rollout protocol](https://raw.githubusercontent.com/openai/codex/rust-v0.179.0/codex-rs/protocol/src/protocol.rs)
+contains cumulative and last-usage counters. The
+[App Server thread schema](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/app-server-protocol/src/protocol/v2/thread.rs)
+also defines a turn identifier for the usage notification. A labelled
+notification alone does not establish an entire task's usage. Session totals
+may include other turns, and a last-usage sample may be only one request.
+The local Dashboard keeps per-task tokens unknown without verified attribution.
+
+The JSON field interpretation stays shared across platforms. The tested
+transport and local monitoring evidence applies to macOS arm64. Windows and
+Linux native capture, deployment and different client builds need their own
+verification. Historical local logs cannot retroactively attest newly emitted
+MCP timing metadata. Offline paired checks compare selection, instruction
+content and transport time. They provide no evidence of model effectiveness
+or token savings. A future tail reader would need replay equivalence and
+evidence that it detects earlier edits, replacement and truncation.

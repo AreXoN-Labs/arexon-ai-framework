@@ -6,6 +6,12 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Reuse the verified support catalog within each Codex MCP connection, and
+  verify each selected pack once per rule selection. Preserve memory freshness
+  while removing a redundant state-root check.
+- Keep an explicitly excluded audit from raising optional support and shorten
+  the common Lite packet preface while preserving required guidance.
+
 - Add bounded incremental Dashboard refresh, native input and reasoning counters,
   recorded task and MCP timing, and explicit explanations for missing measurements.
   Keep auxiliary sessions and optional support delivery evidence separate.

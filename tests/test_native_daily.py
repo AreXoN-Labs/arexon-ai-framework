@@ -97,6 +97,16 @@ class NativeSourceHelpers(unittest.TestCase):
         self.assertEqual(support.route(task, ['auth/session.py']), 'SMART')
         self.assertEqual(support.route(task, ['lookup.py'], minimum='SMART'), 'SMART')
         self.assertEqual(support.route('Review the production migration.', ['store.py']), 'DEEP')
+        self.assertEqual(support.route(task+' Do not run a security audit.', ['lookup.py']), 'LIGHT')
+        self.assertEqual(support.route(task+' Do not run a security audit. Then review the production migration.',
+                                       ['lookup.py']), 'DEEP')
+        self.assertEqual(support.route(task+' Do not run a security audit.', ['auth/session.py']), 'SMART')
+        self.assertEqual(support.route('Fix the function to return an empty result without changing authorization.',
+                                       ['lookup.py']), 'SMART')
+        self.assertEqual(support.route('Fix the function to return no duplicate records from the production database.',
+                                       ['lookup.py']), 'SMART')
+        self.assertEqual(support.route('Fix a duplicate result without changes to the production migration.',
+                                       ['lookup.py']), 'DEEP')
         # A specific existing specialist match survives the new LIGHT heuristic.
         from unittest.mock import patch
         with patch.object(support, 'shortlist', return_value=['specialist-python']) as shortlist:
@@ -309,6 +319,32 @@ class NativeSourceHelpers(unittest.TestCase):
         result = daily.auto_handoff(self.root, 'Review the schema migration.', native=True,
                                     app=self.app, expanded=True, minimum='DEEP')
         self.assertIn('support --minimum DEEP --expanded --format text once', result['prompt'])
+
+    def test_connection_library_reuses_only_exact_manifest_and_rechecks_selected_pack(self):
+        from unittest.mock import patch
+        load = daily.support_library_loader(self.app)
+        first = load(self.app)
+        key = 'specialist-python'
+        asset = 'arexon/library/' + first._table[key]['asset']
+        initial = first.selected_body_reader()(key)
+        self.assertIs(load(self.app), first)
+        read_actual = daily.read_project_bytes
+
+        def replace(path):
+            def read(root, name, maximum):
+                raw = read_actual(root, name, maximum)
+                return raw + b' invalid' if name == path else raw
+            return read
+
+        with patch.object(daily, 'read_project_bytes', side_effect=replace(asset)):
+            self.assertIs(load(self.app), first)
+            with self.assertRaises(ValueError):
+                first.selected_body_reader()(key)
+        with patch.object(daily, 'read_project_bytes', side_effect=replace('arexon/library/catalog-v2.json')):
+            with self.assertRaises(ValueError):
+                load(self.app)
+        self.assertIs(load(self.app), first)
+        self.assertEqual(first.selected_body_reader()(key), initial)
 
     def test_startup_snapshot_rereads_packs_only_for_new_requests(self):
         from collections import Counter

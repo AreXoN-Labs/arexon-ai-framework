@@ -353,6 +353,7 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilo
     if claude_pilot and (memory or authorize is not None or scope is not None):
         raise ValueError('The Claude pilot can expose only scoped guidance')
     support = adapter.load('codex_project_support', adapter.REPO/'tools/task_support.py')
+    load_library = None if claude_pilot else adapter.support_library_loader(app)
 
     def guide(args, ctx):
         ctx.check_cancelled()
@@ -367,6 +368,7 @@ def lite_server(adapter, app, root, *, memory=False, authorize=None, claude_pilo
             claude_pilot=claude_pilot,
             compact_rules=not claude_pilot,
             observe_resources=None if claude_pilot else observe_resources,
+            load_library=load_library,
         )
         ctx.check_cancelled()
         if started is not None:

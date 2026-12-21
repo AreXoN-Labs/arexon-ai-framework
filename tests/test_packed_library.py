@@ -153,6 +153,19 @@ class PackedLibraryTests(unittest.TestCase):
             library.materialize(['specialist-python'])
         self.assertEqual(library.statistics()['cache_hits'], 1)
 
+    def test_rule_selection_reader_verifies_each_asset_once_and_rechecks_on_next_selection(self):
+        library = self.library()
+        read = library.selected_body_reader()
+        keys = [row['id'] for row in self.rows if row['asset']=='bundles/part-00.json']
+        self.assertTrue(keys)
+        for key in keys:
+            self.assertTrue(read(key))
+            self.assertTrue(read(key))
+        self.assertEqual(library.statistics()['asset_reads'], 1)
+        self.assets['bundles/part-00.json'] += b'changed'
+        with self.assertRaises(ValueError):
+            library.selected_body_reader()(keys[0])
+
     def test_activation_change_invalidates_cached_model_decision(self):
         old = self.library()
         decision = self.choice(old)

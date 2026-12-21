@@ -251,14 +251,14 @@ def auto_handoff(root,task,*,native=False,app=None,sources=(),technologies=(),cu
  return dict(prompt=prompt,title='AreXoN '+task[:48],model='INHERIT_CURRENT',provider_api_calls=0,
              mode='ADAPTIVE_LOCAL_SUPPORT' if adaptive else 'HOST_MODEL_CATALOG_SELECTION')
 
-def startup_support(support,app,root,task,*,sources,technologies,custom_rules,minimum,without_optional,text_transport=True,expanded=False,with_receipt=False,explicit_paths=(),claude_pilot=False,compact_rules=False,observe_resources=None):
+def startup_support(support,app,root,task,*,sources,technologies,custom_rules,minimum,without_optional,text_transport=True,expanded=False,with_receipt=False,explicit_paths=(),claude_pilot=False,compact_rules=False,observe_resources=None,load_library=None):
  from functools import partial
- context=support.prepare(app,root,task,sources,technologies,custom_rules,minimum,
-                         load_library=lambda app: specialist_library(app,snapshot=True),
+ return support.prepare(app,root,task,sources,technologies,custom_rules,minimum,
+                         load_library=load_library or (lambda app: specialist_library(app,snapshot=True)),
                          select_rules=partial(rule_selection,explicit_paths=explicit_paths) if explicit_paths else rule_selection,
                          without_optional=without_optional,text_transport=text_transport,expanded=expanded,with_receipt=with_receipt,
-                         claude_pilot=claude_pilot,compact_rules=compact_rules,observe_resources=observe_resources)
- return context,support.render(context)
+                         claude_pilot=claude_pilot,compact_rules=compact_rules,observe_resources=observe_resources,
+                         with_rendered=True)
 
 
 
@@ -329,6 +329,25 @@ def specialist_library(app,*,snapshot=False):
                        cache(read_pack) if snapshot else read_pack)
  from arexon.library import SkillLibrary
  return SkillLibrary(read_project_bytes(app,base+'catalog.json'),lambda path:read_project_bytes(app,base+path,16384))
+
+def support_library_loader(app):
+ """Connection-local validated manifest reuse, with fresh admitted bytes per request."""
+ from arexon.library.packed import PackedLibrary
+ base='arexon/library/'
+ previous=None
+
+ def load_library(request_app):
+  nonlocal previous
+  if Path(request_app) != Path(app):
+   raise ValueError('Support library application scope changed')
+  manifest=read_project_bytes(app,base+'catalog-v2.json',1048576)
+  if previous is None or manifest!=previous[0]:
+   library=PackedLibrary(manifest,lambda path:read_project_bytes(app,base+path,262144))
+   previous=(manifest,library)
+  return previous[1]
+
+ return load_library
+
 
 def library_rights(app, library):
  """Inspect the admitted original inventory and installed license, not a rights grant."""
@@ -466,13 +485,14 @@ def rule_selection(app,root,task,*,paths=(),technologies=(),custom=(),candidates
    raw=read_project_bytes(root,marker,65536);markers.append(marker)
    if marker in ('pyproject.toml','package.json'):manifests[marker]=raw
  by_path={row['path']:row['id'] for row in resources.values()}
+ packed_source=library.selected_body_reader() if hasattr(library,'selected_body_reader') else None
  def read_source(path):
   if path in virtual:return virtual[path]
   if path in project_paths:
    key=by_path[path]
    if key in native_rows and any(resources[key][field]!=native_rows[key][field] for field in ('path','digest','kind','description','requires')):raise ValueError('Imported builtin source changed; preserve owner edits and reconcile explicitly')
    return read_project_bytes(root,path,1048576)
-  return library.materialize([by_path[path]])['bodies'][path]
+  return packed_source(by_path[path]) if packed_source is not None else library.materialize([by_path[path]])['bodies'][path]
  read_bodies={}
  def read(path):
   body=read_source(path)

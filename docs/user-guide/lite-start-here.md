@@ -57,6 +57,10 @@ entry. A copy with the same name is a separate project.
 - **SMART** selects optional material for a standard task with relevant context.
 - **DEEP** makes wider specialist guidance available for a more involved task.
 
+Ask for support again when the request or relevant project scope changes.
+The active connection can reuse catalog validation while rechecking selected
+resources. Memory still checks its cited files before it returns current facts.
+
 The [local quick start](../user/quickstart.md#use-it-with-the-current-codex-task)
 explains automatic selection and explicit expanded support. The
 [memory guide](../user/codex-project.md#maintain-a-short-source-cited-local-memory)

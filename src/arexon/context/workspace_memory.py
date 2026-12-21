@@ -96,7 +96,7 @@ class WorkspaceMemory:
             grants=keys, host_ceiling=keys, policy_digest=self._policy,
             config_digest=self._config, deadline_ms=30000)
 
-    def _current(self):
+    def _current(self, *, check_storage=True):
         require(canonical(self._project) == self._project_bytes and
             self._host_binding == (self.owner, self.permission_scope, self._actor,
                 self._policy, self._config, str(self.root), str(self.state_root), self.path, tuple(sorted(self._ceiling))) and
@@ -105,16 +105,19 @@ class WorkspaceMemory:
             'DENIED changed memory host scope')
         with self._operation(self.root, []) as operation:
             require(operation._root_identity == self._source_root_id, 'DENIED source root changed')
-        with OwnedChanges(str(self.state_root), self.owner) as manager:
-            require(manager._root_id == self._storage_root_id, 'DENIED storage root changed')
+        if check_storage:
+            with OwnedChanges(str(self.state_root), self.owner) as manager:
+                require(manager._root_id == self._storage_root_id, 'DENIED storage root changed')
 
     def _state_bytes(self):
-        self._current()
+        # Both descriptors below are checked before acquiring either generation.
+        self._current(check_storage=False)
         keys = [('state.read', path, identity(dict(memory=self._binding, path=path)))
                 for path in (self.path, self.previous_path)]
         with self._operation(self.state_root, keys) as operation:
             require(operation._root_identity == self._storage_root_id, 'DENIED storage root changed')
             with OwnedChanges(str(self.state_root), self.owner, max_bytes=4 * _LIMIT) as manager:
+                require(manager._root_id == self._storage_root_id, 'DENIED storage root changed')
                 result = []
                 for key in keys:
                     cap = operation.authorize(*key)
