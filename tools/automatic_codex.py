@@ -2,6 +2,7 @@
 
 from contextlib import contextmanager
 import ctypes
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -507,7 +508,7 @@ def exact_trust(result, root):
 def bound_transport(home, app, adapter, registry):
     if (not home.is_absolute() or home.resolve(strict=True) != home
             or registry != home/'projects.json' or app.parent.parent != home/'versions'
-            or adapter != app.parent/'adapter'):
+            or adapter not in (app.parent/'adapter', app.parent/'compatibility')):
         raise ValueError('Invalid installed automatic transport')
     entry = home/ENTRY
     _read_private(entry)
@@ -532,13 +533,17 @@ def local_exclusions(bridge, root, require_space):
         paths = ('.codex/config.toml','.codex/.arexon-operations/')
         if subprocess.check_output(git+['ls-files','-z','--',*paths],env=env,timeout=3):
             raise ValueError('AreXoN will not configure an indexed project file')
+        optional = '.agents/skills/arexon-specialist-and-memory/'
+        if not subprocess.check_output(git+['ls-files','-z','--',optional],env=env,timeout=3):
+            paths += (optional,)
         from arexon.workflows.operations import Change, OwnedChanges
         require_space(expected/'info',1024*1024)
         with OwnedChanges(str(expected/'info'),'arexon-local-project',max_files=1,max_bytes=2*LIMIT) as owner:
             old = owner._observe('exclude')
-            if old is not None and len(old)>LIMIT-200:
+            if old is not None and len(old)>LIMIT-256:
                 raise ValueError('Git local exclusions exceed the supported size')
-            extra = b'\n# AreXoN Lite private project files\n/.codex/config.toml\n/.codex/.arexon-operations/\n'
+            extra = b'\n# AreXoN Lite private project files\n' + b''.join(
+                b'/'+os.fsencode(path)+b'\n' for path in paths)
             plan = owner.plan('exclude-'+uuid4().hex,[Change('exclude',old,(old or b'')+extra)])
             if owner.apply(plan)['status'] != 'APPLIED':
                 raise ValueError('Local Git exclusions require reconciliation')
@@ -551,6 +556,21 @@ def local_exclusions(bridge, root, require_space):
                 raise
         return
     yield
+
+
+def _reconcile_discovered_skill(registry, bridge, scope, profile):
+    """Check opt-in again under the Manager's lock before any optional write."""
+    try:
+        with registry.edit(write=False) as rows:
+            row = registry.get(rows,profile)
+            if (row['mode']!='native' or not row['activated'] or row['project']!=str(scope.path)
+                    or bridge.inspect_registration(scope.path)['registration']!='ENABLED'):
+                return
+            scope.check()
+            bridge.sync_native_skill(scope.path,True)
+    except (OSError,ValueError):
+        # Busy and drifting installations are still allowed to launch natively.
+        return
 
 
 def _prepare_project(home, app, adapter, delivery, arguments):
@@ -607,6 +627,8 @@ def _prepare_project(home, app, adapter, delivery, arguments):
             if server.get('enabled') is False:
                 return 'disabled'
             confirmed = _confirm_support(home,registry,bridge,scope,profile,native,directory,value['codex_home'])
+            if confirmed and not os.path.lexists(root.joinpath(*bridge._SKILL_DIR,'SKILL.md')):
+                _reconcile_discovered_skill(registry,bridge,scope,profile)
             return 'active' if confirmed else 'unavailable'
     finally:
         os.chdir(previous)
@@ -615,8 +637,26 @@ def _prepare_project(home, app, adapter, delivery, arguments):
 
 def enroll_for_launch(home, app, adapter, delivery, arguments):
     """Report one machine status to the owned shell, which starts native Codex."""
+    installed = app.parent.parent == home/'versions' and adapter in (app.parent/'adapter', app.parent/'compatibility')
+    if installed and hasattr(delivery, 'release_runtime') and delivery.release_runtime(adapter) != sys.executable:
+        code = delivery.run_adapter(adapter, [str(home), str(app), *arguments], entry='automatic_codex.py')
+        if code != 0:
+            raise PermissionError('Optional project enrollment was deferred')
+        return
     outcome = _prepare_project(home,app,adapter,delivery,arguments)
     # Older shims discard stdout and rely on a nonzero status to report deferral.
     print(outcome,flush=True)
     if outcome in ('untrusted','unavailable'):
         raise PermissionError('Optional project enrollment was deferred')
+
+if __name__ == '__main__':
+    home, app = map(Path, sys.argv[1:3])
+    adapter = Path(__file__).absolute().parents[1]
+    spec = importlib.util.spec_from_file_location('arexon_delivery', adapter/'tools/macos_delivery.py')
+    delivery = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(delivery)
+    _, verified_adapter, manifest = delivery.app_release(home, app)
+    if verified_adapter != adapter:
+        raise ValueError('Selected enrollment adapter changed')
+    delivery.check_adapter(verified_adapter, manifest['adapter'])
+    enroll_for_launch(home, app, verified_adapter, delivery, sys.argv[3:])

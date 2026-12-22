@@ -1,3 +1,4 @@
+import hashlib
 """Registry consent, project isolation, and native-dashboard regressions."""
 
 from contextlib import redirect_stderr
@@ -284,14 +285,19 @@ class RegistryTests(unittest.TestCase):
         self.store.add('p','Project',self.root,'native')
         desired=self.bridge._server_block(self.root,self.app,self.daily,False)
         with (patch.object(self.bridge,'project_root',return_value=self.root),
-              patch.object(self.bridge,'inspect_registration',return_value={'registration':'DISABLED'}),
-              patch.object(self.bridge,'configure',side_effect=[{'registration':'ENABLED'},{'registration':'DISABLED'}]) as configure,
               patch.object(self.registry,'native_presence',side_effect=[None,{'enabled':True,'transport':None}])):
             with self.assertRaisesRegex(ValueError,'did not admit'):
                 self.registry.change_integration(self.store,'p',True,bridge=self.bridge,adapter=self.adapter,
                     app=self.app,executable='codex',confirmed=True)
-        self.assertEqual(configure.call_args.kwargs['expected'],desired)
         self.assertFalse(self.store.get(self.store.read(),'p')['activated'])
+        self.assertFalse((self.root/'.codex/config.toml').exists())
+        self.assertFalse((self.root/'.agents/skills/arexon-specialist-and-memory/SKILL.md').exists())
+        history=self.root/'.codex/.arexon-operations'
+        operation,=(path.name for path in history.iterdir() if path.is_dir())
+        evidence=self.bridge.registration_evidence(self.root,operation)
+        self.assertEqual(evidence['recorded_status'],'ROLLED_BACK')
+        after=self.bridge._plan(None,'enable',desired)[1]
+        self.assertEqual(evidence['files'][0]['after'],'sha256:'+hashlib.sha256(after).hexdigest())
 
     def test_guardian_events_are_auxiliary_even_without_parent_identity(self):
         observer,report=tool('session_monitor'),tool('monitor_report')

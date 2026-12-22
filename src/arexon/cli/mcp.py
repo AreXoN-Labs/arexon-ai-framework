@@ -76,10 +76,11 @@ class RegisteredTool:
     input_schema: dict
     callback: object
     text_output: bool = False
+    read_only: bool = False
 
     def __post_init__(self):
         _need(_name(self.name) and _text(self.description,2048) and callable(self.callback)
-              and type(self.text_output) is bool)
+              and type(self.text_output) is bool and type(self.read_only) is bool)
         schema = _schema(self.input_schema)
         _need(schema['type'] == 'object', 'UNSUPPORTED_SCHEMA')
         object.__setattr__(self,'input_schema',schema)
@@ -157,7 +158,7 @@ class MCPServer:
         _need(_name(client_id) and type(tools) in (list,tuple) and len(tools) <= 256 and
               type(resources) in (list,tuple) and len(resources) <= 4096)
         _need(all(type(t) is RegisteredTool for t in tools) and all(type(r) is RegisteredResource for r in resources))
-        self._tools = {t.name:RegisteredTool(t.name,t.description,deepcopy(t.input_schema),t.callback,t.text_output) for t in tools};self._resources = {r.uri:r for r in resources}
+        self._tools = {t.name:RegisteredTool(t.name,t.description,deepcopy(t.input_schema),t.callback,t.text_output,t.read_only) for t in tools};self._resources = {r.uri:r for r in resources}
         _need(len(self._tools)==len(tools) and len(self._resources)==len(resources))
         for names,table in ((allowed_tools,self._tools),(allowed_resources,self._resources)):
             _need(type(names) in (list,tuple) and all(type(n) is str and n in table for n in names) and len(names)==len(set(names)))
@@ -184,6 +185,7 @@ class MCPServer:
         if kind not in self._view_cache:
             if kind=='tools':
                 rows=[dict(name=t.name,description=t.description,inputSchema=deepcopy(t.input_schema))
+                      | ({'annotations': {'readOnlyHint': True, 'openWorldHint': False}} if t.read_only else {})
                       for t in sorted(self._tools.values(),key=lambda t:t.name) if t.name in self._allowed_tools]
             else:
                 rows=[dict(uri=r.uri,name=r.name,mimeType=r.mime_type)

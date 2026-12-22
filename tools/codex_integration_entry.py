@@ -45,14 +45,31 @@ def selected_delivery(home):
     manifest = json.loads(private(app.parent/'delivery.json',131072))
     if manifest['sha256'] != 'sha256:'+app.parent.name:
         raise ValueError('Integration receipt differs from the active release')
-    path = app.parent/'adapter/tools/macos_delivery.py'
+    adapter = app.parent/'adapter'
+    compatibility = app.parent/'compatibility'
+    if os.path.lexists(compatibility):
+        owned_directory(compatibility)
+        binding = json.loads(private(compatibility/'binding.json',131072))
+        if (set(binding) != {'app', 'adapter', 'source_release'} or binding['app'] != manifest['sha256']
+                or 'runtime' in manifest or not re.fullmatch(r'sha256:[a-f0-9]{64}', binding['source_release'])):
+            raise ValueError('Rollback adapter belongs to another application')
+        source = home/'versions'/binding['source_release'][7:]
+        owned_directory(source)
+        source_manifest = json.loads(private(source/'delivery.json',131072))
+        if (source_manifest['sha256'] != binding['source_release']
+                or source_manifest['adapter'] != binding['adapter'] or 'runtime' not in source_manifest):
+            raise ValueError('Rollback adapter differs from its verified delivery')
+        manifest = dict(manifest, adapter=binding['adapter'])
+        adapter = compatibility
+    path = adapter/'tools/macos_delivery.py'
     raw = private(path,1024*1024)
     if 'sha256:'+hashlib.sha256(raw).hexdigest() != manifest['adapter']['tools/macos_delivery.py']:
         raise ValueError('Selected integration adapter changed')
     spec = importlib.util.spec_from_file_location('active_arexon_delivery',path)
     delivery = importlib.util.module_from_spec(spec)
     exec(compile(raw,str(path),'exec'),delivery.__dict__)
-    app, adapter, manifest = delivery.active(home)
+    app, adapter, manifest = delivery.app_release(home,app)
+    delivery.check_adapter(adapter,manifest['adapter'])
     if 'tools/automatic_codex.py' not in manifest['adapter']:
         raise ValueError('The selected release has no automatic integration adapter')
     return app,adapter,delivery

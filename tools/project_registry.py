@@ -110,7 +110,8 @@ class Registry:
         return raw
 
     @contextmanager
-    def edit(self, *, write=True):
+    def edit(self, *, write=True, on_failure=None, on_commit=None):
+        """Keep publication and exact compensation inside the same writer lock."""
         if os.name == 'nt':
             file = ProjectRegistryFile(self.path,initial=True)
             try:
@@ -119,6 +120,8 @@ class Registry:
                 yield rows
                 if write and original != json.dumps(rows):
                     file.publish(self._encode(rows))
+                if on_commit is not None:
+                    on_commit()
             finally:
                 file.close()
             return
@@ -132,21 +135,45 @@ class Registry:
             fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
             rows = self.read()
             original = json.dumps(rows)
-            yield rows
-            if not write or original == json.dumps(rows):
-                return
-            raw = self._encode(rows)
-            staged = None
+            intended = None
             try:
-                with tempfile.NamedTemporaryFile(dir=self.path.parent,prefix='.projects-',delete=False) as out:
-                    staged = Path(out.name)
-                    out.write(raw)
-                    out.flush()
-                    os.fsync(out.fileno())
-                os.replace(staged,self.path)
+                yield rows
+                if write and original != json.dumps(rows):
+                    raw = self._encode(rows)
+                    intended = json.dumps(rows)
+                    self._publish(raw)
+            except BaseException:
+                if on_failure is not None or on_commit is not None:
+                    observed = json.dumps(self.read())
+                    if observed == original:
+                        if on_failure is not None:
+                            on_failure()
+                    elif observed == intended:
+                        if on_commit is not None:
+                            on_commit()
+                    else:
+                        raise ValueError('Registry changed during publication; inspect the owned operation evidence')
+                raise
+            if on_commit is not None:
+                on_commit()
+
+    def _publish(self, raw):
+        stage = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=self.path.parent,prefix='.projects-',delete=False) as out:
+                stage = Path(out.name)
+                out.write(raw)
+                out.flush()
+                os.fsync(out.fileno())
+            os.replace(stage,self.path)
+            directory = os.open(self.path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            try:
+                os.fsync(directory)
             finally:
-                if staged is not None:
-                    staged.unlink(missing_ok=True)
+                os.close(directory)
+        finally:
+            if stage is not None:
+                stage.unlink(missing_ok=True)
 
     def add(self, key, name, path, mode='session'):
         root = str(canonical(path))
@@ -358,10 +385,55 @@ def enroll_session(registry, key, name, path, *, bridge, adapter, app, executabl
     return entry
 
 
+def _reconcile_native_skill(bridge,root,enabled):
+    status = bridge.sync_native_skill(root,enabled)
+    if status in ('UNAVAILABLE','PRESERVED') and (enabled or os.path.lexists(
+            root.joinpath(*bridge._SKILL_DIR,'SKILL.md'))):
+        print(f'AreXoN optional project skill: {status}. Native Codex and project settings remain available.',
+              file=sys.stderr)
+    return status
+
+
 def change_integration(registry, key, enable, *, bridge, adapter, app, executable, confirmed, transport=None):
     if not confirmed:
         raise ValueError('Explicit owner confirmation is required')
-    with registry.edit() as rows:
+    # A dormant scoped entry still owns the original identity and permissions.
+    # Do not recreate it as a different, legacy transport on re-enable.
+    if enable:
+        profile = registry.get(registry.read(),key)
+        if profile['mode'] == 'native' and not profile['activated']:
+            scoped = False
+            with registry.edit(write=False) as latest:
+                profile = registry.get(latest,key)
+                root = assert_root(profile)
+                if profile['mode']=='native' and not profile['activated']:
+                    if not os.path.lexists(root/'.codex/config.toml') and os.path.lexists(root/'.codex/.arexon-operations'):
+                        adapter.admit(app)
+                        bridge.recover_interrupted_config_move(root)
+                    current = bridge.inspect_registration(root)['registration']
+                    if current=='ENABLED' or bridge.inactive_policy(root):
+                        body = bridge.owned_server_block(root,inactive=True)
+                        args = tomllib.loads(body.decode())['mcp_servers'][bridge.NAME]['args']
+                        scoped = '--scope-origin' in args
+            if scoped:
+                return configure_native(registry,key,bridge=bridge,adapter=adapter,app=app,
+                    executable=executable,confirmed=confirmed,transport=transport)['integration']
+    intended_skill = None
+    prepared = None
+
+    def committed():
+        if intended_skill is not None:
+            _reconcile_native_skill(bridge,*intended_skill)
+
+    def rejected():
+        if prepared is None:
+            return
+        root, identity, operation, before, after = prepared
+        if not os.path.samestat(identity,root.stat(follow_symlinks=False)):
+            raise ValueError('Project changed; inspect the owned MCP registration')
+        bridge.rollback_exact_registration(root,operation,before,after)
+
+    with registry.edit(on_failure=rejected,on_commit=committed) as rows:
         entry = registry.get(rows,key)
         mode = entry['mode']
         if mode == 'session' and not enable:
@@ -370,14 +442,24 @@ def change_integration(registry, key, enable, *, bridge, adapter, app, executabl
         root = assert_root(entry)
         if mode not in ('session','native'):
             raise ValueError('This project is deferred or has its own integration owner')
-        if enable:
+        if enable or mode == 'native':
             adapter.admit(app)
+        if mode == 'native':
+            bridge.recover_interrupted_config_move(root)
         if mode == 'session':
             pin = session_pin(registry, entry, bridge, app, adapter.__file__, executable)
             entry.update(activated=True, enabled=True, pin=pin)
             return 'ENABLED'
         current = bridge.inspect_registration(root)['registration']
-        if not enable and current == 'DISABLED' and not entry['activated']:
+        if not enable and current == 'DISABLED':
+            if entry['activated']:
+                observed = native_presence(executable,root,None)
+                if observed is not None and observed['enabled']:
+                    raise ValueError('An upstream server still appears with the owned configuration disabled')
+            entry['activated'] = False
+            if root.joinpath(*bridge._SKILL_DIR,'SKILL.md').is_file():
+                adapter.admit(app)
+                intended_skill = (root,False)
             return 'DISABLED'
         if not enable and current == 'ENABLED':
             current_body = bridge.owned_server_block(root)
@@ -397,10 +479,17 @@ def change_integration(registry, key, enable, *, bridge, adapter, app, executabl
                         if current_body != desired and transport is not None:
                             desired = bridge._server_block(root,*transport,'--memory' in args,binding=pin)
                         require_space(root,4*1024*1024)
-                        result = bridge.configure('disable',root,expected=desired,memory='--memory' in args)
-                        if result['registration'] != 'DISABLED' or native_presence(executable,root,None) is not None:
-                            raise ValueError('An upstream server still appears after removing the managed configuration')
+                        before = bridge._registration_bytes(root)
+                        _, after = bridge._plan(before,'disable',None)
+                        operation = 'disable-'+uuid4().hex
+                        prepared = (root,root.stat(follow_symlinks=False),operation,before,after)
+                        result = bridge.configure('disable',root,expected=desired,memory='--memory' in args,
+                                                  operation_id=operation,expected_bytes=before)
+                        observed = native_presence(executable,root,None)
+                        if result['registration'] != 'DISABLED' or observed is not None and observed['enabled']:
+                            raise ValueError('An upstream server still appears after disabling the managed configuration')
                         entry['activated'] = False
+                        intended_skill = (root,False)
                         return 'DISABLED'
                 finally:
                     scope.close()
@@ -410,28 +499,30 @@ def change_integration(registry, key, enable, *, bridge, adapter, app, executabl
         if current == 'ENABLED':
             if bridge.inspect_registration(root, expected=desired)['registration'] != 'ENABLED':
                 raise ValueError('Existing native registration does not match this installation')
-        if enable and current == 'DISABLED' and native_presence(executable,root,None) is not None:
-            raise ValueError('A different native configuration already defines this server')
+        if enable and current == 'DISABLED':
+            observed = native_presence(executable,root,None)
+            if observed is not None and (observed['enabled'] or not bridge.inactive_policy(root)):
+                raise ValueError('A different native configuration already defines this server')
         require_space(root,4*1024*1024)
         adapter.admit(app)
-        try:
-            result = bridge.configure('enable' if enable else 'disable',root,app=app,launcher=Path(adapter.__file__).absolute(),
-                                      expected=None if enable else desired)
-            if result['registration'] != ('ENABLED' if enable else 'DISABLED'):
-                raise ValueError('Project registration changed incompletely; inspect the project')
-            observed = native_presence(executable,root,None)
-            if enable and not expected_present(observed,bridge,root,app,adapter.__file__):
-                raise ValueError('Native Codex did not admit the project configuration; review project trust in Codex')
-        except (KeyboardInterrupt,OSError,ValueError,subprocess.SubprocessError):
-            if enable and current == 'DISABLED':
-                rollback = bridge.configure('disable',root,expected=desired)
-                if rollback['registration'] != 'DISABLED':
-                    raise ValueError('Native exposure was not verified and rollback requires inspection')
-            raise
+        action = 'enable' if enable else 'disable'
+        before = bridge._registration_bytes(root)
+        _, after = bridge._plan(before,action,desired)
+        operation = action+'-'+uuid4().hex
+        if before != after:
+            prepared = (root,root.stat(follow_symlinks=False),operation,before,after)
+        result = bridge.configure(action,root,app=app,launcher=Path(adapter.__file__).absolute(),
+                                  expected=None if enable else desired,operation_id=operation,expected_bytes=before)
+        if result['registration'] != ('ENABLED' if enable else 'DISABLED'):
+            raise ValueError('Project registration changed incompletely; inspect the project')
+        observed = native_presence(executable,root,None)
+        if enable and not expected_present(observed,bridge,root,app,adapter.__file__):
+            raise ValueError('Native Codex did not admit the project configuration; review project trust in Codex')
         if not enable:
-            if observed is not None:
-                raise ValueError('An upstream server still appears after removing the managed configuration')
+            if observed is not None and observed['enabled']:
+                raise ValueError('An upstream server still appears after disabling the managed configuration')
             entry['activated'] = False
+        intended_skill = (root,enable)
         return result['registration']
 
 
@@ -462,7 +553,7 @@ def native_authorizer(path, key, bridge, scope, expected):
     return allowed
 
 
-def configure_native(registry, key, *, bridge, adapter, app, executable, confirmed, memory=False,
+def configure_native(registry, key, *, bridge, adapter, app, executable, confirmed, memory=None,
                      destination=None, enrollment=None, transport=None):
     """Enable or rebind one explicitly selected native profile, retaining the existing registry schema."""
     if not confirmed:
@@ -474,7 +565,27 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
         raise ValueError('This admitted runtime does not support native project binding') from None
 
     transport_app, launcher = transport or (app, Path(adapter.__file__).absolute())
-    with ExitStack() as cleanup, registry.edit() as rows:
+    cleanup = ExitStack()
+    skill_args = None
+    outcome = None
+
+    def committed():
+        if skill_args is None:
+            return
+        root, identity = skill_args
+        confirmed_scope = None
+        try:
+            confirmed_scope = ProjectScope(root)
+            with confirmed_scope.activate():
+                if confirmed_scope.durable_identity() == identity:
+                    outcome['skill'] = _reconcile_native_skill(bridge,root,True)
+        except (OSError,ValueError):
+            print('AreXoN optional project skill could not be reconciled.',file=sys.stderr)
+        finally:
+            if confirmed_scope is not None:
+                confirmed_scope.close()
+
+    with registry.edit(on_failure=lambda: cleanup.__exit__(*sys.exc_info()), on_commit=committed) as rows:
         if enrollment is None:
             row = Registry.get(rows, key)
         else:
@@ -496,6 +607,7 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                 observed_identity = scope.durable_identity()
                 if enrollment is not None and observed_identity != expected_identity:
                     raise ValueError('Project identity changed since discovery')
+                bridge.recover_interrupted_config_move(root)
                 origin = old
                 before = None
                 if destination is not None:
@@ -511,10 +623,45 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                     memory = '--memory' in args
                     before = bridge._server_block(old, transport_app, launcher, memory,
                                 binding=(observed_identity, origin, registry.path, key))
+                parked_profile = destination is None and not row['activated'] and bridge.inactive_policy(root)
+                interrupted = None
+                if destination is None and not row['activated'] and not parked_profile:
+                    if bridge.inspect_registration(root)['registration'] == 'ENABLED':
+                        pending = bridge.owned_server_block(root)
+                        args = tomllib.loads(pending.decode())['mcp_servers'][bridge.NAME]['args']
+                        if '--scope-origin' in args:
+                            candidate = Path(args[args.index('--scope-origin') + 1])
+                            resumed_memory = '--memory' in args
+                            exact = bridge._server_block(root,transport_app,launcher,resumed_memory,
+                                binding=(observed_identity,candidate,registry.path,key))
+                            if (pending == exact and candidate.is_absolute() and '..' not in candidate.parts
+                                    and any(bridge.interrupted_enrollment(root,prefix,exact)
+                                            for prefix in ('resume-','native-'))):
+                                interrupted = (candidate, resumed_memory)
+                if (destination is None and enrollment is None and not row['activated']
+                        and not parked_profile and interrupted is None
+                        and bridge.inspect_registration(root)['registration'] == 'ENABLED'):
+                    raise ValueError('Active configuration has no matching interrupted registration; review project settings')
+                if interrupted is not None:
+                    origin, remembered_memory = interrupted
+                    if memory is None:
+                        memory = remembered_memory
+                if parked_profile:
+                    parked = bridge.owned_server_block(root,inactive=True)
+                    args = tomllib.loads(parked.decode())['mcp_servers'][bridge.NAME]['args']
+                    try:
+                        origin = Path(args[args.index('--scope-origin') + 1])
+                    except (ValueError,IndexError,TypeError):
+                        raise ValueError('A previously qualified project binding is required') from None
+                    if not origin.is_absolute() or '..' in origin.parts:
+                        raise ValueError('Invalid previous project origin')
+                    if memory is None:
+                        memory = '--memory' in args
+                memory = bool(memory)
                 state = root / '.arexon-session/memory'
                 retained_memory = memory and any(os.path.lexists(state / name)
                                                   for name in ('memory.json', 'memory.json.previous'))
-                if destination is None and not row['activated'] and retained_memory:
+                if not parked_profile and interrupted is None and destination is None and not row['activated'] and retained_memory:
                     # Preserve a renamed project's existing memory identity
                     # after disable without storing a second binding registry.
                     origins = set()
@@ -556,11 +703,13 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                 if destination is not None and existing is None:
                     raise ValueError('Native Codex did not admit the previous scoped registration. Confirm trust for the destination.')
                 if existing is not None:
-                    body = bridge.owned_server_block(root)
+                    parked = bridge.inactive_policy(root)
+                    body = bridge.owned_server_block(root,inactive=parked)
                     previous_settings = tomllib.loads(body.decode())['mcp_servers'][bridge.NAME]
-                    if not _matches_native(existing, previous_settings):
+                    comparable = dict(existing,enabled=True) if parked and not existing['enabled'] else existing
+                    if not _matches_native(comparable, previous_settings) or parked and existing['enabled']:
                         raise ValueError('Different effective Codex configuration is present')
-                recovering = False
+                recovering = interrupted is not None
                 operation = None
                 if destination is not None:
                     original = dict(row)
@@ -570,22 +719,43 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                     def recover_rebind(exc_type, *_):
                         if exc_type is None:
                             return
-                        with registry.edit(write=False) as latest:
-                            current = Registry.get(latest, key)
-                            if current == dict(original, project=str(root)):
-                                return
-                            if current != original:
-                                raise ValueError('Profile changed during rebind. Inspect its owned registration.')
-                            recovery = ProjectScope(root)
-                            try:
-                                with recovery.activate():
-                                    if recovery.durable_identity() != observed_identity:
-                                        raise ValueError('Project moved again. Inspect its owned registration.')
-                                    bridge.rollback_registration(root, operation, original_config, before, desired)
-                            finally:
-                                recovery.close()
+                        current = Registry.get(registry.read(), key)
+                        if current == dict(original, project=str(root)):
+                            return
+                        if current != original:
+                            raise ValueError('Profile changed during rebind. Inspect its owned registration.')
+                        recovery = ProjectScope(root)
+                        try:
+                            with recovery.activate():
+                                if recovery.durable_identity() != observed_identity:
+                                    raise ValueError('Project moved again. Inspect its owned registration.')
+                                bridge.rollback_registration(root, operation, original_config, before, desired)
+                        finally:
+                            recovery.close()
 
                     cleanup.push(recover_rebind)
+                if parked_profile:
+                    operation = 'resume-' + uuid4().hex
+                    dormant = bridge._registration_bytes(root)
+                    original = dict(row)
+                    restored_before_unlock = False
+                    def restore_dormant(exc_type, *_):
+                        if exc_type is None or restored_before_unlock:
+                            return
+                        current = Registry.get(registry.read(),key)
+                        if current == dict(original,activated=True):
+                            return
+                        if current != original:
+                            raise ValueError('Profile changed; inspect the owned MCP registration')
+                        recovery = ProjectScope(root)
+                        try:
+                            with recovery.activate():
+                                if recovery.durable_identity()!=observed_identity:
+                                    raise ValueError('Project changed; inspect the owned MCP registration')
+                                bridge.rollback_dormant_activation(root,operation,dormant,desired)
+                        finally:
+                            recovery.close()
+                    cleanup.push(restore_dormant)
                 if enrollment is not None:
                     prefix = 'inline-' + hashlib.sha256(desired).hexdigest()[:20] + '-'
                     operation = prefix + uuid4().hex[:16]
@@ -604,39 +774,69 @@ def configure_native(registry, key, *, bridge, adapter, app, executable, confirm
                     def recover(exc_type, *_):
                         if exc_type is None or any(current == row and current['activated'] for current in registry.read()):
                             return
-                        # The registry transaction has ended. Reopen the exact
-                        # scoped directory before compensating our owned write.
-                        with registry.edit(write=False) as latest:
-                            if any(current['project'] == str(root) for current in latest):
-                                raise ValueError('Project registry changed; inspect the owned MCP registration')
-                            recovery = ProjectScope(root)
-                            try:
-                                with recovery.activate():
-                                    if recovery.durable_identity() != expected_identity:
-                                        raise ValueError('Project moved; inspect the owned MCP registration')
-                                    outcome = bridge.configure('disable', root, expected=desired, memory=memory)
-                                    if outcome['registration'] != 'DISABLED':
-                                        raise ValueError('Enrollment rollback requires inspection')
-                            finally:
-                                recovery.close()
+                        if any(current['project'] == str(root) for current in registry.read()):
+                            raise ValueError('Project registry changed; inspect the owned MCP registration')
+                        recovery = ProjectScope(root)
+                        try:
+                            with recovery.activate():
+                                if recovery.durable_identity() != expected_identity:
+                                    raise ValueError('Project moved; inspect the owned MCP registration')
+                                outcome = bridge.configure('disable', root, expected=desired, memory=memory)
+                                if outcome['registration'] != 'DISABLED':
+                                    raise ValueError('Enrollment rollback requires inspection')
+                        finally:
+                            recovery.close()
 
                     cleanup.push(recover)
-                status = (dict(registration='ENABLED') if recovering else
-                          bridge.configure('enable', root, app=transport_app, launcher=launcher, memory=memory,
-                                           binding=pin, replace=before, operation_id=operation))
-                if status['registration'] != 'ENABLED':
-                    raise ValueError('Could not complete the owned MCP registration. Check project operation evidence.')
-                native = native_presence(executable, root, None)
-                if native is None and enrollment is not None:
-                    raise ValueError('Native Codex did not admit the project MCP configuration.\n'
-                                     + project_trust_help(root) + '\nRerun the same enrollment command after trusting it. '
-                                     'If it is already trusted, check the effective Codex configuration and policies.')
-                if not _matches_native(native, expected):
-                    raise ValueError('Native Codex did not admit the expected scoped MCP registration. '
-                                     'Check project trust and the effective MCP settings.')
+                elif operation is None and not recovering:
+                    operation = 'native-' + uuid4().hex
+                    initial = bridge._registration_bytes(root)
+                    _, proposed = bridge._plan(initial,'enable',desired)
+
+                    def restore_initial(exc_type, *_):
+                        if exc_type is None or initial == proposed:
+                            return
+                        recovery = ProjectScope(root)
+                        try:
+                            with recovery.activate():
+                                if recovery.durable_identity()!=observed_identity:
+                                    raise ValueError('Project changed; inspect the owned MCP registration')
+                                bridge.rollback_exact_registration(root,operation,initial,proposed)
+                        finally:
+                            recovery.close()
+                    cleanup.push(restore_initial)
+                if parked_profile:
+                    before_write = dormant
+                elif destination is not None:
+                    before_write = original_config
+                elif enrollment is None and not recovering:
+                    before_write = initial
+                else:
+                    before_write = bridge._registration_bytes(root)
+                try:
+                    status = (dict(registration='ENABLED') if recovering and bridge.owned_server_block(root)==desired else
+                              bridge.configure('enable', root, app=transport_app, launcher=launcher, memory=memory,
+                                               binding=pin, replace=before, operation_id=operation, expected_bytes=before_write))
+                    if status['registration'] != 'ENABLED':
+                        raise ValueError('Could not complete the owned MCP registration. Check project operation evidence.')
+                    native = native_presence(executable, root, None)
+                    if native is None and enrollment is not None:
+                        raise ValueError('Native Codex did not admit the project MCP configuration.\n'
+                                         + project_trust_help(root) + '\nRerun the same enrollment command after trusting it. '
+                                         'If it is already trusted, check the effective Codex configuration and policies.')
+                    if not _matches_native(native, expected):
+                        raise ValueError('Native Codex did not admit the expected scoped MCP registration. '
+                                         'Check project trust and the effective MCP settings.')
+                except BaseException:
+                    if parked_profile:
+                        bridge.rollback_dormant_activation(root,operation,dormant,desired)
+                        restored_before_unlock = True
+                    raise
                 row['project'] = str(root)
                 row['activated'] = True
-                return dict(integration='ENABLED', memory=memory, project=str(root))
+                skill_args = (root, observed_identity)
+                outcome = dict(integration='ENABLED', memory=memory, project=str(root), skill='UNAVAILABLE')
+                return outcome
         finally:
             scope.close()
 
@@ -826,7 +1026,7 @@ def main(argv, adapter):
         native.add_argument('id')
         native.add_argument('--confirm', action='store_true')
         if operation == 'native-enable':
-            native.add_argument('--memory', action='store_true')
+            native.add_argument('--memory', action='store_true', default=None)
         else:
             native.add_argument('destination', type=Path)
     enroll = sub.add_parser('enroll', allow_abbrev=False)

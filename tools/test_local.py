@@ -95,7 +95,9 @@ def main():
 
         # Source tests and installed tests have distinct import roots.
         print('Reviewed source and maintainer boundaries:', flush=True)
-        sys.path.insert(0, str(ROOT/'src'))
+        # Source-only cases import reusable adapter code under tools as well.
+        # Keep both roots out of the separate admitted interpreter processes.
+        sys.path[:0] = [str(ROOT/'src'), str(ROOT)]
         suite = unittest.TestSuite()
         excluded = (HISTORICAL, UPDATE, *OPERATORS, *DIRECT)
         for path in sorted(TESTS.glob('test_*.py')):

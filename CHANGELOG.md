@@ -6,6 +6,14 @@ The format follows the principles of Keep a Changelog. The project intends to us
 
 ## [Unreleased]
 
+- Qualify the PI11.3 macOS arm64 transition with a protected Dashboard refresh, retained native MCP transport and the original PI07 runtime available for rollback.
+
+- Qualify the macOS arm64 C09 runtime transition with separate application admissions, an atomic active selector, and a pinned compatibility adapter for PI07 rollback. Preserve the existing MCP registration and user policy.
+
+- Add isolated PI11 registry recovery, post-publication skill reconciliation, and runtime-admission checks for hybrid qualification.
+
+- Isolated PI10 candidate for [optional native skill ownership and per-tool policy preservation](docs/development/hybrid-qualification.md). This entry records the earlier isolated PI10 scope.
+
 - Add an optional private SQLite index over native session projections, bounded
   archive reading and UTC-attributed token intervals.
 - Show a distinct historical calendar, session cohorts, packed resource

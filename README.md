@@ -119,6 +119,7 @@ packages the same setup files for graphical installation trials.
 ## Architecture and evidence
 
 - [Lite execution, catalog, memory and telemetry](docs/reports/public-status.md#lite-execution)
+- [Optional native skill, MCP permissions, and local runtime migration](docs/development/hybrid-qualification.md)
 - [Performance Dashboard, selection, and local startup measurements](docs/development/performance-intelligence.md)
 - [Capability register and local qualification](docs/reports/public-status.md#capability-register-and-qualification)
 - [Tests, historical benchmark results and measurement limits](docs/reports/public-status.md#tests-and-performance)

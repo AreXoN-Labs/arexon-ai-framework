@@ -112,15 +112,21 @@ class AutomationInstalledTests(unittest.TestCase):
         argv = [sys.executable, '-I', '-S', '-B', str(ROOT/'tools/daily.py'), '--app', str(self.app),
                 '--project-root', str(self.root), 'mcp-lite', '--memory']
         process = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        client = self.client_type(process.stdout, process.stdin, allowed_tools=['arexon_support','arexon_memory'], timeout_seconds=30)
+        client = self.client_type(process.stdout, process.stdin, allowed_tools=['arexon_support','arexon_memory','arexon_memory_read'], timeout_seconds=30)
         self.addCleanup(self.close, client, process)
         instructions = client.initialize()['instructions']
         preview = instructions.splitlines()[0][:250]
-        self.assertIn('arexon_memory can recall source-checked decisions and handoff facts.', preview)
+        self.assertIn('arexon_memory_read can retrieve current cited decisions.', preview)
         self.assertIn('Obtain registered guidance with arexon_support for implementation or review with known paths.', preview)
         self.assertIn('Handle routine work natively', preview)
         tools = {row['name']:row for row in client.list_tools()['tools']}
-        self.assertEqual(set(tools), {'arexon_support','arexon_memory'})
+        self.assertEqual(set(tools), {'arexon_support','arexon_memory','arexon_memory_read'})
+        reader=tools['arexon_memory_read']
+        self.assertEqual(reader['annotations'],{'openWorldHint':False,'readOnlyHint':True})
+        self.assertEqual(set(reader['inputSchema']['properties']['operation']['enum']),
+                         {'search_relevant','recall_many'})
+        self.assertNotIn('fact_sources',reader['inputSchema']['properties'])
+        self.assertNotIn('annotations',tools['arexon_memory'])
         self.assertIn('source freshness', tools['arexon_memory']['description'])
         self.assertIn('fact_sources', tools['arexon_memory']['description'])
         self.assertIn('fact_sources', tools['arexon_memory']['inputSchema']['properties'])

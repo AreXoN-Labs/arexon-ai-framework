@@ -281,9 +281,9 @@ def preflight(wheel, target, expected, *, profile='bp04'):
             'platform_qualification': 'NOT_RUN'}
 
 
-def verify_startup(app, version):
+def verify_startup(app, version, *, runtime=None):
     """Use a fresh isolated process to observe the installed CLI version."""
-    result = subprocess.run([sys.executable, '-I', '-S', '-B',
+    result = subprocess.run([runtime or sys.executable, '-I', '-S', '-B',
                              str(app / 'arexon_bootstrap.py'), '--format', 'json', '--version'],
                             stdin=subprocess.DEVNULL, capture_output=True, timeout=30, check=False)
     if result.returncode != 0 or len(result.stdout) > 32768:
