@@ -38,10 +38,12 @@ integration is tracked separately in the
    without having been used. Native Codex can complete straightforward tasks
    independently and keeps the normal approval process for tool calls.
 
-For routine work, use Codex as usual. For task-specific project guidance,
-`arexon_support` asks for the task and relevant project paths. If project
-memory is enabled, its separate tool can look up cited decisions and check
-whether their sources are still current. The [Dashboard measurement guide](../development/performance-intelligence.md#reading-mcp-adoption-evidence)
+For routine work, use Codex as usual. A new Codex process in a trusted,
+eligible project can discover the optional AreXoN skill. Use it when the task
+benefits from specialist guidance or earlier decisions. If project memory is
+enabled, `arexon_memory_read` can retrieve cited decisions and check whether
+their sources are still current. Writes use the separate memory tool and the
+native approval process. The [Dashboard measurement guide](../development/performance-intelligence.md#reading-mcp-adoption-evidence)
 explains how to interpret startup availability and recorded tool use.
 
 ## Manage project profiles
@@ -111,7 +113,9 @@ causes the relevant history to be checked again.
 Use the installed manager's Dashboard option to regenerate the private report.
 Where an **AreXoN Performance Dashboard.command** shortcut is supplied, opening
 it refreshes the report using the selected local release and opens it in your
-browser. Use the project and date controls, select a table heading to sort, and
+browser. During a runtime switch or an overlapping refresh, the desktop
+shortcut can show the last complete report. Open it again after the operation
+finishes. Use the project and date controls, select a table heading to sort, and
 expand detailed measurements as needed.
 
 A **≥** value is the confirmed minimum for an incomplete selection. The

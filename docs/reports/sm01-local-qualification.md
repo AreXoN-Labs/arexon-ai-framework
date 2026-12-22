@@ -483,3 +483,31 @@ The trusted host read the explicit fixture instructions. Native interactive
 instruction discovery, standalone review issuance and other platforms were
 outside this scope. No model was called. This trial adds local evidence for
 UCF-043 and UCF-060. Their wider qualification remains PARTIAL.
+
+
+## Local PI11.3 hybrid integration and runtime transition
+
+The production-shaped macOS arm64 rehearsal used an original PI07
+installation and a checked development build
+`0.1.0a10.dev0+d52069f19fde8e343`. The admitted wheel SHA-256 is
+`2c8ff116b6e9f95628e228588360deece4f4440bc010b0a3a7f7ab44cffcf877`.
+The runtime transition used separately pinned delivery adapters. Both
+interpreters were admitted independently. The selected interpreter reports
+Python 3.14.11, SQLite 3.54.0 and working Zstandard support.
+
+The rehearsal exercised the actual C09 updater, rollback and reupdate,
+including running pre-switch MCP processes and a pinned rollback adapter.
+Tested faults include process termination before and during publication and
+a stale receipt at the start of the operation. Native Codex confirmed the
+skill and the three tools in a synthetic, memory-enabled project. The local
+deployed release and supported tool listing were checked without model turns.
+The existing Dashboard refreshed through the desktop launcher, retained its
+history index, and passed checks for its eight tabs and the project and date
+filters. The [technical guide](../development/hybrid-qualification.md)
+describes the scope of the transport, approval and fallback checks.
+
+Retained PI11.2 evidence contains 1,037 passing regression cases, including
+the verified 24-case C09 slice. The PI11.3 publication slice ran 91 focused
+local tests. The stage changes no full product or public platform
+qualification status. Physical power loss, session-only approvals, model
+behavior after denial, and model task effectiveness remain unqualified.
