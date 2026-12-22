@@ -27,7 +27,7 @@ STARTUP = ('-I', '-S', '-B')
 EXTRA_COMPONENTS = (
     'tools/macos_release.py', 'tools/macos_delivery.py', 'tools/monitor_report.py',
     'tools/monitor_dashboard.html', 'tools/session_monitor.py', 'tools/macos_codex.py', 'tools/monitor_history.py',
-    'tools/automatic_codex.py', 'tools/codex_integration_entry.py',
+    'tools/automatic_codex.py', 'tools/codex_integration_entry.py', 'tools/runtime_selection.py',
 )
 LAUNCHER = b'''#!/bin/sh
 set -eu
@@ -140,10 +140,10 @@ def storage(directory, peak_bytes=96 * 1024**2):
 
 
 @contextmanager
-def lifecycle_lock(home, *, usage=False, shared=False):
+def lifecycle_lock(home, *, usage=False, shared=False, dashboard_writer=False):
     import fcntl
 
-    name = 'uninstall-usage.lock' if usage else 'lifecycle.lock'
+    name = 'dashboard-refresh.lock' if dashboard_writer else 'uninstall-usage.lock' if usage else 'lifecycle.lock'
     fd = os.open(home/name, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
     with os.fdopen(fd, 'rb') as stream:
         info = os.fstat(stream.fileno())
@@ -155,7 +155,7 @@ def lifecycle_lock(home, *, usage=False, shared=False):
             fcntl.flock(stream, kind | fcntl.LOCK_NB)
         except BlockingIOError as error:
             raise ValueError('Another AreXoN operation is active for this installation. Native Codex remains available.') from error
-        yield
+        yield stream.fileno()
 
 
 def check_adapter(adapter, expected):
@@ -254,6 +254,19 @@ def app_release(home, app):
     if (receipt['artifact_digest'] != manifest['sha256']
             or receipt['application_version'] != manifest['version']):
         raise ValueError('Active application receipt differs')
+    compatibility = release/'compatibility'
+    if os.path.lexists(compatibility):
+        private_directory(compatibility)
+        binding = document(compatibility/'binding.json', private=True)
+        if (set(binding) != {'app', 'adapter', 'source_release'} or binding['app'] != manifest['sha256']
+                or 'runtime' in manifest or not PIN.fullmatch(binding['source_release'])):
+            raise ValueError('Rollback adapter belongs to another application')
+        source = private_directory(home/'versions'/binding['source_release'][7:])
+        source_manifest = document(source/'delivery.json', private=True)
+        if (source_manifest['sha256'] != binding['source_release']
+                or source_manifest['adapter'] != binding['adapter'] or 'runtime' not in source_manifest):
+            raise ValueError('Rollback adapter differs from its verified delivery')
+        return app, compatibility, dict(manifest, adapter=binding['adapter'])
     return app, release/'adapter', manifest
 
 
@@ -266,7 +279,7 @@ def active(home):
     return app, adapter, manifest
 
 
-def install_shortcut(home, from_adapter):
+def install_shortcut(home, from_adapter, *, require_current=False):
     if sys.platform == 'linux':
         from shlex import quote
 
@@ -302,7 +315,28 @@ def install_shortcut(home, from_adapter):
         if not target.exists():
             write_new(target, body, mode)
         else:
-            read(target, 1024*1024, private=True)
+            current_body = read(target, 1024*1024, private=True)
+            if name == 'launch.py' and current_body != body:
+                # The visible manager keeps its stable path. Upgrade only a
+                # still-verifiable earlier installation-owned front end.
+                installed = private_directory(home/'versions')
+                old_pin = digest(current_body)
+                for release in installed.iterdir():
+                    if re.fullmatch(r'[a-f0-9]{64}', release.name):
+                        private_directory(release)
+                        receipt = document(release/'delivery.json',private=True)
+                        if (receipt.get('sha256')=='sha256:'+release.name
+                                and receipt['adapter'].get('tools/macos_delivery.py')==old_pin
+                                and read(release/'adapter/tools/macos_delivery.py',1024*1024,private=True)==current_body):
+                            if (from_adapter/'tools/automatic_codex.py').is_file():
+                                replace_owned_entry(home, target, current_body, body, from_adapter)
+                            else:
+                                raise ValueError('The manager requires its verified atomic publisher')
+                            break
+                else:
+                    if require_current:
+                        raise ValueError('The installed manager is not owned by a retained release')
+
 
     sha = digest(entrypoint).removeprefix('sha256:')
     helper = home/f'uninstall-{sha}.py'
@@ -383,12 +417,229 @@ def native_staging_plans(home):
     return plans
 
 
-def change(home, bundle, operation, rehearsal, runtime_package=None):
+def sync_directory(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def install_rollback_adapter(home, app, source, candidate_manifest):
+    """Retain the original PI07 app and adapter while adding a qualified bridge."""
+    original = document(app.parent/'delivery.json', private=True)
+    if 'runtime' in original:
+        raise ValueError('The retained controller must use its original runtime')
+    check_adapter(app.parent/'adapter', original['adapter'])
+    target = app.parent/'compatibility'
+    binding = {'app': original['sha256'], 'adapter': candidate_manifest['adapter'],
+               'source_release': candidate_manifest['sha256']}
+    if not os.path.lexists(target):
+        with tempfile.TemporaryDirectory(prefix='.rollback-adapter-', dir=app.parent) as folder:
+            stage = Path(folder)/'compatibility'
+            stage.mkdir(mode=0o700)
+            for name in binding['adapter']:
+                output = stage/name
+                output.parent.mkdir(parents=True, exist_ok=True)
+                write_new(output, read(source/name, 1024*1024))
+            check_adapter(stage, binding['adapter'])
+            write_new(stage/'binding.json', encoded(binding))
+            for root, _, _ in os.walk(stage, topdown=False):
+                sync_directory(Path(root))
+            stage.rename(target)
+            sync_directory(app.parent)
+    if document(target/'binding.json', private=True) != binding:
+        raise ValueError('Conflicting rollback bridge')
+    check_adapter(target, binding['adapter'])
+
+
+def install_integration_entry(home, previous_app, source, candidate_manifest):
+    """Replace the owned entry at its stable MCP path. Leave edited files alone."""
+    name = 'codex-integration.py'
+    target = home/name
+    if not os.path.lexists(target):
+        return
+    key = 'tools/codex_integration_entry.py'
+    old_manifest = document(previous_app.parent/'delivery.json', private=True)
+    old = read(target, 1024*1024, private=True)
+    desired = read(source/key, 1024*1024, private=True)
+    if digest(desired) != candidate_manifest['adapter'][key]:
+        raise ValueError('Candidate integration entry differs')
+    if old == desired:
+        return
+    if (digest(old) != old_manifest['adapter'].get(key)
+            or read(previous_app.parent/'adapter'/key, 1024*1024, private=True) != old):
+        raise ValueError('The existing integration entry has owner changes')
+    replace_owned_entry(home, target, old, desired, source)
+
+
+def replace_owned_entry(home, target, old, desired, source):
+    name = target.name
+    with tempfile.TemporaryDirectory(prefix='.owned-entry-', dir=home) as folder:
+        stage = Path(folder)/name
+        write_new(stage, desired)
+        exchange = module(source/'tools/automatic_codex.py')._exchange_shell
+        exchange(target,stage)
+        if read(stage, 1024*1024, private=True) != old:
+            if read(target, 1024*1024, private=True) == desired:
+                exchange(target,stage)
+            else:
+                preserved = home/('entry-conflict-'+uuid.uuid4().hex)
+                stage.rename(preserved)
+                sync_directory(home)
+            raise ValueError('The installed entry changed before publication')
+        sync_directory(Path(folder))
+        sync_directory(home)
+
+
+class ReleaseRuntimeOps:
+    """Verified runtime workers for C09. Journal and live approval stay local."""
+
+    def __init__(self, home, operator, controller):
+        self.home = home
+        self.operator = operator
+        self.controller = controller
+        if not (sys.platform == 'darwin' and platform.machine() == 'arm64'):
+            raise ValueError('This runtime migration is qualified only for macOS arm64')
+        _, adapter, manifest = app_release(home, controller)
+        check_adapter(adapter, manifest['adapter'])
+        module(adapter/'tools/daily.py').admit(controller)
+        self.selection = module(operator/'tools/runtime_selection.py')
+
+    def boundary(self, *, require_compatibility=False):
+        names = [self.home/'runtime-anchor.json', self.operator.parent/'delivery.json',
+                 self.controller.parent/'delivery.json']
+        compatibility = self.controller.parent/'compatibility/binding.json'
+        operator_manifest = document(names[1], private=True)
+        controller_manifest = document(names[2], private=True)
+        expected = encoded({'app':controller_manifest['sha256'], 'adapter':operator_manifest['adapter'],
+                            'source_release':operator_manifest['sha256']})
+        if require_compatibility or os.path.lexists(compatibility):
+            if read(compatibility,131072,private=True) != expected:
+                raise ValueError('Rollback bridge identity changed')
+            check_adapter(compatibility.parent, operator_manifest['adapter'])
+        self.selection.transport_command(self.home, required=True)
+        return [digest(read(name, 131072, private=True)) for name in names] + [digest(expected)]
+
+    def request(self, operation, app, profile, *args):
+        if app.parent.parent != self.home/'versions' or app.name != 'app':
+            raise ValueError('The application is outside this delivery')
+        release = private_directory(app.parent)
+        receipt = document(release/'delivery.json', private=True)
+        if receipt['sha256'] != 'sha256:'+release.name:
+            raise ValueError('Release receipt differs')
+        adapter = release/'adapter'
+        check_adapter(adapter, receipt['adapter'])
+        operator_receipt = document(self.operator.parent/'delivery.json', private=True)
+        check_adapter(self.operator, operator_receipt['adapter'])
+        script = self.operator/'tools/runtime_selection.py'
+        if operation == 'install' and 'runtime' in receipt:
+            runtime = receipt['runtime']
+            if not isinstance(runtime.get('fingerprint'), str) or not PIN.fullmatch(runtime['fingerprint']):
+                raise ValueError('Expected a qualified runtime fingerprint')
+            python = self.selection.prepared_executable(app, runtime)
+            args = (*args, runtime['fingerprint'])
+        elif operation == 'verify':
+            python = self.selection.executable(app)
+        else:
+            python = sys.executable
+        result = subprocess.run([python, *STARTUP, str(script), operation, str(app), profile or '', *args],
+                                stdin=subprocess.DEVNULL, capture_output=True, timeout=60, check=False)
+        if result.returncode or len(result.stdout) > 65536:
+            raise ValueError('Release runtime validation or installation failed')
+        return json.loads(result.stdout)
+
+    def use_atomic_selector(self, manager, pointer):
+        """Exchange the existing selector and the journal's staged selector."""
+        import ctypes
+        from arexon.workflows.operations import _read
+
+        libc = ctypes.CDLL(None, use_errno=True)
+        exchange = libc.renameatx_np
+        exchange.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int,
+                             ctypes.c_char_p, ctypes.c_uint]
+        exchange.restype = ctypes.c_int
+        legacy = manager._publish
+
+        def swap(journal, stage, parent, name):
+            if exchange(journal, os.fsencode(stage), parent, os.fsencode(name), 2):
+                raise OSError(ctypes.get_errno(), 'Cannot exchange the active selector')
+
+        def publish(change, journal, index, *, reverse=False):
+            before, after = (change.after, change.before) if reverse else (change.before, change.after)
+            if change.path not in (pointer, 'candidate-update.json') or before is None or after is None:
+                return legacy(change, journal, index, reverse=reverse)
+            stage = f'owned-before-{index}' if reverse else f'after-{index}'
+            backup = f'owned-after-{index}' if reverse else f'owned-before-{index}'
+            with manager._parent(change.path) as (parent, name):
+                manager._notify('BEFORE_ROLLBACK' if reverse else 'BEFORE_PUBLISH', change.path)
+                if (_read(parent, name, 65536) != before
+                        or _read(journal, stage, 65536) != after
+                        or _read(journal, backup, 65536) is not None):
+                    raise ValueError('Selector or staged version changed')
+                with manager._parent(change.path) as (checked, _):
+                    if not os.path.samestat(os.fstat(parent), os.fstat(checked)):
+                        raise ValueError('Selector directory changed')
+                swap(journal, stage, parent, name)
+                if _read(journal, stage, 65536) != before:
+                    if _read(parent, name, 65536) == after:
+                        swap(journal, stage, parent, name)
+                    raise ValueError('Selector changed during exchange')
+                manager._notify('AFTER_EXCHANGE', change.path)
+                os.rename(stage, backup, src_dir_fd=journal, dst_dir_fd=journal)
+                os.fsync(journal)
+                os.fsync(parent)
+                manager._notify('AFTER_SWITCH' if change.path == pointer else 'AFTER_RECEIPT_SWITCH', change.path)
+
+        manager._publish = publish
+
+    def verify(self, app, profile):
+        return self.request('verify', app, profile)
+
+    def install(self, wheel, app, pin, profile):
+        return self.request('install', app, profile, str(wheel), pin)
+
+
+def validate_paired_runtimes(home, source, spec):
+    """Admit the retained control application and check the staged runtime."""
+    app, adapter, manifest = active(home)
+    if 'runtime' in manifest or sys.platform != 'darwin' or platform.machine() != 'arm64':
+        raise ValueError('The retained controller must be a macOS arm64 release on its original runtime')
+    if sys.version_info[:3] != (3, 14, 11) or sqlite3.sqlite_version_info < (3, 51, 3):
+        raise ValueError('The retained controller runtime is outside the supported migration floor')
+    check_adapter(adapter, manifest['adapter'])
+    module(adapter/'tools/daily.py').admit(app)
+    selector = module(source/'tools/runtime_selection.py')
+    target = home/'versions'/('0'*64)/'app'
+    process = selector.prepared_executable(target, spec)
+    worker = source/'tools/runtime_selection.py'
+    result = subprocess.run([process,*STARTUP,str(worker),'fingerprint'],
+                            stdin=subprocess.DEVNULL,capture_output=True,timeout=60,check=False)
+    if (result.returncode or len(result.stdout)>65536 or
+            json.loads(result.stdout) != {'fingerprint':spec.get('fingerprint')}):
+        raise ValueError('The staged runtime differs from its qualified fingerprint')
+
+
+def selection_snapshot(home):
+    return {'active':digest(read(home/'active.json',65536,private=True)),
+            'receipt': (digest(read(home/'candidate-update.json',262144,private=True))
+                        if os.path.lexists(home/'candidate-update.json') else None)}
+
+
+def change(home, bundle, operation, rehearsal, runtime_package=None, *, qualified_runtime=None,
+           on_event=None, expected_selection=None, operation_id=None):
     manifest, source, wheel = candidate(bundle)
+    if qualified_runtime is not None:
+        if operation != 'update' or sys.platform != 'darwin' or platform.machine() != 'arm64':
+            raise ValueError('Runtime migration requires an existing macOS arm64 installation')
+        manifest = dict(manifest, runtime=qualified_runtime)
     system = {'darwin':'macos', 'linux':'linux'}.get(sys.platform)
     if manifest.get('target', 'macos-arm64') != f'{system}-{platform.machine()}':
         raise ValueError('The verified package is for another architecture')
-    validate_runtime(source, runtime_package or bundle/PACKAGE, home, rehearsal)
+    if qualified_runtime is not None and not rehearsal:
+        validate_paired_runtimes(home, source, qualified_runtime)
+    else:
+        validate_runtime(source, runtime_package or bundle/PACKAGE, home, rehearsal)
     if home.resolve(strict=False) != home:
         raise ValueError('Refusing to use a redirected installation directory')
     ancestor = next(parent for parent in home.parents if parent.is_dir())
@@ -402,6 +653,8 @@ def change(home, bundle, operation, rehearsal, runtime_package=None):
     storage(home)
     with lifecycle_lock(home):
         control = home/'active.json'
+        if expected_selection is not None and selection_snapshot(home) != expected_selection:
+            raise ValueError('The selected application or C09 receipt changed since qualification')
         if operation == 'install' and os.path.lexists(control):
             app, _, current = active(home)
             if current['sha256'] != manifest['sha256']:
@@ -411,7 +664,7 @@ def change(home, bundle, operation, rehearsal, runtime_package=None):
             print(f'Already installed: {app}')
             return
         if operation == 'update':
-            active(home)
+            current_app, _, _ = active(home)
         release = install_adapter(home, manifest, source)
         record_native_staging(home, manifest, bundle, source, rehearsal)
         adapter = release/'adapter'
@@ -427,14 +680,33 @@ def change(home, bundle, operation, rehearsal, runtime_package=None):
             check_adapter(adapter, manifest['adapter'])
             write_new(control, encoded({'app':str(app)}))
         else:
-            install_shortcut(home, adapter)
             updater = module(adapter/'tools/update_candidate.py')
-            host = updater.CandidateUpdates(control)
-            operation_id = 'delivery-' + uuid.uuid4().hex
+            options = {}
+            if qualified_runtime is not None:
+                options['runtime_ops'] = ReleaseRuntimeOps(home, adapter, current_app)
+            else:
+                install_shortcut(home, adapter)
+            host = updater.CandidateUpdates(control, **options)
+            operation_id = operation_id or 'delivery-' + uuid.uuid4().hex
             plan = host.prepare_update(wheel, app, manifest['sha256'], 'daily-local',
                                        digest(read(control, 65536, private=True)), operation_id)
-            result = host.apply(plan, host.authorize(plan),
-                                on_event=adapter_guard(adapter, manifest, control.name))
+            guard = adapter_guard(adapter, manifest, control.name)
+            def on_publication(phase, path):
+                guard(phase, path)
+                if phase == 'BEFORE_PUBLISH' and options:
+                    if options['runtime_ops'].boundary() != plan.describe()['runtime_boundary']:
+                        raise ValueError('Runtime boundary changed before publication')
+                    if path == 'candidate-update.json':
+                        install_shortcut(home, adapter, require_current=True)
+                        install_integration_entry(home, current_app, adapter, manifest)
+                        install_rollback_adapter(home, current_app, adapter, manifest)
+                if on_event is not None:
+                    on_event(phase, path)
+                if phase == 'BEFORE_PUBLISH' and options:
+                    guard(phase, path)
+                    if options['runtime_ops'].boundary(require_compatibility=True) != plan.describe()['runtime_boundary']:
+                        raise ValueError('Runtime boundary changed while preparing launchers')
+            result = host.apply(plan, host.authorize(plan), on_event=on_publication)
             if result['status'] != 'UPDATED':
                 raise ValueError(f'Update {result["status"]}; preserve the owned C09 journal')
         print(f'{operation.title()} complete: {manifest["version"]}')
@@ -444,10 +716,12 @@ def change(home, bundle, operation, rehearsal, runtime_package=None):
             print(f'Installed uninstaller: {home / "uninstall-lite"}. Select --preview or --confirm.')
 
 
-def rollback(home):
+def rollback(home, *, on_event=None, expected_selection=None, operation_id=None):
     storage(home)
     with lifecycle_lock(home):
         control = home/'active.json'
+        if expected_selection is not None and selection_snapshot(home) != expected_selection:
+            raise ValueError('The selected application or C09 receipt changed since qualification')
         receipt = document(home/'candidate-update.json', private=True)
         if receipt['kind'] != 'UPDATE':
             raise ValueError('The last operation has no retained update to roll back')
@@ -455,18 +729,58 @@ def rollback(home):
         check_adapter(adapter, manifest['adapter'])
         if 'tools/update_candidate.py' not in manifest['adapter']:
             raise ValueError('The previous release is missing its updater')
-        updater = module(adapter/'tools/update_candidate.py')
-        host = updater.CandidateUpdates(control)
+        _, current_adapter, current_manifest = active(home)
+        options = {}
+        if 'runtime' in current_manifest:
+            updater = module(current_adapter/'tools/update_candidate.py')
+            options['runtime_ops'] = ReleaseRuntimeOps(home, current_adapter, destination)
+            options['runtime_ops'].boundary(require_compatibility=True)
+            host = updater.CandidateUpdates(control, **options)
+        else:
+            updater = module(adapter/'tools/update_candidate.py')
+            host = updater.CandidateUpdates(control)
         plan = host.prepare_rollback(digest(read(control, 65536, private=True)),
-                                     'rollback-' + uuid.uuid4().hex, receipt['operation_id'])
+                                     operation_id or 'rollback-' + uuid.uuid4().hex, receipt['operation_id'])
         previous = plan.describe()['destination_app']
         if previous['app'] != str(destination) or previous['wheel_digest'] != manifest['sha256']:
             raise ValueError('The planned rollback destination differs from the verified release')
-        result = host.apply(plan, host.authorize(plan),
-                            on_event=adapter_guard(adapter, manifest, control.name))
+        guard = adapter_guard(adapter, manifest, control.name)
+        def on_publication(phase, path):
+            guard(phase, path)
+            if on_event is not None:
+                on_event(phase, path)
+            if phase == 'BEFORE_PUBLISH' and options:
+                guard(phase,path)
+                if options['runtime_ops'].boundary(require_compatibility=True) != plan.describe()['runtime_boundary']:
+                    raise ValueError('Runtime boundary changed before rollback publication')
+        result = host.apply(plan, host.authorize(plan), on_event=on_publication)
         if result['status'] != 'ROLLED_BACK':
             raise ValueError('Rollback incomplete; retain the C09 journal')
         print('Rollback complete.')
+
+
+def recover_runtime_update(home, operation_id, expected_receipt):
+    """Explicit local recovery. Refuse state other than the two journaled snapshots."""
+    storage(home, 1024**2)
+    with lifecycle_lock(home):
+        receipt_path = home/'candidate-update.json'
+        if digest(read(receipt_path, 262144, private=True)) != expected_receipt:
+            raise ValueError('Recovery receipt changed')
+        receipt = document(receipt_path, private=True)
+        a = Path(receipt['before_app']['app'])
+        b = Path(receipt['after_app']['app'])
+        _, _, ma = app_release(home, a)
+        _, _, mb = app_release(home, b)
+        if ('runtime' in ma) == ('runtime' in mb):
+            raise ValueError('Recovery requires exactly one versioned runtime')
+        controller, versioned = (b, a) if 'runtime' in ma else (a, b)
+        operator = versioned.parent/'adapter'
+        ops = ReleaseRuntimeOps(home, operator, controller)
+        ops.boundary(require_compatibility=True)
+        manifest = document(versioned.parent/'delivery.json', private=True)
+        check_adapter(operator, manifest['adapter'])
+        updater = module(operator/'tools/update_candidate.py')
+        return updater.reconcile_runtime_transition(home/'active.json', operation_id, expected_receipt, ops)
 
 
 def removal_plan(home):
@@ -657,6 +971,37 @@ def remove_manager_shortcut(home, releases):
             entry.unlink()
 
 
+def remove_registered_skills(home, releases):
+    """Retire only byte-exact owned skills, even if the selected app rolled back."""
+    path = home/'projects.json'
+    if not os.path.lexists(path):
+        return
+    for app, _ in releases:
+        _, adapter, manifest = app_release(home, app)
+        check_adapter(adapter, manifest['adapter'])
+        bridge = module(adapter/'tools/codex_project.py')
+        if not hasattr(bridge, 'sync_native_skill'):
+            continue
+        registry = module(adapter/'tools/project_registry.py')
+        try:
+            module(adapter/'tools/daily.py').admit(app)
+            rows = registry.Registry(path).read()
+        except (OSError,ValueError,ImportError):
+            print('Project skill cleanup could not read the existing registry.',file=sys.stderr)
+            return
+        outcomes = {}
+        for row in rows:
+            if row['mode'] != 'native':
+                continue
+            try:
+                status = bridge.sync_native_skill(registry.assert_root(row),False)
+            except (OSError,ValueError):
+                status = 'UNAVAILABLE'
+            outcomes[status] = outcomes.get(status,0) + 1
+        print('Project skill cleanup: '+json.dumps(outcomes,sort_keys=True))
+        return
+
+
 def uninstall(home, *, expected=None, data=None, expected_staging=None):
     with lifecycle_lock(home), lifecycle_lock(home, usage=True):
         require_idle_installation(home)
@@ -680,6 +1025,7 @@ def uninstall(home, *, expected=None, data=None, expected_staging=None):
             record = document(receipt, private=True)
             if not isinstance(record, dict) or record.get('kind') not in ('UPDATE', 'ROLLBACK'):
                 raise ValueError('Unrecognized update record. Inspect the installation before removal.')
+        remove_registered_skills(home,releases)
         # Stop new managed launches while owned payloads are removed.
         if selected is not None:
             control.rename(home/('removed-selection-'+uuid.uuid4().hex+'.json'))
@@ -741,8 +1087,17 @@ def uninstall_flow(home, *, interactive=False):
     uninstall(home, expected=plan, data=data, expected_staging=[entry[2:] for entry in staging])
 
 
-def run_adapter(adapter, args):
-    return subprocess.call([sys.executable,*STARTUP,str(adapter/'tools/daily.py'),*args])
+def release_runtime(adapter):
+    path = adapter/'tools/runtime_selection.py'
+    if not path.is_file():
+        return sys.executable
+    return module(path).executable(adapter.parent/'app')
+
+
+def run_adapter(adapter, args, *, env=None, entry='daily.py', inherited_fds=()):
+    runtime = release_runtime(adapter)
+    options = {'pass_fds': inherited_fds} if inherited_fds else {}
+    return subprocess.call([runtime,*STARTUP,str(adapter/'tools'/entry),*args], env=env, **options)
 
 
 def projects(home, args):
@@ -821,7 +1176,11 @@ def dashboard_profile(row, registry, bridge, version):
                 mcp_configuration=configuration,memory=memory)
 
 
-def dashboard(home, args):
+def dashboard(home, args, *, inherited_fds=()):
+    if not inherited_fds:
+        private_directory(home)
+        with lifecycle_lock(home,shared=True) as update, lifecycle_lock(home,dashboard_writer=True) as writer:
+            return dashboard(home,args,inherited_fds=(update,writer))
     if any(a.split('=',1)[0] in ('--project-roots','--project-profiles','--session-log','--html','--refresh','--history-index','--archived-log-root','--resource-inventory') for a in args):
         raise ValueError('Dashboard input projects and output path are scoped to this installation')
     app, adapter, manifest = active(home)
@@ -856,9 +1215,10 @@ def dashboard(home, args):
             pass
         report=home/'Performance Dashboard.html'
         before=report.lstat() if report.exists() else None
+        options={'inherited_fds': inherited_fds} if inherited_fds else {}
         code=run_adapter(adapter,['monitor','--project-roots',str(roots_file),'--project-profiles',str(profiles_file),
                                   '--html',str(report),*inventory_args,
-                                  *(['--refresh'] if before is not None else []),*args])
+                                  *(['--refresh'] if before is not None else []),*args],**options)
     if code not in (0,2):
         return code
     try:
@@ -900,6 +1260,26 @@ def open_native_codex(home):
     return subprocess.call([executable,'-c',override],env=dict(os.environ,AREXON_NATIVE_ONLY='1'))
 
 
+def admit_enrollment_controller(home, selected_manifest):
+    """Use the verified legacy payload for control-plane filesystem operations."""
+    for release in private_directory(home/'versions').iterdir():
+        if not re.fullmatch(r'[a-f0-9]{64}', release.name):
+            continue
+        compatibility = release/'compatibility/binding.json'
+        if not os.path.lexists(compatibility):
+            continue
+        binding = document(compatibility, private=True)
+        if binding.get('source_release') != selected_manifest['sha256']:
+            continue
+        app, adapter, manifest = app_release(home, release/'app')
+        check_adapter(adapter, manifest['adapter'])
+        if release_runtime(adapter) != sys.executable:
+            continue
+        module(adapter/'tools/daily.py').admit(app)
+        return
+    raise ValueError('The retained enrollment controller is unavailable')
+
+
 def automatic_adapter(home, releases=()):
     for application in (None,*(row[0] for row in releases)):
         try:
@@ -910,7 +1290,12 @@ def automatic_adapter(home, releases=()):
                 check_adapter(adapter,manifest['adapter'])
             if 'tools/automatic_codex.py' not in manifest['adapter']:
                 continue
-            module(adapter/'tools/daily.py').admit(app)
+            runtime = release_runtime(adapter)
+            if runtime == sys.executable:
+                module(adapter/'tools/daily.py').admit(app)
+            else:
+                module(adapter/'tools/lifecycle.py').verify_startup(app, manifest['version'], runtime=runtime)
+                admit_enrollment_controller(home, manifest)
             return module(adapter/'tools/automatic_codex.py'),adapter
         except (OSError,ValueError):
             continue
@@ -930,6 +1315,8 @@ def configure_automatic(home, *, enabled):
                 raise ValueError('The installed Codex entry differs from its verified copy')
         helper.configure(home,sys.modules[__name__],native_codex(home,adapter) if enabled else None,
                          enabled=enabled)
+        if not enabled:
+            remove_registered_skills(home,removal_plan(home)[1])
     if enabled:
         print('Automatic AreXoN enrollment is enabled. Open a new terminal to use it. Keep native Codex trust decisions.')
     else:

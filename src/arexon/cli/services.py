@@ -32,16 +32,17 @@ def _text(maximum=16000):return dict(type='string',minLength=1,maxLength=maximum
 def _list(maximum=64,width=128):return dict(type='array',items=_text(width),maxItems=maximum)
 
 
-def _private_child(root,name,adapter):
+def _private_child(root,name,adapter,*,create=True):
     """Fixed private names with the existing all-component C02 root admission."""
     from arexon.policies import TrustedOperation
     from arexon.cli.local import ACTOR,POLICY,CONFIG
     root=Path(root).absolute();project=adapter._catalog_project(root)
-    key=('state.create',project['root_id'],identity(dict(purpose='owned-service-state-directory',name=name)))
+    key=('state.create' if create else 'state.read',project['root_id'],identity(dict(purpose='owned-service-state-directory',name=name)))
     with TrustedOperation(project=project,root=root,actor=ACTOR,grants=[key],host_ceiling=[key],policy_digest=POLICY,config_digest=CONFIG,deadline_ms=30000) as op:
         cap=op.authorize(*key);op.require(cap,*key)
-        try:os.mkdir(name,mode=0o700,dir_fd=op._root_fd)
-        except FileExistsError:pass
+        if create:
+            try:os.mkdir(name,mode=0o700,dir_fd=op._root_fd)
+            except FileExistsError:pass
         child=os.open(name,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=op._root_fd)
         try:
             info=os.fstat(child)
@@ -109,7 +110,7 @@ class ProjectServices:
             end -= 1
         raise ValueError('Context page metadata exceeds the wire limit')
 
-    def memory(self,args,ctx):
+    def memory(self,args,ctx,*,read_only=False):
         from arexon.cli.local import ACTOR,POLICY,CONFIG
         ctx.check_cancelled();sources=args.get('sources',[])
         operation=args['operation']
@@ -117,11 +118,18 @@ class ProjectServices:
                 'remember':['entry_id','text'],'forget':['entry_id']}
         if operation not in needed or any(key not in args for key in needed[operation]):raise ValueError('Missing operation-specific memory fields')
         if type(sources) is not list or not 1<=len(sources)<=64:raise ValueError('Explicit current source ceiling required')
+        if read_only and operation not in ('search_relevant','recall_many'):
+            raise ValueError('Read-only memory admits only citation-checked search and recall')
         fact_sources=args.get('fact_sources',sources)
         if 'fact_sources' in args and (operation!='remember' or type(fact_sources) is not list
                 or not fact_sources or any(path not in sources for path in fact_sources)):
             raise ValueError('Fact citations require remember and must use the explicit source scope')
-        private=_private_child(self.root,'.arexon-session',self.adapter);state=_private_child(private,'memory',self.adapter)
+        try:
+            private=_private_child(self.root,'.arexon-session',self.adapter,create=not read_only)
+            state=_private_child(private,'memory',self.adapter,create=not read_only)
+        except FileNotFoundError:
+            if not read_only:raise
+            return dict(status='NO_MEMORY',entries=[],cited_sources={},invalidated_entry_ids=[])
         project=self.adapter._catalog_project(self.root);scope=identity(dict(project=project['project_id'],purpose='explicit-workspace-facts-v1',policy=POLICY,owner=ACTOR))
         memory=WorkspaceMemory(project,self.root,state,owner=ACTOR,permission_scope=scope,source_paths=sources,actor=ACTOR,policy_digest=POLICY,config_digest=CONFIG)
         if operation=='search':return memory.search(args['query'],limit=args.get('limit',5))
@@ -145,6 +153,14 @@ class ProjectServices:
         context=_object(dict(operation=dict(type='string',enum=['read','release']),job_id=_text(64),context_digest=_text(80),offset=dict(type='integer',minimum=0),count=dict(type='integer',minimum=1,maximum=3)),['job_id','context_digest'])
         tools=[RegisteredTool('arexon_catalog','Inspect only relevant paged native resource metadata; never load the whole instruction library.',catalog,self.catalog),RegisteredTool('arexon_prepare','Prepare task-bound selected guidance; may initialize/import owned project guidance. Does not execute the task or launch roles.',prepare,self.prepare),RegisteredTool('arexon_context','Read every original context frame in order; fresh source hashes checked on each call.',context,self.context),self.memory_tool()]
         return MCPServer(tools,[],client_id='local-codex-project',allowed_tools=[t.name for t in tools],instructions=INSTRUCTIONS)
+
+    def memory_read_tool(self):
+        def read(args,ctx):
+            return self.memory(args,ctx,read_only=True)
+        schema=_object(dict(operation=dict(type='string',enum=['search_relevant','recall_many']),
+            sources=_list(width=1024),query=_text(4096),entry_ids=_list(8),
+            limit=dict(type='integer',minimum=1,maximum=10)),['operation','sources'])
+        return RegisteredTool('arexon_memory_read','Read only current cited project decisions. Search by relevance or recall known fact IDs. Stale values are omitted.',schema,read,read_only=True)
 
     def memory_tool(self):
         memory=_object(dict(operation=dict(type='string',enum=['search','search_relevant','recall','recall_many','remember','forget']),sources=_list(width=1024),fact_sources=_list(width=1024),query=_text(4096),entry_id=_text(128),entry_ids=_list(8),text=_text(65536),parents=_list(),limit=dict(type='integer',minimum=1,maximum=20)),['operation','sources'])

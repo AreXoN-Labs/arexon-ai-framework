@@ -226,6 +226,11 @@ def _observe(source, roots, monitor, observer):
     selected['mcp_details']=[{key:item.get(key) for key in ('tool','outcome','mode','selected_resources','shortlisted_resources',
                'selected_resource_count','memory_operation','text_bytes','mcp_wall_ms','memory_wall_ms','memory_matches','memory_stale','memory_cache_hit')}
                for item in row['mcp_observations']]
+    # Keep the existing persisted PI07 schema readable after rollback.
+    # The source log retains the concrete tool name, and the index retains its operation.
+    for item in selected['mcp_details']:
+        if item['tool']=='arexon_memory_read':
+            item['tool']='arexon_memory'
     raw=json.dumps(selected,separators=(',',':'),ensure_ascii=True,allow_nan=False)
     if len(raw)>ROW_LIMIT:
         selected.pop('mcp_details')

@@ -72,6 +72,45 @@ class CandidateUpdateTests(unittest.TestCase):
         plan = self.plan(**kwargs)
         return self.host.apply(plan, self.host.authorize(plan))
 
+    def test_runtime_boundary_change_rejects_live_plan_without_a_switch(self):
+        class RuntimeWitness:
+            marker = 'qualified'
+            def boundary(inner):
+                return inner.marker
+            def verify(inner, app, profile):
+                lifecycle, bootstrap = self.tool._helpers()
+                return self.tool._admit(app,lifecycle,bootstrap,profile=profile)
+            def install(inner, *args):
+                self.fail('Changed runtime must not install a wheel')
+        runtime = RuntimeWitness()
+        self.host = self.tool.CandidateUpdates(self.config,runtime_ops=runtime)
+        plan = self.plan()
+        authorization = self.host.authorize(plan)
+        runtime.marker = 'changed'
+        with self.assertRaisesRegex(self.tool.UpdateError,'RUNTIME_BOUNDARY_DRIFT'):
+            self.host.apply(plan,authorization)
+        self.assertEqual(self.config.read_bytes(),self.original)
+        self.assertFalse(self.target.exists())
+
+    def test_runtime_reuse_refuses_retained_application_of_another_wheel(self):
+        class RuntimeWitness:
+            def boundary(inner):
+                return 'qualified'
+            def verify(inner, app, profile):
+                lifecycle, bootstrap = self.tool._helpers()
+                return self.tool._admit(app,lifecycle,bootstrap,profile=profile)
+        lifecycle, _ = self.tool._helpers()
+        current = self.base/'current-app'
+        lifecycle.install(self.wheel,current,self.pin,profile=self.profile)
+        self.original = json.dumps({'app':str(current)},indent=2).encode()
+        self.config.write_bytes(self.original)
+        old = (self.app/'.arexon-admission.json').read_bytes()
+        self.host = self.tool.CandidateUpdates(self.config,runtime_ops=RuntimeWitness())
+        with self.assertRaisesRegex(self.tool.UpdateError,'ARTIFACT_DRIFT'):
+            self.plan(target=self.app)
+        self.assertEqual(self.config.read_bytes(),self.original)
+        self.assertEqual((self.app/'.arexon-admission.json').read_bytes(),old)
+
     def test_distribution_preflight_reports_exact_wheel_and_never_installs(self):
         lifecycle, _ = self.tool._helpers()
         before = set(self.base.iterdir())

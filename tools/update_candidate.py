@@ -167,12 +167,14 @@ def _config(raw, bootstrap):
     return value
 
 
-def _admit(app, lifecycle, bootstrap, *, profile=None, expected=None):
+def _admit(app, lifecycle, bootstrap, *, profile=None, expected=None, runtime_ops=None):
     """Real existing C09 admission, never an identity-only substitute."""
     app = _path(app)
     _need(_read(app / 'arexon_bootstrap.py', 1048576) ==
           _read(REPO / 'src/arexon_bootstrap.py', 1048576), 'BOOTSTRAP_DRIFT')
-    bootstrap.admitted_load(app)
+    verified = runtime_ops.verify(app, profile) if runtime_ops is not None else None
+    if runtime_ops is None:
+        bootstrap.admitted_load(app)
     admission_raw = _read(app / '.arexon-admission.json', 1048576)
     receipt_raw = _read(app / '.arexon-receipt.json', 1048576)
     admission = bootstrap.strict_json(admission_raw)
@@ -187,6 +189,8 @@ def _admit(app, lifecycle, bootstrap, *, profile=None, expected=None):
     result = dict(app=str(app), root=[info.st_dev, info.st_ino],
                   admission_digest=_hash(admission_raw), receipt_digest=_hash(receipt_raw),
                   wheel_digest=admission['wheel_digest'])
+    if runtime_ops is not None:
+        _need(result == verified, 'RUNTIME_RESULT_DRIFT')
     if expected is not None:
         _need(result == expected, 'APP_DRIFT')
     return result
@@ -274,12 +278,12 @@ def _completed(manager, record, record_raw, before, after):
           manager._observe(RECEIPT) == record_raw, 'OWNER_EDIT_CONFLICT')
 
 
-def _session(config, lifecycle, bootstrap):
+def _session(config, lifecycle, bootstrap, *, runtime_ops=None):
     config = _path(config)
     _need(config.name not in (RECEIPT, '.arexon-operations'), 'INVALID_CONFIG')
     raw = _control_read(config)
     value = _config(raw, bootstrap)
-    current = _admit(value['app'], lifecycle, bootstrap)
+    current = _admit(value['app'], lifecycle, bootstrap, runtime_ops=runtime_ops)
     if os.name == 'nt':
         manager = _windows().Session(config)
         try:
@@ -310,7 +314,7 @@ def _session(config, lifecycle, bootstrap):
 
 
 def _publish(manager, Change, config, before, after, before_app, after_app,
-             previous_raw, operation_id, request, kind, source_update_id, *, on_event=None):
+             previous_raw, operation_id, request, kind, source_update_id, *, on_event=None, runtime_ops=None):
     record = dict(format='arexon-candidate-switch-1', operation_id=operation_id,
                   kind=kind, config_name=config.name, root=list(manager._root_id),
                   request_digest=request, previous_receipt_digest=_hash(previous_raw),
@@ -328,6 +332,8 @@ def _publish(manager, Change, config, before, after, before_app, after_app,
                     automatic_replay=False,
                     file_operation={'status':'APPLIED', 'atomicity':'SINGLE_NTFS_SELECTOR'})
     manager._event = on_event  # Trusted host fault/observation callback, never imported JSON.
+    if runtime_ops is not None:
+        runtime_ops.use_atomic_selector(manager, config.name)
     plan = manager.plan(operation_id, [Change(RECEIPT, previous_raw, encoded),
                         Change(config.name, before, after)],
                         publication_order=[RECEIPT, config.name])
@@ -347,7 +353,8 @@ def _partial(operation_id, target=None):
 
 
 def _update(config, wheel, new_target, wheel_sha256, profile, expected_config_sha256,
-           operation_id, *, expected_current, expected_adapter, expected_publication=None, on_event=None):
+           operation_id, *, expected_current, expected_adapter, expected_publication=None,
+           on_event=None, runtime_ops=None, retained=None):
     """Install a pinned closed wheel into a NEW target, admit, then switch config."""
     _operation_id(operation_id); _digest(wheel_sha256); _digest(expected_config_sha256)
     _need(on_event is None or callable(on_event))
@@ -358,7 +365,7 @@ def _update(config, wheel, new_target, wheel_sha256, profile, expected_config_sh
     _need(_hash(_read(wheel, 8388608)) == wheel_sha256, 'ARTIFACT_DRIFT')
     request = _hash(_raw(dict(kind='UPDATE', wheel=str(wheel), target=str(new_target),
         wheel_sha256=wheel_sha256, profile=profile, expected_config_sha256=expected_config_sha256)))
-    session = _session(config, lifecycle, bootstrap)
+    session = _session(config, lifecycle, bootstrap, runtime_ops=runtime_ops)
     manager, Change, config, before, value, current, previous_raw, previous = session
     try:
         if os.name == 'nt':
@@ -366,7 +373,7 @@ def _update(config, wheel, new_target, wheel_sha256, profile, expected_config_sh
         _need(current == expected_current, 'APP_DRIFT')
         if previous is not None and previous['operation_id'] == operation_id:
             _need(previous['kind'] == 'UPDATE' and previous['request_digest'] == request, 'OPERATION_CONFLICT')
-            _admit(previous['before_app']['app'], lifecycle, bootstrap, expected=previous['before_app'])
+            _admit(previous['before_app']['app'], lifecycle, bootstrap, expected=previous['before_app'], runtime_ops=runtime_ops)
             return dict(status='UNCHANGED', operation_id=operation_id, config_digest=_hash(before),
                         automatic_replay=False)
         _need(_hash(before) == expected_config_sha256, 'CONFIG_PRECONDITION_FAILED')
@@ -377,17 +384,27 @@ def _update(config, wheel, new_target, wheel_sha256, profile, expected_config_sh
         _need(not (config.parent / '.arexon-operations' / operation_id).exists(), 'ALREADY_RECORDED')
         installed = False
         try:
-            receipt = lifecycle.install(wheel, new_target, wheel_sha256, profile=profile)
-            installed = True
-            candidate = _admit(new_target, lifecycle, bootstrap, profile=profile)
-            lifecycle.verify_startup(new_target, receipt['application_version'])
+            if runtime_ops is None:
+                receipt = lifecycle.install(wheel, new_target, wheel_sha256, profile=profile)
+                installed = True
+                candidate = _admit(new_target, lifecycle, bootstrap, profile=profile)
+                lifecycle.verify_startup(new_target, receipt['application_version'])
+            else:
+                if retained is None:
+                    runtime_ops.install(wheel, new_target, wheel_sha256, profile)
+                    installed = True
+                if on_event is not None:
+                    on_event('BEFORE_RUNTIME_VERIFY', config.name)
+                candidate = _admit(new_target, lifecycle, bootstrap, profile=profile,
+                                   expected=retained, runtime_ops=runtime_ops)
+                _need(candidate['wheel_digest'] == wheel_sha256, 'ARTIFACT_DRIFT')
             # Reacquire the previous application too, before committing either pointer.
-            _admit(current['app'], lifecycle, bootstrap, expected=current)
+            _admit(current['app'], lifecycle, bootstrap, expected=current, runtime_ops=runtime_ops)
             _check_adapter(lifecycle, profile, expected_adapter)
             after = _raw(dict(value, app=str(new_target)))
             _need(len(after) <= LIMIT, 'CONFIG_LIMIT')
             return _publish(manager, Change, config, before, after, current, candidate,
-                            previous_raw, operation_id, request, 'UPDATE', None, on_event=on_event)
+                            previous_raw, operation_id, request, 'UPDATE', None, on_event=on_event, runtime_ops=runtime_ops)
         except Exception:
             # A newly present target means installation/publication effects may
             # exist. Never describe that as a validation-only/no-effect denial.
@@ -399,14 +416,14 @@ def _update(config, wheel, new_target, wheel_sha256, profile, expected_config_sh
 
 
 def _rollback(config, expected_config_sha256, operation_id, update_operation_id, *,
-              expected_current, expected_destination, expected_publication=None, on_event=None):
+              expected_current, expected_destination, expected_publication=None, on_event=None, runtime_ops=None):
     """Explicit latest known previous app only; no uninstall, service or state replay."""
     _operation_id(operation_id); _operation_id(update_operation_id); _digest(expected_config_sha256)
     _need(on_event is None or callable(on_event))
     lifecycle, bootstrap = _helpers()
     request = _hash(_raw(dict(kind='ROLLBACK', update_operation_id=update_operation_id,
                              expected_config_sha256=expected_config_sha256)))
-    session = _session(config, lifecycle, bootstrap)
+    session = _session(config, lifecycle, bootstrap, runtime_ops=runtime_ops)
     manager, Change, config, before, value, current, previous_raw, previous = session
     try:
         if os.name == 'nt':
@@ -421,25 +438,93 @@ def _rollback(config, expected_config_sha256, operation_id, update_operation_id,
         _need(previous is not None and previous['kind'] == 'UPDATE' and
               previous['operation_id'] == update_operation_id, 'NO_KNOWN_PREVIOUS_APP')
         destination = _admit(previous['before_app']['app'], lifecycle, bootstrap,
-                             expected=previous['before_app'])
+                             expected=previous['before_app'], runtime_ops=runtime_ops)
         _need(destination == expected_destination, 'APP_DRIFT')
         after = base64.b64decode(previous['before_config'], validate=True)
         try:
             return _publish(manager, Change, config, before, after, current, destination,
                             previous_raw, operation_id, request, 'ROLLBACK', update_operation_id,
-                            on_event=on_event)
+                            on_event=on_event, runtime_ops=runtime_ops)
         except Exception:
             return _partial(operation_id)
     finally:
         manager.close()
 
 
-def inspect(config):
+def reconcile_runtime_transition(config, operation_id, expected_receipt, runtime_ops):
+    """Reconcile a witnessed, exact C09 publication under the delivery lock."""
+    _operation_id(operation_id)
+    _digest(expected_receipt)
+    config = _path(config)
+    lifecycle, bootstrap = _helpers()
+    from arexon.workflows.operations import _read as journal_read
+    Change, OwnedChanges = _classes()
+    with OwnedChanges(str(config.parent), OWNER, max_bytes=8 * LIMIT) as manager:
+        raw = manager._observe(RECEIPT)
+        _need(raw is not None and _hash(raw) == expected_receipt, 'RECEIPT_DRIFT')
+        record, before, after = _record(raw, bootstrap, config, manager)
+        _need(record['operation_id'] == operation_id, 'RECEIPT_DRIFT')
+        active = manager._observe(config.name)
+        _need(active in (before, after), 'OWNER_EDIT_CONFLICT')
+        for side in ('before_app', 'after_app'):
+            _admit(record[side]['app'], lifecycle, bootstrap, expected=record[side], runtime_ops=runtime_ops)
+        scope = SimpleNamespace(operation_id=operation_id)
+        with manager._journal(scope, create=False) as journal:
+            previous = journal_read(journal, 'owned-before-0', 4 * LIMIT)
+            previous_pin = record['previous_receipt_digest']
+            if previous is None and previous_pin is not None:
+                staged = journal_read(journal, 'after-0', 4 * LIMIT)
+                if _hash(staged) == previous_pin:
+                    os.rename('after-0', 'owned-before-0', src_dir_fd=journal, dst_dir_fd=journal)
+                    os.fsync(journal)
+                    previous = staged
+            _need(_hash(previous) == previous_pin, 'RECEIPT_DRIFT')
+        plan = manager.plan(operation_id, [Change(RECEIPT, previous, raw), Change(config.name, before, after)],
+                            recovery=True, publication_order=[RECEIPT, config.name])
+        runtime_ops.use_atomic_selector(manager, config.name)
+        if active == before:
+            with manager._journal(plan, create=False) as journal:
+                receipt = manager._load(journal, plan)
+                _need(receipt['status'] in ('STAGED','PARTIAL') and
+                      receipt['files'][0]['state'] in ('APPLYING','APPLIED') and
+                      receipt['files'][1]['state'] in ('PENDING','APPLYING'), 'PARTIAL_RECONCILE_REQUIRED')
+                _need(manager._observe(config.name) == before and manager._observe(RECEIPT) == raw,
+                      'OWNER_EDIT_CONFLICT')
+                if receipt['files'][0]['state'] == 'APPLYING':
+                    receipt['files'][0]['state'] = 'APPLIED'
+                    manager._save(journal, receipt)
+            return manager.rollback(plan)['status']
+        with manager._journal(plan, create=False) as journal:
+            receipt = manager._load(journal, plan)
+            _need(receipt['status'] in ('STAGED', 'PARTIAL', 'APPLIED') and
+                  receipt['files'][0]['state'] == 'APPLIED' and
+                  receipt['files'][1]['state'] in ('APPLYING', 'APPLIED'), 'PARTIAL_RECONCILE_REQUIRED')
+            # A stopped exchange may leave the original inode at the staged
+            # name. Account for it without replaying the selector switch.
+            backup = journal_read(journal, 'owned-before-1', LIMIT)
+            if backup is None:
+                staged = journal_read(journal, 'after-1', LIMIT)
+                _need(staged == before, 'PARTIAL_RECONCILE_REQUIRED')
+                os.rename('after-1', 'owned-before-1', src_dir_fd=journal, dst_dir_fd=journal)
+                os.fsync(journal)
+                backup = staged
+            _need(backup == before and manager._observe(config.name) == after and
+                  manager._observe(RECEIPT) == raw, 'OWNER_EDIT_CONFLICT')
+            if receipt['status'] != 'APPLIED':
+                _need('journal_status' not in receipt, 'PARTIAL_RECONCILE_REQUIRED')
+                os.fsync(manager._fd)
+                receipt['files'][1]['state'] = 'APPLIED'
+                receipt.update(status='APPLIED', error=None)
+                manager._save(journal, receipt)
+            return 'APPLIED'
+
+
+def inspect(config, *, runtime_ops=None):
     """Read-only exact local status; uncertainty is diagnostic, never replay."""
     lifecycle, bootstrap = _helpers()
     config = _path(config)
     try:
-        session = _session(config, lifecycle, bootstrap)
+        session = _session(config, lifecycle, bootstrap, runtime_ops=runtime_ops)
         manager, _, _, raw, _, current, _, previous = session
         try:
             return dict(status='VERIFIED' if previous else 'BASELINE', config_digest=_hash(raw),
@@ -489,7 +574,9 @@ class CandidateUpdates:
     Configuration/receipt/model JSON cannot construct a usable approval. The host
     reviews describe() and applies its existing owner authorization to exact data.
     """
-    def __init__(self, config):
+    def __init__(self, config, *, runtime_ops=None):
+        _need(runtime_ops is None or os.name != 'nt', 'UNSUPPORTED_RUNTIME_TRANSITION')
+        self.runtime_ops = runtime_ops
         self.config = _path(config)
         self._binding = object()
         self._plans = {}
@@ -499,9 +586,11 @@ class CandidateUpdates:
         raise TypeError('Candidate update host cannot be serialized')
 
     def discover(self):
-        return inspect(self.config)
+        return inspect(self.config, runtime_ops=self.runtime_ops)
 
     def _plan(self, kind, arguments, description, snapshot, manager):
+        if self.runtime_ops is not None:
+            description['runtime_boundary'] = self.runtime_ops.boundary()
         _need(len(self._plans) < 16, 'PLAN_LIMIT')
         _need(_control_read(self.config) == snapshot, 'CONTROL_DRIFT')
         plan = CandidatePlan(kind, description['operation_id'], str(self.config),
@@ -523,9 +612,10 @@ class CandidateUpdates:
         _need(_hash(_read(wheel, 8388608)) == wheel_sha256, 'ARTIFACT_DRIFT')
         # Validates exact payload, metadata and RECORD without installation.
         data = lifecycle.read_wheel(wheel, wheel_sha256, profile=profile, allow_previous=True)
-        session = _session(self.config, lifecycle, bootstrap)
+        session = _session(self.config, lifecycle, bootstrap, runtime_ops=self.runtime_ops)
         manager, _, _, raw, _, current, _, previous = session
         try:
+            retained = None
             repeated = previous is not None and previous['operation_id'] == operation_id
             if repeated:
                 request = _hash(_raw(dict(kind='UPDATE', wheel=str(wheel), target=str(new_target),
@@ -536,7 +626,12 @@ class CandidateUpdates:
                 version = lifecycle.wheel_version(data, profile, allow_previous=True)
                 _need(lifecycle.supported_version(profile, version), 'HISTORICAL_WHEEL_REQUIRES_ROLLBACK')
                 _need(_hash(raw) == expected_config_sha256, 'CONFIG_PRECONDITION_FAILED')
-                lifecycle.new_target(new_target)
+                if self.runtime_ops is not None and new_target.exists():
+                    retained = _admit(new_target, lifecycle, bootstrap, profile=profile,
+                                      runtime_ops=self.runtime_ops)
+                    _need(retained['wheel_digest'] == wheel_sha256, 'ARTIFACT_DRIFT')
+                else:
+                    lifecycle.new_target(new_target)
                 _need(not new_target.is_relative_to(self.config.parent / '.arexon-operations') and
                       not self.config.parent.is_relative_to(new_target) and
                       not new_target.is_relative_to(Path(current['app'])), 'TARGET_CONFLICT')
@@ -545,6 +640,7 @@ class CandidateUpdates:
             return self._plan('UPDATE', arguments, dict(kind='UPDATE', operation_id=operation_id,
                 wheel=str(wheel), wheel_digest=wheel_sha256, payload_profile=profile,
                 new_target=str(new_target), current_app=current, adapter=adapter,
+                **({'retained': retained} if self.runtime_ops is not None else {}),
                 config_root=list(manager._root_id),
                 target_parent=list(_directory_identity(new_target.parent)),
                 current_config_digest=_hash(raw), expected_config_digest=expected_config_sha256,
@@ -555,7 +651,7 @@ class CandidateUpdates:
     def prepare_rollback(self, expected_config_sha256, operation_id, update_operation_id):
         _operation_id(operation_id); _operation_id(update_operation_id); _digest(expected_config_sha256)
         lifecycle, bootstrap = _helpers()
-        session = _session(self.config, lifecycle, bootstrap)
+        session = _session(self.config, lifecycle, bootstrap, runtime_ops=self.runtime_ops)
         manager, _, _, raw, _, current, _, previous = session
         try:
             repeated = previous is not None and previous['operation_id'] == operation_id
@@ -570,7 +666,7 @@ class CandidateUpdates:
                 _need(previous is not None and previous['kind'] == 'UPDATE' and
                       previous['operation_id'] == update_operation_id, 'NO_KNOWN_PREVIOUS_APP')
                 destination = _admit(previous['before_app']['app'], lifecycle, bootstrap,
-                                     expected=previous['before_app'])
+                                     expected=previous['before_app'], runtime_ops=self.runtime_ops)
             return self._plan('ROLLBACK', (expected_config_sha256, operation_id, update_operation_id),
                 dict(kind='ROLLBACK', operation_id=operation_id, source_update_id=update_operation_id,
                      current_app=current, destination_app=destination,
@@ -602,17 +698,19 @@ class CandidateUpdates:
         self._plans.pop(id(plan))
         _need(_directory_identity(self.config.parent) == plan.config_root, 'CONFIG_ROOT_DRIFT')
         _need(_control_read(self.config) == plan.snapshot, 'CONFIG_PRECONDITION_FAILED')
+        if self.runtime_ops is not None:
+            _need(plan.describe()['runtime_boundary'] == self.runtime_ops.boundary(), 'RUNTIME_BOUNDARY_DRIFT')
         if plan.kind == 'UPDATE':
             _need(_directory_identity(Path(plan.arguments[1]).parent) == plan.target_parent,
                   'TARGET_PARENT_DRIFT')
             return _update(plan.config, *plan.arguments,
                            expected_current=plan.describe()['current_app'],
                            expected_adapter=plan.describe()['adapter'], expected_publication=plan.publication,
-                           on_event=on_event)
+                           on_event=on_event, runtime_ops=self.runtime_ops, retained=plan.describe().get('retained'))
         description = plan.describe()
         return _rollback(plan.config, *plan.arguments, expected_current=description['current_app'],
                          expected_destination=description['destination_app'], expected_publication=plan.publication,
-                         on_event=on_event)
+                         on_event=on_event, runtime_ops=self.runtime_ops)
 
 
 def main():

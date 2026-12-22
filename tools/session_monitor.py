@@ -159,8 +159,8 @@ def _mcp_measurement(item, turn, success):
    if match:
     mode=match[1]
  arguments=item.get('arguments')
- operation=arguments.get('operation') if type(arguments) is dict and item.get('tool')=='arexon_memory' else None
- memory=metadata.get('memory') if item.get('tool')=='arexon_memory' else None
+ operation=arguments.get('operation') if type(arguments) is dict and item.get('tool') in ('arexon_memory','arexon_memory_read') else None
+ memory=metadata.get('memory') if item.get('tool') in ('arexon_memory','arexon_memory_read') else None
  memory=memory if type(memory) is dict else {}
  if operation is None:operation=memory.get('operation')
  operation=operation if type(operation) is str and operation in _MEMORY_OPERATIONS else None
@@ -228,6 +228,7 @@ class SessionMonitor:
   self.completed_items_observed=False;self.mcp_success_ids=set();self.mcp_success_times={};self.mcp_failure_ids=set()
   self.mcp_started_ids=set();self.mcp_request_ids=set()
   self.memory_recall_scopes={}
+  self.gateway_read_bytes={}
   self.daily_usage=DailyUsage() if metrics_only else None
   self.completed_turns=set();self.completed_turn_ms={};self.anonymous_completion=False;self.conflicting_duration=False
   self.first_pin=None;self.last_pin=None;self.models=set();self.turns=set();self.first_time=None;self.last_time=None;self.prompt_pins=set();self.instruction_pins=set();self.setting_pins=[];self.efforts=set();self.session_identity=None;self.children=set();self.own_start=None;self.own_started=False;self.last_ordinal=None
@@ -280,9 +281,9 @@ class SessionMonitor:
     if type(call_id) is str and 0<len(call_id)<=256:
      self.tool_calls.add(call_id)
      name=p.get('name')
-     if name in ('mcp__arexon_lite__arexon_support','mcp__arexon_lite__arexon_memory'):
+     if name in ('mcp__arexon_lite__arexon_support','mcp__arexon_lite__arexon_memory','mcp__arexon_lite__arexon_memory_read'):
       self.mcp_request_ids.add(call_id)
-     if type(name) is str and (name=='arexon_memory' or name.endswith('__arexon_memory')):
+     if type(name) is str and (name in ('arexon_memory','arexon_memory_read') or name.endswith(('__arexon_memory','__arexon_memory_read'))):
       self.observed_memory_calls.add(call_id)
      if type(name) is str and (name=='spawn_agent' or name.endswith('__spawn_agent')):
       arguments=p.get('arguments')
@@ -291,6 +292,10 @@ class SessionMonitor:
        except (ValueError, RecursionError): role=None
        if type(role) is dict and role.get('agent_type') in ('arexon_reviewer','reviewer'):
         self.review_requests.add(call_id)
+   if (not self.metrics_only and kind=='response_item'
+       and p.get('type') in ('function_call_output','custom_tool_call_output')
+       and len(self.gateway_read_bytes)<32):
+    self._observe_gateway_output(p)
    if kind=='event_msg' and p.get('type')=='item_started':
     item=p.get('item')
     if type(item) is dict and item.get('type')=='McpToolCall' and item.get('server')=='arexon_lite':
@@ -319,7 +324,7 @@ class SessionMonitor:
      item_id=item.get('id'); tool=item.get('tool')
      if type(item_id) is str and 0<len(item_id)<=256:
       self.mcp_calls.add(item_id)
-      if tool=='arexon_memory': self.native_memory_calls.add(item_id)
+      if tool in ('arexon_memory','arexon_memory_read'): self.native_memory_calls.add(item_id)
       result=item.get('result')
       status=item.get('status')
       error=result.get('isError',False) if type(result) is dict else None
@@ -328,9 +333,9 @@ class SessionMonitor:
       success=status=='completed' and error is False and type(result.get('content')) is list
       if success:
        self.mcp_success_ids.add(item_id)
-       if ns is not None and tool in ('arexon_support','arexon_memory'):
+       if ns is not None and tool in ('arexon_support','arexon_memory','arexon_memory_read'):
         self.mcp_success_times[item_id]=max(ns,self.mcp_success_times.get(item_id,ns))
-      if self.metrics_only and tool in ('arexon_support','arexon_memory') and (len(self.native_mcp_metrics)<128 or item_id in self.native_mcp_metrics):
+      if self.metrics_only and tool in ('arexon_support','arexon_memory','arexon_memory_read') and (len(self.native_mcp_metrics)<128 or item_id in self.native_mcp_metrics):
        turn=p.get('turn_id')
        turn=turn if type(turn) is str and 0<len(turn)<=256 else None
        measurement=_mcp_measurement(item,turn,success)
@@ -463,6 +468,24 @@ class SessionMonitor:
  def _label(self,target,label):
   if type(label) is not str or not 0<len(label)<=128 or len(target)>=1000:raise ValueError('Invalid observation')
   target.append(label)
+ def _observe_gateway_output(self,payload):
+  call=payload.get('call_id')
+  if type(call) is not str or call not in self.tool_calls or call in self.gateway_read_bytes:
+   return
+  output=payload.get('output',payload.get('content'))
+  parts=[output] if type(output) is str else (
+      [part.get('text') for part in output[:32] if type(part) is dict] if type(output) is list else [])
+  for text in parts:
+   if type(text) is not str or 'name: arexon-specialist-and-memory' not in text or len(text)>2097152:
+    continue
+   text=text.replace('\\n','\n').replace('\\r','\r')
+   pattern=(r'---\nname: arexon-specialist-and-memory\n[^\0]{1,2048}?'
+            r'<!-- AreXoN managed skill [a-f0-9]{64} -->\n')
+   found=re.search(pattern,text)
+   if found is not None:
+    self.gateway_read_bytes[call]=len(found.group().encode())
+    return
+
  def report(self):
   if self.mcp_success_ids-self.mcp_failure_ids:
    arexon_use='SUCCESS_OBSERVED'
@@ -504,6 +527,11 @@ class SessionMonitor:
    native_mcp_wall_ms=None if (self.mcp_bound_exceeded or self.all_mcp_conflicts or not self.all_mcp_durations
                               or None in self.all_mcp_durations.values()) else sum(self.all_mcp_durations.values()),
    mcp_observations=[row for key,row in self.native_mcp_metrics.items() if key not in self.conflicting_mcp],
+   hybrid_observation=None if self.metrics_only else dict(
+    owned_gateway_output_events=len(self.gateway_read_bytes) or None,
+    owned_gateway_output_bytes=sum(self.gateway_read_bytes.values()) if self.gateway_read_bytes else None,
+    skill_availability=None,native_selection=None,native_fallback=None,
+    scope='Known gateway content in completed tool output; not proof of native selection or use'),
    mcp_observation_complete=self.metrics_only and self.mcp_calls==self.native_mcp_metrics.keys() and not self.conflicting_mcp
                             and not (self.mcp_started_ids-self.mcp_calls),
    cache_accounting='cached_input subset of input; reasoning subset of output; neither added to totals',child_usage='UNKNOWN',model_history=sorted(self.models),

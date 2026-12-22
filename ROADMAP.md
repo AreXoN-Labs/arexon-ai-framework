@@ -26,6 +26,10 @@ visible. Individual auxiliary counters remain separate.
 [PI07 indexed history](docs/development/performance-intelligence.md#indexed-history)
 extends bounded local coverage with resumable ingest. Calendar attribution,
 per-session coverage and resource consumption have separate evidence scopes.
+[PI08–PI11 hybrid integration](docs/development/hybrid-qualification.md)
+qualifies the optional native skill, scoped memory tools and cross-runtime
+transition locally on macOS arm64. Public installer and platform qualification
+remain separate. Model effectiveness remains open.
 The [nine-session screen](docs/planning/lite-pre-release-benchmark.md#minimal-screen-for-the-installed-pi01pi05-line)
 proposes a matched comparison for the PI01–PI05 line. Execution awaits separate
 owner approval. Optional tool visibility, completion and contribution are
